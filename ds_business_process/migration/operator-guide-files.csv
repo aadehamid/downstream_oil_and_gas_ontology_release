@@ -2,3 +2,6 @@ path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_ir
 KNOWN-OPEN-ITEMS.md,migrate-generalized,generalized,ds_business_process/KNOWN-OPEN-ITEMS.md,Migrate the operator checklist and trace the predecessor limitations to current checks and open decisions.,GOAL.md done lines 5 and 12,,,,
 business_architecture/ontology/OPEN-ITEMS.md,migrate-generalized,generalized,ds_business_process/KNOWN-OPEN-ITEMS.md,Trace the earlier business questions and process gaps to the current reference and deployment records.,GOAL.md done line 5,,,,
 business_architecture/ontology/OPEN-ITEMS.html,migrate-generalized,generalized,ds_business_process/KNOWN-OPEN-ITEMS.html,Render the generalized open-items guide from its matching Markdown.,GOAL.md done line 5,,,,
+HANDOUT.md,migrate-generalized,generalized,ds_business_process/HANDOUT.md,Trace the predecessor operator steps to verified preview procedures and named follow-up work.,GOAL.md done lines 5 and 12,,,,
+HANDOUT.html,migrate-generalized,generalized,ds_business_process/HANDOUT.html,Render the generalized handout from its matching Markdown.,GOAL.md done line 5,,,,
+README.md,migrate-generalized,generalized,ds_business_process/README.md,Route the predecessor release overview to the indexed reference package and its current operator procedures.,GOAL.md done line 5,,,,

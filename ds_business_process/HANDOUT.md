@@ -39,10 +39,29 @@ The Fuseki rehearsal starts its own in-memory test dataset on a loopback port. I
 
 For an already running local Fuseki dataset, use a dedicated dataset and check that its URL names the intended environment before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
 
-For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Target-environment store instructions and the remaining 1.2 tool transition are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+For Neo4j, use the verified file-only output and two fresh test servers. The rehearsal records the comparison, the Core question results and the empty databases after reset. Supply the pinned Fuseki jar to compare saved walks before the resets. Target-environment store instructions and the remaining 1.2 tool transition are still in preparation. [Neo4j rehearsal and expected outputs](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases)
 
 The release owner runs the first Databricks load after release approval.
 
 ## Refresh the files people use
 
 Build and verify the viewers and intake pack from the same preview index. Keep the preview index with the bundle so a reader can identify the source and package versions. Keep any existing filled forms with the pack and index that supplied them. [Viewer checks](batches/B69-offline-viewer/README.md) · [Form pack verification](intake/README.md#build-the-offline-forms)
+
+## Trace to the predecessor handout
+
+The predecessor handout describes the original installation and runner. The 1.0 procedures use an indexed package and separate preview, request and store checks. Use the released instructions for the package you are operating. The older commands and examples remain at the protected predecessor commit. [Migration baseline](GOAL.md)
+
+| Predecessor section | Current procedure |
+| --- | --- |
+| Start here | Choose the procedure for the package or task you have. [Choose where to start](#choose-where-to-start) |
+| What is inside the release | Verify the index and locate the included views, forms, scripts and records. [Bundle contents](README.md#what-the-bundle-contains) |
+| The conventions | Start the working commands in the source checkout. Keep operator files and inputs outside the checkout and package. [Preview prerequisites](#assemble-and-check-the-preview) |
+| 1. Set up the machine, once | Install the Python and Git prerequisites for the preview, then follow the separate Java and database prerequisites for a rehearsal. [Projection and store prerequisites](projection/README.md) |
+| 2. Load the stores for the first time | Rehearse the load with disposable stores. Target-environment access and the first Databricks load belong to the release owner's approved procedure. [Rehearse a store load](#rehearse-a-store-load) |
+| 3. Make an everyday change with a form | Choose a form, verify its package and settings, and save the checked request. [Request an ontology change](#request-an-ontology-change) |
+| 4. Add a module | Check which module owns the meaning before using the new-module form. [Route the request](HOW-TO-UPDATE.md#route-the-request) |
+| 5. Let an AI help | Treat drafted answers as proposals and check the evidence, requested meaning and authority through the intake review. The deployment-specific provider and proposal automation still need migration. [Intake and modeling gaps](KNOWN-OPEN-ITEMS.md#intake-and-modeling-gaps) |
+| 6. Check the release and recover | Verify a replacement bundle on its own. Retain the earlier verified bundle and compare both selections before changing what users receive. [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) |
+| 7. Replace what a store holds, or reset every store | Use the dedicated local Fuseki procedure to compare and replace a named dataset. Follow the scoped reset and discard the test stores when the rehearsal ends. The target reset and recovery procedure needs its own verification. [Replace a dedicated dataset](projection/README.md#replace-a-release-in-the-dedicated-fuseki-dataset) · [Open store procedures](KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps) |
+| 8. Upgrade the tools from a newer release | Retain the earlier checkout and reconcile changed deployment settings and requests with the new pack. [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2) |
+| 9. Refresh what people use | Verify that the viewers and intake pack use the same preview index. [Refresh the files people use](#refresh-the-files-people-use) |

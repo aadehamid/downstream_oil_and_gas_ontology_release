@@ -1496,3 +1496,24 @@ def test_ontology_open_items_migration_traces_every_predecessor_section():
     }
     _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+@pytest.mark.parametrize(("guide", "trace_heading", "extensions"), (
+    ("HANDOUT", "handout", {"md", "html"}),
+    ("README", "release overview", {"md"}),
+))
+def test_root_operator_guide_preserves_the_predecessor_section_trace(guide, trace_heading, extensions):
+    archived = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{guide}.md")
+    headings = {line.removeprefix("## ") for line in archived.decode().splitlines() if line.startswith("## ")}
+    assert headings
+    current = (builder.PROJECT / f"{guide}.md").read_text(encoding="utf-8")
+    trace = current.split(f"## Trace to the predecessor {trace_heading}\n", 1)[1]
+    for heading in headings:
+        assert f"| {heading} |" in trace
+
+    paths = {f"{guide}.{extension}" for extension in extensions}
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] in paths]
+    assert {row["target_path"] for row in rows} == {f"ds_business_process/{path}" for path in paths}
+    _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings

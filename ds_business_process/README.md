@@ -45,3 +45,21 @@ The reference term namespace uses `https://w3id.org/ds-bp/ontology/`. These work
 The [source inventory](registers/sources.csv) lists the publications and publishers. The [source summary](registers/sources.md) explains the remaining flags. Module graphs carry the rights statements and the bundle includes the APQC and viewer notices. [Rights check](batches/B75-release-rights/README.md)
 
 Working research cited under `research/` stays in the project's working files because it discusses the internal 1.2 baseline. The reference graphs carry the public sources the build uses. The definition batch includes its company-neutral [evidence register](batches/B5-definitions/changes.csv).
+
+
+## Trace to the predecessor release overview
+
+Use this trace when moving from the original release overview to the indexed reference package. Consult the protected predecessor for the original files and deployment commands. [Migration baseline](GOAL.md)
+
+| Predecessor section | Current reference |
+| --- | --- |
+| What KPI Store does | The reference packages, forms and offline viewers are described above. [Use the ontology](#use-the-ontology) |
+| The two step-by-step guides | Use the [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the current procedures. |
+| What is in this folder | Read the selected package index for the files and their hashes. [Bundle contents](#what-the-bundle-contains) |
+| Before you run anything | Check the source commit, package index and prerequisites for the operation you will run. [Build and check a preview](#build-and-check-a-preview) |
+| The commands | Use the assembly, form, competency and projection commands linked above. The production runner and deployment-specific commands remain on the [open-items guide](KNOWN-OPEN-ITEMS.md). |
+| Run the checks | Save the scope, source commit, index and result of each check. Run the full release gates and store rehearsals on the release candidate. [Release checks](validation/README.md) |
+| The logical models | Locate a logical entity or key in the reference model. Check deployed schema and lineage in its deployment records. [Logical Model guide](ontology/logical-model/README.md) |
+| Names, namespaces and terms | Use the stable reference identifiers from the selected graph. [Module guide](ontology/MODULES.md) |
+| Licences and sources | Verify the packaged licence and notices against the selected index. [Rights check](batches/B75-release-rights/README.md) |
+| Who to ask | Send reference questions to the owning module maintainer, deployment questions to the deployment's maintainer, and release decisions to the release owner. [Change the ontology](#change-the-ontology) |
