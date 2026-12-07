@@ -135,7 +135,7 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     assert selected == [current[0], previous[0]]
 
 
-@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree", "filter"])
+@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree", "filter", "user-attributes"])
 def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
     import json
     import subprocess
@@ -149,6 +149,8 @@ def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
         'import json, subprocess, sys\n'
         'from support import VALUE\n'
         'assert VALUE == "safe"\n'
+        'from pathlib import Path\n'
+        'assert Path(__file__).with_name("support.py").read_bytes() == b"VALUE = \'safe\'\\n"\n'
         'assert "--plan" in sys.argv and "--preview" in sys.argv\n'
         'assert "--login" not in sys.argv\n'
         'print(json.dumps({"sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),'
@@ -177,6 +179,11 @@ def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
         (root / ".git/info/attributes").write_text("support.py filter=hide\n")
         subprocess.run(["git", "-C", str(root), "config", "filter.hide.clean", "cat"], check=True)
         support.write_text("raise AssertionError('filtered tracked edit')")
+    elif dirty == "user-attributes":
+        config = tmp_path / "xdg" / "git"
+        config.mkdir(parents=True)
+        (config / "attributes").write_text("support.py text eol=crlf\n")
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(config.parent))
     else:
         subprocess.run(["git", "-C", str(root), "update-index", f"--{dirty}",
                         support.relative_to(root).as_posix()], check=True)

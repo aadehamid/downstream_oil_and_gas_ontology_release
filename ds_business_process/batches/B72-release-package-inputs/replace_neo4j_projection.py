@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from contextlib import ExitStack
+from hashlib import sha1
 import json
 import os
 from pathlib import Path
@@ -84,6 +85,7 @@ def replace(tx, *, inspection, incoming, name, nodes, edges, copy, load):
 
 WORKER = """
 from contextlib import ExitStack
+from hashlib import sha1
 import json
 from pathlib import Path
 import sys
@@ -139,16 +141,36 @@ runpy.run_path(str(script), run_name="__main__")
 """
 
 
+def verify_staged_tree(checkout, entries):
+    for record in entries.split(b"\0"):
+        if not record:
+            continue
+        metadata, name = record.split(b"\t", 1)
+        mode, kind, expected = metadata.split()
+        if kind != b"blob" or mode not in {b"100644", b"100755", b"120000"}:
+            raise ValueError("The private historical checkout contains an unsupported Git entry.")
+        # Symlinks are deliberately checked out as regular pointer files. The
+        # verifier reads committed bytes, without following historical links.
+        content = indexer.read_package_file(checkout, os.fsdecode(name))
+        header = f"blob {len(content)}\0".encode("ascii")
+        digest = sha1(header, usedforsecurity=False)
+        digest.update(content)
+        if digest.hexdigest().encode("ascii") != expected:
+            raise ValueError(f"The private historical checkout differs from Git: {os.fsdecode(name)}")
+
+
 def historical_check(paths, *, preview):
     commit = json.loads(indexer.read_operator_file(paths[1]))["commit"]
     if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("The previous package index must identify an exact Git commit.")
     git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    git_env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_NO_REPLACE_OBJECTS="1")
+    git_env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1",
+                   GIT_NO_REPLACE_OBJECTS="1")
     git = ["git", "--no-replace-objects"]
-    trusted = subprocess.run(git + ["-C", str(REPO_ROOT), "cat-file", "blob", f"{commit}:{CHECK_SCRIPT}"],
+    trusted = subprocess.run(git + ["-C", str(REPO_ROOT), "ls-tree", "-r", "-z", commit],
                              capture_output=True, env=git_env)
-    if trusted.returncode:
+    if trusted.returncode or not any(record.endswith(b"\t" + CHECK_SCRIPT.encode())
+                                    for record in trusted.stdout.split(b"\0")):
         raise ValueError("The previous projection checker must belong to a commit in the source repository.")
 
     arguments = ["--release-tree", str(paths[0].resolve()), "--index", str(paths[1].resolve()),
@@ -162,10 +184,13 @@ def historical_check(paths, *, preview):
         if cloned.returncode:
             raise ValueError("Could not stage the previous commit in a private checkout.")
         staged = subprocess.run(git + ["-C", str(checkout), "-c", "core.hooksPath=" + os.devnull,
-                                       "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", commit],
+                                       "-c", "core.autocrlf=false", "-c", "core.symlinks=false",
+                                       "-c", "core.attributesFile=" + os.devnull,
+                                       "checkout", "--quiet", "--detach", commit],
                                 capture_output=True, env=git_env)
-        if staged.returncode or indexer.read_package_file(checkout, CHECK_SCRIPT) != trusted.stdout:
+        if staged.returncode:
             raise ValueError("The private checkout did not produce the previous committed projection checker.")
+        verify_staged_tree(checkout, trusted.stdout)
         result = subprocess.run([sys.executable, "-I", "-B", "-c", CHECK_PREVIOUS, str(checkout / CHECK_SCRIPT),
                                  *arguments], cwd=checkout, capture_output=True, text=True, env=git_env)
     if result.returncode:
