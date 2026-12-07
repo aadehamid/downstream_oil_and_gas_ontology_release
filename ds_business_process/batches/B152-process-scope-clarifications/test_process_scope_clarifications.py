@@ -1,4 +1,4 @@
-"""Check the reviewed Core scope and reproducibility of all output files."""
+"""Check reviewed Core scopes and transition preconditions."""
 
 from pathlib import Path
 import runpy

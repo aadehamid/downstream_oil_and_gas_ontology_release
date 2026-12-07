@@ -2033,6 +2033,10 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000710,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000710,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm,"Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000710,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm,"PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,http://purl.org/dc/terms/source,https://www.iso.org/standard/65694.html,"ISO 31000:2018, Risk management: Guidelines"
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,http://purl.org/dc/terms/source,https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf,ISO 31000 Risk management Guidelines
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm,2026 Proxy Statement
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm,2026 Proxy Statement
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm,2026 Proxy Statement
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,http://purl.org/dc/terms/source,https://corporate.exxonmobil.com/locations/netherlands/our-operations,Our operations
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,http://purl.org/dc/terms/source,https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf,Richmond Today
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,http://purl.org/dc/terms/source,https://www.eia.gov/tools/glossary/index.php?id=L,"EIA Glossary, L"

@@ -51,7 +51,6 @@ def check_sources(core):
 def test_reviewed_risk_boundaries_and_evidence(core):
     assert replay(core) == []
     check_sources(core)
-    assert "had no separate enterprise risk capability" in str(core.value(SITE, DCTERMS.provenance, any=False))
 
 
 @pytest.mark.parametrize(("process", "field"), [

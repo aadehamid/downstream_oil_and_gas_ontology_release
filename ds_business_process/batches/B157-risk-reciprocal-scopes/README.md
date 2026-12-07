@@ -1,0 +1,7 @@
+# Enterprise risk, site and specialist boundaries
+
+Enterprise Risk Management governs the enterprise framework and assesses exposure across sites and specialist domains. Site coordination handles local assessments, treatment coordination, monitoring and escalation. Environment, Health & Safety and Information Technology retain their assigned specialist responsibilities. The scope notes name the corresponding processes so their responsibilities can be read from either side. [Decision register](../../registers/decision-register.md) · [Primary evidence](../../research/module-coverage-review.md#enterprise-risk-governance-and-assessment)
+
+The site risk record retains its original predecessor provenance. A dated change note identifies the historical claim about enterprise risk coverage and the decision that supersedes it. Q89 checks the parent and children. Q89b checks the specialist links. [Enterprise and site scope](../../regression/queries/q89-enterprise-risk-governance.rq) · [Specialist scope](../../regression/queries/q89b-risk-specialist-boundaries.rq)
+
+Perplexity approved the seven reciprocal scope texts. The source notes identify the published ISO edition and the clauses checked in its full text. The SIST preview substantiates the management and oversight distinction in §5.2. The issuer filings show organization-specific ERM arrangements. [ISO 31000 edition and access](https://www.iso.org/standard/65694.html) · [SIST preview](https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf)

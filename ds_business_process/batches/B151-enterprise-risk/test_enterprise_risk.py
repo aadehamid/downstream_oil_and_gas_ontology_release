@@ -1,4 +1,4 @@
-"""Check the enterprise-to-site risk boundary and exact Core reproduction."""
+"""Check the enterprise-to-site risk boundary."""
 
 from pathlib import Path
 import runpy

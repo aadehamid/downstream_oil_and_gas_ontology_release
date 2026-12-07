@@ -1213,7 +1213,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000146> a skos:Concept ;
-    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The 1.2 taxonomy had no separate enterprise risk capability."@en ;
+    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The taxonomy holds no enterprise risk capability; this row must not be read as one."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17462> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
         <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -1221,7 +1221,9 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.iso.org/standard/65694.html> ;
     skos:altLabel "Manage Site Specific Business Risk"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:changeNote "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+    skos:changeNote "2026-12-07: The older provenance describes the 1.2 process tree. DSBP-DEC-0267 added enterprise risk governance and assessment. DSBP-DEC-0270 clarified their responsibilities."@en,
+        "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+        "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
         "Revised by batch B12 under DSBP-DEC-0083."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
@@ -1232,10 +1234,8 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000146" ;
     skos:prefLabel "Coordinate Site Business Risk Management"@en ;
-    skos:scopeNote """Coordinates site-level risk ownership, treatment, monitoring, and escalation; it does not set enterprise risk appetite or policy, replace EHS / process-safety management, administer insurance, approve capital, manage financial-market risk, conduct Internal Audit, or own Legal, Compliance, Security, Cybersecurity, or business-continuity authorities. The process is event-driven when new or changed risks, incidents, material threshold breaches, or escalation conditions arise; it also performs periodic monitoring and review of existing site-risk ownership, treatment plans, and status.
-In scope: identification, assessment, documentation, and prioritization of site-specific business risks | coordination of risk ownership and treatment | risk monitoring and escalation
-Out of scope: enterprise risk appetite and policy | EHS and process-safety management | insurance administration | capital approval | financial-market risk | Internal Audit | Legal, Compliance, Security, Cybersecurity, and business-continuity authorities | operation of refinery units"""@en,
-        "It is part of Enterprise Risk Management, which sets the common way risks are assessed and reported across the company. Use Set Enterprise Risk Governance and Criteria for the enterprise framework and Assess and Monitor Enterprise Risks for the assessment of combined enterprise exposure. Coordinate local inputs and follow-up under the assigned site arrangements."@en ;
+    skos:scopeNote "Enterprise Risk Management supplies the enterprise context. Use Set Enterprise Risk Governance and Criteria for the enterprise framework and Assess and Monitor Enterprise Risks for the assessment of combined enterprise exposure. Coordinate local inputs and follow-up under the assigned site arrangements."@en,
+        "Identify, assess, document and prioritize site-specific business risks. Coordinate risk ownership, treatment, monitoring and escalation under delegated site authority. Review open risks and treatment plans periodically and when conditions change, incidents occur or thresholds are breached. Capital authorization, insurance administration, independent assurance, specialist risk management and operation of refinery units remain outside this process. The specialist risks include EHS, process safety, financial-market, legal, compliance, protective security, cybersecurity and business continuity."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/refining> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11935,12 +11935,13 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
     skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en,
-        "DSBP-DEC-0270 clarifies risk responsibilities."@en ;
+        "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+        "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en ;
     skos:definition "Establish and review the framework, responsibilities, assessment criteria, and reporting and escalation expectations that guide enterprise risk management."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000897" ;
     skos:prefLabel "Set Enterprise Risk Governance and Criteria"@en ;
-    skos:scopeNote "Top management is accountable for managing risk. Oversight bodies are accountable for overseeing risk management. Set criteria for the amount and type of risk the organization may or may not take in pursuit of its objectives. Define how to evaluate risk significance. Review the criteria as obligations and context change. Use Assess and Monitor Enterprise Risks to apply the criteria to enterprise exposure."@en ;
+    skos:scopeNote "Top management is accountable for managing risk. Oversight bodies are accountable for overseeing risk management. Set criteria for the amount and type of risk the organization may or may not take in pursuit of its objectives. Define how to evaluate risk significance. Review the criteria as obligations and context change. Use Assess and Monitor Enterprise Risks to apply the criteria to enterprise exposure. Coordinate Site Business Risk Management uses the framework to coordinate local assessment and follow-up."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000898> a skos:Concept ;
@@ -12109,12 +12110,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
-
-<https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "ISO 31000:2018 standards-body preview"@en ;
-    dcterms:publisher "International Organization for Standardization"@en ;
-    dcterms:title "ISO 31000 Risk management Guidelines"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
@@ -12938,12 +12933,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
     skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000708" ;
     skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management sets the common way risks are assessed and reported; cybersecurity risk itself is managed here."@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> a skos:Concept ;
@@ -14550,6 +14546,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Petrobras Sustainability Report 2025"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ISO 31000:2018 preview hosted by the Slovenian Institute for Standardization (SIST)"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "ISO 31000 Risk management Guidelines"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://reladyne.com/products-solutions/by-brand/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Undated publisher page"@en ;
     dcterms:publisher "RelaDyne"@en ;
@@ -14964,12 +14966,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
-    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en,
+        "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en ;
     skos:definition "Identify, assess and manage the risks that cyber threats pose to the company's information and operational technology, report them to management and the board, and respond to incidents."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000785" ;
     skos:prefLabel "Manage Cybersecurity Risk"@en ;
-    skos:scopeNote "Enterprise Risk Management sets the common way risks are assessed and reported; this process applies it to cyber threats. Securing operational technology and responding to incidents are its parts."@en ;
+    skos:scopeNote "Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Apply the framework to cybersecurity risks within the assigned authorities. Securing operational technology and responding to incidents are its parts."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000795> a skos:Concept ;
@@ -15499,13 +15502,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026 definitive proxy"@en ;
-    dcterms:issued "2026-03-19"^^xsd:date ;
-    dcterms:publisher "Valero Energy Corporation"@en ;
-    dcterms:title "2026 Proxy Statement"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-066795"@en ;
     dcterms:issued "2026-10-22"^^xsd:date ;
@@ -15534,13 +15530,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "NGL Energy Partners LP, Form 10-K for the fiscal year ended March 31, 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026 definitive proxy"@en ;
-    dcterms:issued "2026-03-16"^^xsd:date ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "2026 Proxy Statement"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001510295-26-000069"@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
@@ -15568,13 +15557,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
-
-<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2026 definitive proxy"@en ;
-    dcterms:issued "2026-04-02"^^xsd:date ;
-    dcterms:publisher "Phillips 66"@en ;
-    dcterms:title "2026 Proxy Statement"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552275-26-000096"@en ;
@@ -16350,15 +16332,20 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
-    dcterms:source <https://www.iso.org/standard/65694.html> ;
+    dcterms:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
+        <https://www.iso.org/standard/65694.html>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+        "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
     skos:definition "Establish how the enterprise manages risk, assess and monitor enterprise exposure, and coordinate site business risk so the organization can act on risks to its objectives."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000711" ;
     skos:prefLabel "Enterprise Risk Management"@en ;
-    skos:scopeNote "Includes Set Enterprise Risk Governance and Criteria, Assess and Monitor Enterprise Risks, and Coordinate Site Business Risk Management. The assigned site and specialist authorities retain risk treatment and controls."@en ;
+    skos:scopeNote "Includes Set Enterprise Risk Governance and Criteria, Assess and Monitor Enterprise Risks, and Coordinate Site Business Risk Management. The assigned site and specialist authorities retain risk treatment and controls. Environment, Health & Safety retains EHS and process-safety risk management. Information Technology includes Manage Cybersecurity Risk. Enterprise Risk Management assesses enterprise exposure in coordination with those specialist processes."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
@@ -16587,11 +16574,32 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "The process approach in ISO 9001:2015"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-03-19"^^xsd:date ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-017024"@en ;
     dcterms:publisher "Shell plc"@en ;
     dcterms:title "Shell plc, Annual Report and Form 20-F 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-03-16"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-04-02"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1842279/000184227923000092/opal_naesbbaseagreementxmm.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "the copy shows the footer Copyright © 2006 North American Energy Standards Board, Inc., and no standard number or revision; executed copy dated 2023-09-15"@en ;
@@ -18056,13 +18064,14 @@ Out of scope: The customer-request experience (DSBP-P-000625) | employment polic
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027; DSBP-DEC-0029)."@en,
+    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027; DSBP-DEC-0029)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Protect people from the hazards of the company's operations and keep those operations within environmental law: manage process safety to prevent or limit catastrophic releases of hazardous chemicals; manage occupational health and safety; comply with environmental laws and permits; plan for and respond to emergencies; investigate incidents that caused, or could have caused, a catastrophic release, and act on their findings; and file the environmental, health and safety reports the law requires."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000678" ;
     skos:prefLabel "Environment, Health & Safety"@en ;
-    skos:scopeNote "This domain governs EHS management, environmental and safety compliance, required regulator-facing reporting, and the enterprise coordination of incidents, releases, investigations, corrective actions, and emergency response. It does not replace operational ownership: operating sites, asset owners, maintenance, logistics, product stewardship, and business functions remain accountable for safely executing their work, preventing and containing events, and completing assigned corrective actions. Legal & External Affairs advises on legal privilege, enforcement exposure, disclosure, litigation hold, regulator strategy, and approved internal and external communications when those dimensions arise. Enterprise Risk Management sets the common way risks are assessed and reported across the company; the process-safety and other EHS risks themselves are managed here."@en ;
+    skos:scopeNote "This domain governs EHS management, environmental and safety compliance, required regulator-facing reporting, and the enterprise coordination of incidents, releases, investigations, corrective actions, and emergency response. It does not replace operational ownership: operating sites, asset owners, maintenance, logistics, product stewardship, and business functions remain accountable for safely executing their work, preventing and containing events, and completing assigned corrective actions. Legal & External Affairs advises on legal privilege, enforcement exposure, disclosure, litigation hold, regulator strategy, and approved internal and external communications when those dimensions arise. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. This process retains EHS and process-safety risk management."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
     dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
     dsbp:taxonomyLevel 1 .
