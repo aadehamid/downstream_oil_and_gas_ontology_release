@@ -39,6 +39,9 @@ AUTHORITY_MIGRATIONS = {
 AUTHORITY_MIGRATIONS["business_architecture/schema/value_stream.schema.json"] = (
     "process-authority/schema/value_stream.schema.json"
 )
+VALUE_STREAM_EXPORTS = {
+    "process-authority/value_stream_commercial_lifecycle.json", "process-authority/value_stream_order_to_cash.json",
+}
 AUTHORITY_GENERATOR_INPUTS = (
     "batches/B72-release-package-inputs/build_index.py",
     "batches/B72-release-package-inputs/process_authority_files.py",
@@ -504,7 +507,10 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                 if key not in scanned:
                     origin = "bundle" if alias else "source"
                     try:
-                        scanned[key] = text_scan(target, actual)
+                        if authority == alias == target and target in VALUE_STREAM_EXPORTS:
+                            scanned[key] = text_scan(target, actual, verified_value_stream=True)
+                        else:
+                            scanned[key] = text_scan(target, actual)
                     except ValueError as error:
                         scanned[key] = scan_columns
                         findings.append(f"V5 migrated text ({origin}): {target}: {error}")

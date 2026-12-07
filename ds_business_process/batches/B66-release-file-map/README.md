@@ -18,6 +18,8 @@ Stage the [Neo4j graph specification](../../projection/README.md#export-the-neo4
 
 The package inventory also checks the migrated release files against the source commit named by the index. It compares the ontology and shapes with the committed graphs and checks the packaged ontology's identity, dependency pins and JSON-LD. It replays Core staging from committed code. The staging code in the audit checkout must match the code in the indexed source commit. If it differs, run the audit from a checkout of the indexed commit. It rebuilds the collection catalog from the selected package records. A matching file hash alone does not establish that an artifact came from the declared source.
 
+For the two assembled value-stream exports, the audit checks the exact JSON against the generator and indexed graphs before it scans the files. The scan applies the RDF citation rule to external URLs in the generated source lists. It still checks those URLs for company-built systems and scans the rest of each document, including descriptions and modeled identifiers.
+
 ## Pending predecessor files
 
 The [identity and taxonomy checks](../B78-core-structure-regression/README.md#historical-builders-and-file-dispositions) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The ledger records eight proposed supersessions for the snapshots, reports, builders and two frozen taxonomy copies. The original files remain available at the protected predecessor. The exact exclusions await owner approval.

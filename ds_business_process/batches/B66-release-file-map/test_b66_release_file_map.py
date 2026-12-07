@@ -116,6 +116,40 @@ def test_text_scan_applies_rdf_citation_and_example_rules():
         scan("concepts.jsonld", b'{"@context":"https://example.org/external"}')
 
 
+def test_verified_value_stream_citations_keep_the_rdf_company_name_exception(tmp_path):
+    export = "process-authority/value_stream_order_to_cash.json"
+    predecessor = "business_architecture/business_process/value_stream_order_to_cash.json"
+    public = "https://www.sec.gov/Archives/edgar/data/12345/mpc-annual.htm"
+    data = {
+        "sources": [public],
+        "capabilities": [{"sources": [public]}],
+        "stages": [{"sources": [public], "processes": [{"sources": [public]}]}],
+    }
+    release = tmp_path / "bundle"
+    path = release / export
+    path.parent.mkdir(parents=True)
+    migrated = row(predecessor, f"ds_business_process/{export}", kind="rebuilt")
+    scan = builder.migrated_text_scan()
+
+    def audit():
+        path.write_text(json.dumps(data), encoding="utf-8")
+        resolved, missing, findings = builder.audit(
+            [migrated], {predecessor}, tmp_path, release, {export: export}, text_scan=scan)
+        assert not missing
+        return resolved[0], findings
+
+    result, findings = audit()
+    assert not findings and result["company_terms"] == 0
+    assert scan(export, path.read_bytes())["company_terms"] == 4
+
+    data["description"] = public
+    data["unexpected"] = {"sources": [public]}
+    data["sources"] += ["https://example.org/XPIMS", "https://w3id.org/ds-bp/ontology/term/mpc"]
+    result, findings = audit()
+    assert result["company_terms"] == 4
+    assert findings == [f"V5 migrated text (bundle): {export}: company_terms=4"]
+
+
 def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
     scan = builder.migrated_text_scan()
     assert scan("operator.md", b"https://w3id.org/mpc/ontology/ and KPI_STORE_NEO4J_USER") == {

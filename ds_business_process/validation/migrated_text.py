@@ -43,6 +43,12 @@ PLACEHOLDER = re.compile(
     r"none|null|true|false|changeme|change[-_ ]me|replace[-_ ]me|placeholder|"
     r"(?:your|example|dummy|test|sample)[-_ ][\w -]+|[x*]+)$"
 )
+VALUE_STREAM_CITATIONS = {
+    ("sources", None),
+    ("capabilities", None, "sources", None),
+    ("stages", None, "sources", None),
+    ("stages", None, "processes", None, "sources", None),
+}
 
 
 def local_jsonld_contexts(value):
@@ -126,17 +132,39 @@ class MigratedTextScan:
         self.terms = self.rules.read_terms(self.terms_path)
         self.allowed = self.rules.read_allowed(self.allowed_path)
 
-    def _company_count(self, text):
+    def _company_count(self, text, *, citation=False):
         count = 0
         for line in text.splitlines():
             for allowed in self.allowed:
                 line = allowed.sub(" ", line)
             addresses = ADDRESS.findall(line)
             plain = ADDRESS.sub(" ", line)
-            for term, pattern, _ in self.terms:
+            for term, pattern, kind in self.terms:
+                if citation and kind == "company":
+                    continue
                 count += len(pattern.findall(plain))
                 count += sum(self.rules._iri_names(address, term) for address in addresses)
         return count
+
+    def _value_stream_company_count(self, text):
+        def count(value, path):
+            if isinstance(value, dict):
+                return sum(self._company_count(key) + count(item, (*path, key)) for key, item in value.items())
+            if isinstance(value, list):
+                return sum(count(item, (*path, None)) for item in value)
+            if isinstance(value, str):
+                cited = (path in VALUE_STREAM_CITATIONS and ADDRESS.fullmatch(value) is not None
+                         and self.rules.MINTED.match(value) is None)
+                return self._company_count(value, citation=cited)
+            return 0
+
+        try:
+            document = json.loads(text)
+        except (ValueError, RecursionError):
+            raise ValueError("could not parse the verified value stream export") from None
+        if not isinstance(document, dict):
+            raise ValueError("expected a value stream object")
+        return count(document, ())
 
     def _rdf_company_count(self, text, rdf_format):
         if rdf_format == "json-ld" and not local_jsonld_contexts(json.loads(text)):
@@ -145,7 +173,7 @@ class MigratedTextScan:
         graph.parse(data=text, format=rdf_format, publicID="urn:dsbp:migrated-text:")
         return len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
 
-    def __call__(self, name, data):
+    def __call__(self, name, data, *, verified_value_stream=False):
         suffix = PurePosixPath(name).suffix.lower()
         binary_signature = BINARY_SIGNATURES.get(suffix)
         if binary_signature is not None:
@@ -172,7 +200,9 @@ class MigratedTextScan:
             if not PLACEHOLDER.fullmatch(match["value"]):
                 credential_locations.add(match.start("value"))
         rdf_format = RDF_FORMATS.get(suffix)
-        if rdf_format and not credential_locations:
+        if verified_value_stream:
+            companies = self._value_stream_company_count(text)
+        elif rdf_format and not credential_locations:
             try:
                 companies = self._rdf_company_count(text, rdf_format)
             except Exception:
