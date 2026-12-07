@@ -107,6 +107,12 @@ def dependency_closure(module, dependencies):
     return visited - {module}
 
 
+def verify_dependency_versions(requires, selected_rows):
+    if any(owner not in selected_rows or selected_rows[owner]["version"] != version
+           for owner, version in requires.items()):
+        raise ValueError("The proposal's source dependency versions differ from the selected packages.")
+
+
 def registration_changes(checkout, bundle, selected, document, archive_bytes, decision):
     proposal = document["proposal"]
     key = proposal["module"]
@@ -127,8 +133,7 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     graph = Graph().parse(data=files[f"{key}.ttl"], format="turtle")
     requires = proposal["evidence"]["requires"]
     selected_rows = {row["module"]: row for row in selected["inputs"]}
-    if any(selected_rows.get(owner, {}).get("version") != version for owner, version in requires.items()):
-        raise ValueError("The proposal's source dependency versions differ from the selected packages.")
+    verify_dependency_versions(requires, selected_rows)
     dependencies = {}
     verifier = build_picklists.package_index()
     for name in selected_keys:

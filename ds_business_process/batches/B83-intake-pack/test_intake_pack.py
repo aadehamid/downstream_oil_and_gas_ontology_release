@@ -874,3 +874,26 @@ def test_registration_requires_both_digests_for_reference_decision():
         row + f" Approval SHA-256 `{approval}` |", rehearsal=False, decision="DSBP-DEC-9999",
         proposal_digest=proposal, approval_digest=approval
     )
+
+
+@pytest.mark.parametrize("pins", [{"missing": None}, {"party": None}, {"party": "1.1.0"}])
+def test_registration_refuses_unknown_or_different_dependency_versions(pins):
+    from ds_business_process.intake.vocabulary_registration import verify_dependency_versions
+
+    selected = {"party": {"version": "1.0.0"}}
+    verify_dependency_versions({"party": "1.0.0"}, selected)
+    with pytest.raises(ValueError, match="dependency versions differ"):
+        verify_dependency_versions(pins, selected)
+
+
+def test_registration_question_includes_transitive_dependencies_once():
+    from ds_business_process.intake.vocabulary_registration import dependency_closure, register_questions
+
+    graph = {"vocabulary": {"kpi"}, "kpi": {"party", "core"}, "party": {"core"}, "core": set()}
+    closure = dependency_closure("vocabulary", graph)
+    assert closure == {"core", "party", "kpi"}
+    cases = b'{"citations": {"modules": ["core", "party", "kpi"], "queries": ["q44-sources"]}}'
+    updated = register_questions(cases, "vocabulary", "test-question", {"core", "party", "kpi"}, closure)
+    assert json.loads(updated)["vocabulary"]["modules"] == ["core", "kpi", "party", "vocabulary"]
+    graph["core"] = {"party", "vocabulary"}
+    assert dependency_closure("vocabulary", graph) == closure
