@@ -232,4 +232,28 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
     --release-tree "$bundle" --index "$index" --preview
 ```
 
-Exit 0 means the row count and dataset hashes agree. The report gives the source commit, column names, row count and graph counts. Exit 1 means the comparison failed. The command runs entirely on local files. The first Databricks load remains an owner step. Staging, promotion and readback still need verification in the target workspace.
+Exit 0 means the row count and dataset hashes agree. The report gives the source commit, column names, row count and graph counts. Exit 1 means the comparison failed. The command runs entirely on local files. The first Databricks load remains an owner step. The first-load procedure below uses these rows. Staging, creation and readback still need verification in the target workspace.
+
+### First Databricks load
+
+The release owner runs this step after approval, from a Databricks notebook with a Spark session. Use the source Git checkout that contains the candidate commit and a local copy of its assembled package and unmarked package index. The notebook Python environment needs the pinned RDFLib and PyOxigraph versions from the dry run. Use an existing Unity Catalog schema and dedicate a table to this package. Keep exclusive write access to the target and this run's staging tables while the operation runs.
+
+Set `source_checkout` and `bundle` to their local paths in the notebook. Set `index` to the path to the reviewed package index and `target_table` to the three-part Unity Catalog table name.
+
+```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(source_checkout) / "ds_business_process/batches/B72-release-package-inputs"))
+from load_databricks_first import load_first
+
+passed, report = load_first(spark, Path(bundle), Path(index), target_table)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The Delta dataset differs from the reviewed package.")
+```
+
+The loader verifies the package and skills receipt before contacting Spark. It creates a staging table, checks the reconstructed RDF, and creates the Delta target only if the staging dataset matches. If the target already exists, the entry point compares its RDF without writes. If another operation creates the target during the first load, the final create fails. The loader compares the completed table with the selected package and returns its hash and the source commit. Retain this report with the package index.
+
+If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. This entry point handles first load and read-only repeat checks. Migration of target replacement, marker sync, discovery, reset and recovery is tracked separately. [Store and deployment gaps](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)

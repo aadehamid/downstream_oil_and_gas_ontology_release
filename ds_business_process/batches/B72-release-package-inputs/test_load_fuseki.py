@@ -4,10 +4,13 @@ from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
+import re
+import sys
 
 import pyoxigraph as ox
 import pytest
 
+import load_databricks_first
 import load_fuseki as loader
 import rehearse_databricks
 
@@ -198,3 +201,112 @@ def test_rdf_library_uses_the_selected_commit_receipt(tmp_path, monkeypatch):
     path.write_bytes(b"{}")
     with pytest.raises(ValueError, match="assembled skill receipt differs"):
         loader.rdf_library(tmp_path, True, "selected-commit")
+
+
+@pytest.fixture
+def reviewed_package(package, monkeypatch):
+    original = loader.build_index.verify_reviewed_index
+
+    def reviewed(*args, **kwargs):
+        index = original(*args, **kwargs)
+        return {key: value for key, value in index.items() if key != "preview"}
+
+    monkeypatch.setattr(loader.build_index, "verify_reviewed_index", reviewed)
+    return package
+
+
+@pytest.fixture
+def spark(rdfstore, monkeypatch):
+    monkeypatch.setitem(sys.modules, "rdfstore", rdfstore)
+    spec = importlib.util.spec_from_file_location(
+        "b72_spark_fixture", Path(rdfstore.__file__).with_name("test_rdf_store.py")
+    )
+    fixture = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixture)
+
+    class Spark(fixture.FakeSpark):
+        catalog = property(lambda self: self)
+        before_create = None
+
+        def tableExists(self, table):
+            return table in self.tables
+
+        def sql(self, sql):
+            create = re.fullmatch(r"CREATE TABLE (\S+) USING DELTA AS SELECT \* FROM (\S+)", sql)
+            if not create:
+                return super().sql(sql)
+            self.statements.append(sql)
+            table, staging = create.groups()
+            if self.before_create:
+                self.before_create(table)
+            if table in self.tables:
+                raise RuntimeError("Target already exists")
+            self.tables[table] = list(self.tables[staging])
+            return fixture.FakeResult([])
+
+    return Spark()
+
+
+def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_package, spark):
+    table = "example_catalog.reference_store.rdf_quads"
+    passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert passed and report["published"] and report["action"] == "first-load"
+    assert report["source_commit"] == "source-commit" and report["table"] == table
+    assert report["staging"]["hashes_equal"] and report["hashes_equal"]
+    assert set(spark.tables) == {table}
+    assert spark.statements[0].startswith(f"CREATE OR REPLACE TABLE {table}__staging_")
+    assert any(statement.startswith(f"CREATE TABLE {table} USING DELTA AS SELECT * FROM ")
+               for statement in spark.statements)
+
+    spark.statements.clear()
+    passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert passed and not report["published"] and report["action"] == "check-existing"
+    assert len(spark.statements) == 1 and spark.statements[0].startswith("SELECT ")
+
+    spark.tables[table].pop()
+    spark.statements.clear()
+    passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert not passed and not report["published"]
+    assert len(spark.statements) == 1 and spark.statements[0].startswith("SELECT ")
+
+
+def test_databricks_first_load_leaves_a_concurrently_created_target_alone(reviewed_package, spark):
+    table = "example_catalog.reference_store.rdf_quads"
+    spark.before_create = lambda name: spark.tables.setdefault(name, [("unrelated",)])
+    with pytest.raises(RuntimeError, match="Target already exists"):
+        load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert spark.tables == {table: [("unrelated",)]}
+    assert spark.statements[-1].startswith(f"DROP TABLE IF EXISTS {table}__staging_")
+
+
+def test_databricks_duplicate_rdf_rows_are_refused(reviewed_package, spark, rdfstore):
+    table = "example_catalog.reference_store.rdf_quads"
+    dataset, _, _ = loader.release_dataset(*reviewed_package)
+    rows = rdfstore.to_rows(dataset)
+    spark.tables[table] = [*rows, rows[0]]
+    with pytest.raises(ValueError, match="more than one row for an RDF quad"):
+        load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert spark.tables[table] == [*rows, rows[0]]
+
+
+def test_databricks_first_load_refuses_preview_or_unqualified_target(package, spark):
+    with pytest.raises(ValueError, match="fully qualified"):
+        load_databricks_first.load_first(spark, *package, "rdf_quads")
+    with pytest.raises(ValueError, match="marked preview index"):
+        load_databricks_first.load_first(spark, *package, "example.reference.rdf_quads")
+    assert not spark.statements
+
+
+def test_databricks_first_load_refuses_to_promote_a_different_staging_dataset(reviewed_package, spark):
+    table = "example_catalog.reference_store.rdf_quads"
+
+    def lose_quad(dataset):
+        dataset.discard(next(iter(dataset)))
+
+    spark.fault = lose_quad
+    passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert not passed and not report["published"]
+    assert not report["staging"]["hashes_equal"]
+    assert not spark.tables
+    assert not any(statement.startswith(f"CREATE TABLE {table} USING DELTA")
+                   for statement in spark.statements)
