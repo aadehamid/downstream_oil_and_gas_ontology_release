@@ -44,6 +44,18 @@ Compare the root handout and update guide at the frozen predecessor with the wor
 | Load, replace and reset store content | [Local preview rehearsals](../../HANDOUT.md#rehearse-a-store-load) and [check a dedicated Fuseki dataset](../../projection/README.md#check-a-dedicated-local-dataset) | Write and rehearse target-environment replacement, reset, sync and recovery. Keep the first Databricks load with the release owner. |
 | Replace a reference bundle or upgrade from 1.2 | [Compare and verify two 1.0 bundles](../../HOW-TO-UPDATE.md#check-a-replacement-bundle) and [carry local intake settings forward](../../HOW-TO-UPDATE.md#carry-local-settings-forward-from-12) | Verify the remaining tool configuration and deployment edits. Rehearse the full transition with the issued bundle. |
 
+### Store procedures in the predecessor
+
+The projection README, the driver guide in `projection/skill-run/` and the Windows sandbox runbook are still open in the file inventory. The procedures below trace their operator tasks to working steps and remaining gaps. The runbook used one client's settings. Keep environment names and credentials with the deployment.
+
+| Predecessor procedure | Current procedure and remaining verification |
+| --- | --- |
+| Select package graphs and configure the driver | Use the [package-based run plan](../../projection/README.md#inspect-the-package-based-run-plan) and the [indexed file-only build](../../projection/README.md#build-the-projection-from-the-verified-package-selection). The saved walks and store settings still need migration. |
+| Record projection and load evidence | [Stage the JSON design](../../projection/README.md#export-the-neo4j-graph-specification) and [retain the offline inference receipt](../../projection/README.md#retain-the-indexed-inference-outputs-with-the-release). Keep the live rehearsal reports with the run. The combined store status report still needs a successor. |
+| Load a local Neo4j, copy to Enterprise, check and reset | [Rehearse with two disposable servers](../../projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases). This covers an empty target, the copy, hash checks and reset. Replacing a previous release on the target and recovering from an interrupted run still need verification. |
+| Load, verify and replace the Fuseki graphs | [Use a disposable dataset](../../projection/README.md#rehearse-the-release-in-fuseki) for the first load, repeat, query and reset. [Use the dedicated-dataset procedure](../../projection/README.md#replace-a-release-in-the-dedicated-fuseki-dataset) to rehearse replacement from a known earlier release. |
+| Stage a bundle in Databricks, run the notebook and read the status | [Rehearse the row encoding offline](../../projection/README.md#rehearse-databricks-row-encoding-offline). Workspace setup, staging, promotion, readback and recovery still need an operator procedure. The first load belongs to the owner. |
+
 ## Predecessor competency questions
 
 The [roster check](verify_predecessor_questions.py) reads the original expected-answer roster from the protected commit. It verifies dispositions for all 83 query files. Seventy-six file dispositions link to registered package queries and their saved answers. Three point to module or validation checks. Four are excluded under the decisions in the file ledger and still require final owner approval of the exclusion list. Question 17 had no query in the predecessor and retains its recorded reason for waiting in this report. These counts describe predecessor files. Several old files can point to one current query.

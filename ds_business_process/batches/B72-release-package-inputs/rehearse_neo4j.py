@@ -172,9 +172,10 @@ def check_empty_store(driver, role):
     if role == "target" and procedures:
         raise ValueError("The target Neo4j database must run without n10s and APOC.")
     components = driver.execute_query(
-        "CALL dbms.components() YIELD versions, edition RETURN versions, edition", database_="neo4j",
+        "CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition", database_="neo4j",
     ).records
-    if len(components) != 1 or components[0]["edition"] != "community" or components[0]["versions"] != [SERVER_VERSION]:
+    kernel = [component for component in components if component["name"] == "Neo4j Kernel"]
+    if len(kernel) != 1 or kernel[0]["edition"] != "community" or kernel[0]["versions"] != [SERVER_VERSION]:
         raise ValueError(f"The {role} server must run Neo4j Community {SERVER_VERSION}.")
     if role == "source":
         version = driver.execute_query("RETURN apoc.version() AS version", database_="neo4j").records

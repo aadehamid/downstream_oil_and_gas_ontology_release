@@ -184,7 +184,10 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
                 records = [{"id": "source-id" if self.source or target_state == "alias" else "target-id", "name": "neo4j"}]
             elif query.startswith("CALL dbms.components"):
                 version = "4.4" if not self.source and target_state == "old-server" else rehearsal.SERVER_VERSION
-                records = [{"versions": [version], "edition": "community"}]
+                records = [
+                    {"name": "Cypher", "versions": ["5", "25"], "edition": ""},
+                    {"name": "Neo4j Kernel", "versions": [version], "edition": "community"},
+                ]
             elif query.startswith("RETURN apoc.version"):
                 records = [{"version": rehearsal.SERVER_VERSION}]
             elif query.startswith("SHOW CONSTRAINTS"):
