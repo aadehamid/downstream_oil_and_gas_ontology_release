@@ -22,6 +22,8 @@ For the two assembled value-stream exports, the audit checks the exact JSON agai
 
 For each verified viewer, the scan reconstructs the embedded RDF statements and applies the same rules as it applies to a Turtle graph. A display label may carry the title of a cited publication or the final segment of its URL. The scan also checks the page, its other display text and its metadata.
 
+The RDF scan reads Turtle and N-Triples comments and namespace declarations as well as statements. For JSON-LD it checks local context declarations, named graph identifiers and the statements in each graph. It still verifies RDF syntax when it finds a credential pattern.
+
 ## Pending predecessor files
 
 The [identity and taxonomy checks](../B78-core-structure-regression/README.md#historical-builders-and-file-dispositions) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The ledger records eight proposed supersessions for the snapshots, reports, builders and two frozen taxonomy copies. The original files remain available at the protected predecessor. The exact exclusions await owner approval.

@@ -117,6 +117,38 @@ def test_text_scan_applies_rdf_citation_and_example_rules():
         scan("concepts.jsonld", b'{"@context":"https://example.org/external"}')
 
 
+def test_rdf_scan_checks_turtle_comments_and_unused_namespaces():
+    scan = builder.migrated_text_scan()
+    turtle = b'''@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unused: <https://example.org/XPIMS/> . # XPIMS
+<urn:example:term> skos:example """A documented illustration.
+# Marathon
+""" .
+'''
+    assert scan("ontology.ttl", turtle)["company_terms"] == 2
+
+
+def test_rdf_scan_checks_jsonld_context_names_and_named_graph_content():
+    scan = builder.migrated_text_scan()
+    document = {
+        "@context": {"unused": "https://example.org/XPIMS/"},
+        "@id": "https://example.org/XPIMS/graph",
+        "@graph": [{"@id": "urn:example:term", "http://www.w3.org/2004/02/skos/core#prefLabel": "XPIMS"}],
+    }
+    assert scan("ontology.jsonld", json.dumps(document).encode())["company_terms"] == 3
+
+
+def test_credential_finding_does_not_skip_rdf_validation():
+    scan = builder.migrated_text_scan()
+    sample = b"# -----BEGIN PRIVATE KEY-----\n"
+    with pytest.raises(ValueError, match="could not parse local RDF"):
+        scan("ontology.ttl", sample + b"not a Turtle statement")
+    graph = b'<urn:s> <http://www.w3.org/2004/02/skos/core#example> "Marathon" .'
+    assert scan("ontology.ttl", sample + graph) == {
+        "company_terms": 0, "env_names": 0, "old_ns_iris": 0, "credential_like": 1,
+    }
+
+
 def test_verified_value_stream_citations_keep_the_rdf_company_name_exception(tmp_path):
     export = "process-authority/value_stream_order_to_cash.json"
     predecessor = "business_architecture/business_process/value_stream_order_to_cash.json"

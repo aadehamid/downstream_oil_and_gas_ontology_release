@@ -50,6 +50,13 @@ VALUE_STREAM_CITATIONS = {
     ("stages", None, "processes", None, "sources", None),
 }
 VIEWER_DATA = '<script id="ontology-data" type="application/json">'
+TURTLE_LEXEMES = re.compile(
+    r'"""(?:\\[\s\S]|(?!""")[^\\])*"""'
+    r"|'''(?:\\[\s\S]|(?!''')[^\\])*'''"
+    r'|"(?:\\[\s\S]|[^"\\\r\n])*"'
+    r"|'(?:\\[\s\S]|[^'\\\r\n])*'"
+    r"|<[^<>\r\n]*>|\\[^\r\n]|(?P<comment>#[^\r\n]*)"
+)
 
 
 def local_jsonld_contexts(value):
@@ -67,6 +74,17 @@ def local_jsonld_contexts(value):
         return False
     return all(local_jsonld_contexts(item) for item in value.values())
 
+
+def jsonld_contexts(value):
+    if isinstance(value, dict):
+        if "@context" in value:
+            yield value["@context"]
+        for key, child in value.items():
+            if key != "@context":
+                yield from jsonld_contexts(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from jsonld_contexts(child)
 
 def workbook_text(data):
     """Read workbook content and relationships without extracting ZIP members."""
@@ -213,11 +231,27 @@ class MigratedTextScan:
         return company_names
 
     def _rdf_company_count(self, text, rdf_format):
-        if rdf_format == "json-ld" and not local_jsonld_contexts(json.loads(text)):
-            raise ValueError("JSON-LD must use local contexts")
-        graph = self.rules.rdflib.Graph()
+        rdf = self.rules.rdflib
+        if rdf_format == "json-ld":
+            document = json.loads(text)
+            if not local_jsonld_contexts(document):
+                raise ValueError("JSON-LD must use local contexts")
+            dataset = rdf.Dataset()
+            dataset.parse(data=text, format=rdf_format, publicID="urn:dsbp:migrated-text:")
+            count = sum(self._company_count(json.dumps(context, ensure_ascii=False))
+                        for context in jsonld_contexts(document))
+            for graph in dataset.graphs():
+                if graph.identifier != dataset.default_graph.identifier and isinstance(graph.identifier, rdf.URIRef):
+                    count += self._company_count(str(graph.identifier))
+                count += len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
+            return count
+        graph = rdf.Graph()
         graph.parse(data=text, format=rdf_format, publicID="urn:dsbp:migrated-text:")
-        return len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
+        count = len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
+        count += sum(self._company_count(f"{prefix} {namespace}") for prefix, namespace in graph.namespaces())
+        count += sum(self._company_count(match["comment"])
+                     for match in TURTLE_LEXEMES.finditer(text) if match["comment"])
+        return count
 
     def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False):
         suffix = PurePosixPath(name).suffix.lower()
@@ -250,7 +284,7 @@ class MigratedTextScan:
             companies = self._value_stream_company_count(text)
         elif verified_viewer:
             companies = self._viewer_company_count(text)
-        elif rdf_format and not credential_locations:
+        elif rdf_format:
             try:
                 companies = self._rdf_company_count(text, rdf_format)
             except Exception:
