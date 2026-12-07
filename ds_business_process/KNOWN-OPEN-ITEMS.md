@@ -47,7 +47,7 @@ Use the coverage and decision registers for thin areas, dependencies and owner d
 
 ## Trace to the predecessor operator guide
 
-The pinned predecessor retains the original open-items guide, including its platform-specific evidence and deployment instructions. Use the current checks below for the corresponding 1.0 work. This trace records the guidance migration. Each task closes when its own evidence or decision is recorded. [Predecessor guide at the pinned commit](https://github.com/aadehamid/downstream_oil_and_gas_ontology_release/blob/ddf6b68b614c8ae5cdaeb935fe435562bf2678d0/KNOWN-OPEN-ITEMS.md)
+Commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` retains the predecessor's root `KNOWN-OPEN-ITEMS.md`, including its platform-specific evidence and deployment instructions. Use the current checks below for the corresponding 1.0 work. This trace records the guidance migration. Each task closes when its own evidence or decision is recorded. [Migration baseline](GOAL.md)
 
 | Predecessor section | Current reference |
 | --- | --- |
