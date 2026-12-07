@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 
+from rdflib.exceptions import UniquenessError
+
 HERE = Path(__file__).resolve().parent
 if __package__ != "ds_business_process.intake":
     sys.path.insert(0, str(HERE.parents[1]))
@@ -61,11 +63,21 @@ def selected_inputs(data, digests):
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
                   capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None):
+                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None, linked_options=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     cat, data, digests = verified_pack(source, index, pack, preview=preview, deployment=deployment, settings=settings)
     verifier = build_picklists.package_index()
-    intake = answers.read(file, cat, data["lists"], form)
+    prerequisite_proof = None
+    if linked_options is not None:
+        from ds_business_process.intake import linked_kpi
+
+        if authoring is None or form not in (None, "kpi-intake"):
+            raise ValueError("Linked prerequisites apply to a new KPI measure plan.")
+        original, intake, prerequisite_proof = linked_kpi.review(
+            file, linked_options, source, pack, settings, cat, data, digests, require_evidence=True,
+        )
+    else:
+        original = intake = answers.read(file, cat, data["lists"], form)
     if plan and intake.form != "term-change":
         raise ValueError("A measure term change plan requires a term-change form.")
     if authoring is not None and intake.form != "kpi-intake":
@@ -84,7 +96,9 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     selection = selected_inputs(data, digests)
     if bind_deployment:
         selection["deploymentSha256"] = data["deploymentSha256"]
-    document = {"format": 1, "selection": selection, "request": intake.as_dict()}
+    document = {"format": 1, "selection": selection, "request": original.as_dict()}
+    if prerequisite_proof is not None:
+        document["prerequisites"] = prerequisite_proof
     if plan:
         from ds_business_process.intake import term_change
 
@@ -133,9 +147,11 @@ def record_file(args, destination, document, *, verify, description):
     """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
     operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence,
-                       args.reference_table_evidence, args.draft_check, args.draft_review)
+                       args.reference_table_evidence, args.draft_check, args.draft_review, args.prior_index,
+                       args.prior_settings, args.domain_activation_form, *(args.core_prerequisite or ()))
     protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
     roots = [args.source, args.pack, HERE.parents[1]]
+    roots.extend(path for path in (args.prior_source, args.prior_pack) if path is not None)
     if args.draft_folder is not None:
         roots.append(args.draft_folder)
     for root in roots:
@@ -160,7 +176,7 @@ def record_file(args, destination, document, *, verify, description):
                     from ds_business_process.intake import source_patch
 
                 patch = args.stage_source_patch
-                for root in (args.source, args.pack, HERE.parents[1]):
+                for root in roots:
                     verifier.protect_output_paths([patch], [*protected, destination, args.approval], root)
                 if patch.exists():
                     raise ValueError("The source patch already exists. Choose a new file.")
@@ -295,6 +311,8 @@ def save_report(args, content):
 
 
 def main(argv=None, *, prog=None):
+    from ds_business_process.intake import linked_kpi
+
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -351,6 +369,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
+    linked_kpi.add_prerequisite_arguments(parser)
     args = parser.parse_args(argv)
     deployment_output = args.stage_reference_item or args.stage_process_responsibility
     if deployment_output is not None and (args.deployment is None or args.item_namespace is None):
@@ -363,6 +382,11 @@ def main(argv=None, *, prog=None):
     new_plan = args.propose_new_measure or args.verify_new_measure
     if (new_plan is None) != (args.authoring is None):
         parser.error("--authoring and a new measure plan option must be used together")
+    prior_pack_args = (args.prior_source, args.prior_index, args.prior_pack)
+    linked = any((*prior_pack_args, args.prior_settings, args.prior_preview,
+                  args.domain_activation_form, args.core_prerequisite))
+    if linked and (new_plan is None or not all(prior_pack_args)):
+        parser.error("Linked prerequisites require a new measure plan and --prior-source, --prior-index and --prior-pack")
     core_plan = args.propose_core_process_map or args.verify_core_process_map
     vocabulary_plan = args.propose_new_vocabulary or args.verify_new_vocabulary
     table_plan = args.propose_reference_table or args.verify_reference_table
@@ -426,7 +450,8 @@ def main(argv=None, *, prog=None):
                                         vocabulary_evidence=args.vocabulary_evidence,
                                         reference_table_plan=table_plan is not None,
                                         reference_table_evidence=args.reference_table_evidence,
-                                        draft_inputs=draft_inputs if draft_plan is not None else None)
+                                        draft_inputs=draft_inputs if draft_plan is not None else None,
+                                        linked_options=args if linked else None)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
         elif table_plan is not None:
@@ -486,7 +511,7 @@ def main(argv=None, *, prog=None):
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")
         sys.stdout.flush()
-    except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
+    except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError, UniquenessError) as exc:
         parser.exit(2, f"{exc}\n")
     return 0 if report.complete else 1
 

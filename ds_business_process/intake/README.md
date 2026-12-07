@@ -306,6 +306,14 @@ the approved additions. The record lists the linked choices and hashes
 of the proposal, approval and both Core graphs. Use both evidence options
 for a KPI that depends on both kinds of change.
 
+Use those same pack and evidence options with `check --authoring "$authoring"`
+and either `--propose-new-measure "$plan"` or `--verify-new-measure "$plan"`.
+Pass the original signed KPI form each time. The plan records its answers
+and file hash. The proposal uses the verified choices to build the measure.
+Verification and source patch staging repeat the prerequisite checks and
+compare the entire plan before accepting the measure approval. Keep the
+original forms, packs and approval records so reviewers can repeat the check.
+
 ## Stage a domain activation
 
 Copy the intake settings to the operator directory and build the pack with

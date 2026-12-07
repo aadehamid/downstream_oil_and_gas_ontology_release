@@ -61,6 +61,11 @@ def resolve(before_cat, before, after_cat, after, intake):
         ):
             domain_id = prior_id
         if prior_id != MISSING and domain_id is None:
+            current_choices = rules.resolver(after_cat, after["lists"], question)
+            current_id, _ = current_choices.get(original, (original, False))
+            if (current_id in active_options(after_cat, after, question, updated)
+                    and prior_id not in active_options(before_cat, before, old_question)):
+                raise ValueError(f"Question {key} names a choice that was not available on the original form.")
             continue
         old = active_options(before_cat, before, old_question)
         offered = active_options(after_cat, after, question, updated)
@@ -114,55 +119,77 @@ def prove_domain_activation(file, raw, cat, data, links, before, after):
     return {"domain": activated[0], "formSha256": sha256(raw).hexdigest()}
 
 
-def main(argv=None, *, prog=None):
-    parser = ArgumentParser(prog=prog, description=__doc__)
-    parser.add_argument("file", type=Path, help="Original KPI intake form in JSON or Excel.")
+def add_prerequisite_arguments(parser, *, required=False):
+    for label in ("source", "index", "pack"):
+        parser.add_argument(f"--prior-{label}", required=required, type=Path)
+    parser.add_argument("--prior-settings", type=Path)
+    parser.add_argument("--prior-preview", action="store_true")
     parser.add_argument("--domain-activation-form", type=Path, help="Verify a signed domain activation in JSON or Excel.")
     parser.add_argument("--core-prerequisite", nargs=2, type=Path, metavar=("PLAN", "APPROVAL"),
                         help="Verify the applied Core addition against its saved plan and approval record.")
-    for prefix in ("prior-", ""):
-        for label in ("source", "index", "pack"):
-            parser.add_argument(f"--{prefix}{label}", required=True, type=Path)
-        parser.add_argument(f"--{prefix}settings", type=Path)
-        parser.add_argument(f"--{prefix}preview", action="store_true")
+
+
+def review(file, options, current_source, current_pack, current_settings, cat, data, digests, *, require_evidence=False):
+    """Return the untouched form, resolved answers and proof bound to both packs."""
+    old_cat, old_data, old_digests = check_answers.verified_pack(
+        options.prior_source, options.prior_index, options.prior_pack, preview=options.prior_preview,
+        settings=options.prior_settings,
+    )
+    verifier = build_picklists.package_index()
+    raw = verifier.read_operator_file(file)
+    original = read_intake(file, raw, old_cat, old_data)
+    effective, links = resolve(old_cat, old_data, cat, data, original)
+    proof = {
+        "formSha256": sha256(raw).hexdigest(),
+        "priorSelection": check_answers.selected_inputs(old_data, old_digests),
+        "links": links,
+    }
+    if require_evidence:
+        if any(link["question"] == "1.5" for link in links) and options.domain_activation_form is None:
+            raise ValueError("A linked measure plan requires the signed domain activation form.")
+        if any(link["question"] != "1.5" for link in links) and options.core_prerequisite is None:
+            raise ValueError("A linked measure plan requires the approved Core prerequisite plan and approval.")
+    if options.domain_activation_form is not None:
+        before = render_pack.read_settings(options.prior_source, options.prior_pack, options.prior_settings)
+        after = render_pack.read_settings(current_source, current_pack, current_settings)
+        if (sha256(before).hexdigest() != old_digests["settingsSha256"]
+                or sha256(after).hexdigest() != digests["settingsSha256"]):
+            raise ValueError("The operator settings changed after intake pack verification.")
+        form = options.domain_activation_form
+        proof["domainActivation"] = prove_domain_activation(
+            form, verifier.read_operator_file(form), old_cat, old_data, links, before, after,
+        )
+    if options.core_prerequisite is not None:
+        plan, approval_record = (verifier.read_operator_file(path) for path in options.core_prerequisite)
+        proof["corePrerequisite"] = linked_core.prove(
+            options.prior_source, old_cat, old_data, old_digests, current_source, data, plan, approval_record, links,
+        )
+    return original, effective, proof
+
+
+def main(argv=None, *, prog=None):
+    parser = ArgumentParser(prog=prog, description=__doc__)
+    parser.add_argument("file", type=Path, help="Original KPI intake form in JSON or Excel.")
+    add_prerequisite_arguments(parser, required=True)
+    for label in ("source", "index", "pack"):
+        parser.add_argument(f"--{label}", required=True, type=Path)
+    parser.add_argument("--settings", type=Path)
+    parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
     try:
-        old_cat, old_data, old_digests = check_answers.verified_pack(
-            args.prior_source, args.prior_index, args.prior_pack, preview=args.prior_preview, settings=args.prior_settings,
-        )
         cat, data, digests = check_answers.verified_pack(
             args.source, args.index, args.pack, preview=args.preview, settings=args.settings,
         )
-        verifier = build_picklists.package_index()
-        raw = verifier.read_operator_file(args.file)
-        intake = read_intake(args.file, raw, old_cat, old_data)
-        effective, links = resolve(old_cat, old_data, cat, data, intake)
+        _, effective, proof = review(args.file, args, args.source, args.pack, args.settings, cat, data, digests)
         report = checker.check(cat, data, effective)
         receipt = {
             "format": 1,
             "kind": "kpi-link-review",
-            "formSha256": sha256(raw).hexdigest(),
-            "priorSelection": check_answers.selected_inputs(old_data, old_digests),
+            **proof,
             "selection": check_answers.selected_inputs(data, digests),
-            "links": links,
             "complete": report.complete,
             "blocking": report.blocking,
         }
-        if args.domain_activation_form is not None:
-            before = render_pack.read_settings(args.prior_source, args.prior_pack, args.prior_settings)
-            after = render_pack.read_settings(args.source, args.pack, args.settings)
-            if (sha256(before).hexdigest() != old_digests["settingsSha256"]
-                    or sha256(after).hexdigest() != digests["settingsSha256"]):
-                raise ValueError("The operator settings changed after intake pack verification.")
-            file = args.domain_activation_form
-            receipt["domainActivation"] = prove_domain_activation(
-                file, verifier.read_operator_file(file), old_cat, old_data, links, before, after,
-            )
-        if args.core_prerequisite is not None:
-            plan, approval_record = (verifier.read_operator_file(file) for file in args.core_prerequisite)
-            receipt["corePrerequisite"] = linked_core.prove(
-                args.prior_source, old_cat, old_data, old_digests, args.source, data, plan, approval_record, links,
-            )
         print(json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
     except (OSError, ValueError, answers.AnswersError, UniquenessError) as error:
         parser.exit(2, f"{error}\n")

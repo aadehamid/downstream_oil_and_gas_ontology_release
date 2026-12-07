@@ -97,6 +97,7 @@ def test_saved_missing_labels_are_resolved_as_the_same_special_choice(proposal_i
     ("inactive-domain", "Question 1.5.*found 0"),
     ("still-inactive", "Question 1.5.*found 0"),
     ("id-as-name", "Question 1.2.*found 0"),
+    ("direct-new-choice", "Question 1.2.*not available on the original form"),
 ])
 def test_unavailable_or_ambiguous_links_are_refused(proposal_inputs, scenario, message):
     _, _, after_cat, after, intake = proposal_inputs
@@ -117,6 +118,8 @@ def test_unavailable_or_ambiguous_links_are_refused(proposal_inputs, scenario, m
         )
     elif scenario == "id-as-name":
         intake.answers["1.2.detail"] = "process-new"
+    elif scenario == "direct-new-choice":
+        intake.answers["1.2"] = "process-new"
     with pytest.raises(ValueError, match=message):
         linked_kpi.resolve(*proposal_inputs)
 
@@ -150,14 +153,70 @@ def test_link_review_binds_both_verified_packs_and_the_original_answers(proposal
     ]) == 1
     receipt = json.loads(capsys.readouterr().out)
     assert observed == [
-        ("prior", "before.json", "prior-pack", False, None),
         ("after", "after.json", "after-pack", True, None),
+        ("prior", "before.json", "prior-pack", False, None),
     ]
     assert receipt["formSha256"] == sha256(raw).hexdigest()
     assert receipt["priorSelection"]["commit"] == "a" * 40
     assert receipt["selection"]["commit"] == "c" * 40
     assert receipt["complete"] is False
     assert receipt["links"][2]["selected"] == "blend-step"
+    assert form.read_bytes() == raw
+
+
+def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answers(
+    proposal_inputs, tmp_path, monkeypatch, capsys,
+):
+    from ds_business_process.intake import new_measure
+
+    old_cat, old, cat, data, intake = proposal_inputs
+    old.update({"commit": "a" * 40, "packageIndexSha256": "b" * 64})
+    data.update({"commit": "c" * 40, "packageIndexSha256": "d" * 64})
+    monkeypatch.setattr(linked_kpi.checker, "check", lambda *_: checker.Report())
+    settings = b"synthetic settings"
+    digests = {"settingsSha256": sha256(settings).hexdigest()}
+    monkeypatch.setattr(linked_kpi.check_answers, "verified_pack", lambda source, *args, **kwargs:
+                        (old_cat, old, digests) if source.name == "prior" else (cat, data, digests))
+    monkeypatch.setattr(linked_kpi.render_pack, "read_settings", lambda *_: settings)
+    monkeypatch.setattr(linked_kpi, "prove_domain_activation", lambda form, raw, *args:
+                        {"domain": "distribution", "formSha256": sha256(raw).hexdigest()})
+    monkeypatch.setattr(linked_kpi.linked_core, "prove", lambda *args:
+                        {"approvalSha256": sha256(args[-2]).hexdigest()})
+
+    def build(source, catalogue, selection, resolved, raw):
+        assert resolved.answers["1.3"] == "blend-step"
+        assert "1.3.detail" not in resolved.answers
+        return {"kind": "new-measure", "name": resolved.answers["2.1"]}
+
+    monkeypatch.setattr(new_measure, "build", build)
+    form, authoring, activation, core, approval, plan = (
+        tmp_path / name for name in ("form.json", "authoring.json", "activation.json", "core.json", "approval.json", "plan.json")
+    )
+    raw = answers.dumps(intake).encode()
+    form.write_bytes(raw)
+    for evidence in (authoring, activation, core, approval):
+        evidence.write_bytes(b"test input")
+    base = ["check", str(form), "--source", "after", "--index", "after.json", "--pack", "after-pack",
+            "--prior-source", "prior", "--prior-index", "before.json", "--prior-pack", "prior-pack",
+            "--authoring", str(authoring), "--domain-activation-form", str(activation)]
+    with pytest.raises(SystemExit) as missing:
+        intake_main([*base, "--propose-new-measure", str(plan)])
+    assert missing.value.code == 2 and not plan.exists()
+    assert "approved Core prerequisite" in capsys.readouterr().err
+
+    base.extend(["--core-prerequisite", str(core), str(approval)])
+    assert intake_main([*base, "--propose-new-measure", str(plan)]) == 0
+    document = json.loads(plan.read_bytes())
+    assert document["request"] == intake.as_dict()
+    assert document["prerequisites"]["formSha256"] == sha256(raw).hexdigest()
+    assert document["prerequisites"]["corePrerequisite"]["approvalSha256"] == sha256(approval.read_bytes()).hexdigest()
+    assert intake_main([*base, "--verify-new-measure", str(plan)]) == 0
+
+    approval.write_bytes(b"changed evidence")
+    with pytest.raises(SystemExit) as mismatch:
+        intake_main([*base, "--verify-new-measure", str(plan)])
+    assert mismatch.value.code == 2
+    assert "differs from the saved" in capsys.readouterr().err
     assert form.read_bytes() == raw
 
 

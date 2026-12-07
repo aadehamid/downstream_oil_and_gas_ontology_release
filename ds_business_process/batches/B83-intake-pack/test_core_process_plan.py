@@ -128,7 +128,7 @@ def test_keep_roles_without_optional_purposes():
     ]
 
 
-@pytest.mark.parametrize("problem", ["none", "selection", "scope", "graph", "choice", "duplicate"])
+@pytest.mark.parametrize("problem", ["none", "selection", "scope", "graph", "choice", "duplicate", "duplicate-approved"])
 def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, monkeypatch, problem):
     from ds_business_process.intake import core_process_source as core
 
@@ -177,8 +177,8 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
         "signatures": {role: {**signature, "words": "Approved for rehearsal."} for role, signature in signatures.items()},
     }).encode()
     links = [{"question": "1.3", "selected": str(parent if problem == "choice" else process)}]
-    if problem == "duplicate":
-        links.insert(0, {"question": "1.3", "selected": str(parent)})
+    if problem in {"duplicate", "duplicate-approved"}:
+        links.insert(0, {"question": "1.3", "selected": str(parent if problem == "duplicate" else process)})
     arguments = ("before", cat, before, {}, "after", after, plan, approval, links)
     if problem == "none":
         proof = linked_core.prove(*arguments)
@@ -188,6 +188,6 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
     else:
         error = {"selection": "verified prior selection", "scope": "rehearsal scope",
                  "graph": "differs from the approved addition", "choice": "must introduce each linked",
-                 "duplicate": "must introduce each linked"}[problem]
+                 "duplicate": "must introduce each linked", "duplicate-approved": "must introduce each linked"}[problem]
         with pytest.raises(ValueError, match=error):
             linked_core.prove(*arguments)
