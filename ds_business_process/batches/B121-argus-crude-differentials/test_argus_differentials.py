@@ -76,7 +76,22 @@ def test_replay_rejects_incorrect_quotation_details(profile, predicate, value):
 def test_replay_refuses_to_use_the_assessment_as_its_own_marker():
     graph = Graph().parse(MARKET / "market-data.ttl")
     graph.set((PATOKA_PROFILE, DS.differentialMarker, PATOKA))
-    assert any("1 missing, 0 not expected" in problem for problem in replay(graph))
+    assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
+
+
+@pytest.mark.parametrize("variant", ("foreign source", "bare profile", "missing location"))
+def test_argus_query_detects_an_extra_profile_even_when_its_fields_differ(variant):
+    graph = Graph().parse(MARKET / "market-data.ttl")
+    profile = URIRef("https://example.org/extra-argus-profile")
+    if variant != "bare profile":
+        for predicate, value in list(graph.predicate_objects(PATOKA_PROFILE)):
+            graph.add((profile, predicate, value))
+    graph.set((profile, DS.profilePriceDefinition, PATOKA))
+    if variant == "foreign source":
+        graph.set((profile, DCTERMS.source, URIRef("https://example.org/unrelated-methodology")))
+    elif variant == "missing location":
+        graph.remove((profile, DS.quotationLocation, None))
+    assert any("0 missing, 1 not expected" in problem for problem in replay(graph))
 
 
 @pytest.mark.parametrize(("profile", "wrong_marker", "expected_defect"), [

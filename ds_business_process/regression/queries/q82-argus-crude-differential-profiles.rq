@@ -2,20 +2,23 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 
-SELECT ?price ?profile ?marker ?commodity ?specification ?location ?terms ?currency ?methodologyVersion WHERE {
-  ?price a dsbp:CrudeDifferential ; dcterms:source ?source .
-  ?profile a dsbp:MarketQuotationProfile ;
-    dsbp:profilePriceDefinition ?price ;
-    dsbp:differentialMarker ?marker ;
-    dsbp:quotedCommodity ?commodity ;
-    dsbp:quotedSpecification ?specification ;
-    dsbp:quotationLocation ?location ;
-    dsbp:quotationDeliveryTerms ?terms ;
-    dsbp:quotationCurrency ?currency ;
-    dcterms:source ?source ;
-    dsbp:profileMethodologyVersion ?methodologyVersion .
-  ?marker dcterms:source ?source .
-  FILTER(?marker != ?price)
-  FILTER(?source = <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>)
+SELECT ?price ?profile ?marker ?commodity ?specification ?location ?terms ?currency ?methodologyVersion
+       ?profileSource ?markerCitesMethod ?currencyNotApplicable WHERE {
+  VALUES ?method { <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> }
+  ?price a dsbp:CrudeDifferential ; dcterms:source ?method .
+  OPTIONAL {
+    ?profile dsbp:profilePriceDefinition ?price .
+    OPTIONAL { ?profile dsbp:differentialMarker ?marker }
+    OPTIONAL { ?profile dsbp:quotedCommodity ?commodity }
+    OPTIONAL { ?profile dsbp:quotedSpecification ?specification }
+    OPTIONAL { ?profile dsbp:quotationLocation ?location }
+    OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?terms }
+    OPTIONAL { ?profile dsbp:quotationCurrency ?currency }
+    OPTIONAL { ?profile dsbp:currencyNotApplicable ?currencyNotApplicable }
+    OPTIONAL { ?profile dcterms:source ?profileSource }
+    OPTIONAL { ?profile dsbp:profileMethodologyVersion ?methodologyVersion }
+  }
+  BIND(IF(BOUND(?marker), ?marker != ?price && EXISTS { ?marker dcterms:source ?method }, false)
+       AS ?markerCitesMethod)
 }
 ORDER BY ?price ?profile

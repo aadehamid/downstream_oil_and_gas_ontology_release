@@ -102,6 +102,24 @@ def test_chicago_query_excludes_another_delivery_region(graph):
     assert replay(graph) == []
 
 
+@pytest.mark.parametrize("variant", ("foreign source", "bare profile", "different location", "no currency"))
+def test_chicago_query_detects_an_extra_profile_even_when_its_fields_differ(graph, variant):
+    original = DS["quotation-profile/platts-chicago-b99-2026"]
+    profile = URIRef("https://example.org/extra-chicago-profile")
+    if variant != "bare profile":
+        for predicate, value in list(graph.predicate_objects(original)):
+            graph.add((profile, predicate, value))
+    graph.set((profile, DS.profilePriceDefinition, DS["price/platts-chicago-b99"]))
+    if variant == "foreign source":
+        graph.set((profile, DCTERMS.source, URIRef("https://example.org/unrelated-methodology")))
+    elif variant == "different location":
+        graph.set((profile, DS.quotationLocation, DS["region/usgc"]))
+    elif variant == "no currency":
+        graph.remove((profile, DS.quotationCurrency, None))
+        graph.add((profile, DS.currencyNotApplicable, Literal(True)))
+    assert any("0 missing, 1 not expected" in problem for problem in replay(graph))
+
+
 def test_one_profile_cannot_carry_two_publisher_assessment_codes(graph):
     profile = DS["quotation-profile/platts-chicago-b99-2026"]
     graph.add((profile, DCTERMS.identifier, Literal("BIODD00")))
