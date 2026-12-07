@@ -63,6 +63,20 @@ def test_new_choices_follow_each_list_and_the_resolved_process(proposal_inputs):
     assert original.answers["1.2.detail"] == "PLAN  CUSTOMER'S BLEND"
 
 
+def test_free_text_matches_labels_and_inactive_domain_labels_retain_their_id(proposal_inputs):
+    _, _, _, after, intake = proposal_inputs
+    after["lists"]["business-areas"].append({"id": "another-area", "label": "Distribution"})
+    intake.answers["1.1.detail"] = "Distribution"
+    intake.answers["1.5"] = "Distribution (not active)"
+
+    effective, links = linked_kpi.resolve(*proposal_inputs)
+
+    assert effective.answers["1.1"] == "another-area"
+    assert effective.answers["1.5"] == "distribution"
+    assert links[-1]["original"] == "Distribution (not active)"
+    assert links[-1]["selected"] == "distribution"
+
+
 @pytest.mark.parametrize("scenario, message", [
     ("another-step", "Question 1.3.*found 2"),
     ("old-process", "Question 1.2.*found 0"),

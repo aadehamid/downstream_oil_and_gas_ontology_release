@@ -48,21 +48,22 @@ def resolve(before_cat, before, after_cat, after, intake):
         if len(held) != 1:
             raise ValueError(f"Give one answer for question {key}.")
         original = held[0]
-        inactive_domain = key == "1.5" and any(
-            item["id"] == original and item.get("active") is False
-            for item in rules.options(before_cat, before["lists"], old_question)
-        )
-        if original != MISSING and not inactive_domain:
+        domain_id = None
+        if key == "1.5" and original != MISSING:
+            choices = rules.resolver(before_cat, before["lists"], old_question)
+            prior_id, _ = choices.get(original, (original, False))
+            if any(item["id"] == prior_id and item.get("active") is False
+                   for item in rules.options(before_cat, before["lists"], old_question)):
+                domain_id = prior_id
+        if original != MISSING and domain_id is None:
             continue
         old = active_options(before_cat, before, old_question)
         offered = active_options(after_cat, after, question, updated)
         new = {item_id: item for item_id, item in offered.items() if item_id not in old}
         detail = key + ".detail"
-        name = original if inactive_domain else next(iter(rules.values(intake.answers, detail)), "")
-        if name in new:
-            matches = [new[name]]
-        elif inactive_domain:
-            matches = []
+        name = domain_id if domain_id is not None else next(iter(rules.values(intake.answers, detail)), "")
+        if domain_id is not None:
+            matches = [new[domain_id]] if domain_id in new else []
         else:
             folded = normalized_name(name)
             matches = [item for item in new.values() if folded and normalized_name(option_name(item)) == folded]
@@ -70,7 +71,7 @@ def resolve(before_cat, before, after_cat, after, intake):
             raise ValueError(f"Question {key} needs one newly available choice for {name!r}; found {len(matches)}.")
         (item,) = matches
         updated[key] = item["id"]
-        if not inactive_domain:
+        if domain_id is None:
             updated.pop(detail, None)
         links.append({"question": key, "list": question["source"], "original": original,
                       "requested": name, "selected": item["id"]})

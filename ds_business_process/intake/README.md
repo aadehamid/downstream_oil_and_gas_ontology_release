@@ -283,9 +283,11 @@ and `--pack` for the updated selection. Use `--prior-settings` or
 `--settings` for the respective operator settings files. Use
 `--prior-preview` or `--preview` with the respective marked preview.
 
-The command prints a JSON review record with the proposed choice IDs
-and hashes for the original form and both selections. It reports any
-remaining completeness or signature checks. Keep the original form and
+The command matches missing choices by name and keeps an inactive
+domain's original ID when it becomes active. It refuses an ambiguous or
+unsettled link. If all links resolve, it prints a JSON review record with
+the choice IDs, the original form hash and both selection hashes. It
+reports any remaining completeness or signature checks. Keep the original form and
 use the review record to confirm the links with its signers before
 preparing an approved measure proposal.
 
