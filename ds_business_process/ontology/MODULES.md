@@ -28,30 +28,42 @@ Each package includes an ontology graph named for the module, a `shapes.ttl` gra
 
 Use the [ontology skill's onboarding steps](../../skills/ontology/references/new-module.md)
 to review scope, evidence and competency questions. For a vocabulary request,
-use the [reviewed source archive](../intake/README.md#stage-vocabulary-source-files)
-as the starting point. Keep its signed records with the approval record.
+start from the [reviewed source archive](../intake/README.md#stage-vocabulary-source-files)
+or its registration patch. Keep signed records with the approval record.
 
-1. Record the module owner and decision. Record every source in the source
-   register, and check that each definition has a supporting passage.
-2. Put the ontology and shapes in `ds_business_process/ontology/<module>/` as
-   `<module>.ttl` and `<module>-shapes.ttl`. In the working
-   `manifest.json`, record the module key, direct dependencies and SHA-256
-   hashes of the working files. Use the same key in the package registry and
-   the row in this guide. [Package registry](../batches/B72-release-package-inputs/build_index.py)
-3. Add the query and reviewed answers to the competency registry. Where a
-   case tests the whole reference, include the new module and verify the
-   expected answers from the registered graphs. Keep the existing answers for
-   cases whose scope stays the same. [Competency registry](../regression/cases.json)
-4. Build the complete preview from the committed checkout. Verify the
-   packaged graphs, combined SHACL and competency replay. Set the projected
-   package selection from that preview's index, then run the projection
-   preflight. The profile receives its package pins from the index.
+1. Record the module owner and approval in the [decision register](../registers/decision-register.md).
+   Record every public citation in the [source register](../registers/sources.md).
+   Check that each cited passage supports its definition.
+2. Put the files in `ds_business_process/ontology/<module>/` as
+   `<module>.ttl` and `<module>-shapes.ttl`. Set `module`, `requires`
+   and `files` in the working manifest. Key each SHA-256 hash by filename.
+   Use the same key in the package registry and the table in this guide.
+   The assembler writes the pinned `dcterms:requires` links in the package.
+   Keep dependency links by IRI and leave issued packages intact.
+   [Package registry](../batches/B72-release-package-inputs/build_index.py)
+3. Register the query and expected answers. Include the module in cases
+   that test the whole reference. Where the questions depend on external
+   records, use a conforming test graph under the skill's example rule.
+   [Competency registry](../regression/cases.json)
+4. Search for an existing module's name to find other registration points.
+   Check the release builder, check scripts, projection inputs and prefixes,
+   store configuration, regression data and module counts. Check this
+   project's viewer, release catalog and operator guides too. Regenerate
+   the HTML guides after changing their Markdown.
+5. Commit the candidate source and build the complete preview. Run the
+   packaged graph checks, combined SHACL and competency replay. Run the
+   projection preflight with `--preview` and the complete index. The
+   preflight reads the package pins from that index. If the package graphs
+   contain blank nodes, use the derived projection inputs described in the
+   projection guide.
    [Package assembly](../batches/B72-release-package-inputs/README.md) · [Projection preflight](../projection/README.md)
+6. Run `python3 ds_business_process/validation/dsbp_graph.py check` and
+   `scripts/check-dsbp.sh`. Use `scripts/check.sh` if the change reaches
+   outside `ds_business_process/`. Finish the independent review before
+   merging.
 
-Check the other registration surfaces the ontology skill lists, including
-the viewer, release catalog, operator guides and any dependent store
-configuration. Send the change through the normal review and candidate
-checks. The release owner approves the cut and any target-store loads.
+Use a candidate version until the Ontology Owner approves the module's
+first release at `1.0.0`. Target-store loads require the owner's approval.
 
 ## Follow links between modules
 

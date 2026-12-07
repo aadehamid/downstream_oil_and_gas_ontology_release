@@ -785,3 +785,28 @@ def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
     monkeypatch.setattr(vocabulary_source, "model", lambda _: (module, scheme, graph))
     with pytest.raises(ValueError, match="answers differ from the reviewed definitions"):
         archive(document, b"example plan", b"example approval", "TRAINING-1")
+
+
+def test_registration_updates_complete_query_scopes_only():
+    from ds_business_process.intake.vocabulary_registration import register_module, register_questions
+
+    registry = b'MODULES = frozenset({\n    "core", "party",\n})\n'
+    extended = register_module(registry, "example-vocabulary", {"core", "party"})
+    assert extended == b'MODULES = frozenset({\n    "core", "party",\n    "example-vocabulary",\n})\n'
+    with pytest.raises(ValueError, match="differs from the approved selection"):
+        register_module(registry, "example-vocabulary", {"core"})
+
+    raw = b'''{
+  "whole": {"modules": ["core", "party"], "queries": ["whole-question"]},
+  "local": {"modules": ["core"], "queries": ["local-question"]}
+}
+'''
+    updated = register_questions(raw, "example-vocabulary", "example-question", {"core", "party"}, {"party"})
+    cases = json.loads(updated)
+    assert cases["whole"]["modules"] == ["core", "party", "example-vocabulary"]
+    assert cases["local"] == json.loads(raw)["local"]
+    assert cases["example-vocabulary"] == {
+        "modules": ["example-vocabulary", "party"],
+        "queries": ["example-question"],
+        "default_graph_shapes": ["example-vocabulary"],
+    }

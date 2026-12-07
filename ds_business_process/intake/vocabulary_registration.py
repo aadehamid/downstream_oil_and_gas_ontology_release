@@ -1,0 +1,178 @@
+"""Prepare registration changes for the exact reviewed vocabulary and source checkout."""
+
+import ast
+from collections import Counter
+import csv
+from difflib import diff_bytes, unified_diff
+from hashlib import sha256
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from rdflib import Graph
+
+from ds_business_process.intake import build_picklists, core_process_source, source_patch, vocabulary_source
+from ds_business_process.validation.dsbp_checks import answer_rows, evidence, package_bibliography, read_answer
+
+PROJECT = source_patch.PROJECT
+REGISTRY = PROJECT / "batches/B72-release-package-inputs/build_index.py"
+REGRESSION = PROJECT / "regression"
+CITATIONS = "q44-sources"
+
+
+def register_module(raw, key, selected):
+    """Add one key to the checked-in package registry without changing its existing entries."""
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    assignments = [node for node in ast.parse(raw).body if isinstance(node, ast.Assign)
+                   and any(isinstance(target, ast.Name) and target.id == "MODULES" for target in node.targets)]
+    if len(assignments) != 1:
+        raise ValueError("Expected one module registry in the selected checkout.")
+    value = assignments[0].value
+    if (not isinstance(value, ast.Call) or not isinstance(value.func, ast.Name) or value.func.id != "frozenset"
+            or len(value.args) != 1 or not isinstance(value.args[0], ast.Set) or value.keywords):
+        raise ValueError("The module registry no longer has the expected frozenset declaration.")
+    if ast.literal_eval(value.args[0]) != selected or key in selected:
+        raise ValueError("The working module registry differs from the approved selection or already holds the new key.")
+    last = value.args[0].end_lineno - 1
+    if lines[last].strip() != "})":
+        raise ValueError("Expected the module registry to end on its own line.")
+    lines.insert(last, f"    {json.dumps(key)},\n")
+    return "".join(lines).encode("utf-8")
+
+
+def register_questions(raw, key, query, selected, dependencies):
+    cases = json.loads(raw)
+    if key in cases or any(query in case["queries"] for case in cases.values()):
+        raise ValueError("The competency registry already has the proposed module or query.")
+    added_case = {"modules": sorted({key, *dependencies}), "queries": [query], "default_graph_shapes": [key]}
+
+    def update_modules(match):
+        prefix, modules, suffix = match.groups()
+        if set(json.loads("[" + modules + "]")) != selected:
+            return match[0]
+        return prefix + modules.rstrip() + ", " + json.dumps(key) + suffix
+
+    text = re.sub(r'("modules"\s*:\s*\[)([^\]]*?)(\s*\])', update_modules, raw.decode("utf-8"))
+    enclosed = text.rstrip()
+    tail = json.dumps({key: added_case}, indent=2)[2:-2]
+    result = enclosed[:-1].rstrip() + ",\n" + tail + "\n}\n"
+    for case in cases.values():
+        if set(case["modules"]) == selected:
+            case["modules"].append(key)
+    cases[key] = added_case
+    if json.loads(result) != cases:
+        raise ValueError("The competency registration would change a case outside the vocabulary scope.")
+    return result.encode("utf-8")
+
+
+def citation_answers(checkout, combined, terms):
+    path = REGRESSION / f"answers/{CITATIONS}.csv"
+    query = (checkout / REGRESSION / f"queries/{CITATIONS}.rq").read_text(encoding="utf-8")
+    header, before = read_answer(checkout / path)
+    after_header, after = answer_rows(combined, query)
+    added = Counter(after) - Counter(before)
+    if header != after_header or Counter(before) - Counter(after) or {row[0] for row in added} != terms:
+        raise ValueError("Citation replay must retain the existing answers and add only the staged vocabulary definitions.")
+    buffer = StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(sorted(after))
+    return path, buffer.getvalue().encode("utf-8")
+
+
+def registration_changes(checkout, bundle, selected, document, archive_bytes, decision):
+    proposal = document["proposal"]
+    key = proposal["module"]
+    selected_keys = set(selected["modules"])
+    registration = PROJECT / "ontology" / key
+    query = f"{key}-vocabulary"
+    if (checkout / registration).exists():
+        raise ValueError("The new module already has a source directory.")
+    with ZipFile(BytesIO(archive_bytes)) as archive:
+        files = {name: archive.read(name) for name in (f"{key}.ttl", f"{key}-shapes.ttl")}
+        changes = {
+            REGRESSION / f"queries/{query}.rq": archive.read("vocabulary.rq"),
+            REGRESSION / f"answers/{query}.csv": archive.read("expected.csv"),
+        }
+    if any((checkout / path).exists() for path in changes):
+        raise ValueError("The new query or answer file already exists.")
+    changes.update({registration / name: data for name, data in files.items()})
+    graph = Graph().parse(data=files[f"{key}.ttl"], format="turtle")
+    requires = proposal["evidence"]["requires"]
+    selected_rows = {row["module"]: row for row in selected["inputs"]}
+    if any(selected_rows[owner]["version"] != version for owner, version in requires.items()):
+        raise ValueError("The proposal's source dependency versions differ from the selected packages.")
+    dependencies = {}
+    verifier = build_picklists.package_index()
+    for name in selected_keys:
+        record = selected["packageRecords"][name]["manifest"]
+        content = verifier.read_package_file(bundle, record["path"])
+        if sha256(content).hexdigest() != record["sha256"]:
+            raise ValueError(f"The selected {name} manifest changed during registration.")
+        dependencies[name] = set(json.loads(content)["depends_on"])
+    dependencies[key] = set(requires)
+    graphs = {name: build_picklists.read_graph(bundle, row) for name, row in selected_rows.items()}
+    graphs[key] = graph
+    combined = Graph()
+    for module in graphs.values():
+        combined += module
+    findings = package_bibliography(graphs, dependencies) + evidence(Graph(), graph, [], records=combined)
+    if findings:
+        raise ValueError("Vocabulary evidence failed:\n" + "\n".join(findings))
+    module = f"{vocabulary_source.DSBP}modules/{key}"
+    terms = {f"{module}/scheme", *(f"{module}/term/{term['key']}" for term in proposal["terms"])}
+    citations, answers = citation_answers(checkout, combined, terms)
+    changes[citations] = answers
+    cases = REGRESSION / "cases.json"
+    changes[cases] = register_questions((checkout / cases).read_bytes(), key, query, selected_keys, requires)
+    changes[REGISTRY] = register_module((checkout / REGISTRY).read_bytes(), key, selected_keys)
+    manifest = {
+        "module": key, "version": proposal["moduleVersion"], "released": False,
+        "ontology_iri": module,
+        "requires": requires, "decisions": [decision], "questions": {query: f"regression/queries/{query}.rq"},
+        "files": {name: sha256(data).hexdigest() for name, data in files.items()},
+    }
+    changes[registration / "manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+    return changes
+
+
+def new_file_patch(path, content):
+    name = path.as_posix().encode("utf-8")
+    return b"diff --git a/" + name + b" b/" + name + b"\nnew file mode 100644\n" + b"".join(
+        diff_bytes(unified_diff, [], content.splitlines(keepends=True), fromfile=b"/dev/null", tofile=b"b/" + name)
+    )
+
+
+def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision):
+    """Produce a reviewable registration patch for the exact package selection."""
+    selection = document["selection"]
+    bundle = Path(bundle).resolve()
+    verifier = build_picklists.package_index()
+    index_bytes = verifier.read_operator_file(index)
+    if sha256(index_bytes).hexdigest() != selection["packageIndexSha256"]:
+        raise ValueError("The approved vocabulary identifies a different package index.")
+    selected = verifier.verify_index_bytes(bundle, index_bytes, allow_preview=selection["preview"])
+    if selected["commit"] != selection["commit"]:
+        raise ValueError("The approved vocabulary identifies a different source commit.")
+    rehearsal = selection["preview"]
+    proposal_sha = sha256(plan_bytes).hexdigest()
+    approval_sha = sha256(approval_bytes).hexdigest()
+    register = "" if rehearsal else (source_patch.ROOT / core_process_source.DECISIONS).read_text(encoding="utf-8")
+    core_process_source.verify_reference_decision(register, rehearsal=rehearsal, decision=decision,
+                                                  proposal_digest=proposal_sha, approval_digest=approval_sha)
+    snapshot = vocabulary_source.source_archive(document, plan_bytes, approval_bytes, decision)
+    with TemporaryDirectory(prefix="vocabulary-registration-") as folder:
+        checkout = source_patch.restore_commit(selection["commit"], Path(folder))
+        changes = registration_changes(checkout, bundle, selected, document, snapshot, decision)
+        scope = "rehearsal" if rehearsal else "reference"
+        header = (f"Vocabulary registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
+                  f"Proposal SHA-256: {proposal_sha}\nApproval SHA-256: {approval_sha}\n\n").encode("ascii")
+        patches = []
+        for path, data in sorted(changes.items()):
+            original = checkout / path
+            patches.append(source_patch.patch_file(path, original.read_bytes(), data) if original.is_file()
+                           else new_file_patch(path, data))
+        return header + b"".join(patches)

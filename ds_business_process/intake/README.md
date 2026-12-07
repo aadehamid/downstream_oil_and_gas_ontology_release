@@ -429,6 +429,22 @@ records. Use the source files in the
 [project's module registration procedure](../ontology/MODULES.md#register-an-approved-module).
 The module enters the bundle when its registration, checks and review pass.
 
+## Prepare a vocabulary registration patch
+
+After approval, use the same check with
+`--stage-vocabulary-registration "$patch"` in place of
+`--stage-vocabulary-source "$archive"`. For a reference request, record
+the exact proposal and approval SHA-256 digests under the approved
+decision in the working decision register. Use `Proposal SHA-256` and
+`Approval SHA-256` followed by the corresponding digest in backticks.
+A preview instead requires a training decision.
+
+The patch adds the source, shapes and working manifest, registers the
+module and its query, and updates the citation answers. Review it and
+run `git apply --check "$patch"` in an isolated checkout of the commit
+named in the patch. Use the [registration procedure](../ontology/MODULES.md#register-an-approved-module)
+for the module table, guides, complete preview and tests.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

@@ -138,6 +138,15 @@ def record_file(args, destination, document, *, verify, description):
                 write_new_file(verifier, archive, vocabulary_source.source_archive(
                     document, content, approval_bytes, decision
                 ), "vocabulary source archive")
+            if args.stage_vocabulary_registration is not None:
+                from ds_business_process.intake import vocabulary_registration
+
+                patch = args.stage_vocabulary_registration
+                for root in (args.source, args.pack, HERE.parents[1]):
+                    verifier.protect_output_paths([patch], [*protected, destination, args.approval], root)
+                write_new_file(verifier, patch, vocabulary_registration.build_patch(
+                    args.source, args.index, document, content, approval_bytes, decision
+                ), "vocabulary registration patch")
             return f"Approval record {decision} matches"
         return "Verified"
 
@@ -256,7 +265,11 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-new-vocabulary", type=Path, help="Rebuild and compare a saved vocabulary proposal.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
-    parser.add_argument("--stage-vocabulary-source", type=Path, help="Build a source archive from a verified vocabulary plan.")
+    vocabulary_output = parser.add_mutually_exclusive_group()
+    vocabulary_output.add_argument("--stage-vocabulary-source", type=Path,
+                                   help="Build a source archive from a verified vocabulary plan.")
+    vocabulary_output.add_argument("--stage-vocabulary-registration", type=Path,
+                                   help="Prepare a Git patch for registering a verified vocabulary.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
@@ -276,10 +289,10 @@ def main(argv=None, *, prog=None):
     vocabulary_plan = args.propose_new_vocabulary or args.verify_new_vocabulary
     if args.vocabulary_evidence is not None and vocabulary_plan is None:
         parser.error("--vocabulary-evidence requires a vocabulary proposal option")
-    if args.stage_vocabulary_source is not None and not (
-        args.verify_new_vocabulary and args.approval and args.vocabulary_evidence
-    ):
-        parser.error("--stage-vocabulary-source requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
+    for option, requested in (("--stage-vocabulary-source", args.stage_vocabulary_source),
+                              ("--stage-vocabulary-registration", args.stage_vocabulary_registration)):
+        if requested is not None and not (args.verify_new_vocabulary and args.approval and args.vocabulary_evidence):
+            parser.error(f"{option} requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
                                          or args.verify_core_process_map or args.verify_new_vocabulary):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
@@ -340,6 +353,8 @@ def main(argv=None, *, prog=None):
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
             if args.stage_vocabulary_source is not None:
                 print(f"Saved the vocabulary source archive as {args.stage_vocabulary_source.name}.")
+            if args.stage_vocabulary_registration is not None:
+                print(f"Saved the vocabulary registration patch as {args.stage_vocabulary_registration.name}.")
         elif verify:
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")
