@@ -26,7 +26,21 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 The command proves that reversing the generated identifiers recovers the source graph. It treats plain strings as `xsd:string` and compares language tags in lowercase. It preserves lexical forms for numbers and other typed values. [RDF 1.1 literal terms](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) It checks the derived graphs with the packaged shapes and records the source and output hashes in `derived-inputs.json`. The manifest records the package phase and the projection design check's exit status. The directory includes the effective `projection-config.json` used for the check and the manifest records its hash. Use status 0 as the gate for projection design readiness.
 
-The [Neo4j JSON Schema](neo4j-spec-schema-1.1.0.json) is the publisher's version 1.1.0, retained byte for byte for offline verification of the future graph specification export. [Neo4j Ontology Graph Specification](https://neo4j.com/docs/ontology-graph-spec/)
+The [Neo4j JSON Schema](neo4j-spec-schema-1.1.0.json) is the publisher's version 1.1.0, retained byte for byte for offline verification of the graph specification export. [Neo4j Ontology Graph Specification](https://neo4j.com/docs/ontology-graph-spec/)
+
+## Export the Neo4j graph specification
+
+Use the selected package tree, its index and the staged skills receipt. Set `spec_file` to a new file outside the bundle and checkout. The example uses a marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py
+uv run --no-project --with rdflib==7.6.0 --with jsonschema==4.26.0 python -B \
+    ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py \
+    --release-tree "$bundle" --index "$index" --out "$spec_file" --preview
+```
+
+The export uses the shipped projection skill's shape mapping. It records node labels, typed properties, relationship endpoints and any RDF identifiers and annotations the mapping can carry. A relationship type can have several endpoint pairs. The JSON also records omissions, the source commit and the digests of its index, skill receipt, effective profile, exporter and schema. Use this document to inspect the design. Use the disposable database rehearsal to verify what a load actually creates. [Neo4j model and schema](https://neo4j.com/docs/ontology-graph-spec/format/reference/model/)
+
+Repeat the command with `--verify` to compare the existing file with a fresh export. Exit status 1 means the files differ. Use the checkout and package selection that produced the file.
 
 ## Inspect the package-based run plan
 

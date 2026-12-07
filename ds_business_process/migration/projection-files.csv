@@ -1,2 +1,4 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
 business_architecture/ontology/projection/neo4j-spec-schema-1.1.0.json,migrate-as-is,as-is,ds_business_process/projection/neo4j-spec-schema-1.1.0.json,Keep the publisher's unchanged JSON Schema for offline validation of the Neo4j specification export.,GOAL.md done line 5,,,,
+business_architecture/ontology/projection/neo4j_spec.py,migrate-generalized,generalized,ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py,Export and verify a projection design against the exact package index and staged shape mapping.,GOAL.md done lines 5 and 12,,,,
+business_architecture/ontology/projection/test_neo4j_spec.py,migrate-generalized,generalized,ds_business_process/batches/B72-release-package-inputs/test_export_neo4j_spec.py,Validate model fields and endpoint pairs and refuse invalid types and stale export bytes.,GOAL.md done lines 5 and 12,,,,
