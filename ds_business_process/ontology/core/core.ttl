@@ -11874,11 +11874,11 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.shell.com/business-customers/chemicals/manufacturing-locations.html> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> ;
     skos:changeNote "B129 adds this production process under DSBP-DEC-0258."@en ;
-    skos:definition "Convert base petrochemical intermediates into downstream products such as polymers and glycols."@en ;
+    skos:definition "Convert petrochemical intermediates into downstream products such as polymers and glycols."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000892" ;
     skos:prefLabel "Produce Petrochemical Derivatives"@en ;
-    skos:scopeNote "Includes conversion of intermediates such as ethylene, propylene and ethylene oxide. The production process can use purchased or internally supplied intermediates. Sourcing, sales and physical dispatch belong to their own processes."@en ;
+    skos:scopeNote "Includes conversion of intermediates such as ethylene, propylene and ethylene oxide. The production process can use purchased or internally supplied intermediates. The scope covers conversion itself."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;

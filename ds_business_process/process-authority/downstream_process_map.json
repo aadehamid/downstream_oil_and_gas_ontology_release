@@ -3840,7 +3840,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000892",
             "level": 2,
             "name": "Produce Petrochemical Derivatives",
-            "description": "Convert base petrochemical intermediates into downstream products such as polymers and glycols."
+            "description": "Convert petrochemical intermediates into downstream products such as polymers and glycols."
           }
         ]
       },
