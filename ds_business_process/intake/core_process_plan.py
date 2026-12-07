@@ -3,7 +3,7 @@
 from collections import Counter
 
 from rdflib import URIRef
-from rdflib.namespace import DCTERMS, OWL, SKOS
+from rdflib.namespace import OWL, RDF, SKOS
 
 from ds_business_process.intake import approval, build_picklists, request_validation, rules
 from ds_business_process.intake.build_picklists import DS
@@ -31,26 +31,33 @@ def optional_area(graph, answers, proposed_area):
     if len(choice) != 1:
         raise ValueError("Choose one business area for the new processes.")
     term = URIRef(choice[0])
-    if (term, SKOS.inScheme, DS.BusinessDomain) not in graph or (term, OWL.deprecated, None) in graph:
+    if not current_area(graph, term):
         raise ValueError("Choose a current business area from the selected Core.")
     return term
 
 
+def current_area(graph, term):
+    return (term, SKOS.inScheme, DS.BusinessDomain) in graph and (term, OWL.deprecated, None) not in graph
+
+
 def inherited_area(graph, parent):
-    """Use an assigned ancestor area, or the single area represented under the parent."""
-    near = graph.value(parent, DS.businessDomain, any=False)
-    if near:
-        return near
-    ancestors = graph.transitive_objects(parent, SKOS.broader)
-    for ancestor in ancestors:
-        if (area := graph.value(ancestor, DS.businessDomain, any=False)) is not None:
-            return area
-    children = graph.transitive_subjects(SKOS.broader, parent)
-    covered = {domain for child in children for domain in graph.objects(child, DS.businessDomain)
-               if (child, OWL.deprecated, None) not in graph}
-    if len(covered) == 1:
-        area, = covered
-        return area
+    """Use the nearest assigned area, then a single current area in the subtree."""
+    for ancestor in graph.transitive_objects(parent, SKOS.broader):
+        areas = set(graph.objects(ancestor, DS.businessDomain))
+        if areas:
+            if len(areas) == 1:
+                area, = areas
+                if current_area(graph, area):
+                    return area
+            break
+    else:
+        children = graph.transitive_subjects(SKOS.broader, parent)
+        covered = {domain for child in children for domain in graph.objects(child, DS.businessDomain)
+                   if (child, OWL.deprecated, None) not in graph}
+        if len(covered) == 1:
+            area, = covered
+            if current_area(graph, area):
+                return area
     raise ValueError(f"Choose a business area in P8 for additions under {parent}.")
 
 
@@ -58,6 +65,9 @@ def proposed_entries(graph, answers):
     names = rules.positions(answers, "P1")
     parents = rules.positions(answers, "P2")
     descriptions = rules.positions(answers, "P3")
+    if any(value and (index >= len(names) or not names[index])
+           for values in (parents, descriptions) for index, value in enumerate(values)):
+        raise ValueError("Each P2 or P3 answer needs a corresponding entry in P1.")
     entries = []
     roles = []
     new_areas = []
@@ -69,7 +79,7 @@ def proposed_entries(graph, answers):
             roles.append(name)
             continue
         definition = descriptions[index] if index < len(descriptions) else ""
-        if not parent or not definition:
+        if not parent or not definition or not definition.splitlines()[0].strip():
             raise ValueError(f"Give the parent or new-area choice and the definition for {name}.")
         if parent == "@business-area":
             new_areas.append((name, definition))
@@ -86,7 +96,9 @@ def proposed_entries(graph, answers):
         concepts = graph.subjects(SKOS.inScheme, DS.BusinessDomain)
         if any(str(label).casefold() == name.casefold() for term in concepts for label in graph.objects(term, SKOS.prefLabel)):
             raise ValueError(f"The Core already has a business area named {name}.")
-        area = {"subject": str(new_iri(graph, DS["business-domain/"], name)), "name": name, "definition": definition}
+        definition, _, scope = definition.partition("\n")
+        area = {"subject": str(new_iri(graph, DS["business-domain/"], name)), "name": name,
+                "definition": definition.strip(), "scopeNote": scope.strip()}
 
     selected_area = optional_area(graph, answers, area)
     if selected_area is not None and not entries:
@@ -95,18 +107,27 @@ def proposed_entries(graph, answers):
     processes = []
     for name, value, description in entries:
         parent = URIRef(value)
+        if (not value.startswith(str(DS["process/"])) or (parent, RDF.type, SKOS.Concept) not in graph
+                or (parent, OWL.deprecated, None) in graph):
+            raise ValueError(f"Choose a current Core parent: {value}.")
         level = build_picklists.process_level(graph, parent) + 1
-        if not value.startswith(str(DS["process/"])) or level > 6 or (parent, OWL.deprecated, None) in graph:
+        if level > 6:
             raise ValueError(f"Choose a current Core parent with room for one more level: {value}.")
         held = {str(label).casefold() for child in graph.subjects(SKOS.broader, parent)
                 for label in graph.objects(child, SKOS.prefLabel)}
         if name.casefold() in held or requests[value, name.casefold()] != 1:
             raise ValueError(f"The parent already has a requested or existing child named {name}.")
-        domain = selected_area if selected_area is not None else inherited_area(graph, parent)
-        definition, separator, remainder = description.partition("\n")
+        if selected_area is None:
+            domain = inherited_area(graph, parent)
+        else:
+            domain = selected_area
+        definition, _, remainder = description.partition("\n")
+        own_areas = set(graph.objects(parent, DS.businessDomain))
         processes.append({
             "name": name, "parent": value, "level": level, "businessArea": str(domain),
-            "definition": definition.strip(), "scopeNote": remainder.strip() if separator else "",
+            "areaBasis": "inherited" if selected_area is None else "selected",
+            "parentAreaConflict": bool(selected_area is not None and own_areas and domain not in own_areas),
+            "definition": definition.strip(), "scopeNote": remainder.strip(),
         })
     return area, processes, roles
 
@@ -131,9 +152,14 @@ def build(source, cat, selection, intake):
         if (citation, OWL.deprecated, None) in graph:
             raise ValueError(f"Choose a current public source in P7: {citation}.")
     follow_up = {
+        "roleEntries": [{"name": name, "purpose": purpose}
+                        for name, parent, purpose in zip(rules.positions(answers, "P1"),
+                                                        rules.positions(answers, "P2"),
+                                                        rules.positions(answers, "P3"), strict=False)
+                        if parent == "@role" and purpose],
         "steps": rules.values(answers, "P4"), "newRoles": local_roles,
-        "roleSelections": rules.values(answers, "P5"),
-        "roleDescriptions": rules.values(answers, "P5.detail"),
+        "roleSelections": rules.positions(answers, "P5"),
+        "roleDescriptions": rules.positions(answers, "P5.detail"),
         "assignmentRows": rules.values(answers, "P6"),
     }
     return {

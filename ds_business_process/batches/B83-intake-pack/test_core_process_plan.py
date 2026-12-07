@@ -30,6 +30,7 @@ def test_core_proposal_inherits_area_and_keeps_scope_separate(graph):
     assert processes == [{
         "name": "Reconcile station flow", "parent": str(DS["process/DSBP-P-000217"]),
         "level": 5, "businessArea": str(DS["business-domain/refining"]),
+        "areaBasis": "inherited", "parentAreaConflict": False,
         "definition": "Reconcile the station's measured flows.", "scopeNote": "Apply the defined metering boundary.",
     }]
 
@@ -44,6 +45,7 @@ def test_new_area_can_be_selected_by_its_sibling_request(graph):
     area, processes, _ = core_process_plan.proposed_entries(graph, answers)
     assert area["subject"] == str(DS["business-domain/sample-business-area"])
     assert processes[0]["businessArea"] == area["subject"]
+    assert processes[0]["areaBasis"] == "selected" and processes[0]["parentAreaConflict"]
 
 
 def test_refuses_duplicate_siblings_or_inactive_parent(graph):
@@ -57,3 +59,17 @@ def test_refuses_duplicate_siblings_or_inactive_parent(graph):
     graph.add((parent, OWL.deprecated, Literal(True)))
     with pytest.raises(ValueError, match="current Core parent"):
         core_process_plan.proposed_entries(graph, answers)
+
+
+
+def test_ambiguous_and_retired_inherited_area_need_a_selection(graph):
+    parent = DS["process/DSBP-P-000217"]
+    existing = DS["business-domain/refining"]
+    other = DS["business-domain/pipeline"]
+    graph.add((parent, DS.businessDomain, other))
+    with pytest.raises(ValueError, match="Choose a business area in P8"):
+        core_process_plan.inherited_area(graph, parent)
+    graph.remove((parent, DS.businessDomain, other))
+    graph.add((existing, OWL.deprecated, Literal(True)))
+    with pytest.raises(ValueError, match="Choose a business area in P8"):
+        core_process_plan.inherited_area(graph, parent)

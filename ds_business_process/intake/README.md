@@ -328,8 +328,10 @@ one area unambiguously.
 
 With the Process owner and Architect sign-offs, run the form check with
 `--propose-core-process-map "$plan"`. Review the proposed parent, level,
-business area and source for each addition. The plan lists later steps and
-deployment responsibilities that depend on Core changes. Its process
+business area for each addition. The plan marks an area chosen in P8 that
+differs from the parent's assigned area. Check that the P7 sources support
+the full request. The plan lists later steps and deployment responsibilities
+that depend on Core changes. Its process
 identifiers are assigned when the changes are prepared for the source build.
 
 Use `--verify-core-process-map "$plan"` to check the saved plan against the
