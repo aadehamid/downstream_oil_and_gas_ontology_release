@@ -1,6 +1,7 @@
 """Export deployment findings for review and bind recorded decisions to their evidence."""
 
 from argparse import ArgumentParser
+from collections import Counter
 import csv
 from hashlib import sha256
 import io
@@ -51,8 +52,19 @@ def review_rows(comparison_bytes):
     return report, result
 
 
-def export_decisions(comparison_bytes):
-    _, rows = review_rows(comparison_bytes)
+def export_decisions(comparison_bytes, *, prior=None):
+    report, rows = review_rows(comparison_bytes)
+    if prior is not None:
+        if prior["expectedSha256"] != report["expectedSha256"]:
+            raise ValueError("The earlier review used a different expected deployment.")
+        counts = Counter(entry["rowSha256"] for entry in prior["rows"])
+        rejected = {entry["rowSha256"]: entry for entry in prior["rows"]
+                    if entry["decision"] == "reject" and counts[entry["rowSha256"]] == 1}
+        for row in rows.values():
+            previous = rejected.get(row["row_sha256"])
+            if previous is not None:
+                row.update(decision="reject", decided_by=previous["decided_by"],
+                           note=f"Carried from comparison {prior['comparisonSha256']}. {previous['note']}".rstrip())
     out = io.StringIO(newline="")
     writer = csv.DictWriter(out, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
@@ -119,16 +131,24 @@ def main():
     export = commands.add_parser("export")
     record = commands.add_parser("record")
     verify = commands.add_parser("verify")
-    for command in (export, record, verify):
+    carry = commands.add_parser("carry")
+    for command in (export, record, verify, carry):
         command.add_argument("--comparison", type=Path, required=True)
     for command in (record, verify):
         command.add_argument("--decisions", type=Path, required=True)
     verify.add_argument("--review", type=Path, required=True)
+    carry.add_argument("--previous-comparison", type=Path, required=True)
+    carry.add_argument("--previous-decisions", type=Path, required=True)
+    carry.add_argument("--previous-review", type=Path, required=True)
     args = parser.parse_args()
     try:
         comparison = args.comparison.read_bytes()
         if args.command == "export":
             print(export_decisions(comparison), end="")
+        elif args.command == "carry":
+            prior = verify_record(args.previous_comparison.read_bytes(), args.previous_decisions.read_bytes(),
+                                  args.previous_review.read_bytes())
+            print(export_decisions(comparison, prior=prior), end="")
         else:
             decisions = args.decisions.read_bytes()
             if args.command == "record":

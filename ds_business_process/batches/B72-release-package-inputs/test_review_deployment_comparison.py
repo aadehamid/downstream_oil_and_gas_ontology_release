@@ -108,3 +108,42 @@ def test_cli_rehearses_export_record_and_rejects_an_invalid_spreadsheet(tmp_path
     failed = subprocess.run(import_cmd, check=False, capture_output=True)
     assert failed.returncode == 2
     assert failed.stdout == b""
+
+
+def test_carry_prefills_only_rejected_findings_with_the_same_evidence(tmp_path):
+    original = comparison()
+    rows = csv_rows(original)
+    rows[0].update(decision="reject", decided_by="Reviewer", note="Confirmed earlier")
+    rows[1].update(decision="accept", decided_by="Reviewer")
+    saved = review.record_decisions(original, write_csv(rows))
+    next_report = json.loads(original)
+    next_report["observedSha256"] = "c" * 64
+    next_report["rows"].insert(0, {"kind": "table", "status": "verified", "table": "sample.data.extra"})
+    next_bytes = json.dumps(next_report).encode()
+    carried = list(csv.DictReader(io.StringIO(review.export_decisions(next_bytes, prior=saved))))
+    assert [row["id"] for row in carried] == ["R003", "R004"]
+    assert carried[0]["decision"] == "reject" and carried[0]["decided_by"] == "Reviewer"
+    assert saved["comparisonSha256"] in carried[0]["note"]
+    assert carried[1]["decision"] == ""
+
+    artifacts = {
+        "comparison": next_bytes, "previous-comparison": original,
+        "previous-decisions": write_csv(rows), "previous-review": json.dumps(saved).encode(),
+    }
+    command = [sys.executable, str(Path(review.__file__)), "carry"]
+    for name, data in artifacts.items():
+        path = tmp_path / name
+        path.write_bytes(data)
+        command.extend((f"--{name}", str(path)))
+    result = subprocess.run(command, check=True, capture_output=True, text=True)
+    assert list(csv.DictReader(io.StringIO(result.stdout))) == carried
+    (tmp_path / "previous-review").write_bytes(b"{}")
+    refused = subprocess.run(command, check=False, capture_output=True, text=True)
+    assert refused.returncode == 2 and not refused.stdout
+
+    next_report["rows"][2]["column"] = "Different"
+    changed = list(csv.DictReader(io.StringIO(review.export_decisions(json.dumps(next_report).encode(), prior=saved))))
+    assert not any(row["decision"] for row in changed)
+    next_report["expectedSha256"] = "d" * 64
+    with pytest.raises(ValueError, match="different expected deployment"):
+        review.export_decisions(json.dumps(next_report).encode(), prior=saved)

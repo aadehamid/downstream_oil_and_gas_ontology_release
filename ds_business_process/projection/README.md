@@ -398,6 +398,14 @@ python3 ds_business_process/batches/B72-release-package-inputs/review_deployment
 
 The reviewed record keeps both input hashes, the original findings and any required rows that still need a decision. Use `verify` with the same comparison and decision CSV and add `--review "$review_record"` to check the saved record against those inputs. An unobserved expected table, column or direct edge needs a decision. Rows with unavailable evidence remain visible for follow-up. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) before applying a correction.
 
+Use the previous comparison, decision CSV and saved review to carry forward rejected findings. The command checks the prior record against its inputs and pre-fills a rejection only when the expected deployment and finding match. Keep the earlier files with the new review so a maintainer can verify the carried decision.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py
+python3 ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py \
+  carry --comparison "$comparison_report" --previous-comparison "$previous_comparison" \
+  --previous-decisions "$previous_decisions" --previous-review "$previous_review" > "$decision_csv"
+```
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.
