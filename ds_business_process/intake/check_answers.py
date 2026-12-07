@@ -220,7 +220,7 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-new-measure", type=Path, help="Rebuild and compare a saved new measure plan.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
-    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure term change into a Git patch.")
+    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     if args.stage_reference_item is not None and (args.deployment is None or args.item_namespace is None):
@@ -234,8 +234,8 @@ def main(argv=None, *, prog=None):
         parser.error("--authoring and a new measure plan option must be used together")
     if args.approval is not None and args.verify_term_change is None and args.verify_new_measure is None:
         parser.error("--approval requires --verify-term-change or --verify-new-measure")
-    if args.stage_source_patch is not None and (args.approval is None or args.verify_term_change is None):
-        parser.error("--stage-source-patch requires --approval and --verify-term-change")
+    if args.stage_source_patch is not None and args.approval is None:
+        parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
         receipt = args.checked_request or args.verify_request or plan or new_plan

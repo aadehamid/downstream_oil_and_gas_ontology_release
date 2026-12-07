@@ -164,8 +164,13 @@ population and evidence in that file.
 Use `--verify-new-measure "$plan"` with the same authoring file to rebuild and
 compare the plan. To verify a decision, add `--approval "$approval"`. The
 [approval record](#check-the-approval-record) binds the decision to the exact
-plan and names every role listed in it. The plan records the proposed source key. Identifier allocation belongs to
-the source addition.
+plan and names every role listed in it.
+
+Add `--stage-source-patch "$patch"` to stage the approved addition. This
+requires a package built from a commit that supports measure additions.
+The command allocates the next measure identifier from the source tables,
+rebuilds the KPI package and validates the result. Review and apply the
+patch through the project’s normal change process.
 
 ## Plan a measure term change
 
@@ -201,7 +206,7 @@ exact approval words in a JSON file in the operator directory. Use these fields.
 | `scope` | `reference` for an unmarked package or `rehearsal` for a marked preview. |
 | `proposalSha256` | The SHA-256 of the saved plan file, including its formatting. |
 | `decision` | The project decision ID for a reference change, or a training ID such as `TRAINING-1` for a rehearsal. |
-| `signatures` | An object keyed by the roles listed in the plan. The plan requires `data-owner` and `architect`, and adds `ontology-owner` for a major change. Use exactly the roles shown. Each entry has `name`, `date` in YYYY-MM-DD form and `words` as approved. |
+| `signatures` | An object keyed by the roles listed in the plan. A term change requires `data-owner` and `architect`, with `ontology-owner` for a major change. A new measure also requires `domain-confirmation`. Use exactly the roles shown. Each entry has `name`, `date` in YYYY-MM-DD form and `words` as approved. |
 
 Add `--approval "$approval"` to the command with `--verify-term-change "$plan"`.
 The checker verifies that the plan can be regenerated and that the record

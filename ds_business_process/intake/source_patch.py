@@ -1,4 +1,4 @@
-"""Stage a source patch for a verified KPI term-change proposal."""
+"""Stage a source patch for a verified KPI proposal."""
 
 import csv
 from difflib import diff_bytes, unified_diff
@@ -27,6 +27,17 @@ DELIVERY = PROJECT / "batches/B51-kpi-waiting-links/build_candidate.py"
 CORE = PROJECT / "ontology/core/core.ttl"
 MODULE = PROJECT / "ontology/kpi/kpi.ttl"
 TERM_CHANGES = DELIVERY.with_name("term-changes.json")
+MEASURE_ADDITIONS = DELIVERY.with_name("measure-additions.json")
+NEW_MEASURE_OUTPUTS = {
+    PROJECT / "ontology/kpi/CHANGELOG.md",
+    PROJECT / "migration/kpi-approved.txt",
+    PROJECT / "migration/kpi-measure-ids.csv",
+    *(PROJECT / f"regression/answers/{query}.csv" for query in (
+        "q13c-measure-natures", "q27b-typical-kpis", "q28-measure-population", "q29-grain",
+        "q33b-measure-of-process", "q34b-measure-components",
+    )),
+}
+
 LINK_TABLE = PROJECT / "migration/kpi-measure-process-links.csv"
 
 PACKAGE_GRAPH = """
@@ -148,11 +159,44 @@ def edit_source(checkout, proposal, proposal_digest, approval_digest, decision):
     return TERM_CHANGES, before, after
 
 
+def add_measure_source(checkout, proposal, proposal_digest, approval_digest, decision):
+    from ds_business_process.intake import measure_additions
+
+    path = checkout / MEASURE_ADDITIONS
+    if not path.is_file():
+        raise ValueError("Choose a package whose source supports approved measure additions.")
+    before = path.read_bytes()
+    records = json.loads(before)
+    if not isinstance(records, list):
+        raise ValueError("The measure additions must be an ordered JSON list.")
+    with (checkout / INPUTS / "measure-ids.csv").open(encoding="utf-8", newline="") as stream:
+        identifiers = list(csv.DictReader(stream))
+    key = proposal["sourceKey"]
+    if any(row["key"] == key for row in [*identifiers, *records]):
+        raise ValueError("The proposed measure source key is already allocated.")
+    notation = measure_additions.next_notation(row["notation"] for row in [*identifiers, *records])
+    records.append({"proposal": proposal_digest, "approval": approval_digest, "decision": decision,
+                    "key": key, "notation": notation, "measure": proposal["measure"]})
+    after = (json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    return MEASURE_ADDITIONS, before, after, notation
+
+
+def expected_measure_addition(root, selected, packaged, proposal, notation):
+    from ds_business_process.intake import measure_additions
+
+    graphs = {"kpi": packaged}
+    for row in selected["inputs"]:
+        if row["module"] in {"core", "party"}:
+            graphs[row["module"]] = build_picklists.read_graph(root, row)
+    return measure_additions.addition(proposal["measure"], notation, build_picklists.DS, graphs)
+
+
 def build_patch(root, index, document, *, proposal_digest, approval_digest, decision):
     """Return a unified Git patch after checking complete before and after package graphs."""
     root = Path(root).resolve()
     selection = document["selection"]
     proposal = document["proposal"]
+    new_measure = proposal["kind"] == "new-measure"
     verifier = build_picklists.package_index()
     index_bytes = verifier.read_operator_file(index)
     if sha256(index_bytes).hexdigest() != selection["packageIndexSha256"]:
@@ -177,37 +221,48 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="kpi-source-patch-") as folder:
         workspace = Path(folder)
         checkout = restore_commit(selection["commit"], workspace)
-        path, source_before, source_after = edit_source(checkout, proposal, proposal_digest, approval_digest, decision)
+        if new_measure:
+            path, source_before, source_after, notation = add_measure_source(
+                checkout, proposal, proposal_digest, approval_digest, decision)
+        else:
+            path, source_before, source_after = edit_source(checkout, proposal, proposal_digest, approval_digest, decision)
         before_folder, after_folder = workspace / "before", workspace / "after"
         before = build(checkout, before_folder)
         if not isomorphic(packaged, packaged_graph(checkout, root, header, before_folder / MODULE,
                                                   workspace / "before.ttl")):
             raise ValueError("The unmodified source does not rebuild the selected KPI package.")
         (checkout / path).write_bytes(source_after)
-        after = build(checkout, after_folder, rehearsal=selection["preview"] and path == TERM_CHANGES)
+        after = build(checkout, after_folder, rehearsal=selection["preview"] and path in {TERM_CHANGES, MEASURE_ADDITIONS})
         if before.keys() != after.keys():
             raise ValueError("The source change altered the set of generated KPI files.")
-        subject = URIRef(proposal["subject"])
-        for delta in proposal["changes"]:
-            predicate = URIRef(delta["predicate"])
-            for item in delta["remove"]:
-                packaged.remove((subject, predicate, from_n3(item)))
-            for item in delta["add"]:
-                packaged.add((subject, predicate, from_n3(item)))
+        if new_measure:
+            packaged += expected_measure_addition(root, selected, packaged, proposal, notation)
+        else:
+            subject = URIRef(proposal["subject"])
+            for delta in proposal["changes"]:
+                predicate = URIRef(delta["predicate"])
+                for item in delta["remove"]:
+                    packaged.remove((subject, predicate, from_n3(item)))
+                for item in delta["add"]:
+                    packaged.add((subject, predicate, from_n3(item)))
         rebuilt = packaged_graph(checkout, root, header, after_folder / MODULE, workspace / "after.ttl")
         if not isomorphic(packaged, rebuilt):
             raise ValueError("The rebuilt KPI package does not match the approved RDF change.")
         validate_kpi_graph(root, selected, rebuilt)
         changes = {path: (source_before, source_after)}
+        allowed = {MODULE, MODULE.with_name("manifest.json"), LINK_TABLE}
+        if new_measure:
+            allowed.update(NEW_MEASURE_OUTPUTS)
         for name in before:
             if before[name] != after[name]:
-                if name not in {MODULE, MODULE.with_name("manifest.json"), LINK_TABLE}:
-                    raise ValueError(f"The source change affected a generated file outside the term-change scope: {name}.")
+                if name not in allowed:
+                    raise ValueError(f"The source change affected a generated file outside the approved scope: {name}.")
                 if (checkout / name).read_bytes() != before[name]:
                     raise ValueError(f"The committed generated file is stale: {name}.")
                 changes[name] = before[name], after[name]
         scope = "rehearsal" if selection["preview"] else "reference"
-        preamble = (f"KPI measure term change ({scope})\n"
+        title = "KPI new measure" if new_measure else "KPI measure term change"
+        preamble = (f"{title} ({scope})\n"
                     f"Source commit: {selection['commit']}\nDecision: {decision}\n"
                     f"Proposal SHA-256: {proposal_digest}\nApproval SHA-256: {approval_digest}\n\n").encode("ascii")
         return preamble + b"".join(patch_file(name, *changes[name]) for name in sorted(changes))

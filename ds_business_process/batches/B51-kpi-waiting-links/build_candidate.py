@@ -24,6 +24,8 @@ DECISION = "DSBP-DEC-0131"
 
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[2]))
+from ds_business_process.intake.measure_additions import apply as apply_measure_additions, link_rows as added_links
 from term_changes import apply as apply_term_changes
 _spec = importlib.util.spec_from_file_location("b35_build_candidate", B35_DIR / "build_candidate.py")
 b35 = importlib.util.module_from_spec(_spec)
@@ -380,22 +382,33 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
         and (b35.p_iri(row["process"]), RDF.type, SKOS.Concept) in core
     ]
     add_eia_grains(module_new, adopted_eia, ids, b35.read_quotes())
+    register = b35.DSBP_ROOT / "registers/decision-register.md"
+    party_path = b35.DSBP_ROOT / "ontology/party/party.ttl"
+    graphs = {"kpi": module_new, "core": core, "party": rdflib.Graph().parse(party_path, format="turtle")}
+    additions = apply_measure_additions(HERE / "measure-additions.json", DS, graphs, ids,
+                                       decision_register=register, rehearsal=rehearsal)
+    links.extend(added_links(additions))
     links, term_decisions = apply_term_changes(module_new, links, core, DS, HERE / "term-changes.json",
-                                               register=b35.DSBP_ROOT / "registers/decision-register.md",
-                                               party_path=b35.DSBP_ROOT / "ontology/party/party.ttl",
+                                               register=register, party_path=party_path,
                                                rehearsal=rehearsal)
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
     ready = [row for row in b35.ready_measures()
              if (b35.m_iri(ids[row["key"]]), RDF.type, DS.MeasureDefinition) in module_new]
+    ready.extend({"key": row["key"], "nature": row["measure"]["nature"].rsplit("/", 1)[-1],
+                  "roles": ["typical KPI"] if any(role["role"] == str(DS["measure-role/typical-kpi"])
+                                                for role in row["measure"]["roles"]) else []}
+                 for row in additions)
     c = b35.counts(ready, remaining)
     out = dict(outputs)
     out["module"] = module_text.decode("utf-8")
     out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
     manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c, ready))
     manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
-    manifest["decisions"].extend(decision for decision in term_decisions if decision not in manifest["decisions"])
+    for decision in [*(row["decision"] for row in additions), *term_decisions]:
+        if decision not in manifest["decisions"]:
+            manifest["decisions"].append(decision)
     manifest["quotations"] += " B51's grain-quotes.csv stays outside the package."
     manifest["questions"]["29"] = ["q29-grain"]
     eia_decisions = b35.eia_decisions(ready)
@@ -419,6 +432,12 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
 
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
+    if additions:
+        out["ids"] = b35.csv_text(["key", "notation", "iri"], [
+            *((row["key"], row["notation"], row["iri"]) for row in rows_of(out["ids"])),
+            *((row["key"], row["notation"], str(b35.m_iri(row["notation"]))) for row in additions),
+        ])
+        extend_measure_answers(out, additions)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
     out["answer:q33b-measure-of-process"] = b35.csv_text(
         b35.HEADERS["q33b-measure-of-process"],
@@ -437,6 +456,30 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
             out[f"answer:{name}"] = b35.csv_text(header, rows)
     out["report"] = b35.dict_csv(["measure", "link", "gap_process", "outcome", "process"], report)
     return out
+
+
+def extend_measure_answers(out, additions):
+    """Extend the independent competency expectations from approved measure facts."""
+    nature_query = "q13c-measure-natures"
+    counts = {row["nature"]: int(row["measures"]) for row in rows_of(out[f"answer:{nature_query}"])}
+    new_rows = {name: [] for name in ("q27b-typical-kpis", "q28-measure-population", "q34b-measure-components")}
+    for row in additions:
+        notation, measure = row["notation"], row["measure"]
+        nature = measure["nature"]
+        counts[nature] = counts.get(nature, 0) + 1
+        if any(role["role"] == str(DS["measure-role/typical-kpi"]) for role in measure["roles"]):
+            new_rows["q27b-typical-kpis"].append((notation, measure["direction"]))
+        new_rows["q28-measure-population"].append(
+            (notation, measure["populationSource"], measure["includes"], measure["excludes"]))
+        for part in measure["components"]:
+            if "measure" in part:
+                new_rows["q34b-measure-components"].append(
+                    (notation, part["measure"].rsplit("/", 1)[-1], str(DS[f"component-role/{part['role']}"])))
+    out[f"answer:{nature_query}"] = b35.csv_text(b35.HEADERS[nature_query], sorted(counts.items()))
+    for name, new in new_rows.items():
+        earlier = list(csv.reader(io.StringIO(out[f"answer:{name}"])))[1:]
+        values = {tuple(row) for row in [*earlier, *new]}
+        out[f"answer:{name}"] = b35.csv_text(b35.HEADERS[name], sorted(values))
 
 
 def changelog_entry(report: list[dict]) -> str:

@@ -94,3 +94,40 @@ def test_new_measure_approval_binds_the_plan_and_domain_confirmation():
     del changed["signatures"]["domain-confirmation"]
     with pytest.raises(ValueError, match="must match the plan's sign-off roles"):
         verify(changed)
+
+
+def test_source_graph_preserves_the_approved_population_and_distinct_processes(kpi):
+    from ds_business_process.intake import measure_additions
+
+    subject = URIRef(SOURCE)
+    kpi.add((subject, RDF.type, DCTERMS.BibliographicResource))
+    for key, value in [(DCTERMS.title, "Measure guide"), (DCTERMS.publisher, "Example publisher"),
+                       (DCTERMS.hasVersion, "Version 1"), (DS.accessDate, "2026-12-07")]:
+        kpi.add((subject, key, Literal(value)))
+    core = Graph()
+    measured, informed = DS["process/DSBP-P-000001"], DS["process/DSBP-P-000002"]
+    for process in (measured, informed):
+        core.add((process, RDF.type, SKOS.Concept))
+        core.add((process, DS.taxonomyLevel, Literal(4)))
+    notes = new_measure.read_authoring(json.dumps(author()), kpi)
+    notes["definitionEvidence"][0]["sourceOwner"] = "kpi"
+    facts = {
+        **notes, "name": "Example service ratio", "aliases": ["Example fill rate"],
+        "definition": "The share of requested volume that the provider serves.", "unit": "Percent",
+        "grain": "One value per service and month.", "calculation": "Divide served volume by requested volume.",
+        "includes": "Documented requests", "excludes": "Withdrawn requests", "direction": "",
+        "nature": str(DS["measure-nature/operational"]), "natureReason": "It compares two physical quantities.",
+        "roles": [{"role": str(DS["measure-role/analysis"]), "reason": "It explains service results."}],
+        "measuredProcess": str(measured), "informedProcesses": [str(informed)],
+    }
+    notation = measure_additions.next_notation(["DSBP-M-000002", "DSBP-M-000005"])
+    assert notation == "DSBP-M-000006"
+    proposed = measure_additions.addition(facts, notation, DS, {"kpi": kpi, "core": core})
+    measure = DS[f"measure/{notation}"]
+    population = proposed.value(measure, DS.measurePopulation, any=False)
+    assert (population, DCTERMS.source, subject) in proposed
+    assert (population, DS.excludes, Literal(facts["excludes"], lang="en")) in proposed
+    assert (measure, DS.isMeasureOf, measured) in proposed
+    assert (measure, DS.informsProcess, informed) in proposed
+    assert len(list(proposed.objects(measure, DS.hasComponent))) == 2
+    assert not list(kpi.objects(measure, SKOS.prefLabel))

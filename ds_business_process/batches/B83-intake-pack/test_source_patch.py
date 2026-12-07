@@ -71,7 +71,7 @@ def test_stage_requires_an_approval_and_saved_plan(tmp_path, capsys):
         intake_main(["check", "answers.json", "--source", ".", "--index", "index.json",
                      "--pack", ".", "--stage-source-patch", str(tmp_path / "change.patch")])
     assert wrong.value.code == 2
-    assert "--stage-source-patch requires --approval and --verify-term-change" in capsys.readouterr().err
+    assert "--stage-source-patch requires --approval and a saved plan" in capsys.readouterr().err
     assert not (tmp_path / "change.patch").exists()
 
 
