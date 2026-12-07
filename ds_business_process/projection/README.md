@@ -406,6 +406,20 @@ python3 ds_business_process/batches/B72-release-package-inputs/review_deployment
   --previous-decisions "$previous_decisions" --previous-review "$previous_review" > "$decision_csv"
 ```
 
+### Plan deployment corrections
+
+Use the saved comparison, decision CSV and reviewed record with the exact expected and observed files. The planner repeats the comparison, checks the review, and lists supported changes to the deployment description. The plan records the hashes of all five inputs.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/plan_deployment_corrections.py
+uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
+  ds_business_process/batches/B72-release-package-inputs/plan_deployment_corrections.py \
+  --expected "$expected_deployment" --observed "$observed_deployment" \
+  --comparison "$comparison_report" --decisions "$decision_csv" --review "$review_record" \
+  > "$correction_plan"
+```
+
+Review the planned name and type changes, new table entries and direct relationships. The plan records environment settings and accepted findings that need further evidence as separate rows. An unobserved object or column stays visible for follow-up. Before any approved change, check the plan against the deployment owner's decision and follow the [update guide](../HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment).
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.
