@@ -5556,7 +5556,7 @@ m:DSBP-M-000071 a skos:Concept,
     dcterms:hasVersion "no date shown"@en ;
     dcterms:publisher "U.S. EIA"@en ;
     dcterms:title "Table Definitions, Sources, and Explanatory Notes (Refinery Utilization and Capacity)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=Refinery> a dcterms:BibliographicResource ;
     dcterms:hasVersion "no date shown"@en ;
