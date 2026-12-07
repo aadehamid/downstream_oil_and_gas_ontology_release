@@ -12,12 +12,12 @@ The release's own tests check every block of commands and every block of printed
 
 Find your case in the table below, then follow what its row names line by line, from its first step to its last. Take the first row that fits. Two things on your machine tell you which row is yours:
 
-- whether a KPI Store release was set up on this machine. Open PowerShell and run `echo $env:KPI_STORE_LOCAL`. When a release was set up, it prints the path of your local settings file, because section 1, step 7, saved that path. When none was, it prints an empty line;
+- whether a KPI Store release was set up on this machine. Open PowerShell and run `echo $env:ONTOLOGY_LOCAL_SETTINGS`. When a release was set up, it prints the path of your local settings file, because section 1, step 7, saved that path. When none was, it prints an empty line;
 - the line `"release"` in `release.json`, at the top of the release folder you already have.
 
 | Your case | How you know it | Follow |
 |---|---|---|
-| No KPI Store release was set up on this machine | `echo $env:KPI_STORE_LOCAL` prints an empty line | Section 1, then section 2. If an older release folder is there, rename it first, for example to `kpi-store-old`. If the folder `%USERPROFILE%\kpi-store-local` is there, or a release was set up before with a local folder of another name, ask the release's team before you run anything. |
+| No KPI Store release was set up on this machine | `echo $env:ONTOLOGY_LOCAL_SETTINGS` prints an empty line | Section 1, then section 2. If an older release folder is there, rename it first, for example to `kpi-store-old`. If the folder `%USERPROFILE%\kpi-store-local` is there, or a release was set up before with a local folder of another name, ask the release's team before you run anything. |
 | A KPI Store 1.1 release was set up on this machine | It prints a path, and `release.json` reads `"release": "KPI Store 1.1"` | Section 8, "Coming from KPI Store 1.1". It covers a 1.1 folder whether or not the 1.1 runner loaded the stores. |
 | A KPI Store 1.2 release was set up, and you received a newer zip | It prints a path, and `release.json` reads `"release": "KPI Store 1.2"` or a later release | Section 8, steps 1 to 6. |
 | This release is set up, but the stores are not loaded, or not all current | It prints a path, and the sync check of section 2, step 5, does not read `current` on every line | Do what the table in the runbook's "The sync check" says for the status of each line that does not read `current`. Where it says to run the runner again, follow section 2. If the sync check stops with an error and prints no lines: when the message names your local settings file or one of its settings, correct it as section 1, step 7, says, then run the sync check again; otherwise send the message to the release's team. |
@@ -100,7 +100,7 @@ You are done when you know which row is yours. If none fits, or two seem to fit,
 7. Write the two settings files, as the runbook's "Write the two settings files" says. Then tell every command where the local one is:
 
    ```powershell excerpt=business_architecture/ontology/projection/ontology-stores-runbook.md
-   setx KPI_STORE_LOCAL "$HOME\kpi-store-local\stores.toml"
+   setx ONTOLOGY_LOCAL_SETTINGS "$HOME\kpi-store-local\stores.toml"
    ```
 
    It answers `SUCCESS: Specified value was saved.` The setting reaches new windows only, so close PowerShell, open it again, and go to the release folder as in step 4.
@@ -300,7 +300,7 @@ An AI can help in two ways. In both, the commands check what the AI writes, peop
 
 The AI is named in your local settings file, as `HOW-TO-UPDATE.md` says in "Choose the provider" for suggestions and in "Choose the two AI providers" for new modelling: usually a model served in your Databricks workspace, approved by your IT. With such a model, the command asks the model itself. The steps below show the `by-hand` provider instead, as the guide's examples do: the command writes a prompt file, you give it to an assistant such as Genie Code, and you save its answer to a file. With a served model, leave out the steps that hand over a prompt or an answer.
 
-The guide's examples name a settings file of their own with `--stores`. Your commands find your settings file through `KPI_STORE_LOCAL`, so leave out `--stores` and the file after it.
+The guide's examples name a settings file of their own with `--stores`. Your commands find your settings file through `ONTOLOGY_LOCAL_SETTINGS`, so leave out `--stores` and the file after it.
 
 An AI agent that works in the release folder, such as Claude Code or Codex, can also run the commands of sections 3 and 4 for you, as the skill in `skills/ontology-change/` tells it. It checks each form, shows you the plan and waits for your yes before it applies anything, and it explains a refusal in plain words. It runs the same commands, so they still decide.
 

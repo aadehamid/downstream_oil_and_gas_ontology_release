@@ -5,7 +5,7 @@ folders the runner writes to. It also holds the two Neo4j passwords, so it stays
 refuses a file inside it, and refuses a run folder, an output folder or a Fuseki data folder inside it. Paths are
 compared without regard to case, as Windows compares them.
 
-The file's path comes from --stores, or from the environment variable KPI_STORE_LOCAL. kpi_store/stores.example.toml
+The file's path comes from --stores, or from the environment variable ONTOLOGY_LOCAL_SETTINGS. kpi_store/stores.example.toml
 is the example to copy. A password is held as a Secret, whose text form is ***, so no message can print it.
 
 Six commands read this file first: the runner, the setup check, the Fuseki and Neo4j loads, the copy to
@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ENV_VAR = "KPI_STORE_LOCAL"   # names the settings file when --stores is not given
+ENV_VAR = "ONTOLOGY_LOCAL_SETTINGS"   # names the settings file when --stores is not given
 ROOT = Path(__file__).resolve().parents[1]   # the release folder this code sits in
 SYSTEM_DATABASE = "system"   # Neo4j's own database of databases and users; never a place to load into
 
@@ -197,7 +197,7 @@ def is_inside(path, folder):
 
 
 def locate(argument=None, environ=None):
-    """The settings file's path: the --stores argument, else KPI_STORE_LOCAL. Raises when neither names one."""
+    """The settings file's path: the --stores argument, else ONTOLOGY_LOCAL_SETTINGS. Raises when neither names one."""
     environ = os.environ if environ is None else environ
     value = argument or environ.get(ENV_VAR)
     if not value:

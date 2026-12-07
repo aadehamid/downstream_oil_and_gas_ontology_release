@@ -168,7 +168,7 @@ def test_the_four_questions_on_a_composite_database(tmp_path, monkeypatch):
 
         # The command line, end to end, with its files outside the release.
         for key in C.KEYS:
-            monkeypatch.delenv("KPI_STORE_NEO4J_" + key.upper(), raising=False)
+            monkeypatch.delenv("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper(), raising=False)
         settings = tmp_path / "questions.toml"
         settings.write_text(
             f'[neo4j]\nuri = "{connection.uri}"\nuser = "{connection.user}"\npassword = "{connection.password}"\n'

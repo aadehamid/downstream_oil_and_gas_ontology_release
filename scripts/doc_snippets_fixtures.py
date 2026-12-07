@@ -182,10 +182,10 @@ def questions(word):
             encoding="utf-8", newline="\n")
         write_values(folder, {"your settings file": "../fixture/questions.toml",
                               "your mapping file": "../fixture/mapping.json", "a folder": "../fixture/answers"},
-                     {"KPI_STORE_NEO4J_URI": os.environ["ONTOLOGY_REHEARSAL_NEO4J_URI"], "KPI_STORE_NEO4J_USER": user,
-                      "KPI_STORE_NEO4J_PASSWORD": os.environ["ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"],
-                      "KPI_STORE_NEO4J_COMPOSITE": names["composite"], "KPI_STORE_NEO4J_GOVERNANCE_ALIAS": "governance",
-                      "KPI_STORE_NEO4J_BPA_ALIAS": "bpa"})
+                     {"ONTOLOGY_QUESTIONS_NEO4J_URI": os.environ["ONTOLOGY_REHEARSAL_NEO4J_URI"], "ONTOLOGY_QUESTIONS_NEO4J_USER": user,
+                      "ONTOLOGY_QUESTIONS_NEO4J_PASSWORD": os.environ["ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"],
+                      "ONTOLOGY_QUESTIONS_NEO4J_COMPOSITE": names["composite"], "ONTOLOGY_QUESTIONS_NEO4J_GOVERNANCE_ALIAS": "governance",
+                      "ONTOLOGY_QUESTIONS_NEO4J_BPA_ALIAS": "bpa"})
         print(f"made the composite database {names['composite']} over two made-up graphs")
 
 

@@ -481,7 +481,7 @@ def test_the_command_line_refuses_ai_in_a_plain_sentence(tmp_path, capsys, monke
     assert propose_cmd.main(["--ai", str(path), "--stores", str(unapproved), "--release", str(ROOT)]) == 1
     assert 'the AI provider "by-hand" has no recorded approval' in capsys.readouterr().err
     assert propose_cmd.main(["--ai", str(path), "--release", str(ROOT)]) == 1
-    assert "name the local settings file with --stores <file>, or set KPI_STORE_LOCAL" in capsys.readouterr().err
+    assert "name the local settings file with --stores <file>, or set ONTOLOGY_LOCAL_SETTINGS" in capsys.readouterr().err
     assert propose_cmd.main(["--ai", str(path), str(path), "--stores", str(off)]) == 1
     assert "--ai takes one form" in capsys.readouterr().err
     assert propose_cmd.main([str(path), "--ai-answer", "x.json"]) == 1

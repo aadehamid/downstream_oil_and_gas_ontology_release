@@ -462,9 +462,9 @@ def test_settings_from_a_file_and_from_the_environment(tmp_path):
     assert (connection.uri, connection.user, connection.password) == ("bolt://127.0.0.1:17999", "reader", PASSWORD)
     assert connection.graphs == GRAPHS
     assert PASSWORD not in repr(connection) and PASSWORD not in str(connection)
-    over = C.read(settings_file(tmp_path), environ={"KPI_STORE_NEO4J_USER": "other", "KPI_STORE_NEO4J_BPA_ALIAS": "b2"})
+    over = C.read(settings_file(tmp_path), environ={"ONTOLOGY_QUESTIONS_NEO4J_USER": "other", "ONTOLOGY_QUESTIONS_NEO4J_BPA_ALIAS": "b2"})
     assert over.user == "other" and over.graphs["bpa"] == "composite.b2"
-    only_env = C.read(None, environ={"KPI_STORE_NEO4J_" + k.upper(): "v" for k in C.KEYS})
+    only_env = C.read(None, environ={"ONTOLOGY_QUESTIONS_NEO4J_" + k.upper(): "v" for k in C.KEYS})
     assert only_env.composite == "v"
 
 
@@ -564,7 +564,7 @@ def command(tmp_path, *argv, reader=None, typed="yes"):
 
 def test_the_command_line_from_discover_to_ask(tmp_path, monkeypatch):
     for key in C.KEYS:
-        monkeypatch.delenv("KPI_STORE_NEO4J_" + key.upper(), raising=False)
+        monkeypatch.delenv("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper(), raising=False)
     code, text = command(tmp_path, "ask", "q1", "--out", str(tmp_path / "answers"))
     assert code == 1 and "STOPPED: no mapping file at" in text and "run discover first" in text
     code, text = command(tmp_path, "discover")
@@ -593,7 +593,7 @@ def test_the_command_line_from_discover_to_ask(tmp_path, monkeypatch):
 
 def test_the_command_line_never_prints_the_password_and_keeps_files_out_of_the_release(tmp_path, monkeypatch):
     for key in C.KEYS:
-        monkeypatch.delenv("KPI_STORE_NEO4J_" + key.upper(), raising=False)
+        monkeypatch.delenv("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper(), raising=False)
     shown = "".join(command(tmp_path, *argv)[1] for argv in (
         ["discover"], ["confirm", "--yes"], ["check"], ["ask", "q1", "--out", str(tmp_path / "answers")]))
     assert "confirmed " in shown and PASSWORD not in shown
@@ -607,7 +607,7 @@ def test_the_command_line_never_prints_the_password_and_keeps_files_out_of_the_r
 
 def test_answers_are_never_written_inside_the_release(tmp_path, monkeypatch):
     for key in C.KEYS:
-        monkeypatch.delenv("KPI_STORE_NEO4J_" + key.upper(), raising=False)
+        monkeypatch.delenv("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper(), raising=False)
     assert command(tmp_path, "discover")[0] == 0 and command(tmp_path, "confirm", "--yes")[0] == 0
     monkeypatch.chdir(C.RELEASE_ROOT)
     for out_args in ([], ["--out", "."], ["--out", str(FIXTURES / "answers")]):      # no --out means this folder

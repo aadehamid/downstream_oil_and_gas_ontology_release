@@ -1419,10 +1419,10 @@ def test_the_contexts_that_run_everywhere_need_no_variable_and_the_others_name_t
         "ai-modelling": ("DOC_SNIPPETS_SLOW",)}
     assert [name for name, c in contexts.items() if c.home == "real"] == ["databricks-free", "first-run", "scratch-schemas",
                                                                           "windows-account"]
-    # The runbook's commands read KPI_STORE_LOCAL. Only its own context may give that variable to a block. The
-    # questions' commands read KPI_STORE_NEO4J_*; their fixture gives those, so the registry names no password.
-    assert {name: sorted(c.set_env) for name, c in contexts.items() if c.set_env} == {"first-run": ["KPI_STORE_LOCAL"]}
-    assert contexts["first-run"].set_env == {"KPI_STORE_LOCAL": "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"}
+    # The runbook's commands read ONTOLOGY_LOCAL_SETTINGS. Only its own context may give that variable to a block. The
+    # questions' commands read ONTOLOGY_QUESTIONS_NEO4J_*; their fixture gives those, so the registry names no password.
+    assert {name: sorted(c.set_env) for name, c in contexts.items() if c.set_env} == {"first-run": ["ONTOLOGY_LOCAL_SETTINGS"]}
+    assert contexts["first-run"].set_env == {"ONTOLOGY_LOCAL_SETTINGS": "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"}
     # One chain goes on from one document into others: the runbook's. A fixture is always the tree's own file.
     assert {name: c.owner for name, c in contexts.items() if c.owner} == {
         "first-run": "business_architecture/ontology/projection/ontology-stores-runbook.md"}

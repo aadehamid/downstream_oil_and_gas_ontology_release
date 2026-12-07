@@ -285,7 +285,7 @@ class Runner:
         context = instance.context
         keep = set(context.needs_env) | set(context.pass_env)
         # A variable that some context sets for its blocks reaches no block from outside: the reader's own
-        # KPI_STORE_LOCAL, for one, must never point a tested command at the reader's real stores.
+        # ONTOLOGY_LOCAL_SETTINGS, for one, must never point a tested command at the reader's real stores.
         gates = {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
         tree = {str(self.root), str(self.root.resolve())}
         env = {k: v for k, v in no_git_env(self.environ).items()

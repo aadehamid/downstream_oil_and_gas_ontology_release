@@ -133,7 +133,7 @@ owner = "business_architecture/ontology/projection/ontology-stores-runbook.md"
 about = "A copy of the release as a plain folder, as an unpacked zip is, with a prepared local settings file that names test stores and the rehearsal workspace. For the runbook's chain, which other documents go on from. It keeps the real home folder."
 
 [contexts.first-run.set_env]
-KPI_STORE_LOCAL = "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"
+ONTOLOGY_LOCAL_SETTINGS = "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"
 
 [contexts.correction]
 base = "release-copy"

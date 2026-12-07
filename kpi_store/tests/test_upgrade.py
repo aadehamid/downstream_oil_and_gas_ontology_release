@@ -415,7 +415,7 @@ def test_the_bash_of_the_local_settings_is_used(tmp_path, monkeypatch):
     monkeypatch.setattr(up.setup_check, "find_bash", lambda setting=None: seen.setdefault("setting", setting) and None)
     with pytest.raises(up.UpgradeRefused, match="bash was not found"):
         up.upgrade(copy, release(tmp_path / "new", "1.3", {"kpi_store/tool.py": "A = 2\n"}), say=lambda *_: None,
-                   environ={"KPI_STORE_LOCAL": str(tmp_path / "stores.toml")})
+                   environ={"ONTOLOGY_LOCAL_SETTINGS": str(tmp_path / "stores.toml")})
     assert seen["setting"] == "/my/bash"
 
 

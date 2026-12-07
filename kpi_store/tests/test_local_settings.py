@@ -126,9 +126,9 @@ def test_a_step_names_the_table_it_lacks(tmp_path):
 
 
 def test_the_file_is_named_by_the_argument_or_the_environment(tmp_path):
-    assert ls.locate("a.toml", {"KPI_STORE_LOCAL": "b.toml"}) == Path("a.toml")
-    assert ls.locate(None, {"KPI_STORE_LOCAL": "b.toml"}) == Path("b.toml")
-    with pytest.raises(ls.LocalSettingsError, match="--stores <file>, or set KPI_STORE_LOCAL"):
+    assert ls.locate("a.toml", {"ONTOLOGY_LOCAL_SETTINGS": "b.toml"}) == Path("a.toml")
+    assert ls.locate(None, {"ONTOLOGY_LOCAL_SETTINGS": "b.toml"}) == Path("b.toml")
+    with pytest.raises(ls.LocalSettingsError, match="--stores <file>, or set ONTOLOGY_LOCAL_SETTINGS"):
         ls.locate(None, {})
     with pytest.raises(ls.LocalSettingsError, match="cannot read the local settings file"):
         ls.load(tmp_path / "missing.toml", {}, support.ROOT)

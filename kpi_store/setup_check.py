@@ -59,7 +59,7 @@ CHECK_SCRIPT_TOOLS = ("for p in python3 python py; do "
                       "uv --version; exit; fi; done; exit 1")
 # The one fix for every check that could not read the local settings file.
 SETTINGS_FIX = ("Copy kpi_store/stores.example.toml to a folder outside the release folder, fill it in, and pass "
-                "its path with --stores or set KPI_STORE_LOCAL to it")
+                "its path with --stores or set ONTOLOGY_LOCAL_SETTINGS to it")
 
 
 class Context:

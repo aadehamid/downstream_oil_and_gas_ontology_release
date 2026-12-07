@@ -456,9 +456,9 @@ its commands with that in mind.
 | `shared-drive` | A copy of the release on a Windows machine with a stand-in for the client's shared drive: a drive `S:` that holds `Commercial Planning/Shared`. | `DOC_SNIPPETS_SHARED_DRIVE` is set. |
 
 The `first-run` context is for the runbook, whose commands find the local settings file through the variable
-`KPI_STORE_LOCAL`. The context gives its blocks that variable, with the value of `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS`.
+`ONTOLOGY_LOCAL_SETTINGS`. The context gives its blocks that variable, with the value of `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS`.
 The file must name test stores and a rehearsal workspace, never the client's. `ONTOLOGY_REHEARSAL_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
-`KPI_STORE_LOCAL`, also when your own terminal has it set.
+`ONTOLOGY_LOCAL_SETTINGS`, also when your own terminal has it set.
 
 The `first-run` context is one chain for the whole check, because the stores it loads are shared. The registry
 names the runbook as its `owner`. A block of another document that says `run=first-run` runs in the same folder,
@@ -656,7 +656,7 @@ prints those four cells for every skipped block. Write the last two cells yourse
 | `HANDOUT.md` | 1. Set up the machine, once | `& "$HOME\kpi-store-local\databricks-cli\databricks.exe" auth` | `needs-browser-sign-in` | It is the runbook's sign-in with the path of the unpacked command line, which the runbook's row above stands for. The Windows test job runs the command line from that unpacked folder, named in the settings. | A person, in a browser. |
 | `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 3.2 Core formulas | `3-2-1 Ex-RVO, $/bbl` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
 | `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 3.2 Core formulas | `3-2-1 Inc-RVO, $/bbl` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
-| `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 4.4 MPC-weighted 3-2-1 | `Before 5 May 2024: (USGC × 0.40) + (Chicago × 0.40) + (LA ×` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
+| `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 4.4 Company-weighted 3-2-1 | `Before 5 May 2024: (USGC × 0.40) + (Chicago × 0.40) + (LA ×` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
 | `ds_business_process/validation/README.md` | Run them | `uv run --with rdflib --with pyshacl --with owlready2 python` | `illustration` | The angle brackets stand for files a batch makes. `scripts/check.sh` runs the same tests with pinned versions (`ds_business_process/validation` and the batch tests). | Anyone, with their own candidate files. |
 | `scripts/DOC-SNIPPETS.md` | A block the check cannot run: `skip` | `databricks auth login` | `needs-browser-sign-in` | It is this page's example of the `skip` tag, so it must be skipped. `scripts/test_doc_snippets.py` tests the tag. | A person, in a browser. |
 | `scripts/DOC-SNIPPETS.md` | A block the check cannot run: `skip` | `Databricks -> Fuseki -> Neo4j` | `illustration` | It is this page's example of a sketch. `scripts/test_doc_snippets.py` tests the tag. | Nobody. It is a sketch. |

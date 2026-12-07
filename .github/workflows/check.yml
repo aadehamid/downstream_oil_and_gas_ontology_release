@@ -426,7 +426,7 @@ jobs:
           local="$(cygpath -m "$RUNNER_TEMP")/kpi-local"
           mkdir -p "$local/dl" "$local/runs"
           echo "LOCAL=$local" >> "$GITHUB_ENV"
-          echo "KPI_STORE_LOCAL=$local/stores.toml" >> "$GITHUB_ENV"
+          echo "ONTOLOGY_LOCAL_SETTINGS=$local/stores.toml" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/kpi-local/dl
@@ -670,8 +670,8 @@ jobs:
         shell: pwsh
         run: |
           $account = Get-ItemProperty -Path HKCU:\Environment
-          "KPI_STORE_LOCAL = $($account.KPI_STORE_LOCAL)"
-          if ($account.KPI_STORE_LOCAL -ne "$HOME\kpi-store-local\stores.toml") { exit 1 }
+          "ONTOLOGY_LOCAL_SETTINGS = $($account.ONTOLOGY_LOCAL_SETTINGS)"
+          if ($account.ONTOLOGY_LOCAL_SETTINGS -ne "$HOME\kpi-store-local\stores.toml") { exit 1 }
           # The runbook's two commands with the user folder in them, for a user name that holds a space. PowerShell lets no
           # script set its user folder variable, so another variable stands for it; the quoting and the expansion are the same.
           $folder = Join-Path $env:RUNNER_TEMP "Jo Smith"
@@ -762,7 +762,7 @@ jobs:
           python - <<'PY'
           import csv, os, tomllib
           from pathlib import Path
-          settings = Path(os.environ["KPI_STORE_LOCAL"])
+          settings = Path(os.environ["ONTOLOGY_LOCAL_SETTINGS"])
           with settings.open("rb") as f:
               run_folder = Path(tomllib.load(f)["release"]["run_folder"])
           if not run_folder.is_absolute():
