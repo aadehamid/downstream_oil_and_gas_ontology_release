@@ -3,7 +3,8 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?price ?definition ?source ?profile ?version ?commodity ?specification ?location ?terms ?currency WHERE {
+SELECT ?price ?definition ?source ?profile ?profileSource ?version ?commodity ?specification
+       ?location ?terms ?currency ?currencyNotApplicable WHERE {
   VALUES ?price {
     <https://w3id.org/ds-bp/ontology/price/opis-lcfs>
     <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>
@@ -16,15 +17,15 @@ SELECT ?price ?definition ?source ?profile ?version ?commodity ?specification ?l
   }
   ?price a dsbp:MarketPrice ; skos:definition ?definition ; dcterms:source ?source .
   OPTIONAL {
-    ?profile a dsbp:MarketQuotationProfile ;
-      dsbp:profilePriceDefinition ?price ;
-      dcterms:source ?source ;
-      dsbp:profileMethodologyVersion ?version ;
-      dsbp:quotedCommodity ?commodity ;
-      dsbp:quotedSpecification ?specification ;
-      dsbp:quotationDeliveryTerms ?terms ;
-      dsbp:quotationCurrency ?currency .
+    ?profile dsbp:profilePriceDefinition ?price .
+    OPTIONAL { ?profile dcterms:source ?profileSource }
+    OPTIONAL { ?profile dsbp:profileMethodologyVersion ?version }
+    OPTIONAL { ?profile dsbp:quotedCommodity ?commodity }
+    OPTIONAL { ?profile dsbp:quotedSpecification ?specification }
     OPTIONAL { ?profile dsbp:quotationLocation ?location }
+    OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?terms }
+    OPTIONAL { ?profile dsbp:quotationCurrency ?currency }
+    OPTIONAL { ?profile dsbp:currencyNotApplicable ?currencyNotApplicable }
   }
 }
 ORDER BY ?price ?profile ?source

@@ -422,6 +422,7 @@ shp:QuotationProfileMatchesObservation a sh:SPARQLConstraint ;
 shp:MarketQuotationProfile a sh:NodeShape ;
     sh:targetClass dsbp:MarketQuotationProfile ;
     sh:targetObjectsOf dsbp:quotationProfile ;
+    sh:targetSubjectsOf dsbp:profilePriceDefinition ;
     sh:class dsbp:MarketQuotationProfile ;
     sh:nodeKind sh:IRI ;
     sh:closed true ;

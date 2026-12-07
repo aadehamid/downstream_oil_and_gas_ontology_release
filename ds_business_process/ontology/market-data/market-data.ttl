@@ -1973,7 +1973,7 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
 
 <https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
     skos:prefLabel "CARB monthly LCFS reported transfer average"@en ;
-    skos:definition "The average price in dollars per credit reported by CARB for the month in its LCFS credit transfer activity report. CARB excludes zero and near-zero priced transfers from the price calculation."@en ;
+    skos:definition "The monthly average price in dollars per credit reported by CARB. The October 2026 report includes completed transfers and proposed transfers pending buyer confirmation. The reported price excludes zero and near-zero priced transfers."@en ;
     skos:notation "carb-lcfs-monthly-transfer-average" ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
@@ -1981,7 +1981,7 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
 
 <https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
     skos:prefLabel "Oregon DEQ monthly CFP volume-weighted transfer average"@en ;
-    skos:definition "The monthly average credit transfer price reported by Oregon DEQ. It sums the reported transaction values, each calculated as the price times the credits traded, and divides by the total credit volume traded over the month."@en ;
+    skos:definition "The monthly volume-weighted average price in dollars per credit reported by Oregon DEQ. The October 2026 workbook excludes zero and near-zero priced transfers from the price shown."@en ;
     skos:notation "oregon-deq-cfp-monthly-transfer-average" ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
