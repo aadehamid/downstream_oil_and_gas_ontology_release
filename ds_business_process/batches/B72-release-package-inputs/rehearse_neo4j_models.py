@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from neo4j_model_lifecycle import technical_namespace
 from project_logical_model import plan
 
 
@@ -29,13 +30,11 @@ try:
                      'observe_reference': hash_graph}
             if inputs['technical']:
                 companion = inputs['model_companion']
-                if companion is not None:
-                    session.execute_write(operate, 'load', companion, **scope)
+                loaded = session.execute_write(operate, 'load', companion, **scope) if companion is not None else None
                 result = rehearse(session, *inputs['plans'], overlay=TECHNICAL, model_companion=companion, **scope)
                 if companion is not None:
-                    report = session.execute_write(operate, 'reset', companion, **scope)
-                    if not report['changed'] or report['state'] != 'empty':
-                        raise ModelRehearsalError('The fixed Logical Model did not reset after the rehearsal.')
+                    result['companion_load'] = loaded
+                    result['companion_reset'] = session.execute_write(operate, 'reset', companion, **scope)
             else:
                 result = rehearse(session, *inputs['plans'], **scope)
 except ModelRehearsalError as error:
@@ -57,6 +56,20 @@ def selected_plans(bundle, index, choices, *, preview):
     replacement = plan(bundle, index, *choices[2:], preview=preview)
     if initial["model_dataset_sha256"] == replacement["model_dataset_sha256"]:
         raise ValueError("Use two different reviewed model datasets.")
+    return initial, replacement
+
+
+def selected_technical_plans(bundle, index, run, commit, outputs, choices, *, preview):
+    if all(choice is None for choice in choices):
+        return None
+    if not all(choices) or choices[1] == choices[3]:
+        raise ValueError("Supply two different reviewed Technical Graph datasets and both SHA-256 digests.")
+    from project_technical_graph import verified_plans
+
+    initial, replacement = verified_plans(bundle, index, run, commit, outputs,
+                                          [choices[:2], choices[2:]], preview=preview)
+    if technical_namespace(initial["graph"]) != technical_namespace(replacement["graph"]):
+        raise ValueError("Use the same deployment namespace for both Technical Graph selections.")
     return initial, replacement
 
 

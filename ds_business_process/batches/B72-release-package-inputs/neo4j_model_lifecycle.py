@@ -120,6 +120,13 @@ def confirm_reference(tx, database_id, reference_hash, observe_reference):
         raise ModelRehearsalError("Neo4j reference projection differs from the verified selection.")
 
 
+def technical_namespace(graph):
+    base, separator, capture = graph.rpartition("/observations/")
+    if not base or not separator or not capture:
+        raise ModelRehearsalError("Use a capture-scoped Technical Graph IRI.")
+    return base
+
+
 def confirm_companion(tx, expected):
     observed = observe(tx)
     if (expected is None and not observed["empty"]) or (expected is not None and not matches(observed, expected)):
@@ -137,14 +144,16 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
         raise ModelRehearsalError(f"Unknown model operation {action!r}.")
     if (action == "replace") != (previous is not None):
         raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
-    if overlay is TECHNICAL and previous is not None:
-        same_capture_scope = plan["graph"].rpartition("/observations/")[0] == previous["graph"].rpartition("/observations/")[0]
-        same_reference = all(plan[key] == previous[key]
-                             for key in ("source_commit", "reference_sha256", "loadable_sha256"))
-        if not same_capture_scope or not same_reference:
-            raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
+    if overlay == TECHNICAL:
+        namespace = technical_namespace(plan["graph"])
+        if previous is not None:
+            same_capture_scope = namespace == technical_namespace(previous["graph"])
+            same_reference = all(plan[key] == previous[key]
+                                 for key in ("source_commit", "reference_sha256", "loadable_sha256", "preview"))
+            if not same_capture_scope or not same_reference:
+                raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
     confirm_reference(tx, database_id, reference_hash, observe_reference)
-    if overlay is TECHNICAL:
+    if overlay == TECHNICAL:
         confirm_companion(tx, model_companion)
     before = observe(tx, overlay=overlay)
     current = matches(before, plan, overlay=overlay)
@@ -184,7 +193,7 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
 
     after = observe(tx, overlay=overlay)
     confirm_reference(tx, database_id, reference_hash, observe_reference)
-    if overlay is TECHNICAL:
+    if overlay == TECHNICAL:
         confirm_companion(tx, model_companion)
     if action == "reset":
         if not after["empty"]:
@@ -217,6 +226,15 @@ def rehearse(session, initial, replacement, *, overlay=MODEL, **scope):
         raise ModelRehearsalError(f"Model rehearsal {mode} accepted a mismatched overlay.")
 
     evidence = {"initial_check": step("check", initial, "empty", False)}
+    if overlay == TECHNICAL and scope.get("model_companion") is not None:
+        try:
+            session.execute_write(operate, "load", initial, overlay=overlay, **{**scope, "model_companion": None})
+        except ModelRehearsalError as error:
+            if str(error) != "The fixed Logical Model differs from the selected rehearsal.":
+                raise
+        else:
+            raise ModelRehearsalError("The Technical Graph rehearsal accepted an unexpected Logical Model.")
+        evidence["check_after_refused_companion"] = step("check", initial, "empty", False)
     edge = next((row for row in initial["edges"] if row["ontology"]), None)
     if edge:
         absent = "urn:dsbp:rehearsal:missing-model-target"

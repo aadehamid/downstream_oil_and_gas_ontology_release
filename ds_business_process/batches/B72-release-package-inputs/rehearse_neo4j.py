@@ -19,7 +19,7 @@ from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
 from neo4j_model_lifecycle import TECHNICAL, expectation, matches_expectation
 from neo4j_observation import observe
-from rehearse_neo4j_models import rehearse_models, selected_plans
+from rehearse_neo4j_models import rehearse_models, selected_plans, selected_technical_plans
 
 PLUGIN_DIGESTS = {
     "4df40cea7444ea193d08f8a679aa998c498196fe149c8c02badb998f1c9580fb": "apoc.jar",
@@ -291,6 +291,17 @@ def save_store_checks(work, projected, scratch, *, commit, separator, logins, da
     return {name: sha256(content).hexdigest() for name, content in checks.items()}
 
 
+def verify_technical_reports(reports, expected, companion):
+    for role, report in reports.items():
+        if not matches_expectation(report["replacement_check"], expected):
+            raise ValueError(f"The {role} Technical Graph check differs from the selected overlay.")
+        if companion is not None:
+            loaded, reset = report["companion_load"], report["companion_reset"]
+            if (not matches_expectation(loaded, companion) or loaded.get("changed") is not True
+                    or reset.get("changed") is not True or reset.get("state") != "empty" or reset.get("empty") is not True):
+                raise ValueError(f"The {role} Logical Model companion observations differ from the rehearsal.")
+
+
 def save_model_store_checks(work, model_reports, replacement):
     expected = expectation(replacement)
     checks = {}
@@ -367,17 +378,10 @@ def execute(args):
         raise ValueError("The model plans and Neo4j projection must use the same reference selection.")
     technical_fields = ("technical_dataset", "technical_sha256", "replacement_technical_dataset",
                         "replacement_technical_sha256")
-    technical_choices = tuple(getattr(args, field, None) for field in technical_fields)
-    technical_plans = None
-    if any(technical_choices):
-        if not all(technical_choices) or technical_choices[1] == technical_choices[3]:
-            raise ValueError("Supply two different reviewed Technical Graph datasets and both SHA-256 digests.")
-        from project_technical_graph import verified_plans
-
-        technical_plans = verified_plans(bundle, args.index, run, commit, outputs,
-                                         [technical_choices[:2], technical_choices[2:]], preview=args.preview)
-        if len({plan["graph"].rpartition("/observations/")[0] for plan in technical_plans}) != 1:
-            raise ValueError("Use the same deployment namespace for both Technical Graph selections.")
+    technical_plans = selected_technical_plans(
+        bundle, args.index, run, commit, outputs, tuple(getattr(args, field, None) for field in technical_fields),
+        preview=args.preview,
+    )
     names = (ANSWER,) if args.fuseki_jar is None else (ANSWER, WALKS)
     committed = indexed.committed_files(commit, names)
     answer = committed[ANSWER]
@@ -476,6 +480,8 @@ def execute(args):
                 )
                 evidence["technicalExpected"] = expectation(technical_plans[1], overlay=TECHNICAL)
                 evidence["technicalModelCompanion"] = expectation(companion) if companion else None
+                verify_technical_reports(evidence["technicalRehearsal"], evidence["technicalExpected"],
+                                         evidence["technicalModelCompanion"])
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0

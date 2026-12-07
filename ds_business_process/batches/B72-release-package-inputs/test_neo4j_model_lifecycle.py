@@ -63,6 +63,7 @@ def test_partial_model_pair_refused_without_reading_any_plan(monkeypatch):
 def technical():
     return {
         "source_commit": "reference",
+        "preview": False,
         "technical_dataset_sha256": "technical",
         "reference_sha256": "verified-rdf",
         "loadable_sha256": "verified-neo4j",
@@ -77,6 +78,7 @@ def technical():
     {"reference_sha256": "other RDF"},
     {"loadable_sha256": "other projection"},
     {"source_commit": "other commit"},
+    {"preview": True},
 ])
 def test_technical_replacement_checks_reference_and_deployment_before_access(technical, changed):
     with pytest.raises(ValueError, match="same deployment namespace and reference package"):
@@ -106,3 +108,21 @@ def test_technical_marker_binds_both_reference_proofs_and_capture(technical):
     }
     for key in props.keys() - {"content_sha256"}:
         assert props[key] == technical[key]
+
+
+@pytest.mark.parametrize("graph", ["https://example.org/unrelated", "/observations/capture",
+                                  "https://example.org/facility/observations/"])
+def test_technical_operation_rejects_malformed_capture_scope(technical, graph):
+    with pytest.raises(ValueError, match="capture-scoped Technical Graph IRI"):
+        model.operate(object(), "load", {**technical, "graph": graph}, database_id="db", reference_hash="expected",
+                      observe_reference=None, overlay=model.TECHNICAL)
+
+
+@pytest.mark.parametrize("choices", [
+    (None, "", None, None),
+    ("start", "same", "end", "same"),
+    ("start", "first", "end", None),
+])
+def test_technical_selection_rejects_invalid_pair_before_reading(choices):
+    with pytest.raises(ValueError, match="two different reviewed Technical Graph datasets"):
+        rehearsal.selected_technical_plans(None, None, None, None, None, choices, preview=False)

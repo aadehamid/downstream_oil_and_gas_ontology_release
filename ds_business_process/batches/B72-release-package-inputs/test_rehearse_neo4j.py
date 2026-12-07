@@ -480,3 +480,32 @@ def test_model_receipts_bind_overlay_observations_to_the_reference_database(tmp_
         receipt = json.loads((tmp_path / filename).read_bytes())
         assert receipt["databaseId"] == role
         assert receipt["modelOverlay"] == {"expected": expected, "observed": observed, "matches": True}
+
+
+@pytest.mark.parametrize("problem, message", [
+    ("technical", "Technical Graph check differs"),
+    ("companion_load", "Logical Model companion observations differ"),
+    ("companion_reset", "Logical Model companion observations differ"),
+])
+def test_technical_receipt_rejects_invalid_worker_observations(problem, message):
+    def expected(marker):
+        return {"marker": {"content_sha256": marker}, "node_count": 2, "edge_count": 1}
+
+    def checked(plan, *, changed):
+        return {**plan, "content_sha256": plan["marker"]["content_sha256"],
+                "empty": False, "inbound": False, "changed": changed}
+
+    technical, companion = expected("technical"), expected("logical")
+    reports = {"source": {
+        "replacement_check": checked(technical, changed=False),
+        "companion_load": checked(companion, changed=True),
+        "companion_reset": {"changed": True, "state": "empty", "empty": True},
+    }}
+    rehearsal.verify_technical_reports(reports, technical, companion)
+
+    if problem == "technical":
+        reports["source"]["replacement_check"]["content_sha256"] = "unexpected"
+    else:
+        reports["source"][problem]["changed"] = False
+    with pytest.raises(ValueError, match=message):
+        rehearsal.verify_technical_reports(reports, technical, companion)
