@@ -1,16 +1,17 @@
 """Export an advisory Neo4j Graph Specification from the verified RDF package selection."""
 
 import argparse
+from collections import namedtuple
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
-import runpy
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 from jsonschema import Draft202012Validator, ValidationError
 from rdflib import Graph, Literal, URIRef
-from rdflib.compare import to_canonical_graph
 from rdflib.namespace import RDFS, SKOS
 
 import build_index
@@ -21,6 +22,27 @@ SCHEMA = "ds_business_process/projection/neo4j-spec-schema-1.1.0.json"
 DESTINATION = "projection/neo4j-spec.json"
 TOOL = "skills/ontology-to-lpg/scripts/"
 RESOURCE = "Resource"
+MAPPER_FILES = {TOOL + name for name in ("build.py", "check_projection_rules.py", "package_selection.py", "shell.py")}
+PropertyType = namedtuple("PropertyType", "base listed required")
+MAPPER = """
+import json
+from pathlib import Path
+import sys
+
+from rdflib import Graph
+from rdflib.compare import to_canonical_graph
+
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / sys.argv[2]))
+from build import check_prefixes, element_types, load_config
+
+settings = load_config(root / "projection-config.json")
+check_prefixes(settings.prefixes, "_")
+data = Graph().parse(root / "data.nt", format="nt")
+shapes = to_canonical_graph(Graph().parse(root / "shapes.nt", format="nt"))
+nodes, relations, omissions = element_types(settings, shapes, data, "_")
+print(json.dumps([nodes, {key: sorted(pairs) for key, pairs in relations.items()}, omissions, settings.prefixes]))
+"""
 
 
 class SpecMismatch(ValueError):
@@ -107,6 +129,34 @@ def export(bundle, index_path, *, preview=False):
     return design(bundle, selection, preview=preview)
 
 
+def map_elements(bundle, receipt, profile, data, shapes):
+    scripts = {row["path"]: row["sha256"] for row in json.loads(receipt)["files"]}
+    if missing := MAPPER_FILES - scripts.keys():
+        raise ValueError(f"The staged skill recipe is missing Neo4j mapper files: {', '.join(sorted(missing))}")
+    default_temp = Path.home() / "AppData/Local/Temp" if os.name == "nt" else Path("/tmp")
+    parent = Path(os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or default_temp)
+    for protected in (bundle, indexed.preflight.PROJECT.parent):
+        if build_index.selector.path_uses_root(parent, protected):
+            raise ValueError("The Neo4j mapper needs a temporary workspace outside the package and checkout.")
+    with TemporaryDirectory(prefix="neo4j-spec-", dir=build_index.operator_directory(parent)) as directory:
+        root = Path(directory)
+        (root / "projection-config.json").write_bytes(profile)
+        for path in sorted(MAPPER_FILES):
+            indexed.checked_copy(bundle, path, scripts[path], root / path)
+        data.serialize(destination=root / "data.nt", format="nt", encoding="utf-8")
+        shapes.serialize(destination=root / "shapes.nt", format="nt", encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", MAPPER, str(root), TOOL],
+            cwd=root, capture_output=True, text=True,
+        )
+        if result.returncode:
+            raise ValueError("The staged Neo4j mapper failed to read the projection inputs.")
+    nodes, relations, omissions, prefixes = json.loads(result.stdout)
+    typed_nodes = {label: {key: PropertyType(*prop) for key, prop in properties.items()}
+                   for label, properties in nodes.items()}
+    return typed_nodes, relations, omissions, prefixes
+
+
 def design(bundle, selection, *, preview=False, require_committed_exporter=False):
     index = build_index.verify_index_bytes(bundle, selection, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES or index.get("preview", False) != preview:
@@ -127,21 +177,8 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
             raise ValueError("The Neo4j exporter or its projection helpers differ from the package source commit.")
 
     data = verified_graph(bundle, index)
-    shapes = to_canonical_graph(verified_graph(bundle, index, shapes=True))
-    scripts = [row for row in json.loads(receipt)["files"] if row["path"].startswith(TOOL)]
-    with TemporaryDirectory(prefix="neo4j-spec-") as directory:
-        root = Path(directory)
-        config = root / "projection-config.json"
-        config.write_bytes(profile)
-        for row in scripts:
-            indexed.checked_copy(bundle, row["path"], row["sha256"], root / row["path"])
-        sys.path.insert(0, str(root / TOOL))
-        try:
-            builder = runpy.run_path(str(root / TOOL / "build.py"))
-            settings = builder["load_config"](config)
-            nodes, relations, omissions = builder["element_types"](settings, shapes, data, "_")
-        finally:
-            sys.path.pop(0)
+    shapes = verified_graph(bundle, index, shapes=True)
+    nodes, relations, omissions, prefixes = map_elements(bundle, receipt, profile, data, shapes)
     provenance = {
         "sourceCommit": index["commit"], "sourceIndexSha256": sha256(selection).hexdigest(),
         "skillReceiptSha256": sha256(receipt).hexdigest(), "schemaSha256": sha256(schema).hexdigest(),
@@ -149,7 +186,7 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
         "exporterSha256": sha256(exporter_bytes).hexdigest(),
         "operatorTools": tools,
     }
-    return document(data, nodes, relations, omissions, settings.prefixes, json.loads(schema), index, provenance)
+    return document(data, nodes, relations, omissions, prefixes, json.loads(schema), index, provenance)
 
 
 def staged_path(bundle):

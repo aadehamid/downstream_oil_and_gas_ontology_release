@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+from pathlib import Path
 import sys
 from types import SimpleNamespace
 
@@ -10,6 +11,48 @@ from jsonschema import ValidationError
 from rdflib import Graph
 
 import export_neo4j_spec as exporter
+
+
+@pytest.fixture
+def mapper_inputs(tmp_path):
+    bundle = tmp_path / "bundle"
+    files = []
+    checkout = exporter.indexed.preflight.PROJECT.parent
+    for name in sorted(exporter.MAPPER_FILES):
+        content = (checkout / name).read_bytes()
+        copied = bundle / name
+        copied.parent.mkdir(parents=True, exist_ok=True)
+        copied.write_bytes(content)
+        files.append({"path": name, "sha256": sha256(content).hexdigest()})
+    profile = json.dumps({"rule4": "4a", "rule4_reason": "fixture", "own_namespaces": ["urn:example:"],
+                          "prefixes": {"ex": "urn:example:"}})
+    return bundle, json.dumps({"files": files}).encode(), profile.encode()
+
+
+def test_mapper_uses_verified_scripts_in_a_fresh_process(mapper_inputs, monkeypatch):
+    monkeypatch.setitem(sys.modules, "build", None)
+    monkeypatch.setitem(sys.modules, "check_projection_rules", None)
+    monkeypatch.setenv("PYTHONPATH", str(Path(__file__).parent))
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:PumpShape sh:targetClass ex:Pump ;
+            sh:property [ sh:path ex:name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+    """, format="turtle")
+    nodes, relationships, _, prefixes = exporter.map_elements(*mapper_inputs, Graph(), shapes)
+    assert prefixes == {"ex": "urn:example:"}
+    assert not relationships
+    assert nodes == {"ex_Pump": {"ex_name": exporter.PropertyType("STRING", False, True)}}
+
+
+def test_mapper_refuses_missing_receipt_files_and_bundle_scratch(mapper_inputs, monkeypatch):
+    bundle, receipt, profile = mapper_inputs
+    with pytest.raises(ValueError, match="missing Neo4j mapper files"):
+        exporter.map_elements(bundle, b'{"files":[]}', profile, Graph(), Graph())
+    monkeypatch.setenv("TMPDIR", str(bundle))
+    with pytest.raises(ValueError, match="temporary workspace must|needs a temporary workspace"):
+        exporter.map_elements(bundle, receipt, profile, Graph(), Graph())
 
 
 def test_spec_keeps_properties_and_all_relationship_pairs():
