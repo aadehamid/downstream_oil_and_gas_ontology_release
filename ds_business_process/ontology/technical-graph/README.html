@@ -214,7 +214,8 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
     ds_business_process/batches/B72-release-package-inputs/project_technical_graph.py \
     --release-tree "$bundle" --index "$index" --projection "$projection" \
     --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"</code></pre>
-<p>Add <code>--preview</code> for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. The plan links to existing reference nodes where the verified projection contains them. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.</p>
+<p>Add <code>--preview</code> for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. Save the JSON with the evidence. The plan can link to reference nodes whose IRIs appear as subjects in the verified projection. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.</p>
+<p>Neo4j reserves <code>_neo4j/</code> within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>

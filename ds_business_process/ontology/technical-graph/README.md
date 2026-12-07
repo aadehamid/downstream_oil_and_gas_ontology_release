@@ -116,4 +116,6 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglo
     --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"
 ```
 
-Add `--preview` for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. The plan links to existing reference nodes where the verified projection contains them. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.
+Add `--preview` for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. Save the JSON with the evidence. The plan can link to reference nodes whose IRIs appear as subjects in the verified projection. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.
+
+Neo4j reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.

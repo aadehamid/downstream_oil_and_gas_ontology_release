@@ -83,6 +83,8 @@ def project(dataset, loadable):
 
     subject_rows = {}
     for quad in dataset:
+        if not isinstance(quad.subject, ox.NamedNode) or not isinstance(quad.object, (ox.NamedNode, ox.Literal)):
+            raise ValueError("Neo4j requires named subjects and IRI or literal objects in the Technical Graph.")
         iri = quad.subject.value
         if iri.startswith(projection_namespace) or (
             isinstance(quad.object, ox.NamedNode) and quad.object.value.startswith(projection_namespace)
@@ -92,7 +94,7 @@ def project(dataset, loadable):
             subject_rows.setdefault(iri, []).append(quad)
     for uri, rows in subject_rows.items():
         types = sorted({row.object.value for row in rows if row.predicate == TYPE and isinstance(row.object, ox.NamedNode)})
-        labels = sorted({label for iri in types for label in LABELS.get(iri, ())})
+        labels = sorted({f"Tech{label}" for iri in types for label in LABELS.get(iri, ())})
         literals = sorted(f"{row.predicate} {row.object}" for row in rows if isinstance(row.object, ox.Literal))
         names = sorted({row.object.value for row in rows
                         if row.predicate == LABEL and isinstance(row.object, ox.Literal)})
@@ -102,7 +104,7 @@ def project(dataset, loadable):
         if literals:
             properties["rdf_literals"] = literals
         if names:
-            properties["name"] = names[0] if len(names) == 1 else names
+            properties["names"] = names
         add_node(uri, labels, **properties)
 
     for row in dataset:
@@ -131,8 +133,12 @@ def plan(bundle, index, projection, technical_dataset, technical_sha256, *, prev
     if commit != reference_commit:
         raise ValueError("The Technical Graph and Neo4j projection use different source commits.")
     technical = read_technical_dataset(technical_dataset, technical_sha256, reference, commit, rdfstore)
-    loadable = checked_file(projection, LOADABLE, outputs[LOADABLE])
-    return {"source_commit": commit, "loadable_sha256": outputs[LOADABLE], "preview": preview,
+    loadable_sha256 = outputs.get(LOADABLE)
+    if not loadable_sha256:
+        raise ValueError(f"The offline projection receipt must include {LOADABLE}.")
+    loadable = checked_file(projection, LOADABLE, loadable_sha256)
+    return {"source_commit": commit, "reference_sha256": rdfstore.dataset_hash(reference),
+            "loadable_sha256": loadable_sha256, "preview": preview,
             "technical_dataset_sha256": technical_sha256, **project(technical, loadable)}
 
 
@@ -148,7 +154,7 @@ def main():
     try:
         result = plan(args.release_tree, args.index, args.projection, args.technical_dataset,
                       args.technical_sha256, preview=args.preview)
-    except (OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
+    except (OSError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
 

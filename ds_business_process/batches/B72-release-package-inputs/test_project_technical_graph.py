@@ -1,12 +1,15 @@
 """Check Technical Graph row completeness and the Neo4j namespace boundary."""
 
 from collections import defaultdict
+from hashlib import sha256
 import json
+import sys
 
 import pyoxigraph as ox
 import pytest
 from rdflib.namespace import RDF
 
+import project_technical_graph as projection
 from project_technical_graph import project
 from test_export_technical_discovery import DEPLOY
 from test_load_fuseki import rdfstore
@@ -44,9 +47,14 @@ def test_preserves_verified_technical_triples_without_minting_reference_nodes(se
     loadable = (f"<{MEASURE}> <https://example.org/p> <https://example.org/o> .\n"
                 f"<{DESIGN}> <https://example.org/p> <https://example.org/o> .\n").encode()
     rows = project(dataset, loadable)
-    assert json.dumps(rows) == json.dumps(project(dataset, loadable))
+    reordered = ox.Dataset(reversed(list(dataset)))
+    assert json.dumps(rows) == json.dumps(project(reordered, loadable))
     props = {node["props"]["uri"]: node for node in rows["nodes"]}
-    assert all(node["labels"][0] == "Tech" and "Resource" not in node["labels"] for node in rows["nodes"])
+    assert all(
+        node["labels"][0] == "Tech" and all(label.startswith("Tech") for label in node["labels"])
+        for node in rows["nodes"]
+    )
+    assert all(isinstance(node["names"], list) for node in props.values() if "names" in node)
     assert str(MEASURE) not in props and str(DESIGN) not in props
     assert any(link["ontology"] and link["o"] == str(MEASURE) and link["t"] == "IMPLEMENTS" for link in rows["edges"])
     assert any(link["ontology"] and link["o"] == str(DESIGN) and link["t"] == "STATEMENT_SUBJECT"
@@ -71,3 +79,66 @@ def test_technical_subject_cannot_alias_a_reference_resource(selection):
     loadable = f"<https://example.org/reference> <https://example.org/p> <{DEPLOY}asset/example.sales.orders> ."
     with pytest.raises(ValueError, match="identities must be distinct"):
         project(dataset, loadable.encode())
+
+
+def test_rejects_an_unhandled_rdf_object(selection):
+    path, _, _, _, _ = selection
+    dataset = ox.Dataset(ox.parse(path=path, format=ox.RdfFormat.N_QUADS))
+    row = next(iter(dataset))
+    dataset.add(ox.Quad(ox.NamedNode(str(DEPLOY) + "asset"), row.predicate, ox.BlankNode(), row.graph_name))
+    with pytest.raises(ValueError, match="IRI or literal objects"):
+        project(dataset, b"")
+
+
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("commit", "different source commits"),
+    ("digest", "differs from its reviewed SHA-256"),
+    ("receipt", "receipt must include projection/loadable.nt"),
+])
+def test_cli_uses_verified_input_bindings(selection, tmp_path, monkeypatch, capsys, problem, message):
+    path, reference_digest, dataset, commit, library = selection
+    bundle = tmp_path / "package"
+    run = tmp_path / "run"
+    offline = run / projection.LOADABLE
+    offline.parent.mkdir(parents=True)
+    bundle.mkdir()
+    offline.write_text(f"<{MEASURE}> <https://example.org/p> <https://example.org/o> .\n")
+    loadable_digest = sha256(offline.read_bytes()).hexdigest()
+    index = bundle / "preview-index.json"
+    technical_digest = sha256(path.read_bytes()).hexdigest()
+    outputs = {} if problem == "receipt" else {projection.LOADABLE: loadable_digest}
+
+    def verify_inputs(selected_bundle, selected_index, selected_run, *, preview):
+        assert (selected_bundle, selected_index, selected_run) == (bundle.resolve(), index, run.resolve())
+        assert preview is True
+        return commit, None, outputs, None, None
+
+    def release_dataset(selected_bundle, selected_index, *, preview):
+        assert (selected_bundle, selected_index) == (bundle.resolve(), index)
+        assert preview is True
+        return dataset, "foreign" if problem == "commit" else commit, library
+
+    monkeypatch.setattr(projection, "verified_inputs", verify_inputs)
+    monkeypatch.setattr(projection, "release_dataset", release_dataset)
+    monkeypatch.setattr(sys, "argv", [
+        "project_technical_graph.py", "--release-tree", str(bundle), "--index", str(index),
+        "--projection", str(run), "--technical-dataset", str(path),
+        "--technical-sha256", "0" * 64 if problem == "digest" else technical_digest, "--preview",
+    ])
+    if problem:
+        with pytest.raises(SystemExit) as raised:
+            projection.main()
+        assert raised.value.code == 2
+        captured = capsys.readouterr()
+        assert message in captured.err and not captured.out
+        return
+
+    projection.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["source_commit"] == commit
+    assert result["preview"] is True
+    assert result["reference_sha256"] == reference_digest
+    assert result["technical_dataset_sha256"] == technical_digest
+    assert result["loadable_sha256"] == loadable_digest
+    assert any(edge["ontology"] and edge["o"] == str(MEASURE) for edge in result["edges"])
