@@ -114,10 +114,12 @@ def test_frozen_artifact_dispositions(tmp_path):
     artifact.write_bytes((BUILD["REPO"] / TARGET).read_bytes())
     resolved, missing, findings = BUILD["audit"](
         [published], {WORKING, PUBLISHED}, BUILD["REPO"], tmp_path, {PUBLISHED_TARGET: relative},
+        text_scan=BUILD["migrated_text_scan"](),
     )
     assert missing == [WORKING]
     assert not findings
     assert resolved[0]["target_path"] == relative
+    assert all(resolved[0][column] == 0 for column in BUILD["COLUMNS"][-4:])
     assert BUILD["audit"]([published], {PUBLISHED}, BUILD["REPO"], tmp_path, {})[2]
 
 
