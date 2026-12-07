@@ -835,6 +835,22 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     path.write_text(json.dumps([missing_evidence]), encoding="utf-8")
     with pytest.raises(ValueError, match="citation edits must match"):
         apply(rdflib.Graph() + graph, links, process_only, ds, path, register=register, rehearsal=True)
+    unverifiable = [
+        ({**record, "definitionEvidence": {**record["definitionEvidence"], "superseded": []}}, "citation edits"),
+        ({**record, "changes": [edit for edit in record["changes"] if edit["predicate"] != str(DCTERMS.source)]},
+         "approved public citation"),
+        ({**record, "changes": [edit for edit in record["changes"] if edit["predicate"] != str(SKOS.definition)]},
+         "needs a revised definition"),
+    ]
+    for sources in ([str(publication)], [str(old_publication), str(old_publication)]):
+        unverifiable.append(({**record, "definitionEvidence": {**record["definitionEvidence"], "superseded": sources}},
+                             "Superseded definition sources"))
+    for broken, message in unverifiable:
+        path.write_text(json.dumps([broken]), encoding="utf-8")
+        with pytest.raises(ValueError, match=message):
+            apply(rdflib.Graph() + graph, links, process_only, ds, path, register=register,
+                  party_path=party_path, rehearsal=True)
+
     path.write_text(json.dumps([record]), encoding="utf-8")
     result, decisions = apply(graph, links, process_only, ds, path, register=register,
                               party_path=party_path, rehearsal=True)

@@ -49,6 +49,8 @@ def build(source, cat, selection, intake):
         added = [] if (measure, DCTERMS.source, citation) in graph else [citation]
         if removed or added:
             changes.append(delta(DCTERMS.source, removed, added))
+    elif any(rules.values(answers, key) for key in ("T9", "T10", "T11")):
+        raise ValueError("The definition evidence requires a revised definition.")
 
     for predicate, add, remove, make_term, read_values in (
         (SKOS.altLabel, "T4", "T5", english, rules.values),

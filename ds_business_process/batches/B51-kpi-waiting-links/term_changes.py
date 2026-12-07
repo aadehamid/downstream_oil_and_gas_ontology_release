@@ -98,14 +98,16 @@ def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=
 
 
 def public_citation(evidence, dependencies):
-    if (not isinstance(evidence, dict) or set(evidence) != {"source", "locator", "superseded"}
-            or any(not isinstance(evidence[key], str) or not evidence[key].strip() for key in ("source", "locator"))
-            or not isinstance(evidence["superseded"], list)
-            or any(not isinstance(value, str) or not value.strip() for value in evidence["superseded"])):
+    if (not isinstance(evidence, dict) or set(evidence) - {"superseded"} != {"source", "locator"}
+            or any(not isinstance(evidence[key], str) or not evidence[key].strip() for key in ("source", "locator"))):
         raise ValueError("A definition evidence record needs one public source IRI and its supporting locator.")
     source = URIRef(evidence["source"])
-    superseded = {URIRef(value) for value in evidence["superseded"]}
-    if source in superseded or len(superseded) != len(evidence["superseded"]):
+    former_sources = evidence.get("superseded", [])
+    if not isinstance(former_sources, list) or any(not isinstance(value, str) or not value.strip()
+                                                   for value in former_sources):
+        raise ValueError("Superseded definition sources must be a list of IRIs.")
+    superseded = {URIRef(value) for value in former_sources}
+    if source in superseded or len(superseded) != len(former_sources):
         raise ValueError("Superseded definition sources must be distinct from each other and from the approved source.")
     owners = [owner for owner in dependencies if owner is not None
               and (source, RDF.type, DCTERMS.BibliographicResource) in owner]

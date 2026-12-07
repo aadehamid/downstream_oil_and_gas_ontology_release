@@ -19,6 +19,7 @@ INFORMED = DS["process/DSBP-P-000102"]
 ANOTHER = DS["process/DSBP-P-000103"]
 PUBLIC = URIRef("https://example.com/public-measure-method")
 SUPERSEDED = URIRef("https://example.com/superseded-measure-method")
+ALSO_SUPERSEDED = URIRef("https://example.com/previous-measure-method")
 
 
 @pytest.fixture
@@ -35,6 +36,8 @@ def package(tmp_path, monkeypatch):
     graph.add((MEASURE, DS.informsProcess, INFORMED))
     graph.add((MEASURE, DCTERMS.source, SUPERSEDED))
     graph.add((SUPERSEDED, RDF.type, DCTERMS.BibliographicResource))
+    graph.add((MEASURE, DCTERMS.source, ALSO_SUPERSEDED))
+    graph.add((ALSO_SUPERSEDED, RDF.type, DCTERMS.BibliographicResource))
     graph.add((PUBLIC, RDF.type, DCTERMS.BibliographicResource))
     graph.add((PUBLIC, DCTERMS.title, Literal("Synthetic public method fixture")))
     graph.add((PUBLIC, DCTERMS.publisher, Literal("Example publication")))
@@ -79,7 +82,7 @@ def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, p
     cat, data, source, options = package
     request = filled(T2="Former alias", T3="Updated definition", T4=["@Accepted alias"],
                      T5=["Former alias"], T6=[str(ANOTHER)], T7=[str(INFORMED)], T8="no",
-                     T9=str(PUBLIC), T10="Section 2. The text specifies the counted population.", T11=[str(SUPERSEDED)])
+                     T9=str(PUBLIC), T10="Section 2. The text specifies the counted population.", T11=[str(SUPERSEDED), str(ALSO_SUPERSEDED)])
     request.sign_offs["ontology-owner"] = {"name": "Fictional owner", "date": "2026-12-07"}
     form = tmp_path / "form.json"
     form.write_text(answers.dumps(request), encoding="utf-8")
@@ -96,12 +99,12 @@ def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, p
     assert plan["changes"] == [
         {"predicate": str(SKOS.prefLabel), "remove": ['"Original label"@en'], "add": ['"Former alias"@en']},
         {"predicate": str(SKOS.definition), "remove": ['"Original definition"@en'], "add": ['"Updated definition"@en']},
-        {"predicate": str(DCTERMS.source), "remove": [SUPERSEDED.n3()], "add": [PUBLIC.n3()]},
+        {"predicate": str(DCTERMS.source), "remove": [ALSO_SUPERSEDED.n3(), SUPERSEDED.n3()], "add": [PUBLIC.n3()]},
         {"predicate": str(SKOS.altLabel), "remove": ['"Former alias"@en'], "add": ['"@Accepted alias"@en']},
         {"predicate": str(DS.informsProcess), "remove": [URIRef(INFORMED).n3()], "add": [URIRef(ANOTHER).n3()]},
     ]
     assert plan["definitionEvidence"] == {"source": str(PUBLIC), "locator": request.answers["T10"],
-                                          "superseded": [str(SUPERSEDED)]}
+                                          "superseded": [str(ALSO_SUPERSEDED), str(SUPERSEDED)]}
     verify = ["check", str(form), *options, "--verify-term-change", str(output)]
     assert intake_main(verify) == 0
     record = tmp_path / "approval.json"
@@ -275,4 +278,16 @@ def test_definition_refuses_unrelated_or_new_citation_removal(package, citation)
     cat, data, working, _ = package
     request = filled(T3="Updated definition", T9=str(PUBLIC), T10="Section 2.", T11=[citation])
     with pytest.raises(ValueError, match="superseded citation must be an existing measure source"):
+        term_change.build(working, cat, data, request)
+
+
+@pytest.mark.parametrize(("definition", "message"), [
+    ("Original definition", "repeats the current value"),
+    ("", "evidence requires a revised definition"),
+])
+def test_definition_evidence_is_never_silently_dropped(package, definition, message):
+    cat, data, working, _ = package
+    request = filled(T2="Updated label", T3=definition, T9=str(PUBLIC), T10="Section 2.",
+                     T11=[str(SUPERSEDED)])
+    with pytest.raises(ValueError, match=message):
         term_change.build(working, cat, data, request)
