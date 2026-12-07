@@ -1,6 +1,6 @@
 # KPI module
 
-The KPI module defines measures and the processes they describe or inform. A measure's nature describes what it measures. Its roles show how people use it. A measure can serve several roles. The typical KPI role identifies a candidate that can track an objective. An organization selects its own KPI, owner and target.
+The KPI module defines measures and the processes they describe or inform. A measure's nature describes what it measures. Its roles show how people use it. A measure can serve several roles. The typical KPI role identifies a candidate that can track an objective. An organization selects its own KPI, owner and target. [Measurement evidence and predecessor trace](../../research/measurement-and-market-evidence.md)
 
 Use the measure's identifier to join it to other modules. Follow `isMeasureOf` to the primary Core process. Follow `informsProcess` to other processes that use it. The [link decision ledger](../../batches/B51-kpi-waiting-links/link-results.csv) records how the migration resolved or withheld individual links.
 

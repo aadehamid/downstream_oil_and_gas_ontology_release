@@ -1,6 +1,6 @@
 # Market Data and Commercial Risk
 
-Use this note to trace the earlier domain proposal to the 1.0 reference. The protected 1.2 baseline retains the proposal, the organization-specific assignments and the dated decisions. The current data domain register describes the responsibilities a deployment needs to assign. [Migration baseline](GOAL.md) · [Data domain register](DATA-DOMAIN-REGISTER.md)
+Use this note to trace the earlier domain proposal to the 1.0 reference. The protected 1.2 baseline retains the proposal, the organization-specific assignments and the dated decisions. The current data domain register describes the responsibilities a deployment needs to assign. [Migration baseline](GOAL.md) · [Data domain register](DATA-DOMAIN-REGISTER.md) · [Public measurement and market evidence](research/measurement-and-market-evidence.md)
 
 ## Market Data
 
