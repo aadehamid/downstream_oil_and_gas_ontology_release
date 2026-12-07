@@ -507,3 +507,86 @@ def test_indexed_databricks_notebook_dispatches_one_action(reviewed_package, pre
     assert run(action="replace", **new)["published"]
     assert run(action="reset", **new)["published"]
     assert spark.tables == {table: []}
+
+
+def model_dataset(value):
+    return ox.Dataset(ox.parse(
+        f'<urn:s> <urn:p> "source" <https://example.org/model/export> .\n'
+        f'<urn:s> <urn:p> "{value}" <https://example.org/model/annotations> .',
+        format=ox.RdfFormat.N_QUADS,
+    ))
+
+
+def test_model_graphs_load_replace_and_reset_without_rewriting_reference(rdfstore):
+    reference = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:o> <urn:reference> .',
+                                    format=ox.RdfFormat.N_QUADS))
+    original, replacement = model_dataset("old"), model_dataset("new")
+
+    class Store:
+        update_url = "http://127.0.0.1:1234/test/update"
+
+        def __init__(self):
+            self.engine = ox.Store()
+            self.engine.extend(reference)
+            self.updates = []
+
+        def export(self):
+            return ox.Dataset(self.engine)
+
+        def _request(self, url, method, content, headers):
+            update = content.decode()
+            assert "<urn:reference>" not in update
+            self.updates.append(update)
+            self.engine.update(update)
+
+    store = Store()
+    for action, model, previous, published in (
+        ("load", original, None, True), ("load", original, None, False),
+        ("check", original, None, False), ("replace", replacement, original, True),
+        ("check", replacement, None, False), ("reset", replacement, None, True),
+        ("reset", replacement, None, False),
+    ):
+        passed, report = loader.operate_model_graphs(store, reference, model, action, rdfstore, previous=previous)
+        assert passed and report["published"] is published, (action, report["diff"] if not passed else report["published"])
+    assert len(store.updates) == 3
+    assert rdfstore.compare(reference, store.export())[0]
+
+
+@pytest.mark.parametrize("action", ["load", "replace", "reset"])
+def test_model_graph_mutation_refuses_an_unrelated_graph(action, rdfstore):
+    reference = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:o> <urn:reference> .',
+                                    format=ox.RdfFormat.N_QUADS))
+    original, replacement = model_dataset("old"), model_dataset("new")
+    actual = loader.with_model_graphs(reference, original, rdfstore)
+    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:o"), ox.DefaultGraph()))
+
+    class Store:
+        def export(self):
+            return actual
+
+        def _request(self, *args):
+            pytest.fail("An unrelated graph prevents a model update.")
+
+    previous = original if action == "replace" else None
+    with pytest.raises(ValueError, match="verified starting selection"):
+        loader.operate_model_graphs(Store(), reference, replacement, action, rdfstore, previous=previous)
+
+
+def test_reads_only_reviewed_canonical_model_graph_pairs(tmp_path, rdfstore):
+    path = tmp_path / "models.nq"
+    raw = "".join(rdfstore.canonical_lines(model_dataset("checked"))).encode()
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    assert len(loader.read_model_dataset(path, digest, rdfstore)) == 2
+    with pytest.raises(ValueError, match="reviewed SHA-256"):
+        loader.read_model_dataset(path, "0" * 64, rdfstore)
+
+    for changed, reason in (
+        (raw.splitlines(keepends=True)[0], "both named graphs"),
+        (raw.replace(b"https://example.org/model/", b"https://w3id.org/ds-bp/ontology/model/"),
+         "deployment model IRIs"),
+        (bytes([10]) + raw, "canonical named-graph dataset"),
+    ):
+        path.write_bytes(changed)
+        with pytest.raises(ValueError, match=reason):
+            loader.read_model_dataset(path, sha256(changed).hexdigest(), rdfstore)

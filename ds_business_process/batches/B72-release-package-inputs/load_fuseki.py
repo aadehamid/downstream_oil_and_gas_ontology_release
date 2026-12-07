@@ -15,6 +15,7 @@ import build_index
 from run_indexed_projection import committed_files
 
 PROJECT = Path(__file__).resolve().parents[2]
+REFERENCE_NAMESPACE = build_index.MODULE_NAMESPACE.removesuffix("modules/")
 SKILL = "skills/rdf-store/scripts/rdfstore.py"
 RECEIPT = "ds_business_process/migration/skills-source.json"
 ACTIONS = ("load", "check", "replace", "reset")
@@ -109,11 +110,8 @@ def drop_graphs(dataset, rdfstore):
     return [f"DROP SILENT GRAPH {ox.NamedNode(name)}" for name in rdfstore.named_graphs(dataset)]
 
 
-def replace_matching(store, previous, expected, actual, rdfstore):
-    same, before = rdfstore.compare(previous, actual)
-    if not same:
-        raise ValueError("Replacement requires the dataset to match the verified previous package.")
-    # Both selections contain only package-derived named graphs. The caller holds exclusive write access.
+def update_named_graphs(store, previous, expected, rdfstore):
+    # Use one update for the entire replacement. The operator holds exclusive write access.
     operations = drop_graphs(previous, rdfstore)
     for name in rdfstore.named_graphs(expected):
         graph = ox.NamedNode(name)
@@ -121,6 +119,13 @@ def replace_matching(store, previous, expected, actual, rdfstore):
         operations.append(f"INSERT DATA {{ GRAPH {graph} {{\n{triples}}} }}")
     store._request(store.update_url, "POST", " ;\n".join(operations).encode("utf-8"),
                    {"Content-Type": "application/sparql-update"})
+
+
+def replace_matching(store, previous, expected, actual, rdfstore):
+    same, before = rdfstore.compare(previous, actual)
+    if not same:
+        raise ValueError("Replacement requires the dataset to match the verified previous package.")
+    update_named_graphs(store, previous, expected, rdfstore)
     passed, report = rdfstore.compare(expected, store.export())
     return passed, dict(report, published=True, previous_hash=before["actual_hash"])
 
@@ -155,6 +160,71 @@ def operate(store, expected, action, rdfstore, *, previous=None):
     return remaining == 0, {"emptied": remaining == 0, "changed": True, "actual_quads": remaining}
 
 
+def read_model_dataset(path, expected_hash, rdfstore):
+    raw = build_index.read_operator_file(path)
+    if sha256(raw).hexdigest() != expected_hash:
+        raise ValueError("The model dataset differs from its reviewed SHA-256.")
+    dataset = ox.Dataset(ox.parse(raw, format=ox.RdfFormat.N_QUADS))
+    models = {}
+    for quad in dataset:
+        try:
+            rdfstore.check_term(quad)
+        except rdfstore.BadInput as error:
+            raise ValueError(str(error)) from error
+        if not isinstance(quad.graph_name, ox.NamedNode):
+            raise ValueError("Every model graph must have an IRI.")
+        name = quad.graph_name.value
+        model, _, suffix = name.rpartition("/")
+        if (name.startswith(REFERENCE_NAMESPACE) or not model.startswith(("https://", "http://"))
+                or suffix not in {"export", "annotations"}):
+            raise ValueError("Use deployment model IRIs ending in /export and /annotations.")
+        models.setdefault(model, set()).add(suffix)
+    if not models or any(pair != {"export", "annotations"} for pair in models.values()):
+        raise ValueError("Supply both named graphs for every model.")
+    if rdfstore.shared_blank_nodes(dataset):
+        raise ValueError("A model blank node may occur in only one named graph.")
+    canonical = "".join(rdfstore.canonical_lines(dataset)).encode("utf-8")
+    if raw != canonical:
+        raise ValueError("Use the canonical named-graph dataset built by the Logical Model adapter.")
+    return dataset
+
+
+def with_model_graphs(reference, models, rdfstore):
+    if set(rdfstore.named_graphs(reference)) & set(rdfstore.named_graphs(models)):
+        raise ValueError("Model graph names must be separate from the reference package.")
+    dataset = ox.Dataset(reference)
+    for quad in models:
+        dataset.add(ox.Quad(rdfstore.apart(quad.subject, "model"), quad.predicate,
+                            rdfstore.apart(quad.object, "model"), quad.graph_name))
+    return dataset
+
+
+def operate_model_graphs(store, reference, models, action, rdfstore, *, previous=None):
+    if action not in ACTIONS or (action == "replace") != (previous is not None):
+        raise ValueError("Supply a verified previous model dataset only for replacement.")
+    with_models = with_model_graphs(reference, models, rdfstore)
+    desired = reference if action == "reset" else with_models
+    actual = store.export()
+    equal, report = rdfstore.compare(desired, actual)
+    if action == "check" or equal:
+        return equal, dict(report, published=False)
+
+    if action == "replace":
+        before = with_model_graphs(reference, previous, rdfstore)
+    else:
+        before = with_models if action == "reset" else reference
+    same, _ = rdfstore.compare(before, actual)
+    if not same:
+        raise ValueError("The dataset differs from the verified starting selection. No model graph changed.")
+
+    remove, add = ox.Dataset() if previous is None else previous, models
+    if action == "reset":
+        remove, add = models, ox.Dataset()
+    update_named_graphs(store, remove, add, rdfstore)
+    passed, report = rdfstore.compare(desired, store.export())
+    return passed, dict(report, published=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=ACTIONS)
@@ -164,14 +234,33 @@ def main():
     parser.add_argument("--previous-index", type=Path)
     parser.add_argument("--dataset", required=True, help="URL of a dedicated local Fuseki dataset")
     parser.add_argument("--preview", action="store_true", help="use a complete marked preview for a test load")
+    parser.add_argument("--model-dataset", type=Path, help="canonical, validated deployment-model N-Quads")
+    parser.add_argument("--model-sha256", help="reviewed digest of the model dataset")
+    parser.add_argument("--previous-model-dataset", type=Path)
+    parser.add_argument("--previous-model-sha256")
     args = parser.parse_args()
     replacement = args.action == "replace"
-    if (args.previous_release_tree is not None) != replacement or (args.previous_index is not None) != replacement:
-        parser.error("Supply both --previous-release-tree and --previous-index only for replace.")
+    models_selected = args.model_dataset is not None
+    if models_selected != bool(args.model_sha256):
+        parser.error("Supply --model-dataset and --model-sha256 together.")
+    if models_selected:
+        if args.previous_release_tree is not None or args.previous_index is not None:
+            parser.error("A model operation keeps the selected reference package.")
+        if replacement != bool(args.previous_model_dataset) or replacement != bool(args.previous_model_sha256):
+            parser.error("Supply both previous model inputs only for model replacement.")
+    else:
+        if args.previous_model_dataset is not None or args.previous_model_sha256 is not None:
+            parser.error("Supply a model dataset before giving previous model inputs.")
+        if (args.previous_release_tree is not None) != replacement or (args.previous_index is not None) != replacement:
+            parser.error("Supply both --previous-release-tree and --previous-index only for replace.")
     try:
         expected, commit, rdfstore = release_dataset(args.release_tree, args.index, preview=args.preview)
-        previous, previous_commit = None, None
-        if replacement:
+        previous, previous_commit, models = None, None, None
+        if models_selected:
+            models = read_model_dataset(args.model_dataset, args.model_sha256, rdfstore)
+            if replacement:
+                previous = read_model_dataset(args.previous_model_dataset, args.previous_model_sha256, rdfstore)
+        elif replacement:
             previous, previous_commit, _ = release_dataset(
                 args.previous_release_tree, args.previous_index, preview=args.preview
             )
@@ -179,7 +268,11 @@ def main():
     except (OSError, ValueError, KeyError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     try:
-        passed, report = operate(store, expected, args.action, rdfstore, previous=previous)
+        if models_selected:
+            passed, report = operate_model_graphs(store, expected, models, args.action, rdfstore, previous=previous)
+            report["model_dataset_sha256"] = args.model_sha256
+        else:
+            passed, report = operate(store, expected, args.action, rdfstore, previous=previous)
     except (*STORE_ERRORS, rdfstore.BadInput) as error:
         parser.exit(1, f"{error}\n")
     if previous_commit is not None:

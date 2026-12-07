@@ -60,8 +60,43 @@ nodes. The original Turtle export still keeps its source bytes.
 
 Use `--named-graphs --verify` to compare the dataset and the two Turtle
 files with a fresh build. Keep the output and its inputs in the deployment
-workspace. The dataset is a file for rehearsal and comparison. Store loading
-and reset for the separate deployed model graphs still need verification.
+workspace. The dataset is the input to the dedicated Fuseki model workflow below.
+The Neo4j logical-model projection and Databricks model load still need
+verification.
+
+## Rehearse model graphs in Fuseki
+
+Start with a dedicated loopback Fuseki dataset that holds the verified
+reference package. Use the reviewed model dataset and its SHA-256 from the
+deployment record. Set `models` to the N-Quads file, `model_hash` to that
+digest and `fuseki_dataset` to the dataset URL. Set `bundle` and `index` to
+the same reference selection that the adapter validated. The example uses a
+marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/load_fuseki.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/load_fuseki.py load \
+    --release-tree "$bundle" --index "$index" --dataset "$fuseki_dataset" --preview \
+    --model-dataset "$models" --model-sha256 "$model_hash"
+```
+
+Run the same command with `check` to compare the reference and model
+contents. A repeat load of the same selection reports success without a
+write. To replace the model graphs, use `replace`, supply the new model
+dataset and digest, and add `--previous-model-dataset` and
+`--previous-model-sha256` for the existing model selection.
+
+To remove the model graphs, use `reset` with the model selection the
+dataset holds. The command verifies the combined starting selection, drops
+only the model graphs, and compares the remaining reference graph contents.
+A repeat reset succeeds when the dataset already holds just the reference
+package. Hold exclusive write access for load, replace and reset. Keep the
+reference-package and model observations with their respective selection
+records.
+
+Use disposable stores to rehearse this procedure. Target store changes
+follow release and deployment approval.
+[Store rehearsal](../../projection/ontology-stores-runbook.md)
 
 ## Replay the questions
 
