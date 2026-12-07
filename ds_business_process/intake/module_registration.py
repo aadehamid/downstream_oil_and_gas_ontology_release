@@ -293,9 +293,12 @@ def verify_registered(target, bundle, index, document, plan_bytes, approval_byte
         original, changes, _
     ):
         if source_only:
+            model_files = {module / f"{module.name}.ttl", module / f"{module.name}-shapes.ttl"}
+            if model_files - changes.keys():
+                raise ValueError(f"The approved registration must include its model and shapes for {module.name}.")
             changes = {
                 path: expected for path, expected in changes.items()
-                if path.name != "manifest.json" and not (original / path).exists()
+                if path in model_files or (path.is_relative_to(REGRESSION) and not (original / path).exists())
             }
         for path, expected in sorted(changes.items()):
             if verifier.read_package_file(target, path) != expected:

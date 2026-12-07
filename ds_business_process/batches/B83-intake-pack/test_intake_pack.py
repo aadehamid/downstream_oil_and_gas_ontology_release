@@ -1121,6 +1121,21 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
         reference_table_source.source_archive(*records)
 
 
+def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from ds_business_process.intake import module_registration
+
+    @contextmanager
+    def incomplete_registration(*args, **kwargs):
+        yield tmp_path, {}, b""
+
+    monkeypatch.setattr(module_registration, "registration", incomplete_registration)
+    document = {"proposal": {"module": "example-table"}}
+    with pytest.raises(ValueError, match="must include its model and shapes"):
+        module_registration.verify_registered(tmp_path, None, None, document, b"", b"", "", source_only=True)
+
+
 def test_reference_table_staging_refuses_another_index(tmp_path):
     from ds_business_process.intake.reference_table_source import selected_graphs
 
