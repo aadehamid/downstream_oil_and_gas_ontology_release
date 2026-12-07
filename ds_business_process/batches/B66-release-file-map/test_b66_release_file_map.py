@@ -1,6 +1,8 @@
 """Check the frozen inventory and successor-file requirements."""
 
+import ast
 import builtins
+import csv
 import hashlib
 import importlib.util
 from io import BytesIO
@@ -13,7 +15,7 @@ from zipfile import ZipFile
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import OWL, RDF
+from rdflib.namespace import DCTERMS, OWL, RDF
 
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 
@@ -100,6 +102,59 @@ def test_text_scan_uses_source_blob_and_ignores_exclusions(tmp_path):
     resolved, _, findings = builder.audit(rows, {old, excluded}, tmp_path, text_scan=scan)
     assert resolved[0]["company_terms"] == 2
     assert findings == [f"V5 migrated text (source): {target}: company_terms=2"]
+
+
+def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sources():
+    path = "scripts/epm_source_descriptions.py"
+    migration, = builder.collect([builder.PROJECT / "migration/viewer-support-files.csv"])
+    assert (migration["path"], migration["disposition"], migration["kind"], migration["target_path"]) == (
+        path, "exclude", "excluded", "")
+    assert migration["basis"] == "DSBP-DEC-0280 (proposed; owner approval pending)"
+    assert "comparing" in migration["reason"] and "package bytes" in migration["reason"]
+    _, missing, findings = builder.audit([migration], {path}, builder.REPO)
+    assert not missing and not findings
+
+    helper = ast.parse(builder.committed_blob(builder.REPO, builder.BASELINE, path))
+    titles = {node.targets[0].id: ast.literal_eval(node.value)
+              for node in helper.body if isinstance(node, ast.Assign)
+              and isinstance(node.targets[0], ast.Name)}
+    assert titles["OLD_TITLE"] != titles["NEW_TITLE"]
+    original = builder.committed_blob(
+        builder.REPO, builder.BASELINE, "business_architecture/ontology/viewer/build.py").decode()
+    compare, = (node for node in ast.walk(ast.parse(original)) if isinstance(node, ast.If)
+                and isinstance(node.test, ast.Name) and node.test.id == "compare"
+                and any(isinstance(child, ast.Call) and isinstance(child.func, ast.Name)
+                        and child.func.id == "neutral_source_description" for child in ast.walk(node)))
+    assert "expected_inputs" in ast.get_source_segment(original, compare)
+    assert "data = build_data(compare)" in ast.get_source_segment(original, compare)
+
+    packages = {"party": "2.1.0", "system": "1.5.0", "integration": "2.5.0", "ref-mpc": "1.3.0"}
+    for module, version in packages.items():
+        old = f"business_architecture/ontology/releases/{module}/{version}/{module}.ttl"
+        archived = Graph().parse(data=builder.committed_blob(builder.REPO, builder.BASELINE, old), format="turtle")
+        source, = (iri for iri in archived.subjects(RDF.type, DCTERMS.BibliographicResource)
+                   if str(iri).endswith("/decision-owner-customer-inputs-2026-10-27"))
+        if module != "ref-mpc":
+            active = Graph().parse(builder.PROJECT / f"ontology/{module}/{module}.ttl")
+            assert all(not str(term).endswith("/decision-owner-customer-inputs-2026-10-27")
+                       for triple in active for term in triple)
+        if module in {"party", "system"}:
+            mapping = builder.PROJECT / f"migration/{module}-term-map.csv"
+            with mapping.open(encoding="utf-8", newline="") as stream:
+                record, = (row for row in csv.DictReader(stream) if row["baseline_iri"] == str(source))
+                assert (record["status"], record["new_iri"]) == ("excluded", "")
+
+
+@pytest.mark.parametrize(("field", "value", "message"), [
+    ("kind", "as-is", "Invalid exclusion"),
+    ("target_path", "wrong.py", "Invalid exclusion"),
+    ("basis", "", "Missing reason or basis"),
+])
+def test_legacy_viewer_support_ledger_refuses_a_broken_exclusion(field, value, message):
+    migration, = builder.collect([builder.PROJECT / "migration/viewer-support-files.csv"])
+    migration[field] = value
+    _, _, findings = builder.audit([migration], {migration["path"]}, builder.REPO)
+    assert any(finding.startswith(message) for finding in findings)
 
 
 def test_core_source_trace_exempts_only_the_verified_citation_fields(tmp_path):

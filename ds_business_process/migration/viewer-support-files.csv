@@ -1,2 +1,2 @@
 path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
-scripts/epm_source_descriptions.py,exclude,excluded,,Rewrites only the title of a private customer source that the Party migration excludes. The rebuilt viewer reads the verified package titles.,GOAL.md done line 5 and migration/party-term-map.csv,,,,
+scripts/epm_source_descriptions.py,exclude,excluded,,Allow one private source title substitution when comparing the predecessor source and shared-cut package bytes. Preserve the comparison helper in the frozen archive.,DSBP-DEC-0280 (proposed; owner approval pending),,,,
