@@ -14,7 +14,7 @@ express that distinction.
 | [Trans Mountain service standards, issue 10](https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.pdf), effective September 1, 2024, sections 5.1 and 5.2 | Shippers submit nominations against the carrier's published dates. When apportionment is required, the carrier verifies nominations before applying the governing rules. It prepares monthly injection and delivery schedules and updates them at least twice per week, usually every business day. These procedures concern the stated service. |
 | [Canada Energy Regulator explanation of apportionment](https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2018/market-snapshot-what-is-pipeline-apportionment.html), 2018 | It explains how carrier apportionment reduces nominated volumes when nominations for uncommitted capacity exceed what is available. Its examples concern the stated services and period. |
 
-The research identified separate clocks for initial nominations, product cycles
+The research identified separate clocks for monthly nomination deadlines, product cycles
 and schedule updates. The two carriers' procedures support distinct records
 or states for the request, its capacity treatment and the movement schedule.
 The issued documents and field names depend on the service and rules.
@@ -27,7 +27,7 @@ The issued documents and field names depend on the service and rules.
   rules when nominations exceed available capacity.
 - In Plan & Execute Nominations (DSBP-P-000105), keep its periodic operating
   mode and let the applicable service and carrier determine the cadence.
-  Represent monthly initial nominations as a pipeline example in the scope
+  Represent monthly nominations as a pipeline example in the scope
   note. Remove the single monthly cadence assertion. This process also
   covers intracycle revisions and services outside liquid pipelines.
 - In Schedule Pipeline Shipments (DSBP-P-000692), retain the scheduled

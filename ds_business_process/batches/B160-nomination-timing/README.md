@@ -3,7 +3,7 @@
 DSBP-DEC-0284 clarifies the scope of Regional Optimization, Plan & Execute
 Nominations and Schedule Pipeline Shipments. A regional plan allocates
 products to meet demand. Carriers allocate constrained pipeline capacity
-under the applicable rules. A monthly initial nomination can be followed by
+under the applicable rules. A monthly nomination can be followed by
 cycle deadlines and updates within the month.
 
 The change retains the process identities and hierarchy. It removes the single
