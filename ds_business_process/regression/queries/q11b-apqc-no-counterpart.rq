@@ -30,7 +30,7 @@ SELECT DISTINCT ?element ?id ?name WHERE {
       }
       ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level .
       FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
-      FILTER NOT EXISTS { ?process owl:deprecated true }
+      FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
       FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
     }
   }

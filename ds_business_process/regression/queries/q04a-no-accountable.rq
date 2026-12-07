@@ -7,6 +7,6 @@ PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
 
 SELECT ?process WHERE {
   ?process dsbp:taxonomyLevel [] .
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
   FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
   FILTER NOT EXISTS { ?a dsbp:forProcess ?process ; dsbp:raciLevel raci:accountable } }

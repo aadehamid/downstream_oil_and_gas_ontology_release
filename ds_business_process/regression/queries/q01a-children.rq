@@ -5,6 +5,6 @@ PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 SELECT DISTINCT ?parent ?child WHERE {
   ?parentNode skos:inScheme mod:core ; skos:notation ?parent .
   ?childNode skos:inScheme mod:core ; skos:notation ?child ; skos:broader ?parentNode .
-  FILTER NOT EXISTS { ?parentNode owl:deprecated true }
-  FILTER NOT EXISTS { ?childNode owl:deprecated true }
+  FILTER NOT EXISTS { ?parentNode owl:deprecated ?parentNodeFlag . FILTER(?parentNodeFlag = true) }
+  FILTER NOT EXISTS { ?childNode owl:deprecated ?childNodeFlag . FILTER(?childNodeFlag = true) }
 }

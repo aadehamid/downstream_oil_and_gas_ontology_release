@@ -11,7 +11,7 @@ import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent / "B66-release-file-map"))
@@ -115,6 +115,25 @@ def test_structure_report_matches_the_current_core_and_dispositions():
     report = runpy.run_path(str(BATCH / "core_structure_report.py"))
     actual = (PROJECT / "migration/core-structure-report.md").read_text(encoding="utf-8")
     assert actual == report["current_report"](), "Run core_structure_report.py after changing the working Core."
+
+
+@pytest.mark.parametrize(("lexical", "is_active"), [("true", False), ("1", False), ("0", True)])
+def test_core_hierarchy_and_report_use_the_boolean_deprecation_value(lexical, is_active):
+    scheme = URIRef("https://w3id.org/ds-bp/ontology/modules/core")
+    nodes = Namespace("https://example.org/process/")
+    graph = Graph()
+    graph.add((scheme, RDF.type, OWL.Ontology))
+    graph.add((nodes.parent, SKOS.inScheme, scheme))
+    graph.add((nodes.child, SKOS.inScheme, scheme))
+    graph.add((nodes.parent, SKOS.notation, Literal("parent")))
+    graph.add((nodes.child, SKOS.notation, Literal("child")))
+    graph.add((nodes.child, SKOS.broader, nodes.parent))
+    graph.add((nodes.child, OWL.deprecated, Literal(lexical, datatype=XSD.boolean, normalize=False)))
+
+    query = (PROJECT / "regression/queries/q01a-children.rq").read_text(encoding="utf-8")
+    assert bool(list(graph.query(query))) is is_active
+    render = runpy.run_path(str(BATCH / "core_structure_report.py"))["render"]
+    assert f"| Active processes | {1 + is_active} |" in render(graph, [])
 
 
 def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):

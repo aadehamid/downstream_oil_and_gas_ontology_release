@@ -682,15 +682,26 @@ def test_v2_fails_when_an_old_iri_stays_beside_the_new_one(baseline, rows, candi
     assert len(fails) == 1 and "old IRI is still in the candidate" in fails[0]
 
 
-def test_v2_fails_when_the_map_and_owl_deprecated_disagree(baseline, rows, candidate):
+@pytest.mark.parametrize("flag", [Literal(True), Literal("1", datatype=XSD.boolean, normalize=False)])
+def test_v2_fails_when_the_map_and_owl_deprecated_disagree(baseline, rows, candidate, flag):
     g = copy(candidate)
     live = next(r for r in rows if r["status"] == "retained")
-    g.add((URIRef(live["new_iri"]), OWL.deprecated, Literal(True)))
+    g.add((URIRef(live["new_iri"]), OWL.deprecated, flag))
     fails = d.nothing_lost(baseline, rows, g)
     assert len(fails) == 1 and "is owl:deprecated" in fails[0]
     marked = [dict(r, status="deprecated") if r is live else r for r in rows]
     assert d.nothing_lost(baseline, marked, g) == []
     assert any("is not owl:deprecated" in f for f in d.nothing_lost(baseline, marked, candidate))
+
+
+@pytest.mark.parametrize(("lexical", "missing_definition"), [("1", False), ("0", True)])
+def test_v4_checks_a_definition_according_to_the_boolean_value(baseline, lexical, missing_definition):
+    graph = copy(baseline)
+    process = next(subject for subject in d.processes(graph) if graph.value(subject, SKOS.definition))
+    graph.remove((process, SKOS.definition, None))
+    graph.set((process, OWL.deprecated, Literal(lexical, datatype=XSD.boolean, normalize=False)))
+    message = f"{d.local_id(str(process))} has no definition"
+    assert any(message in failure for failure in d.structure(graph)) == missing_definition
 
 
 def test_v3_sees_a_change_to_a_class_or_the_ontology_header(baseline, rows, candidate):

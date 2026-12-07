@@ -262,6 +262,11 @@ def baseline_untouched(releases: Path = RELEASES, listed: dict[str, str] | None 
 
 
 # V2 ---------------------------------------------------------------------------------------------------------------
+def deprecation_is_true(graph: rdflib.Graph, process: URIRef) -> bool:
+    return any(isinstance(flag, Literal) and flag.value is True
+               for flag in graph.objects(process, OWL.deprecated))
+
+
 def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
     """With a candidate, also checks that each living concept is a process in it (it has a level), and that an
     excluded one appears nowhere in it, as subject or as object."""
@@ -287,7 +292,7 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
                 fails.append(f"V2: {r['baseline_iri']} has the new IRI {local_id(new)} but the old IRI is "
                              f"still in the candidate")
             if candidate is not None and URIRef(new) in procs_c:
-                dep = (URIRef(new), OWL.deprecated, Literal(True)) in candidate
+                dep = deprecation_is_true(candidate, URIRef(new))
                 if dep != (r["status"] == "deprecated"):
                     fails.append(f"V2: {local_id(new)} is {r['status']} in the map but "
                                  f"{'is' if dep else 'is not'} owl:deprecated in the candidate")
@@ -924,7 +929,7 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
         # One concept's label in two languages, or the same label twice, is not a clash with another concept.
         for lab in {str(x).strip().casefold() for x in prefs if str(x).strip()}:
             labels.setdefault(lab, []).append(local_id(str(s)))
-        deprecated = (s, OWL.deprecated, Literal(True)) in candidate
+        deprecated = deprecation_is_true(candidate, s)
         defs = [x for x in candidate.objects(s, SKOS.definition) if str(x).strip()]
         if not deprecated and not defs:
             fails.append(f"V4: {local_id(str(s))} has no definition")

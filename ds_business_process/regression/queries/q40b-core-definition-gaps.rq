@@ -7,7 +7,7 @@ SELECT DISTINCT ?concept WHERE {
   mod:core a owl:Ontology .
   ?concept a skos:Concept ; skos:inScheme mod:core .
   FILTER(isIRI(?concept))
-  FILTER NOT EXISTS { ?concept owl:deprecated true }
+  FILTER NOT EXISTS { ?concept owl:deprecated ?conceptFlag . FILTER(?conceptFlag = true) }
   FILTER NOT EXISTS {
     ?concept skos:definition ?definition .
     FILTER(LANGMATCHES(LANG(?definition), "en") && REGEX(STR(?definition), "\\S"))

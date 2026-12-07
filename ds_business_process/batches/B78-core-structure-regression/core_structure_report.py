@@ -17,8 +17,11 @@ OUTPUT = MIGRATION / "core-structure-report.md"
 def render(graph, dispositions):
     scheme, = graph.subjects(RDF.type, OWL.Ontology)
     processes = set(graph.subjects(SKOS.inScheme, scheme))
-    deprecated = Literal(True)
-    active = {process for process in processes if (process, OWL.deprecated, deprecated) not in graph}
+    deprecated = {
+        process for process, flag in graph.subject_objects(OWL.deprecated)
+        if isinstance(flag, Literal) and flag.value is True
+    }
+    active = processes - deprecated
     roots = sorted((str(graph.value(root, SKOS.notation, any=False)),
                     str(graph.value(root, SKOS.prefLabel, any=False)))
                    for root in graph.objects(scheme, SKOS.hasTopConcept))

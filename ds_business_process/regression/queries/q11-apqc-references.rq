@@ -15,7 +15,7 @@ SELECT DISTINCT ?process ?element ?id ?relation ?decision ?reviewOutcome WHERE {
   mod:core a owl:Ontology .
   ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ; ?relation ?element .
   FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
   FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
   VALUES ?relation { dcterms:references skos:exactMatch skos:closeMatch skos:broadMatch skos:narrowMatch skos:relatedMatch }
   ?element a dcterms:BibliographicResource ;

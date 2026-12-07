@@ -6,7 +6,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?concept ?relation ?step ?capability ?process ?measure WHERE {
   ?step a dsbp:ValueStreamProcess ; dsbp:usesCapability ?capability .
-  FILTER NOT EXISTS { ?step owl:deprecated true }
+  FILTER NOT EXISTS { ?step owl:deprecated ?stepFlag . FILTER(?stepFlag = true) }
   {
     VALUES ?relation { dsbp:produces dsbp:consumes }
     ?step ?relation ?concept .
@@ -23,7 +23,7 @@ SELECT DISTINCT ?concept ?relation ?step ?capability ?process ?measure WHERE {
   OPTIONAL {
     ?step dsbp:realizes ?process .
     ?process a skos:Concept ; dsbp:taxonomyLevel [] .
-    FILTER NOT EXISTS { ?process owl:deprecated true }
+    FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
   }
 }
 ORDER BY ?concept ?relation ?step ?capability ?process ?measure

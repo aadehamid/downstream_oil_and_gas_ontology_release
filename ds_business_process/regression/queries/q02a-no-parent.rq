@@ -5,21 +5,21 @@ PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 SELECT DISTINCT (COALESCE(STR(?orphan), "none") AS ?process) WHERE {
   OPTIONAL {
     ?orphan skos:inScheme mod:core .
-    FILTER NOT EXISTS { ?orphan owl:deprecated true }
+    FILTER NOT EXISTS { ?orphan owl:deprecated ?orphanFlag . FILTER(?orphanFlag = true) }
     FILTER (
       NOT EXISTS {
         ?orphan skos:broader* ?root .
         ?root skos:inScheme mod:core ; skos:topConceptOf mod:core .
-        FILTER NOT EXISTS { ?root owl:deprecated true }
+        FILTER NOT EXISTS { ?root owl:deprecated ?rootFlag . FILTER(?rootFlag = true) }
       }
       || (!EXISTS { ?orphan skos:topConceptOf mod:core } && NOT EXISTS {
         ?orphan skos:broader ?parent .
         ?parent skos:inScheme mod:core .
-        FILTER NOT EXISTS { ?parent owl:deprecated true }
+        FILTER NOT EXISTS { ?parent owl:deprecated ?parentFlag . FILTER(?parentFlag = true) }
       })
       || EXISTS {
         ?orphan skos:broader ?parent .
-        FILTER (NOT EXISTS { ?parent skos:inScheme mod:core } || EXISTS { ?parent owl:deprecated true })
+        FILTER (NOT EXISTS { ?parent skos:inScheme mod:core } || EXISTS { ?parent owl:deprecated ?parentFlag . FILTER(?parentFlag = true) })
       }
     )
   }

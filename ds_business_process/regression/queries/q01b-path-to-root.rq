@@ -12,12 +12,12 @@ SELECT DISTINCT ?process ?child ?parent WHERE {
   }
   ?node skos:inScheme mod:core ; skos:notation ?process .
   ?childNode skos:inScheme mod:core ; skos:notation ?child .
-  FILTER NOT EXISTS { ?node owl:deprecated true }
-  FILTER NOT EXISTS { ?childNode owl:deprecated true }
+  FILTER NOT EXISTS { ?node owl:deprecated ?nodeFlag . FILTER(?nodeFlag = true) }
+  FILTER NOT EXISTS { ?childNode owl:deprecated ?childNodeFlag . FILTER(?childNodeFlag = true) }
   OPTIONAL {
     ?childNode skos:broader ?parentNode .
     ?parentNode skos:inScheme mod:core ; skos:notation ?parent .
-    FILTER NOT EXISTS { ?parentNode owl:deprecated true }
+    FILTER NOT EXISTS { ?parentNode owl:deprecated ?parentNodeFlag . FILTER(?parentNodeFlag = true) }
   }
   FILTER (BOUND(?parent) || EXISTS { ?childNode skos:topConceptOf mod:core })
 }

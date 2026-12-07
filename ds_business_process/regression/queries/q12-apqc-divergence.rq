@@ -14,7 +14,7 @@ SELECT DISTINCT ?process ?outcome ?element ?basis ?reason WHERE {
   mod:core a owl:Ontology .
   ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level .
   FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
-  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
   FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
   ?record a review:Boundary ; dcterms:subject ?process ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
     review:outcome ?outcome ; dcterms:bibliographicCitation ?basis .

@@ -48,7 +48,7 @@ SELECT DISTINCT ?changed ?relation ?dependent ?scope WHERE {
     BIND("consumption" AS ?scope)
   }
   FILTER(isIRI(?dependent) && isIRI(?changed) && ?dependent != ?changed)
-  FILTER NOT EXISTS { ?dependent owl:deprecated true }
-  FILTER NOT EXISTS { ?changed owl:deprecated true }
+  FILTER NOT EXISTS { ?dependent owl:deprecated ?dependentFlag . FILTER(?dependentFlag = true) }
+  FILTER NOT EXISTS { ?changed owl:deprecated ?changedFlag . FILTER(?changedFlag = true) }
 }
 ORDER BY ?scope ?changed ?relation ?dependent
