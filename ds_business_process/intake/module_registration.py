@@ -2,6 +2,7 @@
 
 import ast
 from collections import Counter
+from contextlib import contextmanager
 import csv
 from difflib import diff_bytes, unified_diff
 from hashlib import sha256
@@ -210,8 +211,9 @@ def new_file_patch(path, content):
     )
 
 
-def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
-    """Produce a reviewable registration patch for the exact package selection."""
+@contextmanager
+def registration(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft):
+    """Restore the selected checkout and calculate the approved registration once."""
     selection = document["selection"]
     bundle = Path(bundle).resolve()
     proposal = document["proposal"]
@@ -260,9 +262,32 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *
         scope = "rehearsal" if rehearsal else "reference"
         header = (f"{label} registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
                   f"Proposal SHA-256: {proposal_sha}\nApproval SHA-256: {approval_sha}\n\n").encode("ascii")
+        yield checkout, changes, header
+
+
+def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
+    """Produce a reviewable registration patch for the exact package selection."""
+    with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (
+        checkout, changes, header
+    ):
         patches = []
         for path, data in sorted(changes.items()):
             original = checkout / path
             patches.append(source_patch.patch_file(path, original.read_bytes(), data) if original.is_file()
                            else new_file_patch(path, data))
         return header + b"".join(patches)
+
+
+def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
+    """Check the installed registration files against values regenerated from the approval."""
+    verifier = build_picklists.package_index()
+    target = verifier.operator_directory(target)
+    with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (_, changes, _):
+        for path, expected in sorted(changes.items()):
+            if verifier.read_package_file(target, path) != expected:
+                raise ValueError(f"The registered file differs from the approved registration: {path}.")
+        module = PROJECT / "ontology" / document["proposal"]["module"]
+        expected_paths = {path.name for path in changes if path.parent == module}
+        actual_paths = {path.name for path in (target / module).iterdir()}
+        if actual_paths != expected_paths:
+            raise ValueError(f"The registered {module.name} source directory contains unexpected entries.")

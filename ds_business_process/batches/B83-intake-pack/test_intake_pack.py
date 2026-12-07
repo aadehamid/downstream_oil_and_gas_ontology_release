@@ -1141,13 +1141,14 @@ def test_module_draft_checks_answers_and_each_negative_shape(draft_example):
 def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monkeypatch, draft_example):
     from hashlib import sha256
     from importlib import import_module
+    from shutil import copytree
 
     from rdflib import Graph
 
     from ds_business_process.intake import check_module_draft, draft_registration, module_registration
 
     files, reference, term, _, local, _ = draft_example
-    files["model.ttl"] = files["model.ttl"].replace("used in", "used in")
+    files["model.ttl"] = files["model.ttl"].replace("used in", "used\u2028in")
     questions = json.loads(files["questions.json"])
     questions.extend([
         {"id": "Q2", "question": "Does the example contain an entry?",
@@ -1178,7 +1179,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     checkout = tmp_path / "source"
     profile = checkout / module_registration.PROJECTION_PROFILE
     profile.parent.mkdir(parents=True)
-    profile.write_text('{"prefixes": {"dsbp": "https://w3id.org/ds-bp/ontology/"}}', encoding="utf-8")
+    profile.write_text('{"prefixes": {"dsbp": "https://w3id.org/ds-bp/ontology/"}}\n', encoding="utf-8")
     registry = checkout / module_registration.REGISTRY
     registry.parent.mkdir(parents=True)
     registry.write_text('MODULES = frozenset({\n    "core",\n})\n', encoding="utf-8")
@@ -1211,7 +1212,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     )
     (regression / "answers" / f"{citation}.csv").write_bytes(b"term,source\n")
     cases_path = module_registration.REGRESSION / "cases.json"
-    (checkout / cases_path).write_bytes(b'{"all": {"modules": ["core"], "queries": ["q44-sources"]}}')
+    (checkout / cases_path).write_bytes(b'{"all": {"modules": ["core"], "queries": ["q44-sources"]}}\n')
     monkeypatch.setattr(module_registration.build_picklists, "read_graph", lambda *_: reference)
     selected["inputs"][0]["version"] = "1.0.1"
     with pytest.raises(ValueError, match="source dependency versions differ"):
@@ -1230,6 +1231,34 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     assert manifest["requires"] == {"core": "1.0.0"}
     assert set(manifest["files"]) == set(source_files)
     assert set(manifest["questions"]) == set(names)
+    index = bundle / "index.json"
+    index.write_bytes(b'{"preview": true}')
+    selected["commit"] = "a" * 40
+    proposal["kind"] = "new-drafted-module"
+    document = {"proposal": proposal, "selection": {
+        "commit": selected["commit"], "preview": True,
+        "packageIndexSha256": sha256(index.read_bytes()).hexdigest(),
+    }}
+    verifier = module_registration.build_picklists.package_index()
+    monkeypatch.setattr(verifier, "verify_index_bytes", lambda *_args, **_kwargs: selected)
+    monkeypatch.setattr(module_registration.source_patch, "restore_commit", lambda *_: checkout)
+    inputs = bundle, index, document, b"reviewed", b"approved", "TRAINING-1"
+    patch_bytes = module_registration.build_patch(*inputs, draft=draft)
+    assert patch_bytes == module_registration.build_patch(*inputs, draft=draft)
+    applied = copytree(checkout, tmp_path / "applied")
+    subprocess.run(["git", "apply"], input=patch_bytes, cwd=applied, check=True, capture_output=True)
+    module_registration.verify_registered(applied, *inputs, draft=draft)
+
+    module_path = applied / "ds_business_process/ontology/example-draft"
+    extra = module_path / "unreviewed.ttl"
+    extra.write_text("# Extra file", encoding="utf-8")
+    with pytest.raises(ValueError, match="source directory contains unexpected entries"):
+        module_registration.verify_registered(applied, *inputs, draft=draft)
+    extra.unlink()
+    installed = module_path / "example-draft.ttl"
+    installed.write_bytes(installed.read_bytes() + b"# Changed\n")
+    with pytest.raises(ValueError, match="differs from the approved registration.*example-draft.ttl"):
+        module_registration.verify_registered(applied, *inputs, draft=draft)
     for path, content in changes.items():
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)

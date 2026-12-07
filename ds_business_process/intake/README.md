@@ -590,6 +590,21 @@ competency questions. For reference requests, record the proposal and
 approval digests as described in the
 [vocabulary registration instructions](#prepare-a-vocabulary-registration-patch).
 
+## Verify a registration after applying its patch
+
+After applying a registration patch, repeat the signed proposal check
+with `--verify-module-registration "$checkout"` in place of the patch
+output option. Point `$checkout` to the source tree where you applied the
+patch. Keep the original package index, form, evidence and approval as
+the inputs to the check.
+
+Run this check before adding the module's guide entries or other
+handwritten files. It compares the registered files with the bytes
+generated from the approval and checks the new module directory for
+extra files. Then follow the
+[project's registration procedure](../ontology/MODULES.md#register-an-approved-module)
+to finish the release checks.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions
