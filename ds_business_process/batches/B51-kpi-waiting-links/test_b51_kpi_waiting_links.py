@@ -867,3 +867,41 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
                                   "reason": "Approved measure term change (TRAINING-1)."}]
     with pytest.raises(ValueError, match="does not match the current measure"):
         apply(graph, result, process_only, ds, path, register=register, party_path=party_path, rehearsal=True)
+
+
+def test_new_measure_extends_placement_dependencies_and_citation_answers(outputs35):
+    from rdflib import Graph, Literal, URIRef
+    from rdflib.namespace import DCTERMS
+
+    output = dict(outputs35)
+    for name in b51.CATALOGUE_ANSWERS:
+        output[f"answer:{name}"] = b51.GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8")
+    source = "https://example.org/new-measure-evidence"
+    population = "https://example.org/measure-population"
+    kpi = Graph()
+    kpi.add((URIRef(source), DCTERMS.title, Literal("Definition evidence")))
+    kpi.add((URIRef(population), DCTERMS.title, Literal("Population evidence")))
+    notation = "DSBP-M-900001"
+    iri = str(b35.m_iri(notation))
+    measured = str(b35.p_iri("DSBP-P-000217"))
+    usage = str(b35.p_iri("DSBP-P-000221"))
+    b51.extend_measure_answers(output, [{"notation": notation, "measure": {
+        "nature": str(b51.DS["measure-nature/operational"]),
+        "roles": [{"role": str(b51.DS["measure-role/typical-kpi"])}],
+        "direction": str(b51.DS["direction/higher-is-better"]),
+        "measuredProcess": measured, "informedProcesses": [usage], "components": [],
+        "includes": "The approved reporting population.", "excludes": "",
+        "populationSource": population,
+        "definitionEvidence": [{"source": source, "sourceOwner": "kpi"},
+                               {"source": population, "sourceOwner": "kpi"}],
+    }}], {"kpi": kpi})
+    assert {(row["relation"], row["process"])
+            for row in rows_of(output["answer:q37a-typical-kpi-placement"]) if row["measure"] == iri} == {
+        (str(b51.DS.isMeasureOf), measured), (str(b51.DS.informsProcess), usage),
+    }
+    assert any(row["changed"] == measured and row["dependent"] == iri
+               for row in rows_of(output["answer:q39b-meaning-dependents"]))
+    assert any(row["term"] == iri and row["source"] == population and row["via"] == str(b51.DS.measurePopulation)
+               for row in rows_of(output["answer:q44-sources"]))
+    assert {row["source"] for row in rows_of(output["answer:q44b-evidence-priority"])} >= {source, population}
+    assert {"term": iri, "sources": "2", "adopted": ""} in rows_of(output["answer:q44c-multiple-cited-sources"])
