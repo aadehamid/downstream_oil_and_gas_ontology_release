@@ -184,9 +184,11 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
         else:
             book = workbook.build(cat, built["lists"], {}, others={intake.form: intake})
             sheet = book[catalogue.FORMS[intake.form]]
-            for row in sheet.iter_rows(max_col=workbook.KEY_COLUMN):
-                if row[workbook.KEY_COLUMN - 1].value == "sign:architect" and "architect" in intake.sign_offs:
-                    row[workbook.SECOND_COLUMN - 1].value = date.fromisoformat(intake.sign_offs["architect"]["date"])
+            if "architect" in intake.sign_offs:
+                architect_date, = [row[workbook.SECOND_COLUMN - 1] for row in sheet.iter_rows(max_col=workbook.KEY_COLUMN)
+                                   if row[workbook.KEY_COLUMN - 1].value == "sign:architect"]
+                architect_date.value = date.fromisoformat(intake.sign_offs["architect"]["date"])
+                assert architect_date.is_date
             workbook.save(book, filled)
 
     save()

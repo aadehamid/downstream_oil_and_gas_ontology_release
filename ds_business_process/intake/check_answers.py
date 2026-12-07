@@ -23,7 +23,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False):
+                  capture=False, plan=False):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -41,6 +41,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     if verifier.read_regular(pack / picklist_settings.FILE) != picklists_content:
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
     intake = answers.read(file, cat, data["lists"], form)
+    if plan and intake.form != "term-change":
+        raise ValueError("A measure term change plan requires a term-change form.")
     report = checker.check(cat, data, intake)
     if not capture or not report.complete:
         return report, None
@@ -55,20 +57,25 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         "settingsSha256": sha256(settings_content).hexdigest(),
         "pickListsSha256": sha256(picklists_content).hexdigest(),
     }
-    return report, {"format": 1, "selection": selection, "request": intake.as_dict()}
+    document = {"format": 1, "selection": selection, "request": intake.as_dict()}
+    if plan:
+        from ds_business_process.intake import term_change
+
+        document["proposal"] = term_change.build(source, cat, data, intake)
+    return report, document
 
 
-def checked_request_file(args, request):
-    """Save once, or verify the saved request against the current checked inputs."""
+def record_file(args, destination, document, *, verify, description):
+    """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
-    destination = args.checked_request or args.verify_request
     protected = [args.file, args.index, *[path for path in (args.settings, args.deployment) if path is not None]]
     for root in (args.source, args.pack, HERE.parents[1]):
         verifier.protect_output_paths([destination], protected, root)
-    content = (json.dumps(request, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
-    if args.verify_request:
+    content = (json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    if verify:
         if verifier.read_operator_file(destination) != content:
-            raise ValueError("The checked request differs from the saved request.")
+            noun = "request" if description == "checked request" else description
+            raise ValueError(f"The checked {noun} differs from the saved {noun}.")
         return "Verified"
 
     directory = verifier.operator_directory(destination.parent)
@@ -80,7 +87,7 @@ def checked_request_file(args, request):
             stream.write(content)
         link(temporary, target)
     except FileExistsError:
-        raise ValueError("The checked request already exists. Choose a new file.") from None
+        raise ValueError(f"The {description} already exists. Choose a new file.") from None
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -133,23 +140,30 @@ def main(argv=None, *, prog=None):
     output.add_argument("--report", action="store_true", help="Save the report beside the local answer file.")
     output.add_argument("--checked-request", type=Path, help="Save a complete request for proposal review.")
     output.add_argument("--verify-request", type=Path, help="Check a saved request against current answers and inputs.")
+    output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
+    output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
-        receipt = args.checked_request or args.verify_request
+        plan = args.propose_term_change or args.verify_term_change
+        receipt = args.checked_request or args.verify_request or plan
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
-                                        capture=receipt is not None)
-        result = checked_request_file(args, request) if request is not None else None
+                                        capture=receipt is not None, plan=plan is not None)
+        description = "term change plan" if plan is not None else "checked request"
+        verify = bool(args.verify_request or args.verify_term_change)
+        result = (record_file(args, receipt, request, verify=verify, description=description)
+                  if request is not None else None)
         content = report.text()
         saved = save_report(args, content) if args.report else None
         sys.stdout.write(content)
         if saved:
             print(f"Saved the report as {saved.name}.")
         if result:
-            print(f"{result} the checked request as {receipt.name}.")
-        elif args.verify_request:
-            print("The saved request could not be verified because the form is incomplete.")
+            print(f"{result} the {description} as {receipt.name}.")
+        elif verify:
+            noun = "term change plan" if plan is not None else "request"
+            print(f"The saved {noun} could not be verified because the form is incomplete.")
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
         parser.exit(2, f"{exc}\n")

@@ -138,6 +138,26 @@ the record with those inputs. If the answers, sign-offs or selection changed,
 review the changes and save a new record. Record the change class and approval
 with the proposal. [Classify the change](../HOW-TO-UPDATE.md#classify-the-change-before-editing)
 
+## Plan a measure term change
+
+Use a complete term-change form. Run the same check with
+`--propose-term-change "$plan"` and save the plan to a new file in the
+operator directory. Add `--form term-change` for a workbook. The plan
+identifies the measure, the exact KPI graph and the RDF values it proposes to
+remove and add. Read the statements with the measure's current definition and
+check the effects on competency answers and integrations.
+
+The plan gives a patch, minor or major route. An added alias or informed-process
+link is minor when existing answers remain correct. A negative or uncertain
+compatibility answer makes the route major and requires the Ontology Owner's
+sign-off. Check the route with the reviewer before editing the graph.
+
+Run the same check with `--verify-term-change "$plan"` to regenerate the plan
+and compare it with the saved file. It includes the source package and form
+evidence, including the preview marker when present. Keep it with the request
+and restrict access as you do for the filled form. Use the project approval
+and graph change procedure after the review. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

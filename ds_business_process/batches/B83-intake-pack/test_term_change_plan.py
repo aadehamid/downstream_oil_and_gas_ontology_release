@@ -1,0 +1,133 @@
+"""Check RDF deltas prepared for review from signed measure term-change forms."""
+
+from hashlib import sha256
+import json
+from shutil import copyfile
+
+import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import RDF, SKOS
+
+from ds_business_process.intake import answers, catalogue, classification, picklist_settings, render_pack, term_change
+from ds_business_process.intake.__main__ import main as intake_main
+from ds_business_process.intake.build_picklists import DS
+
+
+MEASURE = DS["measure/DSBP-M-000101"]
+MEASURED = DS["process/DSBP-P-000101"]
+INFORMED = DS["process/DSBP-P-000102"]
+ANOTHER = DS["process/DSBP-P-000103"]
+
+
+@pytest.fixture
+def package(tmp_path, monkeypatch):
+    source = tmp_path / "bundle"
+    source.mkdir()
+    graph_path = source / "kpi.ttl"
+    graph = Graph()
+    graph.add((MEASURE, RDF.type, DS.MeasureDefinition))
+    graph.add((MEASURE, SKOS.prefLabel, Literal("Original label", lang="en")))
+    graph.add((MEASURE, SKOS.definition, Literal("Original definition", lang="en")))
+    graph.add((MEASURE, SKOS.altLabel, Literal("Former alias", lang="en")))
+    graph.add((MEASURE, DS.isMeasureOf, MEASURED))
+    graph.add((MEASURE, DS.informsProcess, INFORMED))
+    graph.serialize(graph_path, format="turtle")
+    digest = sha256(graph_path.read_bytes()).hexdigest()
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    data = {
+        "release": cat.release, "commit": "a" * 40, "packageIndexSha256": "b" * 64,
+        "inputs": [{"module": "kpi", "path": graph_path.name, "sha256": digest}],
+        "versions": {"kpi": "1.0.0"},
+        "lists": {name: [] for name in cat.ontology_lists},
+    }
+    data["lists"]["measures"] = [
+        {"id": str(MEASURE), "label": "Original label", "definition": "Original definition",
+         "other_names": ["Former alias"], "process": str(MEASURED), "informs": [str(INFORMED)]},
+    ]
+    data["lists"]["processes"] = [
+        {"id": str(iri), "label": label, "level": 2, "structural_anchor": False}
+        for iri, label in ((MEASURED, "Measured process"), (INFORMED, "Informed process"), (ANOTHER, "Another process"))
+    ]
+    monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: data)
+    pack = tmp_path / "intake"
+    index = source / "package-index.json"
+    pack.mkdir()
+    for filename in ("catalogue.toml", "settings.toml"):
+        copyfile(render_pack.HERE / filename, pack / filename)
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(data), encoding="utf-8")
+    return cat, data, source, ["--source", str(source), "--pack", str(pack), "--index", str(index)]
+
+
+def filled(**requested):
+    return answers.Intake(
+        form="term-change", answers={"T1": str(MEASURE), "T8": "yes", **requested},
+        sign_offs={role: {"name": "Fictional reviewer", "date": "2026-12-07"}
+                   for role in ("data-owner", "architect")},
+    )
+
+
+def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, package):
+    cat, data, source, options = package
+    request = filled(T2="Former alias", T3="Updated definition", T4=["@Accepted alias"],
+                     T5=["Former alias"], T6=[str(ANOTHER)], T7=[str(INFORMED)])
+    form = tmp_path / "form.json"
+    form.write_text(answers.dumps(request), encoding="utf-8")
+    output = tmp_path / "proposal.json"
+    source_file = source / "kpi.ttl"
+    original = source_file.read_bytes()
+    assert intake_main(["check", str(form), *options, "--propose-term-change", str(output)]) == 0
+    saved = output.read_bytes()
+    plan = json.loads(saved)["proposal"]
+    assert plan["subject"] == str(MEASURE)
+    assert plan["route"] == "minor"
+    assert plan["moduleGraphSha256"] == sha256(original).hexdigest()
+    assert set(plan["signOffStatements"]) == {"data-owner", "architect"}
+    assert plan["changes"] == [
+        {"predicate": str(SKOS.prefLabel), "remove": ['"Original label"@en'], "add": ['"Former alias"@en']},
+        {"predicate": str(SKOS.definition), "remove": ['"Original definition"@en'], "add": ['"Updated definition"@en']},
+        {"predicate": str(SKOS.altLabel), "remove": ['"Former alias"@en'], "add": ['"@Accepted alias"@en']},
+        {"predicate": str(DS.informsProcess), "remove": [URIRef(INFORMED).n3()], "add": [URIRef(ANOTHER).n3()]},
+    ]
+    verify = ["check", str(form), *options, "--verify-term-change", str(output)]
+    assert intake_main(verify) == 0
+    assert source_file.read_bytes() == original
+
+    request.answers["T2"] = "Different approved label"
+    form.write_text(answers.dumps(request), encoding="utf-8")
+    with pytest.raises(SystemExit) as changed:
+        intake_main(verify)
+    assert changed.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+    assert output.read_bytes() == saved
+
+    source_file.write_bytes(original + b"\n# The selected graph changed.\n")
+    with pytest.raises(SystemExit) as stale:
+        intake_main(verify)
+    assert stale.value.code == 2
+    assert "selected graph changed" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("compatibility", "expected"), [("yes", "patch"), ("no", "major"), ("not-sure", "major")])
+def test_compatibility_sets_route_and_major_needs_owner(tmp_path, capsys, package, compatibility, expected):
+    _, _, _, options = package
+    form = tmp_path / "form.json"
+    output = tmp_path / "proposal.json"
+    request = filled(T2="Updated label", T8=compatibility)
+    form.write_text(answers.dumps(request), encoding="utf-8")
+    command = ["check", str(form), *options, "--propose-term-change", str(output)]
+    if expected == "major":
+        assert intake_main(command) == 1
+        assert not output.exists()
+        assert "has not signed" in capsys.readouterr().out
+        request.sign_offs["ontology-owner"] = {"name": "Fictional ontology owner", "date": "2026-12-07"}
+        form.write_text(answers.dumps(request), encoding="utf-8")
+    assert intake_main(command) == 0
+    proposal = json.loads(output.read_bytes())["proposal"]
+    assert proposal["route"] == expected
+    assert ("ontology-owner" in proposal["signOffStatements"]) == (expected == "major")
+
+
+def test_plan_refuses_to_remove_an_rdf_literal_missing_from_graph(package):
+    cat, data, source, _ = package
+    with pytest.raises(ValueError, match="do not match the selected KPI graph"):
+        term_change.build(source, cat, data, filled(T5=["Not an alias"]))
