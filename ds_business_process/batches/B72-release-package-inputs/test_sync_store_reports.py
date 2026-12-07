@@ -1,5 +1,6 @@
 """Require each observed store to match an independently verified package."""
 
+from hashlib import sha256
 import json
 import sys
 from pathlib import Path
@@ -7,6 +8,13 @@ from pathlib import Path
 import pytest
 
 import sync_store_reports as sync
+from neo4j_model_lifecycle import TECHNICAL
+from project_technical_graph import project as project_technical
+from technical_rdf_stores import read_technical_dataset
+from test_load_fuseki import rdfstore
+from test_technical_deployment_mapping import approved
+from test_technical_execution_evidence import recorded
+from test_technical_rdf_stores import selection
 
 
 COMMIT = "release-commit"
@@ -163,3 +171,56 @@ def test_overlays_require_the_model_digest_and_observed_content(reports, monkeyp
     assert result["passed"] is (role is None)
     if role is not None:
         assert result["stores"][role]["status"] == reason
+
+
+@pytest.mark.parametrize("role, problem, result", [
+    (None, None, "current"),
+    ("neo4j-source", "missing", "missing-technical-observation"),
+    ("neo4j-copy", "different-marker", "different-technical-content"),
+    ("neo4j-copy", "different-selection", "different-technical-selection"),
+    ("fuseki", "different-digest", "different-technical-selection"),
+    ("databricks", "different-counts", "different-content"),
+])
+def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, role, problem, result):
+    path, reference_digest, reference, commit, library = selection
+    digest = sha256(path.read_bytes()).hexdigest()
+    overlay_graph = read_technical_dataset(path, digest, reference, commit, library)
+    combined = sync.with_named_overlay(reference, overlay_graph, library, label="technical")
+    _, rdf_expected = library.compare(combined, combined)
+    expected = sync.expectation({
+        "source_commit": commit, "technical_dataset_sha256": digest, "reference_sha256": reference_digest,
+        "loadable_sha256": "c" * 64, **project_technical(overlay_graph, b""),
+    }, overlay=TECHNICAL)
+    observed = dict(expected, empty=False, inbound=False, content_sha256=expected["marker"]["content_sha256"])
+
+    def expected_neo4j(*args, preview, technical_dataset, technical_sha256):
+        assert (preview, technical_dataset, technical_sha256) == (False, path, digest)
+        return {"sourceCommit": commit, "loadReportSha256": REPORT_HASH, "expectedGraphHash": GRAPH_HASH,
+                "technicalOverlay": {"expected": expected}}
+
+    monkeypatch.setattr(sync.check_neo4j_projection, "check", expected_neo4j)
+    monkeypatch.setattr(sync, "release_dataset", lambda *a, **kw: (reference, commit, library))
+    for key, receipt in reports.items():
+        payload = json.loads(receipt.read_text())
+        if key.startswith("neo4j"):
+            payload["sourceCommit"] = commit
+            payload["technicalOverlay"] = {"expected": expected, "observed": observed, "matches": True}
+        else:
+            payload.update(rdf_expected, technical_dataset_sha256=digest, source_commit=commit, commit=commit)
+        if key == role:
+            if problem == "missing":
+                payload.pop("technicalOverlay")
+            elif problem == "different-marker":
+                payload["technicalOverlay"]["observed"] = dict(observed, marker={})
+            elif problem == "different-selection":
+                payload["technicalOverlay"]["expected"] = {}
+            elif problem == "different-digest":
+                payload["technical_dataset_sha256"] = "0" * 64
+            elif problem == "different-counts":
+                payload["actual_quads"] = 0
+        receipt.write_text(json.dumps(payload))
+    status = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
+                            technical_dataset=path, technical_sha256=digest)
+    assert status["technicalOverlay"] == expected and status["passed"] is (role is None)
+    for key in reports:
+        assert status["stores"][key]["status"] == (result if key == role else "current")

@@ -485,6 +485,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 When the checks include a Logical Model overlay, add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256"` to the comparison. Use the same reviewed dataset and digest in every store check. The Neo4j reports must include the observed overlay content and marker. The Fuseki and Databricks reports must include the overlay digest and the combined RDF graph hash.
 
+When the checks include a Technical Graph, supply the same `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"` to the comparison and to each store check. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv options. The comparison verifies the saved Neo4j observations against the projected overlay and the saved RDF checks against the combined dataset, including any selected Logical Model.
+
 If a store check cannot produce a report, omit its report argument. The
 summary identifies that store as missing an observation and still records
 the results for the other stores. Keep the failed check's exit status with
