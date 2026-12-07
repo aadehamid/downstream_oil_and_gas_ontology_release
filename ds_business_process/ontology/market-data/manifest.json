@@ -24,10 +24,10 @@
       "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
-  "triples": 1722,
+  "triples": 1863,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "ead0d5e8834daf0120ab3da2e36a00b541ea9a795112d32043d665e007176de3",
+    "market-data.ttl": "e6ad61b8a80a5590e5dcf3ab535956c12582a791ecca135024a1a86b3bc7cfc0",
     "market-data-shapes.ttl": "10d2b04b8f7b8459d160fd1510dee6d68e7e02e9a77a6ca87374a226e8ebf7d1"
   },
   "recovered_from": {
@@ -53,6 +53,9 @@
     ],
     "84": [
       "q84-soybean-oil-ulsd-futures"
+    ],
+    "85": [
+      "q85-credit-and-ngl-price-scopes"
     ]
   },
   "decisions": [
@@ -73,6 +76,7 @@
     "DSBP-DEC-0246",
     "DSBP-DEC-0247",
     "DSBP-DEC-0249",
-    "DSBP-DEC-0250"
+    "DSBP-DEC-0250",
+    "DSBP-DEC-0251"
   ]
 }

@@ -1,0 +1,27 @@
+# Which methods distinguish carbon credit prices and the physical Mont Belvieu Enterprise prices?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?price ?definition ?source ?profile ?commodity ?location ?terms WHERE {
+  VALUES ?price {
+    <https://w3id.org/ds-bp/ontology/price/opis-lcfs>
+    <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>
+    <https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt>
+    <https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average>
+    <https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average>
+    <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane>
+    <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane>
+    <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet>
+  }
+  ?price a dsbp:MarketPrice ; skos:definition ?definition ; dcterms:source ?source .
+  OPTIONAL {
+    ?profile a dsbp:MarketQuotationProfile ;
+      dsbp:profilePriceDefinition ?price ;
+      dcterms:source ?source ;
+      dsbp:quotedCommodity ?commodity ;
+      dsbp:quotationDeliveryTerms ?terms .
+    OPTIONAL { ?profile dsbp:quotationLocation ?location }
+  }
+}
+ORDER BY ?price ?profile

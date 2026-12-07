@@ -929,7 +929,12 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential>,
         <https://w3id.org/ds-bp/ontology/price/cbot-sbo>,
         <https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement>,
-        <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> .
+        <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement>,
+        <https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average>,
+        <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/opis-lcfs>,
+        <https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> .
 
 
 dsbp:IssuedAssessmentVersion a owl:Class ;
@@ -1835,10 +1840,15 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
 
 dsbp:QuotedCommodities a skos:ConceptScheme ;
     rdfs:label "quoted commodities"@en ;
-    skos:definition "Physical commodity groups referenced by market quotation profiles."@en ;
-    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:definition "Physical commodity groups and compliance credit types referenced by market quotation profiles."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/commodity/crude-oil>,
-        <https://w3id.org/ds-bp/ontology/commodity/biodiesel>, <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> .
+        <https://w3id.org/ds-bp/ontology/commodity/biodiesel>, <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol>,
+        <https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit>,
+        <https://w3id.org/ds-bp/ontology/commodity/isobutane>,
+        <https://w3id.org/ds-bp/ontology/commodity/normal-butane>,
+        <https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit>,
+        <https://w3id.org/ds-bp/ontology/commodity/propane> .
 
 <https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf> a dcterms:BibliographicResource ;
     dcterms:title "Chapter 12 Soybean Oil Futures"@en ;
@@ -1891,3 +1901,144 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "nymex-soybean-oil-ulsd-spread-settlement" ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
+
+<https://ww2.arb.ca.gov/sites/default/files/2026-11/October%202026%20-%20Monthly%20LCFS%20Credit%20Transfer%20Activity_0.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly LCFS Credit Transfer Activity Report for October 2026"@en ;
+    dcterms:publisher "California Air Resources Board"@en ;
+    dcterms:hasVersion "October 2026 report"@en ;
+    dcterms:issued "2026-11-10"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly Credit Transaction Report"@en ;
+    dcterms:publisher "Oregon Department of Environmental Quality"@en ;
+    dcterms:hasVersion "Report methodology as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price/opis-lcfs> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS California LCFS credit assessment"@en ;
+    skos:definition "A price assessment by OPIS for a credit under California's Low Carbon Fuel Standard. The applicable statistic and timing identify the reported price."@en ;
+    skos:notation "opis-lcfs" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS California LCFS daily prompt credit assessment"@en ;
+    skos:definition "The OPIS daily prompt assessment for California Low Carbon Fuel Standard credits, quoted in U.S. dollars per metric ton. OPIS publishes Low, High and the midpoint as Average."@en ;
+    skos:notation "opis-california-lcfs-daily-prompt" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS Oregon CFP daily prompt credit assessment"@en ;
+    skos:definition "The OPIS daily prompt assessment for Oregon Clean Fuels Program credits, quoted in U.S. dollars per metric ton. OPIS publishes Low, High and the midpoint as Average."@en ;
+    skos:notation "opis-oregon-cfp-daily-prompt" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "CARB monthly LCFS reported transfer average"@en ;
+    skos:definition "The average price in dollars per credit reported by CARB for the month in its LCFS credit transfer activity report. CARB excludes zero and near-zero priced transfers from the price calculation."@en ;
+    skos:notation "carb-lcfs-monthly-transfer-average" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2026-11/October%202026%20-%20Monthly%20LCFS%20Credit%20Transfer%20Activity_0.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Oregon DEQ monthly CFP volume-weighted transfer average"@en ;
+    skos:definition "The monthly average credit transfer price reported by Oregon DEQ. It weights each included transaction's price by the number of credits and divides the sum by the included credit volume."@en ;
+    skos:notation "oregon-deq-cfp-monthly-transfer-average" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx> .
+
+<https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit> a skos:Concept ;
+    skos:prefLabel "California LCFS credit"@en ;
+    skos:definition "A compliance credit generated under California's Low Carbon Fuel Standard."@en ;
+    skos:notation "california-lcfs-credit" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit> a skos:Concept ;
+    skos:prefLabel "Oregon CFP credit"@en ;
+    skos:definition "A compliance credit generated under Oregon's Clean Fuels Program."@en ;
+    skos:notation "oregon-cfp-credit" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/propane> a skos:Concept ;
+    skos:prefLabel "Propane"@en ;
+    skos:definition "C3 propane as defined by the OPIS natural gas liquids methodology."@en ;
+    skos:notation "propane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/normal-butane> a skos:Concept ;
+    skos:prefLabel "Normal butane"@en ;
+    skos:definition "The straight-chain butane grade assessed separately by OPIS."@en ;
+    skos:notation "normal-butane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/isobutane> a skos:Concept ;
+    skos:prefLabel "Isobutane"@en ;
+    skos:definition "The branched butane grade assessed separately by OPIS."@en ;
+    skos:notation "isobutane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-california-lcfs-daily-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit> ;
+    dsbp:quotedSpecification "California Low Carbon Fuel Standard credits." ;
+    dsbp:quotationDeliveryTerms "Prompt credits transferable in the current calendar year. The stated minimum volume is 1,000 credits." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-oregon-cfp-daily-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit> ;
+    dsbp:quotedSpecification "Oregon Clean Fuels Program credits." ;
+    dsbp:quotationDeliveryTerms "Prompt credits transferable in the current calendar year. The stated minimum volume is 1,000 credits." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-mont-belvieu-enterprise-normal-butane-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/normal-butane> ;
+    dsbp:quotedSpecification "OPIS normal butane (NC4)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-mont-belvieu-enterprise-isobutane-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/isobutane> ;
+    dsbp:quotedSpecification "OPIS isobutane (IC4)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/propane-mt-belvieu-non-tet-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/propane> ;
+    dsbp:quotedSpecification "OPIS propane (C3)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .

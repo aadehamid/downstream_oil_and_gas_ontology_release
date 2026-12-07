@@ -24,12 +24,14 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/arg
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential,https://w3id.org/ds-bp/ontology/CrudeDifferential
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/california-lcfs-credit,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/cbot-sbo,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
@@ -38,9 +40,12 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opi
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-lcfs,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/platts-chicago-b100,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/platts-chicago-b99,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob,https://w3id.org/ds-bp/ontology/MarketPrice

@@ -421,6 +421,11 @@
     "default_graph_shapes": ["market-data"],
     "queries": ["q84-soybean-oil-ulsd-futures"]
   },
+  "credit-and-ngl-prices": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q85-credit-and-ngl-price-scopes"]
+  },
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],
