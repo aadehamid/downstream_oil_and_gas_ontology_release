@@ -670,6 +670,64 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
     assert "differs from the saved vocabulary proposal" in capsys.readouterr().err
     assert plan.read_bytes() == proposal_bytes
 
+    # Build with a selected synthetic bibliography record and approving the exact evidence.
+    from zipfile import ZipFile
+    from rdflib import Graph, Literal, URIRef
+    from rdflib.namespace import DCTERMS, RDF
+    from ds_business_process.intake.build_picklists import DS
+
+    answer.write_bytes(example.read_bytes())
+    citation = URIRef("https://example.org/synthetic-vocabulary")
+    graph = Graph()
+    for predicate, value in (
+        (RDF.type, DCTERMS.BibliographicResource),
+        (DCTERMS.title, Literal("Synthetic glossary")),
+        (DCTERMS.publisher, Literal("Synthetic publisher")),
+        (DCTERMS.hasVersion, Literal("Rehearsal 1")),
+        (DS.accessDate, Literal("2026-12-07")),
+    ):
+        graph.add((citation, predicate, value))
+    bibliography = source / "core.ttl"
+    graph.serialize(bibliography, format="turtle")
+    built["inputs"] = [{"module": "core", "path": bibliography.name, "sha256": sha256(bibliography.read_bytes()).hexdigest()}]
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    evidence = tmp_path / "evidence.json"
+    reviewed = {
+        "format": 1,
+        "definitions": {key: {"source": str(citation), "locator": f"Glossary entry for {key}"}
+                        for key in ("@scheme", *(term["key"] for term in proposal["terms"]))},
+    }
+    evidence.write_text(json.dumps(reviewed), encoding="utf-8")
+    evidence_option = ["--vocabulary-evidence", str(evidence)]
+    authored = tmp_path / "authored.json"
+    assert intake_main([*args, "--propose-new-vocabulary", str(authored), *evidence_option]) == 0
+    authored_proposal = authored.read_bytes()
+    assert json.loads(authored_proposal)["proposal"]["evidence"]["requires"] == {"core": "1.0.0"}
+    valid["proposalSha256"] = sha256(authored_proposal).hexdigest()
+    approval.write_text(json.dumps(valid), encoding="utf-8")
+
+    stage = [*args, "--verify-new-vocabulary", str(authored), "--approval", str(approval), *evidence_option]
+    archive = tmp_path / "vocabulary.zip"
+    assert intake_main([*stage, "--stage-vocabulary-source", str(archive)]) == 0
+    with ZipFile(archive) as saved:
+        output = Graph().parse(data=saved.read("sample-equipment-terms.ttl"), format="turtle")
+        assert len(set(output.subjects(DCTERMS.source, citation))) == 6
+        assert "pump,Pump," in saved.read("expected.csv").decode()
+        assert saved.read("approval.json") == approval.read_bytes()
+        assert json.loads(saved.read("source-selection.json"))["scope"] == "rehearsal"
+    repeat = tmp_path / "repeat.zip"
+    assert intake_main([*stage, "--stage-vocabulary-source", str(repeat)]) == 0
+    assert archive.read_bytes() == repeat.read_bytes()
+
+    reviewed["definitions"]["pump"]["locator"] = "Changed locator"
+    evidence.write_text(json.dumps(reviewed), encoding="utf-8")
+    refused = tmp_path / "refused.zip"
+    with pytest.raises(SystemExit) as changed_evidence:
+        intake_main([*stage, "--stage-vocabulary-source", str(refused)])
+    assert changed_evidence.value.code == 2
+    assert not refused.exists()
+    assert "differs from the saved vocabulary proposal" in capsys.readouterr().err
+
 
 @pytest.mark.parametrize(("fields", "message"), [
     ({"N5": ["Alpha definition", "Orphan row", "Gamma definition"]}, "corresponding term in N4"),

@@ -402,6 +402,33 @@ saved proposal. Add `--approval "$approval"` to check the recorded decision
 and required signatures. Before authoring the module, review its ownership,
 sources and competency questions. Follow the [module onboarding steps](../../skills/ontology/references/new-module.md).
 
+## Stage vocabulary source files
+
+Before asking for approval, add `--vocabulary-evidence "$evidence"` to the
+proposal command. In the evidence JSON, give `format` the value `1`. Under
+`definitions`, give `@scheme` and every proposed term key one `source` IRI
+and a `locator` such as a heading, table or page. Use the proposal to find
+the keys. Select public bibliography records that already exist in the
+reviewed packages. If a record is missing, register and check it before
+building the package selection for the proposal. The reviewer checks that
+each located passage supports its definition.
+
+Save the proposal to a new file with its evidence included. After the three
+signers approve it, run the same check with
+`--verify-new-vocabulary "$plan" --approval "$approval"`, the same
+`--vocabulary-evidence "$evidence"`, and
+`--stage-vocabulary-source "$archive"`. Include `--with pyshacl==0.40.2`
+in the uv dependencies. Use a new local ZIP file outside the source, pack
+and bundle.
+
+The command checks the vocabulary with SHACL and compares the hierarchy
+question's answers with the proposal. The ZIP holds Turtle and shapes,
+the query and expected answers, the source package pins, and the original
+proposal and approval records. Keep the ZIP with the private approval
+records. Use the source files in the
+[module onboarding steps](../../skills/ontology/references/new-module.md).
+The module enters the bundle when its registration, checks and review pass.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

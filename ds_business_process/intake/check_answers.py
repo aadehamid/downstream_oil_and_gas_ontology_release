@@ -23,7 +23,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False):
+                  capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -81,15 +81,22 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     if vocabulary_plan:
         from ds_business_process.intake import new_vocabulary
 
-        document["proposal"] = new_vocabulary.build(cat, data, intake)
+        proposal = new_vocabulary.build(cat, data, intake)
+        if vocabulary_evidence is not None:
+            from ds_business_process.intake import vocabulary_source
+
+            proposal["evidence"] = vocabulary_source.evidence_for(
+                source, data, proposal, verifier.read_operator_file(vocabulary_evidence)
+            )
+        document["proposal"] = proposal
     return report, document
 
 
 def record_file(args, destination, document, *, verify, description):
     """Save a review record once, or compare it with the current checked inputs."""
     verifier = build_picklists.package_index()
-    protected = [args.file, args.index, *[path for path in (args.settings, args.deployment, args.authoring)
-                                         if path is not None]]
+    operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence)
+    protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
     for root in (args.source, args.pack, HERE.parents[1]):
         verifier.protect_output_paths([destination], protected, root)
     content = (json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
@@ -122,6 +129,15 @@ def record_file(args, destination, document, *, verify, description):
                                                         approval_digest=sha256(approval_bytes).hexdigest(),
                                                         decision=decision),
                                "source patch")
+            if args.stage_vocabulary_source is not None:
+                from ds_business_process.intake import vocabulary_source
+
+                archive = args.stage_vocabulary_source
+                for root in (args.source, args.pack, HERE.parents[1]):
+                    verifier.protect_output_paths([archive], [*protected, destination, args.approval], root)
+                write_new_file(verifier, archive, vocabulary_source.source_archive(
+                    document, content, approval_bytes, decision
+                ), "vocabulary source archive")
             return f"Approval record {decision} matches"
         return "Verified"
 
@@ -239,6 +255,8 @@ def main(argv=None, *, prog=None):
     output.add_argument("--propose-new-vocabulary", type=Path, help="Save a proposed vocabulary module.")
     output.add_argument("--verify-new-vocabulary", type=Path, help="Rebuild and compare a saved vocabulary proposal.")
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
+    parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
+    parser.add_argument("--stage-vocabulary-source", type=Path, help="Build a source archive from a verified vocabulary plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
@@ -256,6 +274,12 @@ def main(argv=None, *, prog=None):
         parser.error("--authoring and a new measure plan option must be used together")
     core_plan = args.propose_core_process_map or args.verify_core_process_map
     vocabulary_plan = args.propose_new_vocabulary or args.verify_new_vocabulary
+    if args.vocabulary_evidence is not None and vocabulary_plan is None:
+        parser.error("--vocabulary-evidence requires a vocabulary proposal option")
+    if args.stage_vocabulary_source is not None and not (
+        args.verify_new_vocabulary and args.approval and args.vocabulary_evidence
+    ):
+        parser.error("--stage-vocabulary-source requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
                                          or args.verify_core_process_map or args.verify_new_vocabulary):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
@@ -276,7 +300,8 @@ def main(argv=None, *, prog=None):
                                         plan=plan is not None,
                                         bind_deployment=deployment_output is not None,
                                         authoring=args.authoring, core_plan=core_plan is not None,
-                                        vocabulary_plan=vocabulary_plan is not None)
+                                        vocabulary_plan=vocabulary_plan is not None,
+                                        vocabulary_evidence=args.vocabulary_evidence)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
         elif core_plan is not None:
@@ -313,6 +338,8 @@ def main(argv=None, *, prog=None):
             print(f"{result} the {description} as {receipt.name}.")
             if args.stage_source_patch is not None:
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
+            if args.stage_vocabulary_source is not None:
+                print(f"Saved the vocabulary source archive as {args.stage_vocabulary_source.name}.")
         elif verify:
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")
