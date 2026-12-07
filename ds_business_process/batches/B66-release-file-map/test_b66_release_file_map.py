@@ -1572,3 +1572,23 @@ def test_market_data_and_commercial_risk_draft_migration_covers_predecessor_sect
     assert [row["target_path"] for row in rows] == [target]
     _, missing, findings = builder.audit(rows, {source}, builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+def test_projection_skill_run_migration_traces_guides_and_test():
+    source = "business_architecture/ontology/projection/skill-run"
+    expected = {
+        f"{source}/README.md": "ds_business_process/projection/README.md",
+        f"{source}/README.html": "ds_business_process/projection/README.html",
+        f"{source}/test_skill_run.py": "ds_business_process/batches/B72-release-package-inputs/test_indexed_projection.py",
+    }
+    archived = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{source}/README.md").decode()
+    headings = [line.removeprefix("## ") for line in archived.splitlines() if line.startswith("## ")]
+    current = (builder.REPO / expected[f"{source}/README.md"]).read_text(encoding="utf-8")
+    trace = current.split("## Trace to the predecessor skill run\n", 1)[1].split("\n## ", 1)[0]
+    assert headings and all(f"| {heading} |" in trace for heading in headings)
+
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/projection-inputs-files.csv"])
+            if row["path"] in expected]
+    assert {row["path"]: row["target_path"] for row in rows} == expected
+    _, missing, findings = builder.audit(rows, set(expected), builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings

@@ -271,3 +271,24 @@ def test_saved_walks_have_the_reference_edges_they_exercise():
         graph = graphs[module]
         neighbors = graph.subjects(predicate, start) if incoming else graph.objects(start, predicate)
         assert any(isinstance(neighbor, URIRef) for neighbor in neighbors), entry["name"]
+
+
+def test_offline_skill_run_carries_the_selected_paths_without_store_settings(tmp_path):
+    profile = tmp_path / "derived" / "projection-config.json"
+    output = tmp_path / "projection"
+    robot = tmp_path / "robot.jar"
+    files = [tmp_path / "derived" / name for name in ("core.ttl", "kpi.ttl")]
+    shapes = [tmp_path / "source-records" / name for name in ("core-shapes.ttl", "kpi-shapes.ttl")]
+
+    config = indexed.offline_config(output, profile, files, shapes, robot)
+    assert config == {
+        "mode": "files",
+        "store_mode": "external",
+        "projection_config": str(profile),
+        "files": [str(path) for path in files],
+        "shapes": [str(path) for path in shapes],
+        "robot_jar": str(robot),
+        "out": str(output),
+        "separator": "_",
+    }
+    assert not output.exists()

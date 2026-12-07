@@ -119,7 +119,20 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Generate the file-only run settings | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The run configuration, store runbook and their tests each have their own migration scope. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Use the [Databricks notebook steps](#first-databricks-load) for the dedicated Delta table. Target settings, store markers and deployment recovery still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The run configuration, store runbook and their tests each have their own migration scope. The file-only command writes its results outside both the source checkout and the input bundle.
+
+## Trace to the predecessor skill run
+
+The protected 1.2 baseline retains the earlier inputs, run settings, tests and operator guide. Use the verified package index for inputs in 1.0. Keep run settings and outputs in the operator directory. [Migration baseline](../GOAL.md)
+
+| Predecessor section | Current procedure |
+| --- | --- |
+| What is here | The reference profile supplies the projection rules, the package index supplies the graph paths and versions, and the indexed runner saves the effective run configuration. The saved walks and the login example are separate inputs. [Replace predecessor projection inputs](#replace-predecessor-projection-inputs) · [Saved graph walks](#saved-graph-walks) · [Login example](neo4j-login.example) |
+| Running it | Inspect the file-only plan, then build from the verified selection. For a store rehearsal, use separate test endpoints and check the receipts before reset. The first Databricks load uses the indexed package in the owner's notebook. [Inspect the plan](#inspect-the-package-based-run-plan) · [Build the projection](#build-the-projection-from-the-verified-package-selection) · [Store rehearsals](#rehearse-the-projection-in-disposable-neo4j-databases) |
+
+The [index tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) prove that the selected graph, shapes, catalog and manifest paths resolve and match their recorded hashes. They pass the selected files to the actual driver and verify that inspecting a plan creates no output. The [projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py) check the saved file-only configuration and the graph relationships that each reference walk exercises. The protected baseline retains the company-specific walk.
+
+The file-only build checks that the derived graphs can be reversed back to the verified source. For recovery from a store export, retain the source package and compare the export with it before rebuilding any projection. The full target recovery procedure still needs a rehearsal. [Derived inputs](#derived-projection-inputs) · [Store and deployment gaps](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
 
 ## Saved graph walks
 
