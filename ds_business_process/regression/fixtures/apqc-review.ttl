@@ -74,9 +74,9 @@ review:pair-000484-16852 a rdf:Statement ;
     rdf:predicate dcterms:references ;
     rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16852> ;
     dcterms:isPartOf src:apqc-pcf-7.2.2 ;
-    review:outcome decision:adopted ;
-    dcterms:bibliographicCitation "Core DSBP-P-000484, recorded adopted decision and sole APQC citation"@en ;
-    dcterms:description "Core records one adopted citation. Both titles identify internal marketing communications strategy, and the Core definition applies that strategy to employees."@en .
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "DSBP-DEC-0278; APQC Downstream Petroleum PCF v7.2.2, element 16852"@en ;
+    dcterms:description "Both titles identify internal marketing communications strategy. The revised Core definition specifies strategic communication choices for an employee audience using separate public sources."@en .
 
 review:pair-000486-20966 a rdf:Statement ;
     rdf:subject pc:DSBP-P-000486 ;

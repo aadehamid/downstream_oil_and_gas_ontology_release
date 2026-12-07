@@ -88,13 +88,18 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
         assert (element, DCTERMS.isPartOf, EDITION) in edition
         assert reviewed.value(record, DCTERMS.isPartOf, any=False) == EDITION
         assert str(reviewed.value(record, DCTERMS.description, any=False) or "").strip()
-        assert str(reviewed.value(record, DCTERMS.bibliographicCitation, any=False) or "").strip()
+        citation = str(reviewed.value(record, DCTERMS.bibliographicCitation, any=False) or "").strip()
+        assert citation
         notes = " ".join(str(note) for note in core.objects(process, SKOS.editorialNote))
         if outcome == decision.adopted:
             assert set(core.objects(process, DCTERMS.references)) == {element}
             assert (process, dsbp.apqcMappingDecision, decision.adopted) in core
         elif outcome == review["comparison-only"]:
-            assert "genuine comparative anchor" in notes
+            if citation.startswith("DSBP-DEC-0278;"):
+                assert process == dsbp["process/DSBP-P-000484"]
+                assert (process, dsbp.apqcMappingDecision, decision["review-link"]) in core
+            else:
+                assert "genuine comparative anchor" in notes
         else:
             assert outcome == review.disqualified
             assert "false-direction match" in notes or "unrelated IT candidate" in notes
