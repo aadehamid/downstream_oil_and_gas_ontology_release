@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pyoxigraph as ox
 import pytest
-from rdflib import URIRef
-from rdflib.namespace import DCTERMS
+from rdflib import Literal, URIRef
+from rdflib.namespace import DCTERMS, SKOS
 
 from export_technical_discovery import export
 from technical_rdf_stores import MODULE_NAMESPACE, read_technical_dataset, rehearse_rows
@@ -78,3 +78,17 @@ def test_rejects_outside_namespace_assertions_even_with_current_hash(selection):
     rewrite(path, graph)
     with pytest.raises(ValueError, match="outside the deployment namespace"):
         checked(path, dataset, commit, rdfstore)
+
+
+def test_validation_uses_the_selected_reference_scheme_memberships(selection):
+    path, _, dataset, commit, library = selection
+    concept = ox.NamedNode("https://w3id.org/ds-bp/ontology/run-status/completed")
+    predicate = ox.NamedNode(SKOS.inScheme)
+    changed = ox.Dataset(quad for quad in dataset if not (quad.subject == concept and quad.predicate == predicate))
+    assert len(changed) < len(dataset)
+    graph = observation_graph(path.read_bytes())
+    capture, = graph.subjects(DEPLOY["profile/referenceSha256"], None)
+    graph.set((capture, DEPLOY["profile/referenceSha256"], Literal(library.dataset_hash(changed))))
+    rewrite(path, graph)
+    with pytest.raises(ValueError, match="does not conform"):
+        checked(path, changed, commit, library)

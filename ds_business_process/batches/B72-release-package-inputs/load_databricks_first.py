@@ -3,7 +3,7 @@
 import re
 from uuid import uuid4
 
-from load_fuseki import append_model_dataset, release_dataset
+from load_fuseki import append_model_dataset, release_dataset, with_named_overlay
 
 TABLE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){2}")
 BATCH_ROWS = 2000
@@ -63,16 +63,27 @@ def publish_selection(spark, table, dataset, rdfstore, *, previous=None):
             report["staging_not_dropped"] = staging
 
 
-def selection(bundle, index, table, *, model_dataset=None, model_sha256=None):
+def selection(bundle, index, table, *, model_dataset=None, model_sha256=None,
+              technical_dataset=None, technical_sha256=None):
     if not isinstance(table, str) or not TABLE_NAME.fullmatch(table):
         raise ValueError("Use a fully qualified catalog.schema.table name.")
-    dataset, commit, rdfstore = release_dataset(bundle, index)
-    return append_model_dataset(dataset, rdfstore, model_dataset, model_sha256), commit, rdfstore
+    if (technical_dataset is None) != (technical_sha256 is None):
+        raise ValueError("Supply the Technical Graph and its reviewed SHA-256 together.")
+    reference, commit, rdfstore = release_dataset(bundle, index)
+    dataset = append_model_dataset(reference, rdfstore, model_dataset, model_sha256)
+    if technical_dataset is not None:
+        from technical_rdf_stores import read_technical_dataset
+
+        technical = read_technical_dataset(technical_dataset, technical_sha256, reference, commit, rdfstore)
+        dataset = with_named_overlay(dataset, technical, rdfstore, label="technical")
+    return dataset, commit, rdfstore
 
 
-def check_table(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
+def check_table(spark, bundle, index, table, *, model_dataset=None, model_sha256=None,
+                technical_dataset=None, technical_sha256=None):
     """Compare a target with an indexed package without writing."""
-    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256,
+                                          technical_dataset=technical_dataset, technical_sha256=technical_sha256)
     present = spark.catalog.tableExists(table)
     if present:
         verify_delta_shape(spark, table, rdfstore)
@@ -82,17 +93,21 @@ def check_table(spark, bundle, index, table, *, model_dataset=None, model_sha256
     passed, report = rdfstore.compare(dataset, actual)
     if model_dataset is not None:
         report["model_dataset_sha256"] = model_sha256
+    if technical_dataset is not None:
+        report["technical_dataset_sha256"] = technical_sha256
     return passed, dict(report, published=False, action="check", present=present, source_commit=commit, table=table)
 
 
-def load_first(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
+def load_first(spark, bundle, index, table, *, model_dataset=None, model_sha256=None,
+               technical_dataset=None, technical_sha256=None):
     """Return a pass flag and a report. An existing table is checked without writes.
 
     The workspace owner supplies a Spark session and a fully qualified target.
     Use an unmarked, verified package selection. The owner controls write access
     to the target and its schema during the operation.
     """
-    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256,
+                                          technical_dataset=technical_dataset, technical_sha256=technical_sha256)
     if spark.catalog.tableExists(table):
         passed, report = rdfstore.compare(dataset, read_table(spark, table, rdfstore))
         report.update(published=False, action="check-existing")
@@ -101,16 +116,22 @@ def load_first(spark, bundle, index, table, *, model_dataset=None, model_sha256=
         report["action"] = "first-load"
     if model_dataset is not None:
         report["model_dataset_sha256"] = model_sha256
+    if technical_dataset is not None:
+        report["technical_dataset_sha256"] = technical_sha256
     return passed, dict(report, source_commit=commit, table=table)
 
 
 def replace_verified(spark, bundle, index, table, *, previous_bundle, previous_index,
-                     model_dataset=None, model_sha256=None, previous_model_dataset=None, previous_model_sha256=None):
+                     model_dataset=None, model_sha256=None, previous_model_dataset=None, previous_model_sha256=None,
+                     technical_dataset=None, technical_sha256=None, previous_technical_dataset=None,
+                     previous_technical_sha256=None):
     """Replace a dedicated table that matches the verified previous package."""
-    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256,
+                                          technical_dataset=technical_dataset, technical_sha256=technical_sha256)
     previous, previous_commit, _ = selection(
         previous_bundle, previous_index, table,
-        model_dataset=previous_model_dataset, model_sha256=previous_model_sha256)
+        model_dataset=previous_model_dataset, model_sha256=previous_model_sha256,
+        technical_dataset=previous_technical_dataset, technical_sha256=previous_technical_sha256)
     if not spark.catalog.tableExists(table):
         raise ValueError("Use the first-load procedure for a missing target table.")
     verify_delta_shape(spark, table, rdfstore)
@@ -126,13 +147,25 @@ def replace_verified(spark, bundle, index, table, *, previous_bundle, previous_i
         report["previous_hash"] = previous_report["expected_hash"]
     if model_dataset is not None:
         report["model_dataset_sha256"] = model_sha256
+    if technical_dataset is not None:
+        report["technical_dataset_sha256"] = technical_sha256
     if previous_model_dataset is not None:
         report["previous_model_dataset_sha256"] = previous_model_sha256
+    if previous_technical_dataset is not None:
+        report["previous_technical_dataset_sha256"] = previous_technical_sha256
     return current, dict(report, action="replace", source_commit=commit, previous_commit=previous_commit, table=table)
 
 
-def reset_verified(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
-    """Reset a verified selection, retaining the reference rows for a model reset."""
+def reset_verified(spark, bundle, index, table, *, model_dataset=None, model_sha256=None,
+                   technical_dataset=None, technical_sha256=None):
+    """Reset a verified selection or remove only its selected deployment overlay."""
+    if technical_dataset is not None or technical_sha256 is not None:
+        passed, report = replace_verified(
+            spark, bundle, index, table, previous_bundle=bundle, previous_index=index,
+            model_dataset=model_dataset, model_sha256=model_sha256,
+            previous_model_dataset=model_dataset, previous_model_sha256=model_sha256,
+            previous_technical_dataset=technical_dataset, previous_technical_sha256=technical_sha256)
+        return passed, dict(report, action="reset-technical")
     if model_dataset is not None or model_sha256 is not None:
         passed, report = replace_verified(
             spark, bundle, index, table, previous_bundle=bundle, previous_index=index,

@@ -8,7 +8,7 @@ import re
 
 import pyoxigraph as ox
 from pyshacl import validate
-from rdflib import Dataset, Graph, Literal, URIRef
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS
 
 from build_index import MODULE_NAMESPACE, read_operator_file
@@ -88,10 +88,11 @@ def read_technical_dataset(path, digest, reference, commit, rdfstore):
     for subject, predicate, value in graph:
         if not str(subject).startswith(str(namespace)) and predicate != namespace["profile/declaredLayer"]:
             raise ValueError("Technical assertions outside the deployment namespace must be declared layer links.")
-    combined = Dataset(default_union=True).parse(data=ox.serialize(reference, format=ox.RdfFormat.N_QUADS),
-                                                 format="nquads")
-    scoped = combined.graph(URIRef(name))
-    scoped += graph
+    # Shape targets reference facts across the selected package graphs.
+    # Only this validation view is a union; the published dataset keeps its graph names.
+    triples = (ox.Triple(quad.subject, quad.predicate, quad.object) for quad in reference)
+    combined = Graph().parse(data=ox.serialize(triples, format=ox.RdfFormat.N_TRIPLES), format="nt")
+    combined += graph
     conforms, _, _ = validate(combined, shacl_graph=technical_shapes(reference, rdfstore), inference="rdfs")
     if not conforms:
         raise ValueError("The Technical Graph does not conform to the selected package shapes.")

@@ -92,6 +92,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglo
 
 The file-only plan encodes the selected RDF into Databricks row format, reads it back and compares graph hashes and counts. Add `--preview` for a marked preview. If the reference selection has a fixed Logical Model overlay, supply its `--model-dataset` and reviewed `--model-sha256` in every Technical Graph operation.
 
+For an approved Databricks operation, use the [owner's indexed package notebook](../../projection/README.md#first-databricks-load). The notebook checks, replaces, and resets the selected Technical Graph with the same RDF content comparison. The owner runs the first target load after approval.
+
 For a [disposable Fuseki rehearsal](../../projection/README.md#rehearse-the-release-in-fuseki), load the indexed reference and the fixed model overlay first. Use `--dataset "$dataset"` in place of `--plan`, with `dataset` set to the disposable loopback URL. Use the owner's approved procedure before connecting to a target. Keep exclusive write access during the comparison and update.
 
 | Action | Required state and inputs |

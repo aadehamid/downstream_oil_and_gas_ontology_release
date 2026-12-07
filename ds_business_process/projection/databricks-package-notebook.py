@@ -5,7 +5,8 @@
 
 dbutils.widgets.dropdown("action", "check", ["check", "first-load", "replace", "reset"])
 for parameter in ("source_checkout", "bundle", "index", "target_table", "previous_bundle", "previous_index",
-                  "model_dataset", "model_sha256", "previous_model_dataset", "previous_model_sha256"):
+                  "model_dataset", "model_sha256", "previous_model_dataset", "previous_model_sha256",
+                  "technical_dataset", "technical_sha256", "previous_technical_dataset", "previous_technical_sha256"):
     dbutils.widgets.text(parameter, "")
 
 # COMMAND ----------
@@ -22,8 +23,8 @@ def required_setting(name):
     return value
 
 
-def model_settings(prefix=""):
-    path_key, hash_key = prefix + "model_dataset", prefix + "model_sha256"
+def overlay_settings(kind, prefix=""):
+    path_key, hash_key = f"{prefix}{kind}_dataset", f"{prefix}{kind}_sha256"
     path = dbutils.widgets.get(path_key).strip()
     digest = dbutils.widgets.get(hash_key).strip()
     if bool(path) != bool(digest):
@@ -40,13 +41,13 @@ module_path = (source / "load_databricks_first.py").resolve(strict=True)
 bundle = Path(required_setting("bundle"))
 index = Path(required_setting("index"))
 target_table = required_setting("target_table")
-options = model_settings()
+options = overlay_settings("model") | overlay_settings("technical")
 if action == "replace":
     options.update({
         "previous_bundle": Path(required_setting("previous_bundle")),
         "previous_index": Path(required_setting("previous_index")),
     })
-    options.update(model_settings("previous_"))
+    options.update(overlay_settings("model", "previous_") | overlay_settings("technical", "previous_"))
 
 original_path = list(sys.path)
 try:

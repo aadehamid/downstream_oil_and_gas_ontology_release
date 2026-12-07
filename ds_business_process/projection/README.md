@@ -312,6 +312,10 @@ The release owner runs this step after approval, from a Databricks notebook with
 
 Import the [indexed package notebook](databricks-package-notebook.py) into Databricks and start with a fresh Python session. Run the widget cell, fill in the four settings below, and choose the action. The default `check` reads the selected table. The release owner chooses `first-load` after approval. Choose `replace` or `reset` after approving that operation. The notebook runs the selected action once and prints its report. For a replacement, also fill in the previous bundle and index.
 
+To include a Technical Graph, install the pinned dependencies in the [Technical Graph RDF procedure](../ontology/technical-graph/README.md#rehearse-the-technical-graph-in-rdf-stores). Set the notebook's `technical_dataset` and `technical_sha256` to the reviewed N-Quads path and digest. Set the model path and digest as well when the expected table includes a Logical Model overlay. The loader verifies the Technical Graph against the selected reference package before it calls Spark.
+
+When replacing a selection, use the previous technical path and digest in `previous_technical_dataset` and `previous_technical_sha256`. Set the previous model widgets too if the table held that overlay. With `reset` and a Technical Graph selected, the notebook removes that graph and verifies the exact reference and selected Logical Model rows remain. To check after that reset, clear the two technical widgets and keep the reference and model selection. Keep the digest and operation report with the package evidence.
+
 You can also run the following cells directly in a notebook.
 
 Set `source_checkout` and `bundle` to their local paths in the notebook. Set `index` to the path to the reviewed package index and `target_table` to the three-part Unity Catalog table name.
