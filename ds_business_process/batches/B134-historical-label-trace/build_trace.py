@@ -6,6 +6,7 @@ from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
+import re
 import runpy
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -32,6 +33,8 @@ LEDGER = PROJECT / "migration/historical-label-trace-files.csv"
 MERGE_APPROVALS = HERE.parent / "B39-trading-additions/expected-changes.csv"
 MERGE_FIELDS = ("key", "baseline_id", "change", "new_label", "new_parent", "expected_level",
                 "decision", "evidence", "draft_definition")
+B39_MERGE_DECISION = "DSBP-DEC-0114 (owner cards 2026-12-02 02:19 and 02:20 UTC; decision pack 7)"
+B39_MERGE_COUNT = 21
 
 
 def original(name):
@@ -60,13 +63,18 @@ def read_merges():
         for row in reader:
             if None in row or None in row.values():
                 raise ValueError(f"Malformed approved change on line {reader.line_num}.")
+            if row["change"] not in {"merge", "modify", "rename", "add"}:
+                raise ValueError(f"Unrecognized approved change on line {reader.line_num}.")
             if row["change"] != "merge":
                 continue
             predecessor = OLD_PROCESSES + row["baseline_id"]
-            if (predecessor in merged or not row["baseline_id"].strip() or not row["new_parent"].strip()
-                    or "DSBP-DEC-0114" not in row["decision"].split()):
+            if (predecessor in merged or re.fullmatch(r"CM(?:-[0-9]+)+", row["baseline_id"]) is None
+                    or re.fullmatch(r"DSBP-P-[0-9]{6}", row["new_parent"]) is None
+                    or row["decision"] != B39_MERGE_DECISION):
                 raise ValueError("Expected one approved destination per merged process.")
             merged[predecessor] = str(DS["process/" + row["new_parent"]])
+    if len(merged) != B39_MERGE_COUNT:
+        raise ValueError("The merge roster does not cover the 21 decisions approved under DSBP-DEC-0114.")
     return merged
 
 
@@ -81,11 +89,11 @@ def trace_rows(name, rows, mapping, graph, merged):
         trace = mapping[predecessor]
         target = trace["new_iri"]
         retired = trace["status"] == "excluded"
+        old = URIRef(predecessor)
+        if any(pattern in graph for pattern in ((old, None, None), (None, old, None), (None, None, old))):
+            raise ValueError(f"Unexpected predecessor IRI in Core for {name}, row {ordinal}.")
         if retired:
-            old = URIRef(predecessor)
-            if target or not trace["note"].strip() or any(pattern in graph for pattern in (
-                (old, None, None), (None, old, None), (None, None, old),
-            )):
+            if target or not trace["note"].strip():
                 raise ValueError(f"Inconsistent excluded process in {name}, row {ordinal}.")
             target = merged.get(predecessor, "")
         elif not target or trace["status"] not in {"retained", "relabeled", "modified", "deprecated"}:
@@ -95,11 +103,12 @@ def trace_rows(name, rows, mapping, graph, merged):
             continue
         term = URIRef(target)
         _, level = AUTHORITY["process_identity"](graph, term, scheme)
-        preferred = [
-            value for value in graph.objects(term, SKOS.prefLabel)
-            if isinstance(value, Literal) and value.language == "en" and str(value).strip()
-        ]
-        if level == 0 or len(preferred) != 1:
+        if (level == 0 or (term, SKOS.topConceptOf, None) in graph or (None, SKOS.hasTopConcept, term) in graph
+                or (term, DS.conceptKind, DS["concept-kind/structural-anchor"]) in graph):
+            raise ValueError(f"Expected a non-root process with one English preferred label in {name}, row {ordinal}.")
+        labels = set(graph.objects(term, SKOS.prefLabel))
+        if (len(labels) != 1 or any(not isinstance(label, Literal) or label.language != "en"
+                                   or not str(label).strip() for label in labels)):
             raise ValueError(f"Expected a non-root process with one English preferred label in {name}, row {ordinal}.")
         if AUTHORITY["deprecated"](graph, term) != (trace["status"] == "deprecated"):
             raise ValueError(f"Unexpected current deprecation state in {name}, row {ordinal}.")
@@ -125,6 +134,10 @@ def build():
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(TRACE_FIELDS)
     merged = read_merges()
+    for predecessor in merged:
+        row = mapping.get(predecessor)
+        if row is None or row["status"] != "excluded" or row["new_iri"] or not row["note"].strip():
+            raise ValueError("An approved B39 merge lacks an excluded predecessor disposition.")
     for name in LABEL_FILES:
         writer.writerows(trace_rows(name, label_rows(name), mapping, graph, merged))
     return stream.getvalue()
@@ -158,20 +171,28 @@ def verify_archive():
         raise ValueError("The historical label archive must occur only in its own ledger.")
 
 
-def verify_protected_text():
-    def normalized(text):
-        return " ".join(text.casefold().split())
+def phrase_tokens(text):
+    return re.findall(r"[^\W_]+", text.casefold())
 
-    protected = {
-        normalized(row.get(field, ""))
-        for name in LABEL_FILES
-        for row in label_rows(name)
-        for field in ("historical_label", "rationale", "reviewer_rationale")
-        if row.get(field, "").strip()
-    }
-    for artifact in (HERE / "README.md", HERE / "history.csv", HERE / "label-trace.csv", LEDGER):
-        contents = normalized(artifact.read_text(encoding="utf-8"))
-        if any(value in contents for value in protected):
+
+def phrase_windows(words, size):
+    return {tuple(words[index:index + size]) for index in range(len(words) - size + 1)}
+
+
+def verify_protected_text():
+    tables = [row for name in LABEL_FILES for row in label_rows(name)]
+    entries = [phrase_tokens(row.get(field, "")) for row in tables
+               for field in ("historical_label", "rationale", "reviewer_rationale", "rename_note")]
+    report = [phrase_tokens(block) for block in original("README.md").decode("utf-8").split("\n\n")]
+    protected = {10: set().union(*(phrase_windows(words, 10) for words in report))}
+    for words in entries:
+        if len(words) >= 2:
+            length = min(len(words), 10)
+            protected.setdefault(length, set()).update(phrase_windows(words, length))
+    artifacts = (HERE / "README.md", HERE / "history.csv", HERE / "label-trace.csv", LEDGER, *sorted(HERE.glob("*.py")))
+    for artifact in artifacts:
+        words = phrase_tokens(artifact.read_text(encoding="utf-8"))
+        if any(phrases & phrase_windows(words, length) for length, phrases in protected.items()):
             raise ValueError(f"Protected historical label or rationale in {artifact.name}.")
 
 

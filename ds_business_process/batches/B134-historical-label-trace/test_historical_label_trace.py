@@ -84,7 +84,8 @@ def test_trace_keeps_prior_labels_distinct_and_refuses_ambiguous_matches():
 
 
 @pytest.mark.parametrize("defect", ["source identity returns", "old predicate", "survivor alias missing",
-                                    "excluded target assigned", "survivor is root", "preferred label missing"])
+                                    "excluded target assigned", "survivor is root", "preferred label missing",
+                                    "structural anchor", "extra label", "deprecated survivor"])
 def test_trace_refuses_a_broken_merge(defect):
     project = BUILD["PROJECT"]
     graph = Graph().parse(project / "ontology/core/core.ttl")
@@ -105,13 +106,19 @@ def test_trace_refuses_a_broken_merge(defect):
         graph.set((URIRef(survivor), BUILD["DS"].taxonomyLevel, Literal(0)))
     elif defect == "preferred label missing":
         graph.remove((URIRef(survivor), SKOS.prefLabel, None))
+    elif defect == "structural anchor":
+        graph.add((URIRef(survivor), BUILD["DS"].conceptKind, BUILD["DS"]["concept-kind/structural-anchor"]))
+    elif defect == "extra label":
+        graph.add((URIRef(survivor), SKOS.prefLabel, Literal("Another label", lang="fr")))
+    elif defect == "deprecated survivor":
+        graph.add((URIRef(survivor), OWL.deprecated, Literal(True)))
     elif defect == "survivor alias missing":
         label = Literal(row["historical_label"], lang="en")
         graph.remove((URIRef(survivor), SKOS.altLabel, label))
         graph.add((URIRef(survivor), SKOS.altLabel, Literal(str(label), lang="fr")))
     else:
         mapping[previous]["new_iri"] = survivor
-    with pytest.raises(ValueError, match="Inconsistent excluded process|Expected one verified label role|Expected a non-root process"):
+    with pytest.raises(ValueError, match="Inconsistent excluded process|Unexpected predecessor IRI|Expected one verified label role|Expected a non-root process|Unexpected current deprecation state"):
         list(runner(name, [row], mapping, graph, merged))
 
 
@@ -130,6 +137,16 @@ def test_archive_rows_require_the_owner_exclusion_list():
         TOOLS["verify_owner_exclusions"](rows, REPO, BASELINE, set())
 
 
+def test_owner_gate_rejects_a_partial_committed_exclusion_list(monkeypatch):
+    verify = TOOLS["verify_owner_exclusions"]
+    rows = TOOLS["collect"]([LEDGER])
+    signed_path = TOOLS["APPROVED_EXCLUSIONS"]
+    partial = TOOLS["map_text"](rows[:-1]).encode("utf-8")
+    monkeypatch.setitem(verify.__globals__, "committed_blob", lambda repo, commit, path: partial)
+    with pytest.raises(ValueError, match="approved exclusion list differs"):
+        verify(rows, REPO, BASELINE, {signed_path})
+
+
 def test_archive_verifier_refuses_an_unapproved_ledger_change(tmp_path, monkeypatch):
     text = LEDGER.read_text(encoding="utf-8")
     altered = tmp_path / LEDGER.name
@@ -140,11 +157,14 @@ def test_archive_verifier_refuses_an_unapproved_ledger_change(tmp_path, monkeypa
         verify()
 
 
-
 @pytest.mark.parametrize(("replacement", "message"), [
     (lambda data: data.replace("key,baseline_id,change", "key,change,baseline_id", 1), "columns"),
     (lambda data: data + "short,merge\n", "Malformed"),
     (lambda data: data.replace(",DSBP-P-000310,,", ", ,,", 1), "approved destination"),
+    (lambda data: data.replace(",CM-1-2-4-1-13,", ", CM-1-2-4-1-13,", 1), "approved destination"),
+    (lambda data: data.replace(",DSBP-DEC-0114 ", ",not DSBP-DEC-0114 ", 1), "approved destination"),
+    (lambda data: data.replace(",merge,", ", merged,", 1), "Unrecognized"),
+    (lambda data: data.splitlines(keepends=True)[0], "merge roster"),
 ])
 def test_merge_approval_table_rejects_bad_input(tmp_path, monkeypatch, replacement, message):
     run = BUILD["read_merges"]
@@ -156,6 +176,31 @@ def test_merge_approval_table_rejects_bad_input(tmp_path, monkeypatch, replaceme
         run()
 
 
+def test_archive_verifier_rejects_a_duplicate_in_a_second_shard(tmp_path, monkeypatch):
+    ledger = tmp_path / LEDGER.name
+    ledger.write_bytes(LEDGER.read_bytes())
+    (tmp_path / "duplicate-files.csv").write_bytes(LEDGER.read_bytes())
+    verify = BUILD["verify_archive"]
+    monkeypatch.setitem(verify.__globals__, "LEDGER", ledger)
+    with pytest.raises(ValueError, match="only in its own ledger"):
+        verify()
+
+
+def test_verify_rejects_an_altered_trace(tmp_path, monkeypatch, capsys):
+    main = BUILD["main"]
+    monkeypatch.setattr(sys, "argv", ["build_trace.py", "--verify"])
+    for helper in ("verify_archive", "verify_protected_text"):
+        monkeypatch.setitem(main.__globals__, helper, lambda: None)
+    monkeypatch.setitem(main.__globals__, "HERE", tmp_path)
+    (tmp_path / "label-trace.csv").write_bytes((HERE / "label-trace.csv").read_bytes() + b"\n")
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 1
+    result = capsys.readouterr()
+    assert "trace differs from the current Core" in result.err
+    assert not result.out
+
+
 def test_verify_cli_checks_the_actual_trace():
     result = subprocess.run(
         [sys.executable, str(HERE / "build_trace.py"), "--verify"], capture_output=True, text=True, check=True
@@ -164,17 +209,28 @@ def test_verify_cli_checks_the_actual_trace():
     assert not result.stderr
 
 
-
-@pytest.mark.parametrize("field", ["historical_label", "rationale", "reviewer_rationale"])
-def test_verifier_refuses_protected_text_without_echoing_it(tmp_path, monkeypatch, field):
+@pytest.mark.parametrize(("field", "artifact"), [
+    ("historical_label", "README.md"), ("rationale", "history.csv"),
+    ("reviewer_rationale", "label-trace.csv"), ("rename_note", "historical-label-trace-files.csv"),
+    ("archived_report", "build_trace.py"),
+])
+def test_verifier_refuses_protected_text_without_echoing_it(tmp_path, monkeypatch, field, artifact):
     verify = BUILD["verify_protected_text"]
-    original = "Synthetic distinctive text for the protected fixture"
-    monkeypatch.setitem(verify.__globals__, "label_rows", lambda name: [{field: original}])
+    original = "The full synthetic fixture includes thirteen distinctive words which may appear and then continues"
+    excerpt = "synthetic fixture includes thirteen distinctive words, which may appear and"
+    monkeypatch.setitem(verify.__globals__, "label_rows", lambda name: [] if field == "archived_report" else [
+        {field: original},
+    ])
+    monkeypatch.setitem(verify.__globals__, "original", lambda name: (
+        original.encode("utf-8") if field == "archived_report" else b""
+    ))
     monkeypatch.setitem(verify.__globals__, "HERE", tmp_path)
-    for name in ("README.md", "history.csv", "label-trace.csv"):
+    monkeypatch.setitem(verify.__globals__, "LEDGER", tmp_path / LEDGER.name)
+    for name in ("README.md", "history.csv", "label-trace.csv", LEDGER.name, "build_trace.py"):
         (tmp_path / name).write_text("", encoding="utf-8")
     verify()
-    (tmp_path / "README.md").write_text(original.upper(), encoding="utf-8")
-    with pytest.raises(ValueError, match="Protected historical label or rationale in README.md") as error:
+    (tmp_path / artifact).write_text(excerpt.upper(), encoding="utf-8")
+    with pytest.raises(ValueError, match="Protected historical label or rationale") as error:
         verify()
-    assert original.casefold() not in str(error.value).casefold()
+    assert artifact in str(error.value)
+    assert excerpt.casefold() not in str(error.value).casefold()
