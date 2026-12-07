@@ -1,0 +1,97 @@
+"""Refuse unverified targets and bind operator actions to one checked reference graph."""
+
+from contextlib import contextmanager
+import json
+from pathlib import Path
+
+import pytest
+
+import operate_neo4j_models as operator
+
+
+PLAN = {"source_commit": "reference", "model_dataset_sha256": "current",
+        "nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "urn:model"}}], "edges": []}
+REFERENCE = {"sourceCommit": "reference", "loadReportSha256": "verified-report",
+             "expectedGraphHash": "verified-reference-hash", "planned": True}
+ARGS = tuple(map(Path, ("bundle", "index", "projection", "load-report")))
+MODEL = {"model_dataset": Path("model.nq"), "model_sha256": "current"}
+
+
+@pytest.fixture
+def verified(monkeypatch, tmp_path):
+    @contextmanager
+    def selection(*args, preview):
+        assert args == ARGS
+        yield tmp_path, b"manifest", b"load report", REFERENCE["sourceCommit"], "_"
+
+    monkeypatch.setattr(operator, "verified_selection", selection)
+    monkeypatch.setattr(operator, "observe", lambda *a, **kw: REFERENCE)
+
+    def model(*args, preview):
+        return dict(PLAN, model_dataset_sha256=args[3])
+    monkeypatch.setattr(operator, "plan", model)
+    report = tmp_path / "checked.json"
+    report.write_text(json.dumps(dict(REFERENCE, planned=False, databaseId="checked-id", matches=True,
+                                      actualGraphHash=REFERENCE["expectedGraphHash"], nodes=5, relationships=2)))
+    return report
+
+
+def test_plan_computes_both_overlay_expectations_without_a_login(verified, monkeypatch):
+    monkeypatch.setattr(operator, "apply", lambda *a: pytest.fail("Connected to Neo4j"))
+    result = operator.run(*ARGS, action="replace", **MODEL, previous_dataset=Path("prior.nq"),
+                          previous_sha256="previous", preview=True)
+    assert result["planned"]
+    assert result["selection"]["marker"]["model_dataset_sha256"] == "current"
+    assert result["previous"]["marker"]["model_dataset_sha256"] == "previous"
+
+
+@pytest.mark.parametrize("mode", [
+    {"action": "replace"},
+    {"action": "reset", "previous_dataset": Path("previous.nq"), "previous_sha256": "previous"},
+    {"action": "reset", "login_path": Path("private.env")},
+    {"action": "load", "login_path": Path("private.env"), "check_report": Path("check.json"), "preview": True},
+])
+def test_invalid_operation_does_not_read_package_inputs(monkeypatch, mode):
+    monkeypatch.setattr(operator, "verified_selection", lambda *a, **kw: pytest.fail("Read release"))
+    with pytest.raises(ValueError):
+        operator.run(*ARGS, **MODEL, **mode)
+
+
+def test_live_request_binds_identity_and_reference_hash_to_receipt(verified, monkeypatch):
+    monkeypatch.setattr(operator, "read_login", lambda *a: {"private": "fixture-only"})
+
+    def apply(scratch, inputs):
+        assert inputs["database_id"] == "checked-id"
+        assert inputs["reference_hash"] == "verified-reference-hash"
+        assert inputs["selection"] == PLAN
+        assert inputs["action"] == "load"
+        assert inputs["previous"] is None
+        assert inputs["login"] == {"private": "fixture-only"}
+        return {"state": "current", "changed": True}
+
+    monkeypatch.setattr(operator, "apply", apply)
+    result = operator.run(*ARGS, **MODEL, action="load", login_path=Path("private.env"), check_report=verified)
+    assert result["result"] == {"state": "current", "changed": True}
+    assert not result["planned"]
+    assert "fixture-only" not in json.dumps(result)
+
+
+def test_failing_or_unrelated_reference_receipt_is_refused_before_reading_login(verified, monkeypatch):
+    check = json.loads(verified.read_text())
+    verified.write_text(json.dumps(dict(check, loadReportSha256="an older report")))
+    monkeypatch.setattr(operator, "read_login", lambda *a: pytest.fail("Read credentials"))
+    with pytest.raises(ValueError, match="successful read-only reference check"):
+        operator.run(*ARGS, **MODEL, action="reset", login_path=Path("private.env"), check_report=verified)
+
+
+@pytest.mark.parametrize(("code", "output", "expected"), [
+    (1, '{"refused":"Scope differs."}', "Scope differs"),
+    (0, '{"state":"current","changed":true}', "Run a fresh read-only check"),
+    (2, "not JSON", "Run a fresh read-only check"),
+])
+def test_worker_refusal_or_ambiguous_result_never_reports_success(monkeypatch, tmp_path, code, output, expected):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(operator.subprocess, "run", lambda *a, **kw: SimpleNamespace(returncode=code, stdout=output))
+    with pytest.raises(ValueError, match=expected):
+        operator.apply(tmp_path, {"action": "load", "selection": PLAN})

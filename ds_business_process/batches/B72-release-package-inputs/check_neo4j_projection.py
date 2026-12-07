@@ -1,6 +1,7 @@
 """Compare a Neo4j projection with the verified load report for an indexed package."""
 
 from argparse import ArgumentParser
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import re
@@ -42,34 +43,41 @@ def login_values(raw):
     return values
 
 
+@contextmanager
+def verified_selection(bundle, index, run, report_path, *, preview):
+    bundle, run = map(indexer.operator_directory, (bundle, run))
+    commit, config, outputs, skill, _ = verified_inputs(bundle, index, run, preview=preview)
+    manifest = checked_file(run, MANIFEST, outputs[MANIFEST])
+    report = indexer.read_operator_file(report_path)
+    with TemporaryDirectory(prefix="verified-neo4j-check-") as folder:
+        scratch = Path(folder)
+        snapshot_skill(bundle, scratch, skill, preview=preview)
+        yield scratch, manifest, report, commit, config["separator"]
+
+
+def read_login(path, bundle, run):
+    protected = [bundle.resolve(), run.resolve(), Path(__file__).resolve().parents[3]]
+    if any(indexer.selector.path_uses_root(path, root) for root in protected):
+        raise ValueError("Keep Neo4j login settings outside the release, projection and source checkout.")
+    return login_values(indexer.read_operator_file(path))
+
+
 def check(bundle, index, run, report_path, *, preview=False, login_path=None,
           model_dataset=None, model_sha256=None):
     if preview and login_path is not None:
         raise ValueError("Use a marked preview only for a file-only plan.")
-    bundle, run = map(indexer.operator_directory, (bundle, run))
-    commit, config, outputs, skill, _ = verified_inputs(bundle, index, run, preview=preview)
     if (model_dataset is None) != (model_sha256 is None):
         raise ValueError("Supply the model dataset and its reviewed SHA-256 together.")
-    model_expected = None
-    if model_dataset is not None:
-        model_plan = plan(bundle, index, model_dataset, model_sha256, preview=preview)
-        if model_plan["source_commit"] != commit:
-            raise ValueError("The RDF model and Neo4j projection use different source commits.")
-        model_expected = expectation(model_plan)
-    manifest = checked_file(run, MANIFEST, outputs[MANIFEST])
-    report = indexer.read_operator_file(report_path)
-    if login_path is None:
-        login = None
-    else:
-        protected = [bundle, run, Path(__file__).resolve().parents[3]]
-        if any(indexer.selector.path_uses_root(login_path, root) for root in protected):
-            raise ValueError("Keep Neo4j login settings outside the release, projection and source checkout.")
-        login = login_values(indexer.read_operator_file(login_path))
-
-    with TemporaryDirectory(prefix="verified-neo4j-check-") as folder:
-        scratch = Path(folder)
-        snapshot_skill(bundle, scratch, skill, preview=preview)
-        return observe(scratch, manifest, report, commit=commit, separator=config["separator"],
+    with verified_selection(bundle, index, run, report_path, preview=preview) as selected:
+        scratch, manifest, report, commit, separator = selected
+        model_expected = None
+        if model_dataset is not None:
+            model_plan = plan(bundle, index, model_dataset, model_sha256, preview=preview)
+            if model_plan["source_commit"] != commit:
+                raise ValueError("The RDF model and Neo4j projection use different source commits.")
+            model_expected = expectation(model_plan)
+        login = read_login(login_path, bundle, run) if login_path is not None else None
+        return observe(scratch, manifest, report, commit=commit, separator=separator,
                        login=login, model_expected=model_expected)
 
 
@@ -95,8 +103,8 @@ def main():
     except (OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
-    matched = result["planned"] or (result["matches"] and result.get("modelOverlay", {}).get("matches", True))
-    return 0 if matched else 1
+    model_matches = args.model_dataset is None or result.get("modelOverlay", {}).get("matches") is True
+    return 0 if result["planned"] or (result["matches"] and model_matches) else 1
 
 
 if __name__ == "__main__":

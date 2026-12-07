@@ -215,6 +215,30 @@ To check a Logical Model overlay as well, add `--model-dataset "$model_dataset" 
 
 The check compares the live `:Resource` graph, including relationship endpoints and properties, with the saved graph hash. It returns 0 for a match, 1 for different graph content and 2 when verification cannot complete. Use it for both projection copies. Check the separate [Fuseki](#check-a-dedicated-local-dataset) and [Databricks](#check-replace-or-reset-the-databricks-table) procedures for RDF content. [Python driver read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
 
+
+### Operate a Logical Model overlay after approval
+
+Use this procedure for one Neo4j database at a time. Obtain an exclusive writer window for the database and take a backup under the site's recovery procedure. Save a fresh reference-only check using the procedure above. Use the verified release, projection and its load report from that check. Keep the backup, both model datasets when replacing, and the checks outside the release.
+
+Set `model_dataset` and `model_sha256` to the selected canonical N-Quads file and its reviewed SHA-256 digest. Use the command below for a first load. With `--plan`, it verifies the files and reports the intended selection without connecting. Add `--preview` only when planning against a marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/operate_neo4j_models.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/operate_neo4j_models.py load \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --model-dataset "$model_dataset" --model-sha256 "$model_sha256" --plan
+```
+
+To apply the approved operation, use `--login "$write_login_file" --reference-check "$reference_check"` in place of `--plan`. Set `write_login_file` to the operator's private login file and `reference_check` to the saved reference-only observation. The command checks the live database identity and reference graph hash against that observation. It adds only the model overlay. Run the read-only check with the model arguments afterward and save the report.
+
+| Operation | Selection |
+| --- | --- |
+| `load` | Use the model to add. The overlay must be empty or already match that selection. |
+| `replace` | Use the new model. Append `--previous-model-dataset "$previous_model_dataset" --previous-model-sha256 "$previous_model_sha256"` for the exact model already present. |
+| `reset` | Use the model to remove. The overlay must be empty or match that selection. |
+
+If the connection drops or the command cannot confirm the result, check the reference and model contents before retrying. A read-only check can compare the database with the old and new selections. If the old selection matches, retry with the same inputs. If the new selection matches, retain that check as evidence. For a reset, the model check should report an empty overlay. If neither selection matches after a failed replacement, keep the writer window and use the saved reports and the site backup to recover. A model operation refuses an unexpected graph and never deletes it to force a retry.
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.
