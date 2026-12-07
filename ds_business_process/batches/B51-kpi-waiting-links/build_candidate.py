@@ -41,6 +41,7 @@ BENZENE_GRAIN = "Per refinery and 14-day sampling period, as a rolling average o
 BENZENE_SOURCE = URIRef("https://www.ecfr.gov/current/title-40/section-63.658")
 GRAIN_QUERY = HERE.parents[1] / "regression/queries/q29-grain.rq"
 GRAIN_ANSWER = HERE.parents[1] / "regression/answers/q29-grain.csv"
+CATALOGUE_ANSWERS = ("q37a-typical-kpi-placement", "q39b-meaning-dependents", "q44-sources")
 GRAIN_SHAPE = r"""
 shp:Measure sh:class dsbp:MeasureDefinition ;
     sh:property shp:Grain ;
@@ -432,12 +433,14 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
 
     out["approved"] = "".join(f"{term}\n" for term in b35.approved(module_new))
     out["pending"] = b35.dict_csv(PENDING_COLUMNS, remaining)
+    for name in CATALOGUE_ANSWERS:
+        out[f"answer:{name}"] = GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8")
     if additions:
         out["ids"] = b35.csv_text(["key", "notation", "iri"], [
             *((row["key"], row["notation"], row["iri"]) for row in rows_of(out["ids"])),
             *((row["key"], row["notation"], str(b35.m_iri(row["notation"]))) for row in additions),
         ])
-        extend_measure_answers(out, additions)
+        extend_measure_answers(out, additions, graphs)
     out["links"] = b35.csv_text(LINK_COLUMNS, sorted(tuple(x[k] for k in LINK_COLUMNS) for x in links))
     out["answer:q33b-measure-of-process"] = b35.csv_text(
         b35.HEADERS["q33b-measure-of-process"],
@@ -458,28 +461,50 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
     return out
 
 
-def extend_measure_answers(out, additions):
+def extend_measure_answers(out, additions, graphs):
     """Extend the independent competency expectations from approved measure facts."""
     nature_query = "q13c-measure-natures"
     counts = {row["nature"]: int(row["measures"]) for row in rows_of(out[f"answer:{nature_query}"])}
-    new_rows = {name: [] for name in ("q27b-typical-kpis", "q28-measure-population", "q34b-measure-components")}
+    new_rows = {name: [] for name in (
+        "q27b-typical-kpis", "q28-measure-population", "q34b-measure-components", *CATALOGUE_ANSWERS,
+    )}
     for row in additions:
         notation, measure = row["notation"], row["measure"]
+        iri = str(b35.m_iri(notation))
         nature = measure["nature"]
         counts[nature] = counts.get(nature, 0) + 1
+        primary = measure["measuredProcess"]
+        informed = measure["informedProcesses"]
         if any(role["role"] == str(DS["measure-role/typical-kpi"]) for role in measure["roles"]):
             new_rows["q27b-typical-kpis"].append((notation, measure["direction"]))
+            new_rows["q37a-typical-kpi-placement"].append((iri, str(DS.isMeasureOf), primary))
+            new_rows["q37a-typical-kpi-placement"].extend((iri, str(DS.informsProcess), process) for process in informed)
+        dependents = new_rows["q39b-meaning-dependents"]
+        dependents.append((primary, str(DS.isMeasureOf), iri, "definition"))
+        dependents.extend((iri, str(DS.informsProcess), process, "use") for process in informed)
         new_rows["q28-measure-population"].append(
             (notation, measure["populationSource"], measure["includes"], measure["excludes"]))
         for part in measure["components"]:
             if "measure" in part:
+                component = part["measure"]
                 new_rows["q34b-measure-components"].append(
-                    (notation, part["measure"].rsplit("/", 1)[-1], str(DS[f"component-role/{part['role']}"])))
+                    (notation, component.rsplit("/", 1)[-1], str(DS[f"component-role/{part['role']}"])))
+                dependents.append((component, str(DS.componentMeasure), iri, "definition"))
+        for evidence in measure["definitionEvidence"]:
+            source = evidence["source"]
+            owner = graphs[evidence["sourceOwner"]]
+            title = str(owner.value(URIRef(source), DCTERMS.title, any=False) or "")
+            new_rows["q44-sources"].append((iri, str(DCTERMS.source), source, title))
+            if source == measure["populationSource"]:
+                new_rows["q44-sources"].append((iri, str(DS.measurePopulation), source, title))
     out[f"answer:{nature_query}"] = b35.csv_text(b35.HEADERS[nature_query], sorted(counts.items()))
     for name, new in new_rows.items():
-        earlier = list(csv.reader(io.StringIO(out[f"answer:{name}"])))[1:]
+        output = f"answer:{name}"
+        if not new:
+            continue
+        header, *earlier = csv.reader(io.StringIO(out[output]))
         values = {tuple(row) for row in [*earlier, *new]}
-        out[f"answer:{name}"] = b35.csv_text(b35.HEADERS[name], sorted(values))
+        out[output] = b35.csv_text(header, sorted(values))
 
 
 def changelog_entry(report: list[dict]) -> str:
@@ -503,7 +528,7 @@ if __name__ == "__main__":
     predecessor, module = b35.build_with_graph(core)
     outputs = build(predecessor, core, module, rehearsal=args.rehearsal_term_changes)
     targets = {**b35.OUT, "report": HERE / "link-results.csv", "answer:q29-grain": GRAIN_ANSWER}
-    for name in EIA_QUERIES.values():
+    for name in [*EIA_QUERIES.values(), *CATALOGUE_ANSWERS]:
         key = f"answer:{name}"
         if key in outputs:
             targets[key] = GRAIN_ANSWER.with_name(f"{name}.csv")

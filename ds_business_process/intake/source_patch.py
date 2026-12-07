@@ -35,6 +35,7 @@ NEW_MEASURE_OUTPUTS = {
     *(PROJECT / f"regression/answers/{query}.csv" for query in (
         "q13c-measure-natures", "q27b-typical-kpis", "q28-measure-population", "q29-grain",
         "q33b-measure-of-process", "q34b-measure-components",
+        "q37a-typical-kpi-placement", "q39b-meaning-dependents", "q44-sources",
     )),
 }
 

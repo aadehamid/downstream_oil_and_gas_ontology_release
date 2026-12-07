@@ -102,8 +102,8 @@ def addition(facts, notation, ds, graphs):
         graph.add((record, ds.componentRole, ds[f"component-role/{part['role']}"]))
         if "measure" in part:
             component = URIRef(part["measure"])
-            if (component, RDF.type, ds.MeasureDefinition) not in kpi:
-                raise ValueError(f"The approved component measure is absent: {component}.")
+            if (component, RDF.type, ds.MeasureDefinition) not in kpi or (component, OWL.deprecated, None) in kpi:
+                raise ValueError(f"The approved component measure is absent or deprecated: {component}.")
             graph.add((record, ds.componentMeasure, component))
             graph.add((subject, ds.hasComponentMeasure, component))
         else:
