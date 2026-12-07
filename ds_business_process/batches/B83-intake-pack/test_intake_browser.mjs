@@ -10,7 +10,8 @@ assert.ok(form && executablePath, "Supply the built HTML form and the path to lo
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 const browser = await chromium.launch({ executablePath, headless: true });
 try {
-  const page = await browser.newPage({ acceptDownloads: true });
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
   const network = [], errors = [];
   await page.route(/^https?:/, (route) => {
     network.push(route.request().url());
@@ -107,6 +108,60 @@ try {
   await page.getByRole("tab", { name: "Term change", exact: true }).click();
   assert.equal(await signOff.innerText(), "0 of 2 required signed");
   assert.ok(await compatibility.locator('input[value="yes"]').isChecked());
+  await page.getByRole("tab", { name: "KPI intake", exact: true }).click();
+  const draftName = page.locator('[data-question="2.1"] input');
+  await draftName.fill("Offline draft measure");
+  await page.reload();
+  await page.getByText(/unsaved draft was restored/).waitFor();
+  assert.equal(await draftName.inputValue(), "Offline draft measure");
+
+  await page.locator("#clear").click();
+  await page.locator("#clear-dialog").waitFor();
+  await page.locator("#clear-cancel").click();
+  assert.equal(await draftName.inputValue(), "Offline draft measure");
+  await page.locator("#clear").click();
+  await page.locator("#clear-confirm").click();
+  assert.equal(await draftName.inputValue(), "");
+
+  await page.evaluate(() => {
+    localStorage.setItem("kpi-intake-draft-1", "{bad draft");
+  });
+  await page.reload();
+  await page.getByText(/browser draft could not be read/).waitFor();
+  assert.equal(await page.evaluate(() => localStorage.getItem("kpi-intake-draft-1-unread")), "{bad draft");
+  await draftName.fill("The form remains editable");
+  assert.equal(await draftName.inputValue(), "The form remains editable");
+
+  await page.locator("#theme").selectOption("dark");
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#tabs").waitFor({ state: "hidden" });
+  await page.locator("#contents").waitFor({ state: "hidden" });
+  await page.locator("#sections-toggle").click();
+  await page.locator("#contents").waitFor();
+  await page.locator('#contents-list [data-nav="3"]').click();
+  await page.locator("#contents").waitFor({ state: "hidden" });
+  for (const view of ["kpi-intake", "domain-activation", "process-map-request", "term-change",
+    "reference-item", "new-module", "roles", "explainer"]) {
+    await page.locator("#view-select").selectOption(view);
+    assert.equal(await page.locator(`[data-view="${view}"]`).getAttribute("aria-selected"), "true");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `${view} overflows at 390 px`);
+  }
+  const guideLink = page.locator("#guide-link");
+  assert.equal(await guideLink.getAttribute("href"), "how-to-use-the-form.html");
+  const guide = await page.context().newPage();
+  await guide.route(/^https?:/, (route) => {
+    network.push(route.request().url());
+    return route.abort();
+  });
+  guide.on("pageerror", (error) => errors.push(error.message));
+  await guide.goto(pathToFileURL(join(dirname(form), "how-to-use-the-form.html")).href);
+  assert.ok(await guide.locator("h1").isVisible());
+  await guide.locator('a[href="kpi-intake-form.html"]').click();
+  await guide.waitForURL(pathToFileURL(join(dirname(form), "kpi-intake-form.html")).href);
+  assert.ok(await guide.getByRole("tab", { name: "KPI intake", exact: true }).isVisible());
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
   console.log("Intake forms, saved answers and sign-off checks passed in offline Chrome.");
