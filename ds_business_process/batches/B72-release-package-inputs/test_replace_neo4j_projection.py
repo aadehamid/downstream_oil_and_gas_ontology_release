@@ -135,8 +135,8 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     assert selected == [current[0], previous[0]]
 
 
-@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree"])
-def test_prior_checkout_runs_only_the_original_file_only_verifier(tmp_path, monkeypatch, dirty):
+@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree", "filter"])
+def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
     import json
     import subprocess
 
@@ -147,6 +147,8 @@ def test_prior_checkout_runs_only_the_original_file_only_verifier(tmp_path, monk
     script = version / "check_neo4j_projection.py"
     script.write_text(
         'import json, subprocess, sys\n'
+        'from support import VALUE\n'
+        'assert VALUE == "safe"\n'
         'assert "--plan" in sys.argv and "--preview" in sys.argv\n'
         'assert "--login" not in sys.argv\n'
         'print(json.dumps({"sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),'
@@ -163,17 +165,20 @@ def test_prior_checkout_runs_only_the_original_file_only_verifier(tmp_path, monk
     index.write_text(json.dumps({"commit": commit}))
     paths = tmp_path / "bundle", index, tmp_path / "projection", tmp_path / "report"
     with pytest.raises(ValueError, match="commit in the source repository"):
-        replacement.previous_checkout_check(paths, root, preview=True)
+        replacement.historical_check(paths, preview=True)
     monkeypatch.setattr(replacement, "REPO_ROOT", root)
-    assert replacement.previous_checkout_check(paths, root, preview=True)["sourceCommit"] == commit
+    assert replacement.historical_check(paths, preview=True)["sourceCommit"] == commit
     if dirty == "untracked":
         subprocess.run(["git", "-C", str(root), "config", "status.showUntrackedFiles", "no"], check=True)
         (root / "dirty.txt").write_text("changed")
     elif dirty == "ignored":
         (version / "shadow.py").write_text("raise AssertionError('ignored Python module')")
+    elif dirty == "filter":
+        (root / ".git/info/attributes").write_text("support.py filter=hide\n")
+        subprocess.run(["git", "-C", str(root), "config", "filter.hide.clean", "cat"], check=True)
+        support.write_text("raise AssertionError('filtered tracked edit')")
     else:
         subprocess.run(["git", "-C", str(root), "update-index", f"--{dirty}",
                         support.relative_to(root).as_posix()], check=True)
         support.write_text("raise AssertionError('hidden tracked edit')")
-    with pytest.raises(ValueError, match="clean previous checkout"):
-        replacement.previous_checkout_check(paths, root, preview=True)
+    assert replacement.historical_check(paths, preview=True)["sourceCommit"] == commit
