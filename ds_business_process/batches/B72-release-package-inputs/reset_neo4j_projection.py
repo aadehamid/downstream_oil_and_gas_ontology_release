@@ -164,8 +164,10 @@ def run(bundle, index, projection, load_report, *, action, login_path=None, insp
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("inspect", "reset"))
-    for option in ("release-tree", "index", "projection", "load-report"):
-        parser.add_argument(f"--{option}", type=Path, required=True)
+    parser.add_argument("--release-tree", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--projection", type=Path, required=True)
+    parser.add_argument("--load-report", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--login", type=Path)
