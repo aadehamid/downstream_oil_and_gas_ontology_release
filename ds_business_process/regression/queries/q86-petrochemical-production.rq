@@ -6,7 +6,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?process ?label ?scope WHERE {
   VALUES ?process { proc:DSBP-P-000891 proc:DSBP-P-000892 }
-  VALUES ?scheme { <https://w3id.org/mpc/ontology/modules/core> }
+  VALUES ?scheme { <https://w3id.org/ds-bp/ontology/modules/core> }
   proc:DSBP-P-000713 a skos:Concept ; skos:inScheme ?scheme .
   ?process a skos:Concept ;
       skos:broader proc:DSBP-P-000713 ;

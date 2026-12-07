@@ -33,7 +33,8 @@ RELEASE_FILES = {
 
 
 def replay(graph):
-    return competency_questions(graph, PROJECT / "regression/queries", PROJECT / "regression/answers", [QUESTION])
+    prepare = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    return competency_questions(prepare(graph), PROJECT / "regression/queries", PROJECT / "regression/answers", [QUESTION])
 
 
 def test_petrochemical_production_has_two_scoped_processes():
