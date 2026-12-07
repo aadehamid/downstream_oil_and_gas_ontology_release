@@ -274,7 +274,7 @@ Keep the incoming and previous package indexes, offline projections and validate
 
 The target must hold only the inspected reference graph. Preserve deployment inputs and use their reviewed overlay procedures to remove those records before inspecting a replacement target. Recheck and load the reviewed overlays for the new reference after a successful replacement. Keep other writers stopped through verification and use the deployment backup procedure before the change.
 
-Set the incoming variables as in the read-only check and the `previous_` variables to the same items for the package currently held by the target. The file-only plan verifies both packages and saved load reports. Add `--preview` when both are marked previews.
+Set the incoming variables as in the read-only check and the `previous_` variables to the same items for the package currently held by the target. The file-only plan verifies both packages and saved load reports. Add `--preview` when both are marked previews. If the previous package uses different projection tools, add `--previous-checkout "$previous_checkout"` pointing to a clean checkout of the commit named in its index. The operation uses that checkout for the previous file-only verification.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \

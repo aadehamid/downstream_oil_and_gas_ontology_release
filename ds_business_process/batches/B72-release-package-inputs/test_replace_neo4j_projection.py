@@ -133,3 +133,32 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     with pytest.raises(ValueError, match="both logins and observations"):
         replacement.run(current, previous, preview=True, target_login=Path("login"))
     assert selected == [current[0], previous[0]]
+
+
+def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path):
+    import json
+    import subprocess
+
+    root = tmp_path / "prior-checkout"
+    root.mkdir()
+    version = root / "ds_business_process/batches/B72-release-package-inputs"
+    version.mkdir(parents=True)
+    script = version / "check_neo4j_projection.py"
+    script.write_text(
+        'import json, subprocess, sys\n'
+        'assert "--plan" in sys.argv and "--preview" in sys.argv\n'
+        'assert "--login" not in sys.argv\n'
+        'print(json.dumps({"sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),'
+        ' "planned": True, "expectedGraphHash": "a"*64, "loadReportSha256": "b"*64}))\n')
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+                    "commit", "-qm", "Test verifier"], check=True)
+    commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    index = tmp_path / "prior-index.json"
+    index.write_text(json.dumps({"commit": commit}))
+    paths = tmp_path / "bundle", index, tmp_path / "projection", tmp_path / "report"
+    assert replacement.previous_checkout_check(paths, root, preview=True)["sourceCommit"] == commit
+    script.write_text("raise AssertionError('Dirty previous checkout was executed')")
+    with pytest.raises(ValueError, match="clean previous checkout"):
+        replacement.previous_checkout_check(paths, root, preview=True)

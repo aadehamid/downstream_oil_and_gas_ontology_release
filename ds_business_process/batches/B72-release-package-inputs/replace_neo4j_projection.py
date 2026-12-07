@@ -4,6 +4,9 @@ from argparse import ArgumentParser
 from contextlib import ExitStack
 import json
 from pathlib import Path
+import re
+import subprocess
+import sys
 
 import build_index as indexer
 from check_neo4j_projection import read_login, verified_selection
@@ -120,6 +123,44 @@ def checked_projection(verified):
     return scratch, check
 
 
+CHECK_PREVIOUS = """
+from pathlib import Path
+import runpy
+import sys
+
+script = Path(sys.argv[1])
+sys.path.insert(0, str(script.parent))
+sys.argv = sys.argv[1:]
+runpy.run_path(str(script), run_name="__main__")
+"""
+
+
+def previous_checkout_check(paths, checkout, *, preview):
+    checkout = indexer.operator_directory(checkout)
+    commit = json.loads(indexer.read_operator_file(paths[1]))["commit"]
+    if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("The previous package index must identify an exact Git commit.")
+    command = ["git", "--no-replace-objects", "-C", str(checkout)]
+    head = subprocess.run(command + ["rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+    status = subprocess.run(command + ["status", "--short"], capture_output=True, text=True, check=False)
+    if head.returncode or head.stdout.strip() != commit or status.returncode or status.stdout:
+        raise ValueError("Use a clean previous checkout of the commit named in the previous index.")
+    script = checkout / "ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py"
+    arguments = ["--release-tree", str(paths[0].resolve()), "--index", str(paths[1].resolve()),
+                 "--projection", str(paths[2].resolve()), "--load-report", str(paths[3].resolve()), "--plan"]
+    if preview:
+        arguments.append("--preview")
+    result = subprocess.run([sys.executable, "-I", "-B", "-c", CHECK_PREVIOUS, str(script), *arguments],
+                            cwd=checkout, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError("The previous checkout could not verify the retained package and projection.")
+    previous = json.loads(result.stdout)
+    if (previous.get("sourceCommit") != commit or previous.get("planned") is not True
+            or not all(is_digest(previous.get(key)) for key in ("expectedGraphHash", "loadReportSha256"))):
+        raise ValueError("The previous checkout did not return a verified file-only check.")
+    return previous
+
+
 def login_for_both(path, current, previous):
     root, _, projection, _ = previous
     if any(indexer.selector.path_uses_root(path, directory.resolve()) for directory in (root, projection)):
@@ -128,14 +169,17 @@ def login_for_both(path, current, previous):
 
 
 def run(current, previous, *, source_login=None, target_login=None, source_check=None, target_inspection=None,
-        preview=False):
+        previous_checkout=None, preview=False):
     inputs = (source_login, target_login, source_check, target_inspection)
     live = any(value is not None for value in inputs)
     if live and (not all(inputs) or preview):
         raise ValueError("A replacement needs both logins and observations. Marked previews are file-only.")
     with ExitStack() as stack:
         scratch, incoming = checked_projection(stack.enter_context(verified_selection(*current, preview=preview)))
-        _, outgoing = checked_projection(stack.enter_context(verified_selection(*previous, preview=preview)))
+        if previous_checkout is None:
+            _, outgoing = checked_projection(stack.enter_context(verified_selection(*previous, preview=preview)))
+        else:
+            outgoing = previous_checkout_check(previous, previous_checkout, preview=preview)
         planned = {"planned": not live, "incoming": incoming, "previous": outgoing}
         if not live:
             return planned
@@ -176,6 +220,7 @@ def main():
     parser.add_argument("--previous-index", type=Path, required=True)
     parser.add_argument("--previous-projection", type=Path, required=True)
     parser.add_argument("--previous-load-report", type=Path, required=True)
+    parser.add_argument("--previous-checkout", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--target-login", type=Path)
@@ -188,7 +233,7 @@ def main():
     previous = args.previous_release_tree, args.previous_index, args.previous_projection, args.previous_load_report
     try:
         report = run(current, previous, source_login=args.source_login, target_login=args.target_login,
-                     source_check=args.source_check, target_inspection=args.target_inspection, preview=args.preview)
+                     source_check=args.source_check, target_inspection=args.target_inspection, previous_checkout=args.previous_checkout, preview=args.preview)
     except RefusedReset as error:
         parser.exit(1, f"{error}\n")
     except UnconfirmedReset as error:
