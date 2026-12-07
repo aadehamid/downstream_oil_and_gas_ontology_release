@@ -751,24 +751,39 @@ def test_vocabulary_build_only_accepts_the_vocabulary_pattern(pattern):
         new_vocabulary.build(None, {}, form)
 
 
-def test_vocabulary_build_refuses_an_existing_module_key():
+@pytest.mark.parametrize(("title", "message"), [
+    ("Sample equipment terms", "already has a module with key"),
+    ("...", "title with letters or digits"),
+])
+def test_vocabulary_build_refuses_invalid_module_keys(title, message):
     from ds_business_process.intake import new_vocabulary
 
     example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
     form = answers.read_json(example)
     selection = {"lists": {"modules": [{"id": "sample-equipment-terms"}]}}
-    with pytest.raises(ValueError, match="already has a module with key"):
+    form.answers["N1"] = title
+    with pytest.raises(ValueError, match=message):
         new_vocabulary.build(None, selection, form)
 
 
+def test_vocabulary_rejects_empty_alias_slots():
+    answers = {"N4": ["Overview"], "N5": ["A summary of the subject."], "N6": ["Summary; ; Abstract"]}
+    assert "give each other name" in request_validation.vocabulary_problem(answers)
+    answers["N6"] = ["Summary; Abstract"]
+    assert request_validation.vocabulary_problem(answers) is None
+
+
 def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
-    from rdflib import Literal, URIRef
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    from rdflib import Graph, Literal, URIRef
     from rdflib.namespace import SKOS
 
     from ds_business_process.intake import vocabulary_source
 
     citation = {"source": "https://example.org/synthetic-vocabulary"}
-    term = {"key": "overview", "name": "Overview", "definition": "A summary of the subject.",
+    term = {"key": "overview", "name": "Overview", "definition": "A summary\u2028of the subject.",
             "aliases": [], "broader": None}
     proposal = {
         "module": "example-vocabulary", "title": "Example vocabulary",
@@ -777,7 +792,10 @@ def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
     }
     document = {"selection": {"preview": True}, "proposal": proposal}
     archive = vocabulary_source.source_archive
-    assert archive(document, b"example plan", b"example approval", "TRAINING-1")
+    content = archive(document, b"example plan", b"example approval", "TRAINING-1")
+    with ZipFile(BytesIO(content)) as zipped:
+        data = Graph().parse(data=zipped.read("example-vocabulary.ttl"), format="turtle")
+    assert Literal("A summary\u2028of the subject.", lang="en") in data.objects(None, SKOS.definition)
 
     module, scheme, graph = vocabulary_source.model(proposal)
     iri = URIRef(f"{module}/term/{term['key']}")
@@ -987,7 +1005,7 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
 
     from rdflib import Graph, Literal, Namespace
     from rdflib.collection import Collection
-    from rdflib.namespace import DCTERMS, RDF, SH, XSD
+    from rdflib.namespace import DCTERMS, OWL, RDF, SH, XSD
 
     from ds_business_process.intake import module_registration as registration, reference_table_source
     from ds_business_process.validation.dsbp_checks import DSBP
@@ -1000,6 +1018,7 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     data.add(publisher)
     data.add((example.source, DCTERMS.hasVersion, Literal("Issue 2024")))
     data.add((example.source, DSBP.accessDate, Literal("2026-12-07")))
+    data.add((example.source, OWL.deprecated, Literal(False)))
     shapes = Graph()
     shapes.add((example.shape, SH.targetClass, example.Product))
     evidence = {"items": {"one": {"source": str(example.source)}}, "requires": {"core": "1.0.0"}}
@@ -1068,6 +1087,14 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
             citation_terms={f"{DSBP}modules/example-table/item/one"},
         )
     data.add(publisher)
+    data.set((example.source, OWL.deprecated, Literal(True)))
+    with pytest.raises(ValueError, match="needs a current bibliography record"):
+        reference_table_source.source_archive(*records)
+    data.set((example.source, OWL.deprecated, Literal(False)))
+    source = evidence["items"].pop("one")
+    with pytest.raises(ValueError, match="one approved bibliography record per table row"):
+        reference_table_source.source_archive(*records)
+    evidence["items"]["one"] = source
     proposal["items"][0]["values"] = ["2024+15:00"]
     with pytest.raises(ValueError, match="not valid for.*gYear"):
         reference_table_source.source_archive(*records)

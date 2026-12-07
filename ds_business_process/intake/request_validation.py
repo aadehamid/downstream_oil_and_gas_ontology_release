@@ -57,7 +57,9 @@ def vocabulary_problem(answers):
             continue
         if not definition:
             return f"N5 needs a definition for {name}."
-        aliases = [alias.strip().casefold() for alias in other.split(";") if alias.strip()]
+        aliases = [alias.strip().casefold() for alias in other.split(";")] if other else []
+        if "" in aliases:
+            return f'N6: give each other name of "{name}" a value, or leave the whole answer blank'
         if len(set(aliases)) != len(aliases) or name.casefold() in aliases:
             return f'N6: an other name of "{name}" is named twice or is the term\'s own name. Give each other name once'
         if parent:

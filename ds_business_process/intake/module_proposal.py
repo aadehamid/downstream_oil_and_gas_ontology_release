@@ -14,6 +14,8 @@ def common_fields(cat, selection, intake, *, kind):
         raise ValueError("Give one title, one description and at least one source for the new module.")
     (title,), (description,) = titles, descriptions
     key = request_validation.slug(title)
+    if not key:
+        raise ValueError("Give the module a title with letters or digits for its key.")
     if key in {row["id"] for row in selection["lists"]["modules"]}:
         raise ValueError(f"The selected ontology already has a module with key {key}.")
     return {

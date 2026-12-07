@@ -7,7 +7,7 @@ import io
 import json
 from zipfile import ZipFile, ZipInfo
 
-from rdflib import URIRef
+from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF
 
 from ds_business_process.intake import approval, build_picklists
@@ -43,7 +43,7 @@ def bind_evidence(source, selection, raw, *, field, targets):
             raise ValueError(f"Choose one selected bibliography owner for {citation}.")
         (owner, graph), = owners[citation]
         require_public_bibliography(graph, citation)
-        if (citation, OWL.deprecated, None) in graph:
+        if (citation, OWL.deprecated, Literal(True)) in graph:
             raise ValueError(f"Choose a current bibliography record for {citation}.")
         bibliography[str(citation)] = owner
     return {
@@ -67,7 +67,7 @@ def archive_source(document, graph, shapes, question, columns, rows, *, query_na
     writer.writerows(rows)
     key = document["proposal"]["module"]
     # Sorted N-Triples is valid Turtle. These source models contain no blank nodes.
-    triples = sorted(graph.serialize(format="nt").splitlines())
+    triples = sorted(graph.serialize(format="nt").strip("\n").split("\n"))
     files = {
         f"{key}.ttl": "\n".join(triples) + "\n",
         f"{key}-shapes.ttl": shapes,

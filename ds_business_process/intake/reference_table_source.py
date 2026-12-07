@@ -34,7 +34,15 @@ def literal_for(column, value):
     return Literal(value, lang="en")
 
 
+def approved_item_sources(proposal):
+    items = proposal.get("evidence", {}).get("items")
+    if not isinstance(items, dict) or set(items) != {row["key"] for row in proposal["items"]}:
+        raise ValueError("Supply exactly one approved bibliography record per table row.")
+    return {key: URIRef(record["source"]) for key, record in items.items()}
+
+
 def build_table(proposal, label):
+    citations = approved_item_sources(proposal)
     module = URIRef(f"{build_picklists.DS}modules/{proposal['module']}")
     cls = URIRef(proposal["class"])
     data = Graph()
@@ -73,7 +81,7 @@ def build_table(proposal, label):
     for item in proposal["items"]:
         key = item["key"]
         iri = URIRef(f"{module}/item/{key}")
-        citation = URIRef(proposal["evidence"]["items"][key]["source"])
+        citation = citations[key]
         data.add((iri, RDF.type, cls))
         data.add((iri, label, Literal(item["name"], lang="en")))
         data.add((iri, DCTERMS.source, citation))
@@ -101,14 +109,12 @@ def build_table(proposal, label):
 def verify_item_evidence(proposal, table, reference):
     """Check approved row citations even if the table has no definition column."""
     base = f"{build_picklists.DS}modules/{proposal['module']}/item/"
-    for row in proposal["items"]:
-        key = row["key"]
+    for key, citation in approved_item_sources(proposal).items():
         item = URIRef(base + key)
-        citation = URIRef(proposal["evidence"]["items"][key]["source"])
         if set(table.objects(item, DCTERMS.source)) != {citation}:
             raise ValueError(f"Item {key} must cite exactly its approved bibliography record.")
         require_public_bibliography(reference, citation)
-        if (citation, OWL.deprecated, None) in reference:
+        if (citation, OWL.deprecated, Literal(True)) in reference:
             raise ValueError(f"Item {key} needs a current bibliography record: {citation}.")
 
 

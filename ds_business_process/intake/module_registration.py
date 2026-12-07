@@ -173,17 +173,18 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
         dependencies[name] = set(json.loads(content)["depends_on"])
     dependencies[key] = set(requires)
     graphs = {name: build_picklists.read_graph(bundle, row) for name, row in selected_rows.items()}
-    graphs[key] = graph
-    combined = Graph()
+    reference = Graph()
     for module in graphs.values():
-        combined += module
+        reference += module
+    graphs[key] = graph
+    combined = reference + graph
     findings = package_bibliography(graphs, dependencies) + evidence(Graph(), graph, [], records=combined)
     if findings:
         raise ValueError("New module evidence failed:\n" + "\n".join(findings))
     if pattern == "reference-table":
         from ds_business_process.intake import reference_table_source
 
-        reference_table_source.verify_item_evidence(proposal, graph, combined)
+        reference_table_source.verify_item_evidence(proposal, graph, reference)
     module = f"{DSBP}modules/{key}"
     if draft is not None:
         from rdflib.namespace import DCTERMS
