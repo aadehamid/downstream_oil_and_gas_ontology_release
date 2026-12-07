@@ -12,11 +12,12 @@ const { values, positionals } = parseArgs({
   options: {
     browser: { type: "string" },
     shots: { type: "string" },
+    "added-role-output": { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
 if (values.help) {
-  console.log("Usage: node test_intake_browser.mjs FORM [BROWSER_PATH | --browser chrome|msedge] [--shots DIRECTORY]");
+  console.log("Usage: node test_intake_browser.mjs FORM [BROWSER_PATH | --browser chrome|msedge] [--shots DIRECTORY] [--added-role-output FILE]");
   process.exit(0);
 }
 const [form, executablePath] = positionals;
@@ -64,6 +65,13 @@ try {
   assert.equal(await page.locator("#save").innerText(), "Save answers to file");
   assert.equal(await page.locator("#load").innerText(), "Load answers file");
   assert.ok(await page.locator('[data-part="request-details"]').evaluate((node) => node.open));
+  const objectiveProgress = page.locator('[data-section="2"] .section-progress');
+  assert.equal(await objectiveProgress.innerText(), "3 required answers left · 2 optional unanswered");
+  await page.locator('[data-question="2.1"] input').fill("Browser rehearsal measure");
+  await page.locator('[data-question="2.2"] textarea').fill("How often the stored volume is replaced in a month.");
+  assert.equal(await objectiveProgress.innerText(), "1 required answer left · 2 optional unanswered");
+  await page.locator('[data-question="2.5"] textarea').fill("Prevent stockouts at a terminal.");
+  assert.equal(await objectiveProgress.innerText(), "Required answers complete · 2 optional unanswered");
   await shot("kpi-intake");
   assert.deepEqual(await page.locator("#tabs [role=tab]").allTextContents(), [
     "KPI intake", "Domain activation", "Process map request", "Term change", "Reference item",
@@ -374,6 +382,8 @@ try {
   }
   const guideLink = page.locator("#guide-link");
   assert.equal(await guideLink.getAttribute("href"), "how-to-use-the-form.html");
+  assert.equal(await guideLink.getAttribute("target"), "_blank");
+  assert.ok((await guideLink.boundingBox())?.height >= 44);
   const guide = await context.newPage();
   await guide.goto(guideUrl);
   assert.ok(await guide.locator("h1").isVisible());
@@ -382,13 +392,42 @@ try {
   await guide.waitForURL(formUrl);
   assert.ok(await guide.getByRole("tab", { name: "KPI intake", exact: true }).isVisible());
   await checkChoiceCompatibility(browser, form, network, errors);
+  const addedRolePath = values["added-role-output"];
+  const addedRoleAnswer = addedRolePath ? await exportAddedRole(browser, formUrl, network, errors) : null;
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
+  if (addedRolePath) await writeFile(addedRolePath, addedRoleAnswer, { flag: "wx" });
   console.log("Intake checks passed in " + browserName + " " + browser.version() + " in offline mode.");
 } finally {
   await browser.close();
 }
 
+
+async function exportAddedRole(browser, formUrl, network, errors) {
+  const context = await offlineContext(browser, [formUrl], network, errors);
+  try {
+    const page = await context.newPage();
+    await page.goto(formUrl);
+    await page.locator('[data-question="2.1"] input').fill("Sample review measure");
+    const card = page.locator('[data-question="6.1"]');
+    await card.locator(".picker-search").fill("Sample Review Coordinator");
+    await card.locator('input[value="new:sample-review-coordinator"]').check();
+    const notice = card.locator('[data-notice="to-add"]');
+    assert.match(await notice.innerText(), /"Sample Review Coordinator" is available.*The Architect must add/);
+    const progress = page.locator('[data-section="6"] .section-progress');
+    assert.match(await progress.innerText(), /required answers? left|Required answers complete/);
+    assert.doesNotMatch(await progress.innerText(), /Routed/);
+    const request = page.waitForEvent("download");
+    await page.locator("#save").click();
+    const download = await request;
+    assert.equal(download.suggestedFilename(), "sample-review-measure.kpi-intake.json");
+    const bytes = await readFile(await download.path());
+    assert.deepEqual(JSON.parse(bytes.toString("utf8")).answers["6.1"], ["new:sample-review-coordinator"]);
+    return bytes;
+  } finally {
+    await context.close();
+  }
+}
 
 async function checkDraftRecovery(page, draftName) {
   const key = "kpi-intake-draft-1";
@@ -534,7 +573,8 @@ async function checkChoiceCompatibility(browser, form, network, errors) {
     const request = page.waitForEvent("download");
     await page.locator("#save").click();
     const exported = JSON.parse(await readFile(await (await request).path(), "utf8"));
-    assert.deepEqual(exported.answers["6.1"], [gained, hidden, added]);
+    assert.deepEqual(exported.answers, { "4.1": "yes", "6.1": [gained, hidden, added] });
+    assert.equal(await page.locator('[data-question="3.9"] input:checked').count(), 0);
 
     await page.waitForFunction((expected) => {
       const draft = JSON.parse(localStorage.getItem("kpi-intake-draft-1"));

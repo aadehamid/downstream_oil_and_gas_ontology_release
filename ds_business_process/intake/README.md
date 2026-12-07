@@ -61,7 +61,7 @@ the second positional argument. Pass `--shots /path/to/screenshots` to save
 screenshots of the form, routes, sign-off, mobile layout and guide. Choose a
 folder without earlier intake screenshots. The check
 returns a nonzero status if an assertion fails or the browser reports an
-unexpected request or error.
+unexpected request or error. For the added-role rehearsal see the B83 browser migration guide in the source checkout.
 
 ## Build a pack for a deployment
 
