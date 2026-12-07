@@ -418,7 +418,7 @@ shp:MarketQuotationProfile a sh:NodeShape ;
             sh:class dsbp:MarketPriceDefinition ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dcterms:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dcterms:identifier ; sh:datatype xsd:string ;
-            sh:pattern "\\S" ; sh:maxCount 1 ],
+            sh:pattern "^\\S+$" ; sh:maxCount 1 ],
         [ sh:path dsbp:profileMethodologyVersion ; sh:datatype xsd:string ;
             sh:pattern "\\S" ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dsbp:quotedCommodity ; sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:minCount 1 ],
@@ -435,7 +435,22 @@ shp:MarketQuotationProfile a sh:NodeShape ;
                             [ sh:path dsbp:currencyNotApplicable ; sh:maxCount 0 ] ]
               [ sh:property [ sh:path dsbp:currencyNotApplicable ; sh:hasValue true ; sh:maxCount 1 ],
                             [ sh:path dsbp:quotationCurrency ; sh:maxCount 0 ] ] ) ;
-    sh:sparql shp:SimpleDifferentialMarker .
+    sh:sparql shp:SimpleDifferentialMarker, shp:QuotationCodeIdentifiesPrice .
+
+shp:QuotationCodeIdentifiesPrice a sh:SPARQLConstraint ;
+    sh:message "A publisher methodology edition uses an assessment code for one price definition." ;
+    sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        SELECT $this WHERE {
+            $this dcterms:source ?source ; dsbp:profileMethodologyVersion ?version ;
+                dcterms:identifier ?code ; dsbp:profilePriceDefinition ?price .
+            ?other a dsbp:MarketQuotationProfile ; dcterms:source ?source ;
+                dsbp:profileMethodologyVersion ?version ; dcterms:identifier ?code ;
+                dsbp:profilePriceDefinition ?differentPrice .
+            FILTER(?price != ?differentPrice)
+        }
+    """ .
 
 shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
     sh:message "A simple differential and its distinct marker share their quotation profile source. Other definitions do not use a differential marker." ;

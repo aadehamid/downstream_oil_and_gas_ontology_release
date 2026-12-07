@@ -8,8 +8,8 @@ import runpy
 
 import pytest
 from pyshacl import validate
-from rdflib import Graph, Literal, Namespace
-from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import competency_questions, module_moved, read_map
 
@@ -71,6 +71,30 @@ def test_one_profile_cannot_carry_two_publisher_assessment_codes(graph):
     assert not validate(graph, shacl_graph=shapes)[0]
 
 
+def test_profile_code_cannot_name_two_prices_in_one_methodology(graph):
+    source = DS["quotation-profile/platts-chicago-b99-2026"]
+    other = DS["quotation-profile/platts-chicago-b100-2026"]
+    for field in (DCTERMS.source, DS.profileMethodologyVersion, DCTERMS.identifier):
+        graph.set((other, field, graph.value(source, field, any=False)))
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    conforms, report, _ = validate(graph, shacl_graph=shapes)
+    assert not conforms
+    assert any("uses an assessment code for one price definition" in str(message)
+               for message in report.objects(None, SH.resultMessage))
+
+
+def test_profile_code_is_a_single_token(graph):
+    profile = DS["quotation-profile/platts-chicago-b99-2026"]
+    graph.set((profile, DCTERMS.identifier, Literal("two tokens")))
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    conforms, report, _ = validate(graph, shacl_graph=shapes)
+    assert not conforms
+    assert any(
+        (result, SH.sourceConstraintComponent, SH.PatternConstraintComponent) in report
+        for result in report.subjects(SH.focusNode, profile)
+    )
+
+
 def test_frozen_chicago_shorthand_terms_remain_in_the_company_layer(graph):
     verifier = runpy.run_path(str(HERE.parent / "B66-release-file-map/build_files_map.py"))
     repo, commit = verifier["REPO"], verifier["BASELINE"]
@@ -79,7 +103,7 @@ def test_frozen_chicago_shorthand_terms_remain_in_the_company_layer(graph):
     frozen_rows = list(csv.DictReader(table.splitlines(keepends=True)))
     with (HERE / "chicago-price-trace.csv").open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
-        assert reader.fieldnames == ["source_row", "row_sha256", "public_analogues"]
+        assert reader.fieldnames == ["source_row", "row_sha256", "public_analogues", "public_sources", "binding_gap"]
         trace = list(reader)
     assert all(None not in row and None not in row.values() for row in trace)
     selected = {
@@ -106,6 +130,14 @@ def test_frozen_chicago_shorthand_terms_remain_in_the_company_layer(graph):
             source.add(triple)
         disposition = by_iri[str(old)]
         assert disposition["status"] == "excluded" and not disposition["new_iri"]
-        assert "DSBP-DEC-0249" in disposition["note"]
+        assert disposition["note"] == (
+            "Retains the exact report binding in the protected predecessor. "
+            f"{trace_row['binding_gap']} See B123 under DSBP-DEC-0249."
+        )
+        assert set(trace_row["public_sources"].split()) == {
+            str(url)
+            for analogue in trace_row["public_analogues"].split()
+            for url in graph.objects(URIRef(analogue), DCTERMS.source)
+        }
         dispositions.append(disposition)
     assert module_moved(source, dispositions, graph, [], OLD) == []

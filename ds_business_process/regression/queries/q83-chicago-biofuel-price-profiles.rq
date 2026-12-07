@@ -2,9 +2,9 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 
-SELECT ?price ?profile ?source ?version ?commodity ?specification ?terms ?currency ?identifier WHERE {
+SELECT ?price ?profile ?source ?version ?commodity ?specification ?location ?terms ?currency ?identifier WHERE {
   ?price a dsbp:MarketPrice ;
-    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:region ?location ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> .
   ?profile a dsbp:MarketQuotationProfile ;
     dsbp:profilePriceDefinition ?price ;
@@ -12,6 +12,7 @@ SELECT ?price ?profile ?source ?version ?commodity ?specification ?terms ?curren
     dsbp:profileMethodologyVersion ?version ;
     dsbp:quotedCommodity ?commodity ;
     dsbp:quotedSpecification ?specification ;
+    dsbp:quotationLocation ?location ;
     dsbp:quotationDeliveryTerms ?terms ;
     dsbp:quotationCurrency ?currency .
   VALUES ?commodity { <https://w3id.org/ds-bp/ontology/commodity/biodiesel> <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> }
