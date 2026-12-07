@@ -54,7 +54,9 @@ def test_preserves_verified_technical_triples_without_minting_reference_nodes(se
         node["labels"][0] == "Tech" and all(label.startswith("Tech") for label in node["labels"])
         for node in rows["nodes"]
     )
-    assert all(isinstance(node["names"], list) for node in props.values() if "names" in node)
+    assert props[str(DEPLOY) + "asset/example.sales.orders"]["props"]["names"] == ["Example.Sales.Orders"]
+    names = [node["props"]["names"] for node in rows["nodes"] if "names" in node["props"]]
+    assert all(isinstance(values, list) and values == sorted(set(values)) for values in names)
     assert str(MEASURE) not in props and str(DESIGN) not in props
     assert any(link["ontology"] and link["o"] == str(MEASURE) and link["t"] == "IMPLEMENTS" for link in rows["edges"])
     assert any(link["ontology"] and link["o"] == str(DESIGN) and link["t"] == "STATEMENT_SUBJECT"
