@@ -324,6 +324,50 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *
         return header + b"".join(patches)
 
 
+def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
+    """Apply an approved training patch to a detached checkout and validate the preview."""
+    selection = document["selection"]
+    if not selection["preview"]:
+        raise ValueError("A module registration rehearsal requires a marked preview and a training approval.")
+    verifier = build_picklists.package_index()
+    work = verifier.operator_directory(work.parent) / work.name
+    if work.exists() or work.is_symlink():
+        raise ValueError("Use a new directory for the module registration rehearsal.")
+    patch = build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft)
+    work.mkdir(mode=0o700)
+    patch_file = work / "registration.patch"
+    patch_file.write_bytes(patch)
+    checkout = work / "checkout"
+    preview = work / "preview"
+    batch = PROJECT / "batches/B72-release-package-inputs"
+    module = document["proposal"]["module"]
+    with (work / "rehearsal.log").open("w", encoding="utf-8") as log:
+        log.write(f"Source commit: {selection['commit']}\n"
+                  f"Source package index SHA-256: {selection['packageIndexSha256']}\n"
+                  f"Decision: {decision}\n")
+        log.flush()
+        source_patch.command(["git", "--no-replace-objects", "-C", str(source_patch.ROOT), "worktree", "add",
+                              "--detach", str(checkout), selection["commit"]], stdout=log)
+        source_patch.command(["git", "apply", "--check", str(patch_file)], cwd=checkout, stdout=log)
+        source_patch.command(["git", "apply", str(patch_file)], cwd=checkout, stdout=log)
+        verify_registered(checkout, bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft)
+        renderer = checkout / "scripts/build_docs_html.py"
+        source_patch.command([sys.executable, str(renderer)], cwd=checkout, stdout=log)
+        if not (checkout / PROJECT / "ontology" / module / "README.html").is_file():
+            raise ValueError("Use a source commit whose guide builder renders new module README pages.")
+        source_patch.command([sys.executable, str(renderer), "--check"], cwd=checkout, stdout=log)
+        source_patch.command(["git", "diff", "--check"], cwd=checkout, stdout=log)
+        source_patch.command(["git", "add", "--", str(PROJECT)], cwd=checkout, stdout=log)
+        source_patch.command(["git", "-c", "user.name=Ontology rehearsal",
+                              "-c", "user.email=rehearsal@example.org", "commit",
+                              "-m", "Rehearse an approved module registration"], cwd=checkout, stdout=log)
+        source_patch.command([sys.executable, str(batch / "assemble_preview.py"), "--out", str(preview)],
+                             cwd=checkout, stdout=log)
+        source_patch.command([sys.executable, str(batch / "replay_questions.py"), "--release-tree", str(preview),
+                              "--index", str(preview / "preview-index.json"), "--preview"],
+                             cwd=checkout, stdout=log)
+
+
 def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *,
                       draft=None, source_only=False):
     """Check the installed registration files against values regenerated from the approval."""

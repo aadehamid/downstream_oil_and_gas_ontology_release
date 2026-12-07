@@ -1235,6 +1235,23 @@ def test_reference_module_documents_name_the_recorded_approval_and_ownership():
     assert "DSBP-DEC-9999" in pages["CHANGELOG.md"].decode("utf-8")
 
 
+def test_module_registration_rehearsal_requires_preview_and_a_new_output(tmp_path):
+    from ds_business_process.intake.module_registration import rehearse
+
+    arguments = (None, None, {"selection": {"preview": False}}, b"plan", b"approval", "TRAINING-1")
+    work = tmp_path / "work"
+    with pytest.raises(ValueError, match="marked preview"):
+        rehearse(work, *arguments)
+    assert not work.exists()
+    work.mkdir()
+    marker = work / "keep"
+    marker.write_text("Keep this evidence.\n", encoding="utf-8")
+    arguments[2]["selection"]["preview"] = True
+    with pytest.raises(ValueError, match="new directory"):
+        rehearse(work, *arguments)
+    assert marker.read_text(encoding="utf-8") == "Keep this evidence.\n"
+
+
 def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):
     from contextlib import contextmanager
 

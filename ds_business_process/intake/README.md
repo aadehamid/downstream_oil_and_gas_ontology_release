@@ -678,6 +678,23 @@ original signed proposal and its inputs. This check compares the model,
 shapes and module regression files. Run it with the combined package
 checks to validate the current manifests and registry.
 
+## Rehearse a module registration
+
+Use a marked preview built from a source commit that renders a new
+module's README. Prepare a module plan and a training approval as in the
+registration steps above. Repeat the verified proposal command with the
+same form, pack, evidence and approval. Add
+`--rehearse-module-registration "$work"`. Use a new operator directory
+outside the checkout and bundle. Include `--with pyyaml==6.0.3` and
+`--with pyshacl==0.40.2` in the uv dependencies.
+
+To review the planned files first, stage the registration patch and run
+`git apply --stat "$patch"`. The rehearsal applies its patch to a detached
+checkout of the selected commit. It verifies the installed registration,
+builds the guides and preview, and runs the registered competency
+questions. Keep `registration.patch`, `rehearsal.log` and the preview index
+from the work directory with the rehearsal evidence.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

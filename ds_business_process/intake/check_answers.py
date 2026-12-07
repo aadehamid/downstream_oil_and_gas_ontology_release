@@ -221,6 +221,15 @@ def record_file(args, destination, document, *, verify, description):
                     registration_target, args.source, args.index, document, content, approval_bytes,
                     decision, draft=args.draft_folder, source_only=args.verify_module_source is not None,
                 )
+            if args.rehearse_module_registration is not None:
+                from ds_business_process.intake import module_registration
+
+                work = args.rehearse_module_registration
+                for root in roots:
+                    verifier.protect_output_paths([work], [*protected, destination, args.approval], root)
+                module_registration.rehearse(
+                    work, args.source, args.index, document, content, approval_bytes, decision, draft=args.draft_folder,
+                )
             if args.stage_reference_table_source is not None:
                 from ds_business_process.intake import reference_table_source
 
@@ -373,6 +382,8 @@ def main(argv=None, *, prog=None):
                                help="Check the installed module registration in this source checkout.")
     module_output.add_argument("--verify-module-source", type=Path,
                                help="Check the registered model, shapes and module regression files.")
+    module_output.add_argument("--rehearse-module-registration", type=Path,
+                               help="Apply a training registration and check its preview in a new directory.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
@@ -424,6 +435,12 @@ def main(argv=None, *, prog=None):
     )):
         option = "--verify-module-registration" if args.verify_module_registration else "--verify-module-source"
         parser.error(f"{option} requires a verified module proposal, evidence and --approval")
+    if args.rehearse_module_registration is not None and not (args.preview and args.approval and (
+        args.verify_new_vocabulary and args.vocabulary_evidence
+        or args.verify_reference_table and args.reference_table_evidence
+        or args.verify_module_draft and all(draft_inputs)
+    )):
+        parser.error("--rehearse-module-registration requires a verified module proposal, evidence, --approval and --preview")
     if draft_plan is not None and not all(draft_inputs):
         parser.error("A specialist draft proposal requires --draft-folder, --draft-check and --draft-review")
     if draft_plan is None and any(draft_inputs):
@@ -503,6 +520,8 @@ def main(argv=None, *, prog=None):
                 print("The registered files match the approved registration.")
             if args.verify_module_source is not None:
                 print("The registered model, shapes and module regression files match the approved registration.")
+            if args.rehearse_module_registration is not None:
+                print(f"The registered preview and its competency questions passed in {args.rehearse_module_registration}.")
             if args.stage_source_patch is not None:
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
             if args.stage_vocabulary_source is not None:
