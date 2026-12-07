@@ -426,8 +426,11 @@ def deployment_options(path, source, verified, graphs, lists):
                 if not any((term, predicate, None) in overlay for predicate in (SKOS.prefLabel, DCTERMS.title, RDFS.label)):
                     raise ValueError(f"Deployment {name} choice needs a label or title: {term}")
         selected[name] = records
-    if not selected and any(kind != DCTERMS.BibliographicResource for kind in overlay.objects(None, RDF.type)):
-        raise ValueError("The deployment file has no recognized intake records.")
+    if not selected:
+        bibliography = list(overlay.subjects(RDF.type, DCTERMS.BibliographicResource))
+        if (not bibliography or any(not isinstance(doc, URIRef) or str(doc).startswith("file:") for doc in bibliography)
+                or any(kind != DCTERMS.BibliographicResource for kind in overlay.objects(None, RDF.type))):
+            raise ValueError("The deployment file has no recognized intake records or stable bibliography records.")
 
     reference = Graph()
     for graph in graphs.values():

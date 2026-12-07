@@ -27,7 +27,7 @@ def recover(reference, before, after, namespace):
     writer = csv.writer(arguments, lineterminator="\n")
     processes = set()
     for assignment in assignments:
-        process = str(term(after, assignment, DS.forProcess)).rsplit("/", 1)[-1]
+        process = str(term(after, assignment, DS.forProcess))
         level = str(term(after, assignment, DS.raciLevel)).rsplit("/", 1)[-1]
         writer.writerow((process, str(term(after, assignment, DS.assignedRole)), level))
         processes.add(process)

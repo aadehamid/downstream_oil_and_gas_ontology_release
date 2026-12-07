@@ -1,7 +1,7 @@
 """Cover deployment role creation, assignment evidence and recovery."""
 
 import pytest
-from rdflib import Graph, Literal, Namespace
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, ORG, RDF, SKOS
 
@@ -77,3 +77,43 @@ def test_assignment_needs_live_core_target_and_registered_evidence(deployment_in
     intake["answers"]["P7"] = [str(LOCAL.unknown)]
     with pytest.raises(ValueError, match="BibliographicResource"):
         process_responsibility.proposal(reference, before, str(LOCAL), intake)
+
+
+
+def test_blocks_unpaired_parent_unsupported_answers_and_file_source(deployment_inputs):
+    reference, before = deployment_inputs
+    intake = request()
+    answers = intake["answers"]
+    answers["P2"] = ["@role", "", str(PROCESS)]
+    with pytest.raises(ValueError, match="matching P1"):
+        process_responsibility.proposal(reference, before, str(LOCAL), intake)
+    answers["P2"] = ["@role"]
+    answers["P3"] = ["Changes a Core description."]
+    with pytest.raises(ValueError, match="unsupported answers.*P3"):
+        process_responsibility.proposal(reference, before, str(LOCAL), intake)
+    del answers["P3"]
+    file_source = URIRef("file:///deployment-policy.txt")
+    before.add((file_source, RDF.type, DCTERMS.BibliographicResource))
+    answers["P7"] = [str(file_source)]
+    with pytest.raises(ValueError, match="stable, current document IRIs"):
+        process_responsibility.proposal(reference, before, str(LOCAL), intake)
+
+
+def test_recovers_role_only_and_assignment_only(deployment_inputs):
+    reference, before = deployment_inputs
+    intake = request()
+    intake["answers"]["P1"] = ["Sample coordinator"]
+    del intake["answers"]["P6"]
+    role_graph = before + process_responsibility.proposal(reference, before, str(LOCAL), intake)
+    role = LOCAL["role/sample-coordinator"]
+    recovered_role = compare_process_responsibility.recover(reference, before, role_graph, str(LOCAL))
+    assert recovered_role["roles"] == [str(role)]
+    assert recovered_role["assignments"] == []
+
+    assignment = {"form": "process-map-request", "answers": {
+        "P1": [str(PROCESS)], "P5": [str(role)], "P6": [f"{PROCESS}, {role}, consulted"], "P7": [str(LOCAL.policy)],
+    }}
+    after = role_graph + process_responsibility.proposal(reference, role_graph, str(LOCAL), assignment)
+    recovered_assignment = compare_process_responsibility.recover(reference, role_graph, after, str(LOCAL))
+    assert recovered_assignment["roles"] == []
+    assert recovered_assignment["answers"]["P6"] == [f"{PROCESS},{role},consulted"]

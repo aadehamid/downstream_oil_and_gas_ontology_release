@@ -92,10 +92,15 @@ def proposal(reference, deployment, namespace, intake):
     combined = reference + deployment
     definitions = role_definitions(answers)
     roles, contexts = set(), set()
+    names = rules.positions(answers, "P1")
     parents = rules.positions(answers, "P2")
-    if any(rules.values(answers, key) for key in ("P3", "P4", "P8")):
-        raise ValueError("Approve the Core process or area changes separately before staging responsibilities.")
-    for index, name in enumerate(rules.positions(answers, "P1")):
+    allowed = {"P1", "P2", "P5", "P5.detail", "P6", "P7"}
+    if fields := sorted(key for key in answers.keys() - allowed if rules.values(answers, key)):
+        raise ValueError("Approve Core changes separately or remove unsupported answers before staging: " +
+                         ", ".join(fields))
+    if any(parent and (index >= len(names) or not names[index]) for index, parent in enumerate(parents)):
+        raise ValueError("Each P2 choice needs a matching P1 name.")
+    for index, name in enumerate(names):
         if not name:
             continue
         parent = parents[index] if index < len(parents) else ""
@@ -112,8 +117,9 @@ def proposal(reference, deployment, namespace, intake):
 
     sources = {reference_item.require_type(combined, value, DCTERMS.BibliographicResource)
                for value in rules.values(answers, "P7")}
-    if not sources or any((source, OWL.deprecated, Literal(True)) in combined for source in sources):
-        raise ValueError("P7 needs current document IRIs from the deployment or the selected reference packages.")
+    if not sources or any(str(source).startswith("file:") or (source, OWL.deprecated, Literal(True)) in combined
+                          for source in sources):
+        raise ValueError("P7 needs stable, current document IRIs from the deployment or the selected reference packages.")
     additions = Graph()
     for key in sorted(roles):
         label, definition = definitions[key]
