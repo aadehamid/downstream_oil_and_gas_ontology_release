@@ -122,7 +122,7 @@ shp:MarketObservation a sh:NodeShape ;
 shp:NoPrices a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:altLabel skos:scopeNote skos:inScheme skos:topConceptOf dcterms:source dsbp:region dsbp:seriesOf dsbp:leg dsbp:benchmarkKind dsbp:priceOf dsbp:priceBasis dsbp:recipeRatio dsbp:crudeLeg dsbp:productLeg dsbp:publishedRecipeName dsbp:blendProfile ) ;
-    sh:property [ sh:path dcterms:requires ; sh:class dsbp:MarketPriceDefinition ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dsbp:spreadInputPrice ; sh:minCount 0 ; sh:class dsbp:MarketPriceDefinition ; sh:nodeKind sh:IRI ] ;
     sh:message "A price definition carries metadata and no recorded price value." ;
     sh:targetClass dsbp:Benchmark,
         dsbp:BenchmarkSeries,
@@ -563,3 +563,15 @@ shp:BlendSeriesComponent a sh:NodeShape ;
             sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dsbp:seriesWeight ; sh:datatype xsd:decimal ;
             sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0.0 ; sh:maxInclusive 1.0 ] .
+
+shp:PublishedSpreadInputs a sh:NodeShape ;
+    sh:targetSubjectsOf dsbp:spreadInputPrice ;
+    sh:class dsbp:PriceSpread ;
+    sh:property [ sh:path dsbp:spreadInputPrice ; sh:minCount 2 ] ;
+    sh:sparql [
+        sh:message "A spread cannot be its own input price." ;
+        sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        SELECT $this WHERE { $this dsbp:spreadInputPrice $this }
+        """ ;
+    ] .

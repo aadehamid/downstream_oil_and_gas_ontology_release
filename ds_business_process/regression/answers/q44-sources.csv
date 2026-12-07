@@ -168,6 +168,7 @@ https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/t
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm,"Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html,Trading Crack Spreads
 https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html,NY Harbor ULSD Futures Contract Specs
+https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf,Chapter 150 NY Harbor ULSD Futures
 https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,http://purl.org/dc/terms/source,https://www.eia.gov/finance/markets/products/financial_markets.php,What drives crude oil prices: Financial markets (petroleum products)
 https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,http://purl.org/dc/terms/source,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html,Trading Crack Spreads
 https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,http://purl.org/dc/terms/source,https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html,RBOB Gasoline Futures - Contract Specs
@@ -1014,7 +1015,6 @@ https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin,http://purl.org/dc/terms/so
 https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm,Henry Hub Natural Gas Spot Price (Dollars per Million Btu)
 https://w3id.org/ds-bp/ontology/price/nyh-ulsd,http://purl.org/dc/terms/source,https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp,"Spot Prices: Table Definitions, Sources, and Explanatory Notes"
 https://w3id.org/ds-bp/ontology/price/nyh-ulsd,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm,"PBF Energy Inc., Form 10-K for the fiscal year ended December 31, 2025"
-https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf,Chapter 150 NY Harbor ULSD Futures
 https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf,Chapter 151 Soybean Oil – NY Harbor ULSD Spread Financial Futures
 https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt,http://purl.org/dc/terms/source,https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf,OPIS Biofuels Market Methodology
 https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash,http://purl.org/dc/terms/source,https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf,OPIS U.S. Refined Products Market Methodology
@@ -2469,6 +2469,7 @@ https://w3id.org/ds-bp/ontology/site-type/terminal,http://purl.org/dc/terms/sour
 https://w3id.org/ds-bp/ontology/siteIdentifiedBy,http://purl.org/dc/terms/source,https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm,"EANCOM 2002 S3, Part III, data element 3035 Party function code qualifier"
 https://w3id.org/ds-bp/ontology/sourceDecision,http://purl.org/dc/terms/source,https://www.w3.org/TR/prov-o/,PROV-O: The PROV Ontology
 https://w3id.org/ds-bp/ontology/sourceSystem,http://purl.org/dc/terms/source,https://www.omg.org/spec/CWM/1.1/PDF/,Common Warehouse Metamodel Specification
+https://w3id.org/ds-bp/ontology/spreadInputPrice,http://purl.org/dc/terms/source,https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf,Chapter 151 Soybean Oil – NY Harbor ULSD Spread Financial Futures
 https://w3id.org/ds-bp/ontology/stage/execution-operations,http://purl.org/dc/terms/source,https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf,Colonial Pipeline Rules and Regulations Tariff FERC 98.74.0
 https://w3id.org/ds-bp/ontology/stage/execution-operations,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-40/section-1090.1310,"40 CFR 1090.1310, Testing to demonstrate compliance with standards"
 https://w3id.org/ds-bp/ontology/stage/execution-operations,http://purl.org/dc/terms/source,https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php,Factors affecting gasoline prices (Gasoline explained)

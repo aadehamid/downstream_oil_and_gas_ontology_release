@@ -29,8 +29,7 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/cbo
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,https://w3id.org/ds-bp/ontology/MarketPrice
-https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement,https://w3id.org/ds-bp/ontology/MarketPrice
-https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement,https://w3id.org/ds-bp/ontology/PriceSpread
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice

@@ -525,6 +525,7 @@ dsbp:PriceSpread a owl:Class ;
         dsbp:Benchmark ;
     dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
         <https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html>,
+        <https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf>,
         <https://www.eia.gov/finance/markets/products/financial_markets.php> ;
     skos:definition "The NYMEX NY Harbor ULSD futures contract (ticker HO), the diesel leg of the NYMEX 3:2:1 crack spread, quoted in U.S. dollars and cents per gallon."@en ;
     skos:inScheme dsbp:Series ;
@@ -931,7 +932,6 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential>,
         <https://w3id.org/ds-bp/ontology/price/cbot-sbo>,
-        <https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement>,
         <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement>,
         <https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average>,
         <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>,
@@ -1886,24 +1886,14 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     skos:notation "cbot-sbo" ;
     dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
 
-<https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement> a skos:Concept, dsbp:MarketPrice ;
-    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf> ;
-    skos:prefLabel "NYMEX NY Harbor ULSD Futures settlement"@en ;
-    skos:definition "The settlement price of a NYMEX Chapter 150 contract for physical delivery of 42,000 U.S. gallons of ultra-low sulfur diesel in New York Harbor. The price is quoted in U.S. dollars and cents per gallon."@en ;
-    skos:inScheme dsbp:Series ;
-    skos:topConceptOf dsbp:Series ;
-    skos:notation "nymex-ny-harbor-ulsd-futures-settlement" ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
-
-<https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> a skos:Concept, dsbp:MarketPrice ;
+<https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> a skos:Concept, dsbp:PriceSpread ;
     dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> ;
-    dcterms:requires <https://w3id.org/ds-bp/ontology/price/cbot-sbo>, <https://w3id.org/ds-bp/ontology/price/nymex-ny-harbor-ulsd-futures-settlement> ;
+    dsbp:spreadInputPrice <https://w3id.org/ds-bp/ontology/price/cbot-sbo>, <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd> ;
     skos:prefLabel "NYMEX Soybean Oil – NY Harbor ULSD Spread Financial Futures settlement"@en ;
-    skos:definition "The NYMEX Chapter 151 cash settlement in U.S. dollars per gallon. Multiply the average of the first nearby non-spot CBOT soybean oil settlements by 0.075 and subtract the average of the first nearby NYMEX NY Harbor ULSD settlements. Use the second nearby ULSD settlement on the expiring ULSD contract's last trading day. Use the applicable business-day settlements from the last business day of the preceding month through the penultimate business day of the contract month."@en ;
+    skos:definition "The NYMEX Chapter 151 final cash settlement in U.S. dollars and cents per gallon. Multiply the arithmetic average of first nearby non-spot CBOT soybean oil settlements by 0.075 and subtract the arithmetic average of first nearby NYMEX NY Harbor ULSD settlements. Use the second nearby ULSD settlement on the expiring ULSD contract's last trading day. For each input, use the settlement for each business day on which its price is determined, from the last business day of the preceding month through the penultimate business day of the contract month."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
-    skos:notation "nymex-soybean-oil-ulsd-spread-settlement" ;
-    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
+    skos:notation "nymex-soybean-oil-ulsd-spread-settlement" .
 
 <https://ww2.arb.ca.gov/sites/default/files/2026-11/October%202026%20-%20Monthly%20LCFS%20Credit%20Transfer%20Activity_0.pdf> a dcterms:BibliographicResource ;
     dcterms:title "Monthly LCFS Credit Transfer Activity Report for October 2026"@en ;
@@ -2076,3 +2066,10 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
     dcterms:hasVersion "Number 26-169"@en ;
     dcterms:issued "2026-09-03"^^xsd:date ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+dsbp:spreadInputPrice a owl:ObjectProperty ;
+    rdfs:label "spread input price"@en ;
+    rdfs:domain dsbp:PriceSpread ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> ;
+    skos:definition "A price definition whose observations supply an input to a published spread calculation."@en .
