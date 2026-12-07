@@ -349,3 +349,33 @@ def test_core_chain_verifies_intermediate_selection_and_transitive_dependencies(
         assert seen == [("prior", "middle", "parent-plan"), ("middle", "final", "child-plan")]
         assert [row["selection"]["commit"] for row in receipt] == ["middle", "final"]
         assert [row["choices"] for row in receipt] == [{}, {"1.3": "child"}]
+
+
+def test_kpi_stage_keeps_approved_placement_count_in_sync(tmp_path, monkeypatch):
+    from ds_business_process.intake import source_patch
+    from ds_business_process.intake.build_picklists import DS
+
+    regression = source_patch.PROJECT / "regression"
+    answer = regression / "answers/q38b-placement-kinds.csv"
+    query = regression / "queries/q38b-placement-kinds.rq"
+    for file in (answer, query):
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / query).write_bytes((source_patch.ROOT / query).read_bytes())
+    (tmp_path / regression / "cases.json").write_text(
+        json.dumps({"reference-placement": {"modules": ["integration", "kpi"]}}), encoding="utf-8",
+    )
+    choice = DS["placement-kind/context"]
+    reference = Graph()
+    for predicate in (DS.informsProcess, DS.isMeasureOf):
+        reference.add((predicate, DS.placementKind, choice))
+    selected = {"inputs": [{"module": "integration"}]}
+    monkeypatch.setattr(source_patch.build_picklists, "read_graph", lambda root, entry: reference)
+    before = Graph().add((DS["measure/test"], DS.isMeasureOf, DS["process/example"]))
+    after = (Graph() + before).add((DS["measure/test"], DS.informsProcess, DS["process/context"]))
+    expected = f"relation,kind,links\n{DS.informsProcess},{choice},0\n{DS.isMeasureOf},{choice},1\n".encode()
+    (tmp_path / answer).write_bytes(expected)
+    patch = source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)
+    assert patch == {answer: (expected, expected.replace(f"{choice},0".encode(), f"{choice},1".encode()))}
+    (tmp_path / answer).write_bytes(expected.replace(b",0", b",8"))
+    with pytest.raises(ValueError, match="placement count answer is stale"):
+        source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)

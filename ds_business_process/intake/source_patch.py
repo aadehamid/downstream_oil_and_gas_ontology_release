@@ -1,6 +1,7 @@
 """Stage a source patch for a verified KPI proposal."""
 
 import csv
+from collections import Counter
 from difflib import diff_bytes, unified_diff
 from hashlib import sha256
 from io import StringIO
@@ -197,6 +198,44 @@ def expected_measure_addition(root, selected, packaged, proposal, notation):
     return measure_additions.addition(proposal["measure"], notation, build_picklists.DS, graphs)
 
 
+def placement_answer(checkout, root, selected, before, after):
+    """Update the placement count only when an approved KPI patch changes its result."""
+    from ds_business_process.validation.dsbp_checks import answer_rows, question_graph, read_answer
+
+    placement = (build_picklists.DS.isMeasureOf, build_picklists.DS.informsProcess)
+    if all(set(before.subject_objects(predicate)) == set(after.subject_objects(predicate)) for predicate in placement):
+        return {}
+    regression = PROJECT / "regression"
+    case = json.loads((checkout / regression / "cases.json").read_bytes())["reference-placement"]
+    if case.get("named_modules") or case.get("fixtures") or "kpi" not in case["modules"]:
+        raise ValueError("The placement count requires its registered reference graph scope.")
+    modules = {entry["module"]: entry for entry in selected["inputs"]}
+    reference = Graph()
+    for module in case["modules"]:
+        if module != "kpi":
+            reference += build_picklists.read_graph(root, modules[module])
+    path = regression / "answers/q38b-placement-kinds.csv"
+    query = checkout / regression / "queries/q38b-placement-kinds.rq"
+    text = query.read_text(encoding="utf-8")
+    names, rows = read_answer(checkout / path)
+    baseline_names, baseline = answer_rows(question_graph(reference + before, query), text)
+    if baseline_names != names or Counter(baseline) != Counter(rows):
+        raise ValueError("The committed KPI placement count answer is stale.")
+    updated_names, updated = answer_rows(question_graph(reference + after, query), text)
+    if updated_names != names or len(updated) != len(rows) or {tuple(row[:2]) for row in updated} != {
+        tuple(row[:2]) for row in rows
+    }:
+        raise ValueError("The KPI patch changed the placement predicates or their kinds.")
+    counts = {tuple(row[:2]): row[2] for row in updated}
+    if all(row[2] == counts[tuple(row[:2])] for row in rows):
+        return {}
+    output = StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(names)
+    writer.writerows((*row[:2], counts[tuple(row[:2])]) for row in rows)
+    return {path: ((checkout / path).read_bytes(), output.getvalue().encode("utf-8"))}
+
+
 def build_patch(root, index, document, *, proposal_digest, approval_digest, decision):
     """Return a unified Git patch after checking complete before and after package graphs."""
     root = Path(root).resolve()
@@ -242,20 +281,22 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         if before.keys() != after.keys():
             raise ValueError("The source change altered the set of generated KPI files.")
         if new_measure:
-            packaged += expected_measure_addition(root, selected, packaged, proposal, notation)
+            expected = packaged + expected_measure_addition(root, selected, packaged, proposal, notation)
         else:
+            expected = Graph() + packaged
             subject = URIRef(proposal["subject"])
             for delta in proposal["changes"]:
                 predicate = URIRef(delta["predicate"])
                 for item in delta["remove"]:
-                    packaged.remove((subject, predicate, from_n3(item)))
+                    expected.remove((subject, predicate, from_n3(item)))
                 for item in delta["add"]:
-                    packaged.add((subject, predicate, from_n3(item)))
+                    expected.add((subject, predicate, from_n3(item)))
         rebuilt = packaged_graph(checkout, root, header, after_folder / MODULE, workspace / "after.ttl")
-        if not isomorphic(packaged, rebuilt):
+        if not isomorphic(expected, rebuilt):
             raise ValueError("The rebuilt KPI package does not match the approved RDF change.")
         validate_kpi_graph(root, selected, rebuilt)
         changes = {path: (source_before, source_after)}
+        changes.update(placement_answer(checkout, root, selected, packaged, rebuilt))
         allowed = {MODULE, MODULE.with_name("manifest.json"), LINK_TABLE}
         if new_measure:
             allowed.update(NEW_MEASURE_OUTPUTS)
