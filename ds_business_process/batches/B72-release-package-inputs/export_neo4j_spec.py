@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from jsonschema import Draft202012Validator, ValidationError
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.exceptions import ParserError
-from rdflib.namespace import RDFS, SH, SKOS
+from rdflib.namespace import OWL, RDF, RDFS, SH, SKOS
 
 import build_index
 import run_indexed_projection as indexed
@@ -153,8 +153,8 @@ def map_elements(bundle, receipt, profile, data, shapes):
         data.serialize(destination=root / "data.nt", format="nt", encoding="utf-8")
         shapes.serialize(destination=root / "shapes.nt", format="nt", encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, "-I", "-B", "-c", MAPPER, str(root), TOOL],
-            cwd=root, capture_output=True, text=True,
+            [sys.executable, "-I", "-B", "-X", "utf8", "-c", MAPPER, str(root), TOOL],
+            cwd=root, capture_output=True, encoding="utf-8",
         )
         if result.returncode:
             raise ValueError("The staged Neo4j mapper failed to read the projection inputs.")
@@ -168,37 +168,98 @@ def shape_name(node):
     return "anonymous shape" if isinstance(node, BNode) else str(node)
 
 
-def active_mapping_shapes(shapes):
-    """Collect directly applicable SHACL restrictions alongside the staged class mapping."""
-    active = Graph() + shapes
-    for node, value in shapes.subject_objects(SH.deactivated):
-        if isinstance(value, Literal) and value.toPython() is True:
-            active.remove((node, None, None))
-            active.remove((None, SH.property, node))
+TARGETS = (SH.targetClass, SH.targetSubjectsOf, SH.targetObjectsOf, SH.targetNode, SH.target)
+SHAPE_LINKS = (SH.property, SH.node, SH["not"], SH.qualifiedValueShape)
+SHAPE_LISTS = (SH["and"], SH["or"], SH.xone)
+SHAPE_METADATA = {SH.name, SH.description, SH.message, SH.order, SH.group, SH.severity, SH.deactivated}
 
-    endpoints = {}
-    omissions = set()
-    for predicate in (SH.targetSubjectsOf, SH.targetObjectsOf):
-        targets = defaultdict(set)
-        for node, path in active.subject_objects(predicate):
-            targets[path].update(active.objects(node, SH["class"]))
-        endpoints[predicate] = targets
-    for predicate in (SH.targetSubjectsOf, SH.targetObjectsOf, SH.targetNode, SH.target, SH.node,
-                      SH.sparql, SH.lessThanOrEquals):
-        for node in active.subjects(predicate, None):
-            omissions.add(f"{shape_name(node)}: sh:{predicate.split('#')[-1]} has no direct graph specification form")
 
-    prohibited = defaultdict(set)
-    positives = Graph() + active
-    for node, value in active.subject_objects(SH.maxCount):
-        if not isinstance(value, Literal) or value.toPython() != 0:
+def referenced_shapes(shapes, pending, active, *, same_focus=False):
+    seen = set()
+    while pending:
+        node = pending.pop()
+        if node not in active or node in seen:
             continue
-        path = active.value(node, SH.path)
-        for parent in active.subjects(SH.property, node):
-            for cls in active.objects(parent, SH.targetClass):
-                prohibited[path].add(cls)
-        positives.remove((None, SH.property, node))
-        omissions.add(f"{shape_name(node)}: sh:maxCount 0 prohibits {shape_name(path)}")
+        seen.add(node)
+        yield node
+        if same_focus and (node, SH.path, None) in shapes:
+            continue
+        links = (SH.node,) if same_focus else SHAPE_LINKS
+        lists = (SH["and"],) if same_focus else SHAPE_LISTS
+        for predicate in links:
+            pending.extend(shapes.objects(node, predicate))
+        for predicate in lists:
+            for head in shapes.objects(node, predicate):
+                pending.extend(shapes.items(head))
+
+
+def active_mapping_shapes(shapes):
+    """Map unconditional class shapes and keep other active SHACL constraints visible."""
+    active = {
+        node for node in shapes.subjects()
+        if not any(isinstance(value, Literal) and value.toPython() is True
+                   for value in shapes.objects(node, SH.deactivated))
+    }
+    explicit = {node for predicate in TARGETS for node in shapes.subjects(predicate, None)}
+    implicit = {
+        node for category in (SH.NodeShape, SH.PropertyShape)
+        for node in shapes.subjects(RDF.type, category)
+        if isinstance(node, URIRef) and any((node, RDF.type, kind) in shapes for kind in (RDFS.Class, OWL.Class))
+    }
+    roots = (explicit | implicit) & active
+    endpoints = {SH.targetSubjectsOf: defaultdict(set), SH.targetObjectsOf: defaultdict(set)}
+    prohibited = defaultdict(set)
+    omissions = set()
+    positives = Graph()
+    mapped_properties = set()
+    for root in roots:
+        classes = set(shapes.objects(root, SH.targetClass))
+        if root in implicit:
+            classes.add(root)
+        # A property shape applies sh:class to its values, including when directly targeted.
+        conjuncts = set(referenced_shapes(shapes, [root], active, same_focus=True))
+        properties = set()
+        for node in conjuncts:
+            if (node, SH.path, None) in shapes:
+                properties.add(node)
+                continue
+            properties.update(shapes.objects(node, SH.property))
+            for target, restrictions in endpoints.items():
+                for path in shapes.objects(root, target):
+                    restrictions[path].update(shapes.objects(node, SH["class"]))
+
+        if classes:
+            wrapper = BNode()
+            for cls in classes:
+                positives.add((wrapper, SH.targetClass, cls))
+        for node in properties & active:
+            path = shapes.value(node, SH.path)
+            count = shapes.value(node, SH.maxCount)
+            if isinstance(count, Literal) and type(count.toPython()) is int and count.toPython() == 0:
+                if isinstance(path, URIRef):
+                    universal = (root, SH.targetSubjectsOf, path) in shapes
+                    prohibited[path].update(classes)
+                    if universal:
+                        prohibited[path].add(None)
+                    if classes or universal:
+                        omissions.add(f"{shape_name(root)}: sh:maxCount 0 prohibits {path} for its matching targets")
+                continue
+            if classes:
+                positives.add((wrapper, SH.property, node))
+                for predicate, value in shapes.predicate_objects(node):
+                    positives.add((node, predicate, value))
+                mapped_properties.add(node)
+
+    for node in referenced_shapes(shapes, list(roots), active):
+        structural = {SH.path, SH.property}
+        translated = {SH.targetClass} if node in roots else set()
+        if node in mapped_properties:
+            translated |= {SH["class"], SH.datatype, SH.minCount, SH.maxCount}
+        for predicate in set(shapes.predicates(node)):
+            if str(predicate).startswith(str(SH)) and predicate not in SHAPE_METADATA | structural | translated:
+                omissions.add(f"{shape_name(node)}: sh:{predicate.split('#')[-1]} requires packaged SHACL validation")
+        if (path := shapes.value(node, SH.path)) is not None and not isinstance(path, URIRef):
+            omissions.add(f"{shape_name(node)}: complex sh:path requires packaged SHACL validation")
     return positives, endpoints, prohibited, omissions
 
 
@@ -212,23 +273,45 @@ def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
         return ancestors[label]
 
     def source_allowed(label, path):
-        return (endpoints[SH.targetSubjectsOf][path] <= classes(label)
-                and not (prohibited[path] & classes(label)))
+        return None not in prohibited[path] and not (prohibited[path] & classes(label))
+
+    def endpoint_labels(label, required):
+        if required <= classes(label):
+            return {label}
+        # A required class can supply one identifying label when it entails the original
+        # label and all other requirements. An arbitrary intersection cannot.
+        candidates = set()
+        for cls in required:
+            if not isinstance(cls, URIRef):
+                continue
+            iri = str(cls)
+            boundary = next((idx + 1 for idx in (iri.find("#"), iri.rfind("/"), iri.rfind(":")) if idx >= 0), 0)
+            for prefix, namespace in prefixes.items():
+                if namespace == iri[:boundary] and iri[boundary:]:
+                    candidate = f"{prefix}_{iri[boundary:]}"
+                    if required | {expanded(label, prefixes)} <= classes(candidate):
+                        candidates.add(candidate)
+        return candidates
 
     for label, properties in nodes.items():
         for key in tuple(properties):
             path = expanded(key, prefixes)
-            if not source_allowed(label, path) or endpoints[SH.targetObjectsOf][path]:
+            if (not source_allowed(label, path) or not endpoints[SH.targetSubjectsOf][path] <= classes(label)
+                    or endpoints[SH.targetObjectsOf][path]):
                 del properties[key]
-                extra.add(f"{label}.{key}: omitted by an active SHACL constraint")
-    allowed_relationships = {}
+                extra.add(f"{label}.{key}: omitted from the single-label design. See packaged SHACL.")
+    allowed_relationships = defaultdict(set)
     for key, pairs in relations.items():
         path = expanded(key, prefixes)
         for source, target in pairs:
-            if source_allowed(source, path) and endpoints[SH.targetObjectsOf][path] <= classes(target):
-                allowed_relationships.setdefault(key, []).append((source, target))
+            sources = endpoint_labels(source, endpoints[SH.targetSubjectsOf][path])
+            targets = endpoint_labels(target, endpoints[SH.targetObjectsOf][path])
+            covered = {(left, right) for left in sources for right in targets if source_allowed(left, path)}
+            if covered:
+                allowed_relationships[key].update(covered)
             else:
-                extra.add(f"{source}.{key} to {target}: omitted by an active SHACL constraint")
+                extra.add(f"{source}.{key} to {target}: omitted from the single-label design. See packaged SHACL.")
+    allowed_relationships = {key: sorted(pairs) for key, pairs in allowed_relationships.items()}
     cleaned = [re.sub(r"\(cb[0-9a-f]+\)", "(anonymous shape)", item) for item in omissions]
     return nodes, allowed_relationships, [*cleaned, *sorted(extra)]
 

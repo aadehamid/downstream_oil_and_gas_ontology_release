@@ -91,6 +91,85 @@ def test_mapping_honors_active_class_and_endpoint_restrictions(mapper_inputs):
     assert any("sh:maxCount 0 prohibits urn:example:blocked" in item for item in omissions)
 
 
+def test_mapping_keeps_alternatives_and_applies_same_focus_restrictions(mapper_inputs):
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:BaseShape sh:targetClass ex:Record ;
+            sh:property [ sh:path ex:region ; sh:datatype xsd:string ],
+                        [ sh:path ex:currency ; sh:datatype xsd:string ],
+                        [ sh:path ex:directlyBlocked ; sh:datatype xsd:string ],
+                        [ sh:path ex:universallyBlocked ; sh:datatype xsd:string ],
+                        [ sh:path ex:link ; sh:class ex:Target ] ;
+            sh:xone ( [ sh:property [ sh:path ex:region ; sh:maxCount 0 ] ]
+                      [ sh:property [ sh:path ex:currency ; sh:maxCount 0 ] ] ) .
+        ex:Implicit a owl:Class, sh:PropertyShape ;
+            sh:path ex:implicitField ; sh:datatype xsd:string .
+        ex:DirectBlock sh:targetClass ex:Record ; sh:path ex:directlyBlocked ; sh:maxCount 0 .
+        ex:SubjectBlock sh:targetSubjectsOf ex:universallyBlocked ;
+            sh:and ( [ sh:property [ sh:path ex:universallyBlocked ; sh:maxCount 0 ] ] ) .
+        ex:OtherPath sh:targetSubjectsOf ex:other ;
+            sh:property [ sh:path ex:region ; sh:maxCount 0 ] .
+        ex:PropertyEndpoint sh:targetSubjectsOf ex:link ; sh:path ex:secondary ;
+            sh:class ex:ValueOnly .
+        ex:InactiveRoot sh:targetClass ex:Record ; sh:deactivated true ;
+            sh:or ( ex:InactiveChild ) .
+        ex:InactiveChild sh:property [ sh:path ex:region ; sh:maxCount 0 ] ; sh:in ( ex:Unused ) .
+        ex:ComplexPath sh:targetClass ex:Record ;
+            sh:property [ sh:path ( ex:link ex:indirect ) ; sh:maxCount 0 ] .
+    """, format="turtle")
+    scope = exporter.active_mapping_shapes(shapes)
+    data = Graph()
+    nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
+    nodes, relationships, omissions = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+
+    assert set(nodes["ex_Record"]) == {"ex_region", "ex_currency"}
+    assert set(nodes["ex_Implicit"]) == {"ex_implicitField"}
+    assert relationships["ex_link"] == [("ex_Record", "ex_Target")]
+    assert any("BaseShape: sh:xone requires packaged SHACL validation" in item for item in omissions)
+    assert any("complex sh:path" in item for item in omissions)
+    assert not any("InactiveChild" in item for item in omissions)
+    assert not any("prohibits urn:example:region" in item or "prohibits urn:example:currency" in item
+                   for item in omissions)
+
+
+def test_relationship_uses_required_subclass_from_conjunctive_endpoint(mapper_inputs):
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix ex: <urn:example:> .
+        ex:Shape sh:targetClass ex:Source ;
+            sh:property [ sh:path ex:link ; sh:class ex:Target ] .
+        ex:SourceRestriction sh:targetSubjectsOf ex:link ;
+            sh:node [ sh:class ex:SpecificSource ] .
+        ex:TargetRestriction sh:targetObjectsOf ex:link ;
+            sh:and ( [ sh:class ex:Target ] [ sh:class ex:SpecificTarget ] ) .
+    """, format="turtle")
+    data = Graph().parse(data="""
+        @prefix ex: <urn:example:> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        ex:SpecificSource rdfs:subClassOf ex:Source .
+        ex:SpecificTarget rdfs:subClassOf ex:Target .
+    """, format="turtle")
+    scope = exporter.active_mapping_shapes(shapes)
+    nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
+    _, relationships, _ = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+    assert relationships == {"ex_link": [("ex_SpecificSource", "ex_SpecificTarget")]}
+
+
+def test_mapper_reads_utf8_temp_directory_in_ascii_locale(mapper_inputs, tmp_path, monkeypatch):
+    scratch = tmp_path / "répétition"
+    scratch.mkdir()
+    monkeypatch.setenv("TMPDIR", str(scratch))
+    monkeypatch.setenv("LC_ALL", "C")
+    monkeypatch.setenv("PYTHONCOERCECLOCALE", "0")
+    monkeypatch.setenv("PYTHONUTF8", "0")
+    data = Graph().parse(data='<urn:example:résumé> <urn:example:label> "Été" .', format="turtle")
+    nodes, relationships, _, prefixes = exporter.map_elements(*mapper_inputs, data, Graph())
+    assert (nodes, relationships, prefixes) == ({}, {}, {"ex": "urn:example:"})
+
+
 def test_spec_keeps_properties_and_all_relationship_pairs():
     data = Graph().parse(data="""
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
