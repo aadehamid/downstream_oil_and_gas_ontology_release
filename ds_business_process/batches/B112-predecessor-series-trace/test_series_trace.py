@@ -6,6 +6,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import re
 import runpy
 
 import pytest
@@ -91,7 +92,7 @@ def test_public_destinations_have_the_verified_sources():
     fixture = Graph().parse(FIXTURE)
     assert (EX.blended, RDF.type, DS.CompositeCrackSpreadSeries) in fixture
     for series in (EX.gulf, EX.mid, EX.west, EX.blended):
-        assert (series, DCTERMS.source, REPORT) in fixture
+        assert set(fixture.objects(series, DCTERMS.source)) == {REPORT}
 
 
 def test_public_regional_recipes_retain_the_published_barrels(predecessor):
@@ -102,18 +103,21 @@ def test_public_regional_recipes_retain_the_published_barrels(predecessor):
         "chicago-cbob": "Chicago CBOB gasoline", "chicago-ulsd": "Chicago ULSD",
         "la-carbob": "Los Angeles CARBOB", "la-carb-diesel": "Los Angeles CARB diesel",
     }
-    for index, series in enumerate(PUBLIC[:3]):
-        crude, = fixture.objects(series, DS.crudeLeg)
-        products = list(fixture.objects(series, DS.productLeg))
-        assert len(products) == 2
+    names = ("USGC MEH 3-2-1", "Mid-Continent WTI 3-2-1", "West Coast ANS 3-2-1")
+    for index, (series, name) in enumerate(zip(PUBLIC[:3], names, strict=True)):
         assert (series, RDF.type, DS.FractionalCrackSpreadSeries) in fixture
-        actual = {
-            str(fixture.value(fixture.value(leg, DS.legPriceDefinition), SKOS.prefLabel)):
-            Decimal(str(fixture.value(leg, DS.legBarrels)))
-            for leg in (crude, *products)
-        }
-        frozen_legs = (component.split(":") for component in predecessor[index]["legs"].split(";"))
-        assert actual == {price_labels[slug]: Decimal(barrels) for slug, barrels in frozen_legs}
+        assert set(map(str, fixture.objects(series, DS.publishedRecipeName))) == {name}
+        crude, *products = [component.split(":") for component in predecessor[index]["legs"].split(";")]
+        for role, expected in ((DS.crudeLeg, [crude]), (DS.productLeg, products)):
+            legs = set(fixture.objects(series, role))
+            assert len(legs) == len(expected)
+            actual = set()
+            for leg in legs:
+                price, = fixture.objects(leg, DS.legPriceDefinition)
+                label, = fixture.objects(price, SKOS.prefLabel)
+                barrels, = fixture.objects(leg, DS.legBarrels)
+                actual.add((str(label), Decimal(str(barrels))))
+            assert actual == {(price_labels[slug], Decimal(barrels)) for slug, barrels in expected}
 
 
 def test_filed_and_exchange_leg_roles(predecessor):
@@ -125,11 +129,13 @@ def test_filed_and_exchange_leg_roles(predecessor):
         }
     regions = dict(zip(PUBLIC_SLUGS[:3], PUBLIC[:3], strict=True))
     constituents = {regions[name] for name in predecessor[3]["blend_of"].split(";")}
-    for profile in fixture.objects(EX.blended, DS.blendProfile):
+    sources = {EX.prior: REPORT, EX.subsequent: REPORT, EX["first-half-2026"]: QUARTER}
+    assert set(fixture.objects(EX.blended, DS.blendProfile)) == sources.keys()
+    for profile, source in sources.items():
+        assert set(fixture.objects(profile, DCTERMS.source)) == {source}
         components = list(fixture.objects(profile, DS.blendComponent))
         assert len(components) == len(constituents)
         assert {fixture.value(component, DS.constituentSeries) for component in components} == constituents
-    assert set(fixture.objects(EX["first-half-2026"], DCTERMS.source)) == {QUARTER}
 
     market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
     expected = [entry.split(":") for entry in predecessor[4]["legs"].split(";")]
@@ -147,7 +153,15 @@ def test_company_only_series_stay_outside_the_replay(predecessor):
     fixture = Graph().parse(FIXTURE)
     market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
     check = runpy.run_path(str(PROJECT / "validation/dsbp_checks.py"))
-    assert check["company_neutral"](fixture) == []
     private_slugs = {row["slug"] for row in predecessor[5:]}
+    prices = {row["mpr"] for row in predecessor[4:] if row["mpr"]}
+    private_text = {row[field].casefold() for row in predecessor[5:]
+                    for field in ("label", "definition") if row[field]}
+    private_tokens = re.compile(
+        r"(?<![a-z0-9])(?:" + "|".join(map(re.escape, sorted(private_slugs | prices))) + r")(?![a-z0-9])", re.I
+    )
     for graph in (fixture, market):
-        assert all(str(node).rsplit("/", 1)[-1] not in private_slugs for node in graph.all_nodes())
+        assert check["company_neutral"](graph) == []
+        for node in {value for triple in graph for value in triple}:
+            assert not private_tokens.search(str(node))
+            assert str(node).casefold() not in private_text
