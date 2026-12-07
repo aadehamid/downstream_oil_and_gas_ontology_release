@@ -73,10 +73,11 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES) if name != "settings.toml"}
     outputs["settings.toml"] = settings_content
-    source_form_link = b'href="README.md#build-the-offline-forms"'
+    source_form_link = b'<a href="README.md">Build the intake pack</a>. Open the form from the pack in your browser'
     if outputs[page.GUIDE].count(source_form_link) != 1:
         raise ValueError("The intake guide must link to the form build instructions once.")
-    outputs[page.GUIDE] = outputs[page.GUIDE].replace(source_form_link, f'href="{HTML}"'.encode("utf-8"))
+    pack_form_link = f'Open <a href="{HTML}">the intake form</a> beside this guide in your browser'
+    outputs[page.GUIDE] = outputs[page.GUIDE].replace(source_form_link, pack_form_link.encode("utf-8"))
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
     filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built,
                                     allow_inapplicable=settings is not None)

@@ -48,7 +48,7 @@ For a marked file preview, pass `--preview` and select its index. Add `--verify`
 Run the browser check on the built pack after you verify it. Install
 Playwright Core in a tools directory outside the pack and source checkout.
 Use Node.js and an installed Google Chrome or Microsoft Edge. The check
-opens the form from disk and refuses requests outside the local form and guide.
+opens the form from disk in offline mode. It reports unexpected resource requests.
 
 Set `pack` to the built pack and `tools` to your local tools directory.
 Install the dependency with `npm install --prefix "$tools" playwright-core@1.56.1`.
@@ -58,7 +58,8 @@ Run `NODE_PATH="$tools/node_modules" node ds_business_process/batches/B83-intake
 The command tries Chrome, then Edge. Pass `--browser chrome` or
 `--browser msedge` to select one, or pass an installed browser executable as
 the second positional argument. Pass `--shots /path/to/screenshots` to save
-screenshots of the form, routes, sign-off, mobile layout and guide. The check
+screenshots of the form, routes, sign-off, mobile layout and guide. Choose a
+folder without earlier intake screenshots. The check
 returns a nonzero status if an assertion fails or the browser reports an
 unexpected request or error.
 

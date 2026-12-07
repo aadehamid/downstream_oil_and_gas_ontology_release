@@ -1,9 +1,9 @@
 // Exercise the numbered answer slots in a built, offline intake form.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -21,24 +21,33 @@ if (values.help) {
 }
 const [form, executablePath] = positionals;
 assert.ok(form && positionals.length <= 2, "Supply the built HTML form and at most one browser path.");
+assert.equal(basename(form), "kpi-intake-form.html", "Use the browser form at its built filename.");
 assert.ok(!values.browser || ["chrome", "msedge"].includes(values.browser), "Choose chrome or msedge.");
 assert.ok(!values.browser || !executablePath, "Supply either a browser channel or an executable path.");
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 const problems = [];
 let browser;
+let browserName;
 const channels = executablePath ? [null] : values.browser ? [values.browser] : ["chrome", "msedge"];
 for (const channel of channels) {
   try {
     browser = await chromium.launch({ executablePath, channel: channel ?? undefined, headless: true });
+    browserName = channel ?? executablePath;
     break;
   } catch (error) {
     problems.push((channel ?? executablePath) + ": " + error.message.split("\n")[0]);
   }
 }
 assert.ok(browser, "Install Google Chrome or Microsoft Edge.\n" + problems.join("\n"));
+if (problems.length) console.error("Browser launch attempts that failed:\n" + problems.join("\n"));
 const network = [], errors = [];
 try {
-  if (values.shots) await mkdir(values.shots, { recursive: true });
+  if (values.shots) {
+    await mkdir(values.shots, { recursive: true });
+    const existing = await readdir(values.shots);
+    assert.ok(!existing.some((name) => name.startsWith("intake-") && name.endsWith(".png")),
+      "Choose a screenshot directory without previous intake screenshots.");
+  }
   const formUrl = pathToFileURL(form).href;
   const guideUrl = pathToFileURL(join(dirname(form), "how-to-use-the-form.html")).href;
   const context = await offlineContext(browser, [formUrl, guideUrl], network, errors);
@@ -107,6 +116,12 @@ try {
   assert.ok(await page.locator('[data-part="example-mark"]').isVisible());
   assert.equal(await page.locator('[data-part="request-details"]').evaluate((node) => node.open), false);
   assert.equal(await page.locator('[data-nav="signoff"] .nav-count').innerText(), "3 of 3 required signed");
+  const exampleDownload = page.waitForEvent("download");
+  await page.locator("#save").click();
+  const exampleFile = await exampleDownload;
+  const roundTrip = JSON.parse(await readFile(await exampleFile.path(), "utf8"));
+  assert.deepEqual(roundTrip, example);
+  assert.match(await page.locator("#status").innerText(), /^Download requested: .*Check that the file appears/);
   const malformed = structuredClone(example);
   malformed.answers["2.1"] = ["First incorrect name", "Second incorrect name"];
   await load(malformed);
@@ -181,6 +196,9 @@ try {
   await question("4.10").waitFor({ state: "hidden" });
   await choose("4.1", "yes");
   await question("4.10").waitFor();
+  for (const legacyQuestion of ["4.2", "4.3", "4.4", "4.5", "4.6", "4.7"]) {
+    assert.equal(await question(legacyQuestion).count(), 0);
+  }
 
   await choose("1.5", "customer");
   const domainRoute = question("1.5").locator('[data-notice="domain-activation"]');
@@ -318,14 +336,10 @@ try {
   await page.locator("#clear-confirm").click();
   assert.equal(await draftName.inputValue(), "");
 
-  await page.evaluate(() => {
-    localStorage.setItem("kpi-intake-draft-1", "{bad draft");
-  });
-  await page.reload();
-  await page.getByText(/browser draft could not be read/).waitFor();
-  assert.equal(await page.evaluate(() => localStorage.getItem("kpi-intake-draft-1-unread")), "{bad draft");
-  await draftName.fill("The form remains editable");
-  assert.equal(await draftName.inputValue(), "The form remains editable");
+  await checkDraftRecovery(page, draftName);
+  await shot("draft-recovery");
+  await checkFileRecovery(page, draftName);
+  await shot("file-recovery");
 
   await page.locator("#theme").selectOption("dark");
   await page.reload();
@@ -370,16 +384,92 @@ try {
   await checkChoiceCompatibility(browser, form, network, errors);
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
-  console.log("Intake forms, saved answers and sign-off checks passed in an offline browser.");
+  console.log("Intake checks passed in " + browserName + " " + browser.version() + " in offline mode.");
 } finally {
   await browser.close();
 }
 
 
+async function checkDraftRecovery(page, draftName) {
+  const key = "kpi-intake-draft-1";
+  const seed = (text) => page.evaluate(({ key, text }) => localStorage.setItem(key, text), { key, text });
+  await draftName.fill("Saved before repair");
+  const good = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), key);
+  assert.equal(good.state["kpi-intake"].answers["2.1"], "Saved before repair");
+  good.view = "domain-activation";
+  const wrongAnswer = structuredClone(good);
+  wrongAnswer.state["domain-activation"].answers.D1 = { unexpected: true };
+  const missingForm = structuredClone(good);
+  delete missingForm.state["process-map-request"];
+  const missingPart = structuredClone(good);
+  delete missingPart.state["domain-activation"].comment;
+  const wrongPart = structuredClone(good);
+  wrongPart.state["domain-activation"].sign_offs = [];
+  const invalid = ["{bad draft", ...[wrongAnswer, missingForm, missingPart, wrongPart].map((draft) => JSON.stringify(draft))];
+  const problem = page.getByText("The browser draft could not be read and was not restored.", { exact: true });
+  for (const text of invalid) {
+    await seed(text);
+    await page.reload();
+    await problem.waitFor();
+    assert.equal(await page.evaluate((key) => localStorage.getItem(key + "-unread"), key), text);
+    assert.equal(await page.getByRole("tab", { name: "KPI intake", exact: true }).getAttribute("aria-selected"), "true");
+    assert.equal(await draftName.inputValue(), "");
+  }
+  await draftName.fill("New draft after repair");
+  await page.reload();
+  await page.getByText(/unsaved draft was restored/).waitFor();
+  assert.equal(await draftName.inputValue(), "New draft after repair");
+  await seed(JSON.stringify(good));
+  await page.reload();
+  await page.getByText(/unsaved draft was restored/).waitFor();
+  assert.equal(await page.getByRole("tab", { name: "Domain activation", exact: true }).getAttribute("aria-selected"), "true");
+  await page.getByRole("tab", { name: "KPI intake", exact: true }).click();
+  assert.equal(await draftName.inputValue(), "Saved before repair");
+}
+
+async function checkFileRecovery(page, draftName) {
+  const offer = (text, name) => page.locator("#load-file").setInputFiles({
+    name, mimeType: "application/json", buffer: Buffer.from(text),
+  });
+  const file = (fields) => JSON.stringify({ format: 1, form: "kpi-intake", answers: {}, ...fields });
+  const malformed = [
+    ["not JSON", "it is not JSON"],
+    ["[]", "it is not a JSON object"],
+    [file({ format: 2 }), 'its "format" is not 1'],
+    [file({ form: "unknown" }), 'its "form" names none of the six forms'],
+    [file({ answers: [] }), 'it has no "answers" object'],
+    [file({ answers: { "2.1": { unexpected: true } } }), "the answer to 2.1 is neither a text nor a list of texts"],
+    [file({ answers: { "2.1": "Must not replace draft", "5.1": ["valid text", 3] } }),
+      "the answer to 5.1 is neither a text nor a list of texts"],
+    [file({ comment: {} }), '"comment" is not a text'],
+    [file({ request: { number: 7 } }), '"request" does not hold a text for each field'],
+    [file({ sign_offs: { "data-owner": "Name only" } }), '"sign_offs" does not hold texts for each entry'],
+  ];
+  const locallyEdited = "Keep the current answer";
+  await draftName.fill(locallyEdited);
+  for (const [text, reason] of malformed) {
+    await offer(text, "malformed-answer.json");
+    await page.getByText("This file is not a KPI intake answers file: " + reason + ".", { exact: true }).waitFor();
+    assert.equal(await draftName.inputValue(), locallyEdited);
+  }
+  const markup = "<b data-proof-marker>Example</b>";
+  await offer(file({ answers: { "2.1": markup }, request: { number: markup } }), "literal-answer.json");
+  await page.getByText(/Loaded literal-answer\.json/).waitFor();
+  assert.equal(await draftName.inputValue(), markup);
+  assert.ok((await page.locator('[data-part="request-summary"]').textContent()).includes(markup));
+  assert.equal(await page.locator("[data-proof-marker]").count(), 0);
+  await draftName.fill("Editable after import");
+  assert.equal(await draftName.inputValue(), "Editable after import");
+}
+
 async function offlineContext(browser, allowedFiles, network, errors) {
-  const context = await browser.newContext({ acceptDownloads: true });
+  const context = await browser.newContext({ acceptDownloads: true, offline: true, serviceWorkers: "block" });
   const allowed = (url) => allowedFiles.includes(url) || /^(about|blob|data):/.test(url);
   await context.route((url) => !allowed(url.href), (route) => route.abort());
+  await context.routeWebSocket(/.*/, (socket) => {
+    network.push(socket.url());
+    return socket.close();
+  });
   context.on("request", (request) => {
     if (!allowed(request.url())) network.push(request.url());
   });
