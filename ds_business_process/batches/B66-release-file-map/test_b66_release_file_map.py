@@ -88,6 +88,18 @@ def test_model_store_dispositions_have_verified_neutral_successors(original, suc
     assert all(resolved[0][column] == 0 for column in builder.COLUMNS[-4:])
 
 
+def test_model_store_migration_links_use_real_projection_headings():
+    guide = (HERE / "README.md").read_text().split("### Store procedures in the predecessor", 1)[1]
+    guide = guide.split("## Predecessor competency questions", 1)[0]
+    projection = (builder.PROJECT / "projection" / "README.md").read_text()
+    headings = {re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
+                for heading in re.findall(r"^#{1,6} (.+)$", projection, re.MULTILINE)}
+    links = set(re.findall(r"projection/README\.md#([^)]*)", guide))
+    assert {"operate-a-logical-model-overlay-after-approval", "compare-the-store-check-reports",
+            "rehearse-a-logical-model-overlay", "first-databricks-load"} <= links
+    assert links <= headings
+
+
 @pytest.mark.parametrize(("predecessor", "alias", "relative"), (
     ("core/2.4.0/shapes.ttl", "releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
     ("catalog.ttl", "releases/catalog.ttl", "releases/catalog.ttl"),
