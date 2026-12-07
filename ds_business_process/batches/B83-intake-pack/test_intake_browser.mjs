@@ -18,6 +18,10 @@ try {
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(pathToFileURL(form).href);
+  assert.deepEqual(await page.locator("#tabs [role=tab]").allTextContents(), [
+    "KPI intake", "Domain activation", "Process map request", "Term change", "Reference item",
+    "New module", "The roles", "What we will ask you",
+  ]);
   const base = "https://w3id.org/ds-bp/ontology/measure-role/";
   const analysis = base + "analysis", benchmark = base + "benchmark";
   const answers = {
@@ -86,9 +90,26 @@ try {
   altered.answers["1.3"] = "@not-in-list";
   await load(altered);
   await overlap.waitFor({ state: "hidden" });
+  await page.getByRole("tab", { name: "Term change", exact: true }).click();
+  assert.equal(await page.locator('[data-question]').count(), 8);
+  const signOff = page.locator('[data-nav="signoff"] .nav-count');
+  const owner = page.locator('[data-signer="ontology-owner"] .signer-required');
+  const compatibility = page.locator('[data-question="T8"]');
+  assert.equal(await signOff.innerText(), "0 of 2 required signed");
+  assert.equal(await owner.isVisible(), false);
+  for (const [value, count] of [["no", 3], ["not-sure", 3], ["yes", 2]]) {
+    await compatibility.locator(`input[value="${value}"]`).check();
+    assert.equal(await signOff.innerText(), `0 of ${count} required signed`);
+    assert.equal(await owner.isVisible(), count === 3);
+  }
+  await page.getByRole("tab", { name: "New module", exact: true }).click();
+  assert.ok(await owner.isVisible());
+  await page.getByRole("tab", { name: "Term change", exact: true }).click();
+  assert.equal(await signOff.innerText(), "0 of 2 required signed");
+  assert.ok(await compatibility.locator('input[value="yes"]').isChecked());
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
-  console.log("Paired answers and measure checks passed in offline Chrome.");
+  console.log("Intake forms, saved answers and sign-off checks passed in offline Chrome.");
 } finally {
   await browser.close();
 }
