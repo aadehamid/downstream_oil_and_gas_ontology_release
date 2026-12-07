@@ -1010,16 +1010,22 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
     # project or its predecessor minted, and never for an IRI the ontology models (_cited_sources). The same IRI as
     # the object of any other statement is not exempt.
     seen = set()
+    reported = set()
     for s, p, o in sorted(candidate, key=lambda x: (str(x[0]), str(x[1]), str(x[2]))):
         for iri, cited in ((s, s in sources), (p, False),
                            (o, (p == DCTERMS.source and o in sources) or (s in sources and p == DCTERMS.identifier))):
             if not isinstance(iri, URIRef):
                 continue
             cited = cited and not MINTED.match(str(iri))
+            # Scan each use once. A citation can also appear in an ordinary, non-exempt statement.
+            occurrence = (iri, cited)
+            if occurrence in seen:
+                continue
+            seen.add(occurrence)
             for term, _, kind in terms:
-                if (kind == "company" and cited) or (iri, term) in seen or not _iri_names(str(iri), term):
+                if (kind == "company" and cited) or (iri, term) in reported or not _iri_names(str(iri), term):
                     continue
-                seen.add((iri, term))
+                reported.add((iri, term))
                 fails.append(f"V5: the IRI {iri} contains {term!r}")
     for s, prop, o in sorted(candidate, key=lambda x: (str(x[0]), str(x[1]), str(x[2]))):
         if not isinstance(o, Literal):

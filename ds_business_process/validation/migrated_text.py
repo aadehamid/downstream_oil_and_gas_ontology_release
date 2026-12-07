@@ -49,6 +49,7 @@ VALUE_STREAM_CITATIONS = {
     ("stages", None, "sources", None),
     ("stages", None, "processes", None, "sources", None),
 }
+VIEWER_DATA = '<script id="ontology-data" type="application/json">'
 
 
 def local_jsonld_contexts(value):
@@ -166,6 +167,51 @@ class MigratedTextScan:
             raise ValueError("expected a value stream object")
         return count(document, ())
 
+    def _viewer_company_count(self, text):
+        before, opening, rest = text.partition(VIEWER_DATA)
+        payload, closing, after = rest.partition("</script>")
+        if not opening or not closing or VIEWER_DATA in after:
+            raise ValueError("expected one ontology payload in the verified viewer")
+        rdf = self.rules.rdflib
+        graph = rdf.Graph()
+
+        def resource(value):
+            return rdf.BNode(value[2:]) if value.startswith("_:") else rdf.URIRef(value)
+
+        try:
+            document = json.loads(payload)
+            nodes = document.pop("nodes")
+            displays = []
+            for node in nodes:
+                iri = resource(node.pop("id"))
+                label = node.pop("label")
+                remaining = []
+                for statement in node.pop("values"):
+                    predicate = rdf.URIRef(statement.pop("p"))
+                    value = statement.pop("v")
+                    lang, datatype = statement.pop("lang"), statement.pop("datatype")
+                    if statement.pop("literal"):
+                        item = rdf.Literal(value, lang=lang, datatype=datatype, normalize=False)
+                    else:
+                        item = resource(value)
+                    graph.add((iri, predicate, item))
+                    remaining.append(statement)
+                node["valueMetadata"] = remaining
+                displays.append((iri, label))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            raise ValueError("could not read the verified viewer ontology payload") from None
+        citations = self.rules._cited_sources(graph)
+        company_names = self._company_count(before + "\n" + after)
+        company_names += len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
+        company_names += self._company_count(json.dumps(document, ensure_ascii=False))
+        company_names += self._company_count(json.dumps(nodes, ensure_ascii=False))
+        for iri, label in displays:
+            short = str(iri).rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+            titles = {str(title) for title in graph.objects(iri, rdf.namespace.DCTERMS.title)}
+            cited = iri in citations and self.rules.MINTED.match(str(iri)) is None and (label == short or label in titles)
+            company_names += self._company_count(label, citation=cited)
+        return company_names
+
     def _rdf_company_count(self, text, rdf_format):
         if rdf_format == "json-ld" and not local_jsonld_contexts(json.loads(text)):
             raise ValueError("JSON-LD must use local contexts")
@@ -173,7 +219,7 @@ class MigratedTextScan:
         graph.parse(data=text, format=rdf_format, publicID="urn:dsbp:migrated-text:")
         return len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
 
-    def __call__(self, name, data, *, verified_value_stream=False):
+    def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False):
         suffix = PurePosixPath(name).suffix.lower()
         binary_signature = BINARY_SIGNATURES.get(suffix)
         if binary_signature is not None:
@@ -202,6 +248,8 @@ class MigratedTextScan:
         rdf_format = RDF_FORMATS.get(suffix)
         if verified_value_stream:
             companies = self._value_stream_company_count(text)
+        elif verified_viewer:
+            companies = self._viewer_company_count(text)
         elif rdf_format and not credential_locations:
             try:
                 companies = self._rdf_company_count(text, rdf_format)

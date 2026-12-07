@@ -509,6 +509,8 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                     try:
                         if authority == alias == target and target in VALUE_STREAM_EXPORTS:
                             scanned[key] = text_scan(target, actual, verified_value_stream=True)
+                        elif alias == target and target in VIEWER_MIGRATIONS and target.endswith(".html"):
+                            scanned[key] = text_scan(target, actual, verified_viewer=True)
                         else:
                             scanned[key] = text_scan(target, actual)
                     except ValueError as error:

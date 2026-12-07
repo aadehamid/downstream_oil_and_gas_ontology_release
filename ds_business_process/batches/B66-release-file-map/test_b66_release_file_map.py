@@ -150,6 +150,53 @@ def test_verified_value_stream_citations_keep_the_rdf_company_name_exception(tmp
     assert findings == [f"V5 migrated text (bundle): {export}: company_terms=4"]
 
 
+def test_verified_viewer_preserves_rdf_context_and_scans_the_rest_of_the_page(tmp_path):
+    public = "https://www.sec.gov/Archives/edgar/data/12345/mpc-annual.htm"
+    dct = "http://purl.org/dc/terms/"
+    skos = "http://www.w3.org/2004/02/skos/core#"
+
+    def value(predicate, text, literal=False):
+        return {"p": predicate, "v": text, "literal": literal, "lang": None, "datatype": None}
+
+    concept = {
+        "id": "urn:example:process",
+        "label": "Process",
+        "values": [value(dct + "source", public), value(skos + "example", "Marathon", literal=True)],
+    }
+    source = {
+        "id": public,
+        "label": "Marathon annual report",
+        "values": [value(dct + "title", "Marathon annual report", literal=True)],
+    }
+    payload = {"nodes": [concept, source]}
+    release = tmp_path / "bundle"
+    output = "viewer/index.html"
+    path = release / output
+    path.parent.mkdir(parents=True)
+    migrated = row(output, f"ds_business_process/{output}", kind="rebuilt")
+    scan = builder.migrated_text_scan()
+
+    def audit(html=""):
+        page = f'{html}<script id="ontology-data" type="application/json">{json.dumps(payload)}</script>'
+        path.write_text(page, encoding="utf-8")
+        resolved, missing, findings = builder.audit(
+            [migrated], {output}, tmp_path, release, {output: output}, text_scan=scan)
+        assert not missing
+        return resolved[0], findings
+
+    result, findings = audit()
+    assert not findings and result["company_terms"] == 0
+    assert scan(output, path.read_bytes())["company_terms"] > 0
+
+    concept["values"].append(value(skos + "example", "XPIMS", literal=True))
+    concept["values"].append(value(dct + "relation", public))
+    source["label"] = "Marathon internal dashboard"
+    payload["caption"] = "XPIMS"
+    result, findings = audit("<h1>Marathon</h1>")
+    assert result["company_terms"] == 5
+    assert findings == [f"V5 migrated text (bundle): {output}: company_terms=5"]
+
+
 def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
     scan = builder.migrated_text_scan()
     assert scan("operator.md", b"https://w3id.org/mpc/ontology/ and KPI_STORE_NEO4J_USER") == {
