@@ -94,7 +94,7 @@ The file-only plan encodes the selected RDF into Databricks row format, reads it
 
 For an approved Databricks operation, use the [owner's indexed package notebook](../../projection/README.md#first-databricks-load). The notebook checks, replaces, and resets the selected Technical Graph with the same RDF content comparison. The owner runs the first target load after approval.
 
-For a [disposable Fuseki rehearsal](../../projection/README.md#rehearse-the-release-in-fuseki), load the indexed reference and the fixed model overlay first. Use `--dataset "$dataset"` in place of `--plan`, with `dataset` set to the disposable loopback URL. Use the owner's approved procedure before connecting to a target. Keep exclusive write access during the comparison and update.
+For a [disposable Fuseki rehearsal](../../projection/README.md#rehearse-the-release-in-fuseki), load the indexed reference and the fixed model overlay first. Use `--dataset "$dataset"` in place of `--plan`, with `dataset` set to the disposable loopback URL. For an approved operation on the dedicated deployment Fuseki dataset, the named operator runs the same command from the host that exposes its loopback endpoint. Use the saved reviewed selection and keep exclusive write access during the comparison and update. The release owner approves the target and operation before the connection.
 
 | Action | Required state and inputs |
 | --- | --- |
@@ -120,7 +120,6 @@ Add `--preview` for a marked preview. The command prints the planned nodes and r
 
 Neo4j reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
 
-
 ## Trace the predecessor workspace graph loader
 
 The [migration ledger](../../migration/technical-graph-files.csv) records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.
@@ -129,9 +128,21 @@ The [migration ledger](../../migration/technical-graph-files.csv) records the su
 | --- | --- |
 | Inventory tables, views, columns and Genie sources and retain observed lineage | [Export saved discovery](#export-saved-table-discovery-evidence) and [test the scoped capture](../../batches/B72-release-package-inputs/test_export_technical_discovery.py). Set the workspace inventory scope explicitly. The exporter keeps the observed name and time precision and records sources inside that scope. |
 | Match design names and record layers, replacement, builders, freshness and measures | [Add reviewed deployment bindings](#add-reviewed-deployment-bindings). The [mapping tests](../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py) and [execution tests](../../batches/B72-release-package-inputs/test_technical_execution_evidence.py) check explicit identities, layer assignments, run times, output versions, designated builders and measure links. Keep deployment choices and evidence with the captured workspace data. |
-| Verify exact bytes and shape conformance before storing the graph | [Check the reviewed RDF selection](#rehearse-the-technical-graph-in-rdf-stores). The [RDF store tests](../../batches/B72-release-package-inputs/test_technical_rdf_stores.py) check the named graph, selection hash and shapes against the pinned reference. |
+| Verify exact bytes and shape conformance before storing the graph | [Check the reviewed RDF selection](#rehearse-the-technical-graph-in-rdf-stores). The [RDF store tests](../../batches/B72-release-package-inputs/test_technical_rdf_stores.py) check the named graph, selection hash and shapes against the pinned reference. The predecessor's `jena_apart` identified Technical Graph names so its reference checker could omit them. The indexed check verifies separate graph names and compares the full declared selection, with the Technical Graph included when selected. |
 | Project nodes and relationships, load the selected graph and observe its content in Neo4j | [Plan the Neo4j rows](#plan-the-technical-graph-projection-for-neo4j), [rehearse both Neo4j copies](../../projection/README.md#rehearse-a-technical-graph-overlay), and [follow the owner-approved operator procedure](../../projection/README.md#change-a-reviewed-technical-graph-overlay). The [row tests](../../batches/B72-release-package-inputs/test_project_technical_graph.py) check complete reconstruction of the RDF assertions. The rehearsal checks content hashes and endpoints after load, replacement and reset. |
-| Write and verify the named graph in Fuseki and Databricks | [Rehearse with disposable Fuseki](#rehearse-the-technical-graph-in-rdf-stores) and [encode and verify the Databricks table in the indexed package notebook](../../projection/README.md#first-databricks-load). The [notebook tests](../../batches/B72-release-package-inputs/test_databricks_technical_overlay.py) check reviewed selection, staging, content comparison and guarded operations. The first Databricks target load stays with the release owner. |
+| Write and verify the named graph in Fuseki and Databricks | [Rehearse with disposable Fuseki](#rehearse-the-technical-graph-in-rdf-stores) and [encode and verify the Databricks table in the indexed package notebook](../../projection/README.md#first-databricks-load). The [notebook tests](../../batches/B72-release-package-inputs/test_databricks_technical_overlay.py) check reviewed selection, staging, content comparison and guarded operations. The operator runs approved loads on the dedicated Fuseki host. The first Databricks target load stays with the release owner. |
 | Check the same deployment across stores | [Compare the saved store reports](../../projection/README.md#compare-the-store-check-reports). The [comparison tests](../../batches/B72-release-package-inputs/test_sync_store_reports.py) retain the check for each reported store and detect absent observations and changed content or scope. |
 
 The predecessor's archived tests used a fixed workspace inventory, fixed package versions and private environment settings. The release procedure uses the reviewed reference package and explicit deployment inputs. The rehearsal evidence records the selected files and deployment, and distinguishes live disposable store checks from the Databricks simulation.
+
+
+The frozen `kpi_store/tests/test_tech_graph.py` suite at `ddf6b68` ran 40 tests. The table uses their order in that file to trace the earlier assertions.
+
+| Tests | Current coverage |
+| --- | --- |
+| 1–2 | The [indexed package tests](../../batches/B72-release-package-inputs/test_indexed_projection.py) validate the selected records and reject altered evidence. Keep earlier issued packages with the predecessor. |
+| 3–15, 17–18, 21–22 | The discovery and binding tests linked above cover class and relationship roles, configured scope, case-sensitive builder identity and explicit design, layer, replacement and measure bindings. The named scope replaces the predecessor defaults for selection. Unresolved names remain evidence. |
+| 16, 23–25 | [Discovery tests](../../batches/B72-release-package-inputs/test_discover_databricks.py) keep timestamps at microsecond precision. The execution tests and Q46a compare confirmed write times. Malformed reviewed runtime times are refused. A missing time leaves the latest write undetermined for that asset. |
+| 19–20, 26–30 | The exporter tests cover Genie sources, explicit scope, original names, deterministic capture and declined or incomplete readings. Workspace configuration text and authored examples stay in the operator reports. Capture identity comes from input digests and observation times. |
+| 31–35 | The RDF and Neo4j row tests check shapes, exact file digests and reconstructable projected statements. The disposable Neo4j rehearsal checks the actual overlay marker and rejects a mismatched selection. |
+| 36–40 | The notebook tests exercise scoped Delta staging, digest checks, refusal of content drift and overlay-only operations. The indexed notebook binds the verifier to the selected checkout. The report comparison preserves the difference between a simulated Databricks observation and a target check. |

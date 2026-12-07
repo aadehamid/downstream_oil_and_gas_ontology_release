@@ -92,3 +92,27 @@ def test_validation_uses_the_selected_reference_scheme_memberships(selection):
     rewrite(path, graph)
     with pytest.raises(ValueError, match="does not conform"):
         checked(path, changed, commit, library)
+
+
+@pytest.mark.parametrize("action", ["load", "reset"])
+def test_refuses_a_fuseki_dataset_with_an_unselected_named_graph(selection, action):
+    from load_fuseki import operate_overlay_graphs, with_named_overlay
+
+    path, _, reference, commit, library = selection
+    overlay = checked(path, reference, commit, library)
+    actual = ox.Dataset(reference) if action == "load" else with_named_overlay(reference, overlay, library, label="technical")
+    actual.add(ox.Quad(ox.NamedNode("urn:unexpected:subject"), ox.NamedNode("urn:unexpected:predicate"),
+                       ox.Literal("local"), ox.NamedNode("urn:unexpected:graph")))
+
+    class Store:
+        def export(self):
+            return actual
+
+        def _request(self, *args, **kwargs):
+            pytest.fail("Wrote to a dataset holding an unselected graph")
+
+    result, report = operate_overlay_graphs(Store(), reference, overlay, "check", library, label="technical")
+    assert not result and report["published"] is False
+    assert report["graph_counts"]["urn:unexpected:graph"] == [0, 1]
+    with pytest.raises(ValueError, match="differs from the verified starting selection"):
+        operate_overlay_graphs(Store(), reference, overlay, action, library, label="technical")
