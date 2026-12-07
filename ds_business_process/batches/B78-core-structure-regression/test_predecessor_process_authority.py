@@ -117,6 +117,34 @@ def test_structure_report_matches_the_current_core_and_dispositions():
     assert actual == report["current_report"](), "Run core_structure_report.py after changing the working Core."
 
 
+def test_original_and_curated_snapshots_keep_every_earlier_iri_and_explain_report_counts():
+    report = runpy.run_path(str(BATCH / "core_structure_report.py"))
+    earlier, curated = [json.loads(predecessor(Path(path))) for path in report["IDENTITY_INPUTS"]]
+    historical = predecessor(Path(report["IDENTITY_REPORT"])).decode("utf-8")
+    compare = report["compare_identity_snapshots"]
+
+    before, after, assignments = compare(earlier, curated, historical)
+    assert tuple(before.values()) == (683, 669, 14, 1)
+    assert tuple(after.values()) == (707, 697, 10, 1)
+    assert assignments == 4
+
+    earlier_by_iri = {row["uri"]: row for row in earlier}
+    assert {row["skos_notation"] for row in curated
+            if row["uri"] in earlier_by_iri
+            and row["skos_notation"] != earlier_by_iri[row["uri"]]["skos_notation"]} == {
+        "RF 1", "RF 1.1", "RF 1.2", "MS 1",
+    }
+    first = earlier[0]["uri"]
+    with pytest.raises(ValueError, match="preserved in the curated snapshot"):
+        compare(earlier, [row for row in curated if row["uri"] != first], historical)
+    with pytest.raises(ValueError, match="identity snapshot shift"):
+        compare(earlier, [
+            dict(row, parent_slug="a-different-parent") if row["uri"] == first else row for row in curated
+        ], historical)
+    with pytest.raises(ValueError, match="historical report disagrees"):
+        compare(earlier, curated, historical.replace("Nodes processed: 683", "Nodes processed: 682"))
+
+
 @pytest.mark.parametrize(("lexical", "is_active"), [("true", False), ("1", False), ("0", True)])
 def test_core_hierarchy_and_report_use_the_boolean_deprecation_value(lexical, is_active):
     scheme = URIRef("https://w3id.org/ds-bp/ontology/modules/core")

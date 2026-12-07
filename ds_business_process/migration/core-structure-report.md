@@ -1,7 +1,6 @@
 # Core identity and taxonomy
 
 This report describes working Core and the dispositions of predecessor process identities.
-The predecessor's authoring reports record its workbook and identifier choices.
 The Core process map links each predecessor identity to its disposition.
 [Core process map](core-process-map.csv) · [Working Core](../ontology/core/core.ttl)
 
@@ -15,6 +14,20 @@ The Core process map links each predecessor identity to its disposition.
 | Deprecated | 0 |
 | Excluded | 182 |
 | Total | 707 |
+
+## Verified predecessor snapshots
+
+The earlier Step 2 snapshot retains 683 process IRIs in the curated predecessor map.
+The curated map adds 24 identities and assigns notations to 4 existing identities.
+Those assignments preserve the earlier process IRIs and hierarchy.
+The current migration map records one disposition for every curated identity.
+
+| Identity count | Earlier snapshot | Curated snapshot |
+|---|---:|---:|
+| Processes | 683 | 707 |
+| Processes with a notation | 669 | 697 |
+| Processes with a generated identifier | 14 | 10 |
+| Deprecated processes | 1 | 1 |
 
 Every process ID in the current tree comes from the Core notation.
 The exports use the IRI to connect a process across modules.
