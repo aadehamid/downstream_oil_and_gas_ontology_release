@@ -3801,7 +3801,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000712",
         "level": 1,
         "name": "Lubricants & Specialties",
-        "description": "Make base oils, and the finished lubricating oils, waxes, white oils, solvents and other specialty products made from refinery streams, and blend, package, sell and deliver them, so that customers receive products to their specification.",
+        "description": "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute lubricants and specialties made internally or sourced.",
         "children": [
           {
             "id": "DSBP-P-000820",

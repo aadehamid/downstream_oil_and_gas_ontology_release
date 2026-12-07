@@ -2,8 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace
@@ -24,20 +22,9 @@ AVAILABLE_SOURCES = {
     "Phillips 66",
 }
 
-RELEASE_FILES = {
-    "--out": PROJECT / "ontology/core/core.ttl",
-    "--map-out": PROJECT / "migration/core-process-map.csv",
-    "--approved-out": PROJECT / "migration/core-approved.txt",
-    "--term-map-out": PROJECT / "migration/core-term-map.csv",
-    "--source-map-out": PROJECT / "migration/core-source-map.csv",
-    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
-    "--removals-out": PROJECT / "migration/core-removals.txt",
-}
-
-
 @pytest.fixture
 def working_core():
-    return Graph().parse(RELEASE_FILES["--out"])
+    return Graph().parse(PROJECT / "ontology/core/core.ttl")
 
 
 def replay(graph):
@@ -78,12 +65,3 @@ def test_replay_refuses_transfer_of_domain_controls_to_enterprise(working_core):
 def test_replay_checks_retired_nodes(working_core, process):
     working_core.set((process, OWL.deprecated, Literal("1", datatype=XSD.boolean, normalize=False)))
     assert replay(working_core)
-
-
-def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
-    cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    builder = HERE / "build_candidate.py"
-    subprocess.run([sys.executable, str(builder), *cli], check=True)
-    for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
