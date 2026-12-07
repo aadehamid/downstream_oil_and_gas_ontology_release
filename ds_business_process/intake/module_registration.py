@@ -54,14 +54,16 @@ def register_module(raw, key, selected):
     return updated
 
 
-def register_questions(raw, key, query, selected, dependencies):
+def register_questions(raw, key, queries, selected, dependencies, *, fixture=None):
     cases = json.loads(raw)
     citation_scopes = [case["modules"] for case in cases.values() if CITATIONS in case["queries"]]
     if len(citation_scopes) != 1 or set(citation_scopes[0]) != selected:
         raise ValueError("The citation question must use the complete package selection.")
-    if key in cases or any(query in case["queries"] for case in cases.values()):
+    if key in cases or any(set(queries) & set(case["queries"]) for case in cases.values()):
         raise ValueError("The competency registry already has the proposed module or query.")
-    added_case = {"modules": sorted({key, *dependencies}), "queries": [query], "default_graph_shapes": [key]}
+    added_case = {"modules": sorted({key, *dependencies}), "queries": queries, "default_graph_shapes": [key]}
+    if fixture is not None:
+        added_case.update(fixture)
 
     def update_modules(match):
         prefix, modules, suffix = match.groups()
@@ -78,7 +80,7 @@ def register_questions(raw, key, query, selected, dependencies):
             case["modules"].append(key)
     cases[key] = added_case
     if json.loads(result) != cases:
-        raise ValueError("The competency registration would change a case outside the vocabulary scope.")
+        raise ValueError("The competency registration would change a case outside the approved module scope.")
     return result.encode("utf-8")
 
 
@@ -114,7 +116,7 @@ def verify_dependency_versions(requires, selected_rows):
         raise ValueError("The proposal's source dependency versions differ from the selected packages.")
 
 
-def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *, pattern, citation_terms):
+def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *, pattern, citation_terms, draft=None):
     proposal = document["proposal"]
     key = proposal["module"]
     selected_keys = set(selected["modules"])
@@ -122,13 +124,25 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     query = f"{key}-{pattern}"
     if (checkout / registration).exists():
         raise ValueError("The new module already has a source directory.")
-    with ZipFile(BytesIO(archive_bytes)) as archive:
-        files = {name: archive.read(name) for name in (f"{key}.ttl", f"{key}-shapes.ttl")}
-        changes = {
-            REGRESSION / f"queries/{query}.rq": archive.read(f"{pattern}.rq"),
-            REGRESSION / f"answers/{query}.csv": archive.read("expected.csv"),
-        }
-        requires = json.loads(archive.read("source-selection.json"))["requires"]
+    fixture = None
+    if draft is not None:
+        from ds_business_process.intake import draft_registration
+
+        runner = checkout / REGISTRY.with_name("replay_questions.py")
+        declarations = ast.parse(runner.read_bytes()).body
+        if not any(isinstance(node, ast.FunctionDef) and node.name == "check_draft_controls" for node in declarations):
+            raise ValueError("Build a new package selection from a source commit with specialist draft replay.")
+        files, changes, queries, fixture = draft_registration.registration_files(draft, proposal)
+        requires = proposal["requires"]
+    else:
+        with ZipFile(BytesIO(archive_bytes)) as archive:
+            files = {name: archive.read(name) for name in (f"{key}.ttl", f"{key}-shapes.ttl")}
+            changes = {
+                REGRESSION / f"queries/{query}.rq": archive.read(f"{pattern}.rq"),
+                REGRESSION / f"answers/{query}.csv": archive.read("expected.csv"),
+            }
+            requires = json.loads(archive.read("source-selection.json"))["requires"]
+        queries = [query]
     if any((checkout / path).exists() for path in changes):
         raise ValueError("The new query or answer file already exists.")
     changes.update({registration / name: data for name, data in files.items()})
@@ -153,15 +167,20 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     if findings:
         raise ValueError("New module evidence failed:\n" + "\n".join(findings))
     module = f"{DSBP}modules/{key}"
+    if draft is not None:
+        from rdflib.namespace import DCTERMS
+
+        citation_terms = set(map(str, graph.subjects(DCTERMS.source)))
     citations, answers = citation_answers(checkout, combined, citation_terms)
     changes[citations] = answers
     cases = REGRESSION / "cases.json"
-    changes[cases] = register_questions((checkout / cases).read_bytes(), key, query, selected_keys, dependency_closure(key, dependencies))
+    changes[cases] = register_questions((checkout / cases).read_bytes(), key, queries, selected_keys,
+                                        dependency_closure(key, dependencies), fixture=fixture)
     changes[REGISTRY] = register_module((checkout / REGISTRY).read_bytes(), key, selected_keys)
     manifest = {
         "module": key, "version": proposal["moduleVersion"], "released": False,
         "ontology_iri": module,
-        "requires": requires, "decisions": [decision], "questions": {query: f"regression/queries/{query}.rq"},
+        "requires": requires, "decisions": [decision], "questions": {name: f"regression/queries/{name}.rq" for name in queries},
         "files": {name: sha256(data).hexdigest() for name, data in files.items()},
     }
     changes[registration / "manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
@@ -177,13 +196,15 @@ def new_file_patch(path, content):
     )
 
 
-def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision):
+def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
     """Produce a reviewable registration patch for the exact package selection."""
     selection = document["selection"]
     bundle = Path(bundle).resolve()
     proposal = document["proposal"]
     module = f"{DSBP}modules/{proposal['module']}"
     kind = proposal["kind"]
+    if (kind == "new-drafted-module") != (draft is not None):
+        raise ValueError("Select the five approved draft files only for specialist module registration.")
     if kind == "new-vocabulary":
         from ds_business_process.intake import vocabulary_source
 
@@ -194,8 +215,11 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision):
 
         pattern, label = "reference-table", "Reference table"
         citation_terms = {f"{module}/item/{row['key']}" for row in proposal["items"]}
+    elif kind == "new-drafted-module" and draft is not None:
+        pattern, label = "specialist-draft", "Specialist draft"
+        citation_terms = None
     else:
-        raise ValueError("A module registration needs an approved vocabulary or reference table.")
+        raise ValueError("A module registration needs an approved vocabulary, reference table or specialist draft.")
     verifier = build_picklists.package_index()
     index_bytes = verifier.read_operator_file(index)
     if sha256(index_bytes).hexdigest() != selection["packageIndexSha256"]:
@@ -211,12 +235,14 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision):
                                                   proposal_digest=proposal_sha, approval_digest=approval_sha)
     if kind == "new-vocabulary":
         snapshot = vocabulary_source.source_archive(document, plan_bytes, approval_bytes, decision)
-    else:
+    elif kind == "new-reference-table":
         snapshot = reference_table_source.source_archive(bundle, index, document, plan_bytes, approval_bytes, decision)
+    else:
+        snapshot = None
     with TemporaryDirectory(prefix="module-registration-") as folder:
         checkout = source_patch.restore_commit(selection["commit"], Path(folder))
         changes = registration_changes(checkout, bundle, selected, document, snapshot, decision,
-                                       pattern=pattern, citation_terms=citation_terms)
+                                       pattern=pattern, citation_terms=citation_terms, draft=draft)
         scope = "rehearsal" if rehearsal else "reference"
         header = (f"{label} registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
                   f"Proposal SHA-256: {proposal_sha}\nApproval SHA-256: {approval_sha}\n\n").encode("ascii")

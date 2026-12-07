@@ -804,7 +804,7 @@ def test_registration_updates_complete_query_scopes_only():
   "local": {"modules": ["core"], "queries": ["local-question"]}
 }
 '''
-    updated = register_questions(raw, "example-vocabulary", "example-question", {"core", "party"}, {"party"})
+    updated = register_questions(raw, "example-vocabulary", ["example-question"], {"core", "party"}, {"party"})
     cases = json.loads(updated)
     assert cases["whole"]["modules"] == ["core", "party", "example-vocabulary"]
     assert cases["local"] == json.loads(raw)["local"]
@@ -820,7 +820,7 @@ def test_registration_refuses_citations_outside_the_complete_graph():
 
     cases = b'{"citations": {"modules": ["core"], "queries": ["q44-sources"]}}'
     with pytest.raises(ValueError, match="citation question must use the complete package selection"):
-        register_questions(cases, "new-vocabulary", "test-question", {"core", "party"}, {"core"})
+        register_questions(cases, "new-vocabulary", ["test-question"], {"core", "party"}, {"core"})
 
 
 def test_registration_preserves_citation_bytes_and_refuses_unrelated_changes(tmp_path, monkeypatch):
@@ -893,7 +893,7 @@ def test_registration_question_includes_transitive_dependencies_once():
     closure = dependency_closure("vocabulary", graph)
     assert closure == {"core", "party", "kpi"}
     cases = b'{"citations": {"modules": ["core", "party", "kpi"], "queries": ["q44-sources"]}}'
-    updated = register_questions(cases, "vocabulary", "test-question", {"core", "party", "kpi"}, closure)
+    updated = register_questions(cases, "vocabulary", ["test-question"], {"core", "party", "kpi"}, closure)
     assert json.loads(updated)["vocabulary"]["modules"] == ["core", "kpi", "party", "vocabulary"]
     graph["core"] = {"party", "vocabulary"}
     assert dependency_closure("vocabulary", graph) == closure
@@ -1234,9 +1234,20 @@ def test_module_draft_receipt_binds_exact_input_bytes_and_refuses_overwrite(tmp_
     assert record["files"] == {name: sha256(value).hexdigest() for name, value in contents.items()}
     assert set(record["checks"]) == {"model", "shapes", "competency", "examples", "summary", "owl-rl"}
     assert set(record["toolVersions"]) == {"rdflib", "pyshacl", "owlrl", "pyparsing"}
-    assert record["checker"]["check_answers.py"] == sha256(Path(check_module_draft.check_answers.__file__).read_bytes()).hexdigest()
-    assert {"check_module_draft.py", "draft_reasoning.py", "dsbp_checks.py", "build_index.py",
-            "package_selection.py"} <= record["checker"].keys()
+    checker_paths = {
+        "ds_business_process/intake/" + name for name in (
+            "approval.py", "build_picklists.py", "check_answers.py", "check_module_draft.py",
+            "draft_reasoning.py", "module_registration.py", "request_validation.py",
+        )
+    } | {
+        "ds_business_process/validation/dsbp_checks.py",
+        "ds_business_process/batches/B72-release-package-inputs/build_index.py",
+        "skills/ontology-to-lpg/scripts/package_selection.py",
+    }
+    assert record["checker"].keys() == checker_paths
+    assert record["checker"]["ds_business_process/intake/check_answers.py"] == sha256(
+        Path(check_module_draft.check_answers.__file__).read_bytes()
+    ).hexdigest()
     with pytest.raises(SystemExit) as conflict:
         check_module_draft.main([*args, "--out", str(report)])
     assert conflict.value.code == 2
@@ -1291,3 +1302,71 @@ def test_specialist_draft_approval_requires_all_three_module_roles():
     record["signatures"].pop("ontology-owner")
     with pytest.raises(ValueError, match="match the plan's sign-off roles"):
         approval.verify(json.dumps(record), proposal, **options)
+
+
+def test_specialist_proposal_and_registration_use_the_normal_approval_command(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    from ds_business_process.intake import check_module_draft, draft_proposal, module_registration, picklist_settings
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    data = {
+        "release": cat.release, "commit": "a" * 40, "packageIndexSha256": "b" * 64, "preview": True,
+        "versions": {"kpi": "1.0.0"}, "lists": {name: [] for name in cat.ontology_lists},
+    }
+    monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: data)
+    pack, source, draft = tmp_path / "pack", tmp_path / "bundle", tmp_path / "draft"
+    for path in (pack, source, draft):
+        path.mkdir()
+    for filename in ("catalogue.toml", "settings.toml"):
+        (pack / filename).write_bytes((render_pack.HERE / filename).read_bytes())
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(data), encoding="utf-8")
+    example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
+    form = json.loads(example.read_bytes())
+    form["kpi_name"] = "Sample Draft"
+    form["answers"] = {"N1": "Sample Draft", "N2": "A synthetic specialist draft.", "N3": "new-modelling",
+                       "N12": ["Training reference"], "N13": "Define a named entry."}
+    answer = tmp_path / "answer.json"
+    answer.write_text(json.dumps(form), encoding="utf-8")
+    report = {"module": "sample-draft", "commit": "a" * 40, "packageIndexSha256": "b" * 64, "requires": {"kpi": "1.0.0"},
+              "files": {name: "c" * 64 for name in check_module_draft.FILES}}
+    mechanical, review = tmp_path / "check.json", tmp_path / "review.json"
+    mechanical.write_bytes(check_module_draft.report_bytes(report))
+    monkeypatch.setattr(check_module_draft, "inspect_draft", lambda *args, **kwargs: report)
+    review.write_text(json.dumps({
+        "format": 1, "answerSha256": draft_proposal.answer_digest(form["answers"]),
+        "checkSha256": sha256(mechanical.read_bytes()).hexdigest(),
+        "drafter": {"name": "Synthetic drafter", "kind": "human", "family": ""},
+        "reviewer": {"name": "Synthetic reviewer", "kind": "human", "family": ""},
+        "reviewedOn": "2026-12-07", "recordedIn": "Training", "verdict": "PASS", "findings": [],
+    }), encoding="utf-8")
+    proposal, approval, output = tmp_path / "proposal.json", tmp_path / "approval.json", tmp_path / "change.patch"
+    args = ["check", str(answer), "--source", str(source), "--index", str(source / "index.json"), "--pack", str(pack),
+            "--draft-folder", str(draft), "--draft-check", str(mechanical), "--draft-review", str(review), "--preview"]
+    assert intake_main([*args, "--propose-module-draft", str(proposal)]) == 0
+    checked = json.loads(proposal.read_bytes())["proposal"]
+    assert checked["kind"] == "new-drafted-module" and checked["draftFiles"] == report["files"]
+    approval.write_text(json.dumps({
+        "format": 2, "scope": "rehearsal", "outcome": "approved", "decision": "TRAINING-1",
+        "proposalSha256": sha256(proposal.read_bytes()).hexdigest(),
+        "signatures": {role: {"name": "Test signer", "date": "2026-12-07", "words": "Approved for this test."}
+                       for role in checked["signOffStatements"]},
+    }), encoding="utf-8")
+
+    def patch(bundle, index, document, plan, responsible, decision, *, draft):
+        assert decision == "TRAINING-1" and draft == tmp_path / "draft"
+        assert document["proposal"] == checked and plan == proposal.read_bytes()
+        assert responsible == approval.read_bytes()
+        return b"synthetic patch\n"
+
+    monkeypatch.setattr(module_registration, "build_patch", patch)
+    verify = [*args, "--verify-module-draft", str(proposal), "--approval", str(approval)]
+    assert intake_main([*verify, "--stage-module-draft-registration", str(output)]) == 0
+    assert output.read_bytes() == b"synthetic patch\n"
+    changed = json.loads(approval.read_bytes())
+    changed["signatures"].pop("ontology-owner")
+    approval.write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(SystemExit) as denied:
+        intake_main([*verify, "--stage-module-draft-registration", str(tmp_path / "denied.patch")])
+    assert denied.value.code == 2
+    assert not (tmp_path / "denied.patch").exists()

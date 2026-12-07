@@ -10,7 +10,7 @@ import sys
 from pyshacl import validate
 from rdflib import Dataset, Graph, URIRef
 from rdflib.exceptions import ParserError
-from rdflib.namespace import RDFS, SKOS
+from rdflib.namespace import OWL, RDF, RDFS, SKOS
 from rdflib.plugins.parsers.notation3 import BadSyntax
 
 import build_index
@@ -54,6 +54,12 @@ def validate_query_coverage(cases, regression):
             raise ValueError(f"{name}: fixtures must be a list of project paths.")
         for fixture in case.get("fixtures", ()):
             project_fixture(fixture)
+        if "draft_negative_examples" in case:
+            if not case.get("local_fixture_namespace") or len(case.get("fixtures", ())) != 1 or len(
+                case.get("default_graph_shapes", ())
+            ) != 1 or case.get("named_modules"):
+                raise ValueError(f"{name}: a specialist draft case needs one local fixture and one module's shapes.")
+            project_fixture(case["draft_negative_examples"])
         declared_controls = case.get("empty_result_controls", {})
         if not isinstance(declared_controls, dict):
             raise ValueError(f"{name}: empty_result_controls must map queries to fixture paths.")
@@ -124,11 +130,38 @@ def checked_graph(case, modules, shapes):
     return graph
 
 
+def check_draft_controls(case, modules, shapes, queries):
+    """Recheck the approved negative examples against the registered package."""
+    sys.path.insert(0, str(PROJECT.parent))
+    from ds_business_process.intake import approval, check_module_draft
+
+    module, = case["default_graph_shapes"]
+    namespace = case["local_fixture_namespace"]
+    base = Graph()
+    for key in case["modules"]:
+        base += modules[key]
+    model = modules[module]
+    shape_graph = shapes[module]
+    properties = {prop for kind in (OWL.ObjectProperty, OWL.DatatypeProperty) for prop in model.subjects(RDF.type, kind)}
+    reachable = check_module_draft.validate_shape_scope(
+        shape_graph, build_index.MODULE_NAMESPACE + module + "/", set(model.subjects()), properties
+    )
+    fixture = read_turtle(project_fixture(case["fixtures"][0]))
+    controls = json.loads(project_fixture(case["draft_negative_examples"]).read_bytes(), object_pairs_hook=approval.unique_fields)
+    if not isinstance(controls, list):
+        raise ValueError("A specialist draft case needs a list of negative examples.")
+    check_module_draft.check_examples(base, fixture, shape_graph, controls, namespace, reachable)
+    for question in case["queries"]:
+        check_module_draft.local_query((queries / f"{question}.rq").read_text(encoding="utf-8"))
+
+
 def case_findings(case, modules, regression, *, shapes=None):
     queries = regression / "queries"
     answers = regression / "answers"
     control_answers = regression / "control-answers"
     graph = checked_graph(case, modules, shapes)
+    if "draft_negative_examples" in case:
+        check_draft_controls(case, modules, shapes, queries)
     findings = []
     controlled = set()
     for question, fixture in case.get("empty_result_controls", {}).items():
@@ -222,6 +255,8 @@ def run(release, index_path, *, preview=False, question=None, limit=20):
     if question is not None:
         for case in cases.values():
             if question in case["queries"]:
+                if "draft_negative_examples" in case:
+                    check_draft_controls(case, modules, shapes, REGRESSION / "queries")
                 show_question(checked_graph(case, modules, shapes),
                               REGRESSION / "queries" / f"{question}.rq", limit)
                 return

@@ -330,12 +330,13 @@ def inspect_draft(source, index_path, folder, module, requires, *, preview):
         data += build_picklists.read_graph(source, inputs[key])
         shapes += build_picklists.read_graph(source, selected["packageRecords"][key]["shapes"])
     result = review_draft(files, module, data, shapes)
+    root = Path(__file__).resolve().parents[2]
     checker_paths = [__file__, approval.__file__, build_picklists.__file__, check_answers.__file__,
                      draft_reasoning.__file__, dsbp_checks.__file__, module_registration.__file__,
                      request_validation.__file__, verifier.__file__, verifier.selector.__file__]
     return {
         "checks": ["model", "shapes", "competency", "examples", "summary", "owl-rl"],
-        "checker": {Path(path).name: sha256(Path(path).read_bytes()).hexdigest()
+        "checker": {Path(path).resolve().relative_to(root).as_posix(): sha256(Path(path).read_bytes()).hexdigest()
                     for path in checker_paths},
         "toolVersions": {name: version(name) for name in ("rdflib", "pyshacl", "owlrl", "pyparsing")},
         "format": 1, "module": module, "preview": bool(selected.get("preview")), "commit": selected["commit"],

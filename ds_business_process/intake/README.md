@@ -566,6 +566,26 @@ same inputs. Add `--approval "$approval"` to check the Data Owner,
 Architect and Ontology Owner signatures on the exact proposal. Use the
 verified proposal and review records in the project's new-module process.
 
+## Prepare a specialist module registration patch
+
+Run the verified specialist draft check with
+`--stage-module-draft-registration "$patch"` and the signed approval.
+Use a new patch file outside the checkout, package, intake pack and draft
+directory. If the checker changes, make a fresh report and have the
+reviewer record its new digest before verifying the proposal.
+
+The patch adds the approved model and shapes to the package source.
+It registers each approved question and its expected answers. It keeps
+the passing example and the examples that break shapes in the regression
+fixtures. The packaged question runner checks those examples against
+the registered module.
+
+Review and apply the patch in a clean checkout of the exact source
+commit named in the proposal. Then build the package and replay its
+competency questions. For reference requests, record the proposal and
+approval digests as described in the
+[vocabulary registration instructions](#prepare-a-vocabulary-registration-patch).
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

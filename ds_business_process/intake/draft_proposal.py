@@ -75,7 +75,7 @@ def build(source, index, cat, selection, intake, *, draft, report, review):
     actual = check_module_draft.inspect_draft(source, index, draft, proposal["module"], sorted(requires),
                                               preview=bool(selection.get("preview")))
     if check_module_draft.report_bytes(actual) != report_bytes:
-        raise ValueError("The specialist draft or package selection differs from the saved mechanical check.")
+        raise ValueError("The specialist draft, checker or package selection differs from the saved mechanical check.")
     if (actual["packageIndexSha256"] != selection["packageIndexSha256"] or actual["commit"] != selection["commit"]):
         raise ValueError("The mechanical check identifies a different package selection from the form.")
     return {

@@ -165,15 +165,16 @@ def record_file(args, destination, document, *, verify, description):
                 write_new_file(verifier, archive, vocabulary_source.source_archive(
                     document, content, approval_bytes, decision
                 ), "vocabulary source archive")
-            registration = args.stage_vocabulary_registration or args.stage_reference_table_registration
+            registration = (args.stage_vocabulary_registration or args.stage_reference_table_registration
+                            or args.stage_module_draft_registration)
             if registration is not None:
                 from ds_business_process.intake import module_registration
 
                 patch = registration
-                for root in (args.source, args.pack, HERE.parents[1]):
+                for root in roots:
                     verifier.protect_output_paths([patch], [*protected, destination, args.approval], root)
                 write_new_file(verifier, patch, module_registration.build_patch(
-                    args.source, args.index, document, content, approval_bytes, decision
+                    args.source, args.index, document, content, approval_bytes, decision, draft=args.draft_folder
                 ), "module registration patch")
             if args.stage_reference_table_source is not None:
                 from ds_business_process.intake import reference_table_source
@@ -319,6 +320,8 @@ def main(argv=None, *, prog=None):
                                    help="Prepare a Git patch for registering a verified vocabulary.")
     module_output.add_argument("--stage-reference-table-registration", type=Path,
                                help="Prepare a Git patch for registering a verified reference table.")
+    module_output.add_argument("--stage-module-draft-registration", type=Path,
+                               help="Prepare a Git patch for registering a reviewed specialist draft.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
@@ -351,6 +354,10 @@ def main(argv=None, *, prog=None):
             parser.error(f"{option} requires --verify-reference-table, --approval and --reference-table-evidence")
     draft_plan = args.propose_module_draft or args.verify_module_draft
     draft_inputs = (args.draft_folder, args.draft_check, args.draft_review)
+    if args.stage_module_draft_registration is not None and not (
+        args.verify_module_draft and args.approval and all(draft_inputs)
+    ):
+        parser.error("--stage-module-draft-registration requires a verified specialist draft and approval")
     if draft_plan is not None and not all(draft_inputs):
         parser.error("A specialist draft proposal requires --draft-folder, --draft-check and --draft-review")
     if draft_plan is None and any(draft_inputs):
@@ -435,6 +442,8 @@ def main(argv=None, *, prog=None):
                 print(f"Saved the reference-table source archive as {args.stage_reference_table_source.name}.")
             if args.stage_reference_table_registration is not None:
                 print(f"Saved the reference-table registration patch as {args.stage_reference_table_registration.name}.")
+            if args.stage_module_draft_registration is not None:
+                print(f"Saved the specialist module registration patch as {args.stage_module_draft_registration.name}.")
         elif verify:
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")
