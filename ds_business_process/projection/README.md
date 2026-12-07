@@ -380,6 +380,24 @@ The comparison can suggest a column name for review when a currently unmodeled c
 
 To check lineage freshness, add `maximum_lineage_age_seconds` to the expected JSON and pass `--as-of` followed by the timestamp of the comparison with its time zone, for example `2026-01-01T12:00:00Z`. The report measures the time since the latest observed incoming lineage event for each expected target. It records missing or inconsistent timestamps separately. Use the result as lineage evidence. Check the source's freshness guarantee separately. [Databricks lineage timestamps](https://docs.databricks.com/aws/en/admin/system-tables/lineage)
 
+### Record a review of the deployment findings
+
+Export the findings from the saved comparison JSON. The CSV keeps the original row ID, its contents and the hashes that identify both the row and its comparison. Keep the JSON beside the CSV.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py
+python3 ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py \
+  export --comparison "$comparison_report" > "$decision_csv"
+```
+
+Record `accept`, `reject` or `environment setting` in the decision column. Add the reviewer's name to each decision and use the note for their reasoning. Leave undecided rows in the CSV and save it in UTF-8.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py
+python3 ds_business_process/batches/B72-release-package-inputs/review_deployment_comparison.py \
+  record --comparison "$comparison_report" --decisions "$decision_csv" > "$review_record"
+```
+
+The reviewed record keeps both input hashes, the original findings and any required rows that still need a decision. Use `verify` with the same comparison and decision CSV and add `--review "$review_record"` to check the saved record against those inputs. An unobserved expected table, column or direct edge needs a decision. Rows with unavailable evidence remain visible for follow-up. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) before applying a correction.
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.
