@@ -46,7 +46,7 @@ def test_replica_stages_declared_dependencies_without_observed_lineage(overlay):
         assert (staged.value(relation, DCAT.hadRole), RDF.type, DCAT.Role) in staged
     assert all(not str(p).startswith(str(PROV)) for p in staged.predicates())
     assert set(overlay) == before
-    with pytest.raises(ValueError, match="identifier already exists"):
+    with pytest.raises(ValueError, match="already uses the proposed qualified name"):
         reference_item.proposal(Graph(), overlay + staged, str(LOCAL), replica(LOCAL.source))
 
 
@@ -120,3 +120,22 @@ def test_recover_system_keeps_naming_evidence_distinct(overlay):
     after.remove((LOCAL.source, DCTERMS.title, None))
     with pytest.raises(ValueError, match="outside the recovered deployment addition"):
         compare_reference_items.recover(reference, overlay, after, str(LOCAL))
+
+
+def test_reject_a_duplicate_under_another_iri_and_a_conflicting_source_system(overlay):
+    request = replica(LOCAL.source)
+    request["answers"]["R1"] = "risk.positions.open"
+    with pytest.raises(ValueError, match="already uses the proposed qualified name"):
+        reference_item.proposal(Graph(), overlay, str(LOCAL), request)
+    overlay.add((LOCAL.source, DS.standsFor, LOCAL.other_ledger))
+    with pytest.raises(ValueError, match="supplies records for a different system"):
+        reference_item.proposal(Graph(), overlay, str(LOCAL), replica(LOCAL.source))
+
+
+def test_staging_serialization_keeps_noncanonical_numeric_lexical_forms(tmp_path):
+    path = tmp_path / "deployment.ttl"
+    data = (b'<https://example.org/a> <https://example.org/p> '
+            b'"5"^^<http://www.w3.org/2001/XMLSchema#decimal> .')
+    original = build_picklists.parse_graph(data, path, path.name)
+    output = reference_item.serialized_candidate(original, path)
+    assert set(build_picklists.parse_graph(output, path, path.name)) == set(original)

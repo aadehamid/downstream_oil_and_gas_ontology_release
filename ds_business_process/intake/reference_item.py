@@ -58,6 +58,10 @@ def proposal(reference, deployment, namespace, intake):
     combined = reference + deployment
     edited = Graph()
     if kind == "system":
+        names = [name, *rules.values(answers, "R4")]
+        held_names = {label.casefold() for row in build_picklists.system_choices(combined) for label in row["names"]}
+        if held_names.intersection(label.casefold() for label in names):
+            raise ValueError("A deployment system already uses the proposed name or alias.")
         slug = request_validation.slug(name)
         if not slug:
             raise ValueError("The system needs a name with a stable short ID.")
@@ -79,9 +83,15 @@ def proposal(reference, deployment, namespace, intake):
     elif kind == "table":
         if not request_validation.FULL_NAME.fullmatch(name):
             raise ValueError("The replica needs a catalog.schema.table name.")
+        held = build_picklists.deployment_lists({"technical-graph": combined}, [])["platform-tables"]
+        if name.casefold() in {row["label"].casefold() for row in held}:
+            raise ValueError("A deployment table or view already uses the proposed qualified name.")
         subject = URIRef(namespace + "table/" + quote(name, safe=""))
-        system = require_type(deployment, one(answers, "R8"), DS.System)
+        system = require_type(combined, one(answers, "R8"), DS.System)
         source_table = require_type(deployment, one(answers, "R10"), DS.Table)
+        linked_systems = set(combined.objects(source_table, DS.standsFor))
+        if linked_systems and system not in linked_systems:
+            raise ValueError("The replica source table supplies records for a different system.")
         document = require_type(combined, one(answers, "R9"), DCTERMS.BibliographicResource)
         edited.add((subject, RDF.type, DS.Table))
         edited.add((subject, DCTERMS.title, Literal(name)))
@@ -93,6 +103,15 @@ def proposal(reference, deployment, namespace, intake):
     if (subject, None, None) in combined or (None, None, subject) in combined:
         raise ValueError(f"The deployment identifier already exists: {subject}.")
     return edited
+
+
+def serialized_candidate(candidate, output_path):
+    for format_name in ("turtle", "nt"):
+        output = candidate.serialize(format=format_name, encoding="utf-8")
+        rebuilt = build_picklists.parse_graph(output, output_path, output_path.name)
+        if isomorphic(candidate, rebuilt):
+            return output
+    raise ValueError("The staged deployment graph differs after serialization.")
 
 
 def stage(args, document):
@@ -111,13 +130,10 @@ def stage(args, document):
         reference += graph
     overlay = build_picklists.parse_graph(content, args.deployment.resolve(), args.deployment.name)
     candidate = overlay + proposal(reference, overlay, namespace, document["request"])
-    output = candidate.serialize(format="turtle", encoding="utf-8")
     with TemporaryDirectory(prefix="deployment-reference-item-") as scratch:
-        staged = Path(scratch) / "deployment.ttl"
+        staged = Path(scratch).resolve() / "deployment.ttl"
+        output = serialized_candidate(candidate, staged)
         staged.write_bytes(output)
-        rebuilt = build_picklists.parse_graph(output, staged, staged.name)
-        if not isomorphic(candidate, rebuilt):
-            raise ValueError("The staged deployment graph differs after serialization.")
         lists = build_picklists.source_lists(graphs)
         lists.update(build_picklists.deployment_lists(graphs, lists["sources"]))
         build_picklists.deployment_options(staged, args.source, selection, graphs, lists)

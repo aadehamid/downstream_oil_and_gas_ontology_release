@@ -253,6 +253,9 @@ Build an intake pack with the current deployment Turtle file. Fill out the
 reference item form and record the Data Owner and Architect sign-offs. For a
 replica, select the source system, the exact source table and the document
 that records the replica. The source table must already be in the deployment.
+If the graph already records a system for that table, the selection must agree.
+For a table without that record, check the system and table against the
+document before signing.
 
 Run the form check with the same package index, intake pack and deployment
 file. Add `--stage-reference-item "$updated" --item-namespace "$namespace"`.

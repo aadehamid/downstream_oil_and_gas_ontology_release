@@ -23,7 +23,7 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
 
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
-                  capture=False, plan=False):
+                  capture=False, plan=False, bind_deployment=False):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -57,7 +57,7 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         "settingsSha256": sha256(settings_content).hexdigest(),
         "pickListsSha256": sha256(picklists_content).hexdigest(),
     }
-    if deployment is not None:
+    if bind_deployment:
         selection["deploymentSha256"] = data["deploymentSha256"]
     document = {"format": 1, "selection": selection, "request": intake.as_dict()}
     if plan:
@@ -230,7 +230,8 @@ def main(argv=None, *, prog=None):
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
                                                                  args.stage_reference_item)),
-                                        plan=plan is not None)
+                                        plan=plan is not None,
+                                        bind_deployment=args.stage_reference_item is not None)
         description = "term change plan" if plan is not None else "checked request"
         verify = bool(args.verify_request or args.verify_term_change)
         result = (record_file(args, receipt, request, verify=verify, description=description)
