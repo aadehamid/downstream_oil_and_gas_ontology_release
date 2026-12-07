@@ -1,18 +1,19 @@
 """Export an advisory Neo4j Graph Specification from the verified RDF package selection."""
 
 import argparse
-from collections import namedtuple
+from collections import defaultdict, namedtuple
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 from jsonschema import Draft202012Validator, ValidationError
-from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import RDFS, SKOS
+from rdflib import BNode, Graph, Literal, URIRef
+from rdflib.namespace import RDFS, SH, SKOS
 
 import build_index
 import run_indexed_projection as indexed
@@ -53,7 +54,8 @@ def annotations(data, term):
     info = {"reference": str(term)}
     for predicate in (SKOS.definition, RDFS.comment):
         texts = sorted((o for o in data.objects(term, predicate) if isinstance(o, Literal) and str(o).strip()),
-                       key=lambda o: (o.language != "en", o.language is not None, o.language or "", str(o)))
+                       key=lambda o: ((o.language or "").casefold().split("-")[0] != "en",
+                                      o.language is not None, (o.language or "").casefold(), str(o)))
         if texts:
             info["description"] = " ".join(str(texts[0]).split())
             break
@@ -64,12 +66,16 @@ def annotations(data, term):
     return info
 
 
+def expanded(name, prefixes):
+    prefix, separator, local = name.partition("_")
+    if not separator or prefix not in prefixes or not local:
+        raise ValueError(f"No configured RDF prefix for {name!r}.")
+    return URIRef(prefixes[prefix] + local)
+
+
 def document(data, nodes, relations, omissions, prefixes, schema, index, provenance):
     def about(name):
-        prefix, separator, local = name.partition("_")
-        if not separator or prefix not in prefixes or not local:
-            raise ValueError(f"No configured RDF prefix for {name!r}.")
-        return annotations(data, URIRef(prefixes[prefix] + local))
+        return annotations(data, expanded(name, prefixes))
 
     iri_key = {"type": "STRING", "description": "The resource IRI recorded by n10s."}
     graph_key = {"type": "STRING", "description": "The package version IRI added by the projection tag step."}
@@ -157,6 +163,75 @@ def map_elements(bundle, receipt, profile, data, shapes):
     return typed_nodes, relations, omissions, prefixes
 
 
+def shape_name(node):
+    return "anonymous shape" if isinstance(node, BNode) else str(node)
+
+
+def active_mapping_shapes(shapes):
+    """Collect directly applicable SHACL restrictions alongside the staged class mapping."""
+    active = Graph() + shapes
+    for node, value in shapes.subject_objects(SH.deactivated):
+        if isinstance(value, Literal) and value.toPython() is True:
+            active.remove((node, None, None))
+            active.remove((None, SH.property, node))
+
+    endpoints = {}
+    omissions = set()
+    for predicate in (SH.targetSubjectsOf, SH.targetObjectsOf):
+        targets = defaultdict(set)
+        for node, path in active.subject_objects(predicate):
+            targets[path].update(active.objects(node, SH["class"]))
+        endpoints[predicate] = targets
+    for predicate in (SH.targetSubjectsOf, SH.targetObjectsOf, SH.targetNode, SH.target, SH.node,
+                      SH.sparql, SH.lessThanOrEquals):
+        for node in active.subjects(predicate, None):
+            omissions.add(f"{shape_name(node)}: sh:{predicate.split('#')[-1]} has no direct graph specification form")
+
+    prohibited = defaultdict(set)
+    positives = Graph() + active
+    for node, value in active.subject_objects(SH.maxCount):
+        if not isinstance(value, Literal) or value.toPython() != 0:
+            continue
+        path = active.value(node, SH.path)
+        for parent in active.subjects(SH.property, node):
+            for cls in active.objects(parent, SH.targetClass):
+                prohibited[path].add(cls)
+        positives.remove((None, SH.property, node))
+        omissions.add(f"{shape_name(node)}: sh:maxCount 0 prohibits {shape_name(path)}")
+    return positives, endpoints, prohibited, omissions
+
+
+def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
+    _, endpoints, prohibited, extra = shapes
+    ancestors = {}
+
+    def classes(label):
+        if label not in ancestors:
+            ancestors[label] = set(data.transitive_objects(expanded(label, prefixes), RDFS.subClassOf))
+        return ancestors[label]
+
+    def source_allowed(label, path):
+        return (endpoints[SH.targetSubjectsOf][path] <= classes(label)
+                and not (prohibited[path] & classes(label)))
+
+    for label, properties in nodes.items():
+        for key in tuple(properties):
+            path = expanded(key, prefixes)
+            if not source_allowed(label, path) or endpoints[SH.targetObjectsOf][path]:
+                del properties[key]
+                extra.add(f"{label}.{key}: omitted by an active SHACL constraint")
+    allowed_relationships = {}
+    for key, pairs in relations.items():
+        path = expanded(key, prefixes)
+        for source, target in pairs:
+            if source_allowed(source, path) and endpoints[SH.targetObjectsOf][path] <= classes(target):
+                allowed_relationships.setdefault(key, []).append((source, target))
+            else:
+                extra.add(f"{source}.{key} to {target}: omitted by an active SHACL constraint")
+    cleaned = [re.sub(r"\(cb[0-9a-f]+\)", "(anonymous shape)", item) for item in omissions]
+    return nodes, allowed_relationships, [*cleaned, *sorted(extra)]
+
+
 def design(bundle, selection, *, preview=False, require_committed_exporter=False):
     index = build_index.verify_index_bytes(bundle, selection, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES or index.get("preview", False) != preview:
@@ -177,8 +252,9 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
             raise ValueError("The Neo4j exporter or its projection helpers differ from the package source commit.")
 
     data = verified_graph(bundle, index)
-    shapes = verified_graph(bundle, index, shapes=True)
-    nodes, relations, omissions, prefixes = map_elements(bundle, receipt, profile, data, shapes)
+    shape_scope = active_mapping_shapes(verified_graph(bundle, index, shapes=True))
+    nodes, relations, omissions, prefixes = map_elements(bundle, receipt, profile, data, shape_scope[0])
+    nodes, relations, omissions = checked_elements(data, shape_scope, nodes, relations, omissions, prefixes)
     provenance = {
         "sourceCommit": index["commit"], "sourceIndexSha256": sha256(selection).hexdigest(),
         "skillReceiptSha256": sha256(receipt).hexdigest(), "schemaSha256": sha256(schema).hexdigest(),

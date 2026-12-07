@@ -38,7 +38,9 @@ uv run --no-project --with rdflib==7.6.0 --with jsonschema==4.26.0 python -B \
     --release-tree "$bundle" --index "$index" --out "$spec_file" --preview
 ```
 
-The export uses the shipped projection skill's shape mapping. It records node labels, typed properties, relationship endpoints and any RDF identifiers and annotations the mapping can carry. A relationship type can have several endpoint pairs. The JSON also records omissions, the source commit and the digests of its index, skill receipt, effective profile, exporter and schema. Use this document to inspect the design. Use the disposable database rehearsal to verify what a load actually creates. [Neo4j model and schema](https://neo4j.com/docs/ontology-graph-spec/format/reference/model/)
+The export runs the shipped projection skill's class mapping in a separate Python process. It records node labels, typed properties, relationship endpoints and any RDF identifiers and annotations the mapping can carry. A relationship type can have several endpoint pairs. The export omits inactive shapes and checks class-based prohibitions and direct class restrictions on a predicate's subjects and objects. It records targets and constraints that have no direct form in the JSON. Use packaged SHACL for validation and the disposable database rehearsal to see what a load creates. [SHACL targets and constraints](https://www.w3.org/TR/shacl/) · [Neo4j model and schema](https://neo4j.com/docs/ontology-graph-spec/format/reference/model/)
+
+The JSON records the source commit and the digests of the index, skill receipt, effective profile, exporter, helper files and schema. The mapper omits `xsd:dateTime` when it cannot choose one Neo4j temporal type. RDF dates and times can carry an explicit timezone or omit it. [XML Schema dateTime](https://www.w3.org/TR/xmlschema11-2/#dateTime) · [Neo4j temporal values](https://neo4j.com/docs/cypher-manual/current/values-and-types/temporal/)
 
 Repeat the command with `--verify` to compare the existing file with a fresh export. Exit status 1 means the files differ. Use the checkout and package selection that produced the file.
 

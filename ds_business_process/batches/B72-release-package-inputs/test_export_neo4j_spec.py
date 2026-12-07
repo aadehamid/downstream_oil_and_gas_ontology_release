@@ -55,6 +55,41 @@ def test_mapper_refuses_missing_receipt_files_and_bundle_scratch(mapper_inputs, 
         exporter.map_elements(bundle, receipt, profile, Graph(), Graph())
 
 
+def test_mapping_honors_active_class_and_endpoint_restrictions(mapper_inputs):
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:ExportedShape sh:targetClass ex:Allowed, ex:Subclass, ex:Unrelated ;
+            sh:property [ sh:path ex:link ; sh:class ex:Target ],
+                        [ sh:path ex:label ; sh:datatype xsd:string ],
+                        [ sh:path ex:blocked ; sh:datatype xsd:string ],
+                        [ sh:path ex:inactive ; sh:datatype xsd:string ; sh:deactivated true ] .
+        ex:Restrictions sh:targetClass ex:Allowed ;
+            sh:property [ sh:path ex:blocked ; sh:maxCount 0 ] .
+        ex:Endpoints sh:targetSubjectsOf ex:link ; sh:class ex:Allowed .
+        ex:Receivers sh:targetObjectsOf ex:link ; sh:class ex:Target .
+        ex:InactiveShape sh:targetClass ex:Excluded ; sh:deactivated true ;
+            sh:property [ sh:path ex:inactive ; sh:datatype xsd:string ] .
+        ex:ByIdentity sh:targetNode ex:Example ; sh:node ex:ExportedShape .
+    """, format="turtle")
+    data = Graph().parse(data="""
+        <urn:example:Subclass> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <urn:example:Allowed> .
+    """, format="turtle")
+    scope = exporter.active_mapping_shapes(shapes)
+    nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
+    nodes, relationships, omissions = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+
+    assert set(relationships["ex_link"]) == {("ex_Allowed", "ex_Target"), ("ex_Subclass", "ex_Target")}
+    assert "ex_Excluded" not in nodes
+    assert all("ex_inactive" not in properties for properties in nodes.values())
+    assert set(nodes["ex_Allowed"]) == set(nodes["ex_Subclass"]) == {"ex_label"}
+    assert set(nodes["ex_Unrelated"]) == {"ex_label", "ex_blocked"}
+    assert any("urn:example:ByIdentity: sh:targetNode" in item for item in omissions)
+    assert any("ex_Unrelated.ex_link to ex_Target: omitted" in item for item in omissions)
+    assert any("sh:maxCount 0 prohibits urn:example:blocked" in item for item in omissions)
+
+
 def test_spec_keeps_properties_and_all_relationship_pairs():
     data = Graph().parse(data="""
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
