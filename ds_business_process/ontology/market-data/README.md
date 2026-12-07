@@ -49,7 +49,7 @@ The Q67 replay shows the EIA spot location, CME's contract delivery terms, ICE's
 | [Market Data graph](market-data.ttl) | Defines benchmarks, price bases, prices, recipes and assessment metadata. |
 | [Market Data shapes](market-data-shapes.ttl) | Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it. |
 | [Manifest](manifest.json) | Records working dependencies and file hashes. |
-| [Market Data evidence rows](../../batches/B33-market-data-module/sources.csv) · [Combined source register](../../registers/sources.csv) | The batch lists recovered Market Data sources and new evidence for issued versions. The combined register includes records owned by Core, KPI and Party that Market Data cites. |
+| [Combined source register](../../registers/sources.csv) | Lists the citations used by Market Data and identifies the batch or module that registered each source. |
 | [Regression fixtures and tests](../../batches/B33-market-data-module/) | Exercise valid and invalid observations, correction links and publication cutoffs. |
 
 Use the [file-only preview rehearsal](../../batches/B72-release-package-inputs/README.md) from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.
