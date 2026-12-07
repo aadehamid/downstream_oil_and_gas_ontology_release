@@ -1,4 +1,4 @@
-"""Replay the approved risk scopes and verify their evidence and Core build."""
+"""Replay the approved risk scopes and verify their evidence and preconditions."""
 
 from pathlib import Path
 import runpy
@@ -21,6 +21,7 @@ STANDARD = URIRef("https://www.iso.org/standard/65694.html")
 PREVIEW = URIRef("https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf")
 
 CORE = PROJECT / "ontology/core/core.ttl"
+BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
 @pytest.fixture
@@ -51,6 +52,21 @@ def check_sources(core):
 def test_reviewed_risk_boundaries_and_evidence(core):
     assert replay(core) == []
     check_sources(core)
+
+
+@pytest.mark.parametrize("failure", ["revised definition", "extra scope", "unapproved assessment"])
+def test_builder_rejects_a_stale_predecessor_without_writing(failure):
+    graph, _, approved, *_ = BUILDER["PRECEDING"]["build"]()
+    if failure == "revised definition":
+        graph.set((PARENT, SKOS.definition, Literal("Unexpected definition.", lang="en")))
+    elif failure == "extra scope":
+        graph.add((GOVERNANCE, SKOS.scopeNote, Literal("Unexpected scope.", lang="en")))
+    else:
+        approved = approved - {"DSBP-P-000898"}
+    original = set(graph)
+    with pytest.raises(ValueError, match="approved predecessor risk text differs"):
+        BUILDER["apply"](graph, approved)
+    assert set(graph) == original
 
 
 @pytest.mark.parametrize(("process", "field"), [

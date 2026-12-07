@@ -1,6 +1,7 @@
 """Apply the approved enterprise and site risk responsibility boundaries."""
 
 import argparse
+import csv
 from pathlib import Path
 import runpy
 
@@ -53,7 +54,7 @@ ASSESSMENT_SCOPE = (
 )
 
 
-def apply(graph):
+def apply(graph, approved):
     if set(graph.subjects(SKOS.broader, PARENT)) != {SITE, GOVERNANCE, ASSESSMENT}:
         raise ValueError("Expected the three reviewed Enterprise Risk Management children.")
     if (STANDARD, RDF.type, DCTERMS.BibliographicResource) not in graph:
@@ -64,10 +65,31 @@ def apply(graph):
     if not isinstance(provenance, Literal) or not str(provenance).endswith(STALE_PROVENANCE):
         raise ValueError("Expected the original site risk provenance note.")
 
-    graph.set((PARENT, SKOS.definition, Literal(PARENT_DEFINITION, lang="en")))
-    graph.set((PARENT, SKOS.scopeNote, Literal(PARENT_SCOPE, lang="en")))
-    graph.set((GOVERNANCE, SKOS.scopeNote, Literal(GOVERNANCE_SCOPE, lang="en")))
-    graph.set((ASSESSMENT, SKOS.scopeNote, Literal(ASSESSMENT_SCOPE, lang="en")))
+    updates = {
+        ("DSBP-P-000711", "definition"): PARENT_DEFINITION,
+        ("DSBP-P-000711", "scopeNote"): PARENT_SCOPE,
+        ("DSBP-P-000897", "scopeNote"): GOVERNANCE_SCOPE,
+        ("DSBP-P-000898", "scopeNote"): ASSESSMENT_SCOPE,
+    }
+    with (HERE / "prior-text.csv").open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != ["notation", "field", "text"]:
+            raise ValueError("Unexpected prior risk scope columns.")
+        rows = list(reader)
+    expected = {(row["notation"], row["field"]): row["text"] for row in rows}
+    if len(expected) != len(rows) or expected.keys() != updates.keys():
+        raise ValueError("The prior risk scope roster differs.")
+    scheme = SHARED["AUTHORITY"]["core_scheme"](graph)
+    changes = []
+    for (notation, field), revised in updates.items():
+        node, predicate = PROCESS[notation], SKOS[field]
+        SHARED["AUTHORITY"]["process_identity"](graph, node, scheme)
+        if (notation not in approved or SHARED["AUTHORITY"]["deprecated"](graph, node)
+                or set(graph.objects(node, predicate)) != {Literal(expected[notation, field], lang="en")}):
+            raise ValueError(f"The approved predecessor risk text differs for {notation} {field}.")
+        changes.append((node, predicate, Literal(revised, lang="en")))
+    for change in changes:
+        graph.set(change)
     graph.remove((SITE, SKOS.scopeNote, PREVIOUS_SITE_SCOPE))
     graph.add((SITE, SKOS.scopeNote, Literal(f"{PREVIOUS_SITE_SCOPE} {SITE_SCOPE_ADDITION}", lang="en")))
     graph.set((SITE, DCTERMS.provenance, Literal(
@@ -81,7 +103,7 @@ def apply(graph):
 
 def build():
     graph, *release_data = PRECEDING["build"]()
-    apply(graph)
+    apply(graph, release_data[1])
     return (graph, *release_data)
 
 

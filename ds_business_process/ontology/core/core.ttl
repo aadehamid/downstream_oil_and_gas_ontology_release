@@ -1213,7 +1213,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000146> a skos:Concept ;
-    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The taxonomy holds no enterprise risk capability; this row must not be read as one."@en ;
+    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The taxonomy holds no enterprise risk capability; this row must not be read as one. 2026-12-07: The Refining placement and absence of an enterprise risk capability describe 1.2. In the current Core, this process sits directly under Enterprise Risk Management, per DSBP-DEC-0027 and DSBP-DEC-0053. DSBP-DEC-0267 added enterprise governance and assessment. DSBP-DEC-0270 and DSBP-DEC-0273 distinguish those responsibilities from site coordination."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17462> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
         <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -1221,8 +1221,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.iso.org/standard/65694.html> ;
     skos:altLabel "Manage Site Specific Business Risk"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:changeNote "2026-12-07: The older provenance describes the 1.2 process tree. DSBP-DEC-0267 added enterprise risk governance and assessment. DSBP-DEC-0270 clarified their responsibilities."@en,
-        "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+    skos:changeNote "DSBP-DEC-0270 clarifies risk responsibilities."@en,
         "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
         "Revised by batch B12 under DSBP-DEC-0083."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
@@ -17415,6 +17414,7 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.iso.org/standard/65694.html> a dcterms:BibliographicResource ;
+    dcterms:description "The publisher's catalogue identifies ISO 31000:2018, edition 2, and how to obtain it. The catalogue page gives bibliographic details. The separately reviewed edition supplies the clause text."@en ;
     dcterms:hasVersion "edition 2"@en ;
     dcterms:issued "2018-02"^^xsd:gYearMonth ;
     dcterms:publisher "International Organization for Standardization"@en ;
