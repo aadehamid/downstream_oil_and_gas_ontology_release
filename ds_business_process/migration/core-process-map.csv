@@ -346,8 +346,8 @@ https://w3id.org/mpc/ontology/process/CM-1-2-4-3-5,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-6,https://w3id.org/ds-bp/ontology/process/DSBP-P-000345,retained,notation CM 1.2.4.3.6
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-7,https://w3id.org/ds-bp/ontology/process/DSBP-P-000346,retained,notation CM 1.2.4.3.7
 https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8,https://w3id.org/ds-bp/ontology/process/DSBP-P-000347,retained,notation CM 1.2.4.3.8
-https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000348,retained,notation CM 1.2.4.3.8.1
-https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000349,retained,notation CM 1.2.4.3.8.2
+https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000348,retained,notation CM 1.2.4.3.8.1; clarified the credit program lifecycle and evidence (DSBP-DEC-0232)
+https://w3id.org/mpc/ontology/process/CM-1-2-4-3-8-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000349,retained,notation CM 1.2.4.3.8.2; clarified the credit program lifecycle and evidence (DSBP-DEC-0232)
 https://w3id.org/mpc/ontology/process/CM-1-2-4-4,https://w3id.org/ds-bp/ontology/process/DSBP-P-000350,retained,notation CM 1.2.4.4
 https://w3id.org/mpc/ontology/process/CM-1-2-4-4-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000351,retained,notation CM 1.2.4.4.1
 https://w3id.org/mpc/ontology/process/CM-1-2-4-4-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000352,modified,"notation CM 1.2.4.4.2; absorbs DSBP-P-000353, DSBP-P-000354 by batch B39 under DSBP-DEC-0114, trim T8"

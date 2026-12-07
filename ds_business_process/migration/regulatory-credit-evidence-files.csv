@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/reference/industry-view/regulatory-credit-evidence.md,migrate-generalized,generalized,ds_business_process/batches/B108-regulatory-credit-evidence/README.md,"Preserve the regulator evidence for RINs, LCFS and the 45Z tax lifecycle. Verify the transfer election left open by the predecessor.",DSBP-DEC-0232; GOAL.md done line 5,,,,

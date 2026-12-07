@@ -1,0 +1,17 @@
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000348> <http://www.w3.org/2004/02/skos/core#changeNote> "Clarified separate compliance and tax-credit lifecycles under DSBP-DEC-0232."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000348> <http://www.w3.org/2004/02/skos/core#definition> "Manage compliance credits under the applicable fuel program. Determine the obligation, generate credits for eligible fuels or activities, buy, sell or transfer them as permitted, and apply them according to the program to show compliance."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000348> <http://www.w3.org/2004/02/skos/core#scopeNote> "Under the U.S. Renewable Fuel Standard, participants may trade Renewable Identification Numbers (RINs) assigned to a fuel batch or separated from it. Obligated parties retire RINs to meet their Renewable Volume Obligation. RIN actualization (DSBP-P-000303) and RIN reporting (DSBP-P-000345) support that lifecycle. Under California's Low Carbon Fuel Standard, carbon intensity below the applicable benchmark can generate credits and carbon intensity above it can generate deficits. Deficit generators apply earned or acquired LCFS credits against deficits. Use the instrument, obligation, reporting and compliance rules of each program."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> <http://purl.org/dc/terms/source> <https://www.ecfr.gov/current/title-26/section-1.6418-1> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> <http://purl.org/dc/terms/source> <https://www.irs.gov/instructions/i7218> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> <http://www.w3.org/2004/02/skos/core#changeNote> "Clarified separate compliance and tax-credit lifecycles under DSBP-DEC-0232."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> <http://www.w3.org/2004/02/skos/core#scopeNote> "For the U.S. Section 45Z credit, eligible taxpayers may elect under Section 6418 to transfer all or part of the eligible credit to an unrelated taxpayer for cash. The election requires separate pre-filing registration and tax-return documentation. A transfer election remains part of federal tax administration."@en .
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> <http://purl.org/dc/terms/hasVersion> "Current text as read on the access date"@en .
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> <http://purl.org/dc/terms/publisher> "Office of the Federal Register, National Archives (eCFR)"@en .
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> <http://purl.org/dc/terms/title> "26 CFR 1.6418-1, Transfer of eligible credits"@en .
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.irs.gov/instructions/i7218> <http://purl.org/dc/terms/hasVersion> "December 2025 revision"@en .
+<https://www.irs.gov/instructions/i7218> <http://purl.org/dc/terms/publisher> "Internal Revenue Service"@en .
+<https://www.irs.gov/instructions/i7218> <http://purl.org/dc/terms/title> "Instructions for Form 7218"@en .
+<https://www.irs.gov/instructions/i7218> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://www.irs.gov/instructions/i7218> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .

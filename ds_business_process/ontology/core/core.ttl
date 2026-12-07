@@ -4038,29 +4038,34 @@ Out of scope: Regulatory notification and proceedings (Legal & Corporate Communi
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program>,
         <https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+    skos:changeNote "Clarified separate compliance and tax-credit lifecycles under DSBP-DEC-0232."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Run the lifecycle of the compliance credits of each fuel program, such as RINs under the United States' Renewable Fuel Standard or credits under a low carbon fuel standard: determine the compliance obligation, generate credits with qualifying fuel, buy, sell and transfer them, and retire them to show compliance."@en ;
+    skos:definition "Manage compliance credits under the applicable fuel program. Determine the obligation, generate credits for eligible fuels or activities, buy, sell or transfer them as permitted, and apply them according to the program to show compliance."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000348" ;
     skos:prefLabel "Manage Environmental Compliance Credits"@en ;
-    skos:scopeNote "RINs are generated with renewable fuel, traded assigned or separated, and retired by obligated parties for compliance (U.S. EPA, \"Renewable Identification Numbers (RINs) under the Renewable Fuel Standard Program\"). LCFS fuels below the carbon-intensity benchmark generate credits and fuels above it generate deficits, which a deficit generator meets with credits it earns or acquires (California Air Resources Board, \"Low Carbon Fuel Standard\", About page). RIN actualization (DSBP-P-000303) and RIN reporting (DSBP-P-000345) are steps of this lifecycle."@en ;
+    skos:scopeNote "Under the U.S. Renewable Fuel Standard, participants may trade Renewable Identification Numbers (RINs) assigned to a fuel batch or separated from it. Obligated parties retire RINs to meet their Renewable Volume Obligation. RIN actualization (DSBP-P-000303) and RIN reporting (DSBP-P-000345) support that lifecycle. Under California's Low Carbon Fuel Standard, carbon intensity below the applicable benchmark can generate credits and carbon intensity above it can generate deficits. Deficit generators apply earned or acquired LCFS credits against deficits. Use the instrument, obligation, reporting and compliance rules of each program."@en ;
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000349> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (environmental credits); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
-    dcterms:source <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
+    dcterms:source <https://www.ecfr.gov/current/title-26/section-1.6418-1>,
+        <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
         <https://www.irs.gov/forms-pubs/about-form-7218>,
+        <https://www.irs.gov/instructions/i7218>,
         <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000347> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+    skos:changeNote "Clarified separate compliance and tax-credit lifecycles under DSBP-DEC-0232."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Scope note extended by batch B49 under DSBP-DEC-0129."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Run the lifecycle of a clean-fuel production tax credit, such as the United States' Section 45Z credit: be registered as a producer when the fuel is produced, determine the credit for the qualifying fuel produced and sold from the fuel's emissions factor, and claim it with the income tax return."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000349" ;
     skos:prefLabel "Manage Clean-Fuel Production Tax Credits"@en ;
-    skos:scopeNote "Registering as a producer of clean fuel belongs to Certify Renewable Fuel Pathways and Carbon Intensity, under Renewable Fuels; this process relies on that registration when it determines and claims the credit."@en,
+    skos:scopeNote "For the U.S. Section 45Z credit, eligible taxpayers may elect under Section 6418 to transfer all or part of the eligible credit to an unrelated taxpayer for cash. The election requires separate pre-filing registration and tax-return documentation. A transfer election remains part of federal tax administration."@en,
+        "Registering as a producer of clean fuel belongs to Certify Renewable Fuel Pathways and Carbon Intensity, under Renewable Fuels; this process relies on that registration when it determines and claims the credit."@en,
         "The credit is not retired against an obligation (Internal Revenue Service, \"Clean Fuel Production Credit\")."@en ;
     dsbp:taxonomyLevel 5 .
 
@@ -13837,6 +13842,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "17 CFR 229.103, (Item 103) Legal proceedings"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.ecfr.gov/current/title-26/section-1.6418-1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Current text as read on the access date"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives (eCFR)"@en ;
+    dcterms:title "26 CFR 1.6418-1, Transfer of eligible credits"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.ecfr.gov/current/title-29/section-1904.0> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 1904.0 as last amended 2017-05-03, per eCFR's versions of title 29"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -14138,6 +14149,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Circle K"@en ;
     dcterms:title "Why Circle K"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
+
+<https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "December 2025 revision"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Instructions for Form 7218"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z> a dcterms:BibliographicResource ;
     dcterms:hasVersion "fact sheet FS-2024-25"@en ;

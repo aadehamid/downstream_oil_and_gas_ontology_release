@@ -2112,6 +2112,7 @@ https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b3
 https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15
 https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1
 https://www.ecfr.gov/current/title-17/section-229.103
+https://www.ecfr.gov/current/title-26/section-1.6418-1
 https://www.ecfr.gov/current/title-29/section-1904.0
 https://www.ecfr.gov/current/title-29/section-1904.4
 https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119
@@ -2208,6 +2209,7 @@ https://www.irs.gov/credits-deductions/clean-fuel-production-credit
 https://www.irs.gov/forms-pubs/about-form-1120
 https://www.irs.gov/forms-pubs/about-form-720
 https://www.irs.gov/forms-pubs/about-form-7218
+https://www.irs.gov/instructions/i7218
 https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-registration-for-the-clean-fuel-production-credit-under-ss-45z
 https://www.irs.gov/pub/irs-pdf/f637.pdf
 https://www.irs.gov/publications/p510
