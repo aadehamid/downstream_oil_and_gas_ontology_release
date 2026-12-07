@@ -1,11 +1,12 @@
 """Verify the exact innovation evidence links and preserve the process tree."""
 
-import csv
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
 import sys
 
+import pytest
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
@@ -20,7 +21,7 @@ PETROBRAS = URIRef(
     "https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/"
     "50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true"
 )
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -31,8 +32,13 @@ RELEASE_FILES = {
 }
 
 
-def test_citations_match_the_decided_claim_boundaries():
-    graph = Graph().parse(RELEASE_FILES["--out"])
+@pytest.fixture(scope="module")
+def snapshot():
+    return runpy.run_path(str(HERE / "build_candidate.py"))["build"]()
+
+
+def test_citations_match_the_decided_claim_boundaries(snapshot):
+    graph = snapshot[0]
     assert set(graph.subjects(DCTERMS.source, ARAMCO)) == {NEEDS}
     assert set(graph.subjects(DCTERMS.references, PETROBRAS)) == {NEEDS, PLANS}
     assert not list(graph.subjects(DCTERMS.source, PETROBRAS))
@@ -41,16 +47,15 @@ def test_citations_match_the_decided_claim_boundaries():
     assert "refinery decarbonization" in str(graph.value(PLANS, SKOS.editorialNote, any=False))
 
 
-def test_graph_and_trace_change_only_for_the_approved_evidence():
+def test_graph_and_trace_change_only_for_the_approved_evidence(snapshot):
     previous = HERE.parent / "B100-supplier-site-safety" / "build_candidate.py"
     before, before_rows, *_ = runpy.run_path(str(previous))["build"]()
-    graph = Graph().parse(RELEASE_FILES["--out"])
+    graph = snapshot[0]
     assert set(graph - before) == set(Graph().parse(HERE / "add.ttl"))
     assert set(before - graph) == set(Graph().parse(HERE / "remove.ttl"))
     assert set(before.predicate_objects(SENSING)) == set(graph.predicate_objects(SENSING))
     assert set((graph - before).subjects()) == {NEEDS, PLANS, ARAMCO, PETROBRAS}
-    with RELEASE_FILES["--map-out"].open(newline="", encoding="utf-8") as stream:
-        after_rows = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    after_rows = {row["baseline_iri"]: row for row in snapshot[1]}
     assert len(after_rows) == len(before_rows) == 707
     for row in before_rows:
         after = after_rows[row["baseline_iri"]]
@@ -62,9 +67,18 @@ def test_graph_and_trace_change_only_for_the_approved_evidence():
             assert after == row
 
 
-def test_current_outputs_reproduce(tmp_path):
-    paths = {flag: tmp_path / original.name for flag, original in RELEASE_FILES.items()}
+def test_b101_reproduces_the_recorded_snapshot(tmp_path):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     args = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    # B101 outputs recorded at 20cb008.
+    expected = {
+        "core.ttl": "acabd4c032476c024e6a89f4f6ea452ee9eee0d6be4fe1d65c2f840eca73865a",
+        "core-process-map.csv": "4a9a6f2b0a8e5bb82184b6cf34d54aac3df0fdfd2cc6bc1d76ce28c1e6a49c2f",
+        "core-approved.txt": "a33b313ad852c8c6131350c3a32b4877b2dd5f6a691d1187bf43c168637e3c25",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
