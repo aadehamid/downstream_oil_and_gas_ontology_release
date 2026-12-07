@@ -520,6 +520,11 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                             scanned[key] = text_scan(target, actual, verified_value_stream=True)
                         elif alias == target and target in VIEWER_MIGRATIONS and target.endswith(".html"):
                             scanned[key] = text_scan(target, actual, verified_viewer=True)
+                        elif alias == target and target.startswith("skills/") and target.endswith(".rml.ttl"):
+                            parent = PurePosixPath(target).parent
+                            sources = {PurePosixPath(verified).name for verified in (release_targets or {}).values()
+                                       if PurePosixPath(verified).parent == parent}
+                            scanned[key] = text_scan(target, actual, packaged_rml_sources=sources)
                         else:
                             scanned[key] = text_scan(target, actual)
                     except ValueError as error:

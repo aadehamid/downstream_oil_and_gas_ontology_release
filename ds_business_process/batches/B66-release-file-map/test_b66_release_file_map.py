@@ -149,6 +149,33 @@ def test_credential_finding_does_not_skip_rdf_validation():
     }
 
 
+def test_rml_source_must_be_a_verified_sibling_file(tmp_path):
+    release = tmp_path / "bundle"
+    mapping = "skills/ontology/templates/example.rml.ttl"
+    source = "skills/ontology/templates/example.csv"
+    path = release / mapping
+    path.parent.mkdir(parents=True)
+    (release / source).write_text("id,term\n1,Pump\n", encoding="utf-8")
+    declaration = '<urn:map> <http://semweb.mmlab.be/ns/rml#source> "example.csv" .\n'
+    path.write_text(declaration, encoding="utf-8")
+    scan = builder.migrated_text_scan()
+    migrated = row(mapping, mapping)
+
+    def check(verified):
+        resolved, missing, findings = builder.audit(
+            [migrated], {mapping}, tmp_path, release, verified, text_scan=scan)
+        assert not missing
+        return resolved[0]["company_terms"], findings
+
+    assert check({mapping: mapping, source: source}) == (0, [])
+    assert check({mapping: mapping})[0] == 1
+    assert check({mapping: mapping, "skills/example.csv": "skills/example.csv"})[0] == 1
+
+    path.write_text(declaration + '<urn:map> <http://purl.org/dc/terms/description> "example.csv" .\n',
+                    encoding="utf-8")
+    assert check({mapping: mapping, source: source})[0] == 1
+
+
 def test_verified_value_stream_citations_keep_the_rdf_company_name_exception(tmp_path):
     export = "process-authority/value_stream_order_to_cash.json"
     predecessor = "business_architecture/business_process/value_stream_order_to_cash.json"

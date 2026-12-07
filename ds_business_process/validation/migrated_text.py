@@ -230,7 +230,7 @@ class MigratedTextScan:
             company_names += self._company_count(label, citation=cited)
         return company_names
 
-    def _rdf_company_count(self, text, rdf_format):
+    def _rdf_company_count(self, text, rdf_format, packaged_rml_sources):
         rdf = self.rules.rdflib
         if rdf_format == "json-ld":
             document = json.loads(text)
@@ -247,13 +247,14 @@ class MigratedTextScan:
             return count
         graph = rdf.Graph()
         graph.parse(data=text, format=rdf_format, publicID="urn:dsbp:migrated-text:")
-        count = len(self.rules.company_neutral(graph, self.terms_path, self.allowed_path))
+        count = len(self.rules.company_neutral(
+            graph, self.terms_path, self.allowed_path, packaged_rml_sources=packaged_rml_sources))
         count += sum(self._company_count(f"{prefix} {namespace}") for prefix, namespace in graph.namespaces())
         count += sum(self._company_count(match["comment"])
                      for match in TURTLE_LEXEMES.finditer(text) if match["comment"])
         return count
 
-    def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False):
+    def __call__(self, name, data, *, verified_value_stream=False, verified_viewer=False, packaged_rml_sources=()):
         suffix = PurePosixPath(name).suffix.lower()
         binary_signature = BINARY_SIGNATURES.get(suffix)
         if binary_signature is not None:
@@ -286,7 +287,7 @@ class MigratedTextScan:
             companies = self._viewer_company_count(text)
         elif rdf_format:
             try:
-                companies = self._rdf_company_count(text, rdf_format)
+                companies = self._rdf_company_count(text, rdf_format, packaged_rml_sources)
             except Exception:
                 raise ValueError("could not parse local RDF") from None
         else:

@@ -24,6 +24,8 @@ For each verified viewer, the scan reconstructs the embedded RDF statements and 
 
 The RDF scan reads Turtle and N-Triples comments and namespace declarations as well as statements. For JSON-LD it checks local context declarations, named graph identifiers and the statements in each graph. It still verifies RDF syntax when it finds a credential pattern.
 
+An RML mapping in the verified skill bundle can name a sibling source file from the same skill receipt. The scan treats that literal as a local input when it appears in the RML source property. File names in other properties still pass through the working-trace check.
+
 ## Pending predecessor files
 
 The [identity and taxonomy checks](../B78-core-structure-regression/README.md#historical-builders-and-file-dispositions) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The ledger records eight proposed supersessions for the snapshots, reports, builders and two frozen taxonomy copies. The original files remain available at the protected predecessor. The exact exclusions await owner approval.

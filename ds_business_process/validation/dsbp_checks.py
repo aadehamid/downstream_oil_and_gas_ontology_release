@@ -158,6 +158,7 @@ NEW_IRI = re.compile(re.escape(NEW_PROC) + r"DSBP-P-\d{6}")
 # are never public, and the names of its working files. A public document's file name may stand on its source record
 # and in an example; a web address is not read as a file name, so a site in .md or .py is not a hit.
 TRACE_CODE = re.compile(r"(?<![A-Za-z0-9])PTC-\d+(?:-[A-Z]+)?(?![A-Za-z0-9])", re.IGNORECASE)
+RML_SOURCE = URIRef("http://semweb.mmlab.be/ns/rml#source")
 TRACE_FILE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9_-]+\.(?:md|xlsx|xlsm|csv|json|py|ipynb|docx|pptx)(?![A-Za-z0-9])",
                         re.IGNORECASE)
 WEB_ADDRESS = re.compile(r"\b(?:https?|ftp)://\S+", re.IGNORECASE)
@@ -993,7 +994,8 @@ def _iri_names(iri: str, term: str) -> bool:
     return len(flat) >= 5 and any(flat in run.casefold() for run in re.findall(r"[A-Za-z0-9]+", iri))
 
 
-def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_path: Path = ALLOWED) -> list[str]:
+def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_path: Path = ALLOWED,
+                    *, packaged_rml_sources=()) -> list[str]:
     """Every literal of every subject on every property, the ontology header and module properties included.
     skos:example is read for company-built systems, which leave the reference ontology even as examples
     (DSBP-DEC-0006); a company name may stand in an example (GOAL.md, done line 4), and in the title,
@@ -1032,8 +1034,9 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
             continue
         text = str(o)
         citation = s in sources and prop in (DCTERMS.title, DCTERMS.description, DCTERMS.publisher, DCTERMS.identifier)
+        local_source = prop == RML_SOURCE and text in packaged_rml_sources
         hit = TRACE_CODE.search(text)
-        if hit is None and not citation and prop != SKOS.example:
+        if hit is None and not citation and not local_source and prop != SKOS.example:
             hit = TRACE_FILE.search(WEB_ADDRESS.sub(" ", text))
         if hit:
             fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} carries the working "
