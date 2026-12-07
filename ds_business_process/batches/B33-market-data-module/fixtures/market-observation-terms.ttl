@@ -10,6 +10,9 @@ ex:crudeOil a skos:Concept ;
 ex:midland a skos:Concept ;
     skos:prefLabel "Midland"@en .
 ex:argusMidland a dsbp:CrudeDifferential ;
+    skos:prefLabel "Synthetic Midland crude differential"@en ;
+    skos:definition "A sample differential for Midland crude relative to the stated reference price."@en ;
+    skos:notation "synthetic-midland-crude-differential" ;
     dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> .
 ex:argusWtiFormulaBasis a dsbp:MarketPriceDefinition ;
     skos:prefLabel "Argus WTI Formula Basis"@en ;

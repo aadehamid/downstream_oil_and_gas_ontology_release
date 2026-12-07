@@ -18,6 +18,7 @@ PROJECT = HERE.parents[1]
 MARKET = PROJECT / "ontology/market-data"
 OLD = Namespace("https://w3id.org/mpc/ontology/modules/market-data/")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+SHP = Namespace("https://w3id.org/ds-bp/ontology/modules/market-data/shapes/")
 SPREAD = DS["price/nymex-soybean-oil-ulsd-spread-settlement"]
 SOY = DS["price/cbot-sbo"]
 ULSD = DS["benchmark/nymex-ny-harbor-ulsd"]
@@ -65,30 +66,77 @@ def test_replay_rejects_drift_in_the_floating_price(market, defect):
     assert any("q84-soybean-oil-ulsd-futures.rq" in problem for problem in replay(market))
 
 
+def validation_report(graph):
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    conforms, report, _ = validate(graph, shacl_graph=shapes)
+    assert not conforms
+    return report
+
+
+def has_violation(report, focus, constraint, *, shape=None, path=None, message=None):
+    return any(
+        (result, SH.sourceConstraintComponent, constraint) in report
+        and (result, SH.resultSeverity, SH.Violation) in report
+        and (shape is None or (result, SH.sourceShape, shape) in report)
+        and (path is None or (result, SH.resultPath, path) in report)
+        and (message is None or (result, SH.resultMessage, Literal(message)) in report)
+        for result in report.subjects(SH.focusNode, focus)
+    )
+
+
 @pytest.mark.parametrize(("wrong_input", "constraint"), [
     (Literal("NY Harbor ULSD"), SH.NodeKindConstraintComponent),
     (DS.Series, SH.ClassConstraintComponent),
-    (SPREAD, SH.SPARQLConstraintComponent),
 ])
-def test_input_requires_a_distinct_named_market_price_definition(market, wrong_input, constraint):
+def test_input_requires_a_named_market_price_definition(market, wrong_input, constraint):
     market.add((SPREAD, DS.spreadInputPrice, wrong_input))
-    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
-    conforms, report, _ = validate(market, shacl_graph=shapes)
-    assert not conforms
-    assert any(
-        (result, SH.sourceConstraintComponent, constraint) in report
-        and (result, SH.resultSeverity, SH.Violation) in report
-        for result in report.subjects(SH.focusNode, SPREAD)
-    )
+    assert has_violation(validation_report(market), SPREAD, constraint,
+                         shape=SHP.SpreadInputPrice, path=DS.spreadInputPrice)
+
+
+@pytest.mark.parametrize("indirect", (False, True))
+def test_spread_input_prices_reject_cycles(market, indirect):
+    if indirect:
+        nested = URIRef("https://example.org/nested-spread")
+        for predicate, value in list(market.predicate_objects(SPREAD)):
+            market.add((nested, predicate, value))
+        market.set((nested, SKOS.notation, Literal("nested-spread")))
+        market.add((nested, DS.spreadInputPrice, SPREAD))
+        market.add((SPREAD, DS.spreadInputPrice, nested))
+    else:
+        market.add((SPREAD, DS.spreadInputPrice, SPREAD))
+    assert has_violation(validation_report(market), SPREAD, SH.SPARQLConstraintComponent,
+                         shape=SHP.PublishedSpreadInputs, message="Spread input prices must not form a cycle.")
 
 
 def test_a_published_spread_needs_multiple_price_definitions(market):
     market.remove((SPREAD, DS.spreadInputPrice, ULSD))
-    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
-    conforms, report, _ = validate(market, shacl_graph=shapes)
-    assert not conforms
-    assert any((result, SH.sourceConstraintComponent, SH.MinCountConstraintComponent) in report
-               for result in report.subjects(SH.focusNode, SPREAD))
+    assert has_violation(validation_report(market), SPREAD, SH.MinCountConstraintComponent,
+                         shape=SHP.SpreadInputCount, path=DS.spreadInputPrice)
+
+
+def test_a_market_price_cannot_use_the_spread_input_links(market):
+    market.add((SOY, DS.spreadInputPrice, SPREAD))
+    market.add((SOY, DS.spreadInputPrice, ULSD))
+    assert has_violation(validation_report(market), SOY, SH.ClassConstraintComponent,
+                         shape=SHP.PublishedSpreadInputs)
+
+
+def test_a_spread_cannot_carry_an_input_quote_basis(market):
+    market.add((SPREAD, DS.priceBasis, DS["price-basis/futures-settlement"]))
+    assert has_violation(validation_report(market), SPREAD, SH.MaxCountConstraintComponent,
+                         shape=SHP.NoSpreadPriceBasis, path=DS.priceBasis)
+
+
+def test_a_spread_definition_is_required(market):
+    market.remove((SPREAD, SKOS.definition, None))
+    assert has_violation(validation_report(market), SPREAD, SH.MinCountConstraintComponent,
+                         path=SKOS.definition)
+
+
+def test_named_spread_cannot_lose_all_links_in_the_competency_replay(market):
+    market.remove((SPREAD, DS.spreadInputPrice, None))
+    assert any("2 missing, 0 not expected" in problem for problem in replay(market))
 
 
 @pytest.fixture(scope="module")

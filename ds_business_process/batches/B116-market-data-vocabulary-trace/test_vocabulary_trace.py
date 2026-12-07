@@ -110,13 +110,9 @@ def assert_benchmark_kinds(original, working):
 
 def assert_scheme_members(working):
     series_members = set(working.subjects(SKOS.inScheme, DS.Series))
-    assert {
-        term
-        for kind in (DS.Benchmark, DS.BenchmarkSeries, DS.MarketPrice)
-        for term in working.subjects(RDF.type, kind)
-    } <= series_members, "Published prices are indexed"
     price_types = set(working.transitive_subjects(RDFS.subClassOf, DS.MarketPriceDefinition))
     indexed_prices = {resource for kind in price_types for resource in working.subjects(RDF.type, kind)}
+    assert indexed_prices <= series_members, "Published prices are indexed"
     assert series_members <= indexed_prices, "Series indexes price definitions"
     kind_members = set(working.subjects(SKOS.inScheme, DS.BenchmarkKind))
     assert kind_members == {DS[name] for name in KINDS}, "BenchmarkKind has the approved kinds"

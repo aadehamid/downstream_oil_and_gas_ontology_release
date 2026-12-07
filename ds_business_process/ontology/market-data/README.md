@@ -42,6 +42,8 @@ A profile identifies the commodity and specification. A specification describes 
 
 The Q67 replay shows the EIA spot location, CME's contract delivery terms, ICE's settlement alternatives and the Argus marker. The EIA spot record leaves the period blank. The sparse example has no linked quotation profile. Its structured descriptor cells are blank. [Q67](../../regression/queries/q67-market-observation-terms.rq) · [Test fixture](../../batches/B33-market-data-module/fixtures/market-observation-terms.ttl)
 
+A spread with direct input-price links must have at least two inputs. The links can pass through other price definitions, and they must stay acyclic. The input-count shape starts from a present link. Q84 checks that the named Chapter 151 spread keeps both required links even if both are removed. Price spreads carry their calculation and input definitions. For an input price with a quote basis, read the basis from the input. [Financial spread and Q84](../../batches/B124-biofuel-financial-price-definitions/README.md)
+
 ## Source files and checks
 
 | File | Purpose |

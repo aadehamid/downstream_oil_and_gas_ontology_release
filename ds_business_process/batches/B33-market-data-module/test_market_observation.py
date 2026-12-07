@@ -360,6 +360,10 @@ def test_market_projection_ranges_preserve_the_existing_observation_and_issued_r
     assert (EX.originalPriceRecord, RDF.type, DS.ExternalPriceRecord) in schema
 
     modeled.add((EX.spread, RDF.type, DS.PriceSpread))
+    modeled.add((EX.spread, SKOS.prefLabel, Literal("Synthetic price spread", lang="en")))
+    modeled.add((EX.spread, SKOS.definition, Literal("A spread used to check observation references.", lang="en")))
+    modeled.add((EX.spread, SKOS.notation, Literal("synthetic-observation-spread")))
+    modeled.add((EX.spread, DCTERMS.source, legacy.value(EX.assessment, DCTERMS.source, any=False)))
     modeled.set((EX.assessment, DS.observationOf, EX.spread))
     assert validate(modeled, shacl_graph=shapes, inference="none")[0]
     modeled.set((EX.spread, RDF.type, DS.MarketPriceDefinition))

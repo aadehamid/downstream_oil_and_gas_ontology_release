@@ -51,11 +51,23 @@ shp:Defined a sh:NodeShape ;
             sh:node [ sh:property [ sh:hasValue dsbp:MarketRegions ;
                             sh:path skos:inScheme ] ] ;
             sh:path dsbp:region ] ;
-    sh:or ( [ sh:class dsbp:FractionalCrackSpreadSeries ]
-              [ sh:property [ sh:minCount 1 ; sh:path skos:topConceptOf ] ] ) ;
     sh:targetClass dsbp:Benchmark,
         dsbp:BenchmarkSeries,
-        dsbp:MarketPrice .
+        dsbp:MarketPrice,
+        dsbp:PriceSpread .
+
+shp:IndexedMarketDefinition a sh:NodeShape ;
+    sh:targetClass dsbp:Benchmark, dsbp:BenchmarkSeries, dsbp:MarketPrice ;
+    sh:or ( [ sh:class dsbp:FractionalCrackSpreadSeries ]
+              [ sh:property [ sh:minCount 1 ; sh:path skos:topConceptOf ] ] ) .
+
+shp:SpreadHasNoPriceBasis a sh:NodeShape ;
+    sh:targetClass dsbp:PriceSpread ;
+    sh:property shp:NoSpreadPriceBasis .
+
+shp:NoSpreadPriceBasis a sh:PropertyShape ;
+    sh:path dsbp:priceBasis ;
+    sh:maxCount 0 .
 
 shp:FuturesContract a sh:NodeShape ;
     sh:message "A futures price names its contract, not a pricing location." ;
@@ -122,7 +134,7 @@ shp:MarketObservation a sh:NodeShape ;
 shp:NoPrices a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:altLabel skos:scopeNote skos:inScheme skos:topConceptOf dcterms:source dsbp:region dsbp:seriesOf dsbp:leg dsbp:benchmarkKind dsbp:priceOf dsbp:priceBasis dsbp:recipeRatio dsbp:crudeLeg dsbp:productLeg dsbp:publishedRecipeName dsbp:blendProfile ) ;
-    sh:property [ sh:path dsbp:spreadInputPrice ; sh:minCount 0 ; sh:class dsbp:MarketPriceDefinition ; sh:nodeKind sh:IRI ] ;
+    sh:property shp:SpreadInputPrice ;
     sh:message "A price definition carries metadata and no recorded price value." ;
     sh:targetClass dsbp:Benchmark,
         dsbp:BenchmarkSeries,
@@ -567,11 +579,22 @@ shp:BlendSeriesComponent a sh:NodeShape ;
 shp:PublishedSpreadInputs a sh:NodeShape ;
     sh:targetSubjectsOf dsbp:spreadInputPrice ;
     sh:class dsbp:PriceSpread ;
-    sh:property [ sh:path dsbp:spreadInputPrice ; sh:minCount 2 ] ;
-    sh:sparql [
-        sh:message "A spread cannot be its own input price." ;
-        sh:select """
+    sh:property shp:SpreadInputCount ;
+    sh:sparql shp:SpreadInputCycle .
+
+shp:SpreadInputPrice a sh:PropertyShape ;
+    sh:path dsbp:spreadInputPrice ;
+    sh:minCount 0 ;
+    sh:class dsbp:MarketPriceDefinition ;
+    sh:nodeKind sh:IRI .
+
+shp:SpreadInputCount a sh:PropertyShape ;
+    sh:path dsbp:spreadInputPrice ;
+    sh:minCount 2 .
+
+shp:SpreadInputCycle a sh:SPARQLConstraint ;
+    sh:message "Spread input prices must not form a cycle." ;
+    sh:select """
         PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
-        SELECT $this WHERE { $this dsbp:spreadInputPrice $this }
-        """ ;
-    ] .
+        SELECT $this WHERE { $this dsbp:spreadInputPrice+ $this }
+    """ .

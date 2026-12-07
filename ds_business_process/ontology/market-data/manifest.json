@@ -28,7 +28,7 @@
   "approved_by": null,
   "files": {
     "market-data.ttl": "32f670feb4bf7428095e2aceacc51474c5e1cbcdeee4735fa4ea54ee4da4dc30",
-    "market-data-shapes.ttl": "e7ff3f7afa8d14fb6f70dca6e4af0c08fac434b83a06a5f9ac5dbfda8aee5a61"
+    "market-data-shapes.ttl": "a88edc0ec51da00b67c75659cf4f4b28417fef9e0b4bbc5ebcb56a4f561e242e"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
