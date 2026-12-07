@@ -6,7 +6,7 @@ import sys
 
 COMMANDS = {"build": "render_pack", "check": "check_answers", "compare-term-changes": "compare_terms",
             "compare-domain-settings": "domain_activation", "compare-reference-items": "compare_reference_items",
-            "folders": "folders"}
+            "compare-new-measures": "compare_new_measures", "folders": "folders"}
 
 
 def main(argv=None):

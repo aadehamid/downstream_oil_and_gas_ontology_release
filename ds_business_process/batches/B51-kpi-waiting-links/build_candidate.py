@@ -498,6 +498,12 @@ def catalogue_answers(out, base_ids):
         elif name == "q44b-evidence-priority":
             source = header.index("source")
             retired = retired_citations - retained_citations
+            if retired:
+                case = json.loads((b35.DSBP_ROOT / "regression/cases.json").read_bytes())["integration"]
+                fixtures = rdflib.Graph()
+                for fixture in case["fixtures"]:
+                    fixtures.parse(b35.DSBP_ROOT / fixture)
+                retired.difference_update(map(str, fixtures.objects(None, DCTERMS.source)))
             retained = [row for row in rows if row[source] not in retired]
         out[f"answer:{name}"] = b35.csv_text(header, retained) if len(retained) != len(rows) else text
 
@@ -546,6 +552,8 @@ def extend_measure_answers(out, additions, graphs, links=None):
             new_rows["q44c-multiple-cited-sources"].append((iri, str(len(cited)), ""))
         for source in cited:
             titles = {str(title) for graph in graphs.values() for title in graph.objects(URIRef(source), DCTERMS.title)}
+            if len(titles) != 1:
+                raise ValueError(f"The cited source needs one title across the KPI dependencies: {source}.")
             title, = titles
             new_rows["q44-sources"].append((iri, str(DCTERMS.source), source, title))
             if source not in cited_sources:

@@ -173,6 +173,14 @@ The command allocates the next measure identifier from the source tables,
 rebuilds the KPI package and validates the result. Review and apply the
 patch through the project’s normal change process.
 
+Compare the built KPI Turtle graphs from before and after the addition.
+Run `python -m ds_business_process.intake compare-new-measures "$before" "$after"`.
+Use graphs from the same package basis. The JSON result gives the file
+hashes and the added RDF statements for each measure, including the
+population records and any notes added to nearby measures. The command
+rejects unrelated graph edits. Keep the approved plan for passages and
+sign-offs that stay outside the RDF package.
+
 ## Plan a measure term change
 
 Use a complete term-change form. Run the same check with

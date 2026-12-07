@@ -97,7 +97,8 @@ def test_new_measure_approval_binds_the_plan_and_domain_confirmation():
 
 
 def test_source_graph_preserves_the_approved_population_and_distinct_processes(kpi):
-    from ds_business_process.intake import measure_additions
+    from rdflib.compare import isomorphic
+    from ds_business_process.intake import compare_new_measures, measure_additions
 
     subject = URIRef(SOURCE)
     kpi.add((subject, RDF.type, DCTERMS.BibliographicResource))
@@ -140,3 +141,11 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
     assert (measure, DS.notToBeConfusedWith, neighbor) in proposed
     assert (neighbor, SKOS.scopeNote, Literal(facts["distinctions"][0]["existingNote"], lang="en")) in proposed
     assert not list(kpi.objects(measure, SKOS.prefLabel))
+    after = Graph().parse(data=(kpi + proposed).serialize(format="turtle"), format="turtle")
+    recovered, = compare_new_measures.recover(kpi, after)
+    assert recovered["subject"] == str(measure)
+    recovered_graph = Graph().parse(data="\n".join(recovered["statements"]), format="turtle")
+    assert isomorphic(recovered_graph, proposed)
+    after.add((neighbor, SKOS.altLabel, Literal("Unrelated name", lang="en")))
+    with pytest.raises(ValueError, match="outside the recovered measure additions"):
+        compare_new_measures.recover(kpi, after)
