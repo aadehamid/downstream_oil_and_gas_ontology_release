@@ -266,7 +266,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --login "$write_login_file"
 ```
 
-For a file-only check, use `inspect --plan` in place of the login option and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
+For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
 ## Rehearse the release in Fuseki
 
