@@ -5,4 +5,4 @@
 - The scope states the conditional 40 CFR Part 79 requirement. It identifies the separate work for offer design, routine service operation, controlled change, approvals and launch.
 - The editorial note records the limits of each of the three primary accounts. The sources, label, prior label, parent, level and classification carry forward.
 - The baseline trace names the prior label and prototype or pilot evidence. The process authority exports the corrected definition.
-- Replay changes only the reviewed literals on DSBP-P-000503 and its trace. The competency answers, hierarchy and source catalogue carry forward.
+- The B99 replay changes only the reviewed literals on DSBP-P-000503 and its trace. The competency answers, hierarchy and source catalogue carry forward.

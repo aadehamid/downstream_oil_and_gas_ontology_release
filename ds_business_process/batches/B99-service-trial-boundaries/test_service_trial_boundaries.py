@@ -30,6 +30,12 @@ def snapshot():
     return runpy.run_path(str(HERE / "build_candidate.py"))["build"]()
 
 
+@pytest.fixture(scope="module")
+def prior():
+    path = HERE.parent / "B98-development-contributors/build_candidate.py"
+    return runpy.run_path(str(path))["build"]()
+
+
 def test_scope_keeps_optional_trials_distinct_from_approval_and_service_operations(snapshot):
     current = snapshot[0]
     definition = str(current.value(PROCESS, SKOS.definition, any=False))
@@ -46,6 +52,19 @@ def test_scope_keeps_optional_trials_distinct_from_approval_and_service_operatio
     for number in (455, 456, 458, 459, 502, 504, 522, 549, 574, 608, 610, 659, 662, 667, 670, 714):
         assert f"DSBP-P-{number:06}" in scope
     assert "optional prototypes or pilot trials" in scope
+    assert "not a required development method for every service change" in scope
+    assert "no organizational ownership or reporting-line rule" in scope
+    note = Literal("B99 clarifies the service trial scope approved in DSBP-DEC-0222.", lang="en")
+    assert (PROCESS, SKOS.changeNote, note) in current
+
+
+def test_only_the_prior_label_predicate_uses_the_old_label(snapshot):
+    graph = snapshot[0]
+    old = "Conduct Product Development"
+    occurrences = {(subject, predicate) for subject, predicate, obj in graph
+                   if isinstance(obj, Literal) and old in str(obj)}
+    assert occurrences == {(PROCESS, DS.priorPreferredLabel)}
+    assert not list(graph.objects(PROCESS, SKOS.altLabel))
 
 
 def test_editorial_note_retains_each_limit_and_the_prior_label_is_in_the_trace(snapshot):
@@ -60,10 +79,8 @@ def test_editorial_note_retains_each_limit_and_the_prior_label_is_in_the_trace(s
     assert "prototype and pilot evidence (DSBP-DEC-0222)" in traces[0]["note"]
 
 
-def test_only_the_authorized_annotations_change_and_previous_source_links_hold(snapshot):
-    current = snapshot[0]
-    previous_path = HERE.parent / "B98-development-contributors/build_candidate.py"
-    previous = runpy.run_path(str(previous_path))["build"]()[0]
+def test_only_the_authorized_annotations_change_and_previous_source_links_hold(snapshot, prior):
+    current, previous = snapshot[0], prior[0]
     added = current - previous
     removed = previous - current
     replaced = {SKOS.definition, SKOS.scopeNote, SKOS.editorialNote, DS.primaryPurpose}
@@ -90,10 +107,48 @@ def test_b99_reproduces_the_recorded_snapshot(tmp_path):
     assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
-def test_conflicting_predecessor_fails_before_mutation():
+def test_only_one_predecessor_trace_changes(snapshot, prior):
+    assert snapshot[2:] == prior[2:]
+    old = {row["baseline_iri"]: row for row in prior[1]}
+    current = {row["baseline_iri"]: row for row in snapshot[1]}
+    assert len(current) == 707 and current.keys() == old.keys()
+    changed = [row for row in current if current[row] != old[row]]
+    assert len(changed) == 1 and current[changed[0]]["new_iri"] == str(PROCESS)
+    assert {key for key in current[changed[0]] if current[changed[0]][key] != old[changed[0]][key]} == {"note"}
+
+
+@pytest.mark.parametrize("defect", ["conflicting", "missing", "already present"])
+def test_bad_predecessor_fails_before_mutation(defect):
     graph = Graph().parse(HERE / "remove.ttl")
-    graph.add((PROCESS, DS.primaryPurpose, Literal("Different purpose", lang="en")))
-    previous = set(graph)
-    with pytest.raises(ValueError, match="Unexpected preceding service development statement"):
+    message = "Unexpected preceding service development statement"
+    if defect == "missing":
+        graph.remove((PROCESS, DS.primaryPurpose, None))
+    elif defect == "conflicting":
+        graph.add((PROCESS, DS.primaryPurpose, Literal("Different purpose", lang="en")))
+    else:
+        graph.add((PROCESS, SKOS.changeNote, Literal(
+            "B99 clarifies the service trial scope approved in DSBP-DEC-0222.", lang="en")))
+        message = "The service trial correction is already present"
+    before = set(graph)
+    with pytest.raises(ValueError, match=message):
         runpy.run_path(str(HERE / "build_candidate.py"))["apply"](graph)
-    assert set(graph) == previous
+    assert set(graph) == before
+
+
+def test_duplicate_service_trace_fails_before_mutation(prior, monkeypatch):
+    load = runpy.run_path
+    graph = Graph()
+    graph += prior[0]
+    rows = [dict(row) for row in prior[1]]
+    rows.append(next(row.copy() for row in rows if row["new_iri"] == str(PROCESS)))
+    before = set(graph)
+
+    def load_with_bad_trace(path):
+        if Path(path).parent.name == "B98-development-contributors":
+            return {"build": lambda: (graph, rows, *prior[2:])}
+        return load(path)
+
+    monkeypatch.setattr(runpy, "run_path", load_with_bad_trace)
+    with pytest.raises(ValueError, match="Unexpected preceding service development trace"):
+        load(str(HERE / "build_candidate.py"))["build"]()
+    assert set(graph) == before

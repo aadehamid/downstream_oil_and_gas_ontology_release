@@ -951,7 +951,7 @@ LATER_AREAS = {"DSBP-P-000860", "DSBP-P-000492"}
 
 
 def areas(core) -> set:
-    """The core's L1 areas, less the ones a later batch adds."""
+    """The current Level 1 areas that already had that level in B31's Core."""
     return {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)
             and d.local_id(str(p)) not in LATER_AREAS}
 
@@ -968,6 +968,16 @@ def test_the_role_families_sit_on_the_cores_areas(module, core):
 def test_later_core_areas_are_present_without_a_b31_family(module, core):
     full_l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
     later = full_l1 - areas(core)
+    assert {d.local_id(str(area)) for area in later} == LATER_AREAS == {
+        "DSBP-P-000860", "DSBP-P-000492",
+    }
+    assert all((area, OWL.deprecated, Literal(True)) not in core for area in later)
+    readme = flat(HERE / "README.md")
+    assert "Note of 2026-12-02: B49 and DSBP-DEC-0129 add Renewable Fuels. It has no B31 role family." in readme
+    assert "Note of 2026-12-06: B95 and DSBP-DEC-0221 move New Product & Service Development to Level 1." in readme
+    decision = row("DSBP-DEC-0106")
+    assert "Note of 2026-12-06: these counts describe B31's Core snapshot." in decision
+    assert "Renewable Fuels (DSBP-DEC-0129) and New Product & Service Development (DSBP-DEC-0221)" in decision
     assert {str(core.value(area, SKOS.prefLabel, any=False)) for area in later} == {
         "Renewable Fuels", "New Product & Service Development",
     }
