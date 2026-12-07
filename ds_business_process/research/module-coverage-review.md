@@ -424,6 +424,10 @@ Check a lubricant batch blended from base oil bought through a trader. The blend
 
 Context opened the four FY2025 SEC documents in request `80eb340c-b15d-43ff-b7c4-5e976acd47cc` and checked their filing dates in `569fc9ad-d2b5-4521-821b-759f05a43b18`. Moove's document was opened in `8ffed632-e4eb-4ddf-80b8-8467c7a97a56` and its filing index in `5f93480d-e00d-48a7-9dbe-7f58564c6443`. The FUCHS and Marunda excerpts were returned from cache in `5ce74dfa-d28b-452b-b0f4-d5098a73013b` and `8ffed632-e4eb-4ddf-80b8-8467c7a97a56`. Request `d271b5b1-f4ee-4f7b-b248-7743e73d86ef` opened live versions of the Pernis page, Americas CORE data sheet and API standard. Request `5f93480d-e00d-48a7-9dbe-7f58564c6443` checked the exact API testing clause. The live follow-up requests ran on 7 December 2026 UTC.
 
+### Sourced finished lubricants
+
+RelaDyne, Parman Energy and Brenntag each offer externally supplied finished lubricants. Their original pages or sale documents name finished lubricant products sold under other manufacturers' brands. Brenntag's renewed ExxonMobil white-oil agreement gives a separate sourced specialty example. The evidence supports the distribution activity. Procurement ownership and sourcing across other specialties remain open. [Verified primary evidence](../batches/B154-lubricants-sourcing-evidence/README.md)
+
 ### Enterprise risk governance and assessment
 
 Enterprise Risk Management (DSBP-P-000711) has three direct children. **Set Enterprise Risk Governance and Criteria** establishes and reviews the framework, responsibilities, criteria and reporting expectations. **Assess and Monitor Enterprise Risks** identifies and assesses significant and emerging risks, considers interactions and uses relevant site and specialist inputs. **Coordinate Site Business Risk Management** coordinates local assessment and follow-up. Site and specialist owners retain their controls and treatments. Perplexity approved the four revised scopes under DSBP-DEC-0270. [Coverage register](../registers/coverage.md)
