@@ -383,3 +383,6 @@ def test_kpi_stage_keeps_approved_placement_count_in_sync(tmp_path, monkeypatch)
     (tmp_path / answer).write_bytes(expected.replace(b",0", b",8"))
     with pytest.raises(ValueError, match="placement count answer is stale"):
         source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)
+    (tmp_path / answer).write_bytes(expected.replace(f"{DS.informsProcess},{choice},0\n".encode(), b""))
+    with pytest.raises(ValueError, match="placement count answer is stale"):
+        source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)

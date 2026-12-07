@@ -118,6 +118,15 @@ def test_reject_missing_parent(graph):
         })
 
 
+def test_a_child_of_a_new_process_needs_a_separate_core_plan(graph):
+    with pytest.raises(ValueError, match="Choose a current Core parent"):
+        core_process_plan.proposed_entries(graph, {
+            "P1": ["Approve volume records", "Check an approved record"],
+            "P2": [str(DS["process/DSBP-P-000217"]), str(DS["process/DSBP-P-000218"])],
+            "P3": ["Approve the volume records.", "Check one record after approval."],
+        })
+
+
 def test_keep_roles_without_optional_purposes():
     assert core_process_plan.role_entries({
         "P1": ["Process", "First role", "Second role"], "P2": ["parent", "@role", "@role"],

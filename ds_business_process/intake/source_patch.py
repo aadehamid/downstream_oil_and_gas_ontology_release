@@ -205,7 +205,7 @@ def placement_answer(checkout, root, selected, before, after):
     regression = PROJECT / "regression"
     path = regression / "answers/q38b-placement-kinds.csv"
     names, rows = read_answer(checkout / path)
-    placement = {URIRef(row[0]) for row in rows}
+    placement = {build_picklists.DS.isMeasureOf, build_picklists.DS.informsProcess} | {URIRef(row[0]) for row in rows}
     if all(set(before.subject_objects(predicate)) == set(after.subject_objects(predicate)) for predicate in placement):
         return {}
     case = json.loads((checkout / regression / "cases.json").read_bytes())["reference-placement"]
