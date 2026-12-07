@@ -341,6 +341,11 @@ exact decision record and sign-offs. Add `--stage-source-patch "$patch"` to
 rebuild Core locally and prepare the reviewed additions as a Git patch. The
 patch includes any competency answers affected by the new terms.
 
+Compare the built Core graphs with
+`python -m ds_business_process.intake compare-core-process-map before.ttl after.ttl`.
+Use graphs built from the same package basis. The command reports the decision
+and the added RDF statements. It rejects other edits to the graph.
+
 ## Stage roles and responsibilities from a process-map request
 
 Build an intake pack with the current deployment Turtle file. Include the

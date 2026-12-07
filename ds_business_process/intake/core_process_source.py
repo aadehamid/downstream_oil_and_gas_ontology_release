@@ -9,7 +9,6 @@ import sys
 import subprocess
 from tempfile import TemporaryDirectory
 
-from pyshacl import validate
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
@@ -136,6 +135,8 @@ def source_additions(checkout, proposal, working, *, decision):
 
 def build_patch(root, index, document, *, proposal_digest, approval_digest, decision):
     """Build an add-only Core patch and verify it against the exact packaged baseline."""
+    from pyshacl import validate
+
     root = Path(root).resolve()
     selection, proposal = document["selection"], document["proposal"]
     verifier = build_picklists.package_index()
