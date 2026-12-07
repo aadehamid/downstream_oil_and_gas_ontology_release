@@ -6,7 +6,8 @@ from rdflib import Graph, Literal, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
-from ds_business_process.intake import build_picklists, module_source
+from ds_business_process.intake import build_picklists, module_source, reference_table_plan
+from ds_business_process.validation.dsbp_checks import require_public_bibliography
 
 
 def evidence_for(source, selection, proposal, raw):
@@ -28,6 +29,7 @@ def literal_for(column, value):
     if column["kind"] == "item":
         return URIRef(value)
     if column["kind"] == "typed":
+        reference_table_plan.typed_value(value, column["datatype"])
         return Literal(value, datatype=URIRef(column["datatype"]), normalize=False)
     return Literal(value, lang="en")
 
@@ -96,6 +98,20 @@ def build_table(proposal, label):
     return data, shapes, query, columns, sorted(expected)
 
 
+def verify_item_evidence(proposal, table, reference):
+    """Check approved row citations even if the table has no definition column."""
+    base = f"{build_picklists.DS}modules/{proposal['module']}/item/"
+    for row in proposal["items"]:
+        key = row["key"]
+        item = URIRef(base + key)
+        citation = URIRef(proposal["evidence"]["items"][key]["source"])
+        if set(table.objects(item, DCTERMS.source)) != {citation}:
+            raise ValueError(f"Item {key} must cite exactly its approved bibliography record.")
+        require_public_bibliography(reference, citation)
+        if (citation, OWL.deprecated, None) in reference:
+            raise ValueError(f"Item {key} needs a current bibliography record: {citation}.")
+
+
 def selected_graphs(bundle, index, selection):
     verifier = build_picklists.package_index()
     content = verifier.read_operator_file(index)
@@ -124,6 +140,7 @@ def source_archive(bundle, index, document, plan_bytes, approval_bytes, decision
     baseline, existing_shapes = selected_graphs(bundle, index, document["selection"])
     label = label_property(proposal, baseline, existing_shapes)
     data, shapes, query, columns, expected = build_table(proposal, label)
+    verify_item_evidence(proposal, data, baseline)
     conforms, _, summary = validate(baseline + data, shacl_graph=existing_shapes + shapes, advanced=True)
     if not conforms:
         raise ValueError(f"The reference table violates the selected shapes:\n{summary}")

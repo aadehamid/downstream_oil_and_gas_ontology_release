@@ -960,6 +960,15 @@ def test_reference_table_resolves_ordered_cells_and_enforces_ranges():
     ("2026-12-07 12:30:00", "2026-12-07T12:30:00", "dateTime"),
     ("T123000", "12:30:00", "time"),
     ("P", "P1D", "duration"),
+    ("02026", "-12000Z", "gYear"),
+    ("2026+14:01", "0000-14:00", "gYear"),
+    ("2026-13", "2026-12+05:30", "gYearMonth"),
+    ("2026-12T00:00:00Z", "-0044-03", "gYearMonth"),
+    ("2026-12-07T12:30:00", "2026-12-07T12:30:00Z", "dateTimeStamp"),
+    ("2026-02-29T12:30:00Z", "2000-02-29T12:30:00-03:00", "dateTimeStamp"),
+    ("1900-02-29T12:30:00Z", "12000-02-29T12:30:00Z", "dateTimeStamp"),
+    ("2024-02-29T24:00:00.01Z", "2024-02-29T24:00:00.00Z", "dateTimeStamp"),
+    ("2024-01-01T00:00:60Z", "2024-01-01T00:00:59.99Z", "dateTimeStamp"),
 ])
 def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, datatype):
     from ds_business_process.intake.reference_table_plan import typed_value
@@ -970,37 +979,99 @@ def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, data
         typed_value(invalid, iri)
 
 
-def test_reference_table_staging_checks_the_selected_class_shapes(monkeypatch):
+def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path, monkeypatch):
+    from hashlib import sha256
     from io import BytesIO
+    from shutil import copytree
     from zipfile import ZipFile
 
-    from rdflib import Graph, Namespace
+    from rdflib import Graph, Literal, Namespace
     from rdflib.collection import Collection
-    from rdflib.namespace import DCTERMS, RDF, SH, SKOS
+    from rdflib.namespace import DCTERMS, RDF, SH, XSD
 
-    from ds_business_process.intake import reference_table_source
+    from ds_business_process.intake import module_registration as registration, reference_table_source
+    from ds_business_process.validation.dsbp_checks import DSBP
 
     example = Namespace("https://example.org/reference/")
     data = Graph()
     data.add((example.source, RDF.type, DCTERMS.BibliographicResource))
+    data.add((example.source, DCTERMS.title, Literal("Example source")))
+    publisher = (example.source, DCTERMS.publisher, Literal("Example publisher"))
+    data.add(publisher)
+    data.add((example.source, DCTERMS.hasVersion, Literal("Issue 2024")))
+    data.add((example.source, DSBP.accessDate, Literal("2026-12-07")))
     shapes = Graph()
     shapes.add((example.shape, SH.targetClass, example.Product))
     evidence = {"items": {"one": {"source": str(example.source)}}, "requires": {"core": "1.0.0"}}
     proposal = {
         "module": "example-table", "title": "Example table", "description": "Products for this test.",
+        "kind": "new-reference-table", "moduleVersion": "1.0.0",
         "class": str(example.Product), "requires": {"party": "1.0.0"}, "evidence": evidence,
-        "columns": [{"id": str(SKOS.definition), "kind": "text"}],
-        "items": [{"key": "one", "name": "One", "values": ["A definition for the test item."]}],
+        "columns": [{"id": str(example.edition), "kind": "typed", "datatype": str(XSD.gYear)}],
+        "items": [{"key": "one", "name": "One", "values": ["2024Z"]}],
     }
-    document = {"selection": {"preview": True}, "proposal": proposal}
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    index = bundle / "index.json"
+    index.write_bytes(b'{"preview": true}')
+    commit = "a" * 40
+    document = {"proposal": proposal, "selection": {
+        "preview": True, "commit": commit, "packageIndexSha256": sha256(index.read_bytes()).hexdigest(),
+    }}
     monkeypatch.setattr(reference_table_source, "selected_graphs", lambda *_: (data, shapes))
-    records = (None, None, document, b"example plan", b"example approval", "TRAINING-1")
+    records = bundle, index, document, b"example plan", b"example approval", "TRAINING-1"
     content = reference_table_source.source_archive(*records)
     assert content == reference_table_source.source_archive(*records)
     with ZipFile(BytesIO(content)) as archive:
         assert "reference-table.rq" in archive.namelist()
-        assert b"One,A definition for the test item." in archive.read("expected.csv")
+        assert b"One,2024Z" in archive.read("expected.csv")
         assert json.loads(archive.read("source-selection.json"))["requires"] == {"core": "1.0.0", "party": "1.0.0"}
+
+    checkout = tmp_path / "checkout"
+    registry = checkout / registration.REGISTRY
+    registry.parent.mkdir(parents=True)
+    registry.write_text('MODULES = frozenset({\n    "core", "party",\n})\n', encoding="utf-8")
+    regression = checkout / registration.REGRESSION
+    (regression / "queries").mkdir(parents=True)
+    (regression / "answers").mkdir()
+    (regression / "cases.json").write_bytes(b'{"all": {"modules": ["core", "party"], "queries": ["q44-sources"]}}\n')
+    citation = registration.CITATIONS
+    (regression / "queries" / f"{citation}.rq").write_text(
+        "SELECT ?term ?source WHERE { ?term <http://purl.org/dc/terms/source> ?source }", encoding="utf-8",
+    )
+    (regression / "answers" / f"{citation}.csv").write_bytes(b"term,source\n")
+    manifest = b'{"depends_on": {}}'
+    (bundle / "manifest.json").write_bytes(manifest)
+    selected = {
+        "commit": commit, "modules": ["core", "party"],
+        "inputs": [{"module": key, "version": "1.0.0"} for key in ("core", "party")],
+        "packageRecords": {key: {"manifest": {"path": "manifest.json", "sha256": sha256(manifest).hexdigest()}}
+                           for key in ("core", "party")},
+    }
+    verifier = registration.build_picklists.package_index()
+    monkeypatch.setattr(verifier, "verify_index_bytes", lambda *_args, **_kwargs: selected)
+    monkeypatch.setattr(registration.source_patch, "restore_commit", lambda *_: checkout)
+    monkeypatch.setattr(registration.build_picklists, "read_graph",
+                        lambda _, row: data if row["module"] == "core" else Graph())
+    patch = registration.build_patch(*records)
+    assert patch == registration.build_patch(*records)
+    applied = copytree(checkout, tmp_path / "applied")
+    subprocess.run(["git", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
+    registration.verify_registered(applied, *records)
+
+    data.remove(publisher)
+    with pytest.raises(ValueError, match="bibliography.*lacks publisher"):
+        reference_table_source.source_archive(*records)
+    with pytest.raises(ValueError, match="bibliography.*lacks publisher"):
+        registration.registration_changes(
+            checkout, bundle, selected, document, content, "TRAINING-1", pattern="reference-table",
+            citation_terms={f"{DSBP}modules/example-table/item/one"},
+        )
+    data.add(publisher)
+    proposal["items"][0]["values"] = ["2024+15:00"]
+    with pytest.raises(ValueError, match="not valid for.*gYear"):
+        reference_table_source.source_archive(*records)
+    proposal["items"][0]["values"] = ["2024Z"]
 
     shapes.add((example.shape, SH["in"], example.allowed))
     Collection(shapes, example.allowed, [example.existing])

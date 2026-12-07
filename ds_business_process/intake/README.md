@@ -478,7 +478,7 @@ Add `--stage-reference-table-source "$archive"` and include
 `--with pyshacl==0.40.2` in the uv dependencies. Use a new local ZIP file
 outside the source, package and intake pack. The command checks new rows
 against the exact package shapes and compares the query results with the
-proposal. The ZIP contains the table, shapes, query, expected answers and
+proposal. It verifies the current public source for each row. The ZIP contains the table, shapes, query, expected answers and
 review records.
 
 A class with a fixed allowed list needs a decision by its owning module

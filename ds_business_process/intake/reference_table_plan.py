@@ -50,11 +50,35 @@ def selected_columns(answers, choices, schema, cls):
     return columns
 
 
+def valid_xsd_calendar(cell, datatype):
+    """Check the XSD 1.1 calendar types without RDFLib converters."""
+    year = r"-?(?:[1-9][0-9]{3,}|0[0-9]{3})"
+    month = r"(?:0[1-9]|1[0-2])"
+    zone = r"(?:Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)"
+    if datatype == XSD.gYear:
+        return re.fullmatch(year + zone + "?", cell) is not None
+    if datatype == XSD.gYearMonth:
+        return re.fullmatch(year + "-" + month + zone + "?", cell) is not None
+    clock = r"(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?|24:00:00(?:\.0+)?)"
+    stamp = re.fullmatch(f"({year})-({month})-([0-9]{{2}})T{clock}{zone}", cell)
+    if stamp is None:
+        return False
+    year_text, month_text, day_text = stamp.groups()
+    year_mod = int(year_text[-4:])
+    leap = year_mod % 4 == 0 and (year_mod % 100 != 0 or year_mod % 400 == 0)
+    days_per_month = (31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    return 1 <= int(day_text) <= days_per_month[int(month_text) - 1]
+
+
 def typed_value(cell, datatype):
     """Check the lexical spelling as well as RDFLib's datatype conversion."""
     from ds_business_process.validation.dsbp_checks import INTEGER_TYPES
 
     iri = URIRef(datatype)
+    if iri in {XSD.gYear, XSD.gYearMonth, XSD.dateTimeStamp}:
+        if not valid_xsd_calendar(cell, iri):
+            raise ValueError(f"N11 value {cell!r} is not valid for {datatype}.")
+        return
     if iri in INTEGER_TYPES or iri in {XSD.negativeInteger, XSD.nonPositiveInteger}:
         pattern = r"[+-]?[0-9]+"
     elif iri == XSD.decimal:
@@ -63,17 +87,13 @@ def typed_value(cell, datatype):
         pattern = r"(?:[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[+-]?INF|NaN)"
     elif iri == XSD.boolean:
         pattern = r"true|false|0|1"
-    elif iri in {XSD.date, XSD.dateTime, XSD.dateTimeStamp, XSD.time, XSD.gYear, XSD.gYearMonth}:
+    elif iri in {XSD.date, XSD.dateTime, XSD.time}:
         year = r"-?[0-9]{4,}"
         day = year + r"-[0-9]{2}-[0-9]{2}"
         clock = r"[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?"
         zone = r"(?:Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)"
-        if iri == XSD.dateTimeStamp:
-            pattern = day + "T" + clock + zone
-        else:
-            formats = {XSD.date: day, XSD.dateTime: day + "T" + clock, XSD.time: clock,
-                       XSD.gYear: year, XSD.gYearMonth: year + r"-[0-9]{2}"}
-            pattern = formats[iri] + zone + "?"
+        formats = {XSD.date: day, XSD.dateTime: day + "T" + clock, XSD.time: clock}
+        pattern = formats[iri] + zone + "?"
     elif iri in {XSD.duration, XSD.yearMonthDuration, XSD.dayTimeDuration}:
         month = r"(?:[0-9]+Y)?(?:[0-9]+M)?"
         time = r"T(?=[0-9])(?:[0-9]+H)?(?:[0-9]+M)?(?:[0-9]+(?:\.[0-9]+)?S)?"

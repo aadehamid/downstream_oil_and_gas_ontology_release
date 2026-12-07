@@ -180,6 +180,10 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     findings = package_bibliography(graphs, dependencies) + evidence(Graph(), graph, [], records=combined)
     if findings:
         raise ValueError("New module evidence failed:\n" + "\n".join(findings))
+    if pattern == "reference-table":
+        from ds_business_process.intake import reference_table_source
+
+        reference_table_source.verify_item_evidence(proposal, graph, combined)
     module = f"{DSBP}modules/{key}"
     if draft is not None:
         from rdflib.namespace import DCTERMS
