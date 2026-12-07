@@ -376,6 +376,10 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 
 The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
+The comparison can suggest a column name for review when a currently unmodeled column shares the full historical source set of an unobserved declared column. Review the source columns and the candidate's meaning before treating two names as the same column.
+
+To check lineage freshness, add `maximum_lineage_age_seconds` to the expected JSON and pass `--as-of` followed by the timestamp of the comparison with its time zone, for example `2026-01-01T12:00:00Z`. The report measures the time since the latest observed incoming lineage event for each expected target. It records missing or inconsistent timestamps separately. Use the result as lineage evidence. Check the source's freshness guarantee separately. [Databricks lineage timestamps](https://docs.databricks.com/aws/en/admin/system-tables/lineage)
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.

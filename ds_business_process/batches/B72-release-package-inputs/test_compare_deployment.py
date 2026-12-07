@@ -138,3 +138,45 @@ def test_live_collector_shape_becomes_definition_only_evidence():
     edges = [row for row in report["rows"] if row["kind"] == "table_edge"]
     assert edges == [{"kind": "table_edge", **edge(*names), "status": "verified",
                       "evidence": ["metric_view_definition"]}]
+
+
+def test_rename_candidates_require_a_current_name_with_the_same_historical_lineage():
+    expected, observed = documents()
+    source, target = "example.sales.items", "example.sales.orders"
+    observed["columns"][target] += columns("example.sales.orders", ("New", "STRING"), ("Noise", "STRING"))
+    observed["column_edges"] = [
+        {**edge(source, target), "source_column": "Input", "target_column": name}
+        for name in ("Missing", "New", "Noise", "amount")
+    ]
+    observed["column_edges"].append({**edge(source, target), "source_column": "Another", "target_column": "Noise"})
+    rows = compare.comparison(expected, observed)["rows"]
+    suggestions = [row for row in rows if row["kind"] == "column_rename_candidate"]
+    assert suggestions == [{
+        "kind": "column_rename_candidate", "table": target, "expected": "Missing", "candidates": ["New"],
+        "status": "review_required", "evidence": "matching_historical_column_lineage",
+    }]
+
+
+def test_freshness_uses_the_latest_observed_event_and_exact_time_zone_conversion():
+    expected, observed = documents()
+    expected["maximum_lineage_age_seconds"] = 60
+    as_of = compare.utc_microseconds("2025-01-01T02:00:00.000001+02:00")
+    assert as_of == compare.utc_microseconds("2025-01-01T00:00:00.000001Z")
+    observed["table_edges"][0]["last_event_us"] = as_of - 60_000_000 - 1
+    observed["table_edges"][1]["last_event_us"] = as_of + 1
+    report = compare.comparison(expected, observed, as_of_us=as_of)
+    assert report["asOfUs"] == as_of
+    rows = {row["table"]: row for row in report["rows"] if row["kind"] == "lineage_freshness"}
+    assert rows["example.views.summary"]["status"] == "older_than_limit"
+    assert rows["example.views.summary"]["age_us"] == 60_000_001
+    assert rows["example.views.denied"]["status"] == "inconsistent_timestamp"
+    assert rows["example.views.orphan"]["status"] == "evidence_unavailable"
+    observed["table_edges"].append({**edge("example.sales.items", "example.views.summary"),
+                                    "last_event_us": as_of - 60_000_000})
+    rows = compare.comparison(expected, observed, as_of_us=as_of)["rows"]
+    assert any(row["kind"] == "lineage_freshness" and row["table"] == "example.views.summary"
+               and row["status"] == "verified" for row in rows)
+    with pytest.raises(ValueError, match="requires the UTC"):
+        compare.comparison(expected, observed)
+    with pytest.raises(ValueError, match="time zone"):
+        compare.utc_microseconds("2025-01-01T00:00:00")

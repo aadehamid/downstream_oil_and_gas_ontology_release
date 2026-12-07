@@ -1,6 +1,7 @@
 """Compare declared deployment metadata with read-only Databricks observations."""
 
 from argparse import ArgumentParser
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -65,7 +66,72 @@ def table_checks(name, model, expected_columns, observed, columns):
                          else "type_difference"}
 
 
-def comparison(expected, observed):
+def column_rename_candidates(rows, observed, declared_columns):
+    sources = {}
+    for edge in observed.get("column_edges", []):
+        source, target = edge["source"], edge["target"]
+        if source == target or source not in observed["tables"] or target not in observed["tables"]:
+            raise ValueError("Observed column lineage must connect two different inventoried tables.")
+        key = (target, edge["target_column"].lower())
+        sources.setdefault(key, set()).add((source, edge["source_column"].lower()))
+    for row in rows:
+        if row["kind"] != "column" or row["status"] != "not_observed":
+            continue
+        target = row["table"].lower()
+        historical_sources = sources.get((target, row["column"].lower()), set())
+        if not historical_sources:
+            continue
+        candidates = [column["column_name"] for column in observed["columns"].get(target, [])
+                      if column["column_name"].lower() not in declared_columns[target]
+                      and sources.get((target, column["column_name"].lower())) == historical_sources]
+        if candidates:
+            yield {"kind": "column_rename_candidate", "table": row["table"], "expected": row["column"],
+                   "candidates": sorted(candidates), "status": "review_required",
+                   "evidence": "matching_historical_column_lineage"}
+
+
+def lineage_freshness(expected, observed, targets, as_of_us):
+    maximum = expected.get("maximum_lineage_age_seconds")
+    if maximum is None:
+        return
+    if type(maximum) is not int or maximum <= 0 or type(as_of_us) is not int:
+        raise ValueError("A positive lineage age limit requires the UTC comparison time.")
+    latest = {}
+    for edge in observed["table_edges"]:
+        instant = edge.get("last_event_us")
+        if instant is None:
+            continue
+        if type(instant) is not int:
+            raise ValueError("The observed lineage timestamp must be UTC epoch microseconds.")
+        target = edge["target"]
+        latest[target] = max(latest.get(target, instant), instant)
+    for target, table in sorted(targets.items()):
+        last = latest.get(target)
+        row = {"kind": "lineage_freshness", "table": table, "maximum_age_seconds": maximum}
+        if last is None:
+            yield row | {"status": "evidence_unavailable"}
+        else:
+            age = as_of_us - last
+            if age < 0:
+                status = "inconsistent_timestamp"
+            elif age > maximum * 1_000_000:
+                status = "older_than_limit"
+            else:
+                status = "verified"
+            yield row | {"status": status, "last_event_us": last, "age_us": age}
+
+
+def utc_microseconds(value):
+    if value is None:
+        return None
+    instant = datetime.fromisoformat(value)
+    if instant.utcoffset() is None:
+        raise ValueError("Use an ISO 8601 comparison time with a time zone.")
+    difference = instant - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    return (difference.days * 86400 + difference.seconds) * 1_000_000 + difference.microseconds
+
+
+def comparison(expected, observed, *, as_of_us=None):
     """Check the declared selection. Results are evidence for a subsequent review."""
     tables = indexed_names(expected["tables"], lambda entry: entry["name"], parts=3)
     if not tables:
@@ -81,8 +147,12 @@ def comparison(expected, observed):
             raise ValueError("Observed column identity does not match the inventory.")
     missing_coverage = tracked_schemas - scope
     rows = [{"kind": "schema", "schema": name, "status": "out_of_scope"} for name in sorted(missing_coverage)]
+    declared_columns = {
+        name: indexed_names(model.get("columns", []), lambda entry: entry["name"])
+        for name, model in tables.items()
+    }
     for name, model in sorted(tables.items()):
-        expected_columns = indexed_names(model.get("columns", []), lambda entry: entry["name"])
+        expected_columns = declared_columns[name]
         if name not in inventory:
             status = "not_observed" if name.rsplit(".", 1)[0] in scope else "out_of_scope"
             rows.append({"kind": "table", "table": model["name"], "status": status})
@@ -142,17 +212,24 @@ def comparison(expected, observed):
             if (source, target) not in expected_edges:
                 rows.append({"kind": "metric_view_source", "source": source, "target": target,
                              "status": "unmodeled", "evidence": ["metric_view_definition"]})
-    return {"schemas": sorted(scope), "rows": rows}
+    rows.extend(list(column_rename_candidates(rows, observed, declared_columns)))
+    targets = {target: tables[target]["name"] for _, target in expected_edges}
+    rows.extend(lineage_freshness(expected, observed, targets, as_of_us))
+    report = {"schemas": sorted(scope), "rows": rows}
+    if as_of_us is not None:
+        report["asOfUs"] = as_of_us
+    return report
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--expected", type=Path, required=True)
     parser.add_argument("--observed", type=Path, required=True)
+    parser.add_argument("--as-of", help="ISO 8601 comparison time with a time zone")
     args = parser.parse_args()
     try:
         expected_bytes, observed_bytes = args.expected.read_bytes(), args.observed.read_bytes()
-        report = comparison(json.loads(expected_bytes), json.loads(observed_bytes))
+        report = comparison(json.loads(expected_bytes), json.loads(observed_bytes), as_of_us=utc_microseconds(args.as_of))
     except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(2, f"{error}\n")
     report["expectedSha256"] = sha256(expected_bytes).hexdigest()
