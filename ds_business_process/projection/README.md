@@ -253,6 +253,21 @@ Use the [same operator command](#operate-a-logical-model-overlay-after-approval)
 
 If a Logical Model is present, pass its path and digest in the current model options. The operation verifies the model around each write. Start with `--plan` and use the saved reference-only check when applying an approved change. After a load or replacement, retain the complete read-only report with both overlays selected. After reset, check with the removed Technical Graph to verify `technicalOverlay.observed.empty`, and keep the reference and Logical Model results with it.
 
+### Inspect and clear a dedicated Neo4j database after approval
+
+Use this procedure to prepare an approved dedicated database for a clean reload. The inspection counts the full database, including deployment overlays and plugin records. The reset clears those records and keeps the database schema. Back up the dedicated database under the deployment's recovery plan and review the inspection, including its database identity, node labels and counts, before authorizing the reset. Keep exclusive write access during inspection and reset.
+
+Set `bundle`, `index`, `output` and `load_report` to the verified package and saved projection evidence. Set `write_login_file` to the operator's private login. Save the inspection in the private operator workspace.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/reset_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/reset_neo4j_projection.py inspect \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --login "$write_login_file"
+```
+
+For a file-only check, use `inspect --plan` in place of the login option and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.

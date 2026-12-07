@@ -109,6 +109,7 @@ observations before using the sync summary as evidence. The dedicated Fuseki
 replacement and reset commands compare the live dataset with the applicable
 verified selection before making changes.
 [Fuseki replacement](README.md#replace-a-release-in-the-dedicated-fuseki-dataset)
+· [Dedicated Neo4j inspection and reset](README.md#inspect-and-clear-a-dedicated-neo4j-database-after-approval)
 
 The target runbook still needs verified Windows setup, sign-in and setup
 checks, the approved Enterprise load and replacement procedure, and
