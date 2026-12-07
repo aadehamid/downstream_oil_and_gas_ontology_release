@@ -31,6 +31,7 @@ build, the disposable store rehearsal and the current content sync
 procedure. The migration row records the indexed driver as the successor to
 the pipeline entry point. The retention and rehearsal steps above cover the
 earlier record action. The [predecessor load report](../../projection/predecessor-projection-report.json)
-records the baseline's own counts, validation results and tool versions.
-Its migration preserves the original bytes and file mode. Use the live
-rehearsal's evidence for any other package selection.
+preserves the 1.2 baseline's counts, validation results and tool versions
+from the protected commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. Its
+migration preserves the original bytes and file mode. Use evidence from a
+rehearsal of the selected 1.0 package to assess that package's store load.
