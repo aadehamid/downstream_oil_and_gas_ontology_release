@@ -279,6 +279,9 @@ def _term_change(lists, intake, report):
                 lines.append(f'{key}: "{_short(text)}": {problem}')
     name, definition = "".join(rules.values(answers, "T2")[:1]), "".join(rules.values(answers, "T3")[:1])
     gained, lost = rules.values(answers, "T4"), rules.values(answers, "T5")
+    processes = {row["id"]: row for row in lists["processes"]}
+    added_processes = set(rules.real_values(answers, "T6"))
+    removed_processes = set(rules.real_values(answers, "T7"))
     if measure:
         others = measure.get("other_names", [])
         preferred = measure.get("preferred_name", measure["label"])
@@ -299,11 +302,22 @@ def _term_change(lists, intake, report):
             if other not in others:
                 held = "; ".join(f'"{o}"' for o in others) or "none"
                 lines.append(f'T5: "{other}" is not an other name of the measure. Its other names are: {held}')
+        informed = set(measure.get("informs", []))
+        for process in sorted(added_processes & processes.keys()):
+            label = processes[process]["label"]
+            if process == measure.get("process"):
+                lines.append(f'T6: "{label}" is the measured process. It cannot also be an informed process')
+            elif processes[process].get("structural_anchor"):
+                lines.append(f'T6: "{label}" is a structural anchor. Choose a business process')
+            elif process in informed:
+                lines.append(f'T6: the measure already informs "{label}"')
+        for process in sorted((removed_processes & processes.keys()) - informed):
+            lines.append(f'T7: the measure does not inform "{processes[process]["label"]}"')
     for other in sorted(set(gained) & set(lost)):
         lines.append(f'T4 and T5 both name "{other}"')
-    labels = {p["id"]: p["label"] for p in lists["processes"]}
-    for process in sorted(set(rules.real_values(answers, "T6")) & set(rules.real_values(answers, "T7"))):
-        lines.append(f'T6 and T7 both name the process "{labels.get(process, process)}"')
+    for process in sorted(added_processes & removed_processes):
+        label = processes.get(process, {}).get("label", process)
+        lines.append(f'T6 and T7 both name the process "{label}"')
     report.say("Checks of the change")
     for line in lines:
         report.say("  " + line + ".")

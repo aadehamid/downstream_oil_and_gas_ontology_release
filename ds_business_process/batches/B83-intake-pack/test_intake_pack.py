@@ -530,6 +530,33 @@ def test_term_change_signoff_uses_the_normalized_answer(given):
     assert cat.is_needed(signer, "term-change", {"T8": given})
 
 
+@pytest.mark.parametrize(("added", "removed", "message"), [
+    (["informed"], [], "already informs"),
+    (["measured"], [], "cannot also be an informed process"),
+    (["anchor"], [], "is a structural anchor"),
+    ([], ["available"], "does not inform"),
+    (["available"], ["informed"], None),
+])
+def test_term_change_checks_existing_process_links(added, removed, message):
+    from ds_business_process.intake import checker
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    lists = {name: [] for name in cat.ontology_lists}
+    lists["processes"] = [
+        {"id": name, "label": name.capitalize(), "level": 2, "structural_anchor": name == "anchor"}
+        for name in ("measured", "informed", "available", "anchor")
+    ]
+    lists["measures"] = [{"id": "measure", "label": "Measure", "process": "measured", "informs": ["informed"]}]
+    intake = answers.Intake(form="term-change", answers={"T1": "measure", "T6": added, "T7": removed, "T8": "yes"},
+                            sign_offs={role: {"name": "Example reviewer", "date": "2026-12-07"}
+                                       for role in ("data-owner", "architect")})
+    report = checker.check(cat, {"lists": lists}, intake)
+    if message:
+        assert any(message in line for line in report.blocking), report.blocking
+    else:
+        assert report.complete, report.blocking
+
+
 def test_boolean_format_is_rejected_as_in_the_browser():
     errors = answers.structure_problems({"format": True, "form": "kpi-intake", "answers": {}})
     assert errors == ["`format` must be 1"]
