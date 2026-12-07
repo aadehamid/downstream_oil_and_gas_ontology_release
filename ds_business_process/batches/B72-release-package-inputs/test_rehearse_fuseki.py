@@ -75,6 +75,9 @@ def test_rehearsal_proves_first_write_and_repeat_no_write(run_inputs, monkeypatc
     assert server.events == ["terminate", "wait", "kill", "wait"]
     assert json.loads((args.work / "first-load.json").read_text())["published"] is publications[0]
     assert (args.work / "repeat-load.json").exists() == (failed == "repeat-load")
+    if failed == "repeat-load":
+        observation = json.loads((args.work / "check.json").read_text())
+        assert observation == {"commit": "fixture-commit", "preview": True, "action": "check"}
     assert not (args.work / "reset.json").exists()
 
 

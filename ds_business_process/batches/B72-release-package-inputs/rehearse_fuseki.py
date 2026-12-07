@@ -127,7 +127,7 @@ def rehearse(args):
             for name, action, published in (("first-load", "load", True), ("check", "check", None),
                                             ("repeat-load", "load", False)):
                 passed, report = operate(store, expected, action, rdfstore)
-                save_report(work, name, report)
+                save_report(work, name, dict(report, commit=commit, preview=args.preview, action=action))
                 print(json.dumps({"step": name, "passed": passed, "actual_quads": report.get("actual_quads"),
                                   "published": report.get("published")}), flush=True)
                 if not passed or report.get("published") is not published:
@@ -135,7 +135,7 @@ def rehearse(args):
             rows = check_core_taxonomy(store.query_url, expected, commit)
             print(json.dumps({"question": "q01a-children", "matched_rows": rows}), flush=True)
             passed, report = operate(store, expected, "reset", rdfstore)
-            save_report(work, "reset", report)
+            save_report(work, "reset", dict(report, commit=commit, preview=args.preview, action="reset"))
             found_any = query(store.query_url, "ASK { { ?s ?p ?o } UNION { GRAPH ?g { ?s ?p ?o } } "
                                               "UNION { GRAPH <urn:x-arq:DefaultGraph> { ?s ?p ?o } } }")["boolean"]
             if not passed or report.get("changed") is not True or found_any is not False:
