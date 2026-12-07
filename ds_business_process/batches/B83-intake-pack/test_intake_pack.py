@@ -796,8 +796,11 @@ def test_registration_updates_complete_query_scopes_only():
     with pytest.raises(ValueError, match="differs from the approved selection"):
         register_module(registry, "example-vocabulary", {"core"})
 
+    with pytest.raises(ValueError, match="trailing comma"):
+        register_module(registry.replace(b'"party",', b'"party"'), "example-vocabulary", {"core", "party"})
+
     raw = b'''{
-  "whole": {"modules": ["core", "party"], "queries": ["whole-question"]},
+  "whole": {"modules": ["core", "party"], "queries": ["q44-sources"]},
   "local": {"modules": ["core"], "queries": ["local-question"]}
 }
 '''
@@ -810,3 +813,64 @@ def test_registration_updates_complete_query_scopes_only():
         "queries": ["example-question"],
         "default_graph_shapes": ["example-vocabulary"],
     }
+
+
+def test_registration_refuses_citations_outside_the_complete_graph():
+    from ds_business_process.intake.vocabulary_registration import register_questions
+
+    cases = b'{"citations": {"modules": ["core"], "queries": ["q44-sources"]}}'
+    with pytest.raises(ValueError, match="citation question must use the complete package selection"):
+        register_questions(cases, "new-vocabulary", "test-question", {"core", "party"}, {"core"})
+
+
+def test_registration_preserves_citation_bytes_and_refuses_unrelated_changes(tmp_path, monkeypatch):
+    from ds_business_process.intake import vocabulary_registration as registration
+
+    reg = tmp_path / registration.REGRESSION
+    query = reg / "queries" / "q44-sources.rq"
+    answer = reg / "answers" / "q44-sources.csv"
+    query.parent.mkdir(parents=True)
+    answer.parent.mkdir()
+    query.write_text("SELECT ?term WHERE { ?term ?p ?o }", encoding="utf-8")
+    original = b'term,source\nsecond,old\n"first",old\n'
+    answer.write_bytes(original)
+    previous = [("second", "old"), ("first", "old")]
+    rows = [*previous, ("new", "source")]
+    monkeypatch.setattr(registration, "answer_rows", lambda *_: (["term", "source"], rows))
+    _, updated = registration.citation_answers(tmp_path, None, {"new"})
+    assert updated == original + b"new,source\n"
+    rows.append(("foreign", "source"))
+    with pytest.raises(ValueError, match="add only the staged vocabulary"):
+        registration.citation_answers(tmp_path, None, {"new"})
+    rows.pop()
+    rows.remove(previous[0])
+    with pytest.raises(ValueError, match="retain the existing answers"):
+        registration.citation_answers(tmp_path, None, {"new"})
+
+
+def test_registration_new_file_patch_applies_to_empty_worktree(tmp_path):
+    from ds_business_process.intake.vocabulary_registration import new_file_patch
+
+    target = Path("ontology/example/manifest.json")
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    patch = new_file_patch(target, b'{"module": "example"}\n')
+    subprocess.run(["git", "-C", str(tmp_path), "apply", "--check", "-"], input=patch, check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "apply", "-"], input=patch, check=True)
+    assert (tmp_path / target).read_bytes() == b'{"module": "example"}\n'
+    with pytest.raises(ValueError, match="trailing newline"):
+        new_file_patch(target, b'{}')
+
+
+def test_registration_requires_both_digests_for_reference_decision():
+    from ds_business_process.intake.vocabulary_registration import core_process_source
+
+    proposal, approval = "a" * 64, "b" * 64
+    row = f"| DSBP-DEC-9999 | Example | Proposal SHA-256 `{proposal}` |"
+    with pytest.raises(ValueError, match="Record both digests"):
+        core_process_source.verify_reference_decision(
+            row, rehearsal=False, decision="DSBP-DEC-9999", proposal_digest=proposal, approval_digest=approval
+        )
+    core_process_source.verify_reference_decision(
+        row + f" Approval SHA-256 `{approval}` |", rehearsal=False, decision="DSBP-DEC-9999",
+        proposal_digest=proposal, approval_digest=approval
+    )

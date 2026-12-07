@@ -23,9 +23,7 @@ REGRESSION = PROJECT / "regression"
 CITATIONS = "q44-sources"
 
 
-def register_module(raw, key, selected):
-    """Add one key to the checked-in package registry without changing its existing entries."""
-    lines = raw.decode("utf-8").splitlines(keepends=True)
+def module_registry(raw):
     assignments = [node for node in ast.parse(raw).body if isinstance(node, ast.Assign)
                    and any(isinstance(target, ast.Name) and target.id == "MODULES" for target in node.targets)]
     if len(assignments) != 1:
@@ -34,17 +32,32 @@ def register_module(raw, key, selected):
     if (not isinstance(value, ast.Call) or not isinstance(value.func, ast.Name) or value.func.id != "frozenset"
             or len(value.args) != 1 or not isinstance(value.args[0], ast.Set) or value.keywords):
         raise ValueError("The module registry no longer has the expected frozenset declaration.")
-    if ast.literal_eval(value.args[0]) != selected or key in selected:
+    return ast.literal_eval(value.args[0]), value.args[0].end_lineno
+
+
+def register_module(raw, key, selected):
+    """Add one key to the checked-in package registry without changing its existing entries."""
+    modules, end = module_registry(raw)
+    if modules != selected or key in selected:
         raise ValueError("The working module registry differs from the approved selection or already holds the new key.")
-    last = value.args[0].end_lineno - 1
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    last = end - 1
     if lines[last].strip() != "})":
         raise ValueError("Expected the module registry to end on its own line.")
+    if not lines[last - 1].rstrip().endswith(","):
+        raise ValueError("The last module registry entry needs a trailing comma.")
     lines.insert(last, f"    {json.dumps(key)},\n")
-    return "".join(lines).encode("utf-8")
+    updated = "".join(lines).encode("utf-8")
+    if module_registry(updated)[0] != selected | {key}:
+        raise ValueError("Registration did not preserve the existing module registry.")
+    return updated
 
 
 def register_questions(raw, key, query, selected, dependencies):
     cases = json.loads(raw)
+    citation_scopes = [case["modules"] for case in cases.values() if CITATIONS in case["queries"]]
+    if len(citation_scopes) != 1 or set(citation_scopes[0]) != selected:
+        raise ValueError("The citation question must use the complete package selection.")
     if key in cases or any(query in case["queries"] for case in cases.values()):
         raise ValueError("The competency registry already has the proposed module or query.")
     added_case = {"modules": sorted({key, *dependencies}), "queries": [query], "default_graph_shapes": [key]}
@@ -76,11 +89,22 @@ def citation_answers(checkout, combined, terms):
     added = Counter(after) - Counter(before)
     if header != after_header or Counter(before) - Counter(after) or {row[0] for row in added} != terms:
         raise ValueError("Citation replay must retain the existing answers and add only the staged vocabulary definitions.")
+    original = (checkout / path).read_bytes()
+    if not original.endswith(b"\n"):
+        raise ValueError("The existing citation answers need a final newline.")
     buffer = StringIO()
-    writer = csv.writer(buffer, lineterminator="\n")
-    writer.writerow(header)
-    writer.writerows(sorted(after))
-    return path, buffer.getvalue().encode("utf-8")
+    csv.writer(buffer, lineterminator="\n").writerows(sorted(added.elements()))
+    return path, original + buffer.getvalue().encode("utf-8")
+
+
+def dependency_closure(module, dependencies):
+    visited, remaining = set(), [module]
+    while remaining:
+        key = remaining.pop()
+        if key not in visited:
+            visited.add(key)
+            remaining.extend(dependencies[key])
+    return visited - {module}
 
 
 def registration_changes(checkout, bundle, selected, document, archive_bytes, decision):
@@ -103,7 +127,7 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     graph = Graph().parse(data=files[f"{key}.ttl"], format="turtle")
     requires = proposal["evidence"]["requires"]
     selected_rows = {row["module"]: row for row in selected["inputs"]}
-    if any(selected_rows[owner]["version"] != version for owner, version in requires.items()):
+    if any(selected_rows.get(owner, {}).get("version") != version for owner, version in requires.items()):
         raise ValueError("The proposal's source dependency versions differ from the selected packages.")
     dependencies = {}
     verifier = build_picklists.package_index()
@@ -127,7 +151,7 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     citations, answers = citation_answers(checkout, combined, terms)
     changes[citations] = answers
     cases = REGRESSION / "cases.json"
-    changes[cases] = register_questions((checkout / cases).read_bytes(), key, query, selected_keys, requires)
+    changes[cases] = register_questions((checkout / cases).read_bytes(), key, query, selected_keys, dependency_closure(key, dependencies))
     changes[REGISTRY] = register_module((checkout / REGISTRY).read_bytes(), key, selected_keys)
     manifest = {
         "module": key, "version": proposal["moduleVersion"], "released": False,
@@ -140,6 +164,8 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
 
 
 def new_file_patch(path, content):
+    if not content.endswith(b"\n"):
+        raise ValueError(f"A new registration file requires a trailing newline: {path}.")
     name = path.as_posix().encode("utf-8")
     return b"diff --git a/" + name + b" b/" + name + b"\nnew file mode 100644\n" + b"".join(
         diff_bytes(unified_diff, [], content.splitlines(keepends=True), fromfile=b"/dev/null", tofile=b"b/" + name)

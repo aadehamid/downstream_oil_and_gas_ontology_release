@@ -42,7 +42,9 @@ or its registration patch. Keep signed records with the approval record.
    Keep dependency links by IRI and leave issued packages intact.
    [Package registry](../batches/B72-release-package-inputs/build_index.py)
 3. Register the query and expected answers. Include the module in cases
-   that test the whole reference. Where the questions depend on external
+   that test the whole reference. Keep the recorded answers for cases
+   whose scope stays the same, and verify changed answers from the
+   registered graphs. Where the questions depend on external
    records, use a conforming test graph under the skill's example rule.
    [Competency registry](../regression/cases.json)
 4. Search for an existing module's name to find other registration points.

@@ -442,7 +442,8 @@ A preview instead requires a training decision.
 The patch adds the source, shapes and working manifest, registers the
 module and its query, and updates the citation answers. Review it and
 run `git apply --check "$patch"` in an isolated checkout of the commit
-named in the patch. Use the [registration procedure](../ontology/MODULES.md#register-an-approved-module)
+named in the patch. Apply the reviewed patch to a branch from that commit.
+Use the [registration procedure](../ontology/MODULES.md#register-an-approved-module)
 for the module table, guides, complete preview and tests.
 
 ## Practice with a filled form
