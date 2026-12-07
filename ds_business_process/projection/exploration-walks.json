@@ -1,0 +1,69 @@
+{
+  "queries": [
+    {
+      "name": "Regional Optimization across modules",
+      "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000010",
+      "hops": 2
+    },
+    {
+      "name": "Order to Cash stages",
+      "iri": "https://w3id.org/ds-bp/ontology/stream/order-to-cash",
+      "hops": 3
+    },
+    {
+      "name": "Refined product spot price to processes",
+      "iri": "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030",
+      "hops": 2
+    },
+    {
+      "name": "A Core process in the hierarchy",
+      "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000230",
+      "hops": 2
+    },
+    {
+      "name": "Credit analyst role",
+      "iri": "https://w3id.org/ds-bp/ontology/role-type/credit-analyst",
+      "hops": 2
+    },
+    {
+      "name": "Refinery throughput measure",
+      "iri": "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000004",
+      "hops": 2
+    },
+    {
+      "name": "Data product profile and vocabulary",
+      "iri": "https://w3id.org/ds-bp/ontology/modules/data-product",
+      "hops": 2
+    },
+    {
+      "name": "Deal negotiation and capture to Core",
+      "iri": "https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture",
+      "hops": 2
+    },
+    {
+      "name": "Terminal automation capability",
+      "iri": "https://w3id.org/ds-bp/ontology/system-capability/terminal-automation",
+      "hops": 2
+    },
+    {
+      "name": "Front office lane",
+      "iri": "https://w3id.org/ds-bp/ontology/lane/front-office",
+      "hops": 2
+    },
+    {
+      "name": "Onboarding stage",
+      "iri": "https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding",
+      "hops": 2
+    },
+    {
+      "name": "NYMEX crack spread series and legs",
+      "iri": "https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1",
+      "hops": 2
+    },
+    {
+      "name": "Measure placement rule",
+      "iri": "https://w3id.org/ds-bp/ontology/isMeasureOf",
+      "hops": 2
+    }
+  ]
+}

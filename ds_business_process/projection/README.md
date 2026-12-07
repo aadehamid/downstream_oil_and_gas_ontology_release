@@ -121,6 +121,29 @@ Use the package index to see which graphs the projection reads. Each selected mo
 
 Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The run configuration, store runbook and their tests each have their own migration scope. The file-only command writes its results outside both the source checkout and the input bundle.
 
+## Saved graph walks
+
+The [saved walks](exploration-walks.json) give the projection skill's comparison command a starting IRI and hop limit for each question. Each walk follows relationships in both directions. Use the same projected RDF files, graph names, prefixes and retained inferences on both stores. Capture the comparison before resetting either store. [Projection skill run configuration](../../skills/ontology-to-lpg/references/run-config.md)
+
+| Earlier walk | Reference starting point |
+| --- | --- |
+| Process across modules | Regional Optimization has incoming links from KPI measures. |
+| Value stream end to end | Order to Cash has links to its stages. |
+| Measure back to its processes | Refined product spot price has the successor measure's process links. |
+| Core process | The migrated Core process still has its taxonomy parent. |
+| Organization role | Credit analyst is a defined role type. |
+| KPI measure | Refinery throughput is a defined measure. |
+| Data product | The Data Product profile links to its standard vocabulary. Individual company products belong in the company layer. |
+| Value-stream step | Deal negotiation and capture links to the Core processes it realizes. |
+| System | Terminal automation is a capability in the reference model. Individual system deployments belong in the company layer. |
+| Lane | Front office is a member of the office lane scheme. |
+| Customer lifecycle stage | Onboarding links to its processes. |
+| Market-data series | The NYMEX crack spread series links to its legs. |
+| Integration rule | The measure relationship carries a process placement rule. |
+| Company reference fact | The pinned predecessor retains that walk and its start. |
+
+The tests verify that every reference start has a relationship of the kind the walk is meant to examine. Compare both live stores to verify equality of their edges, nodes and module tags.
+
 ## Retain the indexed inference outputs with the release
 
 After the offline driver completes, set `output` to its result directory. Run the retention command against the same assembled package and index. Pass `--preview` only when using a preview index.

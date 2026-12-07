@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 
 import pytest
+from rdflib import Graph, Namespace, URIRef
+from rdflib.namespace import DCTERMS, SKOS
 
 import run_indexed_projection as indexed
 
@@ -234,3 +236,38 @@ def test_operator_tool_hashes_reject_a_symlinked_file(tmp_path, monkeypatch):
     monkeypatch.setattr(indexed, "operator_tool_paths", lambda: {"tool.py": alias})
     with pytest.raises(ValueError, match="Expected a regular file"):
         indexed.operator_tools()
+
+
+def test_saved_walks_have_the_reference_edges_they_exercise():
+    project = indexed.preflight.PROJECT
+    walks = json.loads((project / "projection/exploration-walks.json").read_text())["queries"]
+    ds = Namespace(indexed.build_index.MODULE_NAMESPACE.removesuffix("modules/"))
+    edges = {
+        ds["process/DSBP-P-000010"]: ("kpi", ds.informsProcess, True, 2),
+        ds["stream/order-to-cash"]: ("value-stream", ds.hasStage, False, 3),
+        ds["measure/DSBP-M-000030"]: ("kpi", ds.isMeasureOf, False, 2),
+        ds["process/DSBP-P-000230"]: ("core", SKOS.broader, False, 2),
+        ds["role-type/credit-analyst"]: ("organization", SKOS.inScheme, False, 2),
+        ds["measure/DSBP-M-000004"]: ("kpi", ds.isMeasureOf, False, 2),
+        ds["modules/data-product"]: ("data-product", DCTERMS.references, False, 2),
+        ds["value-stream-process/deal-negotiation-capture"]: ("value-stream", ds.realizes, False, 2),
+        ds["system-capability/terminal-automation"]: ("system", ds.capabilityUsedIn, False, 2),
+        ds["lane/front-office"]: ("lane", SKOS.inScheme, False, 2),
+        ds["lifecycle-stage/onboarding"]: ("party", ds.stageProcess, False, 2),
+        ds["series/crack-nymex-3-2-1"]: ("market-data", ds.leg, False, 2),
+        ds.isMeasureOf: ("integration", ds.placementKind, False, 2),
+    }
+    assert len(walks) == len(edges) == len({entry["name"] for entry in walks})
+    assert {URIRef(entry["iri"]) for entry in walks} == set(edges)
+    graphs = {
+        module: Graph().parse(project / f"ontology/{module}/{module}.ttl")
+        for module in {edge[0] for edge in edges.values()}
+    }
+    for entry in walks:
+        assert entry["name"].strip()
+        start = URIRef(entry["iri"])
+        module, predicate, incoming, hops = edges[start]
+        assert entry["hops"] == hops
+        graph = graphs[module]
+        neighbors = graph.subjects(predicate, start) if incoming else graph.objects(start, predicate)
+        assert any(isinstance(neighbor, URIRef) for neighbor in neighbors), entry["name"]
