@@ -444,4 +444,4 @@ summary identifies that store as missing an observation and still records
 the results for the other stores. Keep the failed check's exit status with
 your run evidence and rerun the check when the store is available.
 
-Exit 0 means all four reports show the selected contents at the time of the checks. Exit 1 identifies differences or missing observations. Exit 2 means an input could not be verified or read. This command compares files and opens no store connection. Retain the four inputs with the summary. Run a fresh check after a write, failure or reset. Verify the deployment's logical-model mapping and its competency questions separately.
+Exit 0 means all four reports show the selected contents at the time of the checks. Exit 1 identifies differences or missing observations. Exit 2 means an input could not be verified or read. This command compares files and opens no store connection. Retain the available reports and failed check statuses with the summary. Run a fresh check after a write, failure or reset. Verify the deployment's logical-model mapping and its competency questions separately.

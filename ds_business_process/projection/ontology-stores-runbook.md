@@ -80,6 +80,18 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
     --release-tree "$bundle" --index "$index" --preview
 ```
 
+After the disposable Neo4j run, set `load_report` to
+`$neo4j_work/projection/projection-report.json`. Compare the saved Fuseki
+check with that selection. The command prints a summary and exits 1 if the
+other store observations are omitted.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --fuseki "$fuseki_work/check.json" --preview
+```
+
 ## After approval
 
 Use the approved selection and the owner's recorded target identities.
