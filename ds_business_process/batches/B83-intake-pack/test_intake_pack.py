@@ -759,3 +759,29 @@ def test_vocabulary_build_refuses_an_existing_module_key():
     selection = {"lists": {"modules": [{"id": "sample-equipment-terms"}]}}
     with pytest.raises(ValueError, match="already has a module with key"):
         new_vocabulary.build(None, selection, form)
+
+
+def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
+    from rdflib import Literal, URIRef
+    from rdflib.namespace import SKOS
+
+    from ds_business_process.intake import vocabulary_source
+
+    citation = {"source": "https://example.org/synthetic-vocabulary"}
+    term = {"key": "overview", "name": "Overview", "definition": "A summary of the subject.",
+            "aliases": [], "broader": None}
+    proposal = {
+        "module": "example-vocabulary", "title": "Example vocabulary",
+        "description": "Terms for this test.", "terms": [term],
+        "evidence": {"definitions": {"@scheme": citation, "overview": citation}, "requires": {}},
+    }
+    document = {"selection": {"preview": True}, "proposal": proposal}
+    archive = vocabulary_source.source_archive
+    assert archive(document, b"example plan", b"example approval", "TRAINING-1")
+
+    module, scheme, graph = vocabulary_source.model(proposal)
+    iri = URIRef(f"{module}/term/{term['key']}")
+    graph.set((iri, SKOS.definition, Literal("An unrelated summary.", lang="en")))
+    monkeypatch.setattr(vocabulary_source, "model", lambda _: (module, scheme, graph))
+    with pytest.raises(ValueError, match="answers differ from the reviewed definitions"):
+        archive(document, b"example plan", b"example approval", "TRAINING-1")
