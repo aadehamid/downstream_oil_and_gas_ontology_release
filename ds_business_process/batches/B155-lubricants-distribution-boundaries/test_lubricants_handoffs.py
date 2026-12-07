@@ -42,6 +42,15 @@ def test_lubricants_handoffs_and_finished_product_evidence(working):
             assert working.value(source, prop, any=False)
 
 
+def test_development_scope_and_procurement_preserve_the_existing_boundaries(working):
+    development = str(working.value(PROCESSES["DSBP-P-000503"], SKOS.scopeNote, any=False))
+    positive, separator, excluded = development.partition("\nOut of scope:")
+    assert separator and "Coordinate new lubricant formulation trials" in positive
+    assert "Coordinate new lubricant formulation trials" not in excluded
+    procurement = str(working.value(PROCESSES["DSBP-P-000686"], SKOS.scopeNote, any=False))
+    assert "Supply & Trading retains the hydrocarbon supply chain" in procurement
+
+
 @pytest.mark.parametrize(("notation", "needle", "replacement"), [
     ("DSBP-P-000712", "A company without this business leaves the branch empty.", ""),
     ("DSBP-P-000820", "assigned commercial purchasing and contracting responsibilities", "mandatory sourcing process"),
