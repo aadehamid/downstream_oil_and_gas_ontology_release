@@ -345,6 +345,7 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
     batch = PROJECT / "batches/B72-release-package-inputs"
     module = document["proposal"]["module"]
     environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+    environment.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_TERMINAL_PROMPT="0")
     with (work / "rehearsal.log").open("w", encoding="utf-8") as log:
         log.write(f"Source commit: {selection['commit']}\n"
                   f"Source package index SHA-256: {selection['packageIndexSha256']}\n"
@@ -379,7 +380,7 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
             run([sys.executable, str(batch / "assemble_preview.py"), "--out", str(preview)])
             run([sys.executable, str(batch / "replay_questions.py"), "--release-tree", str(preview),
                  "--index", str(preview / "preview-index.json"), "--preview"])
-        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        except Exception as error:
             log.write(f"Rehearsal failed. {error}\n")
             raise ValueError(f"Module registration rehearsal failed. See {work / 'rehearsal.log'}.") from error
         log.write("Rehearsal complete. Package checks and competency replay passed.\n")

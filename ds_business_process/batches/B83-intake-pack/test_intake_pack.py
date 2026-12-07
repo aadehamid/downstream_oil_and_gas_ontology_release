@@ -1252,6 +1252,35 @@ def test_module_registration_rehearsal_requires_preview_and_a_new_output(tmp_pat
     assert marker.read_text(encoding="utf-8") == "Keep this evidence.\n"
 
 
+def test_module_registration_ignores_operator_git_configuration_and_logs_failure(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    from ds_business_process.intake import module_registration as registration
+
+    work = tmp_path / "work"
+    patch = b"Example approved patch.\n"
+    monkeypatch.setattr(registration, "build_patch", lambda *args, **kwargs: patch)
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "operator.gitconfig"))
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "operator.git"))
+
+    def refuse(command, *, cwd, stdout, env):
+        assert command == ["git", "-c", "init.templateDir=", "init", "--quiet"]
+        assert cwd == work / "checkout"
+        assert env["GIT_CONFIG_GLOBAL"] == env["GIT_CONFIG_SYSTEM"] == os.devnull
+        assert env["GIT_TERMINAL_PROMPT"] == "0" and "GIT_DIR" not in env
+        raise ValueError("Test interruption.")
+
+    monkeypatch.setattr(registration.source_patch, "command", refuse)
+    document = {"selection": {"preview": True, "commit": "a" * 40, "packageIndexSha256": "b" * 64},
+                "proposal": {"module": "example-module"}}
+    with pytest.raises(ValueError, match="rehearsal failed. See"):
+        registration.rehearse(work, None, None, document, b"plan", b"approval", "TRAINING-1")
+    assert (work / "registration.patch").read_bytes() == patch
+    log = (work / "rehearsal.log").read_text(encoding="utf-8")
+    assert f"Patch SHA-256: {sha256(patch).hexdigest()}" in log
+    assert log.endswith("Rehearsal failed. Test interruption.\n")
+
+
 def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):
     from contextlib import contextmanager
 
