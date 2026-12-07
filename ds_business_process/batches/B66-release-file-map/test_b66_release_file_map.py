@@ -1747,8 +1747,10 @@ def test_core_vocabulary_is_retained_from_the_protected_release():
                 assert (successors[term], successors.get(predicate, predicate), successors.get(value, value)) in core
 
     legacy_property = URIRef("https://w3id.org/mpc/ontology/modules/core/responsibleDomain")
-    assert set(vocabulary.objects(legacy_property, SKOS.definition)) != set(
-        released.objects(legacy_property, SKOS.definition)
-    )
+    provisional, = vocabulary.objects(legacy_property, SKOS.definition)
+    assert set(vocabulary - released) == {(legacy_property, SKOS.definition, provisional)}
     assert (legacy_property, OWL.deprecated, Literal(True)) in released
     assert (successors[legacy_property], OWL.deprecated, Literal(True)) in core
+    assert (
+        URIRef("https://w3id.org/ds-bp/ontology/businessDomain"), RDF.type, OWL.ObjectProperty,
+    ) in core
