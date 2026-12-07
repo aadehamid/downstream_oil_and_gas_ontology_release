@@ -203,20 +203,25 @@ class MigratedTextScan:
             for node in nodes:
                 iri = resource(node.pop("id"))
                 label = node.pop("label")
+                if not isinstance(label, str):
+                    raise ValueError("expected a string viewer label")
                 remaining = []
                 for statement in node.pop("values"):
                     predicate = rdf.URIRef(statement.pop("p"))
                     value = statement.pop("v")
                     lang, datatype = statement.pop("lang"), statement.pop("datatype")
-                    if statement.pop("literal"):
+                    is_literal = statement.pop("literal")
+                    if is_literal is True:
                         item = rdf.Literal(value, lang=lang, datatype=datatype, normalize=False)
-                    else:
+                    elif is_literal is False and lang is None and datatype is None:
                         item = resource(value)
+                    else:
+                        raise ValueError("unexpected viewer statement metadata")
                     graph.add((iri, predicate, item))
                     remaining.append(statement)
                 node["valueMetadata"] = remaining
                 displays.append((iri, label))
-        except (AttributeError, KeyError, TypeError, ValueError):
+        except (AttributeError, KeyError, RecursionError, TypeError, ValueError):
             raise ValueError("could not read the verified viewer ontology payload") from None
         citations = self.rules._cited_sources(graph)
         company_names = self._company_count(before + "\n" + after)
@@ -226,7 +231,7 @@ class MigratedTextScan:
         for iri, label in displays:
             short = str(iri).rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
             titles = {str(title) for title in graph.objects(iri, rdf.namespace.DCTERMS.title)}
-            cited = iri in citations and self.rules.MINTED.match(str(iri)) is None and (label == short or label in titles)
+            cited = iri in citations and (label in titles or (label == short and self.rules.MINTED.match(str(iri)) is None))
             company_names += self._company_count(label, citation=cited)
         return company_names
 

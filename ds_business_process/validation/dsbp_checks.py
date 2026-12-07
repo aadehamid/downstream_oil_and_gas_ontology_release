@@ -1014,7 +1014,8 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
     seen = set()
     reported = set()
     for s, p, o in sorted(candidate, key=lambda x: (str(x[0]), str(x[1]), str(x[2]))):
-        for iri, cited in ((s, s in sources), (p, False),
+        datatype = o.datatype if isinstance(o, Literal) else None
+        for iri, cited in ((s, s in sources), (p, False), (datatype, False),
                            (o, (p == DCTERMS.source and o in sources) or (s in sources and p == DCTERMS.identifier))):
             if not isinstance(iri, URIRef):
                 continue
@@ -1045,6 +1046,9 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
             text = rx.sub(" ", text)
         # A cited source's own words and address (citation, above): a peer's filing may name the peer (DSBP-DEC-0002).
         for term, rx, kind in terms:
+            if o.language and _iri_names(o.language, term):
+                fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} "
+                             f"has a language tag containing {term!r}")
             if kind == "company" and (prop == SKOS.example or citation):
                 continue
             if rx.search(text):

@@ -138,6 +138,15 @@ def test_rdf_scan_checks_jsonld_context_names_and_named_graph_content():
     assert scan("ontology.jsonld", json.dumps(document).encode())["company_terms"] == 3
 
 
+def test_rdf_scan_checks_datatypes_and_language_tags():
+    scan = builder.migrated_text_scan()
+    turtle = b"""
+        <urn:example:term> <urn:example:predicate> "1"^^<https://example.org/xpimsCode> ;
+            <http://www.w3.org/2004/02/skos/core#example> "sample"@en-x-xpims .
+    """
+    assert scan("ontology.ttl", turtle)["company_terms"] == 2
+
+
 def test_credential_finding_does_not_skip_rdf_validation():
     scan = builder.migrated_text_scan()
     sample = b"# -----BEGIN PRIVATE KEY-----\n"
@@ -255,6 +264,30 @@ def test_verified_viewer_preserves_rdf_context_and_scans_the_rest_of_the_page(tm
     result, findings = audit("<h1>Marathon</h1>")
     assert result["company_terms"] == 5
     assert findings == [f"V5 migrated text (bundle): {output}: company_terms=5"]
+
+
+def test_viewer_preserves_minted_source_titles_without_exempting_literal_metadata():
+    public_record = "https://w3id.org/ds-bp/ontology/source/annual-report"
+    dct = "http://purl.org/dc/terms/"
+    title = {"p": dct + "title", "v": "Marathon annual report", "literal": True, "lang": "en", "datatype": None}
+    payload = {"nodes": [
+        {"id": "urn:example:process", "label": "Process", "values": [
+            {"p": dct + "source", "v": public_record, "literal": False, "lang": None, "datatype": None},
+        ]},
+        {"id": public_record, "label": title["v"], "values": [title]},
+    ]}
+    scan = builder.migrated_text_scan()
+
+    def company_terms():
+        html = f'<script id="ontology-data" type="application/json">{json.dumps(payload)}</script>'
+        return scan("viewer/index.html", html.encode(), verified_viewer=True)["company_terms"]
+
+    assert company_terms() == 0
+    title["lang"] = "en-x-xpims"
+    assert company_terms() == 1
+    payload["nodes"][0]["values"][0]["datatype"] = "https://example.org/xpims"
+    with pytest.raises(ValueError, match="could not read the verified viewer"):
+        company_terms()
 
 
 def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
@@ -663,7 +696,8 @@ def test_final_text_scan_uses_the_committed_policy(tmp_path):
 
 
 @pytest.mark.parametrize("scan_text", [True, False])
-def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text):
+@pytest.mark.parametrize("mutation", ["file bytes", "empty directory"])
+def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text, mutation):
     release = tmp_path / "bundle"
     predecessor = "business_architecture/ontology/releases/core/2.4.0/counts.json"
     alias, versioned = "releases/core/counts.json", "releases/core/1.0.0/counts.json"
@@ -677,7 +711,10 @@ def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text):
     def verify(snapshot, selected_index, **kwargs):
         assert snapshot != release and selected_index.read_bytes() == b"index"
         assert (snapshot / versioned).read_bytes() == b'{"definition": "XPIMS"}'
-        artifact.write_bytes(b"{}")
+        if mutation == "file bytes":
+            artifact.write_bytes(b"{}")
+        else:
+            (release / "unexpected-empty").mkdir()
         return {alias: versioned}, True, b"index"
 
     def scan(name, payload):
@@ -694,6 +731,24 @@ def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text):
             None, {}, inventory=True, preview=True, scan_text=scan_text,
         )
     assert scanned == ([(versioned, b'{"definition": "XPIMS"}')] if scan_text else [])
+
+
+@pytest.mark.parametrize("inside", ["checkout", "aliased bundle"])
+def test_audit_refuses_protected_scratch_without_creating_a_directory(tmp_path, monkeypatch, inside):
+    checkout = tmp_path / "checkout"
+    release = tmp_path / "bundle"
+    checkout.mkdir()
+    release.mkdir()
+    alias = tmp_path / "bundle-alias"
+    alias.symlink_to(release, target_is_directory=True)
+    monkeypatch.setenv("TMPDIR", str(checkout if inside == "checkout" else alias))
+
+    def no_directory(*args, **kwargs):
+        pytest.fail("The audit must check the scratch root before making a directory.")
+
+    monkeypatch.setattr(builder.tempfile, "TemporaryDirectory", no_directory)
+    with pytest.raises(ValueError, match="outside the checkout and release tree"):
+        builder.audit_selection([], set(), checkout, alias, release / "index.json", "", None, {}, inventory=True)
 
 
 def test_projection_audit_requires_jsonschema_only_for_a_staged_spec(tmp_path, monkeypatch):

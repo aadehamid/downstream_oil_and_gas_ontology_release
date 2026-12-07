@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 from jsonschema import ValidationError
 from rdflib import Graph
+from rdflib.exceptions import ParserError
 
 import export_neo4j_spec as exporter
 
@@ -152,6 +153,22 @@ def test_verify_refuses_different_bytes_without_rewriting(tmp_path, monkeypatch)
         exporter.main()
     assert error.value.code == 1
     assert destination.read_bytes() == expected + b" "
+
+
+@pytest.mark.parametrize("error", [ParserError, TypeError])
+def test_input_failures_use_status_two(tmp_path, monkeypatch, capsys, error):
+    def rejected(*_args, **_kwargs):
+        raise error("content from an invalid input")
+
+    monkeypatch.setattr(exporter, "export", rejected)
+    monkeypatch.setattr(sys, "argv", [
+        "export_neo4j_spec.py", "--release-tree", str(tmp_path), "--index", str(tmp_path / "index"),
+        "--out", str(tmp_path / "spec.json"), "--verify",
+    ])
+    with pytest.raises(SystemExit) as failure:
+        exporter.main()
+    assert failure.value.code == 2
+    assert capsys.readouterr().err == "Could not read the Neo4j specification inputs.\n"
 
 
 def test_staged_spec_requires_exact_package_export(tmp_path, monkeypatch):

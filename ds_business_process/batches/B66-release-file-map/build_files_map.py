@@ -632,14 +632,17 @@ def migrated_text_scan(project=HERE.parents[1]):
 
 
 def bundle_receipt(root):
-    """Record every regular bundle file and its executable bit without following links."""
+    """Record bundle directories, file bytes and executable bits without following links."""
     receipt = {}
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root).as_posix()
         mode = path.lstat().st_mode
+        if safe_relative(relative) is None:
+            raise ValueError(f"Unexpected bundle path: {relative}")
         if stat.S_ISDIR(mode):
+            receipt[relative] = ("directory", bool(mode & stat.S_IXUSR))
             continue
-        if not stat.S_ISREG(mode) or safe_relative(relative) is None:
+        if not stat.S_ISREG(mode):
             raise ValueError(f"Expected a regular bundle file: {relative}")
         with path.open("rb") as stream:
             digest = sha256()
@@ -652,18 +655,26 @@ def bundle_receipt(root):
 def audit_selection(rows, expected, repo, release, index, commit, source_tree, predecessor_modes,
                     *, inventory=False, preview=False, scan_text=False):
     check_text = scan_text or not inventory
-    with tempfile.TemporaryDirectory(prefix="dsbp-file-audit-") as directory:
+    indexer = package_index_builder()
+    default_temp = Path.home() / "AppData/Local/Temp" if os.name == "nt" else Path("/tmp")
+    parent = Path(os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or default_temp)
+    for protected in (repo, release):
+        if protected is not None and indexer.selector.path_uses_root(parent, protected):
+            raise ValueError("The audit snapshot must be outside the checkout and release tree.")
+    if release:
+        release = indexer.operator_directory(release)
+    with tempfile.TemporaryDirectory(prefix="dsbp-file-audit-", dir=indexer.operator_directory(parent)) as directory:
         scratch = Path(directory).resolve()
         selected_release, selected_index = release, index
         if release:
-            if scratch.is_relative_to(release):
-                raise ValueError("The audit snapshot must be outside the release tree.")
             selected_release = scratch / "bundle"
             selected_index = scratch / "operator-index.json"
             # Keep verification and scanning on the same private bytes for all bundle artifact types.
+            receipt = bundle_receipt(release)
             shutil.copytree(release, selected_release, symlinks=True)
-            receipt = bundle_receipt(selected_release)
-            read_index = package_index_builder().read_operator_file
+            if bundle_receipt(selected_release) != receipt:
+                raise ValueError("The assembled bundle changed while creating the audit snapshot.")
+            read_index = indexer.read_operator_file
             index_contents = read_index(index)
             selected_index.write_bytes(index_contents)
         scan = None

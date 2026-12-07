@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 
 from jsonschema import Draft202012Validator, ValidationError
 from rdflib import BNode, Graph, Literal, URIRef
+from rdflib.exceptions import ParserError
 from rdflib.namespace import RDFS, SH, SKOS
 
 import build_index
@@ -241,12 +242,12 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
     if build_index.read_operator_file(skill_recipe) != receipt:
         raise ValueError("The staged skill recipe differs from the package source commit.")
     indexed.preflight.skills.verify_receipt(bundle, receipt, allow_preview=preview)
-    exporter_path = Path(__file__).resolve()
+    exporter_path = Path(__file__)
     exporter_bytes = build_index.read_operator_file(exporter_path)
     schema = indexed.committed_files(index["commit"], (SCHEMA,))[SCHEMA]
     tools = indexed.operator_tools()
     if require_committed_exporter:
-        relative = exporter_path.relative_to(indexed.preflight.PROJECT.parent).as_posix()
+        relative = exporter_path.resolve().relative_to(indexed.preflight.PROJECT.parent).as_posix()
         if (indexed.committed_files(index["commit"], (relative,))[relative] != exporter_bytes
                 or tools != committed_tools):
             raise ValueError("The Neo4j exporter or its projection helpers differ from the package source commit.")
@@ -319,6 +320,8 @@ def main():
             stream.write(content)
     except SpecMismatch as error:
         parser.exit(1, f"{error}\n")
+    except (ParserError, TypeError):
+        parser.exit(2, "Could not read the Neo4j specification inputs.\n")
     except (OSError, ValueError, KeyError, SyntaxError, ValidationError) as error:
         parser.exit(2, f"{error}\n")
 
