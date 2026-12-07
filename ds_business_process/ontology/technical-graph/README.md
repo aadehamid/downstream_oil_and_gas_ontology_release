@@ -57,6 +57,23 @@ Keep approved bindings in a JSON file with the deployment. Record the discovery 
 
 Use the full `catalog.schema.table` name for each asset. Append `--mapping "$mapping_file" --mapping-sha256 "$mapping_sha256" --release-tree "$bundle" --index "$index"` to the export command. The digest must identify the reviewed JSON file. For a preview, also use `--preview`.
 
-When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
+When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
 
 The export uses the binding file for design, measure, builder and replacement assertions. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
+
+### Record layers, versions and runs with their evidence
+
+Add a `layers` object to the reviewed mapping to compare deployment with design. In `concepts`, give each layer an `id` and `label`. In `actual`, give each assignment an `asset` and `layer` ID. In `declared`, give each assignment a `design` IRI and `layer` ID. The export uses those recorded members of the deployment's layer scheme. The layer comparison queries use the deployment-specific `profile:` prefix. [Layer questions and examples](../../batches/B62-technical-graph/README.md#deployed-architecture-layers) · [SKOS schemes](https://www.w3.org/TR/skos-reference/#schemes)
+
+Add a `runtime` object when reviewed records identify exact versions, runs or check outcomes. Use deployment-local IDs that distinguish different records, including versions in different tables. Keep the underlying evidence with the mapping.
+
+| Optional list | Fields |
+| --- | --- |
+| `versions` | `id` and discovered `asset`. |
+| `runs` | `id`, `builder` with `workspace`, `kind` and `id`, and a `status` IRI from the reference run-status scheme. Use `ended_at` for the recorded end time with its UTC offset. Completed runs require that time. Add `outputs` with the exact version IDs the run generated. |
+| `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
+| `checks` | `id` and checked `asset`. |
+| `observations` | `id`, `check`, `version` of that asset, evaluating `run`, and reference `result` IRI. Optional `severity` uses the reference severity scheme and `observed_at` uses a timestamp with an explicit UTC offset. |
+| `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
+
+Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)

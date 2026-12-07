@@ -108,3 +108,56 @@ def test_design_graph_cannot_override_a_nonlocal_reference_subject(monkeypatch):
     overlay = b"<https://example.org/reference> a <https://www.omg.org/spec/DPROD/DataProduct> ."
     with pytest.raises(ValueError, match="cannot define or amend"):
         mapping.verified_reference(None, None, preview=True, design=overlay)
+
+
+def test_deployment_design_cannot_supply_a_measure_definition(approved):
+    raw, reviewed, selection = approved
+    external = URIRef("https://example.org/design/external-measure")
+    overlay = Graph()
+    overlay.add((external, RDF.type, DS.MeasureDefinition))
+    reference = mapping.Reference(selection.commit, selection.digest, selection.graph, "design-digest", overlay)
+    reviewed["measures"][0]["measure"] = str(external)
+    with pytest.raises(ValueError, match="no measure definition"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+@pytest.mark.parametrize("triple", [
+    '<https://example.org/reference-only> a <https://www.omg.org/spec/DPROD/DataProduct> .',
+    '<https://example.org/local> <https://www.omg.org/spec/DPROD/outputDataset> <https://example.org/reference-only> .',
+])
+def test_design_graph_cannot_redefine_an_object_only_reference_iri(monkeypatch, triple):
+    identity = "https://example.org/reference-only"
+    frozen = ox.Dataset(ox.parse(
+        f"<https://example.org/active> <https://example.org/p> <{identity}> <https://example.org/graph> .".encode(),
+        format=ox.RdfFormat.N_QUADS,
+    ))
+    rdfstore = type("RdfStore", (), {"dataset_hash": staticmethod(lambda data: "digest")})
+    monkeypatch.setattr(mapping, "release_dataset", lambda *args, **kw: (frozen, "commit", rdfstore))
+    with pytest.raises(ValueError, match="reference"):
+        mapping.verified_reference(None, None, preview=True, design=triple.encode())
+
+
+@pytest.mark.parametrize("malformed", [
+    {"asset": TARGET_NAME},
+    {"asset": TARGET_NAME, "design": [str(DESIGN)]},
+    {"asset": TARGET_NAME, "design": str(DESIGN), "typo": "unexpected"},
+])
+def test_mapping_rejects_wrong_row_fields(approved, malformed):
+    raw, reviewed, reference = approved
+    reviewed["designs"] = [malformed]
+    with pytest.raises(ValueError, match="designs records require only these string fields"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_deployment_member_can_resolve_to_a_reference_product(approved):
+    raw, reviewed, selection = approved
+    reference_graph = Graph()
+    reference_graph.add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
+    reference_graph.add((MEASURE, RDF.type, DS.MeasureDefinition))
+    local_graph = Graph()
+    local_graph.add((DESIGN, DCTERMS.isPartOf, PRODUCT))
+    reference = mapping.Reference(selection.commit, selection.digest, reference_graph, "design-digest", local_graph)
+    output = observation_graph(export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference))
+    relation, = output.subjects(DCAT.hadRole, DEPLOY["profile/implements-design"])
+    assert (relation, DCTERMS.relation, DESIGN) in output
+    assert (DESIGN, DCTERMS.isPartOf, PRODUCT) not in output

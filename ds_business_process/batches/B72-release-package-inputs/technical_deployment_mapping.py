@@ -3,11 +3,11 @@
 from dataclasses import dataclass
 from hashlib import sha256
 import json
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import pyoxigraph as ox
 from rdflib import Dataset, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS
+from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS
 
 from compare_deployment import qualified
 from load_fuseki import release_dataset
@@ -15,7 +15,14 @@ from load_fuseki import release_dataset
 
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 DPROD = Namespace("https://www.omg.org/spec/DPROD/")
-FAMILIES = ("designs", "measures", "builders", "replacements")
+FIELDS = {
+    "designs": {"asset", "design"},
+    "measures": {"asset", "metric", "measure"},
+    "builders": {"asset", "workspace", "kind", "id"},
+    "replacements": {"asset", "previous"},
+}
+BUILDER_ID = ("workspace", "kind", "id")
+DESIGN_BASE = "https://relative-design.invalid/"
 
 
 @dataclass(frozen=True)
@@ -24,6 +31,7 @@ class Reference:
     digest: str
     graph: Dataset
     design_digest: str | None = None
+    design_graph: Graph | None = None
 
 
 def verified_reference(bundle, index, *, preview, design=None):
@@ -33,16 +41,20 @@ def verified_reference(bundle, index, *, preview, design=None):
         data=ox.serialize(selected, format=ox.RdfFormat.N_QUADS), format="nquads",
     )
     design_digest = None
+    overlay = None
     if design is not None:
         design_digest = sha256(design).hexdigest()
-        overlay = Graph().parse(data=design, format="turtle")
-        frozen_subjects = set(graph.subjects())
-        if any(str(node).startswith(str(DS)) or node in frozen_subjects for node in overlay.subjects()
-               if isinstance(node, URIRef)):
-            raise ValueError("The reviewed design cannot define or amend a reference subject.")
-        stored = graph.graph(URIRef(f"urn:sha256:{design_digest}"))
-        stored += overlay
-    return Reference(commit, digest, graph, design_digest)
+        overlay = Graph().parse(data=design, format="turtle", publicID=DESIGN_BASE)
+        frozen_terms = {term for triple in graph for term in triple if isinstance(term, URIRef)}
+        for subject, predicate, obj in overlay:
+            if any(isinstance(term, URIRef) and str(term).startswith(DESIGN_BASE)
+                   for term in (subject, predicate, obj)):
+                raise ValueError("The reviewed design must use absolute IRIs.")
+            if isinstance(subject, URIRef) and (str(subject).startswith(str(DS)) or subject in frozen_terms):
+                raise ValueError("The reviewed design cannot define or amend a reference term.")
+            if predicate in {DPROD.outputDataset, DPROD.outputPort} and obj in frozen_terms:
+                raise ValueError("The reviewed design cannot assign an output already named by the reference.")
+    return Reference(commit, digest, graph, design_digest, overlay)
 
 
 def relate(graph, deployment, source, target, role, capture, authority, *, details=()):
@@ -72,8 +84,12 @@ def reference_iri(value, reference):
     return iri
 
 
-def approved_design(value, reference):
+def approved_design(value, selection):
+    reference = selection.graph
     design = reference_iri(value, reference)
+    if selection.design_graph is not None and (design, None, None) in selection.design_graph:
+        reference = reference + selection.design_graph
+        reference_iri(value, reference)
     if (design, RDF.type, DPROD.DataProduct) in reference:
         return design
     products = set(reference.objects(design, DCTERMS.isPartOf))
@@ -100,7 +116,7 @@ def add_designs(rows, assets, reference, deployment, graph, capture):
         relate(graph, deployment, design, asset, "implements-design", capture, None)
 
 
-def add_measures(rows, assets, readings, reference, graph):
+def add_measures(rows, assets, readings, reference, deployment, graph, capture):
     aliases = set()
     for row in rows:
         asset = observed_asset(assets, row["asset"])
@@ -109,7 +125,8 @@ def add_measures(rows, assets, readings, reference, graph):
         reading = readings.get(name, {})
         if not isinstance(metric, str) or not metric.strip() or reading.get("status") != "interpreted":
             raise ValueError("A reviewed measure mapping requires an interpreted metric view and its metric name.")
-        match = [field for field in reading["measures"] if field["name"].lower() == metric.lower()]
+        match = [field for field in reading["measures"] if isinstance(field.get("name"), str)
+                 and field["name"].lower() == metric.lower()]
         identity = (asset, metric.lower())
         if len(match) != 1 or identity in aliases:
             raise ValueError(f"Expected one reviewed definition for metric {metric} in {name}.")
@@ -119,35 +136,81 @@ def add_measures(rows, assets, readings, reference, graph):
             raise ValueError(f"The selected reference has no measure definition {measure}.")
         graph.add((asset, RDF.type, DS.MetricView))
         graph.add((asset, DS.implements, measure))
+        relation = relate(graph, deployment, measure, asset, "implements-measure", capture, None,
+                          details=(metric.lower(),))
+        graph.add((relation, deployment["profile/reviewedMetricName"], Literal(match[0]["name"])))
 
 
-def add_builders(rows, assets, report, deployment, graph):
-    if not rows:
-        return
-    builders = {}
-    kinds = {"JOB": DS.Job, "PIPELINE": DS.Pipeline}
-    for record in report.get("builders", []):
-        identity = tuple(record[key] for key in ("workspace", "kind", "id"))
-        if identity in builders:
-            raise ValueError("Builder metadata contains repeated identities.")
-        builders[identity] = record
+def builder_identity(row):
+    if not isinstance(row, dict) or any(not isinstance(row.get(key), str) for key in BUILDER_ID):
+        raise ValueError("A builder record requires string workspace, kind and identifier fields.")
+    return tuple(row[key] for key in BUILDER_ID)
+
+
+class BuilderPlans:
+    def __init__(self, report, deployment, graph):
+        self.records = {}
+        definitions = report.get("builders", [])
+        if not isinstance(definitions, list):
+            raise ValueError("Builder metadata must be a list of records.")
+        for record in definitions:
+            identity = builder_identity(record)
+            if identity in self.records:
+                raise ValueError("Builder metadata contains repeated identities.")
+            self.records[identity] = record
+        self.deployment = deployment
+        self.graph = graph
+
+    def plan(self, row, *, historical=False):
+        identity = builder_identity(row)
+        if not all(identity):
+            raise ValueError("A reviewed builder requires a workspace, kind and identifier.")
+        workspace, kind, identifier = identity
+        kinds = {"JOB": DS.Job, "PIPELINE": DS.Pipeline}
+        builder = self.records.get(identity, {})
+        active = builder.get("status") == "observed" and builder.get("deleted_us") is None
+        recorded = active or (historical and builder.get("status") == "deleted")
+        if kind not in kinds or not recorded:
+            raise ValueError("A reviewed builder designation requires an active, observed Job or Pipeline."
+                             if not historical else "A recorded run requires an observed Job or Pipeline.")
+        key = sha256(json.dumps(identity).encode()).hexdigest()
+        node = self.deployment[f"builder/{key}"]
+        self.graph.add((node, RDF.type, kinds[kind]))
+        self.graph.add((node, DCTERMS.identifier, Literal(identifier)))
+        self.graph.add((node, self.deployment["profile/reportedWorkspace"], Literal(workspace)))
+        if builder.get("name"):
+            self.graph.add((node, RDFS.label, Literal(builder["name"])))
+        return node
+
+
+def add_builders(rows, assets, plans, graph):
     for row in rows:
         asset = observed_asset(assets, row["asset"])
-        identity = tuple(row[key] for key in ("workspace", "kind", "id"))
-        workspace, kind, identifier = identity
-        builder = builders.get(identity, {})
-        if (not all(isinstance(value, str) and value for value in identity)
-                or kind not in kinds or builder.get("status") != "observed"
-                or builder.get("deleted_us") is not None):
-            raise ValueError("A reviewed builder designation requires an active, observed Job or Pipeline.")
-        key = sha256(json.dumps(identity).encode()).hexdigest()
-        node = deployment[f"builder/{key}"]
-        graph.add((node, RDF.type, kinds[kind]))
-        graph.add((node, DCTERMS.identifier, Literal(identifier)))
-        graph.add((node, deployment["profile/reportedWorkspace"], Literal(workspace)))
-        if builder.get("name"):
-            graph.add((node, RDFS.label, Literal(builder["name"])))
-        graph.add((asset, DS.builtBy, node))
+        graph.add((asset, DS.builtBy, plans.plan(row)))
+
+
+def add_layers(profile, assets, reference, deployment, graph):
+    if not isinstance(profile, dict) or set(profile) - {"concepts", "actual", "declared"}:
+        raise ValueError("Use a reviewed layer scheme and explicit actual and declared assignments.")
+    scheme = deployment["profile/layers"]
+    graph.add((scheme, RDF.type, SKOS.ConceptScheme))
+    layers = {}
+    for record in profile.get("concepts", []):
+        key, label = record["id"], record["label"]
+        if not all(isinstance(value, str) and value.strip() for value in (key, label)) or key in layers:
+            raise ValueError("A reviewed layer requires a unique ID and label.")
+        layer = deployment[f"profile/layer/{quote(key, safe='')}"]
+        layers[key] = layer
+        graph.add((layer, RDF.type, SKOS.Concept))
+        graph.add((layer, SKOS.inScheme, scheme))
+        graph.add((layer, SKOS.prefLabel, Literal(label)))
+    for family, predicate in (("actual", "actualLayer"), ("declared", "declaredLayer")):
+        for row in profile.get(family, []):
+            subject = (observed_asset(assets, row["asset"]) if family == "actual"
+                       else approved_design(row["design"], reference))
+            if row["layer"] not in layers:
+                raise ValueError("A layer assignment must name a member of the reviewed scheme.")
+            graph.add((subject, deployment[f"profile/{predicate}"], layers[row["layer"]]))
 
 
 def add_replacements(rows, assets, graph):
@@ -169,17 +232,29 @@ def apply_mapping(mapping, discovery_digest, reference, report, readings, assets
         raise ValueError("The reviewed mappings select a different reference release.")
     if mapping.get("design_sha256") != reference.design_digest:
         raise ValueError("The reviewed mappings select a different deployment design.")
-    if set(mapping) - {"discovery_sha256", "reference_commit", "reference_sha256", "design_sha256", *FAMILIES}:
+    if set(mapping) - {"discovery_sha256", "reference_commit", "reference_sha256", "design_sha256",
+                       "layers", "runtime", *FIELDS}:
         raise ValueError("The reviewed mapping contains an unknown field.")
-    for family in FAMILIES:
+    for family, fields in FIELDS.items():
         rows = mapping.get(family, [])
-        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-            raise ValueError(f"Reviewed {family} require a list of records.")
+        if not isinstance(rows, list) or any(
+            not isinstance(row, dict) or set(row) != fields
+            or any(not isinstance(value, str) or not value.strip() for value in row.values()) for row in rows
+        ):
+            raise ValueError(f"Reviewed {family} records require only these string fields: {', '.join(sorted(fields))}.")
     graph.add((capture, deployment["profile/referenceCommit"], Literal(reference.commit)))
     graph.add((capture, deployment["profile/referenceSha256"], Literal(reference.digest)))
     if reference.design_digest is not None:
         graph.add((capture, deployment["profile/designSha256"], Literal(reference.design_digest)))
-    add_designs(mapping.get("designs", []), assets, reference.graph, deployment, graph, capture)
-    add_measures(mapping.get("measures", []), assets, readings, reference.graph, graph)
-    add_builders(mapping.get("builders", []), assets, report, deployment, graph)
+    add_designs(mapping.get("designs", []), assets, reference, deployment, graph, capture)
+    add_measures(mapping.get("measures", []), assets, readings, reference.graph, deployment, graph, capture)
+    if "layers" in mapping:
+        add_layers(mapping["layers"], assets, reference, deployment, graph)
     add_replacements(mapping.get("replacements", []), assets, graph)
+    if mapping.get("builders") or "runtime" in mapping:
+        plans = BuilderPlans(report, deployment, graph)
+        add_builders(mapping.get("builders", []), assets, plans, graph)
+        if "runtime" in mapping:
+            from technical_execution_evidence import add_runtime
+
+            add_runtime(mapping["runtime"], assets, plans, reference.graph, deployment, graph)
