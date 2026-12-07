@@ -9,7 +9,7 @@ import re
 import runpy
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -30,14 +30,8 @@ TAXONOMY_REPORT = f"{OLD_ONTOLOGY}/build/output/step3-taxonomy-report.md"
 ORIGINAL_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 INTAKE = Namespace("https://w3id.org/mpc/ontology/intake/")
 ORIGINAL_APQC = URIRef("https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2")
-LANGUAGE_PROPERTIES = {
-    SKOS.prefLabel, SKOS.altLabel, SKOS.definition, SKOS.scopeNote, SKOS.example, RDFS.label, RDFS.comment,
-    DCTERMS.title, DCTERMS.description, DCTERMS.publisher, DCTERMS.rights,
-    *(INTAKE[name] for name in (
-        "keyInputs", "primaryOutput", "relatedConcepts", "responsibleDomain", "processHorizon", "primaryPurpose",
-        "referenceSources", "terminologyNotes", "conceptTypeCheck", "parkedChildren", "status", "level", "apqcDecision",
-    )),
-}
+NON_PROSE_PROPERTIES = {SKOS.notation, DCTERMS.identifier, DCTERMS.issued, OWL.deprecated}
+PROCESS_PROPERTIES = {SKOS.broader, SKOS.notation, SKOS.definition, OWL.deprecated, INTAKE.status}
 ASSIGNABLE_FIELDS = {"skos_notation", "minted", "proposed_repo_id"}
 IDENTITY = runpy.run_path(str(HERE / "trace_predecessor_identity.py"))
 AUTHORITY = runpy.run_path(str(PROJECT / "process-authority/authority_graph.py"))
@@ -90,14 +84,21 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
     if original != duplicate:
         raise ValueError("The two frozen Step 3 taxonomy files have different bytes.")
     graph = Graph().parse(data=original, format="turtle")
+    if (ORIGINAL_SCHEME, RDF.type, SKOS.ConceptScheme) not in graph:
+        raise ValueError("The archived Step 3 taxonomy has no recognized ConceptScheme.")
+    if (ORIGINAL_APQC, RDF.type, DCTERMS.BibliographicResource) not in graph:
+        raise ValueError("The archived taxonomy is missing its APQC edition resource.")
     indexed, _ = IDENTITY["snapshot_index"](identities)
     records = {URIRef(iri): row for iri, row in indexed.items()}
     by_slug = {row["slug"]: iri for iri, row in records.items()}
     nodes = set(graph.subjects(SKOS.inScheme, ORIGINAL_SCHEME))
     if nodes != records.keys() or nodes != set(graph.subjects(RDF.type, SKOS.Concept)):
         raise ValueError("The Step 3 process set disagrees with the earlier Step 2 identities.")
+    if any(node not in nodes for prop in PROCESS_PROPERTIES for node in graph.subjects(prop, None)):
+        raise ValueError("The archived taxonomy asserts process properties outside its process scheme.")
     roots = {iri for iri, row in records.items() if row["parent_slug"] is None}
-    if roots != set(graph.objects(ORIGINAL_SCHEME, SKOS.hasTopConcept)):
+    if (roots != set(graph.objects(ORIGINAL_SCHEME, SKOS.hasTopConcept))
+            or roots != set(graph.subjects(SKOS.topConceptOf, ORIGINAL_SCHEME))):
         raise ValueError("The Step 3 root set disagrees with the earlier Step 2 identities.")
     for node, row in records.items():
         parents = {by_slug[row["parent_slug"]]} if row["parent_slug"] is not None else set()
@@ -124,15 +125,25 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
     references = list(graph.subject_objects(DCTERMS.references))
     if any(node not in approved for node, _ in labels + references):
         raise ValueError("An archived alternative label or reference lacks its workbook approval.")
-    if any((target, DCTERMS.isPartOf, ORIGINAL_APQC) not in graph
-           or (target, RDF.type, DCTERMS.BibliographicResource) not in graph
-           or not str(graph.value(target, DCTERMS.identifier, any=False)).isdigit()
-           for _, target in references):
-        raise ValueError("An archived APQC reference lacks its verified edition or element identifier.")
-    adopted = {node for node in definitions for source in graph.objects(node, DCTERMS.source)
-               if (source, DCTERMS.isPartOf, ORIGINAL_APQC) in graph}
-    authored = {node for node in definitions for source in graph.objects(node, DCTERMS.source)
-                if str(graph.value(source, DCTERMS.title)).startswith("Human-authored definition, approved")}
+    if any(not AUTHORITY["is_text"](label) for _, label in labels):
+        raise ValueError("An archived alternative label lacks text.")
+    for target in {target for _, target in references}:
+        identifiers = set(graph.objects(target, DCTERMS.identifier))
+        identifier = next(iter(identifiers)) if len(identifiers) == 1 else None
+        if ((target, RDF.type, DCTERMS.BibliographicResource) not in graph
+                or set(graph.objects(target, DCTERMS.isPartOf)) != {ORIGINAL_APQC}
+                or not isinstance(identifier, Literal) or identifier.language is not None
+                or identifier.datatype not in {None, XSD.string} or not re.fullmatch(r"[0-9]+", str(identifier))):
+            raise ValueError("An archived APQC reference lacks its verified edition or element identifier.")
+    sources = {(node, source) for node in definitions for source in graph.objects(node, DCTERMS.source)}
+    titles = {}
+    for source in {source for _, source in sources}:
+        values = set(graph.objects(source, DCTERMS.title))
+        if len(values) != 1 or any(not AUTHORITY["is_text"](title) for title in values):
+            raise ValueError("An archived definition source must have one text title.")
+        titles[source] = str(next(iter(values)))
+    adopted = {node for node, source in sources if (source, DCTERMS.isPartOf, ORIGINAL_APQC) in graph}
+    authored = {node for node, source in sources if titles[source].startswith("Human-authored definition, approved")}
     breakdown = re.findall(
         r"^- `skos:definition` present: (\d+) of (\d+) \((\d+) triangulated APQC/EIA, "
         r"(\d+) human-authored L1-L3, (\d+) workbook-approved\)$", report, re.MULTILINE
@@ -142,8 +153,8 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
     ):
         raise ValueError("The historical Step 3 definition breakdown disagrees with its graph.")
     untagged = sum(
-        isinstance(value, Literal) and value.language is None and isinstance(value.value, str)
-        for predicate in LANGUAGE_PROPERTIES for value in graph.objects(None, predicate)
+        isinstance(value, Literal) and value.language is None and predicate not in NON_PROSE_PROPERTIES
+        for _, predicate, value in graph
     )
     metrics = {
         "Concepts": ("Process concepts", len(nodes)),
@@ -285,23 +296,27 @@ def verify_current_core(graph, dispositions):
     used = {term for triple in graph for term in triple if isinstance(term, URIRef)}
     if legacy & used:
         raise ValueError("The working Core contains an IRI from the predecessor process map.")
-    if processes != set(graph.subjects(AUTHORITY["DS"].taxonomyLevel, None)):
+    if (processes != set(graph.subjects(AUTHORITY["DS"].taxonomyLevel, None))
+            or processes != AUTHORITY["core_processes"](graph, scheme)):
         raise ValueError("The working Core process scheme and taxonomy levels disagree.")
-    roots = set()
-    for process in processes:
+    deprecation = {process: AUTHORITY["deprecated"](graph, process) for process in sorted(processes)}
+    levels = {}
+    for process, retired in deprecation.items():
         _, level = AUTHORITY["process_identity"](graph, process, scheme)
         AUTHORITY["literal"](graph, process, SKOS.prefLabel)
-        if level == 0:
-            roots.add(process)
-    if roots != set(graph.objects(scheme, SKOS.hasTopConcept)):
-        raise ValueError("The working Core root set differs from its level-zero processes.")
+        AUTHORITY["literal"](graph, process, SKOS.definition, required=not retired)
+        if any(not AUTHORITY["is_text"](label) for label in graph.objects(process, SKOS.altLabel)):
+            raise ValueError(f"Invalid working Core alternative label for {process}.")
+        if not retired:
+            levels[process] = level
+    AUTHORITY["core_parents"](graph, scheme, levels)
     for row in dispositions:
         if row["status"] == "excluded":
             continue
         process = URIRef(row["new_iri"])
         if process not in processes:
             raise ValueError(f"No working Core process exists for {process}.")
-        if AUTHORITY["deprecated"](graph, process) != (row["status"] == "deprecated"):
+        if deprecation[process] != (row["status"] == "deprecated"):
             raise ValueError(f"Current deprecation disagrees with the disposition for {process}.")
 
 

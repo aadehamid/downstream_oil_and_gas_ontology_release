@@ -181,6 +181,13 @@ def test_current_report_rejects_a_bad_header_or_current_target(tmp_path, monkeyp
         report()
 
 
+def test_current_report_rejects_a_symbolic_predecessor(monkeypatch):
+    report = runpy.run_path(str(BATCH / "core_structure_report.py"))["current_report"]
+    monkeypatch.setitem(report.__globals__["IDENTITY"], "BASELINE", "HEAD")
+    with pytest.raises(ValueError, match="name a Git commit directly"):
+        report()
+
+
 @pytest.mark.parametrize(("lexical", "is_active"), [("true", False), ("1", False), ("0", True)])
 def test_core_hierarchy_and_report_use_the_boolean_deprecation_value(lexical, is_active):
     scheme = URIRef("https://w3id.org/ds-bp/ontology/modules/core")
@@ -223,12 +230,35 @@ def test_archived_taxonomy_copy_and_report_agree_with_the_earlier_snapshot():
         verify(original, duplicate, earlier, historical.replace("`L0-enabling-functions`", "`missing-root`"))
     with pytest.raises(ValueError, match="taxonomy and identity snapshot disagree"):
         verify(original, duplicate, [dict(earlier[0], name="Incorrect title"), *earlier[1:]], historical)
+    with pytest.raises(ValueError, match="Duplicate or blank predecessor slug"):
+        verify(original, duplicate, [*earlier, earlier[0]], historical)
+    with pytest.raises(ValueError, match="definition breakdown disagrees"):
+        verify(original, duplicate, earlier, historical.replace("0 human-authored L1-L3", "1 human-authored L1-L3"))
 
 
 @pytest.mark.parametrize(("defect", "message"), [
     ("untagged publisher", "Untagged literals"),
+    ("typed publisher", "Untagged literals"),
+    ("editorial note", "Untagged literals"),
     ("deprecated identity", "deprecation flags"),
     ("unidentified reference", "APQC reference"),
+    ("IRI identifier", "APQC reference"),
+    ("numeric identifier", "APQC reference"),
+    ("non-ASCII identifier", "APQC reference"),
+    ("untyped edition", "APQC edition"),
+    ("missing APQC element edition", "APQC reference"),
+    ("blank alternative label", "alternative label"),
+    ("untyped scheme", "ConceptScheme"),
+    ("foreign parent statement", "outside its process scheme"),
+    ("foreign definition", "outside its process scheme"),
+    ("ambiguous source title", "one text title"),
+    ("blocked definition", "defines a blocked or retired process"),
+    ("retired definition", "defines a blocked or retired process"),
+    ("approved without definition", "lacks its archived definition"),
+    ("unapproved alternative label", "lacks its workbook approval"),
+    ("unapproved reference", "lacks its workbook approval"),
+    ("missing APQC element type", "APQC reference"),
+    ("blank definition", "non-empty text"),
 ])
 def test_archive_report_rejects_bad_graph_content(defect, message):
     tools = runpy.run_path(str(BATCH / "core_structure_report.py"))
@@ -236,15 +266,64 @@ def test_archive_report_rejects_bad_graph_content(defect, message):
     historical = predecessor(Path(tools["TAXONOMY_REPORT"])).decode("utf-8")
     graph = Graph().parse(data=predecessor(Path(tools["TAXONOMY_INPUTS"][0])), format="turtle")
     apqc = tools["ORIGINAL_APQC"]
-    if defect == "untagged publisher":
+    scheme = tools["ORIGINAL_SCHEME"]
+    if defect in {"untagged publisher", "typed publisher"}:
         label = graph.value(apqc, DCTERMS.publisher, any=False)
-        graph.set((apqc, DCTERMS.publisher, Literal(str(label))))
+        datatype = URIRef("https://example.org/plain-text") if defect == "typed publisher" else None
+        graph.set((apqc, DCTERMS.publisher, Literal(str(label), datatype=datatype)))
     elif defect == "deprecated identity":
         subject, value = next(graph.subject_objects(OWL.deprecated))
         graph.set((subject, OWL.deprecated, Literal(not value.toPython())))
+    elif defect == "untyped scheme":
+        graph.remove((scheme, RDF.type, SKOS.ConceptScheme))
+    elif defect == "untyped edition":
+        graph.remove((apqc, RDF.type, DCTERMS.BibliographicResource))
+    elif defect == "blank alternative label":
+        node, label = next(graph.subject_objects(SKOS.altLabel))
+        graph.remove((node, SKOS.altLabel, label))
+        graph.add((node, SKOS.altLabel, Literal("", lang="en")))
+    elif defect == "missing APQC element edition":
+        _, target = next(graph.subject_objects(DCTERMS.references))
+        graph.remove((target, DCTERMS.isPartOf, apqc))
+    elif defect == "missing APQC element type":
+        _, target = next(graph.subject_objects(DCTERMS.references))
+        graph.remove((target, RDF.type, DCTERMS.BibliographicResource))
+    elif defect in {"blocked definition", "retired definition", "unapproved alternative label", "unapproved reference"}:
+        blocked = next(graph.subjects(tools["INTAKE"].status, Literal("blocked", lang="en")))
+        if defect in {"blocked definition", "retired definition"}:
+            node = blocked if defect == "blocked definition" else next(graph.subjects(OWL.deprecated, Literal(True)))
+            graph.add((node, SKOS.definition, Literal("Unexpected definition", lang="en")))
+        elif defect == "unapproved alternative label":
+            graph.add((blocked, SKOS.altLabel, Literal("Unexpected label", lang="en")))
+        else:
+            _, target = next(graph.subject_objects(DCTERMS.references))
+            graph.add((blocked, DCTERMS.references, target))
+    elif defect in {"approved without definition", "blank definition"}:
+        node = next(graph.subjects(SKOS.altLabel, None))
+        graph.remove((node, SKOS.definition, None))
+        if defect == "blank definition":
+            graph.add((node, SKOS.definition, Literal("", lang="en")))
+    elif defect in {"editorial note", "foreign parent statement", "foreign definition", "ambiguous source title"}:
+        node, predicate, value = next(graph.triples((None, tools["INTAKE"].terminologyNotes, None)))
+        graph.remove((node, predicate, value))
+        if defect == "editorial note":
+            graph.add((node, SKOS.editorialNote, Literal("untagged prose")))
+        elif defect == "foreign parent statement":
+            graph.add((scheme, SKOS.broader, node))
+        elif defect == "foreign definition":
+            graph.add((apqc, SKOS.definition, Literal("Unexpected definition", lang="en")))
+        else:
+            source = next(graph.objects(None, DCTERMS.source))
+            graph.add((source, DCTERMS.title, Literal("Human-authored definition, approved", lang="en")))
     else:
         _, target = next(graph.subject_objects(DCTERMS.references))
-        graph.set((target, DCTERMS.identifier, Literal("not-an-element")))
+        identifier = {
+            "unidentified reference": Literal("not-an-element"),
+            "IRI identifier": URIRef("10252"),
+            "numeric identifier": Literal(10252),
+            "non-ASCII identifier": Literal("²³"),
+        }[defect]
+        graph.set((target, DCTERMS.identifier, identifier))
     broken = graph.serialize(format="turtle", encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         tools["verify_taxonomy_snapshot"](broken, broken, earlier, historical)
@@ -253,7 +332,18 @@ def test_archive_report_rejects_bad_graph_content(defect, message):
 @pytest.mark.parametrize(("defect", "message"), [
     ("predecessor predicate", "predecessor process map"),
     ("untyped process", "taxonomy levels disagree"),
-    ("wrong root", "root set differs"),
+    ("wrong root", "Invalid Core root"),
+    ("deprecated root", "root outside the active hierarchy"),
+    ("root with parent", "Invalid Core root"),
+    ("non-root top", "non-root Core concept"),
+    ("missing parent", "requires one direct parent"),
+    ("stray namespace subject", "taxonomy levels disagree"),
+    ("bad unmapped deprecation", "Invalid deprecation flag"),
+    ("bad process identity", "Invalid Core concept identity"),
+    ("bad preferred label", "non-empty text"),
+    ("bad definition", "non-empty text"),
+    ("bad alternative label", "alternative label"),
+    ("wrong map deprecation", "deprecation disagrees"),
 ])
 def test_current_taxonomy_checks_the_entire_graph(defect, message):
     tools = runpy.run_path(str(BATCH / "core_structure_report.py"))
@@ -262,13 +352,39 @@ def test_current_taxonomy_checks_the_entire_graph(defect, message):
         rows = list(csv.DictReader(stream))
     scheme = tools["AUTHORITY"]["core_scheme"](graph)
     root = next(graph.objects(scheme, SKOS.hasTopConcept))
+    child, parent = next(graph.subject_objects(SKOS.broader))
     if defect == "predecessor predicate":
         old_iri = next(row["baseline_iri"] for row in rows if row["status"] == "excluded")
         graph.add((root, URIRef(old_iri), Literal("synthetic legacy predicate")))
     elif defect == "untyped process":
         graph.add((URIRef("https://example.org/malformed"), SKOS.inScheme, scheme))
-    else:
+    elif defect == "wrong root":
         graph.remove((scheme, SKOS.hasTopConcept, root))
+    elif defect == "deprecated root":
+        graph.add((root, OWL.deprecated, Literal(True)))
+    elif defect == "root with parent":
+        graph.add((root, SKOS.broader, child))
+    elif defect == "non-root top":
+        graph.add((child, SKOS.topConceptOf, scheme))
+    elif defect == "missing parent":
+        graph.remove((child, SKOS.broader, parent))
+    elif defect == "stray namespace subject":
+        graph.add((tools["AUTHORITY"]["DS"]["process/DSBP-P-999999"], RDF.type, SKOS.Concept))
+    elif defect == "bad unmapped deprecation":
+        mapped = {row["new_iri"] for row in rows}
+        unmapped = next(node for node in graph.subjects(SKOS.inScheme, scheme) if str(node) not in mapped)
+        graph.set((unmapped, OWL.deprecated, Literal("true")))
+    elif defect == "bad process identity":
+        graph.set((child, SKOS.notation, Literal("DSBP-P-999999")))
+    elif defect == "bad preferred label":
+        graph.set((child, SKOS.prefLabel, URIRef("urn:bad-label")))
+    elif defect == "bad definition":
+        graph.set((child, SKOS.definition, Literal("", lang="en")))
+    elif defect == "bad alternative label":
+        graph.add((child, SKOS.altLabel, URIRef("urn:bad-label")))
+    else:
+        mapped = next(row for row in rows if row["new_iri"] and row["status"] != "deprecated")
+        mapped["status"] = "deprecated"
     with pytest.raises(ValueError, match=message):
         tools["verify_current_core"](graph, rows)
 
