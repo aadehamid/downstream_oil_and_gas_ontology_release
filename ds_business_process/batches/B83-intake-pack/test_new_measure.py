@@ -63,6 +63,9 @@ def test_out_of_list_evidence_must_match_the_signed_url_and_public_bibliography(
     unrelated = {**answers, "3.5.detail": "Section 4. https://example.org/unrelated."}
     with pytest.raises(ValueError, match="signed 3.5 detail"):
         new_measure.validate_sources(None, {}, kpi, sources, unrelated)
+    omitted = {**answers, "3.5.detail": f"Section 4. {SOURCE}. Read https://example.org/second-guide too."}
+    with pytest.raises(ValueError, match="every source URL"):
+        new_measure.validate_sources(None, {}, kpi, sources, omitted)
     with pytest.raises(ValueError, match="public bibliography owner"):
         new_measure.validate_sources(None, {}, kpi, sources, answers)
     subject = URIRef(SOURCE)

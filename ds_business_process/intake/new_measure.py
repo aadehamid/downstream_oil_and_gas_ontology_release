@@ -105,9 +105,16 @@ def validate_sources(source, packages, graph, passages, answers):
     locator = one(answers, "3.5.detail")
     extras = citations - required
     if "@new-document" in rules.values(answers, "3.5"):
-        recorded = {url.rstrip(".,;)") for url in re.findall(r'https?://[^\s<>"]+', locator)}
+        recorded = set()
+        for url in re.findall(r'https?://[^\s<>"]+', locator):
+            url = url.rstrip(".,;")
+            if url.endswith(")") and url.count(")") > url.count("("):
+                url = url[:-1]
+            recorded.add(url)
         if not extras or not extras <= recorded:
             raise ValueError("Any source absent from the pick list must be named by URL in the signed 3.5 detail.")
+        if not recorded <= citations:
+            raise ValueError("Supply a passage for every source URL in the signed 3.5 detail.")
     elif extras:
         raise ValueError("The authoring evidence adds a source the signed intake did not identify.")
     if not required <= citations:
@@ -137,7 +144,7 @@ def build(source, cat, selection, intake, authoring_bytes):
     signers = {item["id"]: cat.meaning(item, intake.form) for item in cat.signers(intake.form)
                if item["id"] in intake.sign_offs and intake.sign_offs[item["id"]].get("name", "").strip()}
     required = {"data-owner", "domain-confirmation", "architect"}
-    if not required <= signers.keys():
+    if not required <= signers.keys() <= required | {"domain-owner"}:
         raise ValueError("A new measure needs Data Owner, Domain Owner and Architect sign-off.")
     approval.require_signed_form(intake.as_dict(), signers)
     packages = {row["module"]: row for row in selection["inputs"]}
