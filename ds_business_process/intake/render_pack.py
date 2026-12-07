@@ -73,6 +73,10 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES) if name != "settings.toml"}
     outputs["settings.toml"] = settings_content
+    source_form_link = b'href="README.md#build-the-offline-forms"'
+    if outputs[page.GUIDE].count(source_form_link) != 1:
+        raise ValueError("The intake guide must link to the form build instructions once.")
+    outputs[page.GUIDE] = outputs[page.GUIDE].replace(source_form_link, f'href="{HTML}"'.encode("utf-8"))
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
     filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built,
                                     allow_inapplicable=settings is not None)

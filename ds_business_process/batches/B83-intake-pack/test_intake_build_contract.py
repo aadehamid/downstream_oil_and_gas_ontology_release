@@ -26,6 +26,18 @@ def selection(tmp_path, monkeypatch):
     return source, index, tmp_path / "intake", built
 
 
+def test_pack_links_the_guide_to_the_generated_form(selection):
+    source, index, output, _ = selection
+    render_pack.render(source, index, output)
+
+    guide = (output / render_pack.page.GUIDE).read_text(encoding="utf-8")
+    form = (output / render_pack.HTML).read_text(encoding="utf-8")
+    assert f'href="{render_pack.HTML}"' in guide
+    assert 'href="README.md#build-the-offline-forms"' not in guide
+    assert f'href="{render_pack.page.GUIDE}"' in form
+    render_pack.render(source, index, output, verify=True)
+
+
 @pytest.mark.parametrize(("field", "value"), [
     ("allowBlank", False),
     ("showErrorMessage", True),

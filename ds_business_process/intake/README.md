@@ -43,6 +43,25 @@ The catalogue tests verify question IDs, required fact routes and earlier workbo
 For a marked file preview, pass `--preview` and select its index. Add `--verify` to check the existing pack. Verification compares the browser form and lists byte for byte. It checks the workbook's sheets, cells, validation rules and hidden columns against a fresh build. Build into a new directory. If the builder reports a write failure during staging, you can retry at the same new path. The builder refuses an existing pack. [Pack build tests](../batches/B83-intake-pack/test_intake_build_contract.py)
 
 
+## Rehearse the browser form
+
+Run the browser check on the built pack after you verify it. Install
+Playwright Core in a tools directory outside the pack and source checkout.
+Use Node.js and an installed Google Chrome or Microsoft Edge. The check
+opens the form from disk and refuses requests outside the local form and guide.
+
+Set `pack` to the built pack and `tools` to your local tools directory.
+Install the dependency with `npm install --prefix "$tools" playwright-core@1.56.1`.
+
+Run `NODE_PATH="$tools/node_modules" node ds_business_process/batches/B83-intake-pack/test_intake_browser.mjs "$pack/kpi-intake-form.html"`.
+
+The command tries Chrome, then Edge. Pass `--browser chrome` or
+`--browser msedge` to select one, or pass an installed browser executable as
+the second positional argument. Pass `--shots /path/to/screenshots` to save
+screenshots of the form, routes, sign-off, mobile layout and guide. The check
+returns a nonzero status if an assertion fails or the browser reports an
+unexpected request or error.
+
 ## Build a pack for a deployment
 
 Keep the deployment Turtle file outside the reference bundle and source checkout. Include instance records and their source documents in that file.

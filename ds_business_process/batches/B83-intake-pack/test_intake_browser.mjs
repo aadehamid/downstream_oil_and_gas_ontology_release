@@ -1,25 +1,61 @@
 // Exercise the numbered answer slots in a built, offline intake form.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 
-const [form, executablePath] = process.argv.slice(2);
-assert.ok(form && executablePath, "Supply the built HTML form and the path to local Chrome.");
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    browser: { type: "string" },
+    shots: { type: "string" },
+    help: { type: "boolean", short: "h" },
+  },
+});
+if (values.help) {
+  console.log("Usage: node test_intake_browser.mjs FORM [BROWSER_PATH | --browser chrome|msedge] [--shots DIRECTORY]");
+  process.exit(0);
+}
+const [form, executablePath] = positionals;
+assert.ok(form && positionals.length <= 2, "Supply the built HTML form and at most one browser path.");
+assert.ok(!values.browser || ["chrome", "msedge"].includes(values.browser), "Choose chrome or msedge.");
+assert.ok(!values.browser || !executablePath, "Supply either a browser channel or an executable path.");
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const browser = await chromium.launch({ executablePath, headless: true });
+const problems = [];
+let browser;
+const channels = executablePath ? [null] : values.browser ? [values.browser] : ["chrome", "msedge"];
+for (const channel of channels) {
+  try {
+    browser = await chromium.launch({ executablePath, channel: channel ?? undefined, headless: true });
+    break;
+  } catch (error) {
+    problems.push((channel ?? executablePath) + ": " + error.message.split("\n")[0]);
+  }
+}
+assert.ok(browser, "Install Google Chrome or Microsoft Edge.\n" + problems.join("\n"));
+const network = [], errors = [];
 try {
-  const context = await browser.newContext({ acceptDownloads: true });
+  if (values.shots) await mkdir(values.shots, { recursive: true });
+  const formUrl = pathToFileURL(form).href;
+  const guideUrl = pathToFileURL(join(dirname(form), "how-to-use-the-form.html")).href;
+  const context = await offlineContext(browser, [formUrl, guideUrl], network, errors);
   const page = await context.newPage();
-  const network = [], errors = [];
-  await page.route(/^https?:/, (route) => {
-    network.push(route.request().url());
-    return route.abort();
-  });
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(pathToFileURL(form).href);
+  await page.emulateMedia({ colorScheme: "dark" });
+  const shot = async (name, target = page) => {
+    if (values.shots) await target.screenshot({ path: join(values.shots, "intake-" + name + ".png"), fullPage: true });
+  };
+  await page.goto(formUrl);
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+  assert.equal(await page.locator("#theme").inputValue(), "light");
+  assert.equal(await page.locator("h1").innerText(), "KPI intake form");
+  assert.equal(await page.locator("[data-section]").count(), 7);
+  assert.equal(await page.locator("#save").innerText(), "Save answers to file");
+  assert.equal(await page.locator("#load").innerText(), "Load answers file");
+  assert.ok(await page.locator('[data-part="request-details"]').evaluate((node) => node.open));
+  await shot("kpi-intake");
   assert.deepEqual(await page.locator("#tabs [role=tab]").allTextContents(), [
     "KPI intake", "Domain activation", "Process map request", "Term change", "Reference item",
     "New module", "The roles", "What we will ask you",
@@ -68,6 +104,9 @@ try {
   await load(example);
   await page.waitForFunction((name) => document.querySelector('[data-question="2.1"] input')?.value === name,
     example.answers["2.1"]);
+  assert.ok(await page.locator('[data-part="example-mark"]').isVisible());
+  assert.equal(await page.locator('[data-part="request-details"]').evaluate((node) => node.open), false);
+  assert.equal(await page.locator('[data-nav="signoff"] .nav-count').innerText(), "3 of 3 required signed");
   const malformed = structuredClone(example);
   malformed.answers["2.1"] = ["First incorrect name", "Second incorrect name"];
   await load(malformed);
@@ -146,6 +185,10 @@ try {
   await choose("1.5", "customer");
   const domainRoute = question("1.5").locator('[data-notice="domain-activation"]');
   assert.match(await domainRoute.innerText(), /Domain activation required/);
+  assert.match(await domainRoute.locator(".notice-who").innerText(), /The Domain Owner answers and signs/);
+  assert.doesNotMatch(await domainRoute.innerText(), /settings\.toml/);
+  assert.equal(await domainRoute.locator(".notice-analyst").evaluate((node) => node.open), false);
+  assert.match(await domainRoute.locator(".notice-analyst p").textContent(), /approved and reflected in the settings/);
   await domainRoute.getByRole("button", { name: "Open the domain activation form" }).press("Enter");
   await question("D1").waitFor();
   assert.equal(await page.getByRole("tab", { name: "Domain activation", exact: true }).getAttribute("aria-selected"), "true");
@@ -156,6 +199,7 @@ try {
   assert.ok(await question("1.3").locator(".q-detail-need").isVisible());
   assert.match(await page.locator('[data-section="1"] .section-progress').innerText(),
     /1 required answer left/);
+  await shot("process-routing");
   await missingStep.fill("Compare the proposed purchase.");
   assert.match(await page.locator('[data-section="1"] .section-progress').innerText(),
     /^Routed: process map request · 1 optional unanswered$/);
@@ -184,6 +228,7 @@ try {
   await question("R3").locator("textarea").fill("Schedules the example work.");
   await choose("R5", "https://w3id.org/ds-bp/ontology/system-kind/application");
   assert.equal(await question("R8").isVisible(), false);
+  await shot("reference-item");
   const referenceDownload = page.waitForEvent("download");
   await page.locator("#save").click();
   const itemFile = await referenceDownload;
@@ -200,6 +245,7 @@ try {
   const measure = "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003";
   await choose("T1", measure);
   await question("T4").locator("textarea").fill("atmospheric crude unit utilization");
+  await shot("term-change");
   const termDownload = page.waitForEvent("download");
   await page.locator("#save").click();
   const termFile = await termDownload;
@@ -249,6 +295,7 @@ try {
   assert.equal(await signOff.innerText(), "3 of 4 required signed");
   await sign("domain-owner");
   assert.equal(await signOff.innerText(), "4 of 4 required signed");
+  await shot("domain-owner-sign-off");
   const conflictDownload = page.waitForEvent("download");
   await page.locator("#save").click();
   const conflict = JSON.parse(await readFile(await (await conflictDownload).path(), "utf8"));
@@ -290,11 +337,20 @@ try {
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#tabs").waitFor({ state: "hidden" });
+  for (const id of ["view-select", "sections-toggle", "save", "load", "clear"]) {
+    const box = await page.locator("#" + id).boundingBox();
+    assert.ok(box?.height >= 44, id + " is under 44 pixels high");
+  }
+  assert.ok(await page.evaluate(() =>
+    parseFloat(getComputedStyle(document.body).paddingBottom) >= document.querySelector("#dock").offsetHeight - 1),
+  "File controls obscure content on a narrow display");
   await page.locator("#contents").waitFor({ state: "hidden" });
   await page.locator("#sections-toggle").click();
   await page.locator("#contents").waitFor();
+  assert.equal(await page.locator("#contents-list [data-nav]").count(), 8);
   await page.locator('#contents-list [data-nav="3"]').click();
   await page.locator("#contents").waitFor({ state: "hidden" });
+  await shot("phone");
   for (const view of ["kpi-intake", "domain-activation", "process-map-request", "term-change",
     "reference-item", "new-module", "roles", "explainer"]) {
     await page.locator("#view-select").selectOption(view);
@@ -304,25 +360,37 @@ try {
   }
   const guideLink = page.locator("#guide-link");
   assert.equal(await guideLink.getAttribute("href"), "how-to-use-the-form.html");
-  const guide = await page.context().newPage();
-  await guide.route(/^https?:/, (route) => {
-    network.push(route.request().url());
-    return route.abort();
-  });
-  guide.on("pageerror", (error) => errors.push(error.message));
-  await guide.goto(pathToFileURL(join(dirname(form), "how-to-use-the-form.html")).href);
+  const guide = await context.newPage();
+  await guide.goto(guideUrl);
   assert.ok(await guide.locator("h1").isVisible());
+  await shot("guide", guide);
   await guide.locator('a[href="kpi-intake-form.html"]').click();
-  await guide.waitForURL(pathToFileURL(join(dirname(form), "kpi-intake-form.html")).href);
+  await guide.waitForURL(formUrl);
   assert.ok(await guide.getByRole("tab", { name: "KPI intake", exact: true }).isVisible());
   await checkChoiceCompatibility(browser, form, network, errors);
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);
-  console.log("Intake forms, saved answers and sign-off checks passed in offline Chrome.");
+  console.log("Intake forms, saved answers and sign-off checks passed in an offline browser.");
 } finally {
   await browser.close();
 }
 
+
+async function offlineContext(browser, allowedFiles, network, errors) {
+  const context = await browser.newContext({ acceptDownloads: true });
+  const allowed = (url) => allowedFiles.includes(url) || /^(about|blob|data):/.test(url);
+  await context.route((url) => !allowed(url.href), (route) => route.abort());
+  context.on("request", (request) => {
+    if (!allowed(request.url())) network.push(request.url());
+  });
+  context.on("page", (page) => {
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+  });
+  return context;
+}
 
 async function checkChoiceCompatibility(browser, form, network, errors) {
   const marker = '<script id="intake-data" type="application/json">';
@@ -335,35 +403,33 @@ async function checkChoiceCompatibility(browser, form, network, errors) {
   assert.match(data.added_mark, /\S/);
   assert.match(data.hidden_mark, /\S/);
   const gainedName = "Existing reviewer </script> & <!--";
+  assert.ok(data.added_modules.roles, "The intake catalogue must route a locally added role.");
   data.lists.roles.push(
     { id: gained, label: gainedName, aliases: ["new:former-reviewer"], was: ["Former reviewer"] },
     { id: hidden, label: "Hidden reviewer", hidden: true },
     { id: added, label: "Local reviewer" + data.added_mark, added: true },
   );
-  const fixtureContext = await browser.newContext({ acceptDownloads: true });
-  let directory;
+  const directory = await mkdtemp(join(tmpdir(), "intake-browser-choices-"));
+  let fixtureContext;
   try {
-    directory = await mkdtemp(join(tmpdir(), "intake-browser-choices-"));
-    const page = await fixtureContext.newPage();
-    await page.route(/^https?:/, (route) => {
-      network.push(route.request().url());
-      return route.abort();
-    });
-    page.on("pageerror", (error) => errors.push(error.message));
     const fixture = join(directory, "intake.html");
+    const fixtureUrl = pathToFileURL(fixture).href;
+    fixtureContext = await offlineContext(browser, [fixtureUrl], network, errors);
+    const page = await fixtureContext.newPage();
     const payload = JSON.stringify(data).replaceAll("<", "\\u003c");
     await writeFile(fixture, before + marker + payload + rest.slice(end), "utf8");
-    await page.goto(pathToFileURL(fixture).href);
+    await page.goto(fixtureUrl);
     const card = page.locator('[data-question="6.1"]');
     const search = card.locator(".picker-search");
     await search.fill("Existing reviewer");
     await card.locator('input[value="' + gained + '"]').waitFor();
     await search.fill("Hidden reviewer");
+    await card.locator('input[value="' + gained + '"]').waitFor({ state: "detached" });
     assert.equal(await card.locator(`input[value="${hidden}"]`).count(), 0);
     const saved = {
       format: 1,
       form: "kpi-intake",
-      answers: { "4.1": "yes", "6.1": ["new:former-reviewer", gained, hidden, added] },
+      answers: { "4.1": "yes", "6.1": ["new:former-reviewer", "Former reviewer", gained, hidden, added] },
     };
     await page.locator("#load-file").setInputFiles({
       name: "earlier-choices.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(saved)),
@@ -372,7 +438,7 @@ async function checkChoiceCompatibility(browser, form, network, errors) {
     assert.deepEqual(await card.locator(".picker-chosen .chosen-label").allTextContents(),
       [gainedName, "Hidden reviewer" + data.hidden_mark, "Local reviewer" + data.added_mark]);
     const additions = card.locator('[data-notice="to-add"]');
-    assert.match(await additions.innerText(), /Local reviewer/);
+    assert.match(await additions.innerText(), /"Local reviewer" is available/);
     assert.doesNotMatch(await additions.innerText(), /Existing reviewer/);
 
     const request = page.waitForEvent("download");
@@ -395,7 +461,7 @@ async function checkChoiceCompatibility(browser, form, network, errors) {
     assert.deepEqual(await card.locator(".picker-chosen .chosen-label").allTextContents(),
       [gainedName]);
   } finally {
-    await fixtureContext.close();
-    if (directory) await rm(directory, { recursive: true, force: true });
+    await fixtureContext?.close();
+    await rm(directory, { recursive: true, force: true });
   }
 }
