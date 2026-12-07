@@ -21,3 +21,5 @@ Use `test_candidate_browser.mjs` with local Chrome and playwright-core. Pass bot
 For a file preview, use a marked preview index and add `--preview` to both build commands and the browser check. A partial preview can exercise readers' navigation before the complete candidate exists. The [viewer file ledger](../../migration/viewer-files.csv) records the predecessor paths and the assembled outputs.
 
 The file migration audit looks for the assembled pages under `viewer/` and `horoi_viewer/` in the bundle. It checks their bytes with both builders before crediting those paths. Keep the license and notice beside the Horoi page so the audit can check those files as well.
+
+The predecessor viewer used a helper to rewrite the title of one private customer source. The [Party term map](../../migration/party-term-map.csv) excludes that source. Both rebuilt viewers read the selected packages, and the [viewer support ledger](../../migration/viewer-support-files.csv) records the helper as a proposed exclusion for owner review.
