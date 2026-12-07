@@ -27,7 +27,7 @@
   "triples": 1901,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "32f670feb4bf7428095e2aceacc51474c5e1cbcdeee4735fa4ea54ee4da4dc30",
+    "market-data.ttl": "06d4e6b543fb6e5f2b506374a4bebb26d4f4b9314d1bdda8204a682c23e7a72c",
     "market-data-shapes.ttl": "a88edc0ec51da00b67c75659cf4f4b28417fef9e0b4bbc5ebcb56a4f561e242e"
   },
   "recovered_from": {

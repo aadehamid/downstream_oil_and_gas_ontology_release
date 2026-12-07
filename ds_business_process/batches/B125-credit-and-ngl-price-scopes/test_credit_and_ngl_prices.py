@@ -25,6 +25,9 @@ CARB = DS["price/carb-lcfs-monthly-transfer-average"]
 DEQ = DS["price/oregon-deq-cfp-monthly-transfer-average"]
 OREGON_OPIS = DS["price/opis-oregon-cfp-daily-prompt"]
 CALIFORNIA_OPIS = DS["price/opis-california-lcfs-daily-prompt"]
+NORMAL_BUTANE = DS["price/opis-mont-belvieu-enterprise-normal-butane"]
+ISOBUTANE = DS["price/opis-mont-belvieu-enterprise-isobutane"]
+NORMAL_BUTANE_PROFILE = DS["quotation-profile/opis-mont-belvieu-enterprise-normal-butane-2026"]
 
 
 @pytest.fixture()
@@ -39,8 +42,11 @@ def replay(graph):
 
 
 def assert_no_price_identity(graph):
-    for term in (CREDIT_SCOPE, PROPANE_SCOPE, CARB, DEQ, CALIFORNIA_OPIS, OREGON_OPIS):
-        for predicate in (OWL.sameAs, SKOS.mappingRelation, SKOS.exactMatch, SKOS.closeMatch):
+    prices = (CREDIT_SCOPE, PROPANE_SCOPE, CARB, DEQ, CALIFORNIA_OPIS, OREGON_OPIS, NORMAL_BUTANE, ISOBUTANE)
+    predicates = (OWL.sameAs, SKOS.mappingRelation, SKOS.exactMatch, SKOS.closeMatch,
+                  SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch)
+    for term in prices:
+        for predicate in predicates:
             assert (term, predicate, None) not in graph
             assert (None, predicate, term) not in graph
 
@@ -53,7 +59,7 @@ def test_credit_and_ngl_prices_have_publisher_specific_scopes(graph):
     assert_no_price_identity(graph)
     for term in (CREDIT_SCOPE, CARB, DEQ):
         assert not list(graph.subjects(DS.profilePriceDefinition, term))
-    assert "weights each included transaction" in str(graph.value(DEQ, SKOS.definition, any=False))
+    assert "total credit volume traded over the month" in str(graph.value(DEQ, SKOS.definition, any=False))
 
 
 @pytest.mark.parametrize(("subject", "property_iri", "value"), [
@@ -61,6 +67,9 @@ def test_credit_and_ngl_prices_have_publisher_specific_scopes(graph):
     (DS["quotation-profile/propane-mt-belvieu-non-tet-2026"], DS.quotationLocation, DS["region/mont-belvieu-targa-other-non-tet"]),
     (DS["quotation-profile/opis-mont-belvieu-enterprise-normal-butane-2026"], DS.quotedCommodity, DS["commodity/isobutane"]),
     (DS["quotation-profile/opis-mont-belvieu-enterprise-isobutane-2026"], DS.quotationDeliveryTerms, Literal("Prompt within 48 hours.")),
+    (NORMAL_BUTANE_PROFILE, DS.quotedSpecification, Literal("Refinery grade butane.")),
+    (NORMAL_BUTANE_PROFILE, DS.quotationCurrency, Literal("EUR")),
+    (NORMAL_BUTANE_PROFILE, DS.profileMethodologyVersion, Literal("January 2025")),
     (DEQ, SKOS.definition, Literal("The midpoint of the daily high and low bids.", lang="en")),
 ])
 def test_replay_distinguishes_jurisdiction_grade_location_and_method(graph, subject, property_iri, value):
@@ -68,10 +77,26 @@ def test_replay_distinguishes_jurisdiction_grade_location_and_method(graph, subj
     assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
 
 
-def test_refuses_equivalence_of_reported_and_assessed_prices(graph):
-    graph.add((DEQ, SKOS.exactMatch, OREGON_OPIS))
+@pytest.mark.parametrize(("subject", "predicate", "obj"), [
+    (DEQ, SKOS.exactMatch, OREGON_OPIS),
+    (NORMAL_BUTANE, SKOS.broadMatch, ISOBUTANE),
+    (URIRef("https://example.org/butane"), OWL.sameAs, NORMAL_BUTANE),
+])
+def test_refuses_mappings_between_distinct_price_definitions(graph, subject, predicate, obj):
+    graph.add((subject, predicate, obj))
     with pytest.raises(AssertionError):
         assert_no_price_identity(graph)
+
+
+@pytest.mark.parametrize("report", (CARB, DEQ))
+def test_replay_rejects_a_quotation_profile_on_a_regulator_report(graph, report):
+    example = URIRef("https://example.org/invalid-report-quotation")
+    profile = DS["quotation-profile/opis-oregon-cfp-daily-prompt-2026"]
+    for predicate, obj in list(graph.predicate_objects(profile)):
+        graph.add((example, predicate, obj))
+    graph.set((example, DS.profilePriceDefinition, report))
+    graph.set((example, DCTERMS.source, graph.value(report, DCTERMS.source, any=False)))
+    assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
 
 
 @pytest.fixture()

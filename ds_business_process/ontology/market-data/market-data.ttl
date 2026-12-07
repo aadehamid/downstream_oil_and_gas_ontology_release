@@ -1962,7 +1962,7 @@ dsbp:QuotedCommodities a skos:ConceptScheme ;
 
 <https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
     skos:prefLabel "Oregon DEQ monthly CFP volume-weighted transfer average"@en ;
-    skos:definition "The monthly average credit transfer price reported by Oregon DEQ. It weights each included transaction's price by the number of credits and divides the sum by the included credit volume."@en ;
+    skos:definition "The monthly average credit transfer price reported by Oregon DEQ. It sums the reported transaction values, each calculated as the price times the credits traded, and divides by the total credit volume traded over the month."@en ;
     skos:notation "oregon-deq-cfp-monthly-transfer-average" ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;

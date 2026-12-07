@@ -3,7 +3,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?price ?definition ?source ?profile ?commodity ?location ?terms WHERE {
+SELECT ?price ?definition ?source ?profile ?version ?commodity ?specification ?location ?terms ?currency WHERE {
   VALUES ?price {
     <https://w3id.org/ds-bp/ontology/price/opis-lcfs>
     <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>
@@ -19,9 +19,12 @@ SELECT ?price ?definition ?source ?profile ?commodity ?location ?terms WHERE {
     ?profile a dsbp:MarketQuotationProfile ;
       dsbp:profilePriceDefinition ?price ;
       dcterms:source ?source ;
+      dsbp:profileMethodologyVersion ?version ;
       dsbp:quotedCommodity ?commodity ;
-      dsbp:quotationDeliveryTerms ?terms .
+      dsbp:quotedSpecification ?specification ;
+      dsbp:quotationDeliveryTerms ?terms ;
+      dsbp:quotationCurrency ?currency .
     OPTIONAL { ?profile dsbp:quotationLocation ?location }
   }
 }
-ORDER BY ?price ?profile
+ORDER BY ?price ?profile ?source
