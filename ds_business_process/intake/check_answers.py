@@ -11,16 +11,21 @@ if __package__ != "ds_business_process.intake":
 from ds_business_process.intake import answers, build_picklists, catalogue, checker, picklist_settings, render_pack
 
 
-def run(file, source, index, pack, *, form=None, preview=False, deployment=None):
+def run(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None):
     """Read one JSON or workbook answer and return its completeness report."""
-    cat, data = render_pack.load_selection(source, index, preview=preview, deployment=deployment)
     verifier = build_picklists.package_index()
+    settings_content = verifier.read_operator_file(Path(settings) if settings is not None else HERE / "settings.toml")
+    cat, data = render_pack.load_selection(source, index, preview=preview, deployment=deployment,
+                                          settings_content=settings_content)
     pack = Path(pack)
     if pack.is_symlink():
         raise ValueError("Use the intake pack directory.")
     pack = verifier.operator_directory(pack)
-    for name in ("catalogue.toml", "settings.toml"):
-        if verifier.read_regular(pack / name) != (HERE / name).read_bytes():
+    for name, expected in (
+        ("catalogue.toml", verifier.read_regular(HERE / "catalogue.toml")),
+        ("settings.toml", settings_content),
+    ):
+        if verifier.read_regular(pack / name) != expected:
             raise ValueError(f"Rebuild the intake pack. Its {name} differs from the checker input.")
     if verifier.read_regular(pack / picklist_settings.FILE) != picklist_settings.dumps(data).encode("utf-8"):
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
@@ -39,11 +44,12 @@ def main(argv=None):
     parser.add_argument("--pack", required=True, type=Path)
     parser.add_argument("--form", choices=catalogue.FORMS, help="Choose the workbook form. Default: kpi-intake.")
     parser.add_argument("--deployment", type=Path, help="Same deployment Turtle file used to build the pack.")
+    parser.add_argument("--settings", type=Path, help="Same intake settings used to build the pack.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
         report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview,
-                     deployment=args.deployment)
+                     deployment=args.deployment, settings=args.settings)
         sys.stdout.write(report.text())
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:

@@ -90,7 +90,7 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 For an Excel workbook, pass `--form` to select a form other than the KPI intake.
 For a marked file preview, pass `--preview` and its index. For a deployment pack,
 add `--with pyshacl==0.40.2` to the uv dependencies and pass `--deployment "$deployment"`
-to the checker. Exit status 0 means
+to the checker. For a pack built with `--settings`, pass the same settings file to the checker. Exit status 0 means
 the form is complete and signed. Status 1 means it needs work. Status 2 means
 the checker could not read or verify its inputs. Save the printed report with
 the answer file. A report records the intake disposition and applies no
@@ -123,8 +123,33 @@ For a replica request, enter the new table's `catalog.schema.table` name and sel
 
 Edit `catalogue.toml` to change the shared questions and routing. Give each
 question a unique identifier and choose the answer type that fits its choices.
-Use `help` for instructions that belong beside the answer. Edit
-`settings.toml` for the organization's choices and display labels.
+Use `help` for instructions that belong beside the answer. For a deployment's
+choices and display labels, copy the supplied `settings.toml` to the operator
+directory. Keep the shared catalogue in the source checkout. Set `settings`
+to the path of your local settings file and `pack` to a new directory.
+
+For a rehearsal, set `preview` to your verified preview and use the commands
+below from its source checkout. Add the same `--deployment` option to each
+command if the answers depend on deployment records. Supply pyshacl as shown
+in the deployment build instructions when you add that option.
+
+```sh usage=ds_business_process/intake/render_pack.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/render_pack.py \
+  --source "$preview" --index "$preview/preview-index.json" --out "$pack" --preview --settings "$settings"
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/render_pack.py \
+  --source "$preview" --index "$preview/preview-index.json" --out "$pack" --preview --settings "$settings" --verify
+```
+
+```sh usage=ds_business_process/intake/check_answers.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/check_answers.py \
+  --source "$preview" --index "$preview/preview-index.json" --pack "$pack" --preview --settings "$settings" \
+  "$pack/examples/sample-blend-planning.process-map-request.json"
+```
+
+The checker requires the settings file used to build the pack. If its bytes
+change, rebuild the pack in a new directory before using the changed choices.
+Keep the previous settings file and pack with requests already in progress.
+Distribute the customized pack only to its intended deployment users.
 
 To hide a role, add its exact displayed name to `hide` under
 `[pick_list.roles]`. The next pack leaves it out of the choices and measure

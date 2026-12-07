@@ -151,10 +151,17 @@ def _read(path):
         raise CatalogueError(f"{path} is not valid TOML: {e}") from None
 
 
-def load(folder=PACK):
+def load(folder=PACK, *, settings_content=None):
     """The catalogue of a pack folder, validated. Raises CatalogueError with every problem it finds."""
     folder = Path(folder)
-    raw, settings = _read(folder / "catalogue.toml"), _read(folder / "settings.toml")
+    raw = _read(folder / "catalogue.toml")
+    if settings_content is None:
+        settings = _read(folder / "settings.toml")
+    else:
+        try:
+            settings = tomllib.loads(settings_content.decode("utf-8"))
+        except (UnicodeError, tomllib.TOMLDecodeError) as error:
+            raise CatalogueError(f"Intake settings must be UTF-8 TOML: {error}") from None
     problems = []
     for key in ("version", "release", "section", "question", "outcome", "sign_off", "request_field", "kind_rule",
                 "explainer", "fact", "gap"):

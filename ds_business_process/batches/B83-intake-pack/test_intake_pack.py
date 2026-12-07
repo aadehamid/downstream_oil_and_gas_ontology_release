@@ -108,7 +108,8 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
 
 
 @pytest.mark.parametrize("format", ["json", "xlsx"])
-def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format):
+@pytest.mark.parametrize("custom_settings", [False, True])
+def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format, custom_settings):
     from ds_business_process.intake import check_answers
     from ds_business_process.intake import picklist_settings, workbook
 
@@ -125,7 +126,17 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: built)
     pack = tmp_path / "intake"
     index = tmp_path / "index.json"
-    render_pack.render(tmp_path, index, pack)
+    options = []
+    settings = None
+    if custom_settings:
+        settings = tmp_path / "deployment-settings.toml"
+        original = (render_pack.HERE / "settings.toml").read_text(encoding="utf-8")
+        settings.write_text(original.replace('title = "Architect"', 'title = "Ontology reviewer"')
+                            .replace('short = "Architect"', 'short = "Ontology reviewer"'), encoding="utf-8")
+        options = ["--settings", str(settings)]
+        cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=settings.read_bytes()))
+    render_pack.render(tmp_path, index, pack, settings=settings)
+    render_pack.render(tmp_path, index, pack, verify=True, settings=settings)
     filled = tmp_path / f"filled.{format}"
     args = [str(filled), "--source", str(tmp_path), "--index", str(index), "--pack", str(pack),
             "--form", intake.form]
@@ -138,17 +149,32 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
             workbook.save(book, filled)
 
     save()
-    assert check_answers.main(args) == 0
+    assert check_answers.main(args + options) == 0
     assert "the intake is complete and signed" in capsys.readouterr().out
+
+    if custom_settings:
+        assert (pack / "settings.toml").read_bytes() == settings.read_bytes()
+        assert "Ontology reviewer" in (pack / render_pack.HTML).read_text(encoding="utf-8")
+        with pytest.raises(SystemExit) as omitted:
+            check_answers.main(args)
+        assert omitted.value.code == 2
+        assert "settings.toml differs" in capsys.readouterr().err
+        original = settings.read_bytes()
+        settings.write_bytes(original + b"\n# changed since the build\n")
+        with pytest.raises(SystemExit) as changed:
+            check_answers.main(args + options)
+        assert changed.value.code == 2
+        assert "settings.toml differs" in capsys.readouterr().err
+        settings.write_bytes(original)
 
     intake.sign_offs.pop("architect")
     save()
-    assert check_answers.main(args) == 1
-    assert "Architect has not signed" in capsys.readouterr().out
+    assert check_answers.main(args + options) == 1
+    assert f"{cat.roles['architect']['short']} has not signed" in capsys.readouterr().out
 
     (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
-        check_answers.main(args)
+        check_answers.main(args + options)
     assert stale.value.code == 2
     assert "pick lists differ" in capsys.readouterr().err
 

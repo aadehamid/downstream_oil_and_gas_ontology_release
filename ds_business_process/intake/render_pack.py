@@ -29,30 +29,35 @@ FILES = {
 }
 
 
-def load_selection(source, index, *, preview=False, deployment=None):
+def load_selection(source, index, *, preview=False, deployment=None, settings_content=None):
     """Load the questions and build their choices from the selected packages."""
-    cat = classification.apply(catalogue.load(HERE))
+    cat = classification.apply(catalogue.load(HERE, settings_content=settings_content))
     options = {"deployment": deployment} if deployment is not None else {}
     built = build_picklists.build(source, index, preview=preview, **options)
     picklist_settings.apply_settings(built, cat.pick_lists)
     return cat, built
 
 
-def render(source, index, output, *, preview=False, verify=False, deployment=None):
+def render(source, index, output, *, preview=False, verify=False, deployment=None, settings=None):
     source = Path(source).resolve()
     output = Path(output).absolute()
     deployment = Path(deployment) if deployment is not None else None
     verifier = build_picklists.package_index()
     protected = [Path(index).resolve()] + ([deployment] if deployment is not None else [])
+    settings_path = Path(settings) if settings is not None else HERE / "settings.toml"
+    protected.append(settings_path)
     protected_tree = source if deployment is not None else source / "releases"
     verifier.protect_output_paths([output], protected, protected_tree)
     verifier.protect_output_paths([output], [], HERE.parents[1])
     output = verifier.operator_directory(output.parent) / output.name
     if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
-    cat, built = load_selection(source, index, preview=preview, deployment=deployment)
+    settings_content = verifier.read_operator_file(settings_path)
+    cat, built = load_selection(source, index, preview=preview, deployment=deployment,
+                                settings_content=settings_content)
 
-    outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES)}
+    outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES) if name != "settings.toml"}
+    outputs["settings.toml"] = settings_content
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
     filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built)
     column = example_column.example_column(cat, built["lists"], filled.values())
@@ -117,12 +122,13 @@ def main():
     parser.add_argument("--index", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--deployment", type=Path, help="Turtle file of deployment intake choices.")
+    parser.add_argument("--settings", type=Path, help="TOML file of deployment intake settings.")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     try:
         result = render(args.source, args.index, args.out, preview=args.preview, verify=args.verify,
-                        deployment=args.deployment)
+                        deployment=args.deployment, settings=args.settings)
     except (ValueError, OSError, catalogue.CatalogueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Intake pack checked against {result['commit']}.")
