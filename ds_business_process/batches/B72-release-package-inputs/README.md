@@ -97,3 +97,41 @@ Read the current Core version and path from the verified bundle index. The assem
 | Cascade | Use the dependency plan to find every affected module and propose its next pin. Assemble the full selection and verify its dependency closure, shapes and competency questions. |
 
 The assembler stages the complete candidate before making the proposed directory available. If a build check fails, keep using the previous bundle. Correct the input or the failing check and retry with an unused output path. Compare the completed bundle with the starting index before routing it for approval. Each package's evidence and rights checks apply to the proposed files. Historical exceptions stay with the historical package.
+
+## Build the approved issued selection
+
+Build the issued packages after the release owner approves the exact preview.
+Use the clean source checkout named in that preview's index. Keep the
+approved preview and approval record available for comparison and rollback.
+
+Save the approval as a JSON cut plan. Include `format` with value `1`,
+`sourceCommit` from the approved index, `previewIndexSha256` for the exact
+index file, and `issued` as the approved cut date in `YYYY-MM-DD` form.
+Under `approval`, record the owner's name in `who`, the location of the
+approval in `recorded_in`, and the owner's exact approval `words`.
+Under `modules`, give each selected module its issued `version`, the
+`requires` map of issued dependency pins, the `changes` list for its
+changelog, and `knownGaps` as `none` or the recorded gap entries.
+The issued version must belong to the same version line as the reviewed
+candidate.
+
+Set `preview` to the approved preview directory, `cut_plan` to the saved
+approval, and `issued` to a new local output directory.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/assemble_issued.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
+  ds_business_process/batches/B72-release-package-inputs/assemble_issued.py \
+  --preview "$preview" --index "$preview/preview-index.json" --approval "$cut_plan" --out "$issued"
+```
+
+The command stages the packages, records the cut plan by hash and makes the
+issued index available after the graph, shapes, rights and APQC attribution
+checks pass. It verifies that the approved preview and the issued packages
+have the same graph content after accounting for version, dates, dependency
+version pins and licence metadata. It regenerates the Core reports. If
+validation fails, keep the approved inputs, fix the problem and retry in a
+new directory.
+
+Run the competency questions on the issued index and save the results with
+the release evidence. The release owner controls publication and
+authorization for target store loads.

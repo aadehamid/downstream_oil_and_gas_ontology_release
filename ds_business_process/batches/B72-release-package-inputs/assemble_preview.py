@@ -26,7 +26,10 @@ REPO = PROJECT.parent
 MODULE_DIR = PROJECT / "ontology"
 NOTICE = HERE.parent / "B75-release-rights/APQC-NOTICE.txt"
 CHANGE_NOTES = HERE / "preview-change-notes.json"
-RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
+PREVIEW_RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
+ISSUED_RIGHTS = "Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+PREVIEW_GAPS = [{"gap": "Release acceptance", "reason": "The working preview awaits review.",
+                 "record": "ds_business_process/GOAL.md"}]
 
 sys.path.insert(0, str(PROJECT / "validation"))
 sys.path.insert(0, str(REPO / "skills/ontology/scripts"))
@@ -95,15 +98,23 @@ def preview_change_lines(notes, module, version, requires):
 
 
 def assemble(out, version="1.0.0-rc.2", *, pins=None):
-    versions = preview_versions(version, pins)
+    assemble_selection(out, preview_versions(version, pins))
+
+
+def assemble_selection(out, versions, *, issue=None, verify_cut=None):
+    preview = issue is None
+    if not preview and verify_cut is None:
+        raise ValueError("An issued assembly needs verification against the approved preview.")
     out = out.resolve()
     if out.is_relative_to(REPO) or out.exists():
         raise ValueError("Use a new output directory outside the checkout.")
     if git("status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
         raise ValueError("Commit the ontology, assembly tools and checked-in skills before staging.")
     commit = git("rev-parse", "HEAD")
+    if not preview and commit != issue["sourceCommit"]:
+        raise ValueError("The checkout must be at the approved preview's source commit.")
     planned = inputs()
-    notes = json.loads(CHANGE_NOTES.read_bytes())
+    notes = json.loads(CHANGE_NOTES.read_bytes()) if preview else None
     order = list(assembly_order(planned))
     graphs = {module: Graph().parse(source) for module, (source, _, _) in planned.items()}
     dependencies = {module: requires for module, (_, _, requires) in planned.items()}
@@ -112,7 +123,7 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as temp:
         temp = Path(temp)
-        stage = temp / "preview"
+        stage = temp / "bundle"
         stage.mkdir()
         releases = stage / "releases"
         shutil.copyfile(NOTICE, stage / NOTICE.name)
@@ -133,11 +144,17 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
                 "description": str(graph.value(iri, DCTERMS.description, any=False) or ""),
                 "sources": [str(selected_source)], "shapes": [str(shapes)],
                 "requires": requires,
-                "rights": RIGHTS, "notice": str(stage / NOTICE.name),
-                "changes": preview_change_lines(notes, module, version, requires),
-                "known_gaps": [{"gap": "Release acceptance", "reason": "The working preview awaits review.",
-                                "record": "ds_business_process/GOAL.md"}],
+                "rights": PREVIEW_RIGHTS if preview else ISSUED_RIGHTS,
+                "notice": str(stage / NOTICE.name),
             }
+            if preview:
+                answers.update(changes=preview_change_lines(notes, module, version, requires), known_gaps=PREVIEW_GAPS)
+            else:
+                record = issue["modules"][module]
+                if record["requires"] != requires:
+                    raise ValueError(f"{module}: the approved dependency pins differ from the source dependency plan.")
+                answers.update(changes=record["changes"], known_gaps=record["knownGaps"],
+                               issued=issue["issued"], approval=issue["approval"])
             config = temp / f"answers-{module}.yaml"
             config.write_text(yaml.safe_dump(answers), encoding="utf-8")
             prepared = build_package.read_answers(config)
@@ -153,8 +170,10 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
                 if problems := build_package.check_packages.check_package(releases, module, version):
                     raise ValueError("Core reports: " + "; ".join(problems))
             print(f"{module}: package bytes and RDF round trips verified", flush=True)
-        catalog, findings = build_catalog.build(releases, "Downstream Oil and Gas Business Process Ontology 1.0",
-                                                "File-only preview of the working ontology modules.")
+        description = ("File-only preview of the working ontology modules." if preview else
+                       "Issued reference ontology modules.")
+        catalog, findings = build_catalog.build(
+            releases, "Downstream Oil and Gas Business Process Ontology 1.0", description)
         if findings:
             raise ValueError("Catalog: " + "; ".join(findings))
         (releases / "catalog.ttl").write_text(catalog, encoding="utf-8", newline="\n")
@@ -168,10 +187,18 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
         if git("rev-parse", "HEAD") != commit or git(
                 "status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
             raise ValueError("The checkout changed during assembly.")
+        if not preview:
+            (stage / "release-approval.json").write_bytes(build_index.document_bytes(issue))
         index = build_index.release_index(stage, versions, commit)
-        index_path = stage / "preview-index.json"
-        index_path.write_bytes(build_index.document_bytes({**index, "preview": True}))
-        check_combined_shapes.check(stage, index_path, allow_preview=True)
+        index_path = stage / ("preview-index.json" if preview else "package-index.json")
+        if preview:
+            index["preview"] = True
+        index_path.write_bytes(build_index.document_bytes(index))
+        check_combined_shapes.check(stage, index_path, allow_preview=preview)
+        if verify_cut is not None:
+            verify_cut(stage, index_path)
+        if out.exists() or out.is_symlink():
+            raise ValueError("The output appeared during assembly; choose a new directory.")
         stage.rename(out)
 
 
