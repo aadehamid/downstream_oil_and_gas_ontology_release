@@ -78,14 +78,14 @@ def create(place, pack):
     return top
 
 
-def main():
+def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("place", type=Path, help="Existing directory for the shared folder.")
     parser.add_argument("--pack", required=True, type=Path, help="Directory of the built intake pack.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         print(create(args.place, args.pack))
     except (OSError, ValueError) as exc:

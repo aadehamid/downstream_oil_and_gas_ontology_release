@@ -129,7 +129,7 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     return built
 
 
-def main():
+def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -141,7 +141,7 @@ def main():
     parser.add_argument("--settings", type=Path, help="TOML file of deployment intake settings.")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--verify", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         result = render(args.source, args.index, args.out, preview=args.preview, verify=args.verify,
                         deployment=args.deployment, settings=args.settings)

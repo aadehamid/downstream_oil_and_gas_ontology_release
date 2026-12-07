@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 import sys
+from tempfile import NamedTemporaryFile
 
 HERE = Path(__file__).resolve().parent
 if __package__ != "ds_business_process.intake":
@@ -33,6 +34,36 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
     return checker.check(cat, data, intake)
 
 
+def report_path(file, form):
+    if file.suffix.lower() == ".json":
+        return file.with_suffix(".check.txt")
+    form = form or "kpi-intake"
+    name = file.stem if file.stem.endswith("." + form) else file.stem + "." + form
+    return file.with_name(name + ".workbook.check.txt")
+
+
+def save_report(args, content):
+    verifier = build_picklists.package_index()
+    destination = report_path(args.file, args.form)
+    protected = [args.file, args.index, *[path for path in (args.settings, args.deployment) if path is not None]]
+    for root in (args.source, args.pack, HERE.parents[1]):
+        verifier.protect_output_paths([destination], protected, root)
+    directory = verifier.operator_directory(destination.parent)
+    destination = directory / destination.name
+    if destination.exists() and not destination.is_file():
+        raise ValueError(f"Expected a regular report file: {destination}")
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=directory, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+        temporary.replace(destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return destination
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -45,12 +76,17 @@ def main(argv=None):
     parser.add_argument("--form", choices=catalogue.FORMS, help="Choose the workbook form. Default: kpi-intake.")
     parser.add_argument("--deployment", type=Path, help="Same deployment Turtle file used to build the pack.")
     parser.add_argument("--settings", type=Path, help="Same intake settings used to build the pack.")
+    parser.add_argument("--report", action="store_true", help="Save the report beside the local answer file.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
         report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview,
                      deployment=args.deployment, settings=args.settings)
-        sys.stdout.write(report.text())
+        content = report.text()
+        saved = save_report(args, content) if args.report else None
+        sys.stdout.write(content)
+        if saved:
+            print(f"Saved the report as {saved.name}.")
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
         parser.exit(2, f"{exc}\n")

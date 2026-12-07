@@ -151,8 +151,13 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
             workbook.save(book, filled)
 
     save()
-    assert check_answers.main(args + options) == 0
-    assert "the intake is complete and signed" in capsys.readouterr().out
+    assert check_answers.main(args + options + ["--report"]) == 0
+    output = capsys.readouterr().out
+    assert "the intake is complete and signed" in output
+    report_name = "filled.check.txt" if format == "json" else "filled.process-map-request.workbook.check.txt"
+    report = tmp_path / report_name
+    assert "the intake is complete and signed" in report.read_text(encoding="utf-8")
+    assert f"Saved the report as {report_name}." in output
 
     if custom_settings:
         assert (pack / "settings.toml").read_bytes() == settings.read_bytes()
@@ -183,14 +188,43 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
 
     intake.sign_offs.pop("architect")
     save()
-    assert check_answers.main(args + options) == 1
-    assert f"{cat.roles['architect']['short']} has not signed" in capsys.readouterr().out
+    assert check_answers.main(args + options + ["--report"]) == 1
+    missing = f"{cat.roles['architect']['short']} has not signed"
+    assert missing in capsys.readouterr().out
+    assert missing in report.read_text(encoding="utf-8")
 
     (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
         check_answers.main(args + options)
     assert stale.value.code == 2
     assert "pick lists differ" in capsys.readouterr().err
+
+
+def test_saved_report_cannot_write_into_the_reference_or_follow_a_link(tmp_path):
+    from types import SimpleNamespace
+
+    from ds_business_process.intake import check_answers
+
+    source = tmp_path / "reference"
+    source.mkdir()
+    pack = tmp_path / "intake"
+    pack.mkdir()
+    args = SimpleNamespace(file=source / "answer.json", source=source, index=source / "index.json",
+                           pack=pack, form=None, settings=None, deployment=None)
+    with pytest.raises(ValueError, match="protected input"):
+        check_answers.save_report(args, "review")
+    assert not (source / "answer.check.txt").exists()
+
+    args.file = tmp_path / "answer.json"
+    target = tmp_path / "retained.txt"
+    target.write_text("untouched", encoding="utf-8")
+    try:
+        (tmp_path / "answer.check.txt").symlink_to(target)
+    except OSError:
+        pytest.skip("Creating symlinks is unavailable on this test host.")
+    with pytest.raises(ValueError, match="protected input"):
+        check_answers.save_report(args, "review")
+    assert target.read_text(encoding="utf-8") == "untouched"
 
 
 def test_retired_answers_and_malformed_deployment_names_receive_findings():

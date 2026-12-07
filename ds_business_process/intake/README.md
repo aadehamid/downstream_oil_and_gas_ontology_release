@@ -119,6 +119,24 @@ measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performance
 
 For a replica request, enter the new table's `catalog.schema.table` name and select its source system and the document that records the table. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
 
+## Use the intake command from the source checkout
+
+The intake command groups the existing build, check and shared-folder tools.
+Use `python -m ds_business_process.intake build` with the same source,
+index and output options as the pack builder. Use the `check` command
+with the same source, index, pack and file options as the answer checker.
+Use `folders` with a shared directory and `--pack`. Add `--help`
+after a command to see its options. Use the dependencies shown above
+for the operation you run. The 1.0 build uses `--verify` to check an existing pack.
+
+To save a check report, first copy the filled form to the operator directory.
+Run `check` with `--report`. The command saves the report beside the
+answer file. A JSON file named `request.json` produces
+`request.check.txt`. A workbook report also includes the selected
+form and the word `workbook` in its name. Use the same pack, index and
+local settings as the original request. The exit status still records
+whether the form is complete, needs work, or could not be verified.
+
 ## Change the form
 
 Edit `catalogue.toml` to change the shared questions and routing. Give each
