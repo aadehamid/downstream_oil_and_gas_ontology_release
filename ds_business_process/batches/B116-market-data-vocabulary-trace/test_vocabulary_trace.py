@@ -67,12 +67,13 @@ def assert_vocabulary_matches_frozen(original, working, rows):
     by_name = {row["baseline_iri"].removeprefix(str(OLD)): row for row in rows}
     assert {name for name, row in by_name.items() if row["status"] == "excluded"} == DEPLOYMENT_TERMS
     assert {name for name, row in by_name.items() if row["status"] == "retained"} == KINDS, "Benchmark kinds retain their status"
-    assert {name for name, row in by_name.items() if row["status"] == "modified"} == SCHEMES
+    assert {name for name, row in by_name.items() if row["status"] == "modified"} == SCHEMES, "Both schemes are modified"
+    assert all("DSBP-DEC-0240" in row["note"] for row in rows)
+    assert all("DSBP-DEC-0243" in by_name[name]["note"] for name in KINDS | SCHEMES), "Scheme decisions are cited"
 
 
 def test_mapped_vocabulary_resolves_against_frozen_terms(graphs, terms):
     assert_vocabulary_matches_frozen(*graphs, terms)
-    assert all("DSBP-DEC-0240" in row["note"] for row in terms)
     shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
     assert_no_deployment_terms(shapes)
 
@@ -99,8 +100,7 @@ def test_broken_vocabulary_fails(graphs, terms, change):
         assert_vocabulary_matches_frozen(original, working, terms)
 
 
-def test_two_benchmark_kinds_keep_their_definitions_and_scheme(graphs):
-    original, working = graphs
+def assert_benchmark_kinds(original, working):
     for kind in KINDS:
         baseline_definition = set(original.objects(OLD[kind], SKOS.definition))
         assert len(baseline_definition) == 1
@@ -108,20 +108,28 @@ def test_two_benchmark_kinds_keep_their_definitions_and_scheme(graphs):
         assert set(working.objects(DS[kind], SKOS.inScheme)) == {DS.BenchmarkKind}
 
 
-def test_current_schemes_index_their_public_terms(graphs):
-    _, working = graphs
+def assert_scheme_members(working):
     series_members = set(working.subjects(SKOS.inScheme, DS.Series))
     assert {
         term
         for kind in (DS.Benchmark, DS.BenchmarkSeries, DS.MarketPrice)
         for term in working.subjects(RDF.type, kind)
     } <= series_members
+    price_types = set(working.transitive_subjects(RDFS.subClassOf, DS.MarketPriceDefinition))
+    indexed_prices = {resource for kind in price_types for resource in working.subjects(RDF.type, kind)}
+    assert series_members <= indexed_prices, "Series indexes price definitions"
     kind_members = set(working.subjects(SKOS.inScheme, DS.BenchmarkKind))
     assert kind_members == {DS[name] for name in KINDS}
     for scheme, members in ((DS.Series, series_members), (DS.BenchmarkKind, kind_members)):
         assert members
         assert members == set(working.subjects(SKOS.topConceptOf, scheme))
         assert all((term, RDF.type, SKOS.Concept) in working for term in members)
+
+
+def test_current_schemes_index_their_public_terms(graphs):
+    original, working = graphs
+    assert_benchmark_kinds(original, working)
+    assert_scheme_members(working)
 
 
 def assert_scheme_literals(original, working):
@@ -221,7 +229,54 @@ def test_refuses_a_mapping_between_reference_iris(graphs, predicate):
 @pytest.mark.parametrize(("body", "message"), [
     ("scheme,concept,wrong\n", "Unexpected CSV header"),
     ("scheme,concept,type\na,b,c,d\n", "Malformed CSV row"),
+    ("scheme,concept,type\na,b\n", "Malformed CSV row"),
 ])
 def test_refuses_a_malformed_scheme_inventory_csv(body, message):
     with pytest.raises(AssertionError, match=message):
         scheme_inventory(StringIO(body))
+
+
+@pytest.mark.parametrize("defect", ("unknown type", "missing price", "kind in two schemes", "missing inverse"))
+def test_refuses_incorrect_index_membership(graphs, defect):
+    original, candidate = graphs
+    broken = Graph() + candidate
+    if defect == "unknown type":
+        broken.add((DS["price-basis/spot"], SKOS.inScheme, DS.Series))
+    elif defect == "missing price":
+        broken.remove((DS["price/nyh-ulsd"], SKOS.inScheme, DS.Series))
+    elif defect == "kind in two schemes":
+        broken.add((DS["benchmark-kind/crude-marker"], SKOS.inScheme, DS.Series))
+    else:
+        broken.remove((DS["price/nyh-ulsd"], SKOS.topConceptOf, DS.Series))
+    with pytest.raises(AssertionError):
+        assert_benchmark_kinds(original, broken)
+        assert_scheme_members(broken)
+
+
+@pytest.mark.parametrize("defect", ("repeated row", "wrong RDF type", "wrong scheme", "missing forward member"))
+def test_refuses_corrupted_scheme_inventory(graphs, inventory, defect):
+    candidate = Graph() + graphs[1]
+    scheme, concept, kind = inventory[0]
+    if defect == "repeated row":
+        inventory.append(inventory[0])
+    elif defect == "wrong RDF type":
+        inventory[0] = (scheme, concept, DS.CrudeDifferential)
+    elif defect == "wrong scheme":
+        inventory[0] = (DS.Series, concept, kind)
+    else:
+        candidate.remove((scheme, SKOS.hasTopConcept, concept))
+    with pytest.raises(AssertionError):
+        assert_scheme_inventory(candidate, inventory)
+
+
+@pytest.mark.parametrize("defect", ("wrong scope status", "missing amended decision"))
+def test_refuses_scope_status_and_decision_drift(graphs, terms, defect):
+    row = next(row for row in terms if row["baseline_iri"] == str(OLD.Series))
+    if defect == "wrong scope status":
+        row["status"] = "relabeled"
+        message = "Both schemes are modified"
+    else:
+        row["note"] = row["note"].replace("DSBP-DEC-0243", "")
+        message = "Scheme decisions are cited"
+    with pytest.raises(AssertionError, match=message):
+        assert_vocabulary_matches_frozen(*graphs, terms)
