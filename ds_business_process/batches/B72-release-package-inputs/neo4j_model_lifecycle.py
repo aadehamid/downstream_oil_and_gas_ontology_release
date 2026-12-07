@@ -131,6 +131,7 @@ def confirm_companion(tx, expected):
     observed = observe(tx)
     if (expected is None and not observed["empty"]) or (expected is not None and not matches(observed, expected)):
         raise ModelRehearsalError("The fixed Logical Model differs from the selected rehearsal.")
+    return observed
 
 
 def operate(tx, action, plan, *, database_id, reference_hash, observe_reference, previous=None,
@@ -153,13 +154,15 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
             if not same_capture_scope or not same_reference:
                 raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
     confirm_reference(tx, database_id, reference_hash, observe_reference)
-    if overlay == TECHNICAL:
-        confirm_companion(tx, model_companion)
+    companion_observed = confirm_companion(tx, model_companion) if overlay == TECHNICAL else None
     before = observe(tx, overlay=overlay)
     current = matches(before, plan, overlay=overlay)
     if action == "check":
         state = "current" if current else ("empty" if before["empty"] else "different")
-        return {"changed": False, "state": state, **before}
+        result = {"changed": False, "state": state, **before}
+        if companion_observed is not None:
+            result["model_companion"] = companion_observed
+        return result
     if current and action in {"load", "replace"}:
         return {"changed": False, "state": "current", **before}
     if before["empty"] and action == "reset":

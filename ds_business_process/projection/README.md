@@ -203,7 +203,7 @@ In each disposable database, the command checks that the overlay is empty, loads
 
 Prepare two distinct [reviewed Technical Graph selections](../ontology/technical-graph/README.md#plan-the-technical-graph-projection-for-neo4j) for the same deployment namespace and reference package. Add `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256" --replacement-technical-dataset "$replacement_technical_dataset" --replacement-technical-sha256 "$replacement_technical_sha256"` to the disposable Neo4j command. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv dependency options for the Technical Graph validator.
 
-The command rehearses load, check, replacement and reset in both disposable databases. Each write checks the database identity, reference content and Logical Model before and after the change. If you also supply the Logical Model selections, it uses the replacement Logical Model as the fixed companion for these checks. Keep the Technical Graph and companion observations in `rehearsal.json` with the release evidence. Target-store operations follow owner approval.
+The command rehearses load, check, replacement and reset in both disposable databases. Each write checks the database identity, reference content and Logical Model before and after the change. If you also supply the Logical Model selections, it uses the replacement Logical Model as the fixed companion for these checks. Keep `rehearsal.json` and both `*-technical-check.json` reports with the release evidence. The two check reports capture the replacement overlay and its selected companion before reset. Target-store operations follow owner approval.
 
 ### Check the Neo4j projection without writing
 

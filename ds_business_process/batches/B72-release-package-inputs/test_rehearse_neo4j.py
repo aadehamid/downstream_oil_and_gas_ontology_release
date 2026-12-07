@@ -509,3 +509,45 @@ def test_technical_receipt_rejects_invalid_worker_observations(problem, message)
         reports["source"][problem]["changed"] = False
     with pytest.raises(ValueError, match=message):
         rehearsal.verify_technical_reports(reports, technical, companion)
+
+
+@pytest.mark.parametrize("problem", [None, "database", "companion", "reference-report"])
+def test_technical_rehearsal_saves_bound_results_before_reset(tmp_path, problem):
+    def marker_plan(name):
+        return {"marker": {"content_sha256": name}, "edge_count": 1, "node_count": 2}
+
+    def observation(expectation):
+        return {**expectation, "content_sha256": expectation["marker"]["content_sha256"],
+                "empty": False, "inbound": False}
+
+    technical, companion = marker_plan("technical"), marker_plan("companion")
+    reports, reference_digests = {}, {}
+    for role, stem in (("source", "neo4j-source"), ("target", "neo4j-copy")):
+        reference = json.dumps({"databaseId": role, "actualGraphHash": "reference"}).encode()
+        name = f"{stem}-check.json"
+        (tmp_path / name).write_bytes(reference)
+        reference_digests[name] = sha256(reference).hexdigest()
+        reports[role] = {
+            "database_id": role,
+            "replacement_check": dict(observation(technical), model_companion=observation(companion)),
+        }
+    if problem is not None:
+        if problem == "database":
+            reports["target"]["database_id"] = "another"
+        elif problem == "companion":
+            reports["target"]["replacement_check"]["model_companion"]["content_sha256"] = "different"
+        else:
+            (tmp_path / "neo4j-copy-check.json").write_text("{}")
+        with pytest.raises(ValueError, match="different database|differs from the fixed companion|projection changed"):
+            rehearsal.save_technical_store_checks(tmp_path, reports, technical, companion, reference_digests)
+        assert not list(tmp_path.glob("*-technical-check.json"))
+        return
+
+    digests = rehearsal.save_technical_store_checks(tmp_path, reports, technical, companion, reference_digests)
+    assert len(digests) == 2
+    for name, digest in digests.items():
+        content = (tmp_path / name).read_bytes()
+        assert sha256(content).hexdigest() == digest
+        saved = json.loads(content)
+        assert saved["technicalOverlay"]["observed"]["model_companion"] == saved["modelOverlay"]["observed"]
+        assert saved["actualGraphHash"] == "reference"

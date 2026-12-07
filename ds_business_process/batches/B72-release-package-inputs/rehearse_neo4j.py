@@ -302,6 +302,31 @@ def verify_technical_reports(reports, expected, companion):
                 raise ValueError(f"The {role} Logical Model companion observations differ from the rehearsal.")
 
 
+def save_technical_store_checks(work, reports, expected, companion, reference_digests):
+    checks = {}
+    for role, stem in (("source", "neo4j-source"), ("target", "neo4j-copy")):
+        reference_name = f"{stem}-check.json"
+        reference = json.loads(checked_file(work, reference_name, reference_digests[reference_name]))
+        report = reports[role]
+        if reference["databaseId"] != report["database_id"]:
+            raise ValueError(f"The {role} Technical Graph observation came from a different database.")
+        observed = report["replacement_check"]
+        model_observed = observed["model_companion"]
+        if not matches_expectation(observed, expected):
+            raise ValueError(f"The {role} Technical Graph observation differs from the selected overlay.")
+        if (companion is None and model_observed.get("empty") is not True
+                or companion is not None and not matches_expectation(model_observed, companion)):
+            raise ValueError(f"The {role} Logical Model observation differs from the fixed companion.")
+        reference["technicalOverlay"] = {"expected": expected, "observed": observed, "matches": True}
+        if companion is not None:
+            reference["modelOverlay"] = {"expected": companion, "observed": model_observed, "matches": True}
+        checks[f"{stem}-technical-check.json"] = indexer.document_bytes(reference)
+    for name, content in checks.items():
+        with (work / name).open("xb") as stream:
+            stream.write(content)
+    return {name: sha256(content).hexdigest() for name, content in checks.items()}
+
+
 def save_model_store_checks(work, model_reports, replacement):
     expected = expectation(replacement)
     checks = {}
@@ -482,6 +507,10 @@ def execute(args):
                 evidence["technicalModelCompanion"] = expectation(companion) if companion else None
                 verify_technical_reports(evidence["technicalRehearsal"], evidence["technicalExpected"],
                                          evidence["technicalModelCompanion"])
+                evidence["technicalStoreChecks"] = save_technical_store_checks(
+                    work, evidence["technicalRehearsal"], evidence["technicalExpected"],
+                    evidence["technicalModelCompanion"], evidence["storeChecks"],
+                )
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0
