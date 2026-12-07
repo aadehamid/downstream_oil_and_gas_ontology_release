@@ -35,3 +35,17 @@ preserves the 1.2 baseline's counts, validation results and tool versions
 from the protected commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`. Its
 migration preserves the original bytes and file mode. Use evidence from a
 rehearsal of the selected 1.0 package to assess that package's store load.
+
+## Where the pipeline tests moved
+
+| Earlier test group | Current checks |
+| --- | --- |
+| Rules | The staged projection skill checks property declarations, ranges, cardinality, identifiers, prefixes and LPG names. It tests qualified relations with extra endpoints, SHACL targets and stale exceptions. The indexed projection then runs those rules on the selected downstream modules. |
+| Build | [Indexed projection tests](test_indexed_projection.py) bind the run to the verified package and reject changed inputs. [Retention tests](test_retain_projection_outputs.py) check the manifest and validate retained inferences. The staged skill also tests release selection, canonical RDF output and verification after an input changes. |
+| Report | [Neo4j specification tests](test_export_neo4j_spec.py) exercise shape and design changes. [Neo4j rehearsal tests](test_rehearse_neo4j.py) verify that the load report belongs to the indexed inputs and that copied graph hashes match. |
+| Record | [Retention tests](test_retain_projection_outputs.py) refuse incomplete runs and changed proof before copying any release output. [Neo4j rehearsal tests](test_rehearse_neo4j.py) refuse skipped steps and unverified reports. The full manifest stays with the operator's run. The bundle keeps the verified receipt and retained inferences. |
+
+Run the staged skill tests with the skill version named in the release.
+Run the project tests with `scripts/check-dsbp.sh`. Use the disposable
+Neo4j rehearsal to verify that the assembled release also works through the
+driver and the pinned plugins.
