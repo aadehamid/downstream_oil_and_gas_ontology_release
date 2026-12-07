@@ -907,7 +907,13 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash>,
         <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash>,
         <https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash>,
-        <https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash> .
+        <https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash>,
+        <https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/argus-chicago-b100>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-sme>,
+        <https://w3id.org/ds-bp/ontology/price/platts-chicago-b100>,
+        <https://w3id.org/ds-bp/ontology/price/platts-chicago-b99> .
 
 
 dsbp:IssuedAssessmentVersion a owl:Class ;
@@ -1565,3 +1571,157 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:quotationDeliveryTerms "Month Two FOB delivery at Clovelly, Louisiana" ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Biofuels Methodology and Specifications Guide"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Platts Global Biofuels Specifications Guide"@en ;
+    dcterms:publisher "Platts"@en ;
+    dcterms:hasVersion "October 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "OPIS Biofuels Market Methodology"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> a dcterms:BibliographicResource ;
+    dcterms:title "Platts to launch B99 biodiesel Chicago, Houston, New York assessments, update B100 effective May 4"@en ;
+    dcterms:publisher "Platts"@en ;
+    dcterms:hasVersion "Effective 2026-05-04"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/commodity/biodiesel> a skos:Concept ;
+    skos:prefLabel "Biodiesel"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> .
+
+<https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> a skos:Concept ;
+    skos:prefLabel "Fuel ethanol"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-chicago-b100> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:prefLabel "Argus Chicago FOB B100"@en ;
+    skos:notation "argus-chicago-b100" ;
+    skos:definition "The Argus cash assessment for B100 biodiesel transferred in tank at Kinder Morgan Argo."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-chicago-b100> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "B100 biodiesel meeting ASTM D6751. The maximum cloud point is 2 °C from September through April and 8 °C from May through August." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB in-tank transfer at Kinder Morgan Argo. Delivery 3–15 days forward. Minimum 3,000 barrels." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/platts-chicago-b100> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf>, <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> ;
+    skos:prefLabel "Platts B100 Chicago"@en ;
+    skos:notation "platts-chicago-b100" ;
+    skos:definition "The Platts outright Chicago B100 biodiesel assessment with the applicable RIN and production credit treatment."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/platts-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
+    dcterms:identifier "AAURR00" ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/platts-chicago-b100> ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> ;
+    dsbp:profileMethodologyVersion "October 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "100% fatty acid methyl ester biodiesel meeting ASTM D6751. The assessment factors in the D4 RIN and 45Z credit." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB barge at Kinder Morgan Argo and the Chicago fungible system. Loading 3–10 days forward. Minimum 125,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/platts-chicago-b99> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf>, <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> ;
+    skos:prefLabel "Platts B99 Chicago"@en ;
+    skos:notation "platts-chicago-b99" ;
+    skos:definition "The Platts outright cash assessment of 99% biodiesel at the Chicago delivery system."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/platts-chicago-b99-2026> a dsbp:MarketQuotationProfile ;
+    dcterms:identifier "BIODC00" ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/platts-chicago-b99> ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> ;
+    dsbp:profileMethodologyVersion "October 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "99% fatty acid methyl ester biodiesel and 1% fossil diesel. The assessment excludes the D4 RIN, 45Z and state credits." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB Kinder Morgan Argo and the Chicago fungible system. Loading 3–10 days forward. Minimum 125,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-sme> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    skos:prefLabel "OPIS Midwest Chicago SME"@en ;
+    skos:notation "opis-chicago-sme" ;
+    skos:definition "The OPIS Midwest cash assessment of soy methyl ester biodiesel delivered by rail at Chicago-area terminals."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-chicago-sme-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-chicago-sme> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "Soy methyl ester B100 with delivery-year RINs. The assessment excludes tax credits." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB rail at a Chicago-area terminal. Delivery 3–30 days from publication. Minimum 25,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:prefLabel "Argus Chicago Argo prompt ethanol"@en ;
+    skos:notation "argus-chicago-argo-ethanol-prompt" ;
+    skos:definition "The Argus cash assessment of fuel ethanol transferred during the prompt period at Kinder Morgan Argo."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-chicago-argo-ethanol-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> ;
+    dsbp:quotedSpecification "ASTM D4806 fuel ethanol with a minimum ethanol content of 92.1%." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB in-tank transfer at Kinder Morgan Argo. Delivery 1–10 days forward. Minimum 5,000 barrels." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    skos:prefLabel "OPIS Chicago prompt ethanol"@en ;
+    skos:notation "opis-chicago-ethanol-prompt" ;
+    skos:definition "The OPIS cash assessment of denatured fuel ethanol for prompt delivery at Kinder Morgan Argo."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-chicago-ethanol-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> ;
+    dsbp:quotedSpecification "Denatured fuel-grade ethanol. Includes the delivery-year RIN, with the option of a current- or prior-year RIN in January." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:quotationDeliveryTerms "FOB Kinder Morgan Argo terminal. Delivery 3–10 days from publication. Minimum 5,000 barrels." ;
+    dsbp:quotationCurrency "USD" .

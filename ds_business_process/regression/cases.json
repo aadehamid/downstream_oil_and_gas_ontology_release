@@ -411,6 +411,11 @@
     "default_graph_shapes": ["market-data"],
     "queries": ["q82-argus-crude-differential-profiles"]
   },
+  "chicago-biofuel-prices": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q83-chicago-biofuel-price-profiles"]
+  },
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],

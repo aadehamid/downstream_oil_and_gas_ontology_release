@@ -1,0 +1,20 @@
+# Which product, specifications and delivery terms identify each Chicago physical biofuel price?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?price ?profile ?source ?version ?commodity ?specification ?terms ?currency ?identifier WHERE {
+  ?price a dsbp:MarketPrice ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> .
+  ?profile a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition ?price ;
+    dcterms:source ?source ;
+    dsbp:profileMethodologyVersion ?version ;
+    dsbp:quotedCommodity ?commodity ;
+    dsbp:quotedSpecification ?specification ;
+    dsbp:quotationDeliveryTerms ?terms ;
+    dsbp:quotationCurrency ?currency .
+  VALUES ?commodity { <https://w3id.org/ds-bp/ontology/commodity/biodiesel> <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> }
+  OPTIONAL { ?profile dcterms:identifier ?identifier }
+}
+ORDER BY ?price ?profile

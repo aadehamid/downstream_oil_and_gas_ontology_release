@@ -9,6 +9,8 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/benchmark
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/benchmark/usgc-lls,https://w3id.org/ds-bp/ontology/Benchmark
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd,https://w3id.org/ds-bp/ontology/Benchmark
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/benchmark/wti,https://w3id.org/ds-bp/ontology/Benchmark
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/argus-chicago-b100,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/argus-colonial-pasadena-cbob-a-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/argus-usgc-waterborne-cbob-a-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin,https://w3id.org/ds-bp/ontology/MarketPrice
@@ -18,6 +20,8 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/hen
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-sme,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash,https://w3id.org/ds-bp/ontology/MarketPrice
@@ -25,6 +29,8 @@ https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opi
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/platts-chicago-b100,https://w3id.org/ds-bp/ontology/MarketPrice
+https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/platts-chicago-b99,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet,https://w3id.org/ds-bp/ontology/MarketPrice
 https://w3id.org/ds-bp/ontology/Series,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet,https://w3id.org/ds-bp/ontology/MarketPrice

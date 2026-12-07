@@ -416,6 +416,8 @@ shp:MarketQuotationProfile a sh:NodeShape ;
     sh:property [ sh:path dsbp:profilePriceDefinition ; sh:nodeKind sh:IRI ;
             sh:class dsbp:MarketPriceDefinition ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dcterms:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dcterms:identifier ; sh:datatype xsd:string ;
+            sh:pattern "\\S" ; sh:maxCount 1 ],
         [ sh:path dsbp:profileMethodologyVersion ; sh:datatype xsd:string ;
             sh:pattern "\\S" ; sh:minCount 1 ; sh:maxCount 1 ],
         [ sh:path dsbp:quotedCommodity ; sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:minCount 1 ],

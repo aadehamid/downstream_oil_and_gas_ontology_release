@@ -24,11 +24,11 @@
       "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
-  "triples": 1399,
+  "triples": 1549,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "109e7c184dae82d7d160d4aed5c9e81122fa2cb9878b90b2bc3ba52ec2003fca",
-    "market-data-shapes.ttl": "d72cb7c59e3bdbec9b8e16a344b104ef2143248c7dd6b8278e1209dc9e5fa52e"
+    "market-data.ttl": "20121472c1342541b12bb1088eceb507806f70baebdaf73adcdbd5add64a0574",
+    "market-data-shapes.ttl": "c5551b7a0ce141ac2ec3c55858bb3964f32180a484487e919c5bf7f0dc9686c2"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
@@ -47,6 +47,9 @@
     ],
     "82": [
       "q82-argus-crude-differential-profiles"
+    ],
+    "83": [
+      "q83-chicago-biofuel-price-profiles"
     ]
   },
   "decisions": [
@@ -64,6 +67,7 @@
     "DSBP-DEC-0217",
     "DSBP-DEC-0234",
     "DSBP-DEC-0235",
-    "DSBP-DEC-0247"
+    "DSBP-DEC-0247",
+    "DSBP-DEC-0249"
   ]
 }
