@@ -31,7 +31,9 @@ def test_scope_and_cadence_keep_the_carrier_and_shipper_boundaries(predecessor):
     ds = BUILDER["DS"]
     assert not list(graph.objects(shipper, ds.cadence))
     assert (shipper, ds.operatingMode, BUILDER["PERIODIC"]) in graph
-    assert "The carrier allocates or apportions that capacity" in str(graph.value(planning, SKOS.scopeNote))
+    planning_scope = str(graph.value(planning, SKOS.scopeNote))
+    assert "The carrier allocates or apportions that capacity" in planning_scope
+    assert "The operating functions run refinery units" in planning_scope
     assert "closing dates published by the carrier" in str(graph.value(shipper, SKOS.scopeNote))
     carrier_scope = str(graph.value(carrier, SKOS.scopeNote))
     assert "separately from the movement schedule" in carrier_scope

@@ -42,12 +42,15 @@ def apply(graph, approved):
 
     planning = str(scopes[PLANNING]).replace("demand allocation", "allocation of products to meet demand in the plan", 1)
     pivot = " It does not directly operate"
-    before, marker, after = planning.partition(pivot)
-    if not marker or planning == str(scopes[PLANNING]):
+    before, marker, operations = planning.partition(pivot)
+    _, separator, feedback = operations.partition("; those functions provide ")
+    if not marker or not separator or planning == str(scopes[PLANNING]):
         raise ValueError("The prior allocation boundary has changed.")
     planning = (
         before + " Pipeline capacity is a constraint on the plan. The carrier allocates or apportions that capacity "
-        "under its governing rules when nominations exceed available capacity (DSBP-P-000692)." + marker + after
+        "under its governing rules when nominations exceed available capacity (DSBP-P-000692). The operating "
+        "functions run refinery units, terminals, pipelines, vessels, trucks, and retail or wholesale delivery "
+        "operations. They provide " + feedback
     )
     shipper, marker, limits = str(scopes[SHIPPER]).partition("\nIn scope:")
     if not marker:
