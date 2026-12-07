@@ -18,6 +18,7 @@ ADDITIONS = ("DSBP-P-000891", "DSBP-P-000892")
 PARENT = PROCESS["DSBP-P-000713"]
 CORE_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 AUTHORITY = runpy.run_path(str(HERE.parents[1] / "process-authority/authority_graph.py"))
+SOURCE_CHECKS = runpy.run_path(str(HERE.parents[1] / "validation/dsbp_checks.py"))
 SOURCE_FIELDS = ["key", "url", "title", "publisher", "version", "issued", "access_date", "tier", "kind"]
 
 
@@ -63,11 +64,12 @@ def apply_process_additions(graph, approved, folder, identifiers, parent):
     for row in records:
         if any(not row[field].strip() for field in SOURCE_FIELDS if field != "issued"):
             raise ValueError("A process source lacks citation metadata.")
+        if any(value != value.strip() for value in row.values()) or row["tier"] not in {"1", "2", "3", "4", "5"}:
+            raise ValueError("Expected trimmed citation metadata and a recognized evidence tier.")
         address = row["url"]
         uri = urlsplit(address)
-        if (address != address.strip() or uri.scheme not in {"https", "http"} or not uri.hostname
-                or (uri.hostname == "w3id.org" and uri.path.startswith(("/mpc/", "/ds-bp/")))
-                or "step3c-definition-workbook" in address.lower()):
+        if (any(char.isspace() for char in address) or uri.scheme not in {"https", "http"} or not uri.hostname
+                or SOURCE_CHECKS["MINTED"].match(address) or SOURCE_CHECKS["INTERNAL_SOURCE"].search(address)):
             raise ValueError("Expected a public process source URL.")
         dates = {field: date.fromisoformat(row[field]).isoformat() for field in ("access_date", "issued") if row[field]}
         if any(row[field] != normalized for field, normalized in dates.items()):

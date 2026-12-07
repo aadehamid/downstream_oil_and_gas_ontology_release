@@ -11885,12 +11885,13 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualreportandacco.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> ;
-    skos:changeNote "B135 adds this process under DSBP-DEC-0263."@en ;
+    skos:changeNote "B135 adds this process under DSBP-DEC-0263."@en,
+        "DSBP-DEC-0266 clarifies the improvement boundaries."@en ;
     skos:definition "Evaluate business process results against objectives, coordinate approved improvements with process owners and verify their effects."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000894" ;
     skos:prefLabel "Assess and Improve Business Processes"@en ;
-    skos:scopeNote "Analyze performance, gaps and cross-process interactions. Agree improvements with process owners, coordinate their work and verify the effect against the agreed objectives. Process owners and delivery teams implement the changes."@en ;
+    skos:scopeNote "Analyze performance, gaps and cross-process interactions. Agree improvements with process owners, coordinate their work and verify the effect against the agreed objectives. Process owners and delivery teams implement the changes. Coordinate with the teams responsible for financial audit, operating controls, process safety management of change, IT delivery and domain-specific improvements. Those teams retain their approval, execution and assurance responsibilities."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000895> a skos:Concept ;
@@ -14896,12 +14897,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "DSBP-DEC-0264 revises the process scope."@en,
+        "DSBP-DEC-0266 clarifies assigned responsibilities."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
     skos:definition "Govern the design, measurement and improvement of business processes so they reliably deliver intended results."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000709" ;
     skos:prefLabel "Business Process Excellence"@en ;
-    skos:scopeNote "Define process ownership, boundaries, handoffs, controls and measures. Assess results and verify improvements with process owners. Lead or coordinate approved process transformation programs. Process owners and delivery teams implement the changes."@en ;
+    skos:scopeNote "Record assigned process ownership. Define process boundaries, handoffs, controls and measures. Assess results and verify improvements with process owners. Lead or coordinate approved process transformation programs where assigned. Process owners and delivery teams implement the changes. Information Technology supplies and runs the technology that supports the processes."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;

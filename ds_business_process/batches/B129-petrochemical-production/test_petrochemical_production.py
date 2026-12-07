@@ -48,7 +48,7 @@ def test_competency_query_rejects_putting_derivative_production_under_base_produ
     assert any("1 missing, 0 not expected" in problem for problem in replay(graph))
 
 
-@pytest.mark.parametrize("retired", [BASE, AREA])
+@pytest.mark.parametrize("retired", [BASE, DERIVATIVES, AREA])
 @pytest.mark.parametrize("flag", [Literal(True), Literal("1", datatype=XSD.boolean, normalize=False)])
 def test_production_question_excludes_deprecated_processes(retired, flag):
     graph = Graph().parse(WORKING_CORE)
@@ -67,6 +67,13 @@ def test_production_question_excludes_other_children_and_requires_core_scheme():
     assert any("1 missing" in problem for problem in replay(graph))
 
 
+def test_production_question_requires_an_english_scope_note():
+    graph = Graph().parse(WORKING_CORE)
+    scope = graph.value(DERIVATIVES, SKOS.scopeNote, any=False)
+    graph.set((DERIVATIVES, SKOS.scopeNote, Literal(str(scope))))
+    assert any("1 missing" in problem for problem in replay(graph))
+
+
 @pytest.mark.parametrize(("defect", "message"), [
     ("existing subject", "Expected only the approved"),
     ("missing parent", "absent from the working Core"),
@@ -74,7 +81,10 @@ def test_production_question_excludes_other_children_and_requires_core_scheme():
     ("missing source kind", "lacks citation metadata"),
     ("duplicate source", "repeat a URL"),
     ("duplicate source key", "repeat a key"),
+    ("invalid tier", "recognized evidence tier"),
+    ("untrimmed key", "trimmed citation metadata"),
     ("internal source address", "Expected a public process source URL"),
+    ("minted source address", "Expected a public process source URL"),
     ("non-English definition", "needs English text"),
     ("bad source date", "Invalid isoformat"),
     ("compact date", "Source dates must use"),
@@ -105,9 +115,14 @@ def test_builder_refuses_invalid_input_before_changing_core(tmp_path, monkeypatc
         records.append(records[0])
     elif defect == "duplicate source key":
         records[-1]["key"] = records[0]["key"]
-    elif defect == "internal source address":
+    elif defect == "invalid tier":
+        records[-1]["tier"] = "99"
+    elif defect == "untrimmed key":
+        records[-1]["key"] += " "
+    elif defect in {"internal source address", "minted source address"}:
         previous = URIRef(records[-1]["url"])
-        internal = URIRef("https://example.org/STEP3C-DEFINITION-WORKBOOK.xlsx")
+        internal = URIRef("https://example.org/STEP3C-DEFINITION-WORKBOOK.xlsx"
+                          if defect == "internal source address" else "https://w3id.org/DS-BP?record")
         for process in list(patch.subjects(DCTERMS.source, previous)):
             patch.remove((process, DCTERMS.source, previous))
             patch.add((process, DCTERMS.source, internal))

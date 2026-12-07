@@ -6,12 +6,14 @@ PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?process ?label ?scope ?parentDefinition ?parentScope WHERE {
-  proc:DSBP-P-000709 a skos:Concept ; skos:inScheme mod:core ;
+  proc:DSBP-P-000709 a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 ;
       skos:definition ?parentDefinition ; skos:scopeNote ?parentScope .
-  ?process a skos:Concept ; skos:inScheme mod:core ; skos:broader proc:DSBP-P-000709 ;
-      dsbp:taxonomyLevel 2 .
-  OPTIONAL { ?process skos:prefLabel ?label . FILTER(LANG(?label) = "en") }
-  OPTIONAL { ?process skos:scopeNote ?scope . FILTER(LANG(?scope) = "en") }
+  ?process skos:broader proc:DSBP-P-000709 .
+  OPTIONAL {
+    ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
+        skos:prefLabel ?label ; skos:scopeNote ?scope .
+    FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
+  }
   FILTER(LANG(?parentDefinition) = "en" && LANG(?parentScope) = "en")
   FILTER NOT EXISTS { proc:DSBP-P-000709 owl:deprecated ?flag . FILTER(?flag = true) }
   FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
