@@ -2,11 +2,11 @@
 
 Each test needs a test server and skips without one. Name the servers in the environment:
 
-    KPI_STORE_TEST_TECH_NEO4J_URI=bolt://127.0.0.1:17831
-    KPI_STORE_TEST_TECH_NEO4J_PASSWORD=<the test server's password>
-    KPI_STORE_TEST_TECH_NEO4J_USER=neo4j            (optional)
-    KPI_STORE_TEST_TECH_NEO4J_DATABASE=neo4j        (optional)
-    KPI_STORE_TEST_TECH_FUSEKI_QUERY=http://127.0.0.1:17833/tech/query
+    ONTOLOGY_REHEARSAL_TECH_NEO4J_URI=bolt://127.0.0.1:17831
+    ONTOLOGY_REHEARSAL_TECH_NEO4J_PASSWORD=<the test server's password>
+    ONTOLOGY_REHEARSAL_TECH_NEO4J_USER=neo4j            (optional)
+    ONTOLOGY_REHEARSAL_TECH_NEO4J_DATABASE=neo4j        (optional)
+    ONTOLOGY_REHEARSAL_TECH_FUSEKI_QUERY=http://127.0.0.1:17833/tech/query
 
 The Neo4j test replaces the technical graph and its own made-up ontology nodes, and it refuses a database that
 holds any other node. The Fuseki test writes only the technical graph's named graph and one made-up graph. The
@@ -49,12 +49,12 @@ def built(tmp_path_factory):
 
 @pytest.fixture()
 def session():
-    uri, password = os.environ.get("KPI_STORE_TEST_TECH_NEO4J_URI"), os.environ.get("KPI_STORE_TEST_TECH_NEO4J_PASSWORD")
+    uri, password = os.environ.get("ONTOLOGY_REHEARSAL_TECH_NEO4J_URI"), os.environ.get("ONTOLOGY_REHEARSAL_TECH_NEO4J_PASSWORD")
     if not uri or not password:
-        pytest.skip("no test Neo4j: set KPI_STORE_TEST_TECH_NEO4J_URI and KPI_STORE_TEST_TECH_NEO4J_PASSWORD")
+        pytest.skip("no test Neo4j: set ONTOLOGY_REHEARSAL_TECH_NEO4J_URI and ONTOLOGY_REHEARSAL_TECH_NEO4J_PASSWORD")
     from neo4j import GraphDatabase
-    driver = GraphDatabase.driver(uri, auth=(os.environ.get("KPI_STORE_TEST_TECH_NEO4J_USER", "neo4j"), password))
-    with driver, driver.session(database=os.environ.get("KPI_STORE_TEST_TECH_NEO4J_DATABASE")) as s:
+    driver = GraphDatabase.driver(uri, auth=(os.environ.get("ONTOLOGY_REHEARSAL_TECH_NEO4J_USER", "neo4j"), password))
+    with driver, driver.session(database=os.environ.get("ONTOLOGY_REHEARSAL_TECH_NEO4J_DATABASE")) as s:
         strangers = s.run("MATCH (n) WHERE NOT n:Tech AND NOT n:TechGraphMarker AND coalesce(n.madeUp, false) <> true "
                           "RETURN count(n) AS n").single()["n"]
         if strangers:
@@ -161,9 +161,9 @@ def test_the_neo4j_load(session, built):
 
 @pytest.fixture()
 def query_url():
-    url = os.environ.get("KPI_STORE_TEST_TECH_FUSEKI_QUERY")
+    url = os.environ.get("ONTOLOGY_REHEARSAL_TECH_FUSEKI_QUERY")
     if not url:
-        pytest.skip("no test Fuseki: set KPI_STORE_TEST_TECH_FUSEKI_QUERY")
+        pytest.skip("no test Fuseki: set ONTOLOGY_REHEARSAL_TECH_FUSEKI_QUERY")
     update(url, f"DROP SILENT GRAPH <{GRAPH}> ; DROP SILENT GRAPH <{OTHER_GRAPH}>")
     yield url
     update(url, f"DROP SILENT GRAPH <{GRAPH}> ; DROP SILENT GRAPH <{OTHER_GRAPH}>")

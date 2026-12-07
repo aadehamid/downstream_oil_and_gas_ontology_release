@@ -1403,15 +1403,15 @@ def test_the_contexts_that_run_everywhere_need_no_variable_and_the_others_name_t
         "kpi-with-forms": ("DOC_SNIPPETS_SLOW",),
         "new-vocabulary": ("DOC_SNIPPETS_SLOW",),
         "new-reference-table": ("DOC_SNIPPETS_SLOW",),
-        "stores": ("KPI_STORE_TEST_FUSEKI_URL", "KPI_STORE_TEST_NEO4J_URI"),
-        "databricks-free": ("KPI_STORE_TEST_DATABRICKS_PROFILE",),
-        "reasoner": ("KPI_STORE_TEST_ROBOT_JAR",),
-        "empty-fuseki": ("KPI_STORE_TEST_EMPTY_FUSEKI_URL",),
-        "first-run": ("KPI_STORE_TEST_LOCAL_SETTINGS", "KPI_STORE_TEST_LPG_OUT"),
-        "questions": ("KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"),
-        "enterprise-database": ("KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"),
-        "scratch-database": ("KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"),
-        "scratch-schemas": ("KPI_STORE_TEST_LOCAL_SETTINGS",),
+        "stores": ("ONTOLOGY_REHEARSAL_FUSEKI_URL", "ONTOLOGY_REHEARSAL_NEO4J_URI"),
+        "databricks-free": ("ONTOLOGY_REHEARSAL_DATABRICKS_PROFILE",),
+        "reasoner": ("ONTOLOGY_REHEARSAL_ROBOT_JAR",),
+        "empty-fuseki": ("ONTOLOGY_REHEARSAL_EMPTY_FUSEKI_URL",),
+        "first-run": ("ONTOLOGY_REHEARSAL_LOCAL_SETTINGS", "ONTOLOGY_REHEARSAL_LPG_OUT"),
+        "questions": ("ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"),
+        "enterprise-database": ("ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"),
+        "scratch-database": ("ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"),
+        "scratch-schemas": ("ONTOLOGY_REHEARSAL_LOCAL_SETTINGS",),
         "windows-account": ("DOC_SNIPPETS_WINDOWS_ACCOUNT",),
         "shared-drive": ("DOC_SNIPPETS_SHARED_DRIVE",),
         "ai-suggestions": (),
@@ -1422,7 +1422,7 @@ def test_the_contexts_that_run_everywhere_need_no_variable_and_the_others_name_t
     # The runbook's commands read KPI_STORE_LOCAL. Only its own context may give that variable to a block. The
     # questions' commands read KPI_STORE_NEO4J_*; their fixture gives those, so the registry names no password.
     assert {name: sorted(c.set_env) for name, c in contexts.items() if c.set_env} == {"first-run": ["KPI_STORE_LOCAL"]}
-    assert contexts["first-run"].set_env == {"KPI_STORE_LOCAL": "env:KPI_STORE_TEST_LOCAL_SETTINGS"}
+    assert contexts["first-run"].set_env == {"KPI_STORE_LOCAL": "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"}
     # One chain goes on from one document into others: the runbook's. A fixture is always the tree's own file.
     assert {name: c.owner for name, c in contexts.items() if c.owner} == {
         "first-run": "business_architecture/ontology/projection/ontology-stores-runbook.md"}

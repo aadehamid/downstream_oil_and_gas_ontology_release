@@ -3,7 +3,7 @@ over them with two aliases, and the two fixture graphs.
 
     python kpi_store/tests/fixtures/questions/build_graph.py --uri bolt://127.0.0.1:17811 --user neo4j
 
-The password comes from the environment variable KPI_STORE_TEST_NEO4J_PASSWORD. Run it only against a test
+The password comes from the environment variable ONTOLOGY_REHEARSAL_NEO4J_PASSWORD. Run it only against a test
 server: it replaces what the two databases hold. It refuses a database that holds any node without the
 fixture's madeUp property, so a real graph is never replaced.
 """
@@ -48,9 +48,9 @@ def main(argv=None) -> int:
     parser.add_argument("--uri", required=True)
     parser.add_argument("--user", default="neo4j")
     args = parser.parse_args(argv)
-    password = os.environ.get("KPI_STORE_TEST_NEO4J_PASSWORD")
+    password = os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_PASSWORD")
     if not password:
-        raise SystemExit("set KPI_STORE_TEST_NEO4J_PASSWORD to the test server's password")
+        raise SystemExit("set ONTOLOGY_REHEARSAL_NEO4J_PASSWORD to the test server's password")
     from neo4j import GraphDatabase
     with GraphDatabase.driver(args.uri, auth=(args.user, password),
                               notifications_min_severity="OFF") as driver:

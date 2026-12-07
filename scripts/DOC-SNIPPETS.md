@@ -445,19 +445,19 @@ its commands with that in mind.
 | `term-change` | A Git copy of its own for the update guide's term change, from the form to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
 | `reference-item` | A Git copy of its own for the update guide's reference item, from the form for a new system to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
 | `new-kpi` | A Git copy of its own for the update guide's new KPI, from the KPI intake form to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
-| `stores` | A copy of the release beside a local Fuseki and a local Neo4j test server. | `KPI_STORE_TEST_FUSEKI_URL` and `KPI_STORE_TEST_NEO4J_URI` are set. |
-| `databricks-free` | A copy of the release with the rehearsal workspace's profile. It keeps the real home folder. | `KPI_STORE_TEST_DATABRICKS_PROFILE` is set. |
-| `reasoner` | A copy of the release, for a command that runs the ROBOT jar with Java. | `KPI_STORE_TEST_ROBOT_JAR` names the jar. |
-| `empty-fuseki` | A copy of the release beside a second local Fuseki dataset that no other document loads. | `KPI_STORE_TEST_EMPTY_FUSEKI_URL` is set. |
-| `first-run` | A copy of the release as a plain folder, with a prepared local settings file. It keeps the real home folder. | `KPI_STORE_TEST_LOCAL_SETTINGS` and `KPI_STORE_TEST_LPG_OUT` are set. |
-| `enterprise-database`, `scratch-database`, `questions` | A copy of the release beside the Neo4j test server. "A statement for a store" describes each. | `KPI_STORE_TEST_NEO4J_URI` and `KPI_STORE_TEST_NEO4J_PASSWORD` are set. |
-| `scratch-schemas` | A copy of the release beside two throwaway schemas of the rehearsal workspace. It keeps the real home folder. | `KPI_STORE_TEST_LOCAL_SETTINGS` is set. |
+| `stores` | A copy of the release beside a local Fuseki and a local Neo4j test server. | `ONTOLOGY_REHEARSAL_FUSEKI_URL` and `ONTOLOGY_REHEARSAL_NEO4J_URI` are set. |
+| `databricks-free` | A copy of the release with the rehearsal workspace's profile. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_DATABRICKS_PROFILE` is set. |
+| `reasoner` | A copy of the release, for a command that runs the ROBOT jar with Java. | `ONTOLOGY_REHEARSAL_ROBOT_JAR` names the jar. |
+| `empty-fuseki` | A copy of the release beside a second local Fuseki dataset that no other document loads. | `ONTOLOGY_REHEARSAL_EMPTY_FUSEKI_URL` is set. |
+| `first-run` | A copy of the release as a plain folder, with a prepared local settings file. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS` and `ONTOLOGY_REHEARSAL_LPG_OUT` are set. |
+| `enterprise-database`, `scratch-database`, `questions` | A copy of the release beside the Neo4j test server. "A statement for a store" describes each. | `ONTOLOGY_REHEARSAL_NEO4J_URI` and `ONTOLOGY_REHEARSAL_NEO4J_PASSWORD` are set. |
+| `scratch-schemas` | A copy of the release beside two throwaway schemas of the rehearsal workspace. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS` is set. |
 | `windows-account` | An empty folder on a Windows account that may be changed. It keeps the real home folder. | `DOC_SNIPPETS_WINDOWS_ACCOUNT` is set. |
 | `shared-drive` | A copy of the release on a Windows machine with a stand-in for the client's shared drive: a drive `S:` that holds `Commercial Planning/Shared`. | `DOC_SNIPPETS_SHARED_DRIVE` is set. |
 
 The `first-run` context is for the runbook, whose commands find the local settings file through the variable
-`KPI_STORE_LOCAL`. The context gives its blocks that variable, with the value of `KPI_STORE_TEST_LOCAL_SETTINGS`.
-The file must name test stores and a rehearsal workspace, never the client's. `KPI_STORE_TEST_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
+`KPI_STORE_LOCAL`. The context gives its blocks that variable, with the value of `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS`.
+The file must name test stores and a rehearsal workspace, never the client's. `ONTOLOGY_REHEARSAL_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
 `KPI_STORE_LOCAL`, also when your own terminal has it set.
 
 The `first-run` context is one chain for the whole check, because the stores it loads are shared. The registry
@@ -493,7 +493,7 @@ context's first block and with `down` when the check ends.
 ```toml parse
 [contexts.second-run]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_SECOND_RUN"]
+needs_env = ["ONTOLOGY_REHEARSAL_SECOND_RUN"]
 timeout = 600
 
 [contexts.second-run.placeholders]

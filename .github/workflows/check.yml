@@ -629,8 +629,8 @@ jobs:
       - name: document test, the blocks that need the Neo4j server or a Windows account
         if: matrix.part == 'reset'
         env:
-          KPI_STORE_TEST_NEO4J_URI: bolt://127.0.0.1:17687
-          KPI_STORE_TEST_NEO4J_USER: neo4j
+          ONTOLOGY_REHEARSAL_NEO4J_URI: bolt://127.0.0.1:17687
+          ONTOLOGY_REHEARSAL_NEO4J_USER: neo4j
           DOC_SNIPPETS_WINDOWS_ACCOUNT: "1"
           DOC_SNIPPETS_SHARED_DRIVE: "1"
           PYTHONIOENCODING: utf-8
@@ -646,7 +646,7 @@ jobs:
           # runbook's plain install command, which the document test runs below, meets no question. What it installs
           # serves no later step: the settings file names the program unpacked from the ZIP file.
           winget list Databricks.DatabricksCLI --accept-source-agreements --disable-interactivity || true
-          export KPI_STORE_TEST_NEO4J_PASSWORD="$KPI_CI_NEO4J_PASSWORD"
+          export ONTOLOGY_REHEARSAL_NEO4J_PASSWORD="$KPI_CI_NEO4J_PASSWORD"
           uv run -q --no-project --with pytest==9.2.0 --with pytest-xdist==3.8.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlrl==7.6.2 --with openpyxl==3.1.5 --with jsonschema==4.26.0 --with markdown-it-py==4.3.0 --with pyyaml==6.0.3 --with sqlglot==30.31.0 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 --with kgcl-schema==0.7.0 --with pip==26.3 \
             python scripts/doc_snippets.py check --verbose \
             business_architecture/ontology/projection/ontology-stores-runbook.md \
@@ -676,9 +676,9 @@ jobs:
           # script set its user folder variable, so another variable stands for it; the quoting and the expansion are the same.
           $folder = Join-Path $env:RUNNER_TEMP "Jo Smith"
           New-Item -ItemType Directory -Force "$folder\kpi-store" | Out-Null
-          setx KPI_STORE_QUOTING_TEST "$folder\kpi-store-local\stores.toml" | Out-Null
-          $saved = (Get-ItemProperty -Path HKCU:\Environment).KPI_STORE_QUOTING_TEST
-          Remove-ItemProperty -Path HKCU:\Environment -Name KPI_STORE_QUOTING_TEST
+          setx ONTOLOGY_REHEARSAL_QUOTING_TEST "$folder\kpi-store-local\stores.toml" | Out-Null
+          $saved = (Get-ItemProperty -Path HKCU:\Environment).ONTOLOGY_REHEARSAL_QUOTING_TEST
+          Remove-ItemProperty -Path HKCU:\Environment -Name ONTOLOGY_REHEARSAL_QUOTING_TEST
           "with a space: $saved"
           if ($saved -ne "$folder\kpi-store-local\stores.toml") { exit 1 }
           cd $folder\kpi-store
