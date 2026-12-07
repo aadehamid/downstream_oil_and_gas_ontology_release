@@ -66,6 +66,28 @@ def test_projection_overview_migrates_to_matching_format_without_private_content
     assert all(resolved[0][column] == 0 for column in builder.COLUMNS[-4:])
 
 
+@pytest.mark.parametrize(("original", "successor"), (
+    ("logical_models.py", "operate_neo4j_models.py"),
+    ("test_logical_models.py", "test_project_logical_model.py"),
+    ("sync_stores.py", "sync_store_reports.py"),
+    ("test_sync_stores.py", "test_sync_store_reports.py"),
+))
+def test_model_store_dispositions_have_verified_neutral_successors(original, successor):
+    predecessor = f"business_architecture/ontology/projection/{original}"
+    target = f"ds_business_process/batches/B72-release-package-inputs/{successor}"
+    rows = builder.collect([builder.PROJECT / "migration" / "projection-files.csv"])
+    entry = next(entry for entry in rows if entry["path"] == predecessor)
+    assert (entry["disposition"], entry["kind"], entry["target_path"]) == (
+        "migrate-generalized", "generalized", target,
+    )
+    assert predecessor in builder.baseline_paths(builder.REPO)
+    resolved, missing, findings = builder.audit(
+        [entry], {predecessor}, builder.REPO, text_scan=builder.migrated_text_scan(),
+    )
+    assert not missing and not findings
+    assert all(resolved[0][column] == 0 for column in builder.COLUMNS[-4:])
+
+
 @pytest.mark.parametrize(("predecessor", "alias", "relative"), (
     ("core/2.4.0/shapes.ttl", "releases/core/shapes.ttl", "releases/core/1.0.0-rc.2/shapes.ttl"),
     ("catalog.ttl", "releases/catalog.ttl", "releases/catalog.ttl"),
