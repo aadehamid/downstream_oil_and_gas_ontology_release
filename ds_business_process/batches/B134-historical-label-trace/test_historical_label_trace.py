@@ -5,6 +5,8 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 
 import pytest
 from rdflib import Graph, Literal, URIRef
@@ -81,7 +83,8 @@ def test_trace_keeps_prior_labels_distinct_and_refuses_ambiguous_matches():
         list(runner("example.csv", rows, mapping, graph, {}))
 
 
-@pytest.mark.parametrize("defect", ["source identity returns", "survivor alias missing", "excluded target assigned"])
+@pytest.mark.parametrize("defect", ["source identity returns", "old predicate", "survivor alias missing",
+                                    "excluded target assigned", "survivor is root", "preferred label missing"])
 def test_trace_refuses_a_broken_merge(defect):
     project = BUILD["PROJECT"]
     graph = Graph().parse(project / "ontology/core/core.ttl")
@@ -96,13 +99,19 @@ def test_trace_refuses_a_broken_merge(defect):
     assert list(runner(name, [row], mapping, graph, merged))[0][-2:] == (survivor, "alias-on-merge-survivor")
     if defect == "source identity returns":
         graph.add((URIRef(previous), RDF.type, SKOS.Concept))
+    elif defect == "old predicate":
+        graph.add((URIRef(survivor), URIRef(previous), Literal("Unexpected old predicate")))
+    elif defect == "survivor is root":
+        graph.set((URIRef(survivor), BUILD["DS"].taxonomyLevel, Literal(0)))
+    elif defect == "preferred label missing":
+        graph.remove((URIRef(survivor), SKOS.prefLabel, None))
     elif defect == "survivor alias missing":
         label = Literal(row["historical_label"], lang="en")
         graph.remove((URIRef(survivor), SKOS.altLabel, label))
         graph.add((URIRef(survivor), SKOS.altLabel, Literal(str(label), lang="fr")))
     else:
         mapping[previous]["new_iri"] = survivor
-    with pytest.raises(ValueError, match="Inconsistent excluded process|Expected one verified label role"):
+    with pytest.raises(ValueError, match="Inconsistent excluded process|Expected one verified label role|Expected a non-root process"):
         list(runner(name, [row], mapping, graph, merged))
 
 
@@ -129,3 +138,43 @@ def test_archive_verifier_refuses_an_unapproved_ledger_change(tmp_path, monkeypa
     monkeypatch.setitem(verify.__globals__, "LEDGER", altered)
     with pytest.raises(ValueError, match="ledger differs"):
         verify()
+
+
+
+@pytest.mark.parametrize(("replacement", "message"), [
+    (lambda data: data.replace("key,baseline_id,change", "key,change,baseline_id", 1), "columns"),
+    (lambda data: data + "short,merge\n", "Malformed"),
+    (lambda data: data.replace(",DSBP-P-000310,,", ", ,,", 1), "approved destination"),
+])
+def test_merge_approval_table_rejects_bad_input(tmp_path, monkeypatch, replacement, message):
+    run = BUILD["read_merges"]
+    path = tmp_path / "expected-changes.csv"
+    text = BUILD["MERGE_APPROVALS"].read_text(encoding="utf-8")
+    path.write_text(replacement(text), encoding="utf-8")
+    monkeypatch.setitem(run.__globals__, "MERGE_APPROVALS", path)
+    with pytest.raises(ValueError, match=message):
+        run()
+
+
+def test_verify_cli_checks_the_actual_trace():
+    result = subprocess.run(
+        [sys.executable, str(HERE / "build_trace.py"), "--verify"], capture_output=True, text=True, check=True
+    )
+    assert "ledger and trace agree" in result.stdout
+    assert not result.stderr
+
+
+
+@pytest.mark.parametrize("field", ["historical_label", "rationale", "reviewer_rationale"])
+def test_verifier_refuses_protected_text_without_echoing_it(tmp_path, monkeypatch, field):
+    verify = BUILD["verify_protected_text"]
+    original = "Synthetic distinctive text for the protected fixture"
+    monkeypatch.setitem(verify.__globals__, "label_rows", lambda name: [{field: original}])
+    monkeypatch.setitem(verify.__globals__, "HERE", tmp_path)
+    for name in ("README.md", "history.csv", "label-trace.csv"):
+        (tmp_path / name).write_text("", encoding="utf-8")
+    verify()
+    (tmp_path / "README.md").write_text(original.upper(), encoding="utf-8")
+    with pytest.raises(ValueError, match="Protected historical label or rationale in README.md") as error:
+        verify()
+    assert original.casefold() not in str(error.value).casefold()

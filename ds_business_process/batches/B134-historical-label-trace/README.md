@@ -8,7 +8,7 @@ The [trace](label-trace.csv) records the predecessor file, the one-based data ro
 
 The general offline viewer searches the live label and literal properties, including prior preferred labels present in Core. Horoi searches its display label, released label, identifier and definition. Both views take their terms from their selected ontology package. [General viewer search](../B69-offline-viewer/assets/viewer.html.in) · [Horoi search](../B69-offline-viewer/assets/horoi_page.html.in)
 
-Run the check from the source checkout. It verifies the protected commit, file receipts, proposed supersessions and label trace. The release file-map check requires the owner's approved exclusion list.
+Run the check from the source checkout. It verifies the protected commit, file receipts, proposed supersessions and label trace. It checks that the trace artifacts and migration ledger contain no original label or rationale text. The release file-map check requires the owner's approved exclusion list.
 
 ```sh usage=ds_business_process/batches/B134-historical-label-trace/build_trace.py
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B134-historical-label-trace/build_trace.py --verify

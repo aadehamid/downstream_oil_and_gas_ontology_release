@@ -30,6 +30,8 @@ MAP_FIELDS = ("baseline_iri", "new_iri", "status", "note")
 RECEIPT_FIELDS = ("predecessor_path", "sha256", "git_mode")
 LEDGER = PROJECT / "migration/historical-label-trace-files.csv"
 MERGE_APPROVALS = HERE.parent / "B39-trading-additions/expected-changes.csv"
+MERGE_FIELDS = ("key", "baseline_id", "change", "new_label", "new_parent", "expected_level",
+                "decision", "evidence", "draft_definition")
 
 
 def original(name):
@@ -52,11 +54,17 @@ def label_rows(name):
 def read_merges():
     merged = {}
     with MERGE_APPROVALS.open(newline="", encoding="utf-8") as stream:
-        for row in csv.DictReader(stream, strict=True):
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != list(MERGE_FIELDS):
+            raise ValueError("Unexpected columns in the approved change table.")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"Malformed approved change on line {reader.line_num}.")
             if row["change"] != "merge":
                 continue
             predecessor = OLD_PROCESSES + row["baseline_id"]
-            if predecessor in merged or not row["new_parent"] or "DSBP-DEC-0114" not in row["decision"]:
+            if (predecessor in merged or not row["baseline_id"].strip() or not row["new_parent"].strip()
+                    or "DSBP-DEC-0114" not in row["decision"].split()):
                 raise ValueError("Expected one approved destination per merged process.")
             merged[predecessor] = str(DS["process/" + row["new_parent"]])
     return merged
@@ -75,7 +83,9 @@ def trace_rows(name, rows, mapping, graph, merged):
         retired = trace["status"] == "excluded"
         if retired:
             old = URIRef(predecessor)
-            if target or not trace["note"].strip() or (old, None, None) in graph or (None, None, old) in graph:
+            if target or not trace["note"].strip() or any(pattern in graph for pattern in (
+                (old, None, None), (None, old, None), (None, None, old),
+            )):
                 raise ValueError(f"Inconsistent excluded process in {name}, row {ordinal}.")
             target = merged.get(predecessor, "")
         elif not target or trace["status"] not in {"retained", "relabeled", "modified", "deprecated"}:
@@ -84,7 +94,13 @@ def trace_rows(name, rows, mapping, graph, merged):
             yield (ORIGINAL_DIR + name, ordinal, digest, "", "excluded-process")
             continue
         term = URIRef(target)
-        AUTHORITY["process_identity"](graph, term, scheme)
+        _, level = AUTHORITY["process_identity"](graph, term, scheme)
+        preferred = [
+            value for value in graph.objects(term, SKOS.prefLabel)
+            if isinstance(value, Literal) and value.language == "en" and str(value).strip()
+        ]
+        if level == 0 or len(preferred) != 1:
+            raise ValueError(f"Expected a non-root process with one English preferred label in {name}, row {ordinal}.")
         if AUTHORITY["deprecated"](graph, term) != (trace["status"] == "deprecated"):
             raise ValueError(f"Unexpected current deprecation state in {name}, row {ordinal}.")
         label = Literal(row["historical_label"], lang="en")
@@ -142,6 +158,23 @@ def verify_archive():
         raise ValueError("The historical label archive must occur only in its own ledger.")
 
 
+def verify_protected_text():
+    def normalized(text):
+        return " ".join(text.casefold().split())
+
+    protected = {
+        normalized(row.get(field, ""))
+        for name in LABEL_FILES
+        for row in label_rows(name)
+        for field in ("historical_label", "rationale", "reviewer_rationale")
+        if row.get(field, "").strip()
+    }
+    for artifact in (HERE / "README.md", HERE / "history.csv", HERE / "label-trace.csv", LEDGER):
+        contents = normalized(artifact.read_text(encoding="utf-8"))
+        if any(value in contents for value in protected):
+            raise ValueError(f"Protected historical label or rationale in {artifact.name}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check the checked-in trace without writing it.")
@@ -150,6 +183,7 @@ def main():
         FILES_MAP["verify_commit"](REPO, BASELINE)
         if args.verify:
             verify_archive()
+            verify_protected_text()
         expected = build()
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(1, f"{error}\n")
