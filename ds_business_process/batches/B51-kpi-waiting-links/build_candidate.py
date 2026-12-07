@@ -563,8 +563,12 @@ def extend_measure_answers(out, additions, graphs, links=None):
         if not new:
             continue
         header, *earlier = csv.reader(io.StringIO(out[output]))
-        values = {tuple(row) for row in [*earlier, *new]}
-        out[output] = b35.csv_text(header, sorted(values))
+        existing = [tuple(row) for row in earlier]
+        if name in CATALOGUE_ANSWERS:
+            values = [*existing, *sorted(set(new).difference(existing))]
+        else:
+            values = sorted(set(existing).union(new))
+        out[output] = b35.csv_text(header, values)
 
 
 def changelog_entry(report: list[dict]) -> str:
