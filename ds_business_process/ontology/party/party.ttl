@@ -172,7 +172,8 @@ dsbp:creditTerms a owl:DatatypeProperty ;
     skos:prefLabel "Unbranded reseller"@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
     skos:definition "A purchaser that buys petroleum products for resale in an individual transaction exceeding the size of a truckload."@en ;
     skos:inScheme dsbp:customer-class ;

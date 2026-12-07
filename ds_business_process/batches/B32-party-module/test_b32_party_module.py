@@ -359,15 +359,19 @@ def test_party_resolves_the_act_through_core(module, core, baseline):
         b32.build_module(baseline, b32.term_rows(baseline), missing)
 
 
-def test_rack_scope_cites_the_operator_filing_from_core(module, core):
-    rack = new("customer-class/terminal-rack-customer")
+@pytest.mark.parametrize(("term", "phrase"), [
+    ("terminal-rack-customer", "truck-delivered end users"),
+    ("wholesale-marketing", "bulk end users, such as railroads, airlines, and utilities"),
+])
+def test_resale_class_scope_cites_the_operator_filing_from_core(module, core, term, phrase):
+    concept = new(f"customer-class/{term}")
     filing = URIRef("https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm")
-    assert (rack, DCTERMS.source, filing) in module
+    assert (concept, DCTERMS.source, filing) in module
     assert (filing, RDF.type, DCTERMS.BibliographicResource) in core
     assert not list(module.predicate_objects(filing))
     assert any(
-        row["terms"] == "customer-class/terminal-rack-customer" and row["source"] == "vlo-10k"
-        and "truck-delivered end users" in row["quote"]
+        row["terms"] == f"customer-class/{term}" and row["source"] == "vlo-10k"
+        and phrase in row["quote"]
         for row in read("quotes.csv")
     )
 
