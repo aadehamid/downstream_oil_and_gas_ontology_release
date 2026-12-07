@@ -127,6 +127,17 @@ def technical_namespace(graph):
     return base
 
 
+def confirm_technical_selection(plan, previous):
+    namespace = technical_namespace(plan["graph"])
+    if previous is None:
+        return
+    same_namespace = namespace == technical_namespace(previous["graph"])
+    same_reference = all(plan[key] == previous[key]
+                         for key in ("source_commit", "reference_sha256", "loadable_sha256", "preview"))
+    if not same_namespace or not same_reference:
+        raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
+
+
 def confirm_companion(tx, expected):
     observed = observe(tx)
     if (expected is None and not observed["empty"]) or (expected is not None and not matches(observed, expected)):
@@ -146,13 +157,7 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
     if (action == "replace") != (previous is not None):
         raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
     if overlay == TECHNICAL:
-        namespace = technical_namespace(plan["graph"])
-        if previous is not None:
-            same_capture_scope = namespace == technical_namespace(previous["graph"])
-            same_reference = all(plan[key] == previous[key]
-                                 for key in ("source_commit", "reference_sha256", "loadable_sha256", "preview"))
-            if not same_capture_scope or not same_reference:
-                raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
+        confirm_technical_selection(plan, previous)
     confirm_reference(tx, database_id, reference_hash, observe_reference)
     companion_observed = confirm_companion(tx, model_companion) if overlay == TECHNICAL else None
     before = observe(tx, overlay=overlay)

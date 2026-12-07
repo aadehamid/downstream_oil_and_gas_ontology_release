@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -99,8 +100,9 @@ def test_worker_refusal_or_ambiguous_result_never_reports_success(monkeypatch, t
         operator.apply(tmp_path, {"action": "load", "selection": PLAN})
 
 
-def test_isolated_worker_accepts_a_real_model_plan_and_refuses_a_wrong_database(package, reviewed_model, tmp_path):
-    selected = operator.plan(*package, *reviewed_model, preview=True)
+@pytest.mark.parametrize("technical", [False, True])
+def test_isolated_worker_routes_the_overlay_and_refuses_a_wrong_database(package, reviewed_model, tmp_path, technical):
+    selected = TECHNICAL_PLAN if technical else operator.plan(*package, *reviewed_model, preview=True)
     scratch = tmp_path / "projection-worker"
     scripts = scratch / "skills/ontology-to-lpg/scripts"
     scripts.mkdir(parents=True)
@@ -115,15 +117,24 @@ def test_isolated_worker_accepts_a_real_model_plan_and_refuses_a_wrong_database(
         '    assert timeout == 120\n'
         '    return lambda callback: callback\n'
         'class Transaction:\n'
+        '    tech_queries = 0\n'
         '    def run(self, query):\n'
         '        if query == "CALL db.info() YIELD id RETURN id":\n'
         '            return SimpleNamespace(single=lambda strict: {"id":"checked-id"})\n'
-        '        from neo4j_model_lifecycle import READ_MARKERS, READ_NODES, READ_EDGES\n'
-        '        assert query in (READ_MARKERS, READ_NODES, READ_EDGES)\n'
+        '        from neo4j_model_lifecycle import TECHNICAL, READ_MARKERS, READ_NODES, READ_EDGES\n'
+        '        queries = (READ_MARKERS, READ_NODES, READ_EDGES)\n'
+        f'        technical = {technical!r}\n'
+        '        if query in queries:\n'
+        '            return SimpleNamespace(data=list)\n'
+        '        assert technical and query in tuple(TECHNICAL.query(item) for item in queries)\n'
+        '        self.tech_queries += 1\n'
         '        return SimpleNamespace(data=list)\n'
         'class Session:\n'
         '    def execute_write(self, callback, *args, **kwargs):\n'
-        '        return callback(Transaction(), *args, **kwargs)\n'
+        '        tx = Transaction()\n'
+        '        result = callback(tx, *args, **kwargs)\n'
+        f'        assert tx.tech_queries == {3 if technical else 0}\n'
+        '        return result\n'
         'class GraphDatabase:\n'
         '    @staticmethod\n'
         '    def driver(address, *, auth, connection_timeout, max_transaction_retry_time):\n'
@@ -136,9 +147,78 @@ def test_isolated_worker_accepts_a_real_model_plan_and_refuses_a_wrong_database(
     login = {"NEO4J_URI": "bolt://127.0.0.1:7687", "NEO4J_USERNAME": "test",
              "NEO4J_PASSWORD": "discard-this", "NEO4J_DATABASE": "verified-graph"}
     inputs = {"login": login, "database_id": "checked-id", "reference_hash": "verified-reference-hash",
-              "action": "reset", "selection": selected, "previous": None}
+              "action": "reset", "selection": selected, "previous": None, "technical": technical}
     report = operator.apply(scratch, inputs)
     assert report["state"] == "empty" and report["changed"] is False
     assert "discard-this" not in json.dumps(report)
     with pytest.raises(operator.RefusedOperation, match="database identity differs"):
         operator.apply(scratch, dict(inputs, database_id="different-id"))
+
+    if technical:
+        with pytest.raises(operator.RefusedOperation, match="fixed Logical Model differs"):
+            operator.apply(scratch, dict(inputs, model_companion=PLAN))
+
+
+TECHNICAL_PLAN = {
+    "source_commit": "reference", "technical_dataset_sha256": "current-tech",
+    "reference_sha256": "expected-rdf", "loadable_sha256": "expected-projection", "preview": True,
+    "graph": "https://example.test/observations/initial",
+    "nodes": [{"labels": ["Tech", "TechTable"], "props": {"uri": "urn:tech"}}], "edges": [],
+}
+TECHNICAL_ARGS = {"technical_dataset": Path("tech.nq"), "technical_sha256": "current-tech"}
+
+
+@pytest.fixture
+def technical_operation(verified, monkeypatch):
+    import project_technical_graph
+
+    def plans(bundle, index, projection, commit, outputs, choices, *, preview):
+        assert commit == PLAN["source_commit"]
+        assert choices[0] == (TECHNICAL_ARGS["technical_dataset"], TECHNICAL_ARGS["technical_sha256"])
+        return [
+            {**TECHNICAL_PLAN, "preview": preview, "technical_dataset_sha256": digest}
+            for _, digest in choices
+        ]
+
+    monkeypatch.setattr(project_technical_graph, "verified_plans", plans)
+    monkeypatch.setattr(operator.indexer, "operator_directory", lambda path: path)
+    return verified
+
+
+def test_technical_replace_plans_same_reference_and_fixed_model(technical_operation, monkeypatch):
+    monkeypatch.setattr(operator, "apply", lambda *a: pytest.fail("Connected to Neo4j"))
+    report = operator.run(*ARGS, action="replace", **MODEL, **TECHNICAL_ARGS,
+                          previous_dataset=Path("prior.nq"), previous_sha256="prior-tech", preview=True)
+    assert report["planned"]
+    assert report["selection"]["marker"]["technical_dataset_sha256"] == "current-tech"
+    assert report["previous"]["marker"]["technical_dataset_sha256"] == "prior-tech"
+    assert report["modelCompanion"] == operator.expectation(PLAN)
+
+
+def test_technical_mutation_sends_the_reviewed_scope_and_companion(technical_operation, monkeypatch):
+    monkeypatch.setattr(operator, "read_login", lambda *args: {})
+
+    def apply(scratch, inputs):
+        assert inputs["technical"] is True and inputs["model_companion"] == PLAN
+        assert inputs["selection"] == {**TECHNICAL_PLAN, "preview": False}
+        assert inputs["database_id"] == "checked-id" and inputs["reference_hash"] == "verified-reference-hash"
+        return {"state": "current", "changed": True}
+
+    monkeypatch.setattr(operator, "apply", apply)
+    report = operator.run(*ARGS, action="load", **MODEL, **TECHNICAL_ARGS, login_path=Path("private.env"),
+                          check_report=technical_operation)
+    assert not report["planned"] and report["modelCompanion"] == operator.expectation(PLAN)
+
+
+def test_technical_replace_rejects_previous_model_arguments(monkeypatch, capsys):
+    monkeypatch.setattr(operator, "run", lambda *a, **kw: pytest.fail("Opened operator inputs"))
+    monkeypatch.setattr(sys, "argv", [
+        "operate_neo4j_models.py", "replace", "--release-tree", "bundle", "--index", "index",
+        "--projection", "run", "--load-report", "load", "--technical-dataset", "tech.nq",
+        "--technical-sha256", "current-tech", "--previous-model-dataset", "wrong.nq",
+        "--previous-model-sha256", "wrong", "--plan",
+    ])
+    with pytest.raises(SystemExit) as rejected:
+        operator.main()
+    assert rejected.value.code == 2
+    assert "overlay being changed" in capsys.readouterr().err

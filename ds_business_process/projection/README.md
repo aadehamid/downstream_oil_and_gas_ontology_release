@@ -247,6 +247,12 @@ To apply the approved operation, use `--login "$write_login_file" --reference-ch
 
 The operation exits 0 when it confirms the outcome, 1 when the transaction refuses the change, 2 for invalid inputs, and 3 when the result is unconfirmed. If the connection drops or the command cannot confirm the result, check the reference and model contents before retrying. A read-only check can compare the database with the old and new selections. If the old selection matches, retry with the same inputs. If the new selection matches, retain that check as evidence. For a reset, the model check should report an empty overlay. If neither selection matches after a failed replacement, keep the writer window and use the saved reports and the site backup to recover. A model operation refuses an unexpected graph and never deletes it to force a retry.
 
+### Change a reviewed Technical Graph overlay
+
+Use the [same operator command](#operate-a-logical-model-overlay-after-approval) with `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"`. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv options. For `replace`, add `--previous-technical-dataset "$previous_technical_dataset" --previous-technical-sha256 "$previous_technical_sha256"` for the reviewed graph already present. Both graphs must use the same deployment namespace and reference package. For `reset`, supply the graph to remove.
+
+If a Logical Model is present, pass its path and digest in the current model options. The operation verifies the model around each write. Start with `--plan` and use the saved reference-only check when applying an approved change. After a load or replacement, retain the complete read-only report with both overlays selected. After reset, check with the removed Technical Graph to verify `technicalOverlay.observed.empty`, and keep the reference and Logical Model results with it.
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.

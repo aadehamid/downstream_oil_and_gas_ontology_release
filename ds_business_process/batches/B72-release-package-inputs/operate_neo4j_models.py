@@ -1,4 +1,4 @@
-"""Load, replace or reset a reviewed Neo4j Logical Model overlay."""
+"""Load, replace or reset a reviewed Neo4j deployment overlay."""
 
 from argparse import ArgumentParser
 import json
@@ -8,7 +8,7 @@ import sys
 
 import build_index as indexer
 from check_neo4j_projection import read_login, verified_selection
-from neo4j_model_lifecycle import expectation, matches_expectation
+from neo4j_model_lifecycle import MODEL, TECHNICAL, confirm_technical_selection, expectation, matches_expectation
 from neo4j_observation import observe
 from project_logical_model import plan
 from sync_store_reports import neo4j_result
@@ -23,7 +23,7 @@ sys.path.insert(0, sys.argv[1])
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
 from load_verify import hash_graph
 from neo4j import GraphDatabase, unit_of_work
-from neo4j_model_lifecycle import ModelRehearsalError, operate
+from neo4j_model_lifecycle import MODEL, TECHNICAL, ModelRehearsalError, operate
 
 request = json.load(sys.stdin)
 login = request['login']
@@ -35,7 +35,8 @@ try:
             result = session.execute_write(
                 transaction, request['action'], request['selection'], previous=request['previous'],
                 database_id=request['database_id'], reference_hash=request['reference_hash'],
-                observe_reference=hash_graph)
+                observe_reference=hash_graph, overlay=TECHNICAL if request.get('technical') else MODEL,
+                model_companion=request.get('model_companion'))
 except ModelRehearsalError as error:
     print(json.dumps({'refused': str(error)}))
     sys.exit(1)
@@ -71,8 +72,9 @@ def apply(scratch, request):
                      and all(type(report.get(key)) is int and report[key] == 0
                              for key in ("node_count", "edge_count")))
     else:
+        overlay = TECHNICAL if request.get("technical") else MODEL
         confirmed = (report.get("state") == "current"
-                     and matches_expectation(report, expectation(request["selection"])))
+                     and matches_expectation(report, expectation(request["selection"], overlay=overlay)))
     if result.returncode or not confirmed or not isinstance(report.get("changed"), bool):
         error_type = report.get("unverified")
         diagnosis = f" ({error_type})" if isinstance(error_type, str) and error_type.isidentifier() else ""
@@ -81,27 +83,60 @@ def apply(scratch, request):
     return report
 
 
-def run(bundle, index, projection, load_report, *, action, model_dataset, model_sha256,
-        previous_dataset=None, previous_sha256=None, login_path=None, check_report=None, preview=False):
+def model_plan(bundle, index, path, digest, *, commit, preview):
+    selected = plan(bundle, index, path, digest, preview=preview)
+    if selected["source_commit"] != commit:
+        raise ValueError("The model and Neo4j projection use different source commits.")
+    return selected
+
+
+def run(bundle, index, projection, load_report, *, action, model_dataset=None, model_sha256=None,
+        technical_dataset=None, technical_sha256=None, previous_dataset=None, previous_sha256=None,
+        login_path=None, check_report=None, preview=False):
     if action not in {"load", "replace", "reset"}:
         raise ValueError("Select load, replace or reset.")
+    if (model_dataset is None) != (model_sha256 is None):
+        raise ValueError("Supply the Logical Model dataset and reviewed SHA-256 together.")
+    if (technical_dataset is None) != (technical_sha256 is None):
+        raise ValueError("Supply the Technical Graph dataset and reviewed SHA-256 together.")
+    if model_dataset is None and technical_dataset is None:
+        raise ValueError("Select a reviewed overlay dataset and its SHA-256.")
     if ((previous_dataset is None) != (previous_sha256 is None)
             or (action == "replace") != (previous_dataset is not None)):
-        raise ValueError("Replacement requires both previous model inputs. Omit them for other actions.")
+        raise ValueError("Replacement requires both previous overlay inputs. Omit them for other actions.")
     if (login_path is None) != (check_report is None):
         raise ValueError("Supply a login and a saved reference check together to apply the operation.")
     if preview and login_path is not None:
         raise ValueError("Use a marked preview only for a file-only plan.")
     with verified_selection(bundle, index, projection, load_report, preview=preview) as verified:
-        scratch, manifest, report, commit, separator, _ = verified
+        scratch, manifest, report, commit, separator, outputs = verified
         reference = observe(scratch, manifest, report, commit=commit, separator=separator, login=None)
-        selection = plan(bundle, index, model_dataset, model_sha256, preview=preview)
-        previous = None if previous_dataset is None else plan(
-            bundle, index, previous_dataset, previous_sha256, preview=preview)
-        if selection["source_commit"] != commit or (previous is not None and previous["source_commit"] != commit):
-            raise ValueError("The model and Neo4j projection use different source commits.")
+        model = None
+        if model_dataset is not None:
+            model = model_plan(bundle, index, model_dataset, model_sha256, commit=commit, preview=preview)
+        previous, companion = None, None
+        if technical_dataset is not None:
+            from project_technical_graph import verified_plans
+
+            resolved_bundle, resolved_run = map(indexer.operator_directory, (bundle, projection))
+            choices = [(technical_dataset, technical_sha256)]
+            if previous_dataset is not None:
+                choices.append((previous_dataset, previous_sha256))
+            selection, *prior = verified_plans(resolved_bundle, index, resolved_run, commit, outputs, choices,
+                                               preview=preview)
+            previous = prior[0] if prior else None
+            confirm_technical_selection(selection, previous)
+            overlay, companion = TECHNICAL, model
+        else:
+            overlay, selection = MODEL, model
+            if previous_dataset is not None:
+                previous = model_plan(bundle, index, previous_dataset, previous_sha256, commit=commit, preview=preview)
+
         outcome = {"action": action, "planned": login_path is None, "reference": reference,
-                   "selection": expectation(selection), "previous": expectation(previous) if previous else None}
+                   "selection": expectation(selection, overlay=overlay),
+                   "previous": expectation(previous, overlay=overlay) if previous else None}
+        if overlay == TECHNICAL:
+            outcome["modelCompanion"] = expectation(companion) if companion is not None else None
         if login_path is None:
             return outcome
         checked = json.loads(indexer.read_operator_file(check_report))
@@ -110,7 +145,8 @@ def run(bundle, index, projection, load_report, *, action, model_dataset, model_
         login = read_login(login_path, bundle, projection)
         request = {"login": login, "database_id": checked["databaseId"],
                    "reference_hash": reference["expectedGraphHash"], "action": action,
-                   "selection": selection, "previous": previous}
+                   "selection": selection, "previous": previous, "technical": overlay == TECHNICAL,
+                   "model_companion": companion}
         return dict(outcome, database_id=request["database_id"], result=apply(scratch, request))
 
 
@@ -121,26 +157,38 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--projection", type=Path, required=True)
     parser.add_argument("--load-report", type=Path, required=True)
-    parser.add_argument("--model-dataset", type=Path, required=True)
-    parser.add_argument("--model-sha256", required=True)
+    parser.add_argument("--model-dataset", type=Path)
+    parser.add_argument("--model-sha256")
     parser.add_argument("--previous-model-dataset", type=Path)
     parser.add_argument("--previous-model-sha256")
+    parser.add_argument("--technical-dataset", type=Path)
+    parser.add_argument("--technical-sha256")
+    parser.add_argument("--previous-technical-dataset", type=Path)
+    parser.add_argument("--previous-technical-sha256")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--login", type=Path)
     parser.add_argument("--reference-check", type=Path)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
+    model_previous = args.previous_model_dataset, args.previous_model_sha256
+    technical_previous = args.previous_technical_dataset, args.previous_technical_sha256
+    technical_selected = args.technical_dataset is not None or args.technical_sha256 is not None
+    incompatible = model_previous if technical_selected else technical_previous
+    if any(value is not None for value in incompatible):
+        parser.error("Supply previous inputs for the overlay being changed.")
+    previous_dataset, previous_sha256 = technical_previous if technical_selected else model_previous
     try:
         report = run(args.release_tree, args.index, args.projection, args.load_report, action=args.action,
                      model_dataset=args.model_dataset, model_sha256=args.model_sha256,
-                     previous_dataset=args.previous_model_dataset, previous_sha256=args.previous_model_sha256,
+                     technical_dataset=args.technical_dataset, technical_sha256=args.technical_sha256,
+                     previous_dataset=previous_dataset, previous_sha256=previous_sha256,
                      login_path=args.login, check_report=args.reference_check, preview=args.preview)
     except RefusedOperation as error:
         parser.exit(1, f"{error}\n")
     except UnconfirmedOperation as error:
         parser.exit(3, f"{error}\n")
-    except (OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
+    except (ImportError, OSError, ValueError, KeyError, TypeError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(report, indent=2))
 
