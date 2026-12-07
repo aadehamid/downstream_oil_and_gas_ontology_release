@@ -12,6 +12,9 @@ from rdflib.namespace import DCTERMS, SKOS
 import run_indexed_projection as indexed
 
 
+REPO = Path(__file__).resolve().parents[3]
+
+
 def digest(data):
     return sha256(data).hexdigest()
 
@@ -292,3 +295,78 @@ def test_offline_skill_run_carries_the_selected_paths_without_store_settings(tmp
         "separator": "_",
     }
     assert not output.exists()
+
+
+def test_reference_rule_rejects_two_processes_for_one_measure_link(monkeypatch):
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    from check_projection_rules import Config, check_rule_4a
+    from rdflib.namespace import RDF
+
+    profile = Config(json.loads((REPO / "ds_business_process/projection/reference-profile.json").read_bytes()))
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    link = dsbp.MeasurePlacementFixture
+    shapes = Graph().parse(REPO / "ds_business_process/ontology/value-stream/value-stream-shapes.ttl")
+    data = Graph()
+    data.add((link, RDF.type, dsbp.MeasureLink))
+    data.add((link, dsbp.measure, dsbp.ExampleMeasure))
+    data.add((dsbp.FirstProcess, dsbp.measureLink, link))
+    assert not any("MeasurePlacementFixture" in issue for _, issue in check_rule_4a(data, shapes, profile))
+    data.add((dsbp.SecondProcess, dsbp.measureLink, link))
+    assert ("rule-4a", "Rule 4a: dsbp:MeasurePlacementFixture is the object of 2 dsbp:measureLink links; "
+                       "it needs exactly one") in check_rule_4a(data, shapes, profile)
+
+
+@pytest.mark.parametrize(("ledger", "concept"), [("core", "ScopedSequence"), ("party", "DataFlow")])
+def test_predecessor_only_relationship_is_excluded_from_the_reference_profile(ledger, concept):
+    import csv
+
+    project = REPO / "ds_business_process"
+    with (project / f"migration/{ledger}-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.reader(stream))
+    row, = (row for row in rows[1:] if row[0].rsplit("/", 1)[-1] == concept)
+    assert not row[1] and row[2] == "excluded"
+    profile = json.loads((project / "projection/reference-profile.json").read_bytes())
+    assert f"dsbp:{concept}" not in {record["class"] for record in profile["qualified_relations"]}
+
+
+def test_reference_rules_refuse_a_term_without_a_prefix_for_lpg_naming(monkeypatch):
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    from check_projection_rules import Config, check_rule_3
+    from rdflib import Literal
+
+    profile = Config(json.loads((REPO / "ds_business_process/projection/reference-profile.json").read_bytes()))
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    data = Graph()
+    data.add((dsbp.Subject, dsbp["nested/predicate"], Literal("value")))
+    assert ("rule-3", f"Rule 3: no fixed prefix for the namespace {dsbp}nested/") in check_rule_3(
+        data, Graph(), profile,
+    )
+
+
+def test_projection_validation_applies_sparql_targets_to_inferred_facts(monkeypatch):
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    from check_projection_rules import Config
+    from rdflib.namespace import RDF
+    from validate_data import run
+
+    profile = Config(json.loads((REPO / "ds_business_process/projection/reference-profile.json").read_bytes()))
+    data = Graph().parse(data="""
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        dsbp:Example dsbp:note "A synthetic instance" .
+    """, format="turtle")
+    shapes = Graph().parse(data="""
+        @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        dsbp:FixtureShape a sh:NodeShape ;
+            sh:target [
+                a sh:SPARQLTarget ;
+                sh:select "SELECT ?this WHERE { ?this a <https://w3id.org/ds-bp/ontology/FixtureType> }"
+            ] ;
+            sh:property [ sh:path dsbp:requiredValue ; sh:minCount 1 ] .
+    """, format="turtle")
+    assert run(data, shapes, profile)[0]
+    dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
+    inferred = Graph()
+    inferred.add((dsbp.Example, RDF.type, dsbp.FixtureType))
+    conforms, report, _ = run(data + inferred, shapes, profile)
+    assert not conforms and "requiredValue" in report

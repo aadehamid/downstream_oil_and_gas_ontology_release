@@ -279,6 +279,11 @@ def test_transfer_checks_the_recorded_plan_and_rdf_in_a_moved_run(tmp_path, monk
     monkeypatch.setattr(retention.indexed, "operator_tools", lambda: receipt["operatorTools"])
     assert retention.retain(run, release, index_path, preview=True) == saved
     assert (saved / retention.INFERRED).read_bytes() == inferred
+    retained_before = {file.name: file.read_bytes() for file in saved.iterdir()}
+    write("projection/inferred.nt", b"broken later run")
+    with pytest.raises(ValueError, match="differs from the recorded bytes"):
+        retention.retain(run, release, index_path, preview=True)
+    assert {file.name: file.read_bytes() for file in saved.iterdir()} == retained_before
 
 
 def test_canonical_inference_file_can_be_empty():

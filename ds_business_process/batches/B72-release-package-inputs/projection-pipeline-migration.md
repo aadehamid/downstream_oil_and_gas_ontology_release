@@ -40,12 +40,15 @@ rehearsal of the selected 1.0 package to assess that package's store load.
 
 | Earlier test group | Current checks |
 | --- | --- |
-| Rules | The staged projection skill checks property declarations, ranges, cardinality, identifiers, prefixes and LPG names. It tests qualified relations with extra endpoints, SHACL targets and stale exceptions. The indexed projection then runs those rules on the selected downstream modules. |
+| Rules | The [projection rules tests](../../../skills/ontology-to-lpg/scripts/test_projection.py) and [driver tests](../../../skills/ontology-to-lpg/scripts/test_run_projection.py) check declarations, ranges, cardinality, identifiers and stale exceptions. The [indexed projection tests](test_indexed_projection.py) exercise the reference prefix and measure link rules, SPARQL targets on inferred facts, and the dispositions of the two predecessor-only relationship types. |
 | Build | [Indexed projection tests](test_indexed_projection.py) bind the run to the verified package and reject changed inputs. [Retention tests](test_retain_projection_outputs.py) check the manifest and validate retained inferences. The staged skill also tests release selection, canonical RDF output and verification after an input changes. |
 | Report | [Neo4j specification tests](test_export_neo4j_spec.py) exercise shape and design changes. [Neo4j rehearsal tests](test_rehearse_neo4j.py) verify that the load report belongs to the indexed inputs and that copied graph hashes match. |
-| Record | [Retention tests](test_retain_projection_outputs.py) refuse incomplete runs and changed proof before copying any release output. [Neo4j rehearsal tests](test_rehearse_neo4j.py) refuse skipped steps and unverified reports. The full manifest stays with the operator's run. The bundle keeps the verified receipt and retained inferences. |
+| Record | [Retention tests](test_retain_projection_outputs.py) refuse incomplete runs and changed proof, and compare previously retained bytes after a refusal. The [skill's recording tests](../../../skills/ontology-to-lpg/scripts/test_release_record.py) reject changed graph and report evidence. [Neo4j rehearsal tests](test_rehearse_neo4j.py) refuse skipped steps and unverified reports. The full manifest stays with the operator's run. The bundle keeps the verified receipt and retained inferences. |
 
-Run the staged skill tests with the skill version named in the release.
-Run the project tests with `scripts/check-dsbp.sh`. Use the disposable
-Neo4j rehearsal to verify that the assembled release also works through the
-driver and the pinned plugins.
+Run the project tests with `scripts/check-dsbp.sh`. The full
+`scripts/check.sh` also runs the skill tests. Use the staged skill version
+named in the release for the indexed projection. The check of the actual
+package selection runs during that projection. Keep the indexed projection
+command log and its `indexed-projection.json` receipt. That run expects no
+release exceptions. The disposable Neo4j rehearsal verifies the assembled
+release through the driver and the pinned plugins.
