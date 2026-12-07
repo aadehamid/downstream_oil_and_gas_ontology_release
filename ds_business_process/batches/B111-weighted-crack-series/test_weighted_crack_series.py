@@ -5,7 +5,7 @@ from pathlib import Path
 from pyshacl import validate
 import pytest
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SH, SKOS
+from rdflib.namespace import DCTERMS, RDF, RDFS, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import competency_questions, fixture_defects
 
@@ -25,6 +25,11 @@ def graph():
 
 def validate_recipe(graph):
     return validate(graph, shacl_graph=Graph().parse(MARKET / "market-data-shapes.ttl"))
+
+
+def test_benchmark_series_inherits_price_spread_through_its_direct_parent(graph):
+    assert set(graph.objects(DS.BenchmarkSeries, RDFS.subClassOf)) == {DS.CrackSpreadSeries}
+    assert DS.PriceSpread in graph.transitive_objects(DS.BenchmarkSeries, RDFS.subClassOf)
 
 
 def test_reported_weights_use_a_separate_dated_profile(graph):
