@@ -30,5 +30,7 @@ Use the [projection guide](../../projection/README.md) for the file-only
 build, the disposable store rehearsal and the current content sync
 procedure. The migration row records the indexed driver as the successor to
 the pipeline entry point. The retention and rehearsal steps above cover the
-earlier record action. The historical load report has its own file
-disposition.
+earlier record action. The [predecessor load report](../../projection/predecessor-projection-report.json)
+records the baseline's own counts, validation results and tool versions.
+Its migration preserves the original bytes and file mode. Use the live
+rehearsal's evidence for any other package selection.
