@@ -1,17 +1,25 @@
 """V5 scan of the exact successors selected by the file migration audit."""
 
 import importlib.util
+from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 import re
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 
 VALIDATION = Path(__file__).resolve().with_name("dsbp_checks.py")
 COUNTERS = ("company_terms", "env_names", "old_ns_iris", "credential_like")
 BINARY_SIGNATURES = {
     ".png": b"\x89PNG\r\n\x1a\n",
     ".woff2": b"wOF2",
-    ".xlsx": b"PK\x03\x04",
 }
+WORKBOOK_ROOTS = {
+    "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbook",
+    "{http://purl.oclc.org/ooxml/spreadsheetml/main}workbook",
+}
+WORKBOOK_IMAGES = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff",
+                   ".jpeg": b"\xff\xd8\xff", ".gif": b"GIF8"}
 RDF_FORMATS = {".ttl": "turtle", ".nt": "nt", ".jsonld": "json-ld"}
 ADDRESS = re.compile(r"https?://[^\s<>\"'\x60]+", re.IGNORECASE)
 OLD_IRI = re.compile(r"https?://w3id\.org/mpc(?=[/?#\s>\"'\x60]|$)", re.IGNORECASE)
@@ -51,6 +59,56 @@ def local_jsonld_contexts(value):
     ):
         return False
     return all(local_jsonld_contexts(item) for item in value.values())
+
+
+def workbook_text(data):
+    """Read workbook content and relationships without extracting ZIP members."""
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            parts = [item for item in archive.infolist() if not item.is_dir()]
+            names = {item.filename for item in parts}
+            if len(names) != len(parts) or not {"[Content_Types].xml", "xl/workbook.xml"} <= names:
+                raise ValueError("expected one workbook and one content-types part")
+            yield from sorted(names)
+            for item in parts:
+                suffix = PurePosixPath(item.filename).suffix.lower()
+                with archive.open(item) as stream:
+                    if suffix in WORKBOOK_IMAGES:
+                        signature = WORKBOOK_IMAGES[suffix]
+                        if stream.read(len(signature)) != signature:
+                            raise ValueError("invalid workbook image")
+                        continue
+                    if suffix != ".xml" and not item.filename.lower().endswith(".rels"):
+                        raise ValueError("unsupported workbook part")
+                    parser = ElementTree.iterparse(stream, events=("start-ns", "comment", "end"))
+                    for event, value in parser:
+                        if event == "start-ns":
+                            yield from value
+                        elif event == "comment" and value.text:
+                            yield value.text
+                    root = parser.root
+                    if item.filename == "xl/workbook.xml" and root.tag not in WORKBOOK_ROOTS:
+                        raise ValueError("invalid workbook root")
+                    yield from xml_text(root)
+    except (BadZipFile, ElementTree.ParseError, OSError, RuntimeError, NotImplementedError):
+        raise ValueError("could not read workbook content") from None
+
+
+def xml_text(element):
+    yield from element.attrib.values()
+    if element.tag.rsplit("}", 1)[-1] in {"si", "is"}:
+        # Rich-text runs represent one shared or inline cell value.
+        yield "".join(element.itertext())
+        for child in element.iter():
+            if child is not element:
+                yield from child.attrib.values()
+        return
+    if element.text:
+        yield element.text
+    for child in element:
+        yield from xml_text(child)
+        if child.tail:
+            yield child.tail
 
 
 class MigratedTextScan:
@@ -94,10 +152,13 @@ class MigratedTextScan:
             if not data.startswith(binary_signature):
                 raise ValueError("expected a recognized binary signature")
             return dict.fromkeys(COUNTERS, "")
-        try:
-            text = data.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            raise ValueError("expected UTF-8 text") from None
+        if suffix == ".xlsx":
+            text = "\n".join(workbook_text(data))
+        else:
+            try:
+                text = data.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                raise ValueError("expected UTF-8 text") from None
         if "\x00" in text:
             raise ValueError("text contains a NUL byte")
         # Check literal credentials before any parsing. Parser exceptions can include source text.

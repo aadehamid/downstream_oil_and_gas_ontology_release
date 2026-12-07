@@ -668,7 +668,7 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
             rows, expected, repo, selected_release, aliases, source_tree=None if inventory else source_tree,
             predecessor_modes=predecessor_modes, skill_modes=skill_modes, text_scan=scan)
         if release and check_text:
-            if bundle_receipt(selected_release) != receipt:
+            if bundle_receipt(selected_release) != receipt or read_index(selected_index) != index_contents:
                 raise ValueError("The audit snapshot changed during verification.")
             if bundle_receipt(release) != receipt or read_index(index) != index_contents:
                 raise ValueError("The assembled bundle or index changed during verification.")

@@ -2,11 +2,13 @@
 
 import hashlib
 import importlib.util
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from zipfile import ZipFile
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -126,6 +128,42 @@ def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
         scan("image.png", b"hidden text")
     with pytest.raises(ValueError, match="UTF-8 text"):
         scan("unknown", b"\xff")
+
+
+def workbook_bytes(parts):
+    output = BytesIO()
+    with ZipFile(output, "w") as archive:
+        archive.writestr("[Content_Types].xml", '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>')
+        archive.writestr("xl/workbook.xml", '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"/>')
+        for name, contents in parts.items():
+            archive.writestr(name, contents)
+    return output.getvalue()
+
+
+def test_text_scan_reads_workbook_cells_relationships_and_xml_comments():
+    content = workbook_bytes({
+        "xl/sharedStrings.xml": "<sst><si><r><t>XP</t></r><r><t>&#73;MS</t></r></si></sst>",
+        "_rels/.rels": '<Relationships><Relationship Target="https://w3id.org/mpc/ontology/"/></Relationships>',
+        "docProps/custom.xml": "<Properties><!-- KPI_STORE_NEO4J_URI --></Properties>",
+    })
+    assert builder.migrated_text_scan()("example.xlsx", content) == {
+        "company_terms": 2, "env_names": 1, "old_ns_iris": 1, "credential_like": 0,
+    }
+
+
+@pytest.mark.parametrize(("parts", "message"), [
+    ({"xl/worksheets/sheet1.xml": "<worksheet>"}, "could not read workbook content"),
+    ({"xl/media/image.png": "arbitrary content"}, "invalid workbook image"),
+    ({"xl/unknown.bin": "uninspected content"}, "unsupported workbook part"),
+])
+def test_text_scan_rejects_unreadable_workbook_parts(parts, message):
+    with pytest.raises(ValueError, match=message):
+        builder.migrated_text_scan()("broken.xlsx", workbook_bytes(parts))
+
+
+def test_text_scan_rejects_zip_magic_without_a_workbook():
+    with pytest.raises(ValueError, match="could not read workbook content"):
+        builder.migrated_text_scan()("broken.xlsx", b"PK\x03\x04payload")
 
 
 @pytest.mark.parametrize("predecessor", (
@@ -309,7 +347,7 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
 
 @pytest.mark.parametrize("state", (
     "inventory", "unapproved", "untracked", "stale", "partial", "wrong-order", "crlf", "approved", "v5-fail",
-    "bundle-swap", "index-swap",
+    "bundle-swap", "index-swap", "private-index-swap",
 ))
 def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         tmp_path, monkeypatch, capsys, state):
@@ -334,7 +372,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     shard = migration / "test-files.csv"
     builder.write_map(shard, rows)
     tracked = {target, shard.relative_to(tmp_path).as_posix()}
-    if state in {"stale", "partial", "wrong-order", "crlf", "approved", "v5-fail", "bundle-swap", "index-swap"}:
+    if state in {"stale", "partial", "wrong-order", "crlf", "approved", "v5-fail",
+                 "bundle-swap", "index-swap", "private-index-swap"}:
         tracked.add(builder.APPROVED_EXCLUSIONS)
     expected = (
         b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
@@ -388,6 +427,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
                 index.write_bytes(b"changed after verification")
             assert selected_index.read_bytes() == b"index"
             assert (selected_release / resolved_target).read_text() == "verified package"
+        if state == "private-index-swap":
+            selected_index.write_bytes(b"changed snapshot index")
         return {alias: resolved_target}, False, b"index"
 
     monkeypatch.setattr(builder, "indexed_targets", indexed_targets)
@@ -405,11 +446,13 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         assert builder.main() == 1
         assert "V5 migrated text (source): current.txt: company_terms=1" in capsys.readouterr().out
         assert not final.exists()
-    elif state in {"bundle-swap", "index-swap"}:
+    elif state in {"bundle-swap", "index-swap", "private-index-swap"}:
         with pytest.raises(SystemExit) as exc:
             builder.main()
         assert exc.value.code == 1
-        assert "bundle or index changed during verification" in capsys.readouterr().err
+        message = ("audit snapshot changed during verification" if state == "private-index-swap"
+                   else "bundle or index changed during verification")
+        assert message in capsys.readouterr().err
         assert not final.exists()
     elif state not in {"inventory", "approved"}:
         with pytest.raises(SystemExit) as exc:
