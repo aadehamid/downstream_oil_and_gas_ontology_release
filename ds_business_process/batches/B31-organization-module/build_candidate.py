@@ -554,6 +554,9 @@ def migrated_query(name: str) -> str:
     comment, _, rest = body.partition("\n")
     if name == "q03b-assignments-resolve":
         comment = "# Which responsibility assignments fail to resolve to an eligible process and a named role?"
+    elif name == "q04a-no-accountable":
+        rest = rest.replace("?process owl:deprecated true",
+                            "?process owl:deprecated ?processFlag . FILTER(?processFlag = true)")
     elif name == "q04b-raci-has-accountable":
         comment = "# Which processes with responsibility assignments lack an accountable role?"
     return "\n".join([comment, *kept, *new, rest]) + "\n"
