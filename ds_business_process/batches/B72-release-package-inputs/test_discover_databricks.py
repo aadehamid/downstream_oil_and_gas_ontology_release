@@ -151,3 +151,48 @@ def test_metric_definition_never_attaches_invalid_observations(changes, status):
     ))
     table = {"table_catalog": "example", "table_schema": "sales", "table_name": "revenue"}
     assert discovery.metric_definition(spark, table) == {"status": status}
+
+
+def test_builder_latest_records_keep_workspace_kind_case_and_deletions():
+    def sql(statement, args):
+        assert "PARTITION BY workspace_id" in statement
+        assert "ORDER BY change_time DESC NULLS LAST" in statement
+        assert "delete_time IS NULL" not in statement
+        identities = json.loads(args["identities"])
+        if "system.lakeflow.pipelines" in statement:
+            assert identities == [{"workspace": "10", "id": "SameId"}]
+            raise PermissionError("private details")
+        assert identities == [
+            {"workspace": "10", "id": "Absent"}, {"workspace": "10", "id": "SameId"},
+            {"workspace": "10", "id": "sameid"}, {"workspace": "20", "id": "SameId"},
+        ]
+        rows = [
+            ("10", "SameId", "Retired", 1700000000000001, 1700000000000001),
+            ("20", "SameId", "Current", 1700000000000002, None),
+            ("10", "sameid", "Tied A", 1700000000000003, None),
+            ("10", "sameid", "Tied B", 1700000000000003, None),
+            ("99", "SameId", "Outside", 1700000000000004, None),
+        ]
+        fields = ("workspace_id", "entity_id", "name", "changed_us", "deleted_us")
+        return SimpleNamespace(collect=lambda: [dict(zip(fields, row, strict=True)) for row in rows])
+
+    entities = [
+        {"kind": kind, "workspace": workspace, "id": identifier}
+        for kind, workspace, identifier in (
+            ("JOB", "20", "SameId"), ("JOB", "", "Unknown"), ("JOB", "10", "Absent"),
+            ("JOB", "10", "SameId"), ("JOB", "10", "sameid"),
+            ("PIPELINE", "10", "SameId"), ("NOTEBOOK", "10", "Outside"),
+        )
+    ]
+    report = discovery.describe_builders(SimpleNamespace(sql=sql), [{"entities": entities}] * 2)
+    assert [(row["kind"], row["workspace"], row["id"], row["status"]) for row in report] == [
+        ("JOB", "", "Unknown", "missing_workspace"),
+        ("JOB", "10", "Absent", "not_observed"),
+        ("JOB", "10", "SameId", "deleted"),
+        ("JOB", "10", "sameid", "conflicting_latest_records"),
+        ("JOB", "20", "SameId", "observed"),
+        ("PIPELINE", "10", "SameId", "unreadable"),
+    ]
+    assert report[2]["deleted_us"] == 1700000000000001
+    assert report[4]["name"] == "Current"
+    assert report[5]["error_type"] == "PermissionError"

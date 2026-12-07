@@ -82,7 +82,60 @@ def metric_definition(spark, table):
         return {"status": "invalid_description"}
 
 
-def discover(spark, schemas, *, include_metric_definitions=False):
+def describe_builders(spark, table_edges):
+    """Read the latest retained Job and Pipeline records for named lineage entities."""
+    entities = {(entity["kind"], entity["workspace"], entity["id"])
+                for edge in table_edges for entity in edge["entities"]}
+    builders = []
+    for kind, relation, id_field in (
+        ("JOB", "system.lakeflow.jobs", "job_id"),
+        ("PIPELINE", "system.lakeflow.pipelines", "pipeline_id"),
+    ):
+        identities = sorted((workspace, identifier) for entity_kind, workspace, identifier in entities
+                            if entity_kind == kind)
+        requested = [{"workspace": workspace, "id": identifier}
+                     for workspace, identifier in identities if workspace]
+        definitions = {}
+        error_type = None
+        if requested:
+            try:
+                rows = spark.sql(
+                    f"SELECT DISTINCT workspace_id, {id_field} AS entity_id, name, "
+                    "unix_micros(change_time) AS changed_us, unix_micros(delete_time) AS deleted_us "
+                    f"FROM {relation} AS history "
+                    "JOIN (SELECT explode(from_json(:identities, "
+                    "'array<struct<workspace:string,id:string>>')) AS identity) AS scope "
+                    f"ON history.workspace_id = scope.identity.workspace AND history.{id_field} = scope.identity.id "
+                    f"QUALIFY dense_rank() OVER (PARTITION BY workspace_id, {id_field} "
+                    "ORDER BY change_time DESC NULLS LAST) = 1",
+                    args={"identities": json.dumps(requested)},
+                ).collect()
+            except Exception as error:
+                error_type = type(error).__name__
+            else:
+                for result in rows:
+                    row = row_values(result)
+                    identity = (row.pop("workspace_id"), row.pop("entity_id"))
+                    definitions.setdefault(identity, []).append(row)
+        for workspace, identifier in identities:
+            record = {"workspace": workspace, "kind": kind, "id": identifier}
+            matches = definitions.get((workspace, identifier), [])
+            if not workspace:
+                builders.append(record | {"status": "missing_workspace"})
+            elif error_type:
+                builders.append(record | {"status": "unreadable", "error_type": error_type})
+            elif not matches:
+                builders.append(record | {"status": "not_observed"})
+            elif len(matches) != 1:
+                builders.append(record | {"status": "conflicting_latest_records"})
+            else:
+                row = matches[0]
+                status = "deleted" if row["deleted_us"] is not None else "observed"
+                builders.append(record | {"status": status, **row})
+    return builders
+
+
+def discover(spark, schemas, *, include_metric_definitions=False, include_builders=False):
     """Collect metadata and lineage observations without changing the workspace."""
     pairs = schema_pairs(schemas)
     bindings = {}
@@ -161,4 +214,6 @@ def discover(spark, schemas, *, include_metric_definitions=False):
             key: metric_definition(spark, table)
             for key, table in sorted(tables.items()) if table["table_type"].upper() == "METRIC_VIEW"
         }
+    if include_builders:
+        report["builders"] = describe_builders(spark, table_edges)
     return report

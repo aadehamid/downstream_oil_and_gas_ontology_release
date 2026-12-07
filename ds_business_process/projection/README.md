@@ -348,7 +348,9 @@ The report retains each observed spelling and column position. Table lineage rec
 
 On Databricks Runtime 16.2 or later, pass `include_metric_definitions=True` to describe each observed metric view in the selected schemas. The report records the definition as returned, along with the measure column names and the reported source when present. A missing, unreadable or mismatched description gets its own status. Keep the report with the deployment records because definitions can contain SQL, filters and identifiers. [JSON descriptions](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table) · [Identifier parameters](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-names-identifier-clause)
 
-Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for builder records, measure proposals and correction review.
+Pass `include_builders=True` when the Spark session can read the Lakeflow jobs and pipelines system tables. The collector looks up only jobs and pipelines reported on the scoped lineage edges. It uses workspace and entity ID together, retains the most recent record available, and preserves recorded deletions. A missing or unreadable record and competing versions at the latest timestamp each have a report status. [Lakeflow system tables](https://docs.databricks.com/aws/en/admin/system-tables/jobs)
+
+Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for measure proposals and correction review.
 
 ## Compare the store check reports
 
