@@ -131,6 +131,19 @@ def test_completion_binds_projected_files_to_verified_package(tmp_path, monkeypa
         return
     indexed.run(*args, preview=True)
     record = json.loads(completion.read_bytes())
+    config_bytes = (out / "offline-run.json").read_bytes()
+    config = json.loads(config_bytes)
+    assert config == {
+        "mode": "files",
+        "store_mode": "external",
+        "projection_config": str(out / "derived" / "projection-config.json"),
+        "files": [str(out / "derived" / "core.ttl")],
+        "shapes": [str(out / "source-records" / shape.relative_to(bundle))],
+        "robot_jar": str(robot.resolve()),
+        "out": str(out / "projection"),
+        "separator": "_",
+    }
+    assert record["runConfigSha256"] == digest(config_bytes)
     assert record["phase"] == "preview"
     assert record["sourceCommit"] == index["commit"]
     assert record["sourceIndexSha256"] == digest(index_path.read_bytes())

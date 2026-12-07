@@ -30,6 +30,17 @@ def sample_login(address):
     return f"NEO4J_URI={address}\nNEO4J_USERNAME=neo4j\nNEO4J_PASSWORD=sample\nNEO4J_DATABASE=neo4j\n".encode()
 
 
+def test_committed_login_example_requires_and_accepts_the_disposable_password():
+    example = Path(rehearsal.indexed.preflight.PROJECT) / "projection" / "neo4j-login.example"
+    template = example.read_bytes()
+    with pytest.raises(ValueError, match="requires NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD"):
+        rehearsal.store_login(template, "source")
+    filled = template + b"NEO4J_PASSWORD=example-only\n"
+    assert rehearsal.store_login(filled, "source") == (
+        "bolt://127.0.0.1:7687", ("neo4j", "example-only"),
+    )
+
+
 @pytest.mark.parametrize("address", [
     "bolt://example.com:7687", "neo4j://127.0.0.1:7687", "bolt://127.0.0.1:65536",
     "bolt://127.0.0.1", "bolt://127.0.0.1:7687/path",

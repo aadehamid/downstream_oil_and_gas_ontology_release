@@ -116,7 +116,7 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | --- | --- |
 | Print the module, shapes and package paths | [Package index builder](../batches/B72-release-package-inputs/build_index.py) and the verified index it writes. |
 | Configure Rule 4a for the reference ontology | [Reference profile](reference-profile.json) and the effective configuration the preflight derives from it. |
-| Generate the run file for projection and inference | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
+| Generate the file-only run settings | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
 Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Target-environment settings and the Databricks operator steps still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The run configuration, store runbook and their tests each have their own migration scope. The file-only command writes its results outside both the source checkout and the input bundle.
@@ -139,7 +139,7 @@ Use the source checkout, bundle, index and output directory from the verified fi
 
 1. Prepare two fresh, disposable Neo4j Community 2025.06.2 servers outside the checkout and package. Bind each to `127.0.0.1` on a different Bolt port. Reserve both servers for this rehearsal.
 2. Install the pinned n10s and APOC Core jars on the source server. Apply the source server settings in the plugin instructions before starting it. Leave both plugins off the target server. [Plugin downloads, checksums and server settings](../../skills/ontology-to-lpg/references/running.md)
-3. Create two private login files outside the checkout and package. Give each file the server's `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, and `NEO4J_DATABASE=neo4j` as separate key-value lines. Use unquoted values without leading or trailing spaces. Set `source_env` and `target_env` to their paths.
+3. Make two private copies of the [Neo4j login example](neo4j-login.example) outside the checkout and package. Set each server's port and username. Add a line that assigns its password to `NEO4J_PASSWORD`. Use unquoted values without leading or trailing spaces. Set `source_env` and `target_env` to their paths.
 4. Set `bundle`, `index` and `output` to the inputs from the file-only run. Set `plugins` to the source server's plugin directory and `neo4j_work` to a new directory outside the checkout and inputs.
 5. Run the command. Add `--preview` for a marked preview. For a file-only check, omit both login options and add `--plan`.
 
