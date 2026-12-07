@@ -17,8 +17,8 @@ from rdflib.namespace import CSVW, DCAT, DCTERMS, PROV, RDF, RDFS, XSD
 from build_index import operator_directory, read_operator_file
 from compare_deployment import qualified
 from interpret_metric_views import interpret_discovery
+from technical_deployment_mapping import DS, apply_mapping, relate, verified_reference
 
-DS = Namespace("https://w3id.org/ds-bp/ontology/")
 LINEAGE_DOC = URIRef("https://docs.databricks.com/aws/en/admin/system-tables/lineage")
 METRIC_DOC = URIRef("https://docs.databricks.com/aws/en/uc-semantics/metric-views/basic-modeling")
 GENIE_DOC = URIRef("https://docs.databricks.com/api/genie/v1/genie-get-space")
@@ -59,20 +59,6 @@ def named_tables(report, deployment, graph):
         graph.add((asset, RDFS.label, Literal(display)))
         graph.add((asset, deployment["profile/reportedTableType"], Literal(reported_type)))
     return assets
-
-
-def relate(graph, deployment, source, target, role, capture, authority, *, details=()):
-    identity = sha256(json.dumps((capture, role, source, target, details)).encode()).hexdigest()
-    relationship = deployment[f"relationship/{identity}"]
-    role_iri = deployment[f"profile/{role}"]
-    graph.add((role_iri, RDF.type, DCAT.Role))
-    graph.add((target, DCAT.qualifiedRelation, relationship))
-    graph.add((relationship, RDF.type, DCAT.Relationship))
-    graph.add((relationship, DCAT.hadRole, role_iri))
-    graph.add((relationship, DCTERMS.relation, source))
-    graph.add((relationship, DCTERMS.source, capture))
-    graph.add((relationship, DCTERMS.references, authority))
-    return relationship
 
 
 def captured_lineage(report, deployment, graph, assets, capture):
@@ -195,7 +181,7 @@ def genie_configuration(report, deployment, graph, assets, capture):
 
 def metric_dependencies(report, deployment, graph, assets, capture):
     if "metric_views" not in report:
-        return
+        return {}
     observations = report["metric_views"]
     if not isinstance(observations, dict):
         raise ValueError("Metric-view observations must be keyed by the discovered view names.")
@@ -207,7 +193,8 @@ def metric_dependencies(report, deployment, graph, assets, capture):
         status = observation.get("status") if isinstance(observation, dict) else None
         if not isinstance(status, str) or status not in statuses:
             raise ValueError("Use raw metric-view observations from the discovery collector.")
-    for name, reading in interpret_discovery(report).items():
+    readings = interpret_discovery(report)
+    for name, reading in readings.items():
         target = assets[qualified(name, 3)]
         status = reading["status"]
         graph.add((target, deployment["profile/metricDefinitionStatus"], Literal(status)))
@@ -219,6 +206,7 @@ def metric_dependencies(report, deployment, graph, assets, capture):
                 graph.add((target, deployment["profile/unresolvedDeclaredSource"], Literal(dependency)))
             else:
                 relate(graph, deployment, source, target, "declared-metric-source", capture, METRIC_DOC)
+    return readings
 
 
 def record_capture(graph, deployment, raw, kind):
@@ -242,7 +230,7 @@ def report_object(raw):
     return report
 
 
-def export(raw, namespace, *, genie_raw=None):
+def export(raw, namespace, *, genie_raw=None, mapping_raw=None, reference=None):
     deployment = deployment_base(namespace)
     report = report_object(raw)
     if not isinstance(report.get("tables"), dict) or not isinstance(report.get("table_edges"), list):
@@ -255,12 +243,20 @@ def export(raw, namespace, *, genie_raw=None):
     columns = discovered_columns(report, deployment, graph, assets)
     captured_lineage(report, deployment, graph, assets, capture)
     captured_column_lineage(report, deployment, graph, assets, columns, capture)
-    metric_dependencies(report, deployment, graph, assets, capture)
+    readings = metric_dependencies(report, deployment, graph, assets, capture)
     captures = [capture]
     if genie_raw is not None:
         genie_capture = record_capture(graph, deployment, genie_raw, "genie")
         captures.append(genie_capture)
         genie_configuration(report_object(genie_raw), deployment, graph, assets, genie_capture)
+
+    if mapping_raw is not None:
+        if reference is None:
+            raise ValueError("A reviewed deployment mapping requires a verified reference selection.")
+        mapping_capture = record_capture(graph, deployment, mapping_raw, "mapping")
+        captures.append(mapping_capture)
+        apply_mapping(report_object(mapping_raw), sha256(raw).hexdigest(), reference,
+                      report, readings, assets, deployment, graph, mapping_capture)
 
     export_id = sha256(json.dumps(captures).encode()).hexdigest()
     graph_iri = deployment[f"observations/{export_id}"]
@@ -289,11 +285,35 @@ def main():
     parser.add_argument("--discovery", type=Path, required=True)
     parser.add_argument("--namespace", required=True)
     parser.add_argument("--genie-discovery", type=Path)
+    parser.add_argument("--mapping", type=Path)
+    parser.add_argument("--mapping-sha256")
+    parser.add_argument("--release-tree", type=Path)
+    parser.add_argument("--index", type=Path)
+    parser.add_argument("--design-graph", type=Path)
+    parser.add_argument("--design-sha256")
+    parser.add_argument("--preview", action="store_true")
     parser.add_argument("--output", type=Path, help="write a new file instead of printing to stdout")
     args = parser.parse_args()
     try:
         genie = read_operator_file(args.genie_discovery) if args.genie_discovery is not None else None
-        content = export(read_operator_file(args.discovery), args.namespace, genie_raw=genie)
+        choices = (args.mapping, args.mapping_sha256, args.release_tree, args.index)
+        if (any(choices) and not all(choices)) or (args.preview and not all(choices)):
+            raise ValueError("Supply the mapping, its reviewed SHA-256, release tree and index together.")
+        if (args.design_graph is None) != (args.design_sha256 is None) or (args.design_graph and not all(choices)):
+            raise ValueError("Supply both design inputs only with a reviewed mapping and reference selection.")
+        mapping = reference = None
+        if args.mapping is not None:
+            mapping = read_operator_file(args.mapping)
+            if sha256(mapping).hexdigest() != args.mapping_sha256:
+                raise ValueError("The deployment mapping differs from its reviewed SHA-256.")
+            design = None
+            if args.design_graph is not None:
+                design = read_operator_file(args.design_graph)
+                if sha256(design).hexdigest() != args.design_sha256:
+                    raise ValueError("The deployment design differs from its reviewed SHA-256.")
+            reference = verified_reference(args.release_tree, args.index, preview=args.preview, design=design)
+        content = export(read_operator_file(args.discovery), args.namespace, genie_raw=genie,
+                         mapping_raw=mapping, reference=reference)
         if args.output is not None:
             save_output(args.output, content)
         else:

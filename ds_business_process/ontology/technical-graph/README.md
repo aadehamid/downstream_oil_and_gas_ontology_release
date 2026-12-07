@@ -42,3 +42,21 @@ Keep asset versions, executions, designated builders and measure mappings in the
 Column lineage retains both reported names. An endpoint links to a column when the inventory resolves it. Otherwise it links to the discovered parent table and records the name and unresolved status. The export creates column records only from the inventory. [Databricks column lineage fields](https://docs.databricks.com/aws/en/admin/system-tables/lineage) · [W3C tabular metadata](https://www.w3.org/TR/tabular-metadata/#columns)
 
 To include a saved [Genie configuration report](../../projection/README.md#collect-genie-configuration), add `--genie-discovery "$genie_report"` to the export command. Use a deployment namespace for the workspace the report describes. The graph records each space's status and its configured table and metric-view sources. A name that does not resolve against the inventory remains a recorded reference. The export leaves authored SQL, example questions and workspace access details in the original operator report. Configured sources describe what the space is set up to use. [Get Genie space](https://docs.databricks.com/api/genie/v1/genie-get-space) · [Set up a Genie space](https://docs.databricks.com/aws/en/genie-agents/set-up)
+
+
+### Add reviewed deployment bindings
+
+Keep approved bindings in a JSON file with the deployment. Record the discovery file digest in `discovery_sha256`. Set `reference_commit` to the selected index commit and `reference_sha256` to the canonical reference RDF hash from the [offline row rehearsal](../../projection/README.md#rehearse-databricks-row-encoding-offline). Rehearse the reference dataset without an overlay to obtain that hash.
+
+| Optional list | Fields and required evidence |
+| --- | --- |
+| `designs` | `asset` and `design`. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port. |
+| `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric and the selected reference must contain the active measure definition. |
+| `builders` | `asset`, `workspace`, `kind` and `id`. The discovery report must include the active Job or Pipeline definition under that identity. |
+| `replacements` | `asset` and `previous`. Both assets must appear in the inventory and the replacement links must be acyclic. |
+
+Use the full `catalog.schema.table` name for each asset. Append `--mapping "$mapping_file" --mapping-sha256 "$mapping_sha256" --release-tree "$bundle" --index "$index"` to the export command. The digest must identify the reviewed JSON file. For a preview, also use `--preview`.
+
+When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
+
+The export uses the binding file for design, measure, builder and replacement assertions. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.

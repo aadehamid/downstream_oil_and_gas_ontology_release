@@ -1,0 +1,110 @@
+"""Verify reviewed deployment assertions against the exact evidence selection."""
+
+from hashlib import sha256
+import json
+
+import pyoxigraph as ox
+import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCAT, DCTERMS, OWL, PROV, RDF
+
+import technical_deployment_mapping as mapping
+from export_technical_discovery import DS, export
+from test_export_technical_discovery import DEPLOY, SOURCE, TARGET, discovery, observation_graph
+
+PRODUCT = URIRef("https://example.org/design/product")
+DESIGN = URIRef("https://example.org/design/dataset")
+MEASURE = URIRef("https://w3id.org/ds-bp/ontology/measure/test")
+SOURCE_NAME = "example.sales.orders"
+TARGET_NAME = "example.sales.sales_view"
+
+
+@pytest.fixture
+def approved():
+    inventory = discovery()
+    inventory["builders"] = [{"workspace": "fixture", "id": "observed-id", "kind": "JOB",
+                              "status": "observed", "name": "Example job", "deleted_us": None}]
+    raw = json.dumps(inventory).encode()
+    reference = Graph()
+    reference.add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
+    reference.add((PRODUCT, mapping.DPROD.outputDataset, DESIGN))
+    reference.add((DESIGN, RDF.type, DCAT.Dataset))
+    reference.add((MEASURE, RDF.type, DS.MeasureDefinition))
+    selection = mapping.Reference("verified-commit", "reference-digest", reference, "design-digest")
+    approved_data = {
+        "discovery_sha256": sha256(raw).hexdigest(),
+        "reference_commit": selection.commit,
+        "reference_sha256": selection.digest,
+        "design_sha256": selection.design_digest,
+        "designs": [{"asset": TARGET_NAME, "design": str(DESIGN)}],
+        "measures": [{"asset": TARGET_NAME, "metric": "Revenue", "measure": str(MEASURE)}],
+        "builders": [{"asset": TARGET_NAME, "workspace": "fixture", "id": "observed-id", "kind": "JOB"}],
+        "replacements": [{"asset": TARGET_NAME, "previous": SOURCE_NAME}],
+    }
+    return raw, approved_data, selection
+
+
+def test_export_adds_only_the_reviewed_bindings(approved):
+    raw, reviewed, reference = approved
+    discovery_graph = observation_graph(export(raw, str(DEPLOY)))
+    reviewed_bytes = json.dumps(reviewed).encode()
+    data = export(raw, str(DEPLOY), mapping_raw=reviewed_bytes, reference=reference)
+    assert data == export(raw, str(DEPLOY), mapping_raw=reviewed_bytes, reference=reference)
+    graph = observation_graph(data)
+    assert graph.identifier != discovery_graph.identifier
+    assert (TARGET, DS.implements, MEASURE) in graph
+    assert (TARGET, RDF.type, DS.MetricView) in graph
+    assert (TARGET, DCTERMS.replaces, SOURCE) in graph
+    node, = graph.objects(TARGET, DS.builtBy)
+    assert (node, RDF.type, DS.Job) in graph
+    assert (node, DCTERMS.identifier, Literal("observed-id")) in graph
+    assert not list(graph.subjects(RDF.type, PROV.Activity))
+    assert not list(discovery_graph.triples((None, DS.builtBy, None)))
+    assert not list(discovery_graph.triples((None, DS.implements, None)))
+    assert not list(discovery_graph.triples((None, DCTERMS.replaces, None)))
+    link, = graph.subjects(DCAT.hadRole, DEPLOY["profile/implements-design"])
+    assert (TARGET, DCAT.qualifiedRelation, link) in graph
+    assert (link, DCTERMS.relation, DESIGN) in graph
+    capture, = graph.objects(link, DCTERMS.source)
+    assert (graph.identifier, DCTERMS.source, capture) in graph
+    assert (capture, DEPLOY["profile/referenceSha256"], Literal("reference-digest")) in graph
+
+
+@pytest.mark.parametrize("identity", ("discovery_sha256", "reference_commit", "reference_sha256", "design_sha256"))
+def test_mapping_is_bound_to_the_exact_input_reports(approved, identity):
+    raw, reviewed, reference = approved
+    reviewed[identity] = "wrong input"
+    with pytest.raises(ValueError, match="reviewed mappings select a different"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+@pytest.mark.parametrize(("family", "field", "value", "error"), [
+    ("designs", "design", "https://example.org/missing", "no active product"),
+    ("designs", "asset", "example.sales.missing", "outside the inventory"),
+    ("measures", "metric", "Unobserved metric", "one reviewed definition"),
+    ("measures", "measure", str(DESIGN), "no measure definition"),
+    ("builders", "workspace", "another workspace", "active, observed Job or Pipeline"),
+    ("replacements", "previous", TARGET_NAME, "contain a cycle"),
+])
+def test_unverified_design_metric_builder_or_replacement_is_refused(approved, family, field, value, error):
+    raw, reviewed, reference = approved
+    reviewed[family][0][field] = value
+    with pytest.raises(ValueError, match=error):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_observed_builder_and_reference_measure_must_still_be_active(approved):
+    raw, reviewed, reference = approved
+    reference.graph.add((MEASURE, OWL.deprecated, Literal(True)))
+    with pytest.raises(ValueError, match="is deprecated"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_design_graph_cannot_override_a_nonlocal_reference_subject(monkeypatch):
+    frozen = ox.Dataset(ox.parse(b"<https://example.org/reference> <https://example.org/p> <https://example.org/o> .",
+                                 format=ox.RdfFormat.N_QUADS))
+    rdfstore = type("RdfStore", (), {"dataset_hash": staticmethod(lambda data: "digest")})
+    monkeypatch.setattr(mapping, "release_dataset", lambda *args, **kw: (frozen, "commit", rdfstore))
+    overlay = b"<https://example.org/reference> a <https://www.omg.org/spec/DPROD/DataProduct> ."
+    with pytest.raises(ValueError, match="cannot define or amend"):
+        mapping.verified_reference(None, None, preview=True, design=overlay)
