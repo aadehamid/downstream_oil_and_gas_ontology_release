@@ -23,6 +23,7 @@ def proposal_inputs():
     }
     for question in questions.values():
         question["type"] = "choice"
+        question["option"] = [{"id": "@not-in-list", "label": "Not in the list"}]
     inactive = [{"id": "distribution", "label": "Distribution", "active": False}]
     activated = [{"id": "distribution", "label": "Renamed distribution", "active": True}]
     before_cat = SimpleNamespace(by_id=questions, fixed_list=lambda source: inactive if source == domain else None)
@@ -77,11 +78,21 @@ def test_free_text_matches_labels_and_inactive_domain_labels_retain_their_id(pro
     assert links[-1]["selected"] == "distribution"
 
 
+def test_saved_missing_labels_are_resolved_as_the_same_special_choice(proposal_inputs):
+    *_, intake = proposal_inputs
+    intake.answers["1.2"] = "Not in the list"
+    effective, links = linked_kpi.resolve(*proposal_inputs)
+    assert effective.answers["1.2"] == "process-new"
+    assert links[1]["original"] == "Not in the list"
+
+
 @pytest.mark.parametrize("scenario, message", [
     ("another-step", "Question 1.3.*found 2"),
     ("old-process", "Question 1.2.*found 0"),
     ("hidden-process", "Question 1.2.*found 0"),
     ("inactive-domain", "Question 1.5.*found 0"),
+    ("still-inactive", "Question 1.5.*found 0"),
+    ("id-as-name", "Question 1.2.*found 0"),
 ])
 def test_unavailable_or_ambiguous_links_are_refused(proposal_inputs, scenario, message):
     _, _, after_cat, after, intake = proposal_inputs
@@ -96,6 +107,12 @@ def test_unavailable_or_ambiguous_links_are_refused(proposal_inputs, scenario, m
         after_cat.fixed_list = lambda source: (
             [{"id": "different", "label": "Distribution", "active": True}] if source == "settings:domains" else None
         )
+    elif scenario == "still-inactive":
+        after_cat.fixed_list = lambda source: (
+            [{"id": "distribution", "label": "Distribution", "active": False}] if source == "settings:domains" else None
+        )
+    elif scenario == "id-as-name":
+        intake.answers["1.2.detail"] = "process-new"
     with pytest.raises(ValueError, match=message):
         linked_kpi.resolve(*proposal_inputs)
 

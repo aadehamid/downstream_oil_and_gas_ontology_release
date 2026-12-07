@@ -48,14 +48,15 @@ def resolve(before_cat, before, after_cat, after, intake):
         if len(held) != 1:
             raise ValueError(f"Give one answer for question {key}.")
         original = held[0]
+        choices = rules.resolver(before_cat, before["lists"], old_question)
+        prior_id, _ = choices.get(original, (original, False))
         domain_id = None
-        if key == "1.5" and original != MISSING:
-            choices = rules.resolver(before_cat, before["lists"], old_question)
-            prior_id, _ = choices.get(original, (original, False))
-            if any(item["id"] == prior_id and item.get("active") is False
-                   for item in rules.options(before_cat, before["lists"], old_question)):
-                domain_id = prior_id
-        if original != MISSING and domain_id is None:
+        if key == "1.5" and prior_id != MISSING and any(
+            item["id"] == prior_id and item.get("active") is False
+            for item in rules.options(before_cat, before["lists"], old_question)
+        ):
+            domain_id = prior_id
+        if prior_id != MISSING and domain_id is None:
             continue
         old = active_options(before_cat, before, old_question)
         offered = active_options(after_cat, after, question, updated)
