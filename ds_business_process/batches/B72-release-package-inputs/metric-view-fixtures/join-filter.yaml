@@ -1,0 +1,17 @@
+version: 1.1
+source: "`sales`.`Orders`"
+joins:
+  - name: product
+    source: Inventory
+    using: [product_id]
+    joins:
+      - name: family
+        source: SELECT * FROM example.catalogue.families
+        'on': Inventory.family_id = family.id
+filter: "source.Is_active = 'Y'"
+dimensions:
+  - name: Product
+    expr: product.name
+measures:
+  - name: Order_count
+    expr: COUNT(1)

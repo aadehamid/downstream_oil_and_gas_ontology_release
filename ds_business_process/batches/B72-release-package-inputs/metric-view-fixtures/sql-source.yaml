@@ -1,0 +1,14 @@
+version: 0.1
+source: |-
+  WITH orders AS (SELECT * FROM example.sales.orders),
+       enriched AS (
+         WITH sample AS (SELECT * FROM orders)
+         SELECT * FROM sample JOIN catalogue.products USING (product_id)
+       )
+  SELECT * FROM enriched JOIN example.finance.invoices USING (invoice_id)
+dimensions:
+  - name: Product
+    expr: product_id
+measures:
+  - name: Revenue
+    expr: SUM(amount)

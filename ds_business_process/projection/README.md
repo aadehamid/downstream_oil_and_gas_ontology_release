@@ -352,6 +352,12 @@ Pass `include_builders=True` when the Spark session can read the Lakeflow jobs a
 
 Retain the requested scope with the report. Each query observes what the session can read at the time it runs.
 
+### Interpret metric-view definitions
+
+Pass the saved discovery dictionary to `interpret_discovery` from `interpret_metric_views.py`. Use PyYAML 6.0.3 and SQLGlot 30.31.0. The parser reads source names, query dependencies, join sources, authored filters, fields and measures from the observed definition. Common table expressions resolve within their SQL scope. Short table names use the inventoried catalog and schema of the view. Measure calls in SQL expressions carry their qualified references. The result keeps each view's status so a missing or unreadable definition stays visible. Use the original report when reviewing the interpretation. [Metric-view YAML reference](https://docs.databricks.com/aws/en/metric-views/yaml-ref)
+
+The parsed dependency list describes explicitly named assets. The deployment comparison still needs to resolve dynamic names, expand inherited fields with source schemas, and compare observed evidence with the expected deployment. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
+
 ### Collect Genie configuration
 
 Pass the Databricks SDK's `WorkspaceClient().genie` to `read_genie_spaces` from `discover_genie.py`. Provide `space_ids` to select spaces by ID, or pass `all_visible=True` to inventory every space the client can list in that workspace. Read access to the configuration is required. Save the result with the deployment's access-controlled records. The report includes configured tables and metric views, authored SQL filters, expressions and measures, and example questions with their SQL. The collector uses the SDK's read-only configuration methods. [Genie SDK](https://databricks-sdk-py.readthedocs.io/en/latest/workspace/dashboards/genie.html) · [Serialized configuration](https://docs.databricks.com/aws/en/genie-agents/conversation-api)

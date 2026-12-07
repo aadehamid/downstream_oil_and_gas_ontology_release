@@ -1,0 +1,11 @@
+version: 1.1
+source: example.sales.orders
+fields:
+  - name: Item
+    expr: item
+measures:
+  - name: Revenue
+    expr: SUM(amount)
+    display_name: Total revenue
+    synonyms: [net sales, revenue]
+    format: {type: number}
