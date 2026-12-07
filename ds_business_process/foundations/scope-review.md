@@ -2,7 +2,9 @@
 
 Reviewed 2026-11-24 against the purpose in `requirements.yaml`. Approved by the owner on 2026-11-27 with the line that places the H-10 work (DSBP-DEC-0046). The calls rest on the round 2 decisions and on DSBP-DEC-0008 and 0032 (complete every downstream area). "In" means the area is part of the reference; an area a given company does not run stays in the reference and that company leaves it empty.
 
-## Process areas (L1, after round 2)
+The table also records subsequent scope and placement decisions with their own decision references.
+
+## Process areas (L1)
 
 | Candidate area | Call (in / out) | Hook or reason | Boundary note (out only) | Revival trigger (out only) |
 |---|---|---|---|---|
