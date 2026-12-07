@@ -3,10 +3,8 @@
 import csv
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
-from rdflib import Literal, URIRef, namespace
+from rdflib import Graph, Literal, URIRef, namespace
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 from ds_business_process.validation.dsbp_checks import evidence
@@ -14,22 +12,12 @@ from ds_business_process.validation.dsbp_checks import evidence
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 CORE = PROJECT / "ontology/core/core.ttl"
-MIGRATION = PROJECT / "migration"
-BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = {
-    "out": CORE,
-    "map-out": MIGRATION / "core-process-map.csv",
-    "approved-out": MIGRATION / "core-approved.txt",
-    "term-map-out": MIGRATION / "core-term-map.csv",
-    "source-map-out": MIGRATION / "core-source-map.csv",
-    "fact-map-out": MIGRATION / "core-fact-map.csv",
-    "removals-out": MIGRATION / "core-removals.txt",
-}
+BUILDER = runpy.run_path(str(HERE / "build_proposal.py"))
 
 
 def test_a_sourced_definition_preserves_the_process_boundary():
     before, *_ = BUILDER["PRECEDING"]["build"]()
-    after, *_ = BUILDER["build"]()
+    after = BUILDER["build"]()
     process = BUILDER["PROCESS"]
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
         sources = list(csv.DictReader(stream, strict=True))
@@ -58,8 +46,12 @@ def test_a_sourced_definition_preserves_the_process_boundary():
     assert not evidence(before, after, [])
 
 
-def test_latest_core_and_map_replay(tmp_path):
-    arguments = [arg for name, source in RELEASE_FILES.items() for arg in (f"--{name}", str(tmp_path / source.name))]
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
-    for path in RELEASE_FILES.values():
-        assert (tmp_path / path.name).read_bytes() == path.read_bytes()
+def test_open_proposal_stays_out_of_the_working_core():
+    graph = Graph().parse(CORE)
+    process = BUILDER["PROCESS"]
+    assert set(graph.objects(process, SKOS.definition)) == {BUILDER["EARLIER"]}
+    assert set(graph.objects(process, BUILDER["APQC_DECISION"])) == {BUILDER["ADOPTED"]}
+    assert not set(graph.objects(process, DCTERMS.source))
+    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
+        proposal_sources = {URIRef(row["url"]) for row in csv.DictReader(stream, strict=True)}
+    assert not proposal_sources & graph.all_nodes()

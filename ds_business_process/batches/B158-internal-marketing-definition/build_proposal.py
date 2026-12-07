@@ -1,6 +1,5 @@
-"""Apply the sourced definition of internal marketing communications strategy."""
+"""Build the proposed definition in memory for evidence review."""
 
-import argparse
 import csv
 from pathlib import Path
 import runpy
@@ -30,7 +29,7 @@ DECISION = "DSBP-DEC-0278"
 
 
 def build():
-    graph, rows, approved, terms, sources, facts, removals, table = PRECEDING["build"]()
+    graph, rows, *_ = PRECEDING["build"]()
     [row] = [row for row in rows if row["new_iri"] == str(PROCESS)]
     if (
         row["status"] != "retained"
@@ -49,8 +48,6 @@ def build():
     graph.set((PROCESS, APQC_DECISION, REVIEW_LINK))
     graph.add((PROCESS, SKOS.changeNote, Literal(f"{DECISION} sources the definition and retains the APQC comparison.",
                                                lang="en")))
-    row["status"] = "modified"
-    row["note"] += f". {DECISION} rewrites the definition and keeps the APQC element as a comparison."
     for iri, source in citations.items():
         graph.add((iri, RDF.type, DCTERMS.BibliographicResource))
         graph.add((iri, DCTERMS.title, Literal(source["title"], lang="en")))
@@ -59,13 +56,4 @@ def build():
         graph.add((iri, DCTERMS.issued, Literal(source["issued"], datatype=XSD.date)))
         graph.add((iri, SHARED["DS"].accessDate, Literal(source["access_date"], datatype=XSD.date)))
         graph.add((PROCESS, DCTERMS.source, iri))
-    approved = approved | {NOTATION} | {str(iri) for iri in citations}
-    return graph, rows, approved, terms, sources, facts, removals, table
-
-
-if __name__ == "__main__":
-    previous = runpy.run_path(str(SHARED["PREVIOUS"]))
-    writer = runpy.run_path(str(previous["MARKET"]))["tools"]()._previous_batch()
-    parser = argparse.ArgumentParser(description=__doc__)
-    writer.output_arguments(parser)
-    writer.write_outputs(build(), parser.parse_args(), canonical_end=True)
+    return graph

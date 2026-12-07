@@ -1,5 +1,7 @@
 # Business process coverage
 
+Commercial & Marketing remains open for the downstream evidence decision on Define Internal Marketing Communications Strategy. The current map retains the inherited definition. [Definition proposal and evidence](../batches/B158-internal-marketing-definition/README.md)
+
 This is the working coverage register for the 1.0 acceptance review. It lists every Level 1 area in the current [process map](../process-authority/downstream_process_map.json). The release owner has yet to approve the table. The module review records the evidence and tests for the information model alongside this process review. [Module coverage review](../research/module-coverage-review.md) · [Acceptance criteria](../GOAL.md)
 
 Use **Open** while the evidence for an area or its validation remains under review. **Thin** identifies an area with little or no process detail in the current map. Mark an area **Complete** after recording the accepted scope, decisions, sources and validated answers. Each new concept needs an evidence class other than unsupported. Register every source for a changed definition and check industry-wide claims against an applicable standard or three independent companies. Record jurisdiction and asset limits where they change the answer. Submit the complete coverage table to the release owner for approval.

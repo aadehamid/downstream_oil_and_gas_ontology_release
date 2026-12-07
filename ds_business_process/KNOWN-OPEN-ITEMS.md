@@ -43,6 +43,8 @@ Carry these checks into the deployment runbook as its missing procedures are imp
 
 ## Remaining ontology decisions
 
+The proposed definition of Define Internal Marketing Communications Strategy still needs a downstream evidence decision. The release build carries the inherited definition and APQC adoption. [Proposal and evidence](batches/B158-internal-marketing-definition/README.md)
+
 Use the coverage and decision registers for thin areas, dependencies and owner decisions. The source register and competency suite show support for current definitions and relationships. The predecessor ontology open-items guide also records parked scope triggers, business closeout questions and process-map and value-stream gaps. Its file trace is still open. Check conflicting reference and deployment claims with the maintainer of each graph. [Coverage](registers/coverage.md) · [Decision register](registers/decision-register.md) · [Scope review](foundations/scope-review.md) · [Reference and deployment edits](HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment)
 
 ## Trace to the predecessor operator guide

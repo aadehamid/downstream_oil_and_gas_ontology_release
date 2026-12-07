@@ -2,6 +2,7 @@
 
 import runpy
 
+from pyshacl import validate
 import pytest
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS, XSD
@@ -100,13 +101,7 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
             assert set(core.objects(process, DCTERMS.references)) == {element}
             assert (process, dsbp.apqcMappingDecision, decision.adopted) in core
         elif outcome == review["comparison-only"]:
-            if citation.startswith("DSBP-DEC-0278;"):
-                assert process == dsbp["process/DSBP-P-000484"]
-                assert element == SOURCE["apqc-pcf-7.2.2/element/16852"]
-                assert "| DSBP-DEC-0278 |" in register
-                assert (process, dsbp.apqcMappingDecision, decision["review-link"]) in core
-            else:
-                assert "genuine comparative anchor" in notes
+            assert "genuine comparative anchor" in notes
         else:
             assert outcome == review.disqualified
             assert "false-direction match" in notes or "unrelated IT candidate" in notes
@@ -130,12 +125,22 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
             assert (process, dsbp.apqcMappingDecision, outcome) in core
 
 
-def test_q11_replays_on_staged_core_and_reviewed_apqc_pairs():
+def test_apqc_questions_replay_on_staged_core_and_reject_a_broken_pair():
     project = REPO / "ds_business_process"
     prepare_core = runpy.run_path(str(project / "batches/B70-core-release-shapes/stage_core.py"))["prepare_core"]
     graph = prepare_core(Graph().parse(project / "ontology/core/core.ttl"))
     graph += Graph().parse(OUTPUT)
     regression = project / "regression"
     graph += Graph().parse(regression / "fixtures/apqc-review.ttl")
-    findings = competency_questions(graph, regression / "queries", regression / "answers", ["q11-apqc-references"])
+    shapes = Graph().parse(project / "ontology/core/core-shapes.ttl")
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
+    questions = ["q11-apqc-references", "q11b-apqc-no-counterpart", "q12-apqc-divergence"]
+    findings = competency_questions(graph, regression / "queries", regression / "answers", questions)
     assert not findings, "\n".join(findings)
+    pair = URIRef("https://example.org/dsbp/apqc-review/pair-000484-16852")
+    outcome = URIRef("https://example.org/dsbp/apqc-review/outcome")
+    assert (pair, outcome, None) in graph
+    graph.remove((pair, outcome, None))
+    broken = competency_questions(graph, regression / "queries", regression / "answers", questions)
+    assert any("q11-apqc-references.rq" in finding for finding in broken)
