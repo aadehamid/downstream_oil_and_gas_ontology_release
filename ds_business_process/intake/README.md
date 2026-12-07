@@ -383,6 +383,26 @@ with the previous and staged Turtle files. Pass the same package index,
 source, item namespace and preview option. The result gives the added roles,
 assignments, supporting documents and input hashes for review.
 
+## Prepare a vocabulary module for review
+
+Use the new-module form and choose the vocabulary pattern. Give each term a
+definition, optional aliases and at most one broader term in the requested
+vocabulary. List the source documents in N12. Ask the Data Owner, Ontology
+Owner and Architect to sign.
+
+Run the form check with `--propose-new-vocabulary "$plan"`. Use a new file
+outside the source checkout, package and intake pack. The proposal records
+the proposed module key, term keys, aliases, hierarchy and cited documents
+against the exact package selection. The module starts at version
+`1.0.0`. The proposal records a minor change to the bundle when it adds the
+module.
+
+Use `--verify-new-vocabulary "$plan"` with the same inputs to compare the
+saved proposal. Add `--approval "$approval"` to check the recorded decision
+and required signatures. Before authoring the module, review its ownership,
+sources and competency questions. The proposal supplies input to the
+[module onboarding procedure](../ontology/MODULES.md).
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

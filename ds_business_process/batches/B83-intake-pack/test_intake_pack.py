@@ -578,3 +578,63 @@ def test_term_change_checks_existing_process_links(added, removed, message):
 def test_boolean_format_is_rejected_as_in_the_browser():
     errors = answers.structure_problems({"format": True, "form": "kpi-intake", "answers": {}})
     assert errors == ["`format` must be 1"]
+
+
+def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch, capsys):
+    from hashlib import sha256
+
+    from ds_business_process.intake import picklist_settings
+
+    cat = classification.apply(catalogue.load(render_pack.HERE))
+    built = {
+        "release": cat.release, "commit": "a" * 40, "packageIndexSha256": "b" * 64,
+        "preview": True, "versions": {"core": "1.0.0"}, "lists": {name: [] for name in cat.ontology_lists},
+    }
+    built["lists"]["modules"] = [{"id": "core", "label": "Core"}]
+    monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: built)
+    pack, source = tmp_path / "intake", tmp_path / "bundle"
+    pack.mkdir()
+    source.mkdir()
+    for filename in ("catalogue.toml", "settings.toml"):
+        (pack / filename).write_bytes((render_pack.HERE / filename).read_bytes())
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    answer = tmp_path / "form.json"
+    example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
+    answer.write_bytes(example.read_bytes())
+    plan, approval = tmp_path / "plan.json", tmp_path / "approval.json"
+    args = ["check", str(answer), "--source", str(source), "--pack", str(pack),
+            "--index", str(source / "index.json"), "--preview"]
+    assert intake_main([*args, "--propose-new-vocabulary", str(plan)]) == 0
+    proposal_bytes = plan.read_bytes()
+    record = json.loads(proposal_bytes)
+    proposal = record["proposal"]
+    assert record["selection"]["packageIndexSha256"] == "b" * 64
+    assert proposal["module"] == "sample-equipment-terms"
+    assert proposal["moduleVersion"] == "1.0.0"
+    assert proposal["terms"][0]["broader"] is None
+    assert proposal["terms"][1]["broader"] == "rotating-equipment"
+    assert proposal["terms"][4]["aliases"] == ["exchanger", "HX"]
+    signatures = {role: {"name": "Synthetic signer", "date": "2026-12-07", "words": "Approved for this test."}
+                  for role in ("architect", "data-owner", "ontology-owner")}
+    approval.write_text(json.dumps({
+        "format": 2, "outcome": "approved", "scope": "rehearsal", "decision": "TRAINING-1",
+        "proposalSha256": sha256(proposal_bytes).hexdigest(), "signatures": signatures,
+    }), encoding="utf-8")
+    verify = [*args, "--verify-new-vocabulary", str(plan), "--approval", str(approval)]
+    assert intake_main(verify) == 0
+    assert "Approval record TRAINING-1 matches" in capsys.readouterr().out
+    changed = json.loads(answer.read_bytes())
+    changed["answers"]["N7"][1] = "Static equipment"
+    answer.write_text(json.dumps(changed), encoding="utf-8")
+    with pytest.raises(SystemExit) as mismatch:
+        intake_main(verify)
+    assert mismatch.value.code == 2
+    assert "differs from the saved vocabulary proposal" in capsys.readouterr().err
+    assert plan.read_bytes() == proposal_bytes
+
+
+def test_vocabulary_terms_refuse_answers_without_a_term():
+    from ds_business_process.intake.new_vocabulary import vocabulary_terms
+
+    with pytest.raises(ValueError, match="corresponding term in N4"):
+        vocabulary_terms({"N4": ["Alpha", "", "Gamma"], "N5": ["Alpha definition", "Orphan row", "Gamma definition"]})

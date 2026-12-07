@@ -15,7 +15,8 @@ def unique_fields(pairs):
 
 def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term-change"):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
-    names = {"measure-term-change": "term change", "new-measure": "new measure", "core-process-addition": "Core process"}
+    names = {"measure-term-change": "term change", "new-measure": "new measure",
+             "core-process-addition": "Core process", "new-vocabulary": "vocabulary"}
     if kind not in names:
         raise ValueError("The plan has an unknown proposal kind.")
     noun = names[kind]
@@ -44,6 +45,8 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         allowed = required | {"domain-owner"}
     elif kind == "core-process-addition":
         required = allowed = {"global-process-owner", "architect"}
+    elif kind == "new-vocabulary":
+        required = allowed
     roles = set(signoff_roles)
     if not required <= roles <= allowed:
         raise ValueError(f"The {noun} plan does not contain the required sign-off roles.")
