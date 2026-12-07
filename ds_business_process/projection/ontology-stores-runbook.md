@@ -27,6 +27,25 @@ stores. [Release acceptance criteria](../GOAL.md)
    and exit status for each step. Keep login settings outside the checkout,
    bundle and evidence files.
 
+### Check the local rehearsal setup
+
+From the clean checkout set `bundle` and `index` to the assembled preview and
+its index. Set `robot`, `fuseki_jar` and `plugins` to the pinned tools in the
+operator directory. Confirm that Java, Git and uv are on the command path.
+Run this command and save its JSON output with the rehearsal log.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/check_store_rehearsal_setup.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_store_rehearsal_setup.py \
+    --release-tree "$bundle" --index "$index" --robot-jar "$robot" --fuseki-jar "$fuseki_jar" \
+    --plugins "$plugins" --preview
+```
+
+The result records the exact package index, runtime versions and tool hashes.
+It checks the staged tools before the rehearsal opens any store. The later
+rehearsal checks the server versions and database identities. The source and
+copy logins stay in their separate operator files.
+
 ## Rehearse in order
 
 | Step | Procedure | Evidence to keep |
