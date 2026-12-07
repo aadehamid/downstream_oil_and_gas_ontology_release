@@ -4,8 +4,8 @@ from pathlib import Path
 
 from pyshacl import validate
 import pytest
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SH
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import competency_questions, fixture_defects
 
@@ -81,3 +81,68 @@ def test_rejects_records_shared_across_owners(graph, owner, relation, record):
         graph.add((owner, RDF.type, DS.CompositeCrackSpreadSeries))
     graph.add((owner, relation, record))
     assert not validate_recipe(graph)[0]
+
+
+def test_rejects_untyped_orphan_with_dated_profile_fields(graph):
+    graph.add((EX.orphan, DS.effectiveFrom, Literal("2024-01-01", datatype=DATE)))
+    okay, report, _ = validate_recipe(graph)
+    assert not okay
+    assert EX.orphan in set(report.objects(None, SH.focusNode))
+
+
+def test_rejects_blank_composite_identity(graph):
+    blank = BNode()
+    for subject, predicate, obj in list(graph.triples((EX.blended, None, None))):
+        graph.remove((subject, predicate, obj))
+        graph.add((blank, predicate, obj))
+    okay, report, _ = validate_recipe(graph)
+    assert not okay
+    assert any(
+        (result, SH.sourceConstraintComponent, SH.NodeKindConstraintComponent) in report
+        for result in report.subjects(SH.focusNode, blank)
+    )
+
+
+def test_fractional_constituent_can_be_blended_but_cannot_be_the_composite(graph):
+    graph.parse(PROJECT / "batches/B110-fractional-crack-recipes/fixtures/martinez-recipe.ttl")
+    okay, _, report = validate_recipe(graph)
+    assert okay, report
+    graph.add((EX.blended, RDF.type, DS.FractionalCrackSpreadSeries))
+    for relation in (DS.crudeLeg, DS.productLeg):
+        for leg in graph.objects(EX.gulf, relation):
+            copied_leg = EX[f"outer-{str(leg).rsplit('/', 1)[-1]}"]
+            graph.add((EX.blended, relation, copied_leg))
+            for predicate, obj in graph.predicate_objects(leg):
+                graph.add((copied_leg, predicate, obj))
+    graph.set((EX.blended, DS.publishedRecipeName, Literal("Mixed profile control", lang="en")))
+    graph.set((EX.blended, SKOS.notation, Literal("mixed-profile-control")))
+    graph.set((EX.blended, SKOS.definition, Literal("A deliberately mixed profile.", lang="en")))
+    okay, report_graph, _ = validate_recipe(graph)
+    assert not okay
+    assert any(
+        (result, SH.sourceConstraintComponent, SH.NotConstraintComponent) in report_graph
+        for result in report_graph.subjects(SH.focusNode, EX.blended)
+    )
+
+
+def test_query_distinguishes_two_composites_with_a_shared_constituent(graph):
+    graph.add((EX.outer, RDF.type, DS.CompositeCrackSpreadSeries))
+    graph.add((EX.outer, DS.blendProfile, EX.outer_profile))
+    graph.add((EX.outer_profile, RDF.type, DS.DatedBlendProfile))
+    graph.add((EX.outer_profile, DS.effectiveFrom, Literal("2024-01-01", datatype=DATE)))
+    graph.add((EX.outer_profile, DCTERMS.source, graph.value(EX.prior, DCTERMS.source)))
+    for component, series in ((EX.outer_blend, EX.blended), (EX.outer_gulf, EX.gulf)):
+        graph.add((EX.outer_profile, DS.blendComponent, component))
+        graph.add((component, RDF.type, DS.BlendSeriesComponent))
+        graph.add((component, DS.constituentSeries, series))
+        graph.add((component, DS.seriesWeight, Literal("0.5", datatype=DECIMAL)))
+
+    okay, _, report = validate_recipe(graph)
+    assert okay, report
+    query = PROJECT / "regression/queries/q81-dated-crack-blend-weights.rq"
+    rows = graph.query(query.read_text())
+    assert [(row.blend, row.profile, row.weight) for row in rows
+            if row.date == Literal("2024-03-31", datatype=DATE) and row.series == EX.gulf] == [
+        (EX.blended, EX.prior, Literal("0.40", datatype=DECIMAL)),
+        (EX.outer, EX.outer_profile, Literal("0.5", datatype=DECIMAL)),
+    ]

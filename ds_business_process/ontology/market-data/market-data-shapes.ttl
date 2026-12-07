@@ -455,6 +455,8 @@ shp:CompositeCrackSpreadSeries a sh:NodeShape ;
     sh:targetClass dsbp:CompositeCrackSpreadSeries ;
     sh:targetSubjectsOf dsbp:blendProfile ;
     sh:class dsbp:CompositeCrackSpreadSeries ;
+    sh:nodeKind sh:IRI ;
+    sh:not [ sh:class dsbp:FractionalCrackSpreadSeries ] ;
     sh:property [ sh:path dsbp:blendProfile ; sh:nodeKind sh:IRI ;
             sh:minCount 1 ; sh:class dsbp:DatedBlendProfile ],
         [ sh:path dsbp:leg ; sh:maxCount 0 ],
@@ -483,6 +485,9 @@ SELECT DISTINCT $this WHERE {
 
 shp:DatedBlendProfile a sh:NodeShape ;
     sh:targetClass dsbp:DatedBlendProfile ;
+    sh:targetObjectsOf dsbp:blendProfile ;
+    sh:targetSubjectsOf dsbp:blendComponent, dsbp:effectiveFrom, dsbp:effectiveUntil ;
+    sh:nodeKind sh:IRI ;
     sh:class dsbp:DatedBlendProfile ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
