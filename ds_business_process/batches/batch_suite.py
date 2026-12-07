@@ -329,12 +329,16 @@ def freeze() -> list[str]:
 # What pytest leaves out under DSBP_FROZEN=1 ----------------------------------------------------------------------------
 
 def _calls_build(node: ast.AST) -> bool:
-    """True when the function calls a build (`build(...)`, `x.build(...)`) or starts a batch script in a process."""
+    """Detect calls to a build directly, through runpy, or in a subprocess."""
     for n in ast.walk(node):
         if isinstance(n, ast.Call):
             f = n.func
             name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
             if name == "build":
+                return True
+            if (isinstance(f, ast.Subscript) and isinstance(f.slice, ast.Constant)
+                    and f.slice.value == "build" and isinstance(f.value, ast.Call)
+                    and ast.unparse(f.value.func) == "runpy.run_path"):
                 return True
             if name in ("run", "check_call", "check_output", "Popen") and "build_candidate" in ast.unparse(n):
                 return True

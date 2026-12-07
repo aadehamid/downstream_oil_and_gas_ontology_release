@@ -236,7 +236,7 @@ def test_under_dsbp_frozen_a_changed_decision_row_fails(tmp_path):
 
 def test_the_rebuilding_fixtures_and_tests_are_found(tmp_path):
     path = tmp_path / "test_x.py"
-    path.write_text('''import pytest, subprocess, sys
+    path.write_text('''import pytest, runpy, subprocess, sys
 
 @pytest.fixture
 def built():
@@ -245,6 +245,10 @@ def built():
 @pytest.fixture
 def rules():
     return b.read_rules()
+
+@pytest.fixture
+def replayed():
+    return runpy.run_path("build_candidate.py")["build"]()
 
 @pytest.fixture
 def fresh(tmp_path):
@@ -258,8 +262,14 @@ def test_two():
 
 def test_rebuilding_is_named_here(rules):
     pass
+
+def test_calls_unrelated_lookup():
+    return fixtures["build"]()
+
+def test_only_loads_a_script():
+    return runpy.run_path("build_candidate.py")["build"]
 ''', encoding="utf-8")
-    assert s.rebuilding(path) == ({"built", "fresh"}, {"test_two"})
+    assert s.rebuilding(path) == ({"built", "fresh", "replayed"}, {"test_two"})
 
 
 @pytest.mark.parametrize("folder", [b.name for b in s.batches() if int(s.FOLDER.match(b.name).group(1)) <= 17])
