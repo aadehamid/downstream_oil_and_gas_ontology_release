@@ -333,7 +333,7 @@ def test_core_chain_verifies_intermediate_selection_and_transitive_dependencies(
         if source == "prior":
             if (target, plan, approval) != ("middle", *first):
                 raise ValueError("Plan selects a different prior package.")
-            return {"choices": {}}, {"parent"}, set()
+            return {"choices": {}}, {"parent"}, {}
         assert (source, target, plan, approval) == ("middle", "final", *second)
         choices = {} if problem == "missing-choice" else {"1.3": "child"}
         dependencies = {"unselected-child" if problem == "unused" else "child": {"parent"}}
