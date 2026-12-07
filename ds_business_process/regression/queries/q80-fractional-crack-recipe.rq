@@ -1,0 +1,13 @@
+# What crude and refined-product price definitions and decimal barrel quantities does the published recipe use?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?series ?publishedLabel ?side ?price ?barrels WHERE {
+  ?series a dsbp:FractionalCrackSpreadSeries ; dsbp:publishedRecipeName ?publishedLabel .
+  VALUES (?relation ?side) {
+    (dsbp:crudeLeg "crude input")
+    (dsbp:productLeg "product output")
+  }
+  ?series ?relation ?leg .
+  ?leg dsbp:legPriceDefinition ?price ; dsbp:legBarrels ?barrels .
+}
+ORDER BY ?series ?side ?price ?publishedLabel

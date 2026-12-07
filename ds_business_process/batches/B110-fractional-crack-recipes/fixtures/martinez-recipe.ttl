@@ -1,0 +1,31 @@
+@prefix ex: <https://example.org/fractional-recipe/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:martinez a dsbp:FractionalCrackSpreadSeries ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    dsbp:publishedRecipeName "ANS (West Coast) 3-2-1 benchmark refining margin"@en ;
+    skos:definition "A benchmark refining margin per barrel of ANS crude from CARBOB, CARB diesel and jet fuel at San Francisco."@en ;
+    skos:notation "martinez-fractional-recipe-example" ;
+    skos:prefLabel "Martinez benchmark refining margin example"@en ;
+    dsbp:crudeLeg ex:crude ;
+    dsbp:productLeg ex:gasoline, ex:diesel, ex:jet .
+
+ex:crude a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:ans ;
+    dsbp:legBarrels 3.0 .
+ex:gasoline a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:sf-carbob ;
+    dsbp:legBarrels 2.0 .
+ex:diesel a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:sf-carb-diesel ;
+    dsbp:legBarrels 0.25 .
+ex:jet a dsbp:FractionalRecipeLeg ;
+    dsbp:legPriceDefinition ex:sf-jet-fuel ;
+    dsbp:legBarrels 0.75 .
+
+ex:ans a dsbp:MarketPriceDefinition ; skos:prefLabel "ANS crude"@en .
+ex:sf-carbob a dsbp:MarketPriceDefinition ; skos:prefLabel "San Francisco CARBOB"@en .
+ex:sf-carb-diesel a dsbp:MarketPriceDefinition ; skos:prefLabel "San Francisco CARB diesel"@en .
+ex:sf-jet-fuel a dsbp:MarketPriceDefinition ; skos:prefLabel "San Francisco jet fuel"@en .

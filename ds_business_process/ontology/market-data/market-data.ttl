@@ -1,6 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -1326,3 +1327,50 @@ dsbp:differentialMarker a owl:ObjectProperty ;
     skos:notation "slc"^^xsd:string ;
     skos:prefLabel "Salt Lake City gasoline rack pricing location"@en ;
     skos:topConceptOf dsbp:MarketRegions .
+
+dsbp:FractionalCrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:BenchmarkSeries ;
+    rdfs:label "Fractional crack spread series"@en ;
+    skos:definition "A crack spread series whose recipe specifies priced crude inputs and product outputs in barrel quantities that can include fractions."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:FractionalRecipeLeg a owl:Class ;
+    rdfs:label "Fractional recipe leg"@en ;
+    skos:definition "A priced input or output of a fractional crack spread recipe, with a price definition and a decimal quantity in barrels."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:crudeLeg a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range dsbp:FractionalRecipeLeg ;
+    rdfs:label "Crude leg"@en ;
+    skos:definition "A priced crude input in the fractional crack spread recipe."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:productLeg a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range dsbp:FractionalRecipeLeg ;
+    rdfs:label "Product leg"@en ;
+    skos:definition "A priced refined product output in the fractional crack spread recipe."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:legPriceDefinition a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalRecipeLeg ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    rdfs:label "Leg price definition"@en ;
+    skos:definition "The definition of the price used by the fractional recipe leg."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:legBarrels a owl:DatatypeProperty ;
+    rdfs:domain dsbp:FractionalRecipeLeg ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Leg barrels"@en ;
+    skos:definition "The positive quantity in barrels that the publisher's recipe assigns to this priced component."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.w3.org/TR/xmlschema11-2/> .
+
+dsbp:publishedRecipeName a owl:DatatypeProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range rdf:langString ;
+    rdfs:label "Published recipe name"@en ;
+    skos:definition "The name used by the publisher for the recipe, including any ratio appearing in the name."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .

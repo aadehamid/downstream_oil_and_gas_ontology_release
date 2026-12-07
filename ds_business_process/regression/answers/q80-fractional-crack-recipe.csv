@@ -1,0 +1,5 @@
+series,publishedLabel,side,price,barrels
+https://example.org/fractional-recipe/martinez,ANS (West Coast) 3-2-1 benchmark refining margin,crude input,https://example.org/fractional-recipe/ans,3.0
+https://example.org/fractional-recipe/martinez,ANS (West Coast) 3-2-1 benchmark refining margin,product output,https://example.org/fractional-recipe/sf-carb-diesel,0.25
+https://example.org/fractional-recipe/martinez,ANS (West Coast) 3-2-1 benchmark refining margin,product output,https://example.org/fractional-recipe/sf-carbob,2.0
+https://example.org/fractional-recipe/martinez,ANS (West Coast) 3-2-1 benchmark refining margin,product output,https://example.org/fractional-recipe/sf-jet-fuel,0.75

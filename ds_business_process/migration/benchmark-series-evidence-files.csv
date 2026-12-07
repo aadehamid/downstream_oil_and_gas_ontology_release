@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/reference/industry-view/benchmark-series-evidence.md,migrate-generalized,generalized,ds_business_process/batches/B110-fractional-crack-recipes/README.md,"Preserve the exchange, regional reporting and refinery recipe comparisons with verified original sources. Keep the planning-series identifiers in the protected predecessor.",DSBP-DEC-0234; GOAL.md done line 5,,,,

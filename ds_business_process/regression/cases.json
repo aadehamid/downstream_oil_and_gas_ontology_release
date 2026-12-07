@@ -392,6 +392,13 @@
     "default_graph_shapes": ["market-data"],
     "queries": ["q31a-series-of-one-measure", "q31b-same-ratio-different-series", "q34a-quantified-market-concepts"]
   },
+  "fractional-crack-recipes": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "local_fixture_namespace": "https://example.org/fractional-recipe/",
+    "queries": ["q80-fractional-crack-recipe"],
+    "fixtures": ["batches/B110-fractional-crack-recipes/fixtures/martinez-recipe.ttl"]
+  },
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],
