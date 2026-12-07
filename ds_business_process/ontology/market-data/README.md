@@ -24,6 +24,10 @@ Use the fractional recipe profile when the publisher specifies a split product l
 
 A composite spread names the contributing series and their decimal weights for each effective period. The weights sum to one and the periods for a composite cannot overlap. Q81 shows which weights apply on either side of a reported change in refinery capacity weights. [Composite evidence and tests](../../batches/B111-weighted-crack-series/README.md) · [Q81](../../regression/queries/q81-dated-crack-blend-weights.rq)
 
+## Publisher quotation profiles
+
+Q82 distinguishes Argus's US pipeline crude differentials by assessment, delivery and pricing reference. Q83 distinguishes Chicago biofuel cash assessments by publisher, grade, delivery and the published quotation code where verified. Record a publisher code on the quotation profile when the source identifies it. [Argus crude profiles](../../batches/B121-argus-crude-differentials/README.md) · [Chicago biofuel profiles](../../batches/B123-chicago-biofuel-prices/README.md)
+
 ## Assessments and issue history
 
 An observation records the market price or spread, the time it assesses, the source, unit and methodology version. Add the delivery period when the assessment specifies one. Its closed shape accepts those fields and an optional quotation profile. Keep price values and publication evidence in their separate records.

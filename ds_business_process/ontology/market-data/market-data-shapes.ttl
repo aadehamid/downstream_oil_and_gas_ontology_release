@@ -437,7 +437,7 @@ shp:MarketQuotationProfile a sh:NodeShape ;
     sh:sparql shp:SimpleDifferentialMarker .
 
 shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
-    sh:message "A simple differential needs a distinct marker identified by the profile source. Other definitions do not use a differential marker." ;
+    sh:message "A simple differential and its distinct marker share their quotation profile source. Other definitions do not use a differential marker." ;
     sh:select """
         PREFIX dcterms: <http://purl.org/dc/terms/>
         PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
@@ -448,6 +448,7 @@ shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
             BIND(EXISTS { ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential } AS ?simple)
             FILTER((?simple && NOT EXISTS { $this dsbp:differentialMarker ?marker .
                                             ?marker dcterms:source ?source .
+                                            ?price dcterms:source ?source .
                                             FILTER(?marker != ?price) })
                    || (!?simple && EXISTS { $this dsbp:differentialMarker ?marker }))
         }

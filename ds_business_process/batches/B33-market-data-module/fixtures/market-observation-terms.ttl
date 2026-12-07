@@ -9,7 +9,8 @@ ex:crudeOil a skos:Concept ;
     skos:prefLabel "Crude oil"@en .
 ex:midland a skos:Concept ;
     skos:prefLabel "Midland"@en .
-ex:argusMidland a dsbp:CrudeDifferential .
+ex:argusMidland a dsbp:CrudeDifferential ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> .
 ex:argusWtiFormulaBasis a dsbp:MarketPriceDefinition ;
     skos:prefLabel "Argus WTI Formula Basis"@en ;
     dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> .

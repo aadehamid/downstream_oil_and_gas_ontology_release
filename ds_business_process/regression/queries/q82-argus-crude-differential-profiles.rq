@@ -2,11 +2,12 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 
-SELECT ?price ?profile ?marker ?terms ?methodologyVersion WHERE {
-  ?price a dsbp:CrudeDifferential .
+SELECT ?price ?profile ?marker ?location ?terms ?methodologyVersion WHERE {
+  ?price a dsbp:CrudeDifferential ; dcterms:source ?source .
   ?profile a dsbp:MarketQuotationProfile ;
     dsbp:profilePriceDefinition ?price ;
     dsbp:differentialMarker ?marker ;
+    dsbp:quotationLocation ?location ;
     dsbp:quotationDeliveryTerms ?terms ;
     dcterms:source ?source ;
     dsbp:profileMethodologyVersion ?methodologyVersion .

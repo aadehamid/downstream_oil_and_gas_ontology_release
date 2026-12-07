@@ -125,3 +125,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q79. Which measure counts fuel ethanol shipped from the plant, which process does it measure, and what are its unit, reporting grain, population and additivity? (DSBP-DEC-0214 amended by DSBP-DEC-0216)
 - Q80. Which crude and refined-product price definitions and fractional barrel quantities does a published crack spread recipe use, and what is its published name? (DSBP-DEC-0234)
 - Q81. Which constituent crack spread series and normalized weights apply to a composite on the requested dates? (DSBP-DEC-0235)
+- Q82. Which pricing reference, delivery location and delivery terms does each Argus physical crude differential use? (DSBP-DEC-0247)
+- Q83. Which product, grade and delivery terms identify each Chicago biofuel cash assessment, and what code does the publisher give it? (DSBP-DEC-0249)
