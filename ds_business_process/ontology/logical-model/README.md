@@ -61,8 +61,8 @@ nodes. The original Turtle export still keeps its source bytes.
 Use `--named-graphs --verify` to compare the dataset and the two Turtle
 files with a fresh build. Keep the output and its inputs in the deployment
 workspace. The dataset is the input to the dedicated Fuseki model workflow below.
-The Neo4j logical-model projection and Databricks model load still need
-verification.
+Use the offline Databricks check below to verify the row encoding. The
+Neo4j logical-model projection still needs a store rehearsal.
 
 ## Rehearse model graphs in Fuseki
 
@@ -97,6 +97,37 @@ records.
 Use disposable stores to rehearse this procedure. Target store changes
 follow release and deployment approval.
 [Store rehearsal](../../projection/ontology-stores-runbook.md)
+
+## Rehearse model rows for Databricks
+
+Use the same reference selection and reviewed model dataset. Set
+`bundle`, `index`, `models` and `model_hash` as in the Fuseki example.
+Run the row check locally.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
+    --release-tree "$bundle" --index "$index" --preview \
+    --model-dataset "$models" --model-sha256 "$model_hash"
+```
+
+The report records the model digest and verifies the combined reference and
+model contents after reconstructing RDF from the seven Delta columns. It
+runs without a Spark session or a workspace connection.
+
+After release and deployment approval, the workspace owner can supply the
+model file and digest in the notebook's `model_dataset` and `model_sha256`
+fields. Use `previous_model_dataset` and `previous_model_sha256` when
+replacing a selection that already includes a model. Set the previous
+bundle and index to the verified reference selection currently held by
+the table. Keep the same reference package when changing models alone.
+
+With model inputs, the notebook's reset checks the combined contents and
+restores the reference selection through a verified replacement. A second
+model reset succeeds when the reference selection already matches. Run
+the read-only check with the model fields empty after a model reset.
+The release owner runs the first target load.
+[Databricks notebook procedure](../../projection/README.md#first-databricks-load)
 
 ## Replay the questions
 

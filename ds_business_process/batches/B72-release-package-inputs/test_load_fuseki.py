@@ -449,7 +449,7 @@ def test_documented_databricks_notebook_cells_run_in_sequence(reviewed_package, 
     assert spark.tables == {table: []}
 
 
-def test_indexed_databricks_notebook_dispatches_one_action(reviewed_package, previous_package, spark, capsys):
+def test_indexed_databricks_notebook_dispatches_one_action(reviewed_package, previous_package, spark, capsys, tmp_path, rdfstore):
     from types import SimpleNamespace
 
     notebook = loader.PROJECT / "projection/databricks-package-notebook.py"
@@ -508,6 +508,22 @@ def test_indexed_databricks_notebook_dispatches_one_action(reviewed_package, pre
     assert run(action="reset", **new)["published"]
     assert spark.tables == {table: []}
 
+    spark.tables.clear()
+    initial = write_model_selection(tmp_path / "notebook-initial.nq", "initial", rdfstore)
+    changed = write_model_selection(tmp_path / "notebook-changed.nq", "changed", rdfstore)
+    with pytest.raises(ValueError, match="Set both model_dataset and model_sha256"):
+        run(action="first-load", **new, model_dataset=initial["model_dataset"])
+    assert set(spark.tables) == set()
+    assert run(action="first-load", **new, **initial)["published"]
+    assert run(**new, **initial)["model_dataset_sha256"] == initial["model_sha256"]
+    previous_models = {"previous_" + key: value for key, value in initial.items()}
+    updated = run(action="replace", **new, **changed, **previous_models,
+                  previous_bundle=bundle, previous_index=index)
+    assert updated["published"] and updated["model_dataset_sha256"] == changed["model_sha256"]
+    reset = run(action="reset", **new, **changed)
+    assert reset["action"] == "reset-models" and reset["published"]
+    assert run(**new)["hashes_equal"]
+
 
 def model_dataset(value):
     return ox.Dataset(ox.parse(
@@ -553,12 +569,14 @@ def test_model_graphs_load_replace_and_reset_without_rewriting_reference(rdfstor
 
 
 @pytest.mark.parametrize("action", ["load", "replace", "reset"])
-def test_model_graph_mutation_refuses_an_unrelated_graph(action, rdfstore):
+@pytest.mark.parametrize("graph", [ox.DefaultGraph(), ox.NamedNode("urn:unrelated")])
+def test_model_graph_mutation_refuses_an_unrelated_graph(action, graph, rdfstore):
     reference = ox.Dataset(ox.parse('<urn:s> <urn:p> <urn:o> <urn:reference> .',
                                     format=ox.RdfFormat.N_QUADS))
     original, replacement = model_dataset("old"), model_dataset("new")
-    actual = loader.with_model_graphs(reference, original, rdfstore)
-    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:o"), ox.DefaultGraph()))
+    held = original if action == "replace" else replacement
+    actual = ox.Dataset(reference) if action == "load" else loader.with_model_graphs(reference, held, rdfstore)
+    actual.add(ox.Quad(ox.NamedNode("urn:s"), ox.NamedNode("urn:p"), ox.NamedNode("urn:o"), graph))
 
     class Store:
         def export(self):
@@ -585,8 +603,56 @@ def test_reads_only_reviewed_canonical_model_graph_pairs(tmp_path, rdfstore):
         (raw.splitlines(keepends=True)[0], "both named graphs"),
         (raw.replace(b"https://example.org/model/", b"https://w3id.org/ds-bp/ontology/model/"),
          "deployment model IRIs"),
+        (raw.replace(b"https://example.org/model/", b"https:///"), "deployment model IRIs"),
         (bytes([10]) + raw, "canonical named-graph dataset"),
     ):
         path.write_bytes(changed)
         with pytest.raises(ValueError, match=reason):
             loader.read_model_dataset(path, sha256(changed).hexdigest(), rdfstore)
+
+
+def write_model_selection(path, value, rdfstore):
+    raw = "".join(rdfstore.canonical_lines(model_dataset(value))).encode()
+    path.write_bytes(raw)
+    return {"model_dataset": path, "model_sha256": sha256(raw).hexdigest()}
+
+
+def test_rehearse_databricks_round_trips_deployment_models(package, rdfstore, tmp_path):
+    models = write_model_selection(tmp_path / "models.nq", "example", rdfstore)
+    passed, report = rehearse_databricks.rehearse(*package, preview=True, **models)
+    assert passed and report["row_count"] == 11
+    assert report["model_dataset_sha256"] == models["model_sha256"]
+    counts = report["comparison"]["graph_counts"]
+    assert counts["https://example.org/model/export"] == [1, 1]
+    assert counts["https://example.org/model/annotations"] == [1, 1]
+
+
+def test_databricks_model_replacement_and_model_reset_preserve_reference(
+        reviewed_package, spark, rdfstore, tmp_path):
+    table = "example_catalog.reference_store.rdf_quads"
+    bundle, index = reviewed_package
+    initial = write_model_selection(tmp_path / "initial.nq", "initial", rdfstore)
+    changed = write_model_selection(tmp_path / "changed.nq", "changed", rdfstore)
+    base, _, _ = loader.release_dataset(bundle, index)
+    passed, report = load_databricks_first.load_first(spark, bundle, index, table, **initial)
+    assert passed and report["published"] and report["actual_quads"] == len(base) + 2
+    assert report["model_dataset_sha256"] == initial["model_sha256"]
+
+    previous = {"previous_bundle": bundle, "previous_index": index,
+                **{"previous_" + key: value for key, value in initial.items()}}
+    passed, report = load_databricks_first.replace_verified(spark, bundle, index, table, **previous, **changed)
+    assert passed and report["published"] and report["model_dataset_sha256"] == changed["model_sha256"]
+    assert report["previous_model_dataset_sha256"] == initial["model_sha256"]
+    assert load_databricks_first.check_table(spark, bundle, index, table, **changed)[0]
+    assert not load_databricks_first.check_table(spark, bundle, index, table, **initial)[0]
+
+    spark.statements.clear()
+    with pytest.raises(ValueError, match="verified previous package"):
+        load_databricks_first.reset_verified(spark, bundle, index, table, **initial)
+    assert not any(statement.startswith(("INSERT ", "DELETE ", "CREATE ", "DROP ")) for statement in spark.statements)
+    passed, report = load_databricks_first.reset_verified(spark, bundle, index, table, **changed)
+    assert passed and report["published"] and report["action"] == "reset-models"
+    assert report["actual_hash"] == rdfstore.dataset_hash(base)
+    assert not any(statement.startswith("DELETE ") for statement in spark.statements)
+    passed, report = load_databricks_first.reset_verified(spark, bundle, index, table, **changed)
+    assert passed and not report["published"]

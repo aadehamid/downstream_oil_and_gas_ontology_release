@@ -7,7 +7,7 @@ import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 from types import ModuleType
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import pyoxigraph as ox
 
@@ -175,8 +175,10 @@ def read_model_dataset(path, expected_hash, rdfstore):
             raise ValueError("Every model graph must have an IRI.")
         name = quad.graph_name.value
         model, _, suffix = name.rpartition("/")
-        if (name.startswith(REFERENCE_NAMESPACE) or not model.startswith(("https://", "http://"))
-                or suffix not in {"export", "annotations"}):
+        address = urlsplit(model)
+        if (name.startswith(REFERENCE_NAMESPACE) or address.scheme not in {"http", "https"}
+                or not address.hostname or address.username is not None or address.password is not None
+                or address.query or address.fragment or suffix not in {"export", "annotations"}):
             raise ValueError("Use deployment model IRIs ending in /export and /annotations.")
         models.setdefault(model, set()).add(suffix)
     if not models or any(pair != {"export", "annotations"} for pair in models.values()):
@@ -197,6 +199,15 @@ def with_model_graphs(reference, models, rdfstore):
         dataset.add(ox.Quad(rdfstore.apart(quad.subject, "model"), quad.predicate,
                             rdfstore.apart(quad.object, "model"), quad.graph_name))
     return dataset
+
+
+def append_model_dataset(reference, rdfstore, model_dataset, model_sha256):
+    if (model_dataset is None) != (model_sha256 is None):
+        raise ValueError("Supply the model dataset and its reviewed SHA-256 together.")
+    if model_dataset is None:
+        return reference
+    models = read_model_dataset(model_dataset, model_sha256, rdfstore)
+    return with_model_graphs(reference, models, rdfstore)
 
 
 def operate_model_graphs(store, reference, models, action, rdfstore, *, previous=None):
@@ -271,6 +282,8 @@ def main():
         if models_selected:
             passed, report = operate_model_graphs(store, expected, models, args.action, rdfstore, previous=previous)
             report["model_dataset_sha256"] = args.model_sha256
+            if replacement:
+                report["previous_model_dataset_sha256"] = args.previous_model_sha256
         else:
             passed, report = operate(store, expected, args.action, rdfstore, previous=previous)
     except (*STORE_ERRORS, rdfstore.BadInput) as error:

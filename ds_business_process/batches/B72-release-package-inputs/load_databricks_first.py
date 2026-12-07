@@ -3,7 +3,7 @@
 import re
 from uuid import uuid4
 
-from load_fuseki import release_dataset
+from load_fuseki import append_model_dataset, release_dataset
 
 TABLE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*){2}")
 BATCH_ROWS = 2000
@@ -63,15 +63,16 @@ def publish_selection(spark, table, dataset, rdfstore, *, previous=None):
             report["staging_not_dropped"] = staging
 
 
-def selection(bundle, index, table):
+def selection(bundle, index, table, *, model_dataset=None, model_sha256=None):
     if not isinstance(table, str) or not TABLE_NAME.fullmatch(table):
         raise ValueError("Use a fully qualified catalog.schema.table name.")
-    return release_dataset(bundle, index)
+    dataset, commit, rdfstore = release_dataset(bundle, index)
+    return append_model_dataset(dataset, rdfstore, model_dataset, model_sha256), commit, rdfstore
 
 
-def check_table(spark, bundle, index, table):
+def check_table(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
     """Compare a target with an indexed package without writing."""
-    dataset, commit, rdfstore = selection(bundle, index, table)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
     present = spark.catalog.tableExists(table)
     if present:
         verify_delta_shape(spark, table, rdfstore)
@@ -79,30 +80,37 @@ def check_table(spark, bundle, index, table):
     else:
         actual = rdfstore.from_rows(())
     passed, report = rdfstore.compare(dataset, actual)
+    if model_dataset is not None:
+        report["model_dataset_sha256"] = model_sha256
     return passed, dict(report, published=False, action="check", present=present, source_commit=commit, table=table)
 
 
-def load_first(spark, bundle, index, table):
+def load_first(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
     """Return a pass flag and a report. An existing table is checked without writes.
 
     The workspace owner supplies a Spark session and a fully qualified target.
     Use an unmarked, verified package selection. The owner controls write access
     to the target and its schema during the operation.
     """
-    dataset, commit, rdfstore = selection(bundle, index, table)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
     if spark.catalog.tableExists(table):
         passed, report = rdfstore.compare(dataset, read_table(spark, table, rdfstore))
         report.update(published=False, action="check-existing")
     else:
         passed, report = publish_selection(spark, table, dataset, rdfstore)
         report["action"] = "first-load"
+    if model_dataset is not None:
+        report["model_dataset_sha256"] = model_sha256
     return passed, dict(report, source_commit=commit, table=table)
 
 
-def replace_verified(spark, bundle, index, table, *, previous_bundle, previous_index):
+def replace_verified(spark, bundle, index, table, *, previous_bundle, previous_index,
+                     model_dataset=None, model_sha256=None, previous_model_dataset=None, previous_model_sha256=None):
     """Replace a dedicated table that matches the verified previous package."""
-    dataset, commit, rdfstore = selection(bundle, index, table)
-    previous, previous_commit, _ = release_dataset(previous_bundle, previous_index)
+    dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256)
+    previous, previous_commit, _ = selection(
+        previous_bundle, previous_index, table,
+        model_dataset=previous_model_dataset, model_sha256=previous_model_sha256)
     if not spark.catalog.tableExists(table):
         raise ValueError("Use the first-load procedure for a missing target table.")
     verify_delta_shape(spark, table, rdfstore)
@@ -116,11 +124,20 @@ def replace_verified(spark, bundle, index, table, *, previous_bundle, previous_i
             raise ValueError("Replacement requires the target to match the verified previous package.")
         current, report = publish_selection(spark, table, dataset, rdfstore, previous=previous)
         report["previous_hash"] = previous_report["expected_hash"]
+    if model_dataset is not None:
+        report["model_dataset_sha256"] = model_sha256
+    if previous_model_dataset is not None:
+        report["previous_model_dataset_sha256"] = previous_model_sha256
     return current, dict(report, action="replace", source_commit=commit, previous_commit=previous_commit, table=table)
 
 
-def reset_verified(spark, bundle, index, table):
-    """Empty a dedicated table that matches the specified verified package."""
+def reset_verified(spark, bundle, index, table, *, model_dataset=None, model_sha256=None):
+    """Reset a verified selection, retaining the reference rows for a model reset."""
+    if model_dataset is not None or model_sha256 is not None:
+        passed, report = replace_verified(
+            spark, bundle, index, table, previous_bundle=bundle, previous_index=index,
+            previous_model_dataset=model_dataset, previous_model_sha256=model_sha256)
+        return passed, dict(report, action="reset-models")
     dataset, commit, rdfstore = selection(bundle, index, table)
     empty = rdfstore.from_rows(())
     if spark.catalog.tableExists(table):

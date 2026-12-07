@@ -4,7 +4,8 @@
 # The default action checks the table. Select a write action after approval.
 
 dbutils.widgets.dropdown("action", "check", ["check", "first-load", "replace", "reset"])
-for parameter in ("source_checkout", "bundle", "index", "target_table", "previous_bundle", "previous_index"):
+for parameter in ("source_checkout", "bundle", "index", "target_table", "previous_bundle", "previous_index",
+                  "model_dataset", "model_sha256", "previous_model_dataset", "previous_model_sha256"):
     dbutils.widgets.text(parameter, "")
 
 # COMMAND ----------
@@ -21,6 +22,15 @@ def required_setting(name):
     return value
 
 
+def model_settings(prefix=""):
+    path_key, hash_key = prefix + "model_dataset", prefix + "model_sha256"
+    path = dbutils.widgets.get(path_key).strip()
+    digest = dbutils.widgets.get(hash_key).strip()
+    if bool(path) != bool(digest):
+        raise ValueError(f"Set both {path_key} and {hash_key}.")
+    return {path_key: Path(path), hash_key: digest} if path else {}
+
+
 action = required_setting("action")
 if action not in {"check", "first-load", "replace", "reset"}:
     raise ValueError("Select a supported action.")
@@ -30,12 +40,13 @@ module_path = (source / "load_databricks_first.py").resolve(strict=True)
 bundle = Path(required_setting("bundle"))
 index = Path(required_setting("index"))
 target_table = required_setting("target_table")
-previous = {}
+options = model_settings()
 if action == "replace":
-    previous = {
+    options.update({
         "previous_bundle": Path(required_setting("previous_bundle")),
         "previous_index": Path(required_setting("previous_index")),
-    }
+    })
+    options.update(model_settings("previous_"))
 
 original_path = list(sys.path)
 try:
@@ -50,7 +61,7 @@ try:
         "replace": operations.replace_verified,
         "reset": operations.reset_verified,
     }[action]
-    passed, report = operation(spark, bundle, index, target_table, **previous)
+    passed, report = operation(spark, bundle, index, target_table, **options)
 finally:
     sys.path[:] = original_path
 
