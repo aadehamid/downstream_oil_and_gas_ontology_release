@@ -159,6 +159,26 @@ evidence, including the preview marker when present. Keep it with the request
 and restrict access as you do for the filled form. Use the project approval
 and graph change procedure after the review. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+## Check the approval record
+
+After the reviewer has checked the plan, record the decision and the signers'
+exact approval words in a JSON file in the operator directory. Use these fields.
+
+| Field | Value |
+| --- | --- |
+| `format` | The number `1`. |
+| `scope` | `reference` for an unmarked package or `rehearsal` for a marked preview. |
+| `proposalSha256` | The SHA-256 of the saved plan file, including its formatting. |
+| `decision` | The project decision ID for a reference change, or a training ID such as `TRAINING-1` for a rehearsal. |
+| `signatures` | An object keyed by `data-owner` and `architect`. For a major change, include `ontology-owner`. Each entry has `name`, `date` in YYYY-MM-DD form and `words` as approved. |
+
+Add `--approval "$approval"` to the command with `--verify-term-change "$plan"`.
+The checker verifies that the plan can be regenerated and that the record
+identifies those exact bytes and includes every required role. Check the
+decision and signers through the project's approval procedure. Keep the
+approval record with the plan and restrict access as you do for the filled form.
+[Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

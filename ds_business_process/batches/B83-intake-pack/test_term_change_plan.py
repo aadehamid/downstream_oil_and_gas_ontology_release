@@ -8,7 +8,7 @@ import pytest
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, SKOS
 
-from ds_business_process.intake import answers, catalogue, classification, picklist_settings, render_pack, term_change
+from ds_business_process.intake import approval, answers, catalogue, classification, picklist_settings, render_pack, term_change
 from ds_business_process.intake.__main__ import main as intake_main
 from ds_business_process.intake.build_picklists import DS
 
@@ -91,6 +91,17 @@ def test_cli_plans_and_verifies_actual_removed_and_added_rdf(tmp_path, capsys, p
     ]
     verify = ["check", str(form), *options, "--verify-term-change", str(output)]
     assert intake_main(verify) == 0
+    record = tmp_path / "approval.json"
+    signed = approvals(saved, major=True)
+    record.write_text(json.dumps(signed), encoding="utf-8")
+    assert intake_main([*verify, "--approval", str(record)]) == 0
+    assert "Verified approval record DSBP-DEC-9999" in capsys.readouterr().out
+    signed["signatures"].pop("ontology-owner")
+    record.write_text(json.dumps(signed), encoding="utf-8")
+    with pytest.raises(SystemExit) as incomplete:
+        intake_main([*verify, "--approval", str(record)])
+    assert incomplete.value.code == 2
+    assert "ontology-owner" in capsys.readouterr().err
     assert source_file.read_bytes() == original
 
     request.answers["T2"] = "Different approved label"
@@ -157,3 +168,49 @@ def test_command_refuses_two_output_actions(tmp_path, capsys, package):
                      "--verify-term-change", str(tmp_path / "plan.json")])
     assert incompatible.value.code == 2
     assert "not allowed with argument" in capsys.readouterr().err
+
+
+def approvals(plan_bytes, *, major=False, preview=False):
+    roles = ("data-owner", "architect", "ontology-owner") if major else ("data-owner", "architect")
+    return {
+        "format": 1,
+        "scope": "rehearsal" if preview else "reference",
+        "proposalSha256": sha256(plan_bytes).hexdigest(),
+        "decision": "TRAINING-1" if preview else "DSBP-DEC-9999",
+        "signatures": {role: {"name": "Fictional reviewer", "date": "2026-12-07", "words": "Approved for this test."}
+                       for role in roles},
+    }
+
+
+@pytest.mark.parametrize(("field", "value", "message"), [
+    ("scope", "reference", "rehearsal scope"),
+    ("proposalSha256", "0" * 64, "different term change plan"),
+    ("decision", "DSBP-DEC-9999", "training decision ID"),
+    ("format", True, "needs format 1"),
+    ("signatures", {}, "sign-off roles"),
+])
+def test_approval_record_refuses_changed_identity(field, value, message):
+    plan = b'{"proposal":"example"}'
+    record = approvals(plan, preview=True)
+    assert approval.verify(json.dumps(record), plan, preview=True, route="minor") == "TRAINING-1"
+    record[field] = value
+    with pytest.raises(ValueError, match=message):
+        approval.verify(json.dumps(record), plan, preview=True, route="minor")
+
+
+@pytest.mark.parametrize(("key", "value", "message"), [
+    ("date", "2026-02-30", "date in YYYY-MM-DD"),
+    ("date", "20261207", "date in YYYY-MM-DD"),
+    ("words", " ", "exact approval words"),
+])
+def test_approval_rejects_invalid_signer_detail(key, value, message):
+    plan = b'{"proposal":"example"}'
+    record = approvals(plan)
+    record["signatures"]["architect"][key] = value
+    with pytest.raises(ValueError, match=message):
+        approval.verify(json.dumps(record), plan, preview=False, route="patch")
+
+
+def test_approval_rejects_duplicate_fields():
+    with pytest.raises(ValueError, match="repeats a JSON field"):
+        approval.verify(b'{"decision":"TRAINING-1","decision":"TRAINING-2"}', b"", preview=True, route="patch")

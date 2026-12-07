@@ -76,6 +76,12 @@ def record_file(args, destination, document, *, verify, description):
         if verifier.read_operator_file(destination) != content:
             noun = "request" if description == "checked request" else description
             raise ValueError(f"The checked {noun} differs from the saved {noun}.")
+        if args.approval is not None:
+            from ds_business_process.intake import approval
+
+            decision = approval.verify(verifier.read_operator_file(args.approval), content,
+                                       preview=document["selection"]["preview"], route=document["proposal"]["route"])
+            return f"Verified approval record {decision} for"
         return "Verified"
 
     directory = verifier.operator_directory(destination.parent)
@@ -142,8 +148,11 @@ def main(argv=None, *, prog=None):
     output.add_argument("--verify-request", type=Path, help="Check a saved request against current answers and inputs.")
     output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
+    parser.add_argument("--approval", type=Path, help="Check an approval record against --verify-term-change.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
+    if args.approval is not None and args.verify_term_change is None:
+        parser.error("--approval requires --verify-term-change")
     try:
         plan = args.propose_term_change or args.verify_term_change
         receipt = args.checked_request or args.verify_request or plan
