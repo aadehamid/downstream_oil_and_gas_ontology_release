@@ -10,6 +10,7 @@ from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import re
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 

@@ -695,6 +695,12 @@ builds the guides and preview, and runs the registered competency
 questions. Keep `registration.patch`, `rehearsal.log` and the preview index
 from the work directory with the rehearsal evidence.
 
+For a worked example, use the [training vocabulary form](examples/onboarding/vocabulary.json)
+and [source locators](examples/onboarding/evidence.json) with a preview that
+contains the EIA glossary citation. Create the approval with scope
+`rehearsal`, a training decision ID, and the SHA-256 of the plan generated
+from those inputs.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

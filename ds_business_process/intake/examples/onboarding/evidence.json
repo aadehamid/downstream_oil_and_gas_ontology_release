@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "definitions": {
+    "@scheme": {
+      "source": "https://www.eia.gov/tools/glossary/index.php?id=petroleum",
+      "locator": "Gross Input to Atmospheric Crude Oil Distillation Units"
+    },
+    "gross-input-to-atmospheric-crude-oil-distillation-units": {
+      "source": "https://www.eia.gov/tools/glossary/index.php?id=petroleum",
+      "locator": "Gross Input to Atmospheric Crude Oil Distillation Units"
+    }
+  }
+}
