@@ -10,7 +10,7 @@ import sys
 import pytest
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -62,10 +62,16 @@ def test_source_metadata_matches_registered_publications():
             source = URIRef(row["url"])
             assert row["url"] in approved
             assert (PROCESS, DCTERMS.source, source) in graph
+            assert (source, RDF.type, DCTERMS.BibliographicResource) in graph
             for field, predicate in predicates.items():
-                assert [str(value) for value in graph.objects(source, predicate)] == (
-                    [row[field]] if row[field] else []
-                )
+                if not row[field]:
+                    assert not list(graph.objects(source, predicate))
+                    continue
+                if field in {"issued", "access_date"}:
+                    value = Literal(row[field], datatype=XSD.date)
+                else:
+                    value = Literal(row[field], lang="en")
+                assert list(graph.objects(source, predicate)) == [value]
 
 
 def test_only_the_market_sensing_editorial_note_changes(snapshot):
@@ -90,6 +96,28 @@ def test_rejects_conflicting_editorial_note_before_mutation():
     with pytest.raises(ValueError, match="Expected one preceding Market Sensing editorial note"):
         apply(graph)
     assert set(graph) == before
+
+
+@pytest.mark.parametrize("defect", ("missing trace", "duplicate trace", "missing approval", "replayed decision"))
+def test_invalid_preceding_trace_fails_before_graph_changes(monkeypatch, defect):
+    builder = runpy.run_path(str(HERE / "build_candidate.py"))
+    prior_folder = HERE.parent / "B105-innovation-evidence-boundaries"
+    before = runpy.run_path(str(prior_folder / "build_candidate.py"))["build"]()
+    graph, rows, approvals, *_ = before
+    trace, = [row for row in rows if row["new_iri"] == str(PROCESS)]
+    if defect == "missing trace":
+        rows.remove(trace)
+    elif defect == "duplicate trace":
+        rows.append(trace.copy())
+    elif defect == "missing approval":
+        approvals.remove("DSBP-P-000495")
+    else:
+        trace["note"] += " DSBP-DEC-0230"
+    original = set(graph)
+    monkeypatch.setattr(runpy, "run_path", lambda path: {"build": lambda: before})
+    with pytest.raises(ValueError, match="Expected one approved preceding Market Sensing trace"):
+        builder["build"]()
+    assert set(graph) == original
 
 
 def test_core_and_migration_outputs_reproduce(tmp_path):

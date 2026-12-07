@@ -5,3 +5,5 @@ DSBP-DEC-0230 clarifies what the two operator publications show. Repsol classifi
 Evidence stays open for regulatory, fuel-retail, fuel-chemistry and competitive signals. A common review cadence, hypothesis validation and organizational responsibility also remain open. [Coverage register](../../registers/coverage.md)
 
 The builder revises one editorial note and records the decision in the predecessor trace. Tests check the scope of the graph change, the two source records and their approvals, and the reproduced Core and migration files. [Decision register](../../registers/decision-register.md)
+
+[Expected results](expected-results.md)
