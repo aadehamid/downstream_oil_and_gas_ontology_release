@@ -420,7 +420,7 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 
 Review the planned name and type changes, new table entries and direct relationships. The plan records environment settings and accepted findings that need further evidence as separate rows. An unobserved object or column stays visible for follow-up. Before any approved change, check the plan against the deployment owner's decision and follow the [update guide](../HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment).
 
-After the deployment owner has approved the exact plan, repeat the command with `--approved-plan "$approved_plan"` and save the staged JSON separately. This stage checks the plan against its original evidence and applies its supported edits to a copy of the expected deployment. The output includes the revised `expected` object, the SHA-256 of its sorted-key JSON serialization, and any review rows that still need follow-up. Keep the stage and the approval together for review before changing the deployment.
+After the deployment owner has approved the exact plan, repeat the command with `--approved-plan "$approved_plan"` and save the staged JSON separately. This stage checks the plan against its original evidence and applies its supported edits to a copy of the expected deployment. The output includes the revised `expected` object, the SHA-256 of its sorted-key JSON serialization, and any review rows that still need follow-up. Keep the stage and the approval together for review before changing the deployment. [Discovery record guide](discovery-records.md)
 
 ## Compare the store check reports
 
