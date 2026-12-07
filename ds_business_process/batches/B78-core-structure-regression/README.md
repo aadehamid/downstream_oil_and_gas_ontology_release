@@ -7,7 +7,13 @@ The four queries carry forward the Core structure checks from 1.2. They use the 
 
 This replay expects two declared roots. The saved parent-child answer lists the current direct links. The orphan query expects `none`. The planned-children query expects 12 rows. The file rehearsal translates the Core scheme IRI to its neutral form before matching the answers. Run the queries against the exact final package and reconcile any answer changes with the approved hierarchy.
 
-The [Core identity and taxonomy report](../../migration/core-structure-report.md) gives the current counts of process identities, roots, hierarchy links and labels. Regenerate it with `core_structure_report.py` when Core changes. The predecessor replay verifies the 707 curated identities and traces all 683 nodes in the earlier SKOS taxonomy to the migration map. The Step 2 file also records prior names, parent and level details, and notes from the original build. Its file-level migration stays pending until the successor accounts for those fields.
+The [Core identity and taxonomy report](../../migration/core-structure-report.md) gives the current counts of process identities, roots, hierarchy links and labels. Regenerate it with `core_structure_report.py` when Core changes. The predecessor replay verifies the 707 curated identities and traces all 683 nodes in the earlier SKOS taxonomy to the migration map. The Step 2 file also records prior names, parent and level details, and notes from the original build. The [identity trace](trace_predecessor_identity.py) verifies the frozen fields and joins each original record to its current disposition. The optional private JSON preserves every original field, nested note, record pointer and resolved historical parent. It names the protected commit, path and source SHA-256. Use a secure location outside the checkout and release tree for this export. The neutral Core and its process migration map carry the current identities. The historical file disposition still requires review.
+
+Run the identity trace from a Git checkout that contains the pinned predecessor. Perplexity Context opened the canonical W3C and Library of Congress references in request `a7e7ccbd-07ea-4735-a251-64bfa6ffa2da`. The trace identifies the source and records a digest so its original bytes can be checked. [W3C PROV-O](https://www.w3.org/TR/prov-o/) · [PREMIS Data Dictionary 3.0, object fixity](https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf)
+
+```sh usage=ds_business_process/batches/B78-core-structure-regression/trace_predecessor_identity.py
+python3 ds_business_process/batches/B78-core-structure-regression/trace_predecessor_identity.py
+```
 
 ## Process authority integrity tests
 

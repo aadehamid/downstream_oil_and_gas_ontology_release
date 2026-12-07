@@ -16,7 +16,7 @@ The package inventory also checks the migrated release files against the source 
 
 ## Pending predecessor files
 
-The predecessor taxonomy graph points to the verified neutral Core package. The curated Step 2 identity file remains pending. Its identity rows are checked, and its historical field values still need a trace. The predecessor identity and taxonomy reports remain pending until a successor preserves their workbook and version context. The current Core structure report describes the working tree.
+The predecessor taxonomy graph points to the verified neutral Core package. The curated Step 2 identity file remains pending for disposition review. The [private audit procedure](../B78-core-structure-regression/README.md) verifies its exact fields and current identity mappings. The predecessor identity and taxonomy reports remain pending until a successor preserves their workbook and version context. The current Core structure report describes the working tree.
 
 Six support files also remain pending. The workspace helper and its test need a rehearsal with neutral configuration. The four source-description, published-figures and facts files need verified successors for their predecessor functions.
 
