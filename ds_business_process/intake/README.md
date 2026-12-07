@@ -94,9 +94,10 @@ For a marked file preview, pass `--preview` and its index. For a deployment pack
 add `--with pyshacl==0.40.2` to the uv dependencies and pass `--deployment "$deployment"`
 to the checker. For a pack built with `--settings`, pass the same settings file to the checker. Exit status 0 means
 the form is complete and signed. Status 1 means it needs work. Status 2 means
-the checker could not read or verify its inputs. Save the printed report with
-the answer file. A report records the intake disposition and applies no
-ontology change.
+the checker could not read or verify its inputs. Pass `--report` to save the
+report beside the local answer file. A workbook report includes the selected
+form in its name. The report records the intake disposition and applies no
+ontology change. [Saved answer and report tests](../batches/B83-intake-pack/test_intake_answer_contract.py)
 
 ## Practice with a filled form
 

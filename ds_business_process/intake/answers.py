@@ -70,7 +70,8 @@ def structure_problems(data):
     out = []
     if isinstance(data.get("format"), bool) or data.get("format") != FORMAT:
         out.append(f"`format` must be {FORMAT}")
-    if data.get("form") not in FORMS:
+    form = data.get("form")
+    if not isinstance(form, str) or form not in FORMS:
         out.append("`form` must be " + " or ".join(f'"{f}"' for f in FORMS))
     for key in ("catalogue_version", "kpi_name", "example_of", "comment"):
         if not isinstance(data.get(key, ""), str):
