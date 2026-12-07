@@ -25,21 +25,26 @@ def reviewed_bundle(root, *, preview):
         content = build_index.read_package_file(root, record["path"])
         if sha256(content).hexdigest() != record["sha256"]:
             raise ValueError(f"{module}: package manifest changed during comparison.")
-        packages[module] = (row["version"], record["sha256"], json.loads(content)["files"])
+        manifest = json.loads(content)
+        packages[module] = (row["version"], record["sha256"], manifest["files"], manifest["depends_on"])
     return index, sha256(raw).hexdigest(), packages
 
 
-def compare(previous, proposed, *, preview=False):
+def compare(previous, proposed, *, preview=False, upgrade=False):
     before, before_hash, old_packages = reviewed_bundle(previous, preview=preview)
     after, after_hash, new_packages = reviewed_bundle(proposed, preview=preview)
 
     modules = {}
-    for name, (old_version, old_manifest, old_files) in old_packages.items():
-        new_version, new_manifest, new_files = new_packages[name]
+    for name, (old_version, old_manifest, old_files, _) in old_packages.items():
+        new_version, new_manifest, new_files, _ = new_packages[name]
         if old_manifest == new_manifest:
             continue
         if not preview and old_version == new_version:
             raise ValueError(f"{name}: issued package {old_version} changed. A changed package needs a new version.")
+        if upgrade and build_index.selector.package_version_key(new_version) <= (
+            build_index.selector.package_version_key(old_version)
+        ):
+            raise ValueError(f"{name}: changed package {new_version} must advance beyond {old_version} for an upgrade.")
         modules[name] = {
             "previousVersion": old_version,
             "proposedVersion": new_version,
@@ -69,9 +74,10 @@ def main():
     parser.add_argument("--previous", type=Path, required=True)
     parser.add_argument("--proposed", type=Path, required=True)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--upgrade", action="store_true", help="require changed packages to advance in version")
     args = parser.parse_args()
     try:
-        print(json.dumps(compare(args.previous, args.proposed, preview=args.preview), indent=2))
+        print(json.dumps(compare(args.previous, args.proposed, preview=args.preview, upgrade=args.upgrade), indent=2))
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
 

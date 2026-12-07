@@ -98,6 +98,31 @@ def test_issued_comparison_refuses_reissued_package_bytes(tmp_path):
         compare(before, after)
 
 
+def test_upgrade_orders_issued_corrections_and_preview_revisions_numerically(tmp_path):
+    before, after = tmp_path / "previous", tmp_path / "proposed"
+    comparison_bundle(before, "1.0.0", COMMIT)
+    comparison_bundle(after, "1.0.0-correction.1", "b" * 40)
+    assert compare(before, after, upgrade=True)["changedModules"]["core"]["proposedVersion"] == "1.0.0-correction.1"
+    assert compare(after, before)["changedModules"]["core"]["proposedVersion"] == "1.0.0"
+    with pytest.raises(ValueError, match="must advance beyond"):
+        compare(after, before, upgrade=True)
+
+    preview_before, preview_after = tmp_path / "old-preview", tmp_path / "new-preview"
+    comparison_bundle(preview_before, "1.0.0-rc.9", COMMIT, preview=True)
+    comparison_bundle(preview_after, "1.0.0-rc.10", "b" * 40, preview=True)
+    assert compare(preview_before, preview_after, preview=True, upgrade=True)["changedModules"]["core"][
+        "proposedVersion"
+    ] == "1.0.0-rc.10"
+
+
+def test_preview_upgrade_refuses_changed_bytes_at_an_unchanged_pin(tmp_path):
+    before, after = tmp_path / "previous", tmp_path / "proposed"
+    comparison_bundle(before, CANDIDATE, COMMIT, preview=True)
+    comparison_bundle(after, CANDIDATE, "b" * 40, preview=True, extra_core=b"# changed preview\n")
+    with pytest.raises(ValueError, match="must advance beyond"):
+        compare(before, after, preview=True, upgrade=True)
+
+
 def test_issued_comparison_refuses_unmarked_candidate_versions(tmp_path):
     bundle = tmp_path / "unmarked"
     comparison_bundle(bundle, CANDIDATE, COMMIT)

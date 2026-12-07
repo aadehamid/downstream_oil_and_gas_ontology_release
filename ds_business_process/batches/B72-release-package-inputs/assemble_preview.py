@@ -75,9 +75,17 @@ def assembly_order(planned):
             yield name
 
 
-def assemble(out, version):
-    if not build_index.candidate_phase([version]):
-        raise ValueError("Use a candidate version for the file-only preview.")
+def preview_versions(version, pins):
+    selected = build_index.read_pins(pins) if pins is not None else dict.fromkeys(
+        sorted(build_index.MODULES), version
+    )
+    if not build_index.candidate_phase(selected.values()):
+        raise ValueError("Use candidate versions for the file-only preview.")
+    return selected
+
+
+def assemble(out, version="1.0.0-rc.2", *, pins=None):
+    versions = preview_versions(version, pins)
     out = out.resolve()
     if out.is_relative_to(REPO) or out.exists():
         raise ValueError("Use a new output directory outside the checkout.")
@@ -97,8 +105,8 @@ def assemble(out, version):
         stage.mkdir()
         releases = stage / "releases"
         shutil.copyfile(NOTICE, stage / NOTICE.name)
-        pins = {}
         for module in order:
+            version = versions[module]
             source, shapes, dependencies = planned[module]
             graph = graphs[module]
             selected_source = source
@@ -112,7 +120,7 @@ def assemble(out, version):
                 "title": str(graph.value(iri, DCTERMS.title, any=False) or ""),
                 "description": str(graph.value(iri, DCTERMS.description, any=False) or ""),
                 "sources": [str(selected_source)], "shapes": [str(shapes)],
-                "requires": {name: pins[name] for name in sorted(dependencies)},
+                "requires": {name: versions[name] for name in sorted(dependencies)},
                 "rights": RIGHTS, "notice": str(stage / NOTICE.name),
                 "changes": ["Package the working module for file-only review."],
                 "known_gaps": [{"gap": "Release acceptance", "reason": "The working preview awaits review.",
@@ -132,7 +140,6 @@ def assemble(out, version):
                 write_reports(folder)
                 if problems := build_package.check_packages.check_package(releases, module, version):
                     raise ValueError("Core reports: " + "; ".join(problems))
-            pins[module] = version
             print(f"{module}: package bytes and RDF round trips verified", flush=True)
         catalog, findings = build_catalog.build(releases, "Downstream Oil and Gas Business Process Ontology 1.0",
                                                 "File-only preview of the working ontology modules.")
@@ -140,7 +147,7 @@ def assemble(out, version):
             raise ValueError("Catalog: " + "; ".join(findings))
         (releases / "catalog.ttl").write_text(catalog, encoding="utf-8", newline="\n")
         module_files = {
-            module: f"releases/{module}/{version}/{module}.ttl" for module in pins
+            module: f"releases/{module}/{version}/{module}.ttl" for module, version in versions.items()
         }
         for relative, content in authority_bytes(stage, module_files, build_index.read_package_file).items():
             output = stage / relative
@@ -149,7 +156,7 @@ def assemble(out, version):
         if git("rev-parse", "HEAD") != commit or git(
                 "status", "--porcelain", "--untracked-files=all", "--", "ds_business_process", "skills"):
             raise ValueError("The checkout changed during assembly.")
-        index = build_index.release_index(stage, pins, commit)
+        index = build_index.release_index(stage, versions, commit)
         index_path = stage / "preview-index.json"
         index_path.write_bytes(build_index.document_bytes({**index, "preview": True}))
         check_combined_shapes.check(stage, index_path, allow_preview=True)
@@ -159,6 +166,11 @@ def assemble(out, version):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--version", default="1.0.0-rc.2")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--version", default="1.0.0-rc.2", help="one candidate version for all modules")
+    selection.add_argument("--pins", type=Path, help="complete file of module and candidate-version pairs")
     options = parser.parse_args()
-    assemble(options.out, options.version)
+    try:
+        assemble(options.out, options.version, pins=options.pins)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"{error}\n")
