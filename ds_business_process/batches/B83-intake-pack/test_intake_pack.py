@@ -2,6 +2,7 @@
 
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -46,6 +47,29 @@ def test_intake_picklist_errors_use_utf8_in_a_legacy_console(tmp_path):
 def test_request_text_accepts_punctuation_and_paragraphs():
     assert request_validation.text_problem("Yield’s basis is mass \\ mass.\nRecheck the source.") is None
     assert request_validation.text_problem("Bad\x00value") == "remove the control character"
+
+
+@pytest.mark.parametrize("command", ["build", "check"])
+def test_group_uses_the_subcommand_name_in_help_and_parse_errors(capsys, command):
+    with pytest.raises(SystemExit) as help_exit:
+        intake_main([command, "--help"])
+    assert help_exit.value.code == 0
+    usage = f"usage: python -m ds_business_process.intake {command}"
+    assert usage in capsys.readouterr().out
+    with pytest.raises(SystemExit) as failure:
+        intake_main([command])
+    assert failure.value.code == 2
+    assert usage in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("file", "form", "name"), [
+    ("filled.xlsx", None, "filled.kpi-intake.workbook.check.txt"),
+    ("filled.process-map-request.xlsx", "process-map-request", "filled.process-map-request.workbook.check.txt"),
+])
+def test_workbook_report_names(file, form, name):
+    from ds_business_process.intake import check_answers
+
+    assert check_answers.report_path(Path(file), form).name == name
 
 
 def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypatch):
@@ -163,13 +187,14 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     assert "the intake is complete and signed" in report.read_text(encoding="utf-8")
     assert f"Saved the report as {report_name}." in output
 
-    protected_input = source / filled.name
-    protected_input.write_bytes(filled.read_bytes())
-    with pytest.raises(SystemExit) as refused:
-        intake_main(["check", str(protected_input), *args[1:], *options, "--report"])
-    assert refused.value.code == 2
-    assert "protected input" in capsys.readouterr().err
-    assert not (source / report_name).exists()
+    for protected in (source, pack):
+        protected_input = protected / filled.name
+        protected_input.write_bytes(filled.read_bytes())
+        with pytest.raises(SystemExit) as refused:
+            intake_main(["check", str(protected_input), *args[1:], *options, "--report"])
+        assert refused.value.code == 2
+        assert "protected input" in capsys.readouterr().err
+        assert not (protected / report_name).exists()
 
     if custom_settings:
         assert (pack / "settings.toml").read_bytes() == settings.read_bytes()
@@ -237,6 +262,32 @@ def test_saved_report_cannot_write_into_the_reference_or_follow_a_link(tmp_path)
     with pytest.raises(ValueError, match="protected input"):
         check_answers.save_report(args, "review")
     assert target.read_text(encoding="utf-8") == "untouched"
+
+
+@pytest.mark.parametrize("protected_field", ["index", "settings", "deployment", "directory"])
+def test_report_does_not_replace_an_input_or_directory(tmp_path, protected_field):
+    from types import SimpleNamespace
+
+    from ds_business_process.intake import check_answers
+
+    source = tmp_path / "reference"
+    pack = tmp_path / "intake"
+    source.mkdir()
+    pack.mkdir()
+    report = tmp_path / "answer.check.txt"
+    args = SimpleNamespace(file=tmp_path / "answer.json", source=source, pack=pack,
+                           form=None, index=source / "index.json", settings=None, deployment=None)
+    if protected_field == "directory":
+        report.mkdir()
+        with pytest.raises(ValueError, match="regular report file"):
+            check_answers.save_report(args, "review")
+        assert report.is_dir()
+    else:
+        report.write_text("retained input", encoding="utf-8")
+        setattr(args, protected_field, report)
+        with pytest.raises(ValueError, match="protected input"):
+            check_answers.save_report(args, "review")
+        assert report.read_text(encoding="utf-8") == "retained input"
 
 
 def test_retired_answers_and_malformed_deployment_names_receive_findings():

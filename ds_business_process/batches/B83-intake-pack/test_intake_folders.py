@@ -124,7 +124,14 @@ def test_group_preserves_the_separator_for_a_dash_prefixed_place(tmp_path, pack,
     assert (place / folders.ROOT_NAME).is_dir()
 
 
-@pytest.mark.parametrize("root", ["checkout", *folders.BUNDLE_INDEXES])
+def test_group_preserves_a_separator_immediately_after_the_command(capsys):
+    with pytest.raises(SystemExit) as refusal:
+        intake_main(["folders", "--", "-h"])
+    assert refusal.value.code == 2
+    assert "--pack" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("root", ["checkout", *folders.BUNDLE_MARKERS])
 def test_group_refuses_to_write_a_queue_in_a_protected_directory(tmp_path, pack, monkeypatch, capsys, root):
     protected = tmp_path / "protected"
     protected.mkdir()
@@ -133,10 +140,22 @@ def test_group_refuses_to_write_a_queue_in_a_protected_directory(tmp_path, pack,
     if root == "checkout":
         monkeypatch.setattr(folders, "CHECKOUT", protected)
     else:
-        (protected / root).write_text("{}", encoding="utf-8")
+        marker = protected / root
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text("", encoding="utf-8")
     assert intake_main(["folders", str(place), "--pack", str(pack)]) == 2
     assert "Keep the shared folder outside" in capsys.readouterr().err
     assert not (place / folders.ROOT_NAME).exists()
+
+
+@pytest.mark.parametrize("nested", ["", folders.FORM_FOLDER])
+def test_group_refuses_a_checkout_at_or_under_the_queue(tmp_path, pack, monkeypatch, nested):
+    top = tmp_path / folders.ROOT_NAME
+    checkout = top / nested
+    checkout.mkdir(parents=True)
+    monkeypatch.setattr(folders, "CHECKOUT", checkout)
+    assert intake_main(["folders", str(tmp_path), "--pack", str(pack)]) == 2
+    assert not (top / "READ-ME.txt").exists()
 
 
 @pytest.mark.parametrize("linked", ["place", "pack"])
