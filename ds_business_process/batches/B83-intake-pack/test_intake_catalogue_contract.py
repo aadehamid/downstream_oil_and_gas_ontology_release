@@ -13,7 +13,7 @@ def test_rendered_catalogue_preserves_question_ids_and_classification_fact_route
     assert cat.version == "dsbp-1.0"
     assert Counter(q["section"] for q in cat.questions) == {
         "1": 6, "2": 5, "3": 13, "4": 8, "5": 4, "6": 9, "7": 10,
-        "D": 10, "P": 8, "T": 11, "R": 9, "N": 13,
+        "D": 10, "P": 8, "T": 11, "R": 10, "N": 13,
     }
     assert len(cat.by_id) == len(cat.questions)
     for field in ("T9", "T10", "T11"):
@@ -21,6 +21,11 @@ def test_rendered_catalogue_preserves_question_ids_and_classification_fact_route
         assert evidence["required"] == ("optional" if field == "T11" else "required")
         assert not rules.is_asked(cat, {}, evidence)
         assert rules.is_asked(cat, {"T3": "A revised measure definition."}, evidence)
+    replica_source = cat.by_id["R10"]
+    assert replica_source["source"] == "replica-source-tables"
+    assert replica_source["required"] == "required"
+    assert not rules.is_asked(cat, {"R2": "system"}, replica_source)
+    assert rules.is_asked(cat, {"R2": "table"}, replica_source)
     assert len({cat.form_of(q) for q in cat.questions}) == 6
     assert not {"4.2", "4.3", "4.4", "4.5", "4.6", "4.7"} & set(cat.by_id)
     assert cat.by_id["4.1"]["source"] == "choices:yes-no"

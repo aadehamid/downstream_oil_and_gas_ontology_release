@@ -319,6 +319,7 @@ def deployment_lists(graphs: dict[str, Graph], evidence: list[dict]) -> dict:
     return {
         "data-products": labels(product, (DPROD.DataProduct,)),
         "platform-tables": labels(technical, (DS.Table, DS.View, DS.MetricView)),
+        "replica-source-tables": labels(technical, (DS.Table,)),
         "table-sources": [row.copy() for row in evidence if row["id"] in table_sources],
     }
 
@@ -463,6 +464,7 @@ def deployment_options(path, source, verified, graphs, lists):
     assets = deployment_lists({"data-product": overlay, "technical-graph": overlay}, [])
     for name in ("data-products", "platform-tables"):
         lists[name] = unique_items(lists[name] + assets[name], limit=200)
+    lists["replica-source-tables"] = assets["replica-source-tables"]
     return hashlib.sha256(data).hexdigest()
 
 
@@ -485,6 +487,7 @@ def build(source: Path, reviewed_index: Path, *, preview: bool = False, deployme
     lists.update(source_lists(graphs))
     lists.update(deployment_lists(graphs, lists["sources"]))
     lists.update(reference_table_lists(graphs))
+    lists["replica-source-tables"] = []
     lists["modules"] = [{"id": name, "label": name} for name in sorted(inputs)]
     lists["areas-and-modules"] = [
         {"id": row["id"], "label": f'Business area: {row["label"]}'}

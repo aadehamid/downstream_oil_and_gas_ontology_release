@@ -1839,6 +1839,19 @@ why = "Every table of the ontology is recorded by a document that a reader can c
 feeds = "`dcterms:source`."
 fact = []
 
+[[question]]
+id = "R10"
+section = "R"
+text = "Which existing table is the source of the replica?"
+asked_of = ["digital-it"]
+type = "choice"
+source = "replica-source-tables"
+required = "required"
+ask_when = [{ question = "R2", is = "table" }]
+why = "The reviewer needs the identity of the table, as well as the system that supplies it."
+feeds = "The table in the deployment's declared replica relationship."
+fact = []
+
 # ---- New module ------------------------------------------------------------------------------------------------
 # The Architect reviews the proposed module before drafting it. N4 to N7 are asked for a vocabulary, N8 to N11 for a reference table.
 

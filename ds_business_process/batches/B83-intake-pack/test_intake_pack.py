@@ -356,10 +356,10 @@ def test_retired_answers_and_malformed_deployment_names_receive_findings():
     data = {"lists": {name: [] for name in cat.ontology_lists}}
     request = answers.Intake(form="reference-item", answers={"R2": "table", "R1": "operations.fuels.blend"})
     report = checker.check(cat, data, request)
-    assert not any("R1" in line for line in report.blocking)
+    assert not any(line.startswith("R1:") for line in report.blocking)
     request.answers.update({"R1": "blend", "4.5": "yes"})
     report = checker.check(cat, data, request)
-    assert any("R1" in line and "catalog.schema.table" in line for line in report.blocking)
+    assert any(line.startswith("R1:") and "catalog.schema.table" in line for line in report.blocking)
     assert any("4.5 is not an answer field" in line for line in report.blocking)
 
 

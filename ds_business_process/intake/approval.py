@@ -51,3 +51,16 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles):
         if signed.isoformat() != entry["date"]:
             raise ValueError(f"The {role} approval needs a date in YYYY-MM-DD form.")
     return record["decision"]
+
+
+def require_signed_form(request, roles):
+    """Check the names and calendar dates on an operator's already checked form."""
+    for role in roles:
+        signature = request["sign_offs"].get(role, {})
+        signed_on = signature.get("date", "")
+        try:
+            valid = date.fromisoformat(signed_on).isoformat() == signed_on
+        except ValueError:
+            valid = False
+        if not signature.get("name", "").strip() or not valid:
+            raise ValueError(f"The {role} sign-off requires a name and a date in YYYY-MM-DD form.")

@@ -247,6 +247,23 @@ to get the settings digests and the activations in JSON. This comparison runs
 with the Python standard library. It refuses removals, deactivations, changes
 to active domains and edits outside domain activation.
 
+## Stage a deployment reference item
+
+Build an intake pack with the current deployment Turtle file. Fill out the
+reference item form and record the Data Owner and Architect sign-offs. For a
+replica, select the source system, the exact source table and the document
+that records the replica. The source table must already be in the deployment.
+
+Run the form check with the same package index, intake pack and deployment
+file. Add `--stage-reference-item "$updated" --item-namespace "$namespace"`.
+Set `updated` to a new Turtle file outside the source, bundle and intake pack.
+Use an HTTP or HTTPS namespace that the deployment owns, ending in `/`.
+
+The command validates the staged graph against the selected packages. The
+replica relationships record the declared source system and table. Observed
+lineage requires separate records of the versions or activity. Review the
+new file before using it to rebuild and verify the intake pack. [DCAT 3 qualified relationships](https://www.w3.org/TR/vocab-dcat-3/#qualified-forms)
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions
@@ -268,7 +285,7 @@ The financial example shows how Finance uses a result that measures Refining.
 Section 1 checks the area that uses the measure. Section 4 records the work the
 measure evaluates. [EIA financial terms](https://www.eia.gov/finance/performanceprofiles/terms.php) · [CVR Energy results](https://www.sec.gov/Archives/edgar/data/0001376139/000137613923000044/exhibit991-cviq22023earnin.htm)
 
-For a replica request, enter the new table's `catalog.schema.table` name and select its source system and the document that records the table. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
+For a replica request, enter the new table's `catalog.schema.table` name and select its source system, its exact source table and the document that records the replica. Those choices are absent from the company-neutral preview. If the choices are unavailable, send the table and source details to the deployment maintainer. [Databricks Unity Catalog object hierarchy](https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects)
 
 ## Use the intake command from the source checkout
 

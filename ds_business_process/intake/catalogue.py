@@ -30,7 +30,7 @@ MANY_TYPES = ("multi_choice", "list")          # the answer is a list of values
 ONTOLOGY_LISTS = (
     "business-areas", "processes", "measures", "roles", "value-stream-steps", "measure-relationships",
     "data-products", "platform-tables", "systems", "sources", "modules",
-    "areas-and-modules", "system-kinds", "system-sources", "table-sources", "classes", "properties",
+    "areas-and-modules", "system-kinds", "system-sources", "table-sources", "replica-source-tables", "classes", "properties",
 )
 # The lists of the ontology that settings.toml may change, each with the module that holds its entries. An entry the
 # settings add must go into that module before a KPI that names it is applied.

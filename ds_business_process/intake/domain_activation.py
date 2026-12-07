@@ -2,7 +2,6 @@
 
 from argparse import ArgumentParser
 from copy import deepcopy
-from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -21,18 +20,6 @@ def domains(settings):
             or len({row["id"] for row in entries}) != len(entries)):
         raise ValueError("The settings need one well-formed entry per domain ID.")
     return entries
-
-
-def require_operator_signoffs(request):
-    for role in ("domain-owner", "architect"):
-        signature = request["sign_offs"].get(role, {})
-        signed_on = signature.get("date", "")
-        try:
-            valid = date.fromisoformat(signed_on).isoformat() == signed_on
-        except ValueError:
-            valid = False
-        if not signature.get("name", "").strip() or not valid:
-            raise ValueError(f"The {role} sign-off requires a name and a date in YYYY-MM-DD form.")
 
 
 def stage(raw, request):
