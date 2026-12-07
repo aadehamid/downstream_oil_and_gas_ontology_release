@@ -27,6 +27,13 @@ TAXONOMY_INPUTS = (
     f"{OLD_ONTOLOGY}/step4/baseline/step3-taxonomy.ttl",
 )
 TAXONOMY_REPORT = f"{OLD_ONTOLOGY}/build/output/step3-taxonomy-report.md"
+REPLAY_FILES = (
+    f"{OLD_ONTOLOGY}/build/step2-identity-map.py",
+    f"{OLD_ONTOLOGY}/build/step3-skos-taxonomy.py",
+    f"{OLD_ONTOLOGY}/release/frozen/b75fd991e243-downstream_process_map.json",
+    f"{OLD_ONTOLOGY}/build/output/step3b-adoptions.json",
+    f"{OLD_ONTOLOGY}/build/output/step3c-definition-authoring-workbook.xlsx",
+)
 ORIGINAL_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 INTAKE = Namespace("https://w3id.org/mpc/ontology/intake/")
 ORIGINAL_APQC = URIRef("https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2")
@@ -254,9 +261,9 @@ def render(graph, dispositions, identity_comparison=None, old_taxonomy=None, rec
             "",
             f"Protected source commit: `{IDENTITY['BASELINE']}`.",
             "",
-            "| Source path | SHA-256 |",
-            "|---|---|",
-            *(f"| `{path}` | `{digest}` |" for path, digest in receipts),
+            "| Source path | Bytes | SHA-256 |",
+            "|---|---:|---|",
+            *(f"| `{path}` | {size} | `{digest}` |" for path, size, digest in receipts),
             "",
         ]
     lines += [
@@ -330,7 +337,8 @@ def current_report():
     IDENTITY["verify_commit"](repo, commit)
     paths = (*IDENTITY_INPUTS, IDENTITY_REPORT, *TAXONOMY_INPUTS, TAXONOMY_REPORT)
     inputs = {path: IDENTITY["committed_blob"](repo, commit, path) for path in paths}
-    receipts = [(path, sha256(blob).hexdigest()) for path, blob in inputs.items()]
+    replay = {path: IDENTITY["committed_blob"](repo, commit, path) for path in REPLAY_FILES}
+    receipts = [(path, len(blob), sha256(blob).hexdigest()) for path, blob in (inputs | replay).items()]
     earlier_bytes, curated_bytes, old_report, original, duplicate, report = inputs.values()
     curated = IDENTITY["trace"](curated_bytes, rows)["identities"]
     earlier = json.loads(earlier_bytes)

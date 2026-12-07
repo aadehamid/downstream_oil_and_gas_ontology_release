@@ -15,6 +15,26 @@ Run the identity trace from a Git checkout that contains the pinned predecessor.
 python3 ds_business_process/batches/B78-core-structure-regression/trace_predecessor_identity.py
 ```
 
+## Historical builders and file dispositions
+
+The [Core structure file ledger](../../migration/core-structure-regression-files.csv) proposes eight supersessions under DSBP-DEC-0276. The [archive receipts](../../migration/core-structure-report.md#archived-inputs) give each path, byte count and digest at the pinned commit. Keep both Step 3 Turtle paths. The legacy facts helper reads the historical build output. The historical scoped-sequence builder reads the copy under Step 4. The files have identical bytes. The current Core comparison reads both files from Git. Current Core packaging stages the neutral graph and its shapes. [Core staging](../B70-core-release-shapes/README.md) · [W3C SKOS](https://www.w3.org/TR/skos-reference/)
+
+The original Step 2 program minted slugs from local process IDs and labels. A replay with the earlier process map produces the same 683 IRIs as the earlier snapshot. A replay with the later process map produces the same 707 IRIs as the curated snapshot. Parsed comparisons found different names on 95 and 120 rows, respectively. Both replays omit the archived curation fields for prior names, name-change notes, historical alias markers, R1 changes and placements. Preserve both snapshots and the report with its dated amendments. The current Core process map records each legacy identity's disposition, and the export uses neutral IDs from Core. [Core process map](../../migration/core-process-map.csv) · [Process map export](../../process-authority/build_process_map.py)
+
+The Step 3 program builds the older SKOS scheme from the earlier Step 2 snapshot and the selected descriptions and definition sources. The replay reproduced the 14,496-triple Turtle file and taxonomy report byte for byte. Extract `business_architecture` from the pinned commit into a scratch directory. Run the command there with `replay_output` set to an empty scratch output directory.
+
+```sh usage=business_architecture/ontology/build/step3-skos-taxonomy.py
+uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python \
+  business_architecture/ontology/build/step3-skos-taxonomy.py \
+  --identity-map business_architecture/ontology/step4/baseline/step2-identity-map.json \
+  --src business_architecture/ontology/release/frozen/b75fd991e243-downstream_process_map.json \
+  --adoptions business_architecture/ontology/build/output/step3b-adoptions.json \
+  --workbook business_architecture/ontology/build/output/step3c-definition-authoring-workbook.xlsx \
+  --out-dir "$replay_output"
+```
+
+Perplexity reviewed the proposed file treatment using PROV-O and SKOS. It distinguished the builders' operational replacements from the snapshots and reports that still serve as historical evidence. The proposed rows exclude the eight paths from the shipped reference bundle. The original files remain available for the archive checks and legacy consumers. The owner approves the exact exclusion list.
+
 ## Process authority integrity tests
 
 The [predecessor replay](test_predecessor_process_authority.py) runs the ten original process-authority integrity tests against files from the protected Git commit. It traces every process node and every value-stream gap target through the Core migration map. It uses exact Core notations for numbered JSON nodes and unique frozen labels for the structural nodes without a JSON ID.
