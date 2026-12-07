@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 from rdflib import Graph
 
-from ds_business_process.intake import build_picklists, core_process_source, source_patch
+from ds_business_process.intake import build_picklists, core_process_source, module_guide, source_patch
 from ds_business_process.validation.dsbp_checks import DSBP
 from ds_business_process.validation.dsbp_checks import answer_rows, evidence, package_bibliography, read_answer
 
@@ -197,6 +197,10 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     changes[cases] = register_questions((checkout / cases).read_bytes(), key, queries, selected_keys,
                                         dependency_closure(key, dependencies), fixture=fixture)
     changes[REGISTRY] = register_module((checkout / REGISTRY).read_bytes(), key, selected_keys)
+    guide = module_guide.GUIDE
+    changes[guide] = module_guide.register_guide(
+        (checkout / guide).read_bytes(), key, pattern, graph, selected_keys, requires,
+    )
     manifest = {
         "module": key, "version": proposal["moduleVersion"], "released": False,
         "ontology_iri": module,

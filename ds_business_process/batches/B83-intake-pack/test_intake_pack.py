@@ -807,6 +807,41 @@ def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
         archive(document, b"example plan", b"example approval", "TRAINING-1")
 
 
+def seed_module_guide(checkout, modules):
+    from ds_business_process.intake.module_guide import GUIDE
+
+    path = checkout / GUIDE
+    path.parent.mkdir(parents=True)
+    rows = [f"| `{key}` | What does this module describe? | None |" for key in modules]
+    examples = [
+        f"<!-- module: {key} -->\n```turtle parse\n<urn:{key}> <urn:describes> <urn:example> .\n```"
+        for key in modules
+    ]
+    path.write_text("\n".join(rows) + "\n\n" + "\n\n".join(examples) + "\n", encoding="utf-8")
+    return path
+
+
+def test_registration_documents_a_numeric_module_and_its_asserted_example(tmp_path):
+    from rdflib import Graph, Namespace
+    from rdflib.namespace import RDF
+
+    from ds_business_process.intake.module_guide import DEPENDENCY_ROW, MODULE_BLOCK, register_guide
+    from ds_business_process.validation.dsbp_checks import DSBP
+
+    original = seed_module_guide(tmp_path, ("core",)).read_bytes()
+    terms = Namespace(f"{DSBP}modules/table-2/item/")
+    graph = Graph()
+    graph.add((terms.one, RDF.type, DSBP.TransportMode))
+    guide = register_guide(original, "table-2", "reference-table", graph, {"core"}, {"core": "1.0.0"})
+    assert DEPENDENCY_ROW.findall(guide.decode()) == [("core", "None"), ("table-2", "`core`")]
+    assert set(Graph().parse(data=MODULE_BLOCK.findall(guide.decode())[-1][1], format="turtle")) == set(graph)
+    assert register_guide(original, "table-2", "reference-table", graph, {"core"}, {"core": "1.0.0"}) == guide
+    with pytest.raises(ValueError, match="document each selected module once"):
+        register_guide(original, "table-2", "reference-table", graph, {"core", "party"}, {})
+    with pytest.raises(ValueError, match="no asserted statement"):
+        register_guide(original, "table-2", "reference-table", Graph(), {"core"}, {})
+
+
 def test_registration_updates_complete_query_scopes_only():
     from ds_business_process.intake.module_registration import register_module, register_questions
 
@@ -1052,6 +1087,7 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     registry = checkout / registration.REGISTRY
     registry.parent.mkdir(parents=True)
     registry.write_text('MODULES = frozenset({\n    "core", "party",\n})\n', encoding="utf-8")
+    guide = seed_module_guide(checkout, ("core", "party"))
     regression = checkout / registration.REGRESSION
     (regression / "queries").mkdir(parents=True)
     (regression / "answers").mkdir()
@@ -1079,6 +1115,9 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     applied = copytree(checkout, tmp_path / "applied")
     subprocess.run(["git", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
     registration.verify_registered(applied, *records)
+    applied_guide = applied / guide.relative_to(checkout)
+    assert "| `example-table` |" in applied_guide.read_text(encoding="utf-8")
+    assert "<!-- module: example-table -->" in applied_guide.read_text(encoding="utf-8")
     (applied / registration.REGRESSION / "cases.json").write_text("{}\n", encoding="utf-8")
     (applied / "ds_business_process/ontology/example-table/README.md").write_text("# Example table\n", encoding="utf-8")
     with pytest.raises(ValueError, match="differs from the approved registration.*cases.json"):
@@ -1311,6 +1350,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     registry = checkout / module_registration.REGISTRY
     registry.parent.mkdir(parents=True)
     registry.write_text('MODULES = frozenset({\n    "core",\n})\n', encoding="utf-8")
+    seed_module_guide(checkout, ("core",))
 
     def register():
         return module_registration.registration_changes(

@@ -8,13 +8,12 @@ import pytest
 from rdflib import Graph, SKOS
 
 
+from ds_business_process.intake.module_guide import DEPENDENCY_ROW, KEY, MODULE_BLOCK
+
+
 PROJECT = Path(__file__).resolve().parents[2]
 ONTOLOGY = PROJECT / "ontology"
 GUIDE = ONTOLOGY / "MODULES.md"
-DEPENDENCY_ROW = re.compile(r"^\| `([a-z-]+)` \| [^|]+ \| (.+?) \|$", re.MULTILINE)
-MODULE_BLOCK = re.compile(
-    r"^<!-- module: ([a-z-]+) -->\n```turtle parse\n(.*?)^```$", re.MULTILINE | re.DOTALL
-)
 
 
 def check_guide(guide, files, dependencies):
@@ -23,7 +22,7 @@ def check_guide(guide, files, dependencies):
     assert len(rows) == len(dict(rows)) == len(dependencies)
     assert len(examples) == len(dict(examples)) == len(files)
     assert guide.count("```turtle parse\n") == len(examples)
-    parsed = {module: set(re.findall(r"`([a-z-]+)`", required)) for module, required in rows}
+    parsed = {module: set(re.findall(rf"`({KEY})`", required)) for module, required in rows}
     assert parsed == dependencies
     assert set(dict(examples)) == files.keys()
     prose = MODULE_BLOCK.sub("", guide)
