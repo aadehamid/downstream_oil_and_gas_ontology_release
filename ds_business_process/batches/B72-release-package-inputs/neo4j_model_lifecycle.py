@@ -1,5 +1,6 @@
-"""Compare or update one reviewed Logical Model overlay inside a Neo4j transaction."""
+"""Compare or update one reviewed Neo4j overlay inside a Neo4j transaction."""
 
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 
@@ -37,8 +38,23 @@ RETURN count(edge) AS made
 """
 
 
+@dataclass(frozen=True)
+class Overlay:
+    label: str
+    marker_label: str
+    binding_fields: tuple[str, ...]
+
+    def query(self, template):
+        return template.replace("LogicalModelMarker", self.marker_label).replace("LogicalModel", self.label)
+
+
+MODEL = Overlay("LogicalModel", "LogicalModelMarker", ("model_dataset_sha256",))
+TECHNICAL = Overlay("Tech", "TechGraphMarker",
+                    ("technical_dataset_sha256", "reference_sha256", "loadable_sha256", "graph"))
+
+
 class ModelRehearsalError(ValueError):
-    """A model rehearsal condition safe to include in the operator report."""
+    """An overlay rehearsal condition safe to include in the operator report."""
 
 
 def encode(value):
@@ -51,26 +67,26 @@ def fingerprint(nodes, edges):
     return sha256(encode([nodes, edges]).encode()).hexdigest()
 
 
-def marker(plan):
+def marker(plan, *, overlay=MODEL):
     return {
         "source_commit": plan["source_commit"],
-        "model_dataset_sha256": plan["model_dataset_sha256"],
+        **{field: plan[field] for field in overlay.binding_fields},
         "content_sha256": fingerprint(plan["nodes"], plan["edges"]),
     }
 
 
-def expectation(plan):
-    return {"marker": marker(plan), "node_count": len(plan["nodes"]), "edge_count": len(plan["edges"])}
+def expectation(plan, *, overlay=MODEL):
+    return {"marker": marker(plan, overlay=overlay), "node_count": len(plan["nodes"]), "edge_count": len(plan["edges"])}
 
 
-def observe(tx):
-    nodes = tx.run(READ_NODES).data()
-    edges = tx.run(READ_EDGES).data()
-    markers = tx.run(READ_MARKERS).data()
+def observe(tx, *, overlay=MODEL):
+    nodes = tx.run(overlay.query(READ_NODES)).data()
+    edges = tx.run(overlay.query(READ_EDGES)).data()
+    markers = tx.run(overlay.query(READ_MARKERS)).data()
     inbound = [edge for edge in edges if not edge.pop("owned_source")]
     marker_valid = (
         len(markers) == 1
-        and markers[0]["labels"] == ["LogicalModelMarker"]
+        and markers[0]["labels"] == [overlay.marker_label]
         and markers[0]["linked"] == 0
     )
     return {
@@ -91,8 +107,8 @@ def matches_expectation(observed, expected):
                     for key in ("node_count", "edge_count")))
 
 
-def matches(observed, plan):
-    return matches_expectation(observed, expectation(plan))
+def matches(observed, plan, *, overlay=MODEL):
+    return matches_expectation(observed, expectation(plan, overlay=overlay))
 
 
 def confirm_reference(tx, database_id, reference_hash, observe_reference):
@@ -104,19 +120,34 @@ def confirm_reference(tx, database_id, reference_hash, observe_reference):
         raise ModelRehearsalError("Neo4j reference projection differs from the verified selection.")
 
 
-def operate(tx, action, plan, *, database_id, reference_hash, observe_reference, previous=None):
+def confirm_companion(tx, expected):
+    observed = observe(tx)
+    if (expected is None and not observed["empty"]) or (expected is not None and not matches(observed, expected)):
+        raise ModelRehearsalError("The fixed Logical Model differs from the selected rehearsal.")
+
+
+def operate(tx, action, plan, *, database_id, reference_hash, observe_reference, previous=None,
+            overlay=MODEL, model_companion=None):
     """Run against verified plans in an exclusive writer window.
 
-    The caller verifies package and model file digests, and owns commit and
+    The caller verifies package and overlay file digests and handles commit and
     rollback. The reference hash covers only Resource nodes and their links.
     """
     if action not in {"check", "load", "replace", "reset"}:
         raise ModelRehearsalError(f"Unknown model operation {action!r}.")
     if (action == "replace") != (previous is not None):
         raise ModelRehearsalError("Replacement requires exactly one verified previous overlay.")
+    if overlay is TECHNICAL and previous is not None:
+        same_capture_scope = plan["graph"].rpartition("/observations/")[0] == previous["graph"].rpartition("/observations/")[0]
+        same_reference = all(plan[key] == previous[key]
+                             for key in ("source_commit", "reference_sha256", "loadable_sha256"))
+        if not same_capture_scope or not same_reference:
+            raise ModelRehearsalError("Use the same deployment namespace and reference package for replacement.")
     confirm_reference(tx, database_id, reference_hash, observe_reference)
-    before = observe(tx)
-    current = matches(before, plan)
+    if overlay is TECHNICAL:
+        confirm_companion(tx, model_companion)
+    before = observe(tx, overlay=overlay)
+    current = matches(before, plan, overlay=overlay)
     if action == "check":
         state = "current" if current else ("empty" if before["empty"] else "different")
         return {"changed": False, "state": state, **before}
@@ -126,7 +157,7 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
         return {"changed": False, "state": "empty", **before}
     if action == "load" and not before["empty"]:
         raise ModelRehearsalError("First model load requires an empty overlay.")
-    if action == "replace" and not matches(before, previous):
+    if action == "replace" and not matches(before, previous, overlay=overlay):
         raise ModelRehearsalError("Replacement requires the previous overlay to match.")
     if action == "reset" and not current:
         raise ModelRehearsalError("Reset requires the overlay to match.")
@@ -134,48 +165,51 @@ def operate(tx, action, plan, *, database_id, reference_hash, observe_reference,
     # Use DELETE rather than DETACH DELETE for nodes. Any remaining links
     # prevent the transaction from committing.
     if not before["empty"]:
-        tx.run("""
+        tx.run(overlay.query("""
             MATCH (source:LogicalModel)-[edge]->(target)
             WHERE target:LogicalModel OR target:Resource
             DELETE edge
-        """).consume()
-        tx.run("MATCH (node:LogicalModel) DELETE node").consume()
-        tx.run("MATCH (marker:LogicalModelMarker) DELETE marker").consume()
+        """)).consume()
+        tx.run(overlay.query("MATCH (node:LogicalModel) DELETE node")).consume()
+        tx.run(overlay.query("MATCH (marker:LogicalModelMarker) DELETE marker")).consume()
 
     if action != "reset":
         tx.run("UNWIND $rows AS row CREATE (node:$(row.labels)) SET node = row.props",
                rows=plan["nodes"]).consume()
-        made = tx.run(CREATE_EDGES, rows=plan["edges"]).single(strict=True)["made"]
+        made = tx.run(overlay.query(CREATE_EDGES), rows=plan["edges"]).single(strict=True)["made"]
         if made != len(plan["edges"]):
             raise ModelRehearsalError("Model relationships have a missing or ambiguous endpoint.")
-        tx.run("CREATE (marker:LogicalModelMarker) SET marker = $props", props=marker(plan)).consume()
+        tx.run(overlay.query("CREATE (marker:LogicalModelMarker) SET marker = $props"),
+               props=marker(plan, overlay=overlay)).consume()
 
-    after = observe(tx)
+    after = observe(tx, overlay=overlay)
     confirm_reference(tx, database_id, reference_hash, observe_reference)
+    if overlay is TECHNICAL:
+        confirm_companion(tx, model_companion)
     if action == "reset":
         if not after["empty"]:
             raise ModelRehearsalError("Model reset did not clear the overlay.")
         return {"changed": True, "state": "empty", **after}
-    if not matches(after, plan):
+    if not matches(after, plan, overlay=overlay):
         raise ModelRehearsalError("Neo4j model content differs from the verified plan.")
     return {"changed": True, "state": "current", **after}
 
 
-def rehearse(session, initial, replacement, **scope):
+def rehearse(session, initial, replacement, *, overlay=MODEL, **scope):
     """Exercise the verified overlay against a caller-provisioned disposable store."""
-    if marker(initial) == marker(replacement):
+    if marker(initial, overlay=overlay) == marker(replacement, overlay=overlay):
         raise ModelRehearsalError("Use two different reviewed model selections for replacement.")
 
     def step(mode, selection, state, changed, **previous):
         run = session.execute_read if mode == "check" else session.execute_write
-        report = run(operate, mode, selection, **scope, **previous)
+        report = run(operate, mode, selection, overlay=overlay, **scope, **previous)
         if report["state"] != state or report["changed"] != changed:
             raise ModelRehearsalError(f"Model rehearsal {mode} did not reach the required state.")
         return report
 
     def refuse(mode, selection, reason, **previous):
         try:
-            session.execute_write(operate, mode, selection, **scope, **previous)
+            session.execute_write(operate, mode, selection, overlay=overlay, **scope, **previous)
         except ValueError as error:
             if str(error) == reason:
                 return
@@ -195,9 +229,10 @@ def rehearse(session, initial, replacement, **scope):
         "changed_selection": step("check", replacement, "different", False),
     })
     with session.begin_transaction() as tx:
-        tx.run("CREATE (marker:LogicalModelMarker) SET marker = $props", props=marker(initial)).consume()
+        tx.run(overlay.query("CREATE (marker:LogicalModelMarker) SET marker = $props"),
+               props=marker(initial, overlay=overlay)).consume()
         try:
-            evidence["duplicate_marker_check"] = operate(tx, "check", initial, **scope)
+            evidence["duplicate_marker_check"] = operate(tx, "check", initial, overlay=overlay, **scope)
             if evidence["duplicate_marker_check"]["state"] != "different":
                 raise ModelRehearsalError("Model rehearsal did not detect a duplicate marker.")
         finally:

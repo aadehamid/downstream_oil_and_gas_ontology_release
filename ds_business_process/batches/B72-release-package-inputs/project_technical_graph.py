@@ -129,17 +129,27 @@ def project(dataset, loadable):
 def plan(bundle, index, projection, technical_dataset, technical_sha256, *, preview=False):
     bundle, projection = map(build_index.operator_directory, (bundle, projection))
     commit, _, outputs, _, _ = verified_inputs(bundle, index, projection, preview=preview)
+    selected, = verified_plans(bundle, index, projection, commit, outputs,
+                               [(technical_dataset, technical_sha256)], preview=preview)
+    return selected
+
+
+def verified_plans(bundle, index, projection, commit, outputs, selections, *, preview):
+    """Verify overlays against the same checked reference and offline projection."""
     reference, reference_commit, rdfstore = release_dataset(bundle, index, preview=preview)
     if commit != reference_commit:
         raise ValueError("The Technical Graph and Neo4j projection use different source commits.")
-    technical = read_technical_dataset(technical_dataset, technical_sha256, reference, commit, rdfstore)
     loadable_sha256 = outputs.get(LOADABLE)
     if not loadable_sha256:
         raise ValueError(f"The offline projection receipt must include {LOADABLE}.")
     loadable = checked_file(projection, LOADABLE, loadable_sha256)
-    return {"source_commit": commit, "reference_sha256": rdfstore.dataset_hash(reference),
-            "loadable_sha256": loadable_sha256, "preview": preview,
-            "technical_dataset_sha256": technical_sha256, **project(technical, loadable)}
+    bindings = {"source_commit": commit, "reference_sha256": rdfstore.dataset_hash(reference),
+                "loadable_sha256": loadable_sha256, "preview": preview}
+    plans = []
+    for path, digest in selections:
+        technical = read_technical_dataset(path, digest, reference, commit, rdfstore)
+        plans.append({**bindings, "technical_dataset_sha256": digest, **project(technical, loadable)})
+    return plans
 
 
 def main():

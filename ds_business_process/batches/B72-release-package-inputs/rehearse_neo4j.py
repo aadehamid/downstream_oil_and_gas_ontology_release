@@ -17,7 +17,7 @@ import build_index as indexer
 import retain_projection_outputs as retention
 from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
-from neo4j_model_lifecycle import expectation, matches_expectation
+from neo4j_model_lifecycle import TECHNICAL, expectation, matches_expectation
 from neo4j_observation import observe
 from rehearse_neo4j_models import rehearse_models, selected_plans
 
@@ -365,6 +365,19 @@ def execute(args):
                                  preview=args.preview)
     if model_plans and any(plan["source_commit"] != commit for plan in model_plans):
         raise ValueError("The model plans and Neo4j projection must use the same reference selection.")
+    technical_fields = ("technical_dataset", "technical_sha256", "replacement_technical_dataset",
+                        "replacement_technical_sha256")
+    technical_choices = tuple(getattr(args, field, None) for field in technical_fields)
+    technical_plans = None
+    if any(technical_choices):
+        if not all(technical_choices) or technical_choices[1] == technical_choices[3]:
+            raise ValueError("Supply two different reviewed Technical Graph datasets and both SHA-256 digests.")
+        from project_technical_graph import verified_plans
+
+        technical_plans = verified_plans(bundle, args.index, run, commit, outputs,
+                                         [technical_choices[:2], technical_choices[2:]], preview=args.preview)
+        if len({plan["graph"].rpartition("/observations/")[0] for plan in technical_plans}) != 1:
+            raise ValueError("Use the same deployment namespace for both Technical Graph selections.")
     names = (ANSWER,) if args.fuseki_jar is None else (ANSWER, WALKS)
     committed = indexed.committed_files(commit, names)
     answer = committed[ANSWER]
@@ -396,6 +409,9 @@ def execute(args):
     evidence = {"commit": commit, "preview": args.preview, "planned": args.plan}
     if model_plans:
         evidence["modelDatasets"] = [plan["model_dataset_sha256"] for plan in model_plans]
+
+    if technical_plans:
+        evidence["technicalDatasets"] = [plan["technical_dataset_sha256"] for plan in technical_plans]
 
     with ExitStack() as resources:
         scratch = Path(resources.enter_context(TemporaryDirectory(prefix="driver-", dir=work)))
@@ -452,6 +468,14 @@ def execute(args):
                                                             database_ids, evidence["graphHash"])
                 evidence["modelStoreChecks"] = save_model_store_checks(
                     work, evidence["modelRehearsal"], model_plans[1])
+            if technical_plans:
+                companion = model_plans[1] if model_plans else None
+                evidence["technicalRehearsal"] = rehearse_models(
+                    scratch, technical_plans, logins, database_ids, evidence["graphHash"],
+                    technical=True, model_companion=companion,
+                )
+                evidence["technicalExpected"] = expectation(technical_plans[1], overlay=TECHNICAL)
+                evidence["technicalModelCompanion"] = expectation(companion) if companion else None
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0
@@ -474,6 +498,10 @@ def main():
     parser.add_argument("--model-sha256")
     parser.add_argument("--replacement-model-dataset", type=Path)
     parser.add_argument("--replacement-model-sha256")
+    parser.add_argument("--technical-dataset", type=Path)
+    parser.add_argument("--technical-sha256")
+    parser.add_argument("--replacement-technical-dataset", type=Path)
+    parser.add_argument("--replacement-technical-sha256")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--plan", action="store_true", help="Check the file inputs and print the plan without opening a store.")
     args = parser.parse_args()

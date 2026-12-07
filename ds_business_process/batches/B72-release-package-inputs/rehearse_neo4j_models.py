@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(sys.argv[1]).parent))
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
 from load_verify import hash_graph
 from neo4j import GraphDatabase
-from neo4j_model_lifecycle import ModelRehearsalError, rehearse
+from neo4j_model_lifecycle import ModelRehearsalError, TECHNICAL, operate, rehearse
 
 inputs = json.load(sys.stdin)
 address, auth = inputs['login']
@@ -25,8 +25,19 @@ try:
     with GraphDatabase.driver(address, auth=tuple(auth), connection_timeout=5,
                               max_transaction_retry_time=0) as driver:
         with driver.session(database='neo4j') as session:
-            result = rehearse(session, *inputs['plans'], database_id=inputs['database_id'],
-                              reference_hash=inputs['reference_hash'], observe_reference=hash_graph)
+            scope = {'database_id': inputs['database_id'], 'reference_hash': inputs['reference_hash'],
+                     'observe_reference': hash_graph}
+            if inputs['technical']:
+                companion = inputs['model_companion']
+                if companion is not None:
+                    session.execute_write(operate, 'load', companion, **scope)
+                result = rehearse(session, *inputs['plans'], overlay=TECHNICAL, model_companion=companion, **scope)
+                if companion is not None:
+                    report = session.execute_write(operate, 'reset', companion, **scope)
+                    if not report['changed'] or report['state'] != 'empty':
+                        raise ModelRehearsalError('The fixed Logical Model did not reset after the rehearsal.')
+            else:
+                result = rehearse(session, *inputs['plans'], **scope)
 except ModelRehearsalError as error:
     print(json.dumps({"error": str(error)}))
     sys.exit(1)
@@ -49,11 +60,11 @@ def selected_plans(bundle, index, choices, *, preview):
     return initial, replacement
 
 
-def rehearse_models(scratch, plans, logins, database_ids, reference_hash):
+def rehearse_models(scratch, plans, logins, database_ids, reference_hash, *, technical=False, model_companion=None):
     reports = {}
     for role, login in logins.items():
         inputs = {"plans": plans, "login": login, "database_id": database_ids[role],
-                  "reference_hash": reference_hash}
+                  "reference_hash": reference_hash, "technical": technical, "model_companion": model_companion}
         result = subprocess.run([sys.executable, "-I", "-B", "-c", WORKER, str(Path(__file__).resolve())],
                                 cwd=scratch, input=json.dumps(inputs), capture_output=True, text=True)
         if result.returncode:
@@ -61,6 +72,7 @@ def rehearse_models(scratch, plans, logins, database_ids, reference_hash):
                 detail = json.loads(result.stdout)["error"]
             except (ValueError, KeyError, TypeError):
                 detail = "No diagnostic was returned."
-            raise ValueError(f"The {role} Neo4j model rehearsal failed. {detail}")
+            overlay = "Technical Graph" if technical else "Logical Model"
+            raise ValueError(f"The {role} Neo4j {overlay} rehearsal failed. {detail}")
         reports[role] = {"database_id": database_ids[role], **json.loads(result.stdout)}
     return reports

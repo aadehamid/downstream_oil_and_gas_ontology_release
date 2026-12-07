@@ -31,7 +31,7 @@ def test_fingerprint_ignores_label_and_row_order_but_sees_duplicate_rows(selecti
 @pytest.mark.parametrize("action", ["load", "replace", "reset"])
 def test_inbound_edge_prevents_every_write(monkeypatch, selection, action):
     observed_state = observed(selection, inbound=True)
-    monkeypatch.setattr(model, "observe", lambda tx: observed_state)
+    monkeypatch.setattr(model, "observe", lambda tx, *, overlay: observed_state)
     monkeypatch.setattr(model, "confirm_reference", lambda *args: None)
     # The unimplemented tx object makes any unexpected query a test failure.
     mode = {"previous": selection} if action == "replace" else {}
@@ -57,3 +57,52 @@ def test_partial_model_pair_refused_without_reading_any_plan(monkeypatch):
     monkeypatch.setattr(rehearsal, "plan", lambda *args, **kw: pytest.fail("Model file read"))
     with pytest.raises(ValueError, match="both model datasets"):
         rehearsal.selected_plans(None, None, (None, "first-digest", None, None), preview=True)
+
+
+@pytest.fixture
+def technical():
+    return {
+        "source_commit": "reference",
+        "technical_dataset_sha256": "technical",
+        "reference_sha256": "verified-rdf",
+        "loadable_sha256": "verified-neo4j",
+        "graph": "https://example.org/facility/observations/capture",
+        "nodes": [{"labels": ["Tech", "TechTable"], "props": {"uri": "table"}}],
+        "edges": [],
+    }
+
+
+@pytest.mark.parametrize("changed", [
+    {"graph": "https://example.org/other/observations/capture"},
+    {"reference_sha256": "other RDF"},
+    {"loadable_sha256": "other projection"},
+    {"source_commit": "other commit"},
+])
+def test_technical_replacement_checks_reference_and_deployment_before_access(technical, changed):
+    with pytest.raises(ValueError, match="same deployment namespace and reference package"):
+        model.operate(object(), "replace", technical, database_id="expected", reference_hash="expected",
+                      observe_reference=None, previous={**technical, **changed}, overlay=model.TECHNICAL)
+
+
+@pytest.mark.parametrize("expected_companion", [False, True])
+def test_technical_write_refuses_unexpected_model_companion(monkeypatch, selection, technical,
+                                                           expected_companion):
+    def observe(tx, *, overlay=model.MODEL):
+        assert overlay is model.MODEL
+        return observed(selection, inbound=expected_companion)
+
+    monkeypatch.setattr(model, "observe", observe)
+    monkeypatch.setattr(model, "confirm_reference", lambda *args: None)
+    with pytest.raises(ValueError, match="fixed Logical Model differs"):
+        model.operate(object(), "load", technical, database_id="db", reference_hash="expected",
+                      observe_reference=None, overlay=model.TECHNICAL,
+                      model_companion=selection if expected_companion else None)
+
+
+def test_technical_marker_binds_both_reference_proofs_and_capture(technical):
+    props = model.marker(technical, overlay=model.TECHNICAL)
+    assert set(props) == {
+        "source_commit", "technical_dataset_sha256", "reference_sha256", "loadable_sha256", "graph", "content_sha256",
+    }
+    for key in props.keys() - {"content_sha256"}:
+        assert props[key] == technical[key]

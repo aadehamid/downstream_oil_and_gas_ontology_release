@@ -199,6 +199,12 @@ Build two distinct canonical N-Quads datasets with the [Logical Model adapter](.
 
 In each disposable database, the command checks that the overlay is empty, loads the initial selection, repeats the load, and checks the replacement selection. It detects a duplicate marker and refuses a reset for a different selection. It replaces only an overlay that matches the reviewed previous selection, then checks the result and resets it to empty. Repeating a load, replacement or reset leaves the graph as it was. The command checks the reference graph hash and database identity before and after each change. Keep `rehearsal.json` and the two `*-model-check.json` reports. They capture the replacement selection before the reset.
 
+### Rehearse a Technical Graph overlay
+
+Prepare two distinct [reviewed Technical Graph selections](../ontology/technical-graph/README.md#plan-the-technical-graph-projection-for-neo4j) for the same deployment namespace and reference package. Add `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256" --replacement-technical-dataset "$replacement_technical_dataset" --replacement-technical-sha256 "$replacement_technical_sha256"` to the disposable Neo4j command. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv dependency options for the Technical Graph validator.
+
+The command rehearses load, check, replacement and reset in both disposable databases. Each write checks the database identity, reference content and Logical Model before and after the change. If you also supply the Logical Model selections, it uses the replacement Logical Model as the fixed companion for these checks. Keep the Technical Graph and companion observations in `rehearsal.json` with the release evidence. Target-store operations follow owner approval.
+
 ### Check the Neo4j projection without writing
 
 Use the package index, the verified offline projection and the saved Neo4j load report. The check verifies the report against the projection's input fingerprints, runtime versions and separator before opening a store session. Set `bundle` and `index` to the selected package and its index, `output` to the verified offline projection directory and `load_report` to the report retained from the load.
