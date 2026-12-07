@@ -27,8 +27,8 @@
   "triples": 1920,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "937ec46487257b96f19a2de990dd1246a84f896895ec87aa425063d9feb1a8e1",
-    "market-data-shapes.ttl": "edb5c8bad573a5b25f537584317a4e6658af864901368118bdfe04ffe5006d06"
+    "market-data.ttl": "5ba08133dc0230838c0a4c98d515d291816d2f384ff12271ad1b0be7bab1849a",
+    "market-data-shapes.ttl": "f7dfcbaadb2be44abd53be0e24815081a654732c85a0c7ef8bd4220252c74e55"
   },
   "recovered_from": {
     "assembly_commit": "125061eadd2ad3a9909d12f0d16dc8e153fdea38",
