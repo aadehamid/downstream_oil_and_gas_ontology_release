@@ -118,7 +118,7 @@ def checked_graph(case, modules, shapes):
     for module in case.get("default_graph_shapes", ()):
         if shapes is None or module not in shapes:
             raise ValueError(f"Missing packaged shapes for {module}.")
-        conforms, _, report = validate(data, shacl_graph=shapes[module], inference="none")
+        conforms, _, report = validate(data, shacl_graph=shapes[module], inference="none", advanced=True)
         if not conforms:
             raise ValueError(f"{module}: competency graph violates the packaged shapes.\n{report}")
     return graph

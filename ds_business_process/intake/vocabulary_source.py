@@ -93,7 +93,7 @@ def model(proposal):
 
 def expected_rows(proposal, module):
     return sorted([f"{module}/term/{row['key']}", row["name"],
-                   f"{module}/term/{row['broader']}" if row["broader"] else ""]
+                   f"{module}/term/{row['broader']}" if row["broader"] else "", row["definition"]]
                   for row in proposal["terms"])
 
 
@@ -113,8 +113,8 @@ def source_archive(document, plan_bytes, approval_bytes, decision):
         raise ValueError(f"Vocabulary shapes failed:\n{summary}")
     query = (
         f"PREFIX skos: <{SKOS}>\n"
-        "SELECT ?term ?name ?broader WHERE {\n"
-        f"  ?term skos:inScheme <{scheme}> ; skos:prefLabel ?name .\n"
+        "SELECT ?term ?name ?broader ?definition WHERE {\n"
+        f"  ?term skos:inScheme <{scheme}> ; skos:prefLabel ?name ; skos:definition ?definition .\n"
         "  OPTIONAL { ?term skos:broader ?broader }\n"
         "}\n"
     )
@@ -134,7 +134,7 @@ def source_archive(document, plan_bytes, approval_bytes, decision):
 
     answers = io.StringIO()
     writer = csv.writer(answers, lineterminator="\n")
-    writer.writerow(["term", "name", "broader"])
+    writer.writerow(["term", "name", "broader", "definition"])
     writer.writerows(actual)
     key = proposal["module"]
     # Sorted N-Triples is valid Turtle and has stable bytes for this graph, which has no blank nodes.

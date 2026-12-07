@@ -421,8 +421,8 @@ signers approve it, run the same check with
 in the uv dependencies. Use a new local ZIP file outside the source, pack
 and bundle.
 
-The command checks the vocabulary with SHACL and compares the hierarchy
-question's answers with the proposal. The ZIP holds Turtle and shapes,
+The command checks the vocabulary with SHACL. It compares the names,
+definitions and broader terms returned by the query with the proposal. The ZIP holds Turtle and shapes,
 the query and expected answers, the source package pins, and the original
 proposal and approval records. Keep the ZIP with the private approval
 records. Use the source files in the

@@ -945,7 +945,7 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
         shape_graph = load(shapes)
         if companion_shapes is not None:
             shape_graph += load(companion_shapes)
-        ok, _, text = pyshacl.validate(data, shacl_graph=shape_graph, inference="none")
+        ok, _, text = pyshacl.validate(data, shacl_graph=shape_graph, inference="none", advanced=True)
         if not ok:
             fails.append("V4: SHACL shapes do not conform:\n" + text[:2000])
     return fails

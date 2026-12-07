@@ -818,3 +818,41 @@ def test_reference_replay_refuses_a_company_system_in_a_local_fixture(tmp_path, 
     case = {"modules": [], "queries": ["example"], "fixtures": ["fixture.ttl"], "local_fixture_namespace": namespace}
     with pytest.raises(ValueError, match=r"fixture\.ttl: V5: .*XPIMS"):
         replay.scoped_graph(case, {})
+
+
+def test_vocabulary_sparql_target_runs_in_source_and_competency_validation(tmp_path):
+    from dsbp_checks import structure
+
+    module = "example-vocabulary"
+    iri = replay.build_index.MODULE_NAMESPACE + module
+    scheme = URIRef(f"{iri}/scheme")
+    term = URIRef(f"{iri}/term/overview")
+    legacy = URIRef("https://example.org/other-scheme/term")
+    graph = Graph()
+    graph.add((scheme, RDF.type, SKOS.ConceptScheme))
+    graph.add((scheme, SKOS.prefLabel, Literal("Example vocabulary", lang="en")))
+    graph.add((scheme, SKOS.definition, Literal("An example vocabulary for testing.", lang="en")))
+    graph.add((scheme, DCTERMS.source, URIRef("https://example.org/example-source")))
+    graph.add((term, RDF.type, SKOS.Concept))
+    graph.add((term, SKOS.inScheme, scheme))
+    graph.add((term, SKOS.prefLabel, Literal("Overview", lang="en")))
+    graph.add((term, SKOS.definition, Literal("The summary of the example.", lang="en")))
+    graph.add((term, SKOS.topConceptOf, scheme))
+    graph.add((term, DCTERMS.source, URIRef("https://example.org/example-source")))
+    graph.add((legacy, SKOS.inScheme, URIRef("https://example.org/other-scheme")))
+    notation = (term, SKOS.notation, Literal("overview", datatype=XSD.string))
+    graph.add(notation)
+    template = replay.PROJECT / "intake/vocabulary_source-shapes.ttl.in"
+    shape_file = tmp_path / "vocabulary-shapes.ttl"
+    shape_file.write_text(template.read_text(encoding="utf-8").replace("{module}", iri)
+                          .replace("{scheme}", str(scheme)), encoding="utf-8")
+    shapes = {module: Graph().parse(shape_file)}
+    case = {"modules": [module], "default_graph_shapes": [module]}
+    assert replay.checked_graph(case, {module: graph}, shapes)
+    assert not structure(graph, shapes=shape_file)
+
+    graph.remove(notation)
+    with pytest.raises(ValueError, match="notation"):
+        replay.checked_graph(case, {module: graph}, shapes)
+    findings = structure(graph, shapes=shape_file)
+    assert any("SHACL shapes do not conform" in finding and "notation" in finding for finding in findings)
