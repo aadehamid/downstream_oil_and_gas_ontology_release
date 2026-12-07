@@ -15,6 +15,15 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 PROCESS = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000495")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+RELEASE_FILES = {
+    "--out": PROJECT / "ontology/core/core.ttl",
+    "--map-out": PROJECT / "migration/core-process-map.csv",
+    "--approved-out": PROJECT / "migration/core-approved.txt",
+    "--term-map-out": PROJECT / "migration/core-term-map.csv",
+    "--source-map-out": PROJECT / "migration/core-source-map.csv",
+    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
+    "--removals-out": PROJECT / "migration/core-removals.txt",
+}
 
 
 def test_market_sensing_reports_operator_practice_and_open_questions():
@@ -79,10 +88,8 @@ def test_rejects_conflicting_editorial_note_before_mutation():
 
 
 def test_core_and_migration_outputs_reproduce(tmp_path):
-    prior = HERE.parent / "B105-innovation-evidence-boundaries/test_innovation_evidence_boundaries.py"
-    outputs = runpy.run_path(str(prior))["RELEASE_FILES"]
-    paths = {flag: tmp_path / original.name for flag, original in outputs.items()}
+    paths = {flag: tmp_path / original.name for flag, original in RELEASE_FILES.items()}
     args = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for flag, path in paths.items():
-        assert path.read_bytes() == outputs[flag].read_bytes(), path.name
+        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name

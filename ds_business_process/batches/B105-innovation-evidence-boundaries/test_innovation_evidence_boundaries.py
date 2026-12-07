@@ -15,7 +15,7 @@ PROJECT = HERE.parents[1]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 P = Namespace(DS["process/"])
 NEEDS, PLANS, PARTNERS = (P[f"DSBP-P-{number:06}"] for number in (494, 496, 520))
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -88,7 +88,7 @@ def test_conflicting_predecessor_fails_before_mutation():
 
 
 def test_b105_core_and_migration_snapshot_reproduces(tmp_path):
-    paths = {flag: tmp_path / original.name for flag, original in RELEASE_FILES.items()}
+    paths = {flag: tmp_path / original.name for flag, original in SNAPSHOT_FILES.items()}
     args = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     # B105 outputs recorded at 1e4785a.
