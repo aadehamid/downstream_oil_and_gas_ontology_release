@@ -152,10 +152,13 @@ def record_file(args, destination, document, *, verify, description):
     verifier = build_picklists.package_index()
     operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence,
                        args.reference_table_evidence, args.draft_check, args.draft_review, args.prior_index,
-                       args.prior_settings, args.domain_activation_form, *(args.core_prerequisite or ()))
+                       args.prior_settings, args.domain_activation_form,
+                       *(path for pair in args.core_prerequisite for path in pair),
+                       *(index for _, index, _ in args.core_intermediate))
     protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
     roots = [args.source, args.pack, HERE.parents[1]]
-    roots.extend(path for path in (args.prior_source, args.prior_pack) if path is not None)
+    roots.extend(path for path in (args.prior_source, args.prior_pack, args.core_start_pack) if path is not None)
+    roots.extend(path for source, _, pack in args.core_intermediate for path in (source, pack))
     if args.draft_folder is not None:
         roots.append(args.draft_folder)
     for root in roots:
@@ -375,7 +378,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     linked_kpi.add_prerequisite_arguments(parser)
     args = parser.parse_args(argv)
-    linked_kpi.single_prerequisite_arguments(args, parser)
+    linked_kpi.validate_prerequisite_arguments(args, parser)
     deployment_output = args.stage_reference_item or args.stage_process_responsibility
     if deployment_output is not None and (args.deployment is None or args.item_namespace is None):
         option = "--stage-reference-item" if args.stage_reference_item else "--stage-process-responsibility"
@@ -389,7 +392,7 @@ def main(argv=None, *, prog=None):
         parser.error("--authoring and a new measure plan option must be used together")
     prior_pack_args = (args.prior_source, args.prior_index, args.prior_pack)
     linked = any((*prior_pack_args, args.prior_settings, args.prior_preview,
-                  args.domain_activation_form, args.core_prerequisite))
+                  args.domain_activation_form, args.core_prerequisite, args.core_intermediate, args.core_start_pack))
     if linked and (new_plan is None or not all(prior_pack_args)):
         parser.error("Linked prerequisites require a new measure plan and --prior-source, --prior-index and --prior-pack")
     core_plan = args.propose_core_process_map or args.verify_core_process_map

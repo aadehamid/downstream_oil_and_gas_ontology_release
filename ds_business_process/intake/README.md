@@ -306,6 +306,15 @@ the approved additions. The record lists the linked choices and hashes
 of the proposal, approval and both Core graphs. Use both evidence options
 for a KPI that depends on both kinds of change.
 
+For several Core changes, repeat `--core-prerequisite PLAN APPROVAL` in
+application order. Between each pair, supply the package selection that
+the earlier change produced with `--core-intermediate SOURCE INDEX PACK`.
+Build each intermediate intake pack with the updated operator settings.
+If the first Core plan was checked after the domain activation, use
+`--core-start-pack` for the original packages rebuilt with those updated
+settings. Every Core approval must supply a linked choice or a prerequisite
+that a later linked change needs.
+
 Use those same pack and evidence options with `check --authoring "$authoring"`
 and either `--propose-new-measure "$plan"` or `--verify-new-measure "$plan"`.
 Pass the original signed KPI form each time. The plan records its answers

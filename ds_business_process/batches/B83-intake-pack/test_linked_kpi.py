@@ -303,3 +303,49 @@ def test_core_comparison_ignores_only_edition_metadata_on_the_ontology():
         graph.add(triple)
     assert set(linked_core.release_independent(graph)) == held
     assert edition in graph
+
+
+@pytest.mark.parametrize("problem", ["none", "order", "unused", "missing-choice"])
+def test_core_chain_verifies_intermediate_selection_and_transitive_dependencies(monkeypatch, problem):
+    def selection(name):
+        return None, {"commit": name, "packageIndexSha256": name}, {}
+
+    intermediate = ("middle", "middle-index", "middle-pack")
+    settings = "updated-settings"
+    def verified(source, index, pack, *, preview, settings):
+        assert (source, index, pack) == intermediate and preview
+        assert settings == "updated-settings"
+        return selection(source)
+
+    monkeypatch.setattr(linked_kpi.check_answers, "verified_pack", verified)
+    links = [{"question": "1.3", "selected": "child"}]
+    first = ("parent-plan", "parent-approval")
+    second = ("child-plan", "child-approval")
+    options = SimpleNamespace(core_intermediate=[intermediate],
+                              core_prerequisite=[second, first] if problem == "order" else [first, second])
+    verifier = SimpleNamespace(read_operator_file=lambda path: b'{"preview":true}' if path == "middle-index" else path)
+    seen = []
+
+    def prove(source, cat, data, digests, target, current, plan, approval, used, *, subset):
+        assert subset and used is links
+        seen.append((source, target, plan))
+        if source == "prior":
+            if (target, plan, approval) != ("middle", *first):
+                raise ValueError("Plan selects a different prior package.")
+            return {"choices": {}}, {"parent"}, set()
+        assert (source, target, plan, approval) == ("middle", "final", *second)
+        choices = {} if problem == "missing-choice" else {"1.3": "child"}
+        return {"choices": choices}, {"child"}, set() if problem == "unused" else {"parent"}
+
+    monkeypatch.setattr(linked_core, "prove", prove)
+    arguments = (options, ("prior", *selection("prior")), ("final", *selection("final")), settings, links, verifier)
+    if problem != "none":
+        error = {"order": "different prior package", "unused": "provides no linked choice",
+                 "missing-choice": "account for each linked"}[problem]
+        with pytest.raises(ValueError, match=error):
+            linked_kpi.core_chain(*arguments)
+    else:
+        receipt = linked_kpi.core_chain(*arguments)
+        assert seen == [("prior", "middle", "parent-plan"), ("middle", "final", "child-plan")]
+        assert [row["selection"]["commit"] for row in receipt] == ["middle", "final"]
+        assert [row["choices"] for row in receipt] == [{}, {"1.3": "child"}]

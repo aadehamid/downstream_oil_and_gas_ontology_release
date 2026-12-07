@@ -33,7 +33,7 @@ def release_independent(graph):
     return result
 
 
-def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan_raw, approval_raw, links):
+def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan_raw, approval_raw, links, *, subset=False):
     selection = check_answers.selected_inputs(prior_data, prior_digests)
     plan = json.loads(plan_raw, object_pairs_hook=approval.unique_fields)
     if (not isinstance(plan, dict) or set(plan) != {"format", "selection", "request", "proposal"}
@@ -74,12 +74,19 @@ def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan
     area = proposal["businessArea"]
     approved_choices = {"1.1": {area["subject"]} if area else set(), "1.2": processes, "1.3": processes}
     linked = [(link["question"], link["selected"]) for link in links if link["question"] in approved_choices]
-    if (not linked or len(dict(linked)) != len(linked)
-            or any(not isinstance(selected, str) or selected not in approved_choices[question]
-                   for question, selected in linked)):
+    if len(dict(linked)) != len(linked) or any(not isinstance(selected, str) for _, selected in linked):
         raise ValueError("The approved Core addition must introduce each linked business area and process used by the KPI.")
-    return {
+    choices = {question: selected for question, selected in linked if selected in approved_choices[question]}
+    if not subset and (not linked or len(choices) != len(linked)):
+        raise ValueError("The approved Core addition must introduce each linked business area and process used by the KPI.")
+    proof = {
         "decision": decision, "proposalSha256": plan_digest, "approvalSha256": approval_digest,
         "priorGraphSha256": prior_entry["sha256"], "appliedGraphSha256": applied_entry["sha256"],
-        "choices": dict(linked),
+        "choices": choices,
     }
+    if subset:
+        # A later request may need a parent or an area that the KPI does not select directly.
+        introduced = processes | ({area["subject"]} if area else set())
+        dependencies = {term for process in proposal["processes"] for term in (process["parent"], process["businessArea"])}
+        return proof, introduced, dependencies
+    return proof

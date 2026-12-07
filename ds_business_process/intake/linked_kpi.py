@@ -127,15 +127,55 @@ def add_prerequisite_arguments(parser, *, required=False):
     parser.add_argument("--domain-activation-form", action="append", type=Path,
                         help="Verify a signed domain activation in JSON or Excel.")
     parser.add_argument("--core-prerequisite", action="append", nargs=2, type=Path, metavar=("PLAN", "APPROVAL"),
-                        help="Verify the applied Core addition against its saved plan and approval record.")
+                        help="Verify an applied Core addition. Repeat in application order.")
+    parser.add_argument("--core-intermediate", action="append", nargs=3, type=Path, metavar=("SOURCE", "INDEX", "PACK"),
+                        help="The verified selection after each Core addition except the last. Repeat in order.")
+    parser.add_argument("--core-start-pack", type=Path, help="The original packages with the signed domain activation applied.")
 
 
-def single_prerequisite_arguments(args, parser):
-    for name in ("domain_activation_form", "core_prerequisite"):
-        values = getattr(args, name) or []
-        if len(values) > 1:
-            parser.error(f"Pass --{name.replace('_', '-')} once.")
-        setattr(args, name, next(iter(values), None))
+def validate_prerequisite_arguments(args, parser):
+    forms = args.domain_activation_form or []
+    if len(forms) > 1:
+        parser.error("Pass --domain-activation-form once.")
+    args.domain_activation_form = next(iter(forms), None)
+    args.core_prerequisite = args.core_prerequisite or []
+    args.core_intermediate = args.core_intermediate or []
+    if len(args.core_intermediate) != max(0, len(args.core_prerequisite) - 1):
+        parser.error("Pass one --core-intermediate selection between each pair of Core approvals.")
+    if args.core_start_pack is not None and not (args.core_prerequisite and args.domain_activation_form):
+        parser.error("--core-start-pack requires a Core approval and a signed domain activation.")
+
+
+def core_chain(options, original, current, settings, links, verifier):
+    sources = [original]
+    for source, index, pack in options.core_intermediate:
+        contents = json.loads(verifier.read_operator_file(index), object_pairs_hook=approval.unique_fields)
+        if not isinstance(contents, dict):
+            raise ValueError("An intermediate Core package index must be an object.")
+        selection = check_answers.verified_pack(source, index, pack, preview=contents.get("preview") is True,
+                                                settings=settings)
+        sources.append((source, *selection))
+    sources.append(current)
+    steps = []
+    for (earlier, later), (plan, approval_file) in zip(zip(sources, sources[1:]), options.core_prerequisite, strict=True):
+        next_source, _, next_data, next_digests = later
+        proof, introduced, dependencies = linked_core.prove(
+            *earlier, next_source, next_data, verifier.read_operator_file(plan), verifier.read_operator_file(approval_file),
+            links, subset=True,
+        )
+        proof["selection"] = check_answers.selected_inputs(next_data, next_digests)
+        steps.append((proof, introduced, dependencies))
+
+    expected = {link["question"] for link in links if link["question"] != "1.5"}
+    found = [question for proof, _, _ in steps for question in proof["choices"]]
+    if not expected or set(found) != expected or len(found) != len(expected):
+        raise ValueError("The Core approvals must account for each linked Core choice exactly once.")
+    needed = set()
+    for proof, introduced, dependencies in reversed(steps):
+        if not proof["choices"] and not introduced & needed:
+            raise ValueError("A Core approval in the chain provides no linked choice or prerequisite.")
+        needed.update(dependencies - introduced)
+    return [proof for proof, _, _ in steps]
 
 
 def require_resolved_choices(cat, data, intake):
@@ -169,7 +209,7 @@ def review(file, options, current_source, current_pack, current_settings, cat, d
     if require_evidence:
         if any(link["question"] == "1.5" for link in links) and options.domain_activation_form is None:
             raise ValueError("A linked measure plan requires the signed domain activation form.")
-        if any(link["question"] != "1.5" for link in links) and options.core_prerequisite is None:
+        if any(link["question"] != "1.5" for link in links) and not options.core_prerequisite:
             raise ValueError("A linked measure plan requires the approved Core prerequisite plan and approval.")
     if options.domain_activation_form is not None:
         before = render_pack.read_settings(options.prior_source, options.prior_pack, options.prior_settings)
@@ -181,10 +221,24 @@ def review(file, options, current_source, current_pack, current_settings, cat, d
         proof["domainActivation"] = prove_domain_activation(
             form, verifier.read_operator_file(form), old_cat, old_data, links, before, after,
         )
-    if options.core_prerequisite is not None:
-        plan, approval_record = (verifier.read_operator_file(path) for path in options.core_prerequisite)
-        proof["corePrerequisite"] = linked_core.prove(
-            options.prior_source, old_cat, old_data, old_digests, current_source, data, plan, approval_record, links,
+    start = (options.prior_source, old_cat, old_data, old_digests)
+    if options.core_start_pack is not None:
+        cat_start, data_start, digests_start = check_answers.verified_pack(
+            options.prior_source, options.prior_index, options.core_start_pack, preview=options.prior_preview,
+            settings=current_settings,
+        )
+        if (data_start["packageIndexSha256"] != old_data["packageIndexSha256"]
+                or digests_start["settingsSha256"] != digests["settingsSha256"]
+                or digests_start["catalogueSha256"] != old_digests["catalogueSha256"]):
+            raise ValueError("The Core starting pack must differ from the original only by the signed domain activation.")
+        start = (options.prior_source, cat_start, data_start, digests_start)
+        proof["coreStartSelection"] = check_answers.selected_inputs(data_start, digests_start)
+    if len(options.core_prerequisite) == 1:
+        plan, approval_record = (verifier.read_operator_file(path) for path in options.core_prerequisite[0])
+        proof["corePrerequisite"] = linked_core.prove(*start, current_source, data, plan, approval_record, links)
+    elif options.core_prerequisite:
+        proof["corePrerequisites"] = core_chain(
+            options, start, (current_source, cat, data, digests), current_settings, links, verifier,
         )
     return original, effective, proof
 
@@ -198,7 +252,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--settings", type=Path)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
-    single_prerequisite_arguments(args, parser)
+    validate_prerequisite_arguments(args, parser)
     try:
         cat, data, digests = check_answers.verified_pack(
             args.source, args.index, args.pack, preview=args.preview, settings=args.settings,

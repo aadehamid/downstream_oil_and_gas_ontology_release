@@ -184,7 +184,8 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         if not (checkout / PROJECT / "intake/core_process_source.py").is_file():
             raise ValueError("The selected Core source commit predates source patch support.")
         baseline = checkout / CORE
-        if not isomorphic(packaged, prepared(checkout, root, header, baseline, workspace / "before.ttl")):
+        if not isomorphic(packaged, prepared(checkout, root, header, baseline, workspace / "before.ttl",
+                                            rehearsal=rehearsal)):
             raise ValueError("The unmodified source does not rebuild the selected Core package.")
         source_before = baseline.read_bytes()
         working = Graph().parse(baseline, format="turtle")
