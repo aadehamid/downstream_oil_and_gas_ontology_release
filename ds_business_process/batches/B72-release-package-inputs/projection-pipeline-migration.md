@@ -6,16 +6,29 @@ successful Neo4j load. The 1.0 procedures use the verified package index.
 
 | Earlier action | Current procedure | Verification |
 | --- | --- | --- |
-| Build the manifest | Run the [indexed projection](run_indexed_projection.py) against the reviewed package index and staged skills. | The receipt identifies the source commit and hashes the index, skills, profile, package records and outputs. Both offline steps must pass before it writes the receipt. |
+| Build the manifest | Run the [indexed projection](run_indexed_projection.py) against the reviewed package index and staged skills. | The receipt identifies the source commit and hashes the index, skills, profile, package records and outputs. Both offline steps must pass before it writes the receipt. Retention checks the saved manifest's output hash and recomputes its RDF and shapes fingerprints from the recorded inputs. |
 | Build and verify the graph design | Run the [Neo4j specification exporter](export_neo4j_spec.py). Run it again with its verification option. | A fresh export must match the saved design. The exporter validates the schema and records the exact inputs and tools. |
-| Record the inferred RDF | Run [projection retention](retain_projection_outputs.py) against the completed run and the same index. | The command verifies provenance and the inference policy before copying the receipt and inferred triples into the bundle. |
-| Check a successful store load | Run the [disposable Neo4j rehearsal](rehearse_neo4j.py) against the indexed projection. | The rehearsal verifies the driver's report, pinned plugins and graph hash. It records the taxonomy query results and the state of the stores after reset. |
+| Record the inferred RDF | Run [projection retention](retain_projection_outputs.py) against the completed run and the same index. | The command verifies provenance and the inference policy before copying the receipt and inferred triples into the bundle. This file-only step can finish before the disposable store rehearsal. |
+| Check a successful store load | Run the [disposable Neo4j rehearsal](rehearse_neo4j.py) against the indexed projection. | The live rehearsal verifies the driver's report, pinned plugins and graph hash. It records the taxonomy query results and the state of the stores after reset. |
 
-Keep the file-only receipt with the reference bundle. Keep the full load
-report with the evidence for the rehearsal that produced it. A passing
-store load requires its own rehearsal report. The
-[projection guide](../../projection/README.md) gives the commands for both.
+Keep the file-only receipt with the reference bundle. The full projection
+manifest stays in the operator's indexed run directory. Its hash is one of
+the receipt's outputs. The receipt and manifest together preserve the report
+binding to the verified RDF bytes and shapes.
 
-The migration row records the indexed driver as the successor to the pipeline
-entry point. The retention and rehearsal steps above cover the earlier record
-action. The predecessor's particular load report has its own file disposition.
+The rehearsal copies the indexed outputs by hash and rechecks them after the
+driver runs. The staged skill's `build.py check-report` compares the load
+report's input and shapes fingerprints with the copied manifest. It requires
+a passing report, zero graph SHACL violations, a detected mutant, zero lost
+or added round-trip triples and matching shuffled and sorted hashes. It
+checks lossless renaming when the mapping renames elements or the report
+claims a rename. The rehearsal checks that the copy step reports the same
+validated graph hash. A plan records proposed steps. A live run records
+validated results and the hashes of the evidence files.
+
+Use the [projection guide](../../projection/README.md) for the file-only
+build, the disposable store rehearsal and the current content sync
+procedure. The migration row records the indexed driver as the successor to
+the pipeline entry point. The retention and rehearsal steps above cover the
+earlier record action. The historical load report has its own file
+disposition.

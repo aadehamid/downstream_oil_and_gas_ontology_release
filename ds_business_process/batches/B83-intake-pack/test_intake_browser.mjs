@@ -73,11 +73,10 @@ try {
   await page.locator('[data-question="2.5"] textarea').fill("Prevent stockouts at a terminal.");
   assert.equal(await objectiveProgress.innerText(), "Required answers complete · 2 optional unanswered");
   const factsProgress = page.locator('[data-section="3"] .section-progress');
-  const beforeAccess = await factsProgress.innerText();
+  assert.equal(await factsProgress.innerText(), "6 required answers left · 5 optional unanswered");
   assert.ok(await page.locator('[data-question="3.9"] input[value="draft"]').isChecked());
   await page.locator('[data-question="3.7"] input[value="anyone"]').check();
-  assert.notEqual(await factsProgress.innerText(), beforeAccess);
-  assert.match(await factsProgress.innerText(), /^5 required answers left/);
+  assert.equal(await factsProgress.innerText(), "5 required answers left · 5 optional unanswered");
   await shot("kpi-intake");
   assert.deepEqual(await page.locator("#tabs [role=tab]").allTextContents(), [
     "KPI intake", "Domain activation", "Process map request", "Term change", "Reference item",
@@ -210,7 +209,7 @@ try {
   const hasSteps = new Set(processData.map((row) => row.parent));
   const otherArea = (await offered("1.1")).find((id) => id !== example.answers["1.1"]
     && processData.some((row) => row.areas?.includes(id) && hasSteps.has(row.id)));
-  assert.ok(otherArea, "The preview must offer an area with a second process tree.");
+  assert.ok(otherArea, "The pack must offer an area with a second process tree.");
   await choose("1.1", otherArea);
   const otherProcesses = await offered("1.2");
   assert.notDeepEqual(otherProcesses, processes);

@@ -12,7 +12,8 @@ The list below follows the checks in the protected 1.2 browser harness. The
 current questionnaire. It runs one sequence and stops at the first failure.
 The sequence preserves answers across related actions such as switching forms
 and reloading a draft. The table traces equivalent checks without promising
-one result or screenshot for every predecessor case.
+one result or screenshot for every predecessor case. The failure output
+names the failing assertion and its location.
 
 | 1.2 check | 1.0 evidence |
 | --- | --- |
@@ -33,7 +34,7 @@ one result or screenshot for every predecessor case.
 | 15. Conflict | Check that a defined name in Core adds the Domain Owner signature once the intake has its own definition. Check an undefined name too. |
 | 16. Bad draft | Reject damaged drafts as a whole, retain the rejected text and verify that a new draft can be saved and restored. |
 | 17. Hidden | Keep a hidden role out of search, retain it on import and export, and leave an omitted status unset. |
-| 18. Added | Build with an external settings file, choose a local role, export its stable ID and run the answer checker. |
+| 18. Added | Run [rehearse_added_role.sh](rehearse_added_role.sh) separately from the default browser check. It builds with external settings, chooses a local role, exports its stable ID and runs the answer checker. |
 | 19. New fields | Start at Draft, check the threshold date, and check the grain, objective, owner and steward counts. |
 | 20. Guide | Check the guide link on a phone layout and follow the built guide back to the form. |
 | 21. Alias | Load the earlier ID and label for an adopted role, keep one canonical choice and restore it from a draft. |
