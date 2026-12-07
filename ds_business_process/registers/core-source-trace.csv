@@ -875,6 +875,8 @@ DSBP-P-000494,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,sur
 DSBP-P-000494,source,https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la,aramco-2017-downstream-research-priorities,read,
 DSBP-P-000495,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11424,,,
 DSBP-P-000495,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,survey-apqc-pcf-downstream-petroleum,crosswalk only,"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs"
+DSBP-P-000495,source,https://www.nyelubricants.com/new-video-research-development-at-fuchs,fuchs-2024-lubricant-trends,read,
+DSBP-P-000495,source,https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf,repsol-2026-digital-trends-radar,read,
 DSBP-P-000496,comparison,https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true,petrobras-2025-refinery-roadmaps,read,
 DSBP-P-000496,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20624,,,
 DSBP-P-000496,source,https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001,survey-apqc-pcf-downstream-petroleum,crosswalk only,"A crosswalk only (DSBP-DEC-0005); the core cites it by a minted IRI, 1.2's moved to the new namespace, with no address or access date; check V6 does not count it as the public source a new or changed definition needs"

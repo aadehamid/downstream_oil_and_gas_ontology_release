@@ -1,6 +1,6 @@
 """Check that the contributor notes carry no assignments of formal authority."""
 
-import csv
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 NUMBERS = {*range(493, 505), *range(512, 522)}
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -40,17 +40,21 @@ def predecessor():
     return runpy.run_path(str(path))["build"]()
 
 
-def test_exactly_the_twenty_two_notes_change(predecessor):
-    before = predecessor[0]
-    after = Graph().parse(RELEASE_FILES["--out"])
+@pytest.fixture(scope="module")
+def snapshot(builder):
+    return builder["build"]()
+
+
+def test_exactly_the_twenty_two_notes_change(predecessor, snapshot):
+    before, after = predecessor[0], snapshot[0]
     for delta in (before - after, after - before):
         assert len(delta) == 22
         assert set(delta.predicates()) == {SKOS.note}
         assert set(delta.subjects()) == {process(number) for number in NUMBERS}
 
 
-def test_participants_and_control_interfaces_are_distinct():
-    graph = Graph().parse(RELEASE_FILES["--out"])
+def test_participants_and_control_interfaces_are_distinct(snapshot):
+    graph = snapshot[0]
     for number in NUMBERS:
         note = str(graph.value(process(number), SKOS.note, any=False))
         participants = note.split("Participating functions include ", 1)[1].split(".", 1)[0]
@@ -86,13 +90,20 @@ def test_bad_trace_fails_before_the_graph_changes(predecessor, builder, defect):
     assert set(graph) == before
 
 
-def test_current_core_and_migration_reproduce(tmp_path):
-    paths = {flag: tmp_path / original.name for flag, original in RELEASE_FILES.items()}
+def test_b102_reproduces_the_recorded_snapshot(tmp_path, snapshot):
+    paths = {flag: tmp_path / file.name for flag, file in SNAPSHOT_FILES.items()}
     args = [arg for flag, path in paths.items() for arg in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for flag, path in paths.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
-    with paths["--map-out"].open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    assert len(rows) == 707
-    assert sum("DSBP-DEC-0226" in row["note"] for row in rows) == 22
+    # B102 outputs recorded at 63df822.
+    expected = {
+        "core.ttl": "98693b8f8febee661b39a2d4423106925507986a0cf0247ccf7332b4382e5498",
+        "core-process-map.csv": "2bcd9a2c767b0e61eb8a42d2121308fa020246242a2bcc1664e71d9dff470309",
+        "core-approved.txt": "a33b313ad852c8c6131350c3a32b4877b2dd5f6a691d1187bf43c168637e3c25",
+        "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+    }
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
+    assert len(snapshot[1]) == 707
+    assert sum("DSBP-DEC-0226" in row["note"] for row in snapshot[1]) == 22

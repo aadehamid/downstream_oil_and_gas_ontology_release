@@ -6998,11 +6998,13 @@ Out of scope: The analyses (DSBP-P-000400) | demand forecasting (DSBP-P-000004) 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000495> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11424> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.nyelubricants.com/new-video-research-development-at-fuchs>,
+        <https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000493> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Continuously sense the market, technology, regulatory, and competitive signals relevant to downstream product and service innovation — a standing scan that feeds needs identification and planning with early, sourced, reliability-rated signals."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Sensing step; horizon continuous — a standing scan, not a cycle. Review classification verbatim in scope note: outputs are signals/hypotheses/watch items, never established market facts — they become governed findings only after validation through Concept Research, Marketing Analysis, or another accountable analysis process. Source classes per review recorded for traceability. Q2 rule and batch 21 competitor-information prohibition apply. APQC 'Review market performance' is a WEAK false-direction match."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Sensing step; horizon continuous — a standing scan, not a cycle. Review classification verbatim in scope note: outputs are signals/hypotheses/watch items, never established market facts — they become governed findings only after validation through Concept Research, Marketing Analysis, or another accountable analysis process. Source classes per review recorded for traceability. Q2 rule and batch 21 competitor-information prohibition apply. APQC 'Review market performance' is a WEAK false-direction match. Repsol's radar illustrates digital trend and watch-item classification by adoption, potential and business applicability. FUCHS describes scanning lubricant trends before identifying related requirements. Evidence for scanning regulatory signals and retail fuel markets remains open, as do any common cadence or validation method."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000495" ;
     skos:note "Cross-functional domain detail: Participating functions include Product and Service Development, Commercial & Marketing as applicable. Control or interface input can come from Legal, Regulatory. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
@@ -14198,6 +14200,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     rdfs:comment "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.nyelubricants.com/new-video-research-development-at-fuchs> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Article of 1 February 2024"@en ;
+    dcterms:issued "2024-02-01"^^xsd:date ;
+    dcterms:publisher "Nye Lubricants"@en ;
+    dcterms:title "Research & Development at FUCHS"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "effective 2009-08-18; cancelled in 2017 after it was incorporated into CPL 03-00-021, as its cover note says"@en ;
     dcterms:issued "2009-08-18"^^xsd:date ;
@@ -14211,6 +14220,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Phillips 66"@en ;
     dcterms:title "Phillips 66 Lubricants Launches VersaTrans ULV ATF"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "April 2026 edition"@en ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "Repsol Digital Trends Radar"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001022321-26-000008"@en ;
