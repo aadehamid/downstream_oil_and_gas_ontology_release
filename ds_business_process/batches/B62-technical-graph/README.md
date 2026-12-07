@@ -43,3 +43,18 @@ Load the [layer fixture](fixtures/deployed-layers.ttl) with the [design links](f
 [Question 72](../../regression/queries/q72-built-by.rq) reads each designated job or pipeline plan from `dsbp:builtBy`. The predecessor allows several plans for one object. Use the run's PROV association and generated version to record which plan ran and which version it wrote. The [synthetic fixture](fixtures/asset-transition.ttl) includes a table designated for both a job and a pipeline. It leaves one object's design absent. A separate object has only a derivation. It returns no replacement or designated builder. [W3C PROV-O plans and associations](https://www.w3.org/TR/prov-o/#hadPlan)
 
 For Q49, load Integration with its shapes when validating design and placement records. When adapting Q49 or Q71 to a deployment, bind the example `profile:` terms to the deployment's own identifiers.
+
+## Predecessor example and test suite
+
+The protected Git commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` preserves the complete 422-triple example and its 46 test methods. The example models a particular demonstration deployment. It includes platform object identifiers, topology, operational counts and assistant routing. The current package uses synthetic fixtures for version lineage, check outcomes, source-system impact, qualified design links, accountability and asset replacement. The [test crosswalk](predecessor-tests.csv) identifies the current checks and records why version-specific and deployment-specific assertions stay with the predecessor. The original suite passed when replayed from the protected commit.
+
+| Frozen file | SHA-256 |
+| --- | --- |
+| `business_architecture/ontology/technical-graph/example/example-graph.ttl` | `9a8db34bd835b90827080b72b7c1c783aac085cc854d7fef88d5280f213126b7` |
+| `business_architecture/ontology/technical-graph/test_technical_graph.py` | `ad3bcfe642ecfd6735ea666de53bb36ccacbd25798f90a50fdc491e76cb16bdc` |
+
+The successor tests require a recorded derivation from a source version and a separately declared replacement or builder designation when those relationships are asserted. They also require a check observation's reported outcome to belong to the outcome scheme. [W3C PROV-O](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [W3C SHACL](https://www.w3.org/TR/shacl/)
+
+The [package case register](../../regression/cases.json) names the fixture files, module inputs, queries and expected-answer keys. The [retired term records](../../migration/technical-graph-term-map.csv) give the disposition of properties that described the older deployment.
+
+Perplexity conditionally approved the two proposed supersessions after reviewing PROV-O and SHACL. It required executable successor evidence, an explicit account of changed test obligations and exact owner approval of the exclusion list. The [file ledger](../../migration/technical-graph-files.csv) records the candidate dispositions. Approval of that list remains open.

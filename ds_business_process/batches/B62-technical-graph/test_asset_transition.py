@@ -51,6 +51,17 @@ def test_replacement_and_designated_builder_questions(asset_transition):
     }
 
 
+@pytest.mark.parametrize(("predicate", "question"), [
+    (DCTERMS.replaces, "q71-replaces"),
+    (DS.builtBy, "q72-built-by"),
+])
+def test_queries_require_explicit_replacement_and_builder_links(asset_transition, predicate, question):
+    graph, _ = asset_transition
+    graph.remove((None, predicate, None))
+    query = PROJECT / "regression" / "queries" / f"{question}.rq"
+    assert not list(graph.query(query.read_text(encoding="utf-8")))
+
+
 @pytest.mark.parametrize(("path", "shape"), [
     (DS.builtBy, SHP["AssetBuilder-builder"]),
     (DCTERMS.replaces, SHP["AssetReplacement-object"]),
@@ -60,6 +71,15 @@ def test_asset_links_allow_zero_or_more_values(asset_transition, path, shape):
     assert shapes.value(shape, SH.path, any=False) == path
     assert shapes.value(shape, SH.minCount, any=False) == Literal(0)
     assert shapes.value(shape, SH.maxCount, any=False) is None
+
+
+def test_multiple_replacements_and_designated_plans_conform(asset_transition):
+    graph, shapes = asset_transition
+    graph.add((EX.currentTable, DCTERMS.replaces, EX.archivedTable))
+    assert set(graph.objects(EX.currentTable, DCTERMS.replaces)) == {EX.previousTable, EX.archivedTable}
+    assert set(graph.objects(EX.currentTable, DS.builtBy)) == {EX.designatedJob, EX.designatedPipeline}
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
 
 
 @pytest.mark.parametrize(("predicate", "subject", "value", "value_type", "source_shape", "constraint"), [

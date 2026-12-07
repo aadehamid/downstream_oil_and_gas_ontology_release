@@ -65,6 +65,29 @@ def test_metric_view_requires_a_named_measure(profile):
     ), details
 
 
+@pytest.mark.parametrize(("value", "constraint"), [
+    (DS["run-status/completed"], SH.NodeConstraintComponent),
+    (None, SH.MinCountConstraintComponent),
+])
+def test_check_observation_requires_a_result_in_its_scheme(profile, value, constraint):
+    graph, shapes = profile
+    broken = graph + Graph()
+    note = EX.checkOnDirectInput
+    old = tuple(graph.objects(note, DS.checkResult))
+    assert len(old) == 1
+    broken.remove((note, DS.checkResult, old[0]))
+    if value is not None:
+        broken.add((note, DS.checkResult, value))
+    okay, report, details = validate(broken, shacl_graph=shapes, inference="none")
+    assert not okay
+    assert any(
+        (result, SH.focusNode, note) in report
+        and (result, SH.resultPath, DS.checkResult) in report
+        and (result, SH.sourceConstraintComponent, constraint) in report
+        for result in report.subjects(RDF.type, SH.ValidationResult)
+    ), details
+
+
 def test_a_view_can_compute_several_measures_and_optional_links_can_be_absent(profile):
     graph, shapes = profile
     candidate = graph + Graph()
