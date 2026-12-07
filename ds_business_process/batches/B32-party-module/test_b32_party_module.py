@@ -432,7 +432,14 @@ def test_rack_and_bulk_customer_classes_apply_to_resale_purchases(module, identi
     concept = new(f"customer-class/{identifier}")
     assert set(module.objects(concept, SKOS.definition)) == {Literal(definition, lang="en")}
     assert set(module.objects(concept, SKOS.broader)) == {new("customer-class/sales-for-resale")}
-    assert scope_example in str(module.value(concept, SKOS.scopeNote, any=False))
+    scope = str(module.value(concept, SKOS.scopeNote, any=False))
+    assert scope_example in scope
+    assert scope.endswith(
+        "Use evidence of qualifying resale purchases to support the account classification. "
+        "An account classification does not establish the purpose of an individual purchase."
+    )
+    assert "Classify each purchase" not in scope
+    assert "Each lifting records" not in scope
     assert (concept, DCTERMS.source,
             URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf")) in module
 
@@ -903,7 +910,10 @@ def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs)
     m = json.loads(outputs["manifest"])
     assert m["ontology_iri"] == str(b32.ONTOLOGY) and m["release_candidate"] is True and m["approved_by"] is None
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
-    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"} and m["decisions"] == [b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162"]
+    assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"}
+    assert m["decisions"] == [
+        b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282",
+    ]
     assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
     assert m["baseline"] == {"module": "party", "version": "2.1.0",
                              "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"}

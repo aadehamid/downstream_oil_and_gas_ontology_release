@@ -2,7 +2,7 @@
 
 Sales for resale and sales to end users describe the purpose of a purchase. A buyer can purchase fuel for both purposes in different transactions. In its Petroleum Marketing Monthly glossary, the EIA defines sales for resale as sales to purchasers who are “other-than-ultimate consumers.” Sales to end users include “bulk consumers such as agriculture, industry, and utilities.” [EIA Petroleum Marketing Monthly glossary, Sales for resale and Sales to end users](https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf)
 
-The EIA describes rack sales as wholesale sales of a truckload or less with title transfer at a terminal. Its bulk category covers wholesale transactions larger than a truckload. These definitions explain the two resale classes in Party. A terminal rack also serves end users in operating practice. The purchase purpose determines whether the buyer fits the resale class. [EIA glossary, Rack sales and Bulk sales](https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf) · [FY2025 Form 10-K, Our Operations, Refining, Wholesale Rack Sales](https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm)
+The EIA describes rack sales as wholesale sales of a truckload or less with title transfer at a terminal. Its bulk category covers wholesale transactions larger than a truckload. These definitions explain the two resale classes in Party. A terminal rack also serves end users in operating practice. A qualifying resale purchase can support a dated account classification. The account class gives no conclusion about an individual purchase's purpose. [EIA glossary, Rack sales and Bulk sales](https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf) · [FY2025 Form 10-K, Our Operations, Refining, Wholesale Rack Sales](https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm)
 
 | What the publication describes | What the reference model can use |
 | --- | --- |
@@ -13,4 +13,8 @@ The EIA describes rack sales as wholesale sales of a truckload or less with titl
 
 For U.S. motor-fuel franchises, the Petroleum Marketing Practices Act defines trademark authorization and includes qualifying fuel supply contracts in the franchise definition. A trade relationship can carry both obligations. Verify the rights and the supply terms from the governing agreement. [15 U.S.C. § 2801(1), Definitions](https://uscode.house.gov/us/usc/t15/s2801/)
 
-Perplexity reviewed the publications and approved the revised Rack customer and Bulk customer wording on December 7, 2026, under DSBP-DEC-0279. The EIA glossary and U.S. Code were read at the government sites. The filing passages were checked in copies of the original filings. The existing sentence about the parties recorded for a lifting remains local modeling guidance. [Party decisions](decisions.csv) · [Decision register](../../registers/decision-register.md)
+Perplexity reviewed the publications and approved the revised Rack customer and Bulk customer wording on December 7, 2026, under DSBP-DEC-0279. The EIA glossary and U.S. Code were read at the government sites. The filing passages were checked in copies of the original filings. Perplexity reviewed the account boundary under DSBP-DEC-0282 and approved the replacement in both scope notes. [Party decisions](decisions.csv) · [Decision register](../../registers/decision-register.md)
+
+### Local guidance for lifting records
+
+Each lifting records the position holder, the customer and the carrier, usually as party transaction associations.

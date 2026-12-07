@@ -619,7 +619,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.1.0",
                      "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162"],
+        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282"],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
                     "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "
