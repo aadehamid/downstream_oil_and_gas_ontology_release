@@ -285,9 +285,15 @@ def verify_registered(target, bundle, index, document, plan_bytes, approval_byte
     with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (_, changes, _):
         for path, expected in sorted(changes.items()):
             if verifier.read_package_file(target, path) != expected:
-                raise ValueError(f"The registered file differs from the approved registration: {path}.")
+                commit = document["selection"]["commit"]
+                raise ValueError(
+                    f"The registered file differs from the approved registration: {path}. "
+                    f"Compare immediately after applying the patch to source commit {commit}."
+                )
         module = PROJECT / "ontology" / document["proposal"]["module"]
         expected_paths = {path.name for path in changes if path.parent == module}
         actual_paths = {path.name for path in (target / module).iterdir()}
-        if actual_paths != expected_paths:
-            raise ValueError(f"The registered {module.name} source directory contains unexpected entries.")
+        if unexpected := sorted(actual_paths - expected_paths):
+            raise ValueError(
+                f"The registered {module.name} source directory contains unexpected entries: {', '.join(unexpected)}."
+            )

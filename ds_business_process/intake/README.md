@@ -598,8 +598,9 @@ output option. Point `$checkout` to the source tree where you applied the
 patch. Keep the original package index, form, evidence and approval as
 the inputs to the check.
 
-Run this check before adding the module's guide entries or other
-handwritten files. It compares the registered files with the bytes
+Apply the patch to the source commit named in the proposal. Run this
+check before editing registration files or adding files to the module
+folder. It compares the registered files with the bytes
 generated from the approval and checks the new module directory for
 extra files. Then follow the
 [project's registration procedure](../ontology/MODULES.md#register-an-approved-module)

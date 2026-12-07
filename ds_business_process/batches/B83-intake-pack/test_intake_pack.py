@@ -1252,10 +1252,15 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     module_path = applied / "ds_business_process/ontology/example-draft"
     extra = module_path / "unreviewed.ttl"
     extra.write_text("# Extra file", encoding="utf-8")
-    with pytest.raises(ValueError, match="source directory contains unexpected entries"):
+    with pytest.raises(ValueError, match="source directory contains unexpected entries: unreviewed.ttl"):
         module_registration.verify_registered(applied, *inputs, draft=draft)
     extra.unlink()
     installed = module_path / "example-draft.ttl"
+    approved_model = installed.read_bytes()
+    installed.unlink()
+    with pytest.raises(ValueError, match="Expected a regular file.*example-draft.ttl"):
+        module_registration.verify_registered(applied, *inputs, draft=draft)
+    installed.write_bytes(approved_model)
     installed.write_bytes(installed.read_bytes() + b"# Changed\n")
     with pytest.raises(ValueError, match="differs from the approved registration.*example-draft.ttl"):
         module_registration.verify_registered(applied, *inputs, draft=draft)
