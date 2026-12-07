@@ -87,6 +87,9 @@ def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan
     if subset:
         # A later request may need a parent or an area that the KPI does not select directly.
         introduced = processes | ({area["subject"]} if area else set())
-        dependencies = {term for process in proposal["processes"] for term in (process["parent"], process["businessArea"])}
+        dependencies = {
+            str(build_picklists.DS[f"process/{identifier}"]): {process["parent"], process["businessArea"]}
+            for identifier, process in zip(identifiers, proposal["processes"], strict=True)
+        }
         return proof, introduced, dependencies
     return proof

@@ -128,7 +128,9 @@ def test_keep_roles_without_optional_purposes():
     ]
 
 
-@pytest.mark.parametrize("problem", ["none", "selection", "scope", "graph", "choice", "duplicate", "duplicate-approved"])
+@pytest.mark.parametrize("problem", [
+    "none", "subset", "selection", "scope", "graph", "choice", "duplicate", "duplicate-approved",
+])
 def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, monkeypatch, problem):
     from ds_business_process.intake import core_process_source as core
 
@@ -185,6 +187,11 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
         assert proof["choices"] == {"1.3": str(process)}
         assert proof["proposalSha256"] == sha256(plan).hexdigest()
         assert proof["approvalSha256"] == sha256(approval).hexdigest()
+    elif problem == "subset":
+        proof, introduced, dependencies = linked_core.prove(*arguments, subset=True)
+        assert proof["choices"] == {"1.3": str(process)}
+        assert introduced == {str(process)}
+        assert dependencies == {str(process): {str(parent), str(DS["business-domain/refining"])}}
     else:
         error = {"selection": "verified prior selection", "scope": "rehearsal scope",
                  "graph": "differs from the approved addition", "choice": "must introduce each linked",

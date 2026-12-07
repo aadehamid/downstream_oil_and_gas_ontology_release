@@ -208,7 +208,7 @@ and graph change procedure after the review. [Change the owning graph](../HOW-TO
 Run `python -m ds_business_process.intake normalize-kgcl "$changes"` to
 validate a UTF-8 Knowledge Graph Change Language file. The command writes
 the normalized statements to standard output. It accepts the eight
-statement forms used by the predecessor workflow. These cover exact
+statement forms used by the predecessor workflow. These cover
 synonyms, definitions, renames, edges, and node creation. Use CURIEs for
 identifiers. The command preserves the predecessor's reversible encoding
 for straight apostrophes. Current intake approvals use the RDF changes in
@@ -320,7 +320,8 @@ for a KPI that depends on both kinds of change.
 For several Core changes, repeat `--core-prerequisite PLAN APPROVAL` in
 application order. Between each pair, supply the package selection that
 the earlier change produced with `--core-intermediate SOURCE INDEX PACK`.
-Build each intermediate intake pack with the updated operator settings.
+Apply the domain activation before building the intermediate intake packs.
+Use the updated operator settings in each of those packs.
 If the first Core plan was checked after the domain activation, use
 `--core-start-pack` for the original packages rebuilt with those updated
 settings. Every Core approval must supply a linked choice or a prerequisite

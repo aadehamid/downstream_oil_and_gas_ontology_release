@@ -312,6 +312,7 @@ def test_core_chain_verifies_intermediate_selection_and_transitive_dependencies(
 
     intermediate = ("middle", "middle-index", "middle-pack")
     settings = "updated-settings"
+
     def verified(source, index, pack, *, preview, settings):
         assert (source, index, pack) == intermediate and preview
         assert settings == "updated-settings"
@@ -335,7 +336,8 @@ def test_core_chain_verifies_intermediate_selection_and_transitive_dependencies(
             return {"choices": {}}, {"parent"}, set()
         assert (source, target, plan, approval) == ("middle", "final", *second)
         choices = {} if problem == "missing-choice" else {"1.3": "child"}
-        return {"choices": choices}, {"child"}, set() if problem == "unused" else {"parent"}
+        dependencies = {"unselected-child" if problem == "unused" else "child": {"parent"}}
+        return {"choices": choices}, {"child", "unselected-child"}, dependencies
 
     monkeypatch.setattr(linked_core, "prove", prove)
     arguments = (options, ("prior", *selection("prior")), ("final", *selection("final")), settings, links, verifier)
@@ -368,7 +370,7 @@ def test_kpi_stage_keeps_approved_placement_count_in_sync(tmp_path, monkeypatch)
     reference = Graph()
     for predicate in (DS.informsProcess, DS.isMeasureOf):
         reference.add((predicate, DS.placementKind, choice))
-    selected = {"inputs": [{"module": "integration"}]}
+    selected = {"inputs": [{"module": "integration"}, {"module": "kpi"}]}
     monkeypatch.setattr(source_patch.build_picklists, "read_graph", lambda root, entry: reference)
     before = Graph().add((DS["measure/test"], DS.isMeasureOf, DS["process/example"]))
     after = (Graph() + before).add((DS["measure/test"], DS.informsProcess, DS["process/context"]))
@@ -376,6 +378,8 @@ def test_kpi_stage_keeps_approved_placement_count_in_sync(tmp_path, monkeypatch)
     (tmp_path / answer).write_bytes(expected)
     patch = source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)
     assert patch == {answer: (expected, expected.replace(f"{choice},0".encode(), f"{choice},1".encode()))}
+    with pytest.raises(ValueError, match="Missing packages: integration"):
+        source_patch.placement_answer(tmp_path, tmp_path, {"inputs": [{"module": "kpi"}]}, before, after)
     (tmp_path / answer).write_bytes(expected.replace(b",0", b",8"))
     with pytest.raises(ValueError, match="placement count answer is stale"):
         source_patch.placement_answer(tmp_path, tmp_path, selected, before, after)

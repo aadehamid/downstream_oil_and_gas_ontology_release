@@ -202,22 +202,25 @@ def placement_answer(checkout, root, selected, before, after):
     """Update the placement count only when an approved KPI patch changes its result."""
     from ds_business_process.validation.dsbp_checks import answer_rows, question_graph, read_answer
 
-    placement = (build_picklists.DS.isMeasureOf, build_picklists.DS.informsProcess)
+    regression = PROJECT / "regression"
+    path = regression / "answers/q38b-placement-kinds.csv"
+    names, rows = read_answer(checkout / path)
+    placement = {URIRef(row[0]) for row in rows}
     if all(set(before.subject_objects(predicate)) == set(after.subject_objects(predicate)) for predicate in placement):
         return {}
-    regression = PROJECT / "regression"
     case = json.loads((checkout / regression / "cases.json").read_bytes())["reference-placement"]
     if case.get("named_modules") or case.get("fixtures") or "kpi" not in case["modules"]:
         raise ValueError("The placement count requires its registered reference graph scope.")
     modules = {entry["module"]: entry for entry in selected["inputs"]}
+    if missing := sorted(set(case["modules"]) - modules.keys()):
+        raise ValueError("The KPI placement count requires the complete reference selection. Missing packages: "
+                         + ", ".join(missing) + ".")
     reference = Graph()
     for module in case["modules"]:
         if module != "kpi":
             reference += build_picklists.read_graph(root, modules[module])
-    path = regression / "answers/q38b-placement-kinds.csv"
     query = checkout / regression / "queries/q38b-placement-kinds.rq"
     text = query.read_text(encoding="utf-8")
-    names, rows = read_answer(checkout / path)
     baseline_names, baseline = answer_rows(question_graph(reference + before, query), text)
     if baseline_names != names or Counter(baseline) != Counter(rows):
         raise ValueError("The committed KPI placement count answer is stale.")

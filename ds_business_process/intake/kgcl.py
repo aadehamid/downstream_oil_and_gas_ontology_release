@@ -1,4 +1,4 @@
-"""Read and write the eight Knowledge Graph Change Language statements used by the intake workflow."""
+"""Read and write the eight Knowledge Graph Change Language statements from the predecessor workflow."""
 
 import re
 import sys

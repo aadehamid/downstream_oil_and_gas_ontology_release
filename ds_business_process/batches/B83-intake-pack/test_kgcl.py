@@ -25,6 +25,14 @@ def test_supported_statements_round_trip():
     assert kgcl.write_lines(changes) == "\n".join(STATEMENTS) + "\n"
 
 
+def test_supported_statements_match_the_official_kgcl_renderer():
+    parser = pytest.importorskip("kgcl_schema.grammar.parser")
+    renderer = pytest.importorskip("kgcl_schema.grammar.render_operations")
+    for line in STATEMENTS:
+        written = kgcl.write_line(kgcl.read_line(line))
+        assert renderer.render(parser.parse_statement(written)) == line
+
+
 @pytest.mark.parametrize("value", ["", " padded", "padded ", "existing curly apostrophe ’", "new\nline", "a\\b"])
 def test_unrepresentable_text_is_refused(value):
     with pytest.raises(ValueError):

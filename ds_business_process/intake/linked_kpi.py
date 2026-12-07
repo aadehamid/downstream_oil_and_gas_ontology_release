@@ -172,9 +172,12 @@ def core_chain(options, original, current, settings, links, verifier):
         raise ValueError("The Core approvals must account for each linked Core choice exactly once.")
     needed = set()
     for proof, introduced, dependencies in reversed(steps):
-        if not proof["choices"] and not introduced & needed:
+        used = set(proof["choices"].values()) | (introduced & needed)
+        if not used:
             raise ValueError("A Core approval in the chain provides no linked choice or prerequisite.")
-        needed.update(dependencies - introduced)
+        needed.difference_update(introduced)
+        for choice in used:
+            needed.update(dependencies.get(choice, set()) - introduced)
     return [proof for proof, _, _ in steps]
 
 
