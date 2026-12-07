@@ -40,7 +40,14 @@ def verify_frozen_files(earlier, published, manifest, readme, pins, commit):
 
 def verify_file_ledger(migration):
     rows = BUILD["collect"](sorted(migration.glob("*-files.csv")))
-    assert all(row["path"] != WORKING for row in rows), "The generated predecessor's disposition is on hold."
+    generated = [row for row in rows if row["path"] == WORKING]
+    assert len(generated) == 1, "Expected one generated artifact disposition."
+    earlier, = generated
+    assert (earlier["disposition"], earlier["kind"], earlier["target_path"]) == (
+        "superseded", "excluded", PUBLISHED_TARGET,
+    ), "Expected a proposed supersession with an indexed successor."
+    assert "DSBP-DEC-0272" in earlier["basis"]
+    assert BUILD["package_alias"](earlier) == PUBLISHED_TARGET
     published = [row for row in rows if row["path"] == PUBLISHED]
     assert len(published) == 1, "Expected one published artifact disposition."
     row, = published
@@ -48,7 +55,7 @@ def verify_file_ledger(migration):
         "migrate-generalized", "rebuilt", PUBLISHED_TARGET,
     ), "Expected the separate rebuilt package target."
     assert BUILD["package_alias"](row) == PUBLISHED_TARGET
-    return row
+    return earlier, row
 
 
 @pytest.fixture(scope="module")
@@ -107,47 +114,55 @@ def test_frozen_generated_graph_is_contained_in_the_publication(evidence):
 
 
 def test_frozen_artifact_dispositions(tmp_path):
-    published = verify_file_ledger(PROJECT / "migration")
+    generated, published = verify_file_ledger(PROJECT / "migration")
     relative = "releases/market-data/1.0.0/market-data.ttl"
     artifact = tmp_path / relative
     artifact.parent.mkdir(parents=True)
     artifact.write_bytes((BUILD["REPO"] / TARGET).read_bytes())
     resolved, missing, findings = BUILD["audit"](
-        [published], {WORKING, PUBLISHED}, BUILD["REPO"], tmp_path, {PUBLISHED_TARGET: relative},
+        [generated, published], {WORKING, PUBLISHED}, BUILD["REPO"], tmp_path, {PUBLISHED_TARGET: relative},
         text_scan=BUILD["migrated_text_scan"](),
     )
-    assert missing == [WORKING]
+    assert not missing
     assert not findings
-    assert resolved[0]["target_path"] == relative
-    assert all(resolved[0][column] == 0 for column in BUILD["COLUMNS"][-4:])
-    assert BUILD["audit"]([published], {PUBLISHED}, BUILD["REPO"], tmp_path, {})[2]
+    assert [row["target_path"] for row in resolved] == [relative, relative]
+    assert all(resolved[0][column] == "" for column in BUILD["COLUMNS"][-4:])
+    assert all(resolved[1][column] == 0 for column in BUILD["COLUMNS"][-4:])
+    assert BUILD["excluded_rows"](resolved) == [resolved[0]]
+    assert len(BUILD["audit"]([generated, published], {WORKING, PUBLISHED}, BUILD["REPO"], tmp_path, {})[2]) == 2
 
 
 @pytest.mark.parametrize(("status", "kind", "target"), [
     ("migrate-generalized", "generalized", TARGET),
     ("migrate-as-is", "as-is", "archive/market-data.ttl"),
     ("exclude", "excluded", ""),
-    ("superseded", "excluded", PUBLISHED_TARGET),
+    ("superseded", "excluded", "releases/kpi/kpi.ttl"),
 ])
-def test_rejects_any_disposition_in_another_shard(tmp_path, status, kind, target):
-    published = verify_file_ledger(PROJECT / "migration")
-    BUILD["write_map"](tmp_path / "market-data-files.csv", [published])
-    BUILD["write_map"](tmp_path / "second-files.csv", [
-        dict(published, path=WORKING, disposition=status, kind=kind, target_path=target),
-    ])
-    with pytest.raises(AssertionError, match="disposition is on hold"):
+def test_rejects_wrong_generated_file_disposition(tmp_path, status, kind, target):
+    generated, published = verify_file_ledger(PROJECT / "migration")
+    changed = dict(generated, disposition=status, kind=kind, target_path=target)
+    BUILD["write_map"](tmp_path / "market-data-files.csv", [changed, published])
+    with pytest.raises(AssertionError, match="supersession with an indexed successor"):
+        verify_file_ledger(tmp_path)
+
+
+def test_rejects_duplicate_generated_file_disposition(tmp_path):
+    generated, published = verify_file_ledger(PROJECT / "migration")
+    BUILD["write_map"](tmp_path / "market-data-files.csv", [generated, published])
+    BUILD["write_map"](tmp_path / "second-files.csv", [generated])
+    with pytest.raises(AssertionError, match="one generated artifact disposition"):
         verify_file_ledger(tmp_path)
 
 
 @pytest.mark.parametrize("corruption", ["missing", "duplicate", "working target", "wrong kind"])
 def test_rejects_loss_of_the_published_mapping(tmp_path, corruption):
-    published = verify_file_ledger(PROJECT / "migration")
-    BUILD["write_map"](tmp_path / "market-data-files.csv", [] if corruption == "missing" else [published])
+    generated, published = verify_file_ledger(PROJECT / "migration")
+    BUILD["write_map"](tmp_path / "market-data-files.csv", [generated] if corruption == "missing" else [generated, published])
     if corruption == "duplicate":
         BUILD["write_map"](tmp_path / "duplicate-files.csv", [published])
     if corruption in {"working target", "wrong kind"}:
         changes = {"target_path": TARGET} if corruption == "working target" else {"kind": "generalized"}
-        BUILD["write_map"](tmp_path / "market-data-files.csv", [dict(published, **changes)])
+        BUILD["write_map"](tmp_path / "market-data-files.csv", [generated, dict(published, **changes)])
     with pytest.raises(AssertionError, match="published artifact disposition|separate rebuilt package target"):
         verify_file_ledger(tmp_path)
 
