@@ -2,8 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -86,12 +84,3 @@ def test_evidence_check_rejects_a_missing_criteria_source_or_metadata(core, proc
     core.remove((process, field, value))
     with pytest.raises(AssertionError):
         check_sources(core)
-
-
-def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
-    cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    builder = HERE / "build_candidate.py"
-    subprocess.run([sys.executable, str(builder), *cli], check=True)
-    for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name

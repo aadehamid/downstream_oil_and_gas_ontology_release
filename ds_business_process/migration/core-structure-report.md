@@ -71,7 +71,7 @@ The exports use the IRI to connect a process across modules.
 
 | Working Core measure | Count |
 | --- | ---: |
-| Triples | 17120 |
+| Triples | 17165 |
 | Process concepts | 605 |
 | Active processes | 605 |
 | Deprecated process concepts | 0 |

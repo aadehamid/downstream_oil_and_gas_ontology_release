@@ -7177,6 +7177,7 @@ Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/laun
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000501> ;
     skos:changeNote "B97 documents product and service development under DSBP-DEC-0222."@en,
         "B99 clarifies the service trial scope approved in DSBP-DEC-0222."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
@@ -7188,7 +7189,7 @@ Out of scope: Development execution (DSBP-P-000503) | investment/regulatory/laun
     skos:prefLabel "Conduct Product and Service Development"@en ;
     skos:scopeNote """Covers per-product and per-service development execution: developing specifications and formulations (fuels, additives, lubricants, blend components, packaged products) or service designs (commercial programs, convenience/retail, digital, loyalty, channel/customer services); planning and executing testing and validation, including testing and evidence generation that may be required for an applicable fuel/additive registration or other regulatory pathway, coordinated with the accountable Regulatory, Quality, Product Stewardship, and Legal functions; assembling pre-launch readiness evidence for the gates; and documenting the developed product or service under specification control. Where a service design changes how a service functions or is delivered (such as authentication, payment authorization, digital sampling, customer portals, or checkout workflows), testing and validation may optionally include building prototypes and running limited internal or customer pilot trials where the method suits the change, using trial feedback to adjust the design before gate readiness. Prototyping and pilot trials are optional, not a required development method for every service change, and this process sets no organizational ownership or reporting-line rule. Any customer-facing or site-based trial requires the applicable safety, privacy, security, contractual, consent, and operating-owner controls determined by the accountable functions (with customer field-trial collaboration coordinated through DSBP-P-000519). Where the Q3 gate applies, the regulated party's registration under 40 CFR Part 79 precedes introduction into US commerce; applicability and readiness are the accountable functions' determinations. Distinguish service development from offer design and routine service operation: changing how a service works or is delivered and testing that design belong here; packaging, targeting, positioning, pricing coordination, commercial offer assembly, and offer validation of existing products and services belong to Offer Design & Development (DSBP-P-000455) and Customer Offer Definition (DSBP-P-000456, including DSBP-P-000458 and DSBP-P-000459; offered commercial payment menus sit at DSBP-P-000608); and routine operation of existing services and individual customer transactions belongs to Customer Service & Support (DSBP-P-000659, including DSBP-P-000662 and DSBP-P-000667/DSBP-P-000670), Loyalty and Cards Management (Marketing) (DSBP-P-000574), Manage Customer Portal (DSBP-P-000610), and Retail (DSBP-P-000714). Excludes gate coordination and outcomes (DSBP-P-000502); controlled change to existing or released products and services (DSBP-P-000504); registration submission and regulatory clearance (Regulatory, Legal, Product Stewardship); quality operations (batch 18 processes); launch planning and execution (DSBP-P-000522, DSBP-P-000549); offer assembly and validation (DSBP-P-000456); and routine service operation and delivery (DSBP-P-000659, DSBP-P-000574, DSBP-P-000610, DSBP-P-000714).
 In scope: Develop specifications, formulations, and service designs | plan and execute testing and evidence generation coordinated with the accountable functions, including optional prototypes or pilot trials for service designs that change functionality or delivery | assemble pre-launch readiness evidence | document under specification control
-Out of scope: Gate coordination (DSBP-P-000502) | controlled change to existing or released offerings (DSBP-P-000504) | registration submission/regulatory clearance (Regulatory, Legal, Product Stewardship) | quality operations (batch 18) | launch (DSBP-P-000522, DSBP-P-000549) | offer assembly and validation (DSBP-P-000455, DSBP-P-000456) | routine service operation and delivery (DSBP-P-000659, DSBP-P-000574, DSBP-P-000610, DSBP-P-000714)"""@en ;
+Out of scope: Gate coordination (DSBP-P-000502) | controlled change to existing or released offerings (DSBP-P-000504) | registration submission/regulatory clearance (Regulatory, Legal, Product Stewardship) | quality operations (batch 18) | launch (DSBP-P-000522, DSBP-P-000549) | offer assembly and validation (DSBP-P-000455, DSBP-P-000456) | routine service operation and delivery (DSBP-P-000659, DSBP-P-000574, DSBP-P-000610, DSBP-P-000714) Coordinate new lubricant formulation trials with Lubricants & Specialties. Manufacture Finished Lubricants uses established formulations."""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11661,12 +11662,13 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000821> a skos:Concept ;
     dcterms:source <https://www.api.org/products-and-services/engine-oil> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> ;
-    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en ;
     skos:definition "Obtain and keep the licence to display an industry program's quality marks on the company's engine oils, such as the API Engine Oil Quality Marks, by meeting the program's requirements and answering its testing of oils bought in the market."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000821" ;
     skos:prefLabel "License Engine Oils to Industry Marks"@en ;
-    skos:scopeNote "Covers the marketer's side of a voluntary licensing and certification program: meeting its performance requirements and its rules for using the marks, and correcting what the program's testing of oils bought in the market finds. The program runs the licensing, the market sampling and the enforcement; vehicle and engine manufacturers, technical societies and trade associations set the performance requirements and test methods."@en ;
+    skos:scopeNote "Covers the marketer's side of a voluntary licensing and certification program: meeting its performance requirements and its rules for using the marks, and correcting what the program's testing of oils bought in the market finds. The program runs the licensing, the market sampling and the enforcement; vehicle and engine manufacturers, technical societies and trade associations set the performance requirements and test methods. This activity sits within Market and Distribute Lubricants and Specialties."@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000822> a skos:Concept ;
@@ -11836,12 +11838,13 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
     skos:changeNote "Added by batch B90 under DSBP-DEC-0213."@en,
-        "Clarified under DSBP-DEC-0216."@en ;
+        "Clarified under DSBP-DEC-0216."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en ;
     skos:definition "Release finished products, blendstocks and other intermediates from a refinery or other production site for physical shipment to a customer or another site, including a plant or storage facility operated by the same company."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000890" ;
     skos:prefLabel "Dispatch Products from Production Sites"@en ;
-    skos:scopeNote "Covers actual departure from the production site by any transport mode. For a loaded vehicle or vessel, use departure. For direct transfer, use the verified crossing of the outbound shipping interface. Loading, load administration, transport scheduling, commercial coordination, onward carriage, receipt, terminal operations and statutory reporting are separate. An order, shipping document or settlement entry alone does not establish departure. An onsite transfer that stays within the production site is outside physical dispatch, even when a survey counts it as a refinery shipment. ASCM Ship Product for customers and internal business units helps distinguish dispatch from loading and proof of delivery. Those references cover broader fulfillment and are comparative."@en ;
+    skos:scopeNote "Covers actual departure from the production site by any transport mode. For a loaded vehicle or vessel, use departure. For direct transfer, use the verified crossing of the outbound shipping interface. Loading, load administration, transport scheduling, commercial coordination, onward carriage, receipt, terminal operations and statutory reporting are separate. An order, shipping document or settlement entry alone does not establish departure. An onsite transfer that stays within the production site is outside physical dispatch, even when a survey counts it as a refinery shipment. ASCM Ship Product for customers and internal business units helps distinguish dispatch from loading and proof of delivery. Those references cover broader fulfillment and are comparative. Manufacture Finished Lubricants hands off released product. Market and Distribute Lubricants and Specialties coordinates commercial distribution. This dispatch process records verified departure from a production site."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000891> a skos:Concept ;
@@ -12987,16 +12990,22 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000820> a skos:Concept ;
     dcterms:source <https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/>,
+        <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf>,
+        <https://reladyne.com/products-solutions/by-brand/>,
+        <https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/>,
         <https://www.api.org/products-and-services/engine-oil>,
+        <https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html>,
+        <https://www.brenntag.com/en-us/industries/lubricants/>,
         <https://www.chevron.com/worldwide/netherlands>,
         <https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
-    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en ;
-    skos:definition "Sell lubricants and specialty products to customers, directly or through distributors, and keep the engine oil licences that the products' labels claim."@en ;
+    skos:changeNote "Added by batch B43 under DSBP-DEC-0118."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en ;
+    skos:definition "Sell finished lubricants and related specialties directly to customers or through distributors, and coordinate their commercial distribution."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000820" ;
     skos:prefLabel "Market and Distribute Lubricants and Specialties"@en ;
-    skos:scopeNote "Includes selling directly to customers and through distributors, and engine oil licensing to industry marks. Making base oils and blending and packaging finished products are not part of this process. Fuels marketing belongs to Commercial & Marketing."@en ;
+    skos:scopeNote "Cover finished lubricants made internally or sourced and related specialties offered by the business. Include engine oil licensing to industry marks where applicable. Apply the organization's assigned commercial purchasing and contracting responsibilities for finished inventory bought for resale. Use Dispatch Products from Production Sites for verified departure when product leaves a production site. Commercial & Marketing covers fuels marketing. Manufacturing, packaging, physical movement and handling belong to their assigned processes."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000863> a skos:Concept ;
@@ -14529,11 +14538,29 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2024 inventory sale"@en ;
+    dcterms:publisher "Parman Energy"@en ;
+    dcterms:title "2024 Fire Sale!"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 sustainability report"@en ;
     dcterms:publisher "Petrobras"@en ;
     dcterms:title "Petrobras Sustainability Report 2025"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://reladyne.com/products-solutions/by-brand/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Undated publisher page"@en ;
+    dcterms:publisher "RelaDyne"@en ;
+    dcterms:title "By Brand - RelaDyne Offers a Variety of Top Trusted Lubricant Brands"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Undated publisher page"@en ;
+    dcterms:publisher "RelaDyne"@en ;
+    dcterms:title "Chevron Brands We Proudly Offer : Delo, Havoline & Techron - RelaDyne"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "June 2019 issue"@en ;
@@ -14846,13 +14873,14 @@ Out of scope: Limit and risk-code decisions (DSBP-P-000620) | exposure policy de
         <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
         <https://www.valero.com/about/valero-suppliers> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
     skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
     skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000686" ;
     skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
-    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. It does not buy or sell crude oil, feedstocks or refined products, which belongs to Supply & Trading."@en ;
+    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. The internal-use scope covers goods and services consumed by the organization. Include supplier contracts and purchases for resale of finished lubricants and specialties here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
     dsbp:taxonomyLevel 1 .
@@ -15198,6 +15226,19 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:title "Engine Oil Licensing & Certification System (EOLCS)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher announcement dated 17 June 2025"@en ;
+    dcterms:issued "2025-06-17"^^xsd:date ;
+    dcterms:publisher "Brenntag"@en ;
+    dcterms:title "Brenntag Specialties und ExxonMobil verlängern Vertriebsvereinbarung für Weißöle in EMEA | Brenntag"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.brenntag.com/en-us/industries/lubricants/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Undated publisher page"@en ;
+    dcterms:publisher "Brenntag"@en ;
+    dcterms:title "Additives for fuels and lubricants | Brenntag"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://www.ccro.org/model-risk-in-energy> a dcterms:BibliographicResource ;
     dcterms:hasVersion "first edition"@en ;
@@ -15671,12 +15712,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Buy the crude oil and other feedstocks the refineries process, adjust how much of each product the refineries produce to meet market demand and maximize profitability, and sell and market the refined products, so that the refineries are supplied and their products reach customers."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000001" ;
     skos:prefLabel "Commercial & Marketing"@en ;
-    skos:scopeNote "Moving, storing and handling crude oil, feedstocks and products belongs to Midstream & Logistics, and operating the refineries belongs to Refining. Planning and scheduling what a refinery's units run belongs to Refinery Production Planning and Scheduling, under Refining; this area sets how much of each product the refineries are to make. Lubricants & Specialties and Petrochemicals make and sell their own products. Within this area, Retail, under Marketing, sells fuel and goods at the company's own fuel stations and convenience stores."@en ;
+    skos:scopeNote "Moving, storing and handling crude oil, feedstocks and products belongs to Midstream & Logistics, and operating the refineries belongs to Refining. Planning and scheduling what a refinery's units run belongs to Refinery Production Planning and Scheduling, under Refining; this area sets how much of each product the refineries are to make. Lubricants & Specialties and Petrochemicals manage their product-specific marketing and distribution. Within this area, Retail, under Marketing, sells fuel and goods at the company's own fuel stations and convenience stores."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:taxonomyLevel 1 .
 
@@ -16321,7 +16363,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
     dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
+        <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf>,
+        <https://reladyne.com/products-solutions/by-brand/>,
+        <https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/>,
         <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf>,
+        <https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html>,
+        <https://www.brenntag.com/en-us/industries/lubricants/>,
         <https://www.eia.gov/tools/glossary/index.php?id=L>,
         <https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
@@ -16332,12 +16379,13 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
         <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
     skos:changeNote "DSBP-DEC-0268 clarifies the scope."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute lubricants and specialties made internally or sourced."@en ;
+    skos:definition "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute finished lubricants made internally or sourced, and related specialties."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000712" ;
     skos:prefLabel "Lubricants & Specialties"@en ;
-    skos:scopeNote "Includes making base oils and making finished lubricants with internally produced or purchased base oils. Package products where applicable, and supply them in containers or in bulk. Includes related specialties such as waxes, white oils and solvents. Use Refining for fuels and shared refinery operations. Use Conduct Product and Service Development for new formulation trials, License Engine Oils to Industry Marks for engine oil licensing, and Dispatch Products from Production Sites for verified departure."@en ;
+    skos:scopeNote "Make base oils and make finished lubricants with internally produced or purchased base oils. Package where applicable and supply in containers or in bulk. Related specialties include waxes, white oils and solvents. Sourced specialties may include white oils under distribution agreements. Refining covers fuels and shared refinery operations. Conduct Product and Service Development covers new formulation trials. License Engine Oils to Industry Marks is part of the lubricants commercial branch. Dispatch Products from Production Sites covers verified departure from a production site. A company without this business leaves the branch empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
@@ -17282,13 +17330,14 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
         <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
         <https://www.eia.gov/tools/glossary/index.php?id=R> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
     skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000684" ;
     skos:prefLabel "Refining"@en ;
-    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds."@en,
+    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds. Refining covers fuels and shared refinery operations."@en,
         "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
@@ -18567,13 +18616,14 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
         "Revised by batch B9 under DSBP-DEC-0079."@en ;
     skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000229" ;
     skos:prefLabel "Supply & Trading"@en ;
-    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services)."@en ;
+    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services). Supplier contracts and purchases for resale of finished lubricants and specialties belong here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
     dsbp:priorPreferredLabel "Supply And Trading"@en ;
     dsbp:taxonomyLevel 2 .
 

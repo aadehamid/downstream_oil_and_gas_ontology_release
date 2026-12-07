@@ -131,5 +131,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q85. Which publisher or regulator defines each credit price, and what product and timing distinguish the Enterprise NGL quotations? (DSBP-DEC-0251)
 - Q86. Which processes within Petrochemicals make base chemicals and derivatives, and what does each include? (DSBP-DEC-0258)
 - Q87. What does Business Process Excellence cover, and which processes govern design and coordinate improvement? (DSBP-DEC-0263 and DSBP-DEC-0264)
-- Q88. Which processes manufacture base oils and finished lubricants, and where does marketing and distribution sit? (DSBP-DEC-0265)
+- Q88. What does Lubricants & Specialties cover, and where do its manufacturing, licensing, distribution and purchasing responsibilities hand off? (DSBP-DEC-0265 and DSBP-DEC-0271)
 - Q89. Which Enterprise Risk Management processes set criteria, assess enterprise exposure and coordinate site risks? (DSBP-DEC-0267)

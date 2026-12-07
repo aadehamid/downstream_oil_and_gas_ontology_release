@@ -3801,14 +3801,14 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000712",
         "level": 1,
         "name": "Lubricants & Specialties",
-        "description": "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute lubricants and specialties made internally or sourced.",
+        "description": "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute finished lubricants made internally or sourced, and related specialties.",
         "children": [
           {
             "id": "DSBP-P-000820",
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000820",
             "level": 2,
             "name": "Market and Distribute Lubricants and Specialties",
-            "description": "Sell lubricants and specialty products to customers, directly or through distributors, and keep the engine oil licences that the products' labels claim.",
+            "description": "Sell finished lubricants and related specialties directly to customers or through distributors, and coordinate their commercial distribution.",
             "children": [
               {
                 "id": "DSBP-P-000821",

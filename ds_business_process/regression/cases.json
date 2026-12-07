@@ -444,7 +444,7 @@
   "lubricants-manufacturing": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q88-lubricants-manufacturing"]
+    "queries": ["q88-lubricants-manufacturing", "q88b-lubricants-handoffs"]
   },
   "enterprise-risk-governance": {
     "modules": ["core"],
