@@ -1,0 +1,22 @@
+# Core vocabulary and release builder
+
+The 1.2 Core vocabulary file introduced 65 terms. All 65 have successors in
+the [Core term map](../../migration/core-term-map.csv) and the selected Core
+package. The test compares their types, labels, definitions, domains, ranges,
+notation and scheme memberships with the frozen 2.4.0 graph. The earlier
+provisional definition of `responsibleDomain` was already superseded in
+the protected release. The new package keeps that property's deprecation
+and the `businessDomain` property. Original citations remain at their
+protected 1.2 paths. The working Core uses updated historical citation
+wording where needed.
+
+| Earlier template step | Current procedure |
+| --- | --- |
+| Pin two process maps and the earlier Core package | Verify the signed [Core change plan](../../intake/README.md#prepare-a-core-process-map-change-for-review) against the package index. The plan binds the selected graph and source commit. |
+| Build approved process and business-area additions | Stage the verified plan as a source patch and rebuild Core locally. Check the new graph and the competency answers. The added RDF statements can also be recovered from the built graph pair. |
+| Select the version and dated release record | Use the [indexed version procedure](../B72-release-package-inputs/README.md#rehearse-a-version-change) and the project's approved change record. Keep the previous verified index and compare it with the new selection. |
+| Package and verify | Assemble the release into a new directory. Build Turtle, JSON-LD, shapes, catalog, changelog and manifest. Generate [counts and facts](../B72-release-package-inputs/core_reports.py) from the selected graph, then verify the package hashes and replay the competency questions. |
+
+Record the package review and approval with the release evidence. The
+release owner approves the candidate. The protected 1.2 template and
+its inputs remain available for historical reconstruction.

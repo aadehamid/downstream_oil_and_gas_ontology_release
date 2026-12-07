@@ -396,6 +396,8 @@ def package_alias(row):
     aliases = set()
     if source == (*prefix, "catalog.ttl"):
         expected = "releases/catalog.ttl"
+    if source == ("business_architecture", "ontology", "release", "core-vocabulary.ttl"):
+        expected = "releases/core/core.ttl"
     if len(source) == 6 and source[:3] == prefix:
         _, _, _, module, _, name = source
         packaged = {"CHANGELOG.md", "catalog.ttl", "manifest.json", "shapes.ttl",

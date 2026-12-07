@@ -15,8 +15,8 @@ import sys
 from zipfile import ZipFile
 
 import pytest
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 
@@ -1713,3 +1713,42 @@ def test_projection_skill_run_migration_traces_guides_and_test():
     assert {row["path"]: row["target_path"] for row in rows} == expected
     _, missing, findings = builder.audit(rows, set(expected), builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+def test_core_vocabulary_alias_selects_the_core_package_graph():
+    predecessor = "business_architecture/ontology/release/core-vocabulary.ttl"
+    assert builder.package_alias(row(predecessor, "releases/core/core.ttl")) == "releases/core/core.ttl"
+    with pytest.raises(ValueError, match="Package artifact target does not match"):
+        builder.package_alias(row(predecessor, "releases/kpi/kpi.ttl"))
+
+
+def test_core_vocabulary_is_retained_from_the_protected_release():
+    def frozen(path):
+        return Graph().parse(data=builder.committed_blob(builder.REPO, builder.BASELINE, path), format="turtle")
+
+    base = "business_architecture/ontology"
+    vocabulary = frozen(f"{base}/release/core-vocabulary.ttl")
+    released = frozen(f"{base}/releases/core/2.4.0/core.ttl")
+    vocabulary_terms = set(vocabulary.subjects())
+    assert len(vocabulary_terms) == 65
+    with (builder.PROJECT / "migration/core-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        rows = [entry for entry in csv.DictReader(stream) if URIRef(entry["baseline_iri"]) in vocabulary_terms]
+    assert len(rows) == len(vocabulary_terms)
+    assert {URIRef(entry["baseline_iri"]) for entry in rows} == vocabulary_terms
+    assert {entry["status"] for entry in rows} == {"retained"}
+    successors = {URIRef(entry["baseline_iri"]): URIRef(entry["new_iri"]) for entry in rows}
+    assert len(set(successors.values())) == len(vocabulary_terms)
+
+    core = Graph().parse(builder.PROJECT / "ontology/core/core.ttl")
+    for term in vocabulary_terms:
+        assert set(released.objects(term, RDF.type))
+        for predicate, value in released.predicate_objects(term):
+            if predicate != DCTERMS.bibliographicCitation:
+                assert (successors[term], successors.get(predicate, predicate), successors.get(value, value)) in core
+
+    legacy_property = URIRef("https://w3id.org/mpc/ontology/modules/core/responsibleDomain")
+    assert set(vocabulary.objects(legacy_property, SKOS.definition)) != set(
+        released.objects(legacy_property, SKOS.definition)
+    )
+    assert (legacy_property, OWL.deprecated, Literal(True)) in released
+    assert (successors[legacy_property], OWL.deprecated, Literal(True)) in core
