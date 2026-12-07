@@ -933,6 +933,7 @@ dsbp:Series a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential>,
         <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis>,
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential>,
         <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential>,
         <https://w3id.org/ds-bp/ontology/price/cbot-sbo>,
@@ -1496,6 +1497,13 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dcterms:hasVersion "November 2026"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Crude%20(2026-11-02).pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Crude"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Number 26-216"@en ;
+    dcterms:issued "2026-11-02"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/commodity/crude-oil> a skos:Concept ;
     skos:prefLabel "Crude oil"@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
@@ -1505,12 +1513,21 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     skos:topConceptOf dsbp:QuotedCommodities .
 
 <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> a skos:Concept, dsbp:MarketPrice ;
-    skos:prefLabel "Argus WTI Formula Basis"@en ;
-    skos:definition "An Argus pricing reference that uses the NYMEX WTI settlement up to and including futures expiry. On each of the three business days before pipeline scheduling that follow expiry, it uses the published mean of the first-month WTI Cushing spot assessment."@en ;
+    skos:prefLabel "Argus WTI Formula Basis Month One"@en ;
+    skos:definition "The prompt-month Argus WTI Formula Basis price uses the NYMEX WTI settlement up to and including futures expiry. On each of the three business days before pipeline scheduling that follow expiry, it uses the published mean of the first-month WTI Cushing spot assessment."@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "argus-wti-formula-basis" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Argus WTI Formula Basis Month Two"@en ;
+    skos:definition "The Argus WTI Formula Basis outright price for the second forward delivery month."@en ;
+    skos:scopeNote "Use as the WTI reference for US pipeline differentials published for that delivery month."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Crude%20(2026-11-02).pdf> ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-wti-formula-basis-month-two" .
 
 <https://w3id.org/ds-bp/ontology/price/argus-cma-nymex> a skos:Concept, dsbp:MarketPrice ;
     skos:prefLabel "Argus CMA Nymex"@en ;
@@ -1580,7 +1597,7 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
 <https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential> a skos:Concept, dsbp:CrudeDifferential ;
     skos:prefLabel "Argus LLS month 1 differential"@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
-    skos:definition "Argus's differential for Month One Light Louisiana Sweet crude at St. James against WTI Formula Basis."@en ;
+    skos:definition "Argus's differential for Month One Light Louisiana Sweet crude at the eligible Argus St. James terminals against the WTI Formula Basis for the same delivery month."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "argus-lls-month-one-differential" .
@@ -1592,14 +1609,14 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
     dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One." ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One. Low and high assessments use a 1,000 barrels per day minimum deal size. The volume-weighted average uses a 3,000 barrels per day aggregate minimum." ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
 
 <https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential> a skos:Concept, dsbp:CrudeDifferential ;
     skos:prefLabel "Argus LLS month 2 differential"@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
-    skos:definition "Argus's differential for Month Two Light Louisiana Sweet crude at St. James against WTI Formula Basis."@en ;
+    skos:definition "Argus's differential for Month Two Light Louisiana Sweet crude at the eligible Argus St. James terminals against the WTI Formula Basis for the same delivery month."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "argus-lls-month-two-differential" .
@@ -1611,14 +1628,14 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
     dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two." ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two. Low and high assessments use a 500 barrels per day minimum deal size. The volume-weighted average uses a 1,000 barrels per day aggregate minimum." ;
     dsbp:quotationCurrency "USD" ;
-    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> .
 
 <https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential> a skos:Concept, dsbp:CrudeDifferential ;
     skos:prefLabel "Argus Mars month 1 differential"@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
-    skos:definition "Argus's differential for Month One Mars crude at Clovelly against WTI Formula Basis."@en ;
+    skos:definition "Argus's differential for Month One Mars crude at Clovelly against the WTI Formula Basis for the same delivery month."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "argus-mars-month-one-differential" .
@@ -1630,14 +1647,14 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Mars medium sour crude blend" ;
     dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-clovelly> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One." ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One. Low and high assessments use a 1,000 barrels per day minimum deal size. The volume-weighted average uses a 3,000 barrels per day aggregate minimum." ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
 
 <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential> a skos:Concept, dsbp:CrudeDifferential ;
     skos:prefLabel "Argus Mars month 2 differential"@en ;
     dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
-    skos:definition "Argus's differential for Month Two Mars crude at Clovelly against WTI Formula Basis."@en ;
+    skos:definition "Argus's differential for Month Two Mars crude at Clovelly against the WTI Formula Basis for the same delivery month."@en ;
     skos:inScheme dsbp:Series ;
     skos:topConceptOf dsbp:Series ;
     skos:notation "argus-mars-month-two-differential" .
@@ -1649,9 +1666,9 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Mars medium sour crude blend" ;
     dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-clovelly> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two." ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two. Low and high assessments use a 500 barrels per day minimum deal size. The volume-weighted average uses a 1,000 barrels per day aggregate minimum." ;
     dsbp:quotationCurrency "USD" ;
-    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> .
 
 <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> a dcterms:BibliographicResource ;
     dcterms:title "Argus Americas Biofuels Methodology and Specifications Guide"@en ;

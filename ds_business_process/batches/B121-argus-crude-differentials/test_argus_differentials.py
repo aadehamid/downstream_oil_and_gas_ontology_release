@@ -20,6 +20,7 @@ MARKER_ERROR = "A simple differential's distinct marker must cite its quotation 
 QUOTE_SOURCE_ERROR = "A quotation profile and its price definition must cite the same methodology source."
 FORMULA_BASIS = DS["price/argus-wti-formula-basis"]
 CMA_NYMEX = DS["price/argus-cma-nymex"]
+MONTH_TWO_FORMULA = DS["price/argus-wti-formula-basis-month-two"]
 
 
 def replay(graph):
@@ -39,7 +40,7 @@ def test_argus_quotation_profiles_and_markers_are_distinct():
         for name in ("bakken-patoka", "lls-month-one", "lls-month-two", "mars-month-one",
                      "mars-month-two", "wti-houston-meh", "wti-midland")
     ]
-    for price in (CMA_NYMEX, FORMULA_BASIS, *profiles):
+    for price in (CMA_NYMEX, FORMULA_BASIS, MONTH_TWO_FORMULA, *profiles):
         assert set(graph.objects(price, SKOS.inScheme)) == {DS.Series}
         for relation in (OWL.sameAs, SKOS.exactMatch, SKOS.closeMatch):
             assert (price, relation, None) not in graph
@@ -81,6 +82,8 @@ def test_replay_refuses_to_use_the_assessment_as_its_own_marker():
 @pytest.mark.parametrize(("profile", "wrong_marker", "expected_defect"), [
     (PATOKA_PROFILE, FORMULA_BASIS, "1 missing, 1 not expected"),
     (MIDLAND_PROFILE, CMA_NYMEX, "1 missing, 1 not expected"),
+    (DS["quotation-profile/argus-lls-month-two-nov-2026"], FORMULA_BASIS, "1 missing, 1 not expected"),
+    (DS["quotation-profile/argus-mars-month-two-nov-2026"], FORMULA_BASIS, "1 missing, 1 not expected"),
 ])
 def test_replay_rejects_reference_swaps_by_the_same_publisher(profile, wrong_marker, expected_defect):
     graph = Graph().parse(MARKET / "market-data.ttl")
