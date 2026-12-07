@@ -577,7 +577,8 @@ directory. If the checker changes, make a fresh report and have the
 reviewer record its new digest before verifying the proposal.
 
 The patch adds the approved model and shapes to the package source.
-It registers each approved question and its expected answers. It keeps
+It adds a projection prefix for the module namespace and registers each
+approved question and its expected answers. It keeps
 the passing example and the examples that break shapes in the regression
 fixtures. From the source checkout, the question runner verifies the
 registered question, answer and fixture digests. It checks the examples

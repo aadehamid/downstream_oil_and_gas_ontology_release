@@ -34,7 +34,7 @@ def registration_files(folder, proposal):
     model.add((module, DCTERMS.title, Literal(proposal["title"], lang="en")))
     model.add((module, DCTERMS.description, Literal(proposal["description"], lang="en")))
     files = {
-        f"{key}.ttl": with_newline("\n".join(sorted(model.serialize(format="nt").splitlines()))),
+        f"{key}.ttl": with_newline("\n".join(sorted(model.serialize(format="nt").strip("\n").split("\n")))),
         f"{key}-shapes.ttl": with_newline(contents["shapes.ttl"].decode("utf-8")),
     }
     examples = json.loads(contents["examples.json"], object_pairs_hook=approval.unique_fields)

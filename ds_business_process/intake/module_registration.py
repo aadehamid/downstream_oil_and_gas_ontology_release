@@ -22,6 +22,7 @@ PROJECT = source_patch.PROJECT
 REGISTRY = PROJECT / "batches/B72-release-package-inputs/build_index.py"
 REGRESSION = PROJECT / "regression"
 CITATIONS = "q44-sources"
+PROJECTION_PROFILE = PROJECT / "projection/reference-profile.json"
 
 
 def module_registry(raw):
@@ -116,6 +117,18 @@ def verify_dependency_versions(requires, selected_rows):
         raise ValueError("The proposal's source dependency versions differ from the selected packages.")
 
 
+def register_projection_namespace(raw, key):
+    """Give a drafted class and property namespace a stable projection prefix."""
+    profile = json.loads(raw)
+    prefixes = profile["prefixes"]
+    namespace = f"{DSBP}modules/{key}/"
+    prefix = "dsbp" + "".join(part.capitalize() for part in key.split("-"))
+    if prefix in prefixes or namespace in prefixes.values():
+        raise ValueError(f"The projection profile already contains {prefix} or {namespace}.")
+    prefixes[prefix] = namespace
+    return (json.dumps(profile, indent=2) + "\n").encode("utf-8")
+
+
 def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *, pattern, citation_terms, draft=None):
     proposal = document["proposal"]
     key = proposal["module"]
@@ -170,6 +183,7 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     if draft is not None:
         from rdflib.namespace import DCTERMS
 
+        changes[PROJECTION_PROFILE] = register_projection_namespace((checkout / PROJECTION_PROFILE).read_bytes(), key)
         citation_terms = set(map(str, graph.subjects(DCTERMS.source)))
     citations, answers = citation_answers(checkout, combined, citation_terms)
     changes[citations] = answers

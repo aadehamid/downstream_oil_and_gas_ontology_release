@@ -1147,6 +1147,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     from ds_business_process.intake import check_module_draft, draft_registration, module_registration
 
     files, reference, term, _, local, _ = draft_example
+    files["model.ttl"] = files["model.ttl"].replace("used in", "used in")
     questions = json.loads(files["questions.json"])
     questions.extend([
         {"id": "Q2", "question": "Does the example contain an entry?",
@@ -1175,6 +1176,9 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
 
     proposal.update({"requires": {"core": "1.0.0"}, "moduleVersion": "1.0.0"})
     checkout = tmp_path / "source"
+    profile = checkout / module_registration.PROJECTION_PROFILE
+    profile.parent.mkdir(parents=True)
+    profile.write_text('{"prefixes": {"dsbp": "https://w3id.org/ds-bp/ontology/"}}', encoding="utf-8")
     registry = checkout / module_registration.REGISTRY
     registry.parent.mkdir(parents=True)
     registry.write_text('MODULES = frozenset({\n    "core",\n})\n', encoding="utf-8")
@@ -1214,6 +1218,12 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
         register()
     selected["inputs"][0]["version"] = "1.0.0"
     changes = register()
+    assert json.loads(changes[module_registration.PROJECTION_PROFILE])["prefixes"] == {
+        "dsbp": "https://w3id.org/ds-bp/ontology/",
+        "dsbpExampleDraft": "https://w3id.org/ds-bp/ontology/modules/example-draft/",
+    }
+    with pytest.raises(ValueError, match="projection profile already contains"):
+        module_registration.register_projection_namespace(changes[module_registration.PROJECTION_PROFILE], "example-draft")
     cases = json.loads(changes[cases_path])
     case = cases["example-draft"]
     manifest = json.loads(changes[Path("ds_business_process/ontology/example-draft/manifest.json")])
