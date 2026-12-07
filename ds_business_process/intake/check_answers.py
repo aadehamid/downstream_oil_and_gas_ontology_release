@@ -260,8 +260,10 @@ def main(argv=None, *, prog=None):
                                          or args.verify_core_process_map or args.verify_new_vocabulary):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
                      "--verify-core-process-map or --verify-new-vocabulary")
+    if vocabulary_plan is not None and args.deployment is not None:
+        parser.error("--deployment is unavailable for vocabulary proposals")
     if args.stage_source_patch is not None and vocabulary_plan is not None:
-        parser.error("Vocabulary proposals are ready for design review without a source patch")
+        parser.error("--stage-source-patch is unavailable for vocabulary proposals")
     if args.stage_source_patch is not None and args.approval is None:
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:

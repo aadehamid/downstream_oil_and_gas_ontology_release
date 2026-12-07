@@ -611,18 +611,56 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
     assert record["selection"]["packageIndexSha256"] == "b" * 64
     assert proposal["module"] == "sample-equipment-terms"
     assert proposal["moduleVersion"] == "1.0.0"
+    assert proposal["route"] == "major"
+    assert proposal["bundleChange"] == "minor"
     assert proposal["terms"][0]["broader"] is None
     assert proposal["terms"][1]["broader"] == "rotating-equipment"
     assert proposal["terms"][4]["aliases"] == ["exchanger", "HX"]
     signatures = {role: {"name": "Synthetic signer", "date": "2026-12-07", "words": "Approved for this test."}
                   for role in ("architect", "data-owner", "ontology-owner")}
-    approval.write_text(json.dumps({
+    valid = {
         "format": 2, "outcome": "approved", "scope": "rehearsal", "decision": "TRAINING-1",
         "proposalSha256": sha256(proposal_bytes).hexdigest(), "signatures": signatures,
-    }), encoding="utf-8")
+    }
+    approval.write_text(json.dumps(valid), encoding="utf-8")
     verify = [*args, "--verify-new-vocabulary", str(plan), "--approval", str(approval)]
     assert intake_main(verify) == 0
     assert "Approval record TRAINING-1 matches" in capsys.readouterr().out
+
+    for changes, reason in (
+        ({"signatures": {k: v for k, v in signatures.items() if k != "ontology-owner"}}, "sign-off roles"),
+        ({"proposalSha256": "0" * 64}, "different vocabulary plan"),
+        ({"scope": "reference"}, "requires an approval record with rehearsal scope"),
+    ):
+        approval.write_text(json.dumps({**valid, **changes}), encoding="utf-8")
+        with pytest.raises(SystemExit) as invalid:
+            intake_main(verify)
+        assert invalid.value.code == 2
+        assert reason in capsys.readouterr().err
+    approval.write_text(json.dumps(valid), encoding="utf-8")
+
+    for option, detail in (("--deployment", "deployment.ttl"), ("--stage-source-patch", "patch.diff")):
+        with pytest.raises(SystemExit) as unsupported:
+            intake_main([*verify, option, str(tmp_path / detail)])
+        assert unsupported.value.code == 2
+        assert f"{option} is unavailable" in capsys.readouterr().err
+
+    built["packageIndexSha256"] = "c" * 64
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    with pytest.raises(SystemExit) as wrong_index:
+        intake_main(verify)
+    assert wrong_index.value.code == 2
+    assert "differs from the saved vocabulary proposal" in capsys.readouterr().err
+    built["packageIndexSha256"] = "b" * 64
+    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+
+    unsigned = json.loads(answer.read_bytes())
+    del unsigned["sign_offs"]["ontology-owner"]
+    answer.write_text(json.dumps(unsigned), encoding="utf-8")
+    assert intake_main(verify) == 1
+    assert "could not be verified because the form is incomplete" in capsys.readouterr().out
+    answer.write_bytes(example.read_bytes())
+
     changed = json.loads(answer.read_bytes())
     changed["answers"]["N7"][1] = "Static equipment"
     answer.write_text(json.dumps(changed), encoding="utf-8")
@@ -633,8 +671,33 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
     assert plan.read_bytes() == proposal_bytes
 
 
-def test_vocabulary_terms_refuse_answers_without_a_term():
+@pytest.mark.parametrize(("fields", "message"), [
+    ({"N5": ["Alpha definition", "Orphan row", "Gamma definition"]}, "corresponding term in N4"),
+    ({"N4": ["Heat exchanger", "Heat-exchanger"]}, "has the short key heat-exchanger"),
+    ({"N4": ["++"]}, "no letter or digit"),
+    ({"N7": ["Missing category"]}, "which is not a term of N4"),
+])
+def test_vocabulary_terms_refuse_invalid_rows(fields, message):
     from ds_business_process.intake.new_vocabulary import vocabulary_terms
 
-    with pytest.raises(ValueError, match="corresponding term in N4"):
-        vocabulary_terms({"N4": ["Alpha", "", "Gamma"], "N5": ["Alpha definition", "Orphan row", "Gamma definition"]})
+    with pytest.raises(ValueError, match=message):
+        vocabulary_terms({"N4": ["Alpha", "", "Gamma"], "N5": ["Alpha definition", "", "Gamma definition"], **fields})
+
+
+@pytest.mark.parametrize("pattern", ["reference-table", "new-modelling"])
+def test_vocabulary_build_only_accepts_the_vocabulary_pattern(pattern):
+    from ds_business_process.intake import new_vocabulary
+
+    form = answers.Intake(form="new-module", answers={"N3": pattern})
+    with pytest.raises(ValueError, match="new-module form with the vocabulary pattern"):
+        new_vocabulary.build(None, {}, form)
+
+
+def test_vocabulary_build_refuses_an_existing_module_key():
+    from ds_business_process.intake import new_vocabulary
+
+    example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
+    form = answers.read_json(example)
+    selection = {"lists": {"modules": [{"id": "sample-equipment-terms"}]}}
+    with pytest.raises(ValueError, match="already has a module with key"):
+        new_vocabulary.build(None, selection, form)

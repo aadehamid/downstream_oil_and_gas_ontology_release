@@ -1,5 +1,6 @@
 """Validate names and vocabulary rows before the Architect drafts a change."""
 
+from itertools import zip_longest
 import re
 import unicodedata
 
@@ -34,7 +35,7 @@ def replica_key(name, system):
 def vocabulary_problem(answers):
     """Return the first invalid vocabulary row or hierarchy, if any."""
     names = [name.strip() for name in rules.positions(answers, "N4")]
-    others, broader = (rules.positions(answers, question) for question in ("N6", "N7"))
+    definitions, others, broader = (rules.positions(answers, question) for question in ("N5", "N6", "N7"))
     by_name = {}
     used = set()
     for name in filter(None, names):
@@ -49,14 +50,16 @@ def vocabulary_problem(answers):
         return "N4 names no term"
 
     under = {}
-    for row, name in enumerate(names):
+    for name, definition, other, parent in zip_longest(names, definitions, others, broader, fillvalue=""):
         if not name:
+            if definition or other or parent:
+                return "Each N5, N6 or N7 answer needs a corresponding term in N4."
             continue
-        aliases = (others[row].split(";") if row < len(others) else [])
-        aliases = [alias.strip().casefold() for alias in aliases if alias.strip()]
+        if not definition:
+            return f"N5 needs a definition for {name}."
+        aliases = [alias.strip().casefold() for alias in other.split(";") if alias.strip()]
         if len(set(aliases)) != len(aliases) or name.casefold() in aliases:
             return f'N6: an other name of "{name}" is named twice or is the term\'s own name. Give each other name once'
-        parent = broader[row].strip() if row < len(broader) else ""
         if parent:
             if parent.casefold() not in by_name:
                 return f'N7: "{name}" is under "{parent}", which is not a term of N4. Name a term of this list'

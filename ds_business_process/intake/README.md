@@ -393,15 +393,14 @@ Owner and Architect to sign.
 Run the form check with `--propose-new-vocabulary "$plan"`. Use a new file
 outside the source checkout, package and intake pack. The proposal records
 the proposed module key, term keys, aliases, hierarchy and cited documents
-against the exact package selection. The module starts at version
-`1.0.0`. The proposal records a minor change to the bundle when it adds the
-module.
+against the exact package selection. The first module release is a major
+release at `1.0.0` and requires the Ontology Owner's approval. Adding the
+module is a minor change to the bundle.
 
 Use `--verify-new-vocabulary "$plan"` with the same inputs to compare the
 saved proposal. Add `--approval "$approval"` to check the recorded decision
 and required signatures. Before authoring the module, review its ownership,
-sources and competency questions. The proposal supplies input to the
-[module onboarding procedure](../ontology/MODULES.md).
+sources and competency questions. Follow the [module onboarding steps](../../skills/ontology/references/new-module.md).
 
 ## Practice with a filled form
 

@@ -5,6 +5,8 @@ from hashlib import sha256
 import json
 import re
 
+VOCABULARY_ROLES = frozenset({"data-owner", "ontology-owner", "architect"})
+
 
 def unique_fields(pairs):
     values = dict(pairs)
@@ -34,7 +36,13 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
     decision_pattern = r"TRAINING-[0-9]+" if preview else r"DSBP-DEC-[0-9]{4,}"
     if not isinstance(record["decision"], str) or not re.fullmatch(decision_pattern, record["decision"]):
         raise ValueError("Use a training decision ID for a rehearsal or a project decision ID for a reference plan.")
-    if route not in {"patch", "minor", "major"} or (kind != "measure-term-change" and route != "minor"):
+    routes = {
+        "measure-term-change": {"patch", "minor", "major"},
+        "new-measure": {"minor"},
+        "core-process-addition": {"minor"},
+        "new-vocabulary": {"major"},
+    }
+    if route not in routes[kind]:
         raise ValueError(f"The {noun} plan has an unknown change class.")
     required = {"data-owner", "architect"}
     if route == "major":
@@ -46,7 +54,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
     elif kind == "core-process-addition":
         required = allowed = {"global-process-owner", "architect"}
     elif kind == "new-vocabulary":
-        required = allowed
+        required = allowed = VOCABULARY_ROLES
     roles = set(signoff_roles)
     if not required <= roles <= allowed:
         raise ValueError(f"The {noun} plan does not contain the required sign-off roles.")
