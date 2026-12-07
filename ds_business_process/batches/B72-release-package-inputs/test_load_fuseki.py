@@ -9,6 +9,7 @@ import pyoxigraph as ox
 import pytest
 
 import load_fuseki as loader
+import rehearse_databricks
 
 
 @pytest.fixture
@@ -30,7 +31,10 @@ def package(tmp_path, monkeypatch, rdfstore):
         file.write_bytes(content)
         return {"path": path.as_posix(), "sha256": sha256(content).hexdigest()}
 
-    data = b"<item> <https://example.test/p> _:local ."
+    data = b"""
+        <item> <https://example.test/p> _:local,
+            "A 'quoted' name"@en, "001"^^<http://www.w3.org/2001/XMLSchema#integer> .
+    """
     content = record(folder / "core.ttl", data)
     shapes = record(folder / "shapes.ttl", data)
     manifest = record(folder / "manifest.json", json.dumps({
@@ -50,12 +54,33 @@ def package(tmp_path, monkeypatch, rdfstore):
 def test_named_graphs_keep_package_bases_and_blank_node_scopes(package):
     dataset, commit, library = loader.release_dataset(*package, preview=True)
     base = loader.build_index.MODULE_NAMESPACE
-    quads = {q.graph_name.value: q for q in dataset}
+    quads = {q.graph_name.value: q for q in dataset if isinstance(q.object, ox.BlankNode)}
     assert commit == "source-commit"
     assert set(quads) == {base + "catalog", base + "core/1.0.0-rc.2", base + "core/1.0.0-rc.2/shapes"}
     assert quads[base + "core/1.0.0-rc.2/shapes"].subject.value == base + "core/1.0.0-rc.2/item"
     assert len({q.object for q in quads.values()}) == 3
     assert not library.shared_blank_nodes(dataset)
+
+
+def test_databricks_rehearsal_preserves_named_graphs_and_rdf_terms(package, rdfstore, monkeypatch):
+    passed, report = rehearse_databricks.rehearse(*package, preview=True)
+    assert passed
+    assert report["source_commit"] == "source-commit"
+    assert report["preview"] is True
+    assert report["row_count"] == 9
+    assert report["columns"] == ["subject", "predicate", "object", "object_kind", "datatype", "lang", "graph"]
+    assert report["comparison"]["hashes_equal"] is True
+
+    original = rdfstore.from_rows
+
+    def lose_language(rows):
+        return original(row[:5] + (None, row[6]) for row in rows)
+
+    monkeypatch.setattr(rdfstore, "from_rows", lose_language)
+    passed, report = rehearse_databricks.rehearse(*package, preview=True)
+    assert not passed
+    assert report["comparison"]["actual_quads"] == report["comparison"]["expected_quads"] == 9
+    assert report["comparison"]["hashes_equal"] is False
 
 
 def test_store_input_changed_after_index_verification_is_refused(package):

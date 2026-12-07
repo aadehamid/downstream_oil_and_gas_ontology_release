@@ -72,7 +72,7 @@ def graph_files(bundle, index):
 def release_dataset(bundle, index_path, *, preview=False):
     index = build_index.verify_reviewed_index(bundle, index_path, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES:
-        raise ValueError("The Fuseki load requires the complete package selection.")
+        raise ValueError("The store dataset requires the complete package selection.")
     if ("preview" in index) != preview:
         raise ValueError("Use --preview only with a marked preview index.")
     rdfstore = rdf_library(bundle, preview, index["commit"])

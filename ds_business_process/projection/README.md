@@ -151,3 +151,17 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
 ```
 
 The loader reports matching hashes when the store holds the selected release. A load of the same release takes no action. Reset compares the live data with the full selection before dropping the named graphs and checking the result. Any other graph or a different value stops a write.
+
+## Rehearse Databricks row encoding offline
+
+Use the same verified dataset as the Fuseki load. The rehearsal encodes it as seven Delta table columns, reconstructs the RDF from those rows and compares the RDFC-1.0 hashes. The column layout uses Databricks string columns. Datatype and language apply where the RDF term requires them. The package dataset uses named graphs. [Databricks CREATE TABLE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using) · [RDF Dataset Canonicalization 1.0](https://www.w3.org/TR/rdf-canon/)
+
+Start from the Git checkout and set `bundle` and `index` as for Fuseki. Pass `--preview` only for a marked preview. Save the JSON output in the rehearsal evidence.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
+    --release-tree "$bundle" --index "$index" --preview
+```
+
+Exit 0 means the row count and dataset hashes agree. The report gives the source commit, column names, row count and graph counts. Exit 1 means the comparison failed. The command runs entirely on local files. The first Databricks load remains an owner step. Staging, promotion and readback still need verification in the target workspace.
