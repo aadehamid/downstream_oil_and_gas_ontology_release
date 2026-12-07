@@ -83,8 +83,10 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--projection", type=Path, required=True)
     parser.add_argument("--load-report", type=Path, required=True)
-    for role in ROLES:
-        parser.add_argument(f"--{role}", type=Path, required=True)
+    parser.add_argument("--neo4j-source", type=Path, required=True)
+    parser.add_argument("--neo4j-copy", type=Path, required=True)
+    parser.add_argument("--fuseki", type=Path, required=True)
+    parser.add_argument("--databricks", type=Path, required=True)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     reports = {role: getattr(args, role.replace("-", "_")) for role in ROLES}

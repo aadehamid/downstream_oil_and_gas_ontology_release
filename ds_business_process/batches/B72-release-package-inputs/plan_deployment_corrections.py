@@ -144,8 +144,11 @@ def stage(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revi
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for argument in ("expected", "observed", "comparison", "decisions", "review"):
-        parser.add_argument(f"--{argument}", type=Path, required=True)
+    parser.add_argument("--expected", type=Path, required=True)
+    parser.add_argument("--observed", type=Path, required=True)
+    parser.add_argument("--comparison", type=Path, required=True)
+    parser.add_argument("--decisions", type=Path, required=True)
+    parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--approved-plan", type=Path, help="stage the correction after comparing this approved plan")
     args = parser.parse_args()
     try:
