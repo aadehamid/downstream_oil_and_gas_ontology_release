@@ -863,6 +863,7 @@ dsbp:MarketRegions a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/region/argus-midland-terminals>,
         <https://w3id.org/ds-bp/ontology/region/argus-magellan-east-houston>,
         <https://w3id.org/ds-bp/ontology/region/argus-clovelly>,
+        <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals>,
         <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo>,
         <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system>,
         <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals> .
@@ -1579,8 +1580,8 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:profileMethodologyVersion "November 2026" ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
-    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/st-james-la> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One at eligible St. James terminals." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One." ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
 
@@ -1598,8 +1599,8 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     dsbp:profileMethodologyVersion "November 2026" ;
     dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
     dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
-    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/st-james-la> ;
-    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two at eligible St. James terminals." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two." ;
     dsbp:quotationCurrency "USD" ;
     dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
 
@@ -1838,6 +1839,14 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     skos:prefLabel "Argus Clovelly hub"@en ;
     skos:definition "The pipeline pricing location at Clovelly, Louisiana for the Argus Mars crude assessments."@en ;
     skos:notation "argus-clovelly" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:prefLabel "Argus St. James LLS terminals"@en ;
+    skos:definition "The St. James pipeline pricing scope for Argus Light Louisiana Sweet assessments. The November 2026 guide lists Capline, Locap, Plains, NuStar and Shell Sugarland."@en ;
+    skos:notation "argus-st-james-lls-terminals" ;
     skos:inScheme dsbp:MarketRegions ;
     skos:topConceptOf dsbp:MarketRegions .
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pyshacl import validate
 import pytest
-from rdflib import Graph, Namespace, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, SH, SKOS
 
 from ds_business_process.validation.dsbp_checks import company_neutral, competency_questions, evidence
@@ -43,6 +43,38 @@ def test_argus_quotation_profiles_and_markers_are_distinct():
         for relation in (OWL.sameAs, SKOS.exactMatch, SKOS.closeMatch):
             assert (price, relation, None) not in graph
             assert (None, relation, price) not in graph
+
+
+def test_lls_months_share_the_publisher_terminal_scope():
+    graph = Graph().parse(MARKET / "market-data.ttl")
+    scope = DS["region/argus-st-james-lls-terminals"]
+    eia = DS["region/st-james-la"]
+    assert set(graph.objects(scope, SKOS.inScheme)) == {DS.MarketRegions}
+    for month in ("one", "two"):
+        profile = DS[f"quotation-profile/argus-lls-month-{month}-nov-2026"]
+        assert set(graph.objects(profile, DS.quotationLocation)) == {scope}
+    for relation in (OWL.sameAs, SKOS.exactMatch, SKOS.closeMatch):
+        assert (scope, relation, eia) not in graph
+        assert (eia, relation, scope) not in graph
+
+
+@pytest.mark.parametrize(("profile", "predicate", "value"), [
+    (DS["quotation-profile/argus-lls-month-one-nov-2026"],
+     DS.quotationLocation, DS["region/st-james-la"]),
+    (PATOKA_PROFILE, DS.quotedCommodity, DS["commodity/ethanol"]),
+    (PATOKA_PROFILE, DS.quotedSpecification, Literal("Wrong crude grade")),
+    (PATOKA_PROFILE, DS.quotationCurrency, Literal("EUR")),
+])
+def test_replay_rejects_incorrect_quotation_details(profile, predicate, value):
+    graph = Graph().parse(MARKET / "market-data.ttl")
+    graph.set((profile, predicate, value))
+    assert any("1 missing, 1 not expected" in problem for problem in replay(graph))
+
+
+def test_replay_refuses_to_use_the_assessment_as_its_own_marker():
+    graph = Graph().parse(MARKET / "market-data.ttl")
+    graph.set((PATOKA_PROFILE, DS.differentialMarker, PATOKA))
+    assert any("1 missing, 0 not expected" in problem for problem in replay(graph))
 
 
 @pytest.mark.parametrize(("profile", "wrong_marker", "expected_defect"), [
