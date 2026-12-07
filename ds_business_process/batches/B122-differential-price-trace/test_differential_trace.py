@@ -8,7 +8,7 @@ import runpy
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 from ds_business_process.validation.dsbp_checks import module_moved, read_map
 
@@ -18,6 +18,15 @@ OLD = Namespace("https://w3id.org/mpc/ontology/modules/market-data/")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 TABLE = "business_architecture/ontology/market-data/market-prices.csv"
 ARCHIVE = "business_architecture/ontology/releases/market-data/1.1.0/market-data.ttl"
+ARGUS = "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx"
+PLATTS = "https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/Americas-refined-oil-products-methodology.pdf"
+ICE = {
+    26: "https://www.ice.com/products/6753290/Fuel-Oil-Crack-USGC-3-Fuel-Oil-vs-Brent-1st-Line-Future",
+    27: "https://www.ice.com/products/71544058/Fuel-Oil-Crack-Marine-Fuel-05-FOB-USGC-Barges-Platts-vs-Brent-Crude-1st-Line-Futures",
+}
+MAPPINGS = (OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, SKOS.mappingRelation,
+            SKOS.exactMatch, SKOS.closeMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch,
+            DCTERMS.replaces, DCTERMS.isReplacedBy)
 ANALOGUES = {
     18: ("bakken-patoka",),
     19: ("lls-month-one", "lls-month-two"),
@@ -41,7 +50,7 @@ def trace():
     with (HERE / "differential-trace.csv").open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream)
         assert reader.fieldnames == [
-            "source_row", "row_sha256", "public_source", "public_analogues", "binding_gap",
+            "source_row", "row_sha256", "public_sources", "public_analogues", "binding_gap",
         ]
         rows = list(reader)
     assert all(None not in row and None not in row.values() for row in rows)
@@ -55,11 +64,20 @@ def reference():
 
 @pytest.fixture()
 def ledger():
-    return {row["baseline_iri"]: row for row in read_map(PROJECT / "migration/market-data-term-map.csv")}
+    return read_map(PROJECT / "migration/market-data-term-map.csv")
 
 
-def assert_trace(frozen, trace, reference, ledger):
+@pytest.fixture()
+def shapes():
+    return Graph().parse(PROJECT / "ontology/market-data/market-data-shapes.ttl")
+
+
+def assert_trace(frozen, trace, reference, shapes, ledger):
     frozen_rows, original = frozen
+    by_iri = {row["baseline_iri"]: row for row in ledger}
+    assert len(by_iri) == len(ledger), "A term has more than one disposition"
+    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as handle:
+        registered = {row["address"] for row in csv.DictReader(handle)}
     selected = [
         (ordinal, row) for ordinal, row in enumerate(frozen_rows, 1)
         if row["reported_as"] == "differential"
@@ -71,9 +89,17 @@ def assert_trace(frozen, trace, reference, ledger):
     for (ordinal, row), trace_row in zip(selected, trace, strict=True):
         payload = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
         assert trace_row["row_sha256"] == sha256(payload).hexdigest()
-        assert trace_row["binding_gap"]
+        assert trace_row["binding_gap"], "Each row records the missing binding details"
+        urls = trace_row["public_sources"].split()
+        assert urls == ([PLATTS, ICE[ordinal]] if ordinal in ICE else [ARGUS])
+        assert set(urls) <= registered
         old = OLD[f"price/{row['slug'].removeprefix('price-')}"]
-        disposition = ledger[str(old)]
+        candidate_iri = DS[str(old).removeprefix(str(OLD))]
+        for iri in (old, candidate_iri):
+            assert not any(shapes.triples((iri, None, None)))
+            assert not any(shapes.triples((None, iri, None)))
+            assert not any(shapes.triples((None, None, iri)))
+        disposition = by_iri[str(old)]
         assert disposition["status"] == "excluded" and not disposition["new_iri"]
         expected_note = (
             "Retains the exact company report binding in the protected predecessor. "
@@ -87,25 +113,49 @@ def assert_trace(frozen, trace, reference, ledger):
         assert actual == [str(DS[f"price/argus-{slug}-differential"]) for slug in ANALOGUES.get(ordinal, ())]
         for iri in actual:
             assert (URIRef(iri), RDF.type, DS.CrudeDifferential) in reference
-            assert (URIRef(iri), DCTERMS.source, URIRef(trace_row["public_source"])) in reference
+            assert (URIRef(iri), DCTERMS.source, URIRef(urls[0])) in reference
+            for predicate in MAPPINGS:
+                assert (URIRef(iri), predicate, None) not in reference
+                assert (None, predicate, URIRef(iri)) not in reference
     assert module_moved(source, dispositions, reference, [], OLD) == []
 
 
-def test_the_ten_frozen_bindings_have_distinct_evidence_and_dispositions(frozen, trace, reference, ledger):
-    assert_trace(frozen, trace, reference, ledger)
+def test_the_ten_frozen_bindings_have_distinct_evidence_and_dispositions(frozen, trace, reference, shapes, ledger):
+    assert_trace(frozen, trace, reference, shapes, ledger)
 
 
-@pytest.mark.parametrize("defect", ("digest", "omission", "wrong analogue", "false mapping"))
-def test_trace_refuses_invalid_bindings(frozen, trace, reference, ledger, defect):
+@pytest.mark.parametrize("defect", (
+    "digest", "omission", "wrong analogue", "false mapping", "wrong named source", "empty private gap",
+    "unsupported named mapping", "shape binding", "analogue identity", "duplicate disposition",
+))
+def test_trace_refuses_invalid_bindings(frozen, trace, reference, shapes, ledger, defect):
+    ordinal = int(trace[-1]["source_row"])
+    legacy = frozen[0][ordinal - 1]["slug"].removeprefix("price-")
+    term = OLD[f"price/{legacy}"]
+    entry = next(row for row in ledger if row["baseline_iri"] == str(term))
     if defect == "digest":
         trace[0]["row_sha256"] = "0" * 64
     elif defect == "omission":
         trace.pop()
     elif defect == "wrong analogue":
         trace[0]["public_analogues"] = str(DS["price/argus-wti-midland-differential"])
+    elif defect == "wrong named source":
+        trace[-1]["public_sources"] = ARGUS
+    elif defect == "empty private gap":
+        trace[-1]["binding_gap"] = ""
+    elif defect == "unsupported named mapping":
+        entry["status"] = "modified"
+        entry["new_iri"] = str(DS["price/argus-wti-midland-differential"])
+    elif defect == "shape binding":
+        shapes.add((term, RDF.type, DS.MarketPrice))
+    elif defect == "analogue identity":
+        reference.add((DS["price/argus-bakken-patoka-differential"], OWL.sameAs, DS["benchmark/wti"]))
+    elif defect == "duplicate disposition":
+        ledger.append(entry)
     else:
         record = frozen[0][int(trace[0]["source_row"]) - 1]
-        row = ledger[str(OLD[f"price/{record['slug'].removeprefix('price-')}"])]
+        old = OLD[f"price/{record['slug'].removeprefix('price-')}"]
+        row = next(row for row in ledger if row["baseline_iri"] == str(old))
         row["new_iri"] = trace[0]["public_analogues"]
     with pytest.raises(AssertionError):
-        assert_trace(frozen, trace, reference, ledger)
+        assert_trace(frozen, trace, reference, shapes, ledger)
