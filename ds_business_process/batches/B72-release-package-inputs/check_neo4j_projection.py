@@ -8,7 +8,9 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 import build_index as indexer
+from neo4j_model_lifecycle import expectation
 from neo4j_observation import observe
+from project_logical_model import plan
 from rehearse_neo4j import checked_file, snapshot_skill, verified_inputs
 
 MANIFEST = "projection/projection-manifest.json"
@@ -40,11 +42,20 @@ def login_values(raw):
     return values
 
 
-def check(bundle, index, run, report_path, *, preview=False, login_path=None):
+def check(bundle, index, run, report_path, *, preview=False, login_path=None,
+          model_dataset=None, model_sha256=None):
     if preview and login_path is not None:
         raise ValueError("Use a marked preview only for a file-only plan.")
     bundle, run = map(indexer.operator_directory, (bundle, run))
     commit, config, outputs, skill, _ = verified_inputs(bundle, index, run, preview=preview)
+    if (model_dataset is None) != (model_sha256 is None):
+        raise ValueError("Supply the model dataset and its reviewed SHA-256 together.")
+    model_expected = None
+    if model_dataset is not None:
+        model_plan = plan(bundle, index, model_dataset, model_sha256, preview=preview)
+        if model_plan["source_commit"] != commit:
+            raise ValueError("The RDF model and Neo4j projection use different source commits.")
+        model_expected = expectation(model_plan)
     manifest = checked_file(run, MANIFEST, outputs[MANIFEST])
     report = indexer.read_operator_file(report_path)
     if login_path is None:
@@ -58,7 +69,8 @@ def check(bundle, index, run, report_path, *, preview=False, login_path=None):
     with TemporaryDirectory(prefix="verified-neo4j-check-") as folder:
         scratch = Path(folder)
         snapshot_skill(bundle, scratch, skill, preview=preview)
-        return observe(scratch, manifest, report, commit=commit, separator=config["separator"], login=login)
+        return observe(scratch, manifest, report, commit=commit, separator=config["separator"],
+                       login=login, model_expected=model_expected)
 
 
 def main():
@@ -70,17 +82,21 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--login", type=Path)
+    parser.add_argument("--model-dataset", type=Path)
+    parser.add_argument("--model-sha256")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     if args.preview and not args.plan:
         parser.error("Use --preview only for a file-only plan.")
     try:
         result = check(args.release_tree, args.index, args.projection, args.load_report,
-                       preview=args.preview, login_path=args.login)
-    except (OSError, KeyError, TypeError, ValueError) as error:
+                       preview=args.preview, login_path=args.login, model_dataset=args.model_dataset,
+                       model_sha256=args.model_sha256)
+    except (OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
-    return 0 if result["planned"] or result["matches"] else 1
+    matched = result["planned"] or (result["matches"] and result.get("modelOverlay", {}).get("matches", True))
+    return 0 if matched else 1
 
 
 if __name__ == "__main__":

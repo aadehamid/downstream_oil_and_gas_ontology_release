@@ -197,7 +197,7 @@ The second local database rehearses the copy step for an enterprise environment.
 
 Build two distinct canonical N-Quads datasets with the [Logical Model adapter](../ontology/logical-model/README.md) and review their SHA-256 digests. Add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256" --replacement-model-dataset "$replacement_model_dataset" --replacement-model-sha256 "$replacement_model_sha256"` to the disposable Neo4j command above. Set each variable to the reviewed file path or digest. With `--plan`, the command verifies both model selections from files and records their digests.
 
-In each disposable database, the command checks that the overlay is empty, loads the initial selection, repeats the load, and checks the replacement selection. It detects a duplicate marker and refuses a reset for a different selection. It replaces only an overlay that matches the reviewed previous selection, then checks the result and resets it to empty. Repeating a load, replacement or reset leaves the graph as it was. The command checks the reference graph hash and database identity before and after each change. Keep the `modelRehearsal` and `modelDatasets` fields in `rehearsal.json` as evidence.
+In each disposable database, the command checks that the overlay is empty, loads the initial selection, repeats the load, and checks the replacement selection. It detects a duplicate marker and refuses a reset for a different selection. It replaces only an overlay that matches the reviewed previous selection, then checks the result and resets it to empty. Repeating a load, replacement or reset leaves the graph as it was. The command checks the reference graph hash and database identity before and after each change. Keep `rehearsal.json` and the two `*-model-check.json` reports. They capture the replacement selection before the reset.
 
 ### Check the Neo4j projection without writing
 
@@ -210,6 +210,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 ```
 
 The plan returns the expected graph hash without opening a store connection. Use `--preview` only with a marked preview. After approval, select the reviewed package and use `--login "$login_file"` in place of `--preview --plan`. Set `login_file` to the operator's settings file outside the checkout, bundle and projection folder. Use its four Neo4j settings to name the database and a read-only account. Use a verified TLS URI for a remote server and keep the target free of writes during the comparison.
+
+To check a Logical Model overlay as well, add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256"` using the reviewed dataset and digest. The same read transaction checks the reference graph and the overlay.
 
 The check compares the live `:Resource` graph, including relationship endpoints and properties, with the saved graph hash. It returns 0 for a match, 1 for different graph content and 2 when verification cannot complete. Use it for both projection copies. Check the separate [Fuseki](#check-a-dedicated-local-dataset) and [Databricks](#check-replace-or-reset-the-databricks-table) procedures for RDF content. [Python driver read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
 
@@ -444,6 +446,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --neo4j-source "$neo4j_source_report" --neo4j-copy "$neo4j_copy_report" \
     --fuseki "$fuseki_report" --databricks "$databricks_report"
 ```
+
+When the checks include a Logical Model overlay, add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256"` to the comparison. Use the same reviewed dataset and digest in every store check. The Neo4j reports must include the observed overlay content and marker. The Fuseki and Databricks reports must include the overlay digest and the combined RDF graph hash.
 
 If a store check cannot produce a report, omit its report argument. The
 summary identifies that store as missing an observation and still records

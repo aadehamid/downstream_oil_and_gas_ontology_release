@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 import check_neo4j_projection as sync
+import neo4j_model_lifecycle as model
 
 
 LOGIN = b"""NEO4J_URI=neo4j+s://example.test:7687
@@ -14,6 +15,8 @@ NEO4J_PASSWORD=fixture-only
 NEO4J_DATABASE=ontology
 """
 EXPECTED = "a" * 64
+MODEL = {"source_commit": "verified-commit", "model_dataset_sha256": "d" * 64,
+         "nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "urn:model"}}], "edges": []}
 
 
 @pytest.fixture
@@ -52,8 +55,13 @@ def selection(tmp_path, monkeypatch):
             '        return {"id": "database-one"}\n'
             'class Transaction:\n'
             '    def run(self, query):\n'
-            '        assert query == "CALL db.info() YIELD id RETURN id"\n'
-            '        return Result()\n'
+            '        if query == "CALL db.info() YIELD id RETURN id":\n'
+            '            return Result()\n'
+            '        from types import SimpleNamespace\n'
+            '        from neo4j_model_lifecycle import READ_NODES, READ_EDGES, READ_MARKERS\n'
+            f'        plans = {{READ_NODES: {MODEL["nodes"]!r}, READ_EDGES: [], '
+            f'READ_MARKERS: [{{"labels": ["LogicalModelMarker"], "props": {model.marker(MODEL)!r}, "linked": 0}}]}}\n'
+            '        return SimpleNamespace(data=lambda: plans[query])\n'
             'class Session:\n'
             '    def execute_read(self, callback):\n'
             '        return callback(Transaction())\n'
@@ -119,3 +127,24 @@ def test_refuses_unverified_tls_and_credential_bearing_addresses(uri):
 def test_preview_has_no_store_connection_mode(selection, tmp_path):
     with pytest.raises(ValueError, match="file-only plan"):
         sync.check(*selection, preview=True, login_path=tmp_path / "does-not-exist")
+
+
+def test_check_observes_verified_overlay_in_the_same_read_transaction(selection, monkeypatch, tmp_path):
+    calls = []
+
+    def selected(bundle, index, path, digest, *, preview):
+        calls.append((path, digest, preview))
+        return MODEL
+
+    monkeypatch.setattr(sync, "plan", selected)
+    dataset = tmp_path / "model.nq"
+    selected_model = {"model_dataset": dataset, "model_sha256": MODEL["model_dataset_sha256"]}
+    planned = sync.check(*selection, preview=True, **selected_model)
+    assert planned["modelOverlay"] == {"expected": model.expectation(MODEL)}
+    login = tmp_path / "operator.env"
+    login.write_bytes(LOGIN)
+    result = sync.check(*selection, login_path=login, **selected_model)
+    assert result["matches"] is False  # reference graph differs independently
+    assert result["modelOverlay"]["matches"] is True
+    assert result["modelOverlay"]["observed"]["marker"] == model.marker(MODEL)
+    assert calls == [(dataset, MODEL["model_dataset_sha256"], mode) for mode in (True, False)]

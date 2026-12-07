@@ -454,3 +454,29 @@ def test_saves_store_check_reports_only_when_both_are_current(tmp_path, monkeypa
             assert checks[filename] == sha256(raw).hexdigest()
             assert observed == dict(expected, databaseId=database_ids[role])
             assert neo4j_result(observed, expected) == "current"
+
+
+def test_model_receipts_bind_overlay_observations_to_the_reference_database(tmp_path):
+    replacement = {"source_commit": "commit", "model_dataset_sha256": "digest",
+                   "nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "urn:model"}}], "edges": []}
+    expected = rehearsal.expectation(replacement)
+    observed = {**expected, "inbound": False, "empty": False,
+                "content_sha256": expected["marker"]["content_sha256"]}
+    roles = {"source": "neo4j-source", "target": "neo4j-copy"}
+    reports = {}
+    for role, stem in roles.items():
+        (tmp_path / f"{stem}-check.json").write_text(json.dumps({"databaseId": role, "matches": True}))
+        reports[role] = {"database_id": role, "replacement_check": observed}
+    reports["target"]["database_id"] = "source"
+    with pytest.raises(ValueError, match="selected database or overlay"):
+        rehearsal.save_model_store_checks(tmp_path, reports, replacement)
+    assert list(tmp_path.glob("*model-check.json")) == []
+
+    reports["target"]["database_id"] = "target"
+    digests = rehearsal.save_model_store_checks(tmp_path, reports, replacement)
+    for role, stem in roles.items():
+        filename = f"{stem}-model-check.json"
+        assert len(digests[filename]) == 64
+        receipt = json.loads((tmp_path / filename).read_bytes())
+        assert receipt["databaseId"] == role
+        assert receipt["modelOverlay"] == {"expected": expected, "observed": observed, "matches": True}

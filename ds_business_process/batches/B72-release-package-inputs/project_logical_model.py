@@ -194,9 +194,12 @@ def project(dataset, rdfstore):
         if not name.endswith("/annotations"):
             continue
         model = URIRef(name.removesuffix("/annotations"))
-        export = Graph().parse(data=rdfstore.nt_bytes(dataset, ox.NamedNode(f"{model}/export")), format="nt")
-        layer = Graph().parse(data=rdfstore.nt_bytes(dataset, ox.NamedNode(name)), format="nt")
-        add_model(export, layer, model, nodes, edges)
+        try:
+            export = Graph().parse(data=rdfstore.nt_bytes(dataset, ox.NamedNode(f"{model}/export")), format="nt")
+            layer = Graph().parse(data=rdfstore.nt_bytes(dataset, ox.NamedNode(name)), format="nt")
+            add_model(export, layer, model, nodes, edges)
+        except (UniquenessError, ParseError) as error:
+            raise ValueError(f"{model}: ambiguous property or unreadable RDF in the selected model.") from error
     return {
         "nodes": [nodes[uri] for uri in sorted(nodes)],
         "edges": [{"s": source, "t": kind, "o": target, "ontology": ontology, "p": dict(props)}
@@ -224,7 +227,7 @@ def main():
     try:
         result = plan(args.release_tree, args.index, args.model_dataset, args.model_sha256,
                       preview=args.preview)
-    except (OSError, KeyError, ValueError, SyntaxError, UniquenessError, ParseError) as error:
+    except (OSError, KeyError, ValueError, SyntaxError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, indent=2))
 

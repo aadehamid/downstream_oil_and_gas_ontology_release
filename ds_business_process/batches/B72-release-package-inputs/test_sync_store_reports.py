@@ -122,3 +122,44 @@ def test_cli_unreadable_supplied_report_exits_as_an_input_error(reports, monkeyp
         sync.main()
     assert error.value.code == 2
     assert not capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("role", "change", "reason"), [
+    (None, None, None),
+    ("neo4j-copy", {"modelOverlay": None}, "missing-model-observation"),
+    ("neo4j-source", {"expected": {}}, "different-model-selection"),
+    ("neo4j-copy", {"observed": {"content_sha256": "same count but edited graph"}}, "different-model-content"),
+    ("neo4j-source", {"observed": {"inbound": True}}, "different-model-content"),
+    ("databricks", {"model_dataset_sha256": "previous selection"}, "different-model-selection"),
+])
+def test_overlays_require_the_model_digest_and_observed_content(reports, monkeypatch, role, change, reason):
+    digest = "d" * 64
+    projected = {"nodes": [{"labels": ["LogicalModel", "Model"], "props": {"uri": "urn:model"}}], "edges": []}
+    expected = sync.expectation({"source_commit": COMMIT, "model_dataset_sha256": digest, **projected})
+    actual = dict(expected, inbound=False, empty=False, content_sha256=expected["marker"]["content_sha256"])
+    monkeypatch.setattr(sync, "read_model_dataset", lambda *a: "verified-model")
+    monkeypatch.setattr(sync, "with_model_graphs", lambda base, model, library: base if model == "verified-model" else None)
+    monkeypatch.setattr(sync, "project", lambda model, library: projected if model == "verified-model" else None)
+    for key, path in reports.items():
+        data = json.loads(path.read_text())
+        if key.startswith("neo4j"):
+            overlay = {"expected": expected, "observed": actual, "matches": True}
+            if key == role:
+                if "modelOverlay" in change:
+                    overlay = None
+                elif "observed" in change:
+                    overlay["observed"] = dict(actual, **change["observed"])
+                else:
+                    overlay.update(change)
+            data["modelOverlay"] = overlay
+        else:
+            data["model_dataset_sha256"] = digest
+            if key == role:
+                data.update(change)
+        path.write_text(json.dumps(data))
+    result = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
+                            model_dataset=Path("model.nq"), model_sha256=digest)
+    assert result["modelOverlay"] == expected
+    assert result["passed"] is (role is None)
+    if role is not None:
+        assert result["stores"][role]["status"] == reason

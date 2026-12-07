@@ -59,6 +59,10 @@ def marker(plan):
     }
 
 
+def expectation(plan):
+    return {"marker": marker(plan), "node_count": len(plan["nodes"]), "edge_count": len(plan["edges"])}
+
+
 def observe(tx):
     nodes = tx.run(READ_NODES).data()
     edges = tx.run(READ_EDGES).data()
@@ -79,10 +83,16 @@ def observe(tx):
     }
 
 
+def matches_expectation(observed, expected):
+    return (observed.get("inbound") is False and observed.get("empty") is False
+            and observed.get("marker") == expected["marker"]
+            and observed.get("content_sha256") == expected["marker"]["content_sha256"]
+            and all(type(observed.get(key)) is int and observed[key] == expected[key]
+                    for key in ("node_count", "edge_count")))
+
+
 def matches(observed, plan):
-    expected = marker(plan)
-    return (not observed["inbound"] and observed["marker"] == expected
-            and observed["content_sha256"] == expected["content_sha256"])
+    return matches_expectation(observed, expectation(plan))
 
 
 def confirm_reference(tx, database_id, reference_hash, observe_reference):

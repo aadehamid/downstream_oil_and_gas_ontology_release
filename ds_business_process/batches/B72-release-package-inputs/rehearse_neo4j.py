@@ -17,6 +17,7 @@ import build_index as indexer
 import retain_projection_outputs as retention
 from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
+from neo4j_model_lifecycle import expectation, matches_expectation
 from neo4j_observation import observe
 from rehearse_neo4j_models import rehearse_models, selected_plans
 
@@ -290,6 +291,23 @@ def save_store_checks(work, projected, scratch, *, commit, separator, logins, da
     return {name: sha256(content).hexdigest() for name, content in checks.items()}
 
 
+def save_model_store_checks(work, model_reports, replacement):
+    expected = expectation(replacement)
+    checks = {}
+    for role, stem in (("source", "neo4j-source"), ("target", "neo4j-copy")):
+        reference = json.loads((work / f"{stem}-check.json").read_bytes())
+        model_report = model_reports[role]
+        observed = model_report["replacement_check"]
+        if reference["databaseId"] != model_report["database_id"] or not matches_expectation(observed, expected):
+            raise ValueError(f"The {role} model check differs from the selected database or overlay.")
+        reference["modelOverlay"] = {"expected": expected, "observed": observed, "matches": True}
+        checks[f"{stem}-model-check.json"] = indexer.document_bytes(reference)
+    for name, content in checks.items():
+        with (work / name).open("xb") as stream:
+            stream.write(content)
+    return {name: sha256(content).hexdigest() for name, content in checks.items()}
+
+
 def verify_walk_reports(projected, queries):
     expected = {(row["name"], row["iri"], row["hops"]) for row in queries}
     if not expected or len(expected) != len(queries) or len({name for name, _, _ in expected}) != len(expected):
@@ -432,6 +450,8 @@ def execute(args):
             if model_plans:
                 evidence["modelRehearsal"] = rehearse_models(scratch, model_plans, logins,
                                                             database_ids, evidence["graphHash"])
+                evidence["modelStoreChecks"] = save_model_store_checks(
+                    work, evidence["modelRehearsal"], model_plans[1])
             for role, driver in drivers.items():
                 reset_store(driver, role)
                 evidence[role]["after_reset_nodes"] = 0
@@ -470,7 +490,7 @@ def main():
         parser.exit(1, f"Neo4j rejected or interrupted the rehearsal ({type(error).__name__}).\n")
     except (KeyError, TypeError):
         parser.exit(1, "A rehearsal input or driver report is missing an expected field or value.\n")
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")
 
 
