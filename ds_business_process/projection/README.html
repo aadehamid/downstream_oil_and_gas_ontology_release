@@ -169,6 +169,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l3"><a href="#replace-a-release-in-the-dedicated-fuseki-dataset">Replace a release in the dedicated Fuseki dataset</a></li>
 <li class="l2"><a href="#rehearse-databricks-row-encoding-offline">Rehearse Databricks row encoding offline</a></li>
 <li class="l3"><a href="#first-databricks-load">First Databricks load</a></li>
+<li class="l3"><a href="#check-replace-or-reset-the-databricks-table">Check, replace or reset the Databricks table</a></li>
         </ul>
       </details>
     </nav>
@@ -292,7 +293,33 @@ print(json.dumps(report, indent=2))
 if not passed:
     raise RuntimeError("The Delta dataset differs from the reviewed package.")</code></pre>
 <p>The loader verifies the package and skills receipt before contacting Spark. It creates a staging table, checks the reconstructed RDF, and creates the Delta target only if the staging dataset matches. If the target already exists, the entry point compares its RDF without writes. If another operation creates the target during the first load, the final create fails. The loader compares the completed table with the selected package and returns its hash and the source commit. Retain this report with the package index.</p>
-<p>If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. This entry point handles first load and read-only repeat checks. Migration of target replacement, marker sync, discovery, reset and recovery is tracked separately. <a href="../KNOWN-OPEN-ITEMS.html#store-and-deployment-gaps">Store and deployment gaps</a></p>
+<p>If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. Use the following steps for content sync, replacement and reset. Store markers, discovery and interrupted-run recovery are tracked separately. <a href="../KNOWN-OPEN-ITEMS.html#store-and-deployment-gaps">Store and deployment gaps</a></p>
+<h3 id="check-replace-or-reset-the-databricks-table">Check, replace or reset the Databricks table<a class="hl" href="#check-replace-or-reset-the-databricks-table" aria-label="Link to this section">#</a></h3>
+<p>Use the dedicated unpartitioned Delta table and the notebook settings above. The check compares canonical RDF content with the selected package. Replace and reset require exclusive write access from the first comparison through final readback. Keep the reports and both package indexes when replacing a selection. The standalone statements preserve the table definition. <a href="https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into">INSERT OVERWRITE</a> · <a href="https://docs.databricks.com/aws/en/sql/language-manual/delta-delete-from">DELETE FROM</a></p>
+<p>Run the check against the package the table should hold. A missing table or a different hash returns <code>False</code>. The report records the comparison without updating a store marker.</p>
+<pre><code class="lang-python">from load_databricks_first import check_table
+
+passed, report = check_table(spark, Path(bundle), Path(index), target_table)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The work table does not hold the selected package.")</code></pre>
+<p>For an approved replacement, set <code>previous_bundle</code> and <code>previous_index</code> to the verified package currently held in the table. Set <code>bundle</code> and <code>index</code> to the approved replacement. Before overwriting, the operation checks the new staging table and checks that the live table still matches the previous package. If the live table already matches the replacement, it returns a check report without writes.</p>
+<pre><code class="lang-python">from load_databricks_first import replace_verified
+
+passed, report = replace_verified(
+    spark, Path(bundle), Path(index), target_table,
+    previous_bundle=Path(previous_bundle), previous_index=Path(previous_index),
+)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The Databricks replacement comparison failed.")</code></pre>
+<p>To empty the dedicated table during an approved reset, use the exact package currently held. The operator checks all rows against that selection before clearing them and verifies the table is empty afterward. A missing or already empty table requires no write.</p>
+<pre><code class="lang-python">from load_databricks_first import reset_verified
+
+passed, report = reset_verified(spark, Path(bundle), Path(index), target_table)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The Databricks table still contains rows.")</code></pre>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
     </article>
   </div>

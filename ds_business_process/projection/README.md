@@ -256,4 +256,44 @@ if not passed:
 
 The loader verifies the package and skills receipt before contacting Spark. It creates a staging table, checks the reconstructed RDF, and creates the Delta target only if the staging dataset matches. If the target already exists, the entry point compares its RDF without writes. If another operation creates the target during the first load, the final create fails. The loader compares the completed table with the selected package and returns its hash and the source commit. Retain this report with the package index.
 
-If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. This entry point handles first load and read-only repeat checks. Migration of target replacement, marker sync, discovery, reset and recovery is tracked separately. [Store and deployment gaps](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
+If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. Use the following steps for content sync, replacement and reset. Store markers, discovery and interrupted-run recovery are tracked separately. [Store and deployment gaps](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
+
+### Check, replace or reset the Databricks table
+
+Use the dedicated unpartitioned Delta table and the notebook settings above. The check compares canonical RDF content with the selected package. Replace and reset require exclusive write access from the first comparison through final readback. Keep the reports and both package indexes when replacing a selection. The standalone statements preserve the table definition. [INSERT OVERWRITE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into) · [DELETE FROM](https://docs.databricks.com/aws/en/sql/language-manual/delta-delete-from)
+
+Run the check against the package the table should hold. A missing table or a different hash returns `False`. The report records the comparison without updating a store marker.
+
+```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+from load_databricks_first import check_table
+
+passed, report = check_table(spark, Path(bundle), Path(index), target_table)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The work table does not hold the selected package.")
+```
+
+For an approved replacement, set `previous_bundle` and `previous_index` to the verified package currently held in the table. Set `bundle` and `index` to the approved replacement. Before overwriting, the operation checks the new staging table and checks that the live table still matches the previous package. If the live table already matches the replacement, it returns a check report without writes.
+
+```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+from load_databricks_first import replace_verified
+
+passed, report = replace_verified(
+    spark, Path(bundle), Path(index), target_table,
+    previous_bundle=Path(previous_bundle), previous_index=Path(previous_index),
+)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The Databricks replacement comparison failed.")
+```
+
+To empty the dedicated table during an approved reset, use the exact package currently held. The operator checks all rows against that selection before clearing them and verifies the table is empty afterward. A missing or already empty table requires no write.
+
+```python usage=ds_business_process/batches/B72-release-package-inputs/load_databricks_first.py
+from load_databricks_first import reset_verified
+
+passed, report = reset_verified(spark, Path(bundle), Path(index), target_table)
+print(json.dumps(report, indent=2))
+if not passed:
+    raise RuntimeError("The Databricks table still contains rows.")
+```

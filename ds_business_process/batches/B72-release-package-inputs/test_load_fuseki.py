@@ -4,6 +4,7 @@ from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import re
 import sys
 
@@ -227,6 +228,13 @@ def spark(rdfstore, monkeypatch):
     class Spark(fixture.FakeSpark):
         catalog = property(lambda self: self)
         before_create = None
+        on_staging_read = None
+        detail = {"format": "delta", "partitionColumns": []}
+        dtypes = [(column, "string") for column in rdfstore.COLUMNS]
+
+        def table(self, table):
+            assert table in self.tables
+            return SimpleNamespace(dtypes=self.dtypes)
 
         def tableExists(self, table):
             return table in self.tables
@@ -239,9 +247,29 @@ def spark(rdfstore, monkeypatch):
                 result = super().sql(sql.replace("CREATE TABLE ", "CREATE OR REPLACE TABLE ", 1))
                 self.statements[-1] = sql
                 return result
-            create = re.fullmatch(r"CREATE TABLE (\S+) USING DELTA AS SELECT \* FROM (\S+)", sql)
+            detail = re.fullmatch(r"DESCRIBE DETAIL (\S+)", sql)
+            if detail:
+                assert detail[1] in self.tables
+                self.statements.append(sql)
+                return fixture.FakeResult([self.detail])
+            delete = re.fullmatch(r"DELETE FROM (\S+)", sql)
+            if delete:
+                self.statements.append(sql)
+                self.tables[delete[1]].clear()
+                return fixture.FakeResult([])
+            columns = ", ".join(rdfstore.COLUMNS)
+            escaped = re.escape(columns)
+            overwrite = re.fullmatch(rf"INSERT OVERWRITE TABLE (\S+) \({escaped}\) SELECT {escaped} FROM (\S+)", sql)
+            if overwrite:
+                self.statements.append(sql)
+                self.tables[overwrite[1]][:] = self.tables[overwrite[2]]
+                return fixture.FakeResult([])
+            create = re.fullmatch(rf"CREATE TABLE (\S+) USING DELTA AS SELECT {escaped} FROM (\S+)", sql)
             if not create:
-                return super().sql(sql)
+                result = super().sql(sql)
+                if sql.startswith("SELECT ") and "__staging_" in sql and self.on_staging_read:
+                    self.on_staging_read()
+                return result
             self.statements.append(sql)
             table, staging = create.groups()
             if self.before_create:
@@ -254,7 +282,7 @@ def spark(rdfstore, monkeypatch):
     return Spark()
 
 
-def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_package, spark):
+def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_package, spark, rdfstore):
     table = "example_catalog.reference_store.rdf_quads"
     passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
     assert passed and report["published"] and report["action"] == "first-load"
@@ -262,7 +290,8 @@ def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_packa
     assert report["staging"]["hashes_equal"] and report["hashes_equal"]
     assert set(spark.tables) == {table}
     assert spark.statements[0].startswith(f"CREATE TABLE {table}__staging_")
-    assert any(statement.startswith(f"CREATE TABLE {table} USING DELTA AS SELECT * FROM ")
+    columns = ", ".join(rdfstore.COLUMNS)
+    assert any(statement.startswith(f"CREATE TABLE {table} USING DELTA AS SELECT {columns} FROM ")
                for statement in spark.statements)
 
     spark.statements.clear()
@@ -317,3 +346,81 @@ def test_databricks_first_load_refuses_to_promote_a_different_staging_dataset(re
     assert not spark.tables
     assert not any(statement.startswith(f"CREATE TABLE {table} USING DELTA")
                    for statement in spark.statements)
+
+
+@pytest.fixture
+def previous_package(reviewed_package, rdfstore, monkeypatch):
+    new, commit, _ = loader.release_dataset(*reviewed_package)
+    previous = ox.Dataset(list(new)[:-1])
+    previous_path = Path("previous-reviewed-index.json")
+
+    def selection(bundle, index):
+        if index == previous_path:
+            return previous, "previous-commit", rdfstore
+        assert (bundle, index) == reviewed_package
+        return new, commit, rdfstore
+
+    monkeypatch.setattr(load_databricks_first, "release_dataset", selection)
+    return {"previous_bundle": Path("previous-bundle"), "previous_index": previous_path}, previous
+
+
+def test_databricks_replace_verified_and_reset_round_trip(reviewed_package, previous_package, spark, rdfstore):
+    table = "example_catalog.reference_store.rdf_quads"
+    previous_args, previous = previous_package
+    spark.tables[table] = rdfstore.to_rows(previous)
+
+    passed, report = load_databricks_first.check_table(spark, *reviewed_package, table)
+    assert not passed and report["present"] and not report["published"]
+
+    passed, report = load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    assert passed and report["published"] and report["staging"]["hashes_equal"]
+    assert report["previous_commit"] == "previous-commit"
+    assert set(spark.tables) == {table}
+
+    spark.statements.clear()
+    passed, report = load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    assert passed and not report["published"]
+    assert all(sql.startswith(("DESCRIBE DETAIL ", "SELECT ")) for sql in spark.statements)
+
+    passed, report = load_databricks_first.reset_verified(spark, *reviewed_package, table)
+    assert passed and report["published"] and report["actual_quads"] == 0
+    assert spark.tables == {table: []}
+
+    spark.statements.clear()
+    passed, report = load_databricks_first.reset_verified(spark, *reviewed_package, table)
+    assert passed and not report["published"]
+    assert all(sql.startswith(("DESCRIBE DETAIL ", "SELECT ")) for sql in spark.statements)
+
+
+def test_databricks_mutations_refuse_drift_without_touching_target(reviewed_package, previous_package, spark, rdfstore):
+    table = "example_catalog.reference_store.rdf_quads"
+    previous_args, previous = previous_package
+    original = rdfstore.to_rows(previous)
+    unrelated = original[:-1]
+    spark.tables[table] = unrelated
+
+    with pytest.raises(ValueError, match="verified previous package"):
+        load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    with pytest.raises(ValueError, match="specified verified package"):
+        load_databricks_first.reset_verified(spark, *reviewed_package, table)
+    assert all(sql.startswith(("DESCRIBE DETAIL ", "SELECT ")) for sql in spark.statements)
+
+    spark.tables[table] = original
+    spark.on_staging_read = lambda: spark.tables.update({table: unrelated})
+    with pytest.raises(ValueError, match="target changed during staging"):
+        load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    assert not any(sql.startswith("INSERT OVERWRITE") for sql in spark.statements)
+    assert spark.tables == {table: unrelated}
+
+
+def test_databricks_mutations_refuse_an_extra_column_or_partition(reviewed_package, previous_package, spark, rdfstore):
+    table = "example_catalog.reference_store.rdf_quads"
+    previous_args, previous = previous_package
+    spark.tables[table] = rdfstore.to_rows(previous)
+    spark.dtypes = [*spark.dtypes, ("private_note", "string")]
+    with pytest.raises(ValueError, match="exactly the seven RDF string columns"):
+        load_databricks_first.reset_verified(spark, *reviewed_package, table)
+    spark.detail = {"format": "delta", "partitionColumns": ["graph"]}
+    with pytest.raises(ValueError, match="unpartitioned Delta table"):
+        load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    assert all(sql.startswith("DESCRIBE DETAIL ") for sql in spark.statements)
