@@ -302,7 +302,7 @@ if runs dsbp; then
     --rootdir "$ROOT" --confcutdir "$ROOT" scripts/test_check_script.py scripts/test_lane.py "${DSBP_READERS[@]}"
   # Check V1 on the real releases, which check.sh leaves to scripts/check-pinned.sh: a change to
   # registers/baseline-manifests.csv is a change to ds_business_process/ only.
-  run env EPM_PINNED_ONLY=1 uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \
+  run env ONTOLOGY_PINNED_ONLY=1 uv run -q --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \
     --with owlready2==0.51 python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" \
     ds_business_process/validation/test_dsbp_checks.py::test_v1_passes_on_the_real_releases
 fi
@@ -338,7 +338,7 @@ run "$PYTHON" scripts/check_standalone.py
 fi
 
 # The last load's report. A stale report means the stores are behind the packages, not that the ontology is invalid.
-if runs all no-suite && [ -z "$DRY" ] && ! EPM_PINNED_ONLY=1 with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" business_architecture/ontology/projection/test_pipeline.py \
+if runs all no-suite && [ -z "$DRY" ] && ! ONTOLOGY_PINNED_ONLY=1 with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" business_architecture/ontology/projection/test_pipeline.py \
     -k test_the_step_5_report_describes_the_current_inputs_and_passed >/dev/null 2>&1; then
   echo "note: projection-report.json describes an earlier build. Project into Neo4j again when you want the stores current (HOW-TO-UPDATE.md)."
 fi

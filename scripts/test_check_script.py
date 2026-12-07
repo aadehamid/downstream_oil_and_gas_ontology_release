@@ -174,7 +174,7 @@ def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_scrip
         assert line in scoped, words
     assert not any(_is_suite(x) or "--verify" in x for x in scoped)
     # the pinned check V1 on the real releases
-    assert any("EPM_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
+    assert any("ONTOLOGY_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
 
 
 # The tests of SUITE that read the real DS_Business_Process documents along with the rest of the tree. A change to
