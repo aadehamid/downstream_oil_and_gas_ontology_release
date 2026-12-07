@@ -3,10 +3,12 @@
 import argparse
 from collections import Counter
 import csv
+from hashlib import sha256
 import importlib.util
 from io import StringIO
 import json
 import os
+import shutil
 import stat
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -23,6 +25,10 @@ FILE_MAP = "ds_business_process/migration/files.csv"
 RELEASE_INDEX = "package-index.json"
 PREVIEW_INDEX = "preview-index.json"
 CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
+TEXT_CHECK_INPUTS = (
+    "validation/migrated_text.py", "validation/dsbp_checks.py",
+    "registers/company-terms.csv", "registers/company-terms-allowed.csv",
+)
 AUTHORITY_MIGRATIONS = {
     f"business_architecture/business_process/{name}": f"process-authority/{name}"
     for name in (
@@ -590,12 +596,83 @@ def protect_map_output(output, repo, release, index, tracked, rows, *, review, g
         raise ValueError("The output would replace a tracked source file.")
 
 
-def migrated_text_scan():
-    path = HERE.parents[1] / "validation/migrated_text.py"
+def migrated_text_scan(project=HERE.parents[1]):
+    path = project / TEXT_CHECK_INPUTS[0]
     spec = importlib.util.spec_from_file_location("dsbp_migrated_text", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.MigratedTextScan()
+
+
+def bundle_receipt(root):
+    """Record every regular bundle file and its executable bit without following links."""
+    receipt = {}
+    for path in sorted(root.rglob("*")):
+        relative = path.relative_to(root).as_posix()
+        mode = path.lstat().st_mode
+        if stat.S_ISDIR(mode):
+            continue
+        if not stat.S_ISREG(mode) or safe_relative(relative) is None:
+            raise ValueError(f"Expected a regular bundle file: {relative}")
+        with path.open("rb") as stream:
+            digest = sha256()
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        receipt[relative] = (digest.hexdigest(), bool(mode & stat.S_IXUSR))
+    return receipt
+
+
+def audit_selection(rows, expected, repo, release, index, commit, source_tree, predecessor_modes,
+                    *, inventory=False, preview=False, scan_text=False):
+    check_text = scan_text or not inventory
+    with tempfile.TemporaryDirectory(prefix="dsbp-file-audit-") as directory:
+        scratch = Path(directory).resolve()
+        selected_release, selected_index = release, index
+        if release and check_text:
+            if scratch.is_relative_to(release):
+                raise ValueError("The audit snapshot must be outside the release tree.")
+            selected_release = scratch / "bundle"
+            selected_index = scratch / "operator-index.json"
+            # Keep verification and scanning on the same private bytes for all bundle artifact types.
+            shutil.copytree(release, selected_release, symlinks=True)
+            receipt = bundle_receipt(selected_release)
+            read_index = package_index_builder().read_operator_file
+            index_contents = read_index(index)
+            selected_index.write_bytes(index_contents)
+        scan = None
+        if check_text:
+            if inventory:
+                scan = migrated_text_scan()
+            else:
+                policy = scratch / "policy"
+                for relative in TEXT_CHECK_INPUTS:
+                    destination = policy / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(committed_blob(repo, commit, f"ds_business_process/{relative}"))
+                scan = migrated_text_scan(policy)
+
+        aliases = {}
+        skill_modes = {}
+        if selected_release:
+            aliases, marked_preview, index_bytes = indexed_targets(
+                selected_release, selected_index, preview=preview,
+                expected_commit=commit if not inventory else None)
+            aliases.update(verified_viewer_targets(selected_release, selected_index, preview=marked_preview))
+            aliases.update(verified_intake_targets(selected_release, selected_index, preview=marked_preview))
+            skill_modes = verified_skill_targets(
+                selected_release, repo, None if inventory else commit, preview=marked_preview)
+            aliases.update({path: path for path in skill_modes})
+            if any(row["path"] in PROJECTION_MIGRATIONS for row in rows):
+                aliases.update(verified_projection_targets(selected_release, index_bytes, preview=marked_preview))
+        result = audit(
+            rows, expected, repo, selected_release, aliases, source_tree=None if inventory else source_tree,
+            predecessor_modes=predecessor_modes, skill_modes=skill_modes, text_scan=scan)
+        if release and check_text:
+            if bundle_receipt(selected_release) != receipt:
+                raise ValueError("The audit snapshot changed during verification.")
+            if bundle_receipt(release) != receipt or read_index(index) != index_contents:
+                raise ValueError("The assembled bundle or index changed during verification.")
+        return result
 
 
 def main():
@@ -641,21 +718,9 @@ def main():
         output = args.exclusions_out if args.inventory else args.out
         protect_map_output(output, repo, release, args.package_index, tracked, rows, review=args.inventory,
                            git_dirs=git_metadata_dirs(repo) if output is not None else ())
-        aliases = {}
-        skill_modes = {}
-        if release:
-            aliases, marked_preview, index_bytes = indexed_targets(
-                release, args.package_index, preview=args.preview,
-                expected_commit=commit if not args.inventory else None)
-            aliases.update(verified_viewer_targets(release, args.package_index, preview=marked_preview))
-            aliases.update(verified_intake_targets(release, args.package_index, preview=marked_preview))
-            skill_modes = verified_skill_targets(release, repo, None if args.inventory else commit, preview=marked_preview)
-            aliases.update({path: path for path in skill_modes})
-            if any(path in PROJECTION_MIGRATIONS for path in (row["path"] for row in rows)):
-                aliases.update(verified_projection_targets(release, index_bytes, preview=marked_preview))
-        resolved, missing, findings = audit(
-            rows, expected, repo, release, aliases, source_tree=None if args.inventory else source_tree, predecessor_modes=predecessor_modes,
-            skill_modes=skill_modes, text_scan=migrated_text_scan() if args.scan_text or not args.inventory else None)
+        resolved, missing, findings = audit_selection(
+            rows, expected, repo, release, args.package_index, commit, source_tree, predecessor_modes,
+            inventory=args.inventory, preview=args.preview, scan_text=args.scan_text)
     except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")

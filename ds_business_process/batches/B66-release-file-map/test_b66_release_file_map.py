@@ -309,6 +309,7 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
 
 @pytest.mark.parametrize("state", (
     "inventory", "unapproved", "untracked", "stale", "partial", "wrong-order", "crlf", "approved", "v5-fail",
+    "bundle-swap", "index-swap",
 ))
 def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         tmp_path, monkeypatch, capsys, state):
@@ -323,6 +324,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     resolved_target = "releases/core/1.0.0-rc.2/core.ttl"
     (release / resolved_target).parent.mkdir(parents=True)
     (release / resolved_target).write_text("verified package")
+    index = tmp_path / "package-index.json"
+    index.write_bytes(b"index")
     rows = [
         row("unchanged", target),
         row("archived", "", "exclude", "excluded"),
@@ -331,7 +334,7 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     shard = migration / "test-files.csv"
     builder.write_map(shard, rows)
     tracked = {target, shard.relative_to(tmp_path).as_posix()}
-    if state in {"stale", "partial", "wrong-order", "crlf", "approved", "v5-fail"}:
+    if state in {"stale", "partial", "wrong-order", "crlf", "approved", "v5-fail", "bundle-swap", "index-swap"}:
         tracked.add(builder.APPROVED_EXCLUSIONS)
     expected = (
         b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
@@ -364,6 +367,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
 
     def committed_blob(repo, ref, path):
         assert repo == tmp_path and ref == "source-commit"
+        if path.removeprefix("ds_business_process/") in builder.TEXT_CHECK_INPUTS:
+            return (HERE.parents[1] / path.removeprefix("ds_business_process/")).read_bytes()
         reads.append(path)
         return committed if path == builder.APPROVED_EXCLUSIONS else shard.read_bytes()
 
@@ -373,13 +378,25 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     monkeypatch.setattr(builder, "baseline_git", git)
     monkeypatch.setattr(builder, "tree_entries", lambda repo, ref: {path: (b"100644", b"blob", b"id") for path in tracked})
     monkeypatch.setattr(builder, "baseline_modes", lambda repo: {item["path"]: b"100644" for item in rows})
-    monkeypatch.setattr(builder, "indexed_targets", lambda *a, **kw: ({alias: resolved_target}, False, b"index"))
+    def indexed_targets(selected_release, selected_index, **kw):
+        assert selected_index.read_bytes() == b"index"
+        if state in {"bundle-swap", "index-swap"}:
+            assert selected_release != release and selected_index != index
+            if state == "bundle-swap":
+                (release / resolved_target).write_text("changed after verification")
+            else:
+                index.write_bytes(b"changed after verification")
+            assert selected_index.read_bytes() == b"index"
+            assert (selected_release / resolved_target).read_text() == "verified package"
+        return {alias: resolved_target}, False, b"index"
+
+    monkeypatch.setattr(builder, "indexed_targets", indexed_targets)
     for name in ("verified_viewer_targets", "verified_skill_targets", "verified_intake_targets"):
         monkeypatch.setattr(builder, name, lambda *a, **kw: {})
 
     final = tmp_path / "files.csv"
     review = tmp_path / "exclusions-for-review.csv"
-    args = ["build_files_map.py", "--release-tree", str(release), "--package-index", "unused",
+    args = ["build_files_map.py", "--release-tree", str(release), "--package-index", str(index),
             "--out", str(final)]
     if state == "inventory":
         args.extend(["--inventory", "--exclusions-out", str(review)])
@@ -387,6 +404,12 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     if state == "v5-fail":
         assert builder.main() == 1
         assert "V5 migrated text (source): current.txt: company_terms=1" in capsys.readouterr().out
+        assert not final.exists()
+    elif state in {"bundle-swap", "index-swap"}:
+        with pytest.raises(SystemExit) as exc:
+            builder.main()
+        assert exc.value.code == 1
+        assert "bundle or index changed during verification" in capsys.readouterr().err
         assert not final.exists()
     elif state not in {"inventory", "approved"}:
         with pytest.raises(SystemExit) as exc:
@@ -426,6 +449,66 @@ def test_committed_migration_ledger_ignores_working_bytes_and_repository_environ
     tree = builder.baseline_git(tmp_path, "rev-parse", "HEAD^{tree}").decode().strip()
     with pytest.raises((subprocess.CalledProcessError, ValueError)):
         builder.verify_commit(tmp_path, tree)
+
+
+def test_final_text_scan_uses_the_committed_policy(tmp_path):
+    builder.baseline_git(tmp_path, "init", "-q")
+    files = {f"ds_business_process/{name}": (HERE.parents[1] / name).read_bytes()
+             for name in builder.TEXT_CHECK_INPUTS}
+    files["successor.txt"] = b"XPIMS"
+    for relative, data in files.items():
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        builder.baseline_git(tmp_path, "add", relative)
+    builder.baseline_git(tmp_path, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                         "commit", "-qm", "fixture")
+    commit = builder.baseline_git(tmp_path, "rev-parse", "HEAD").decode().strip()
+    policy = [f"ds_business_process/{path}" for path in builder.TEXT_CHECK_INPUTS]
+    builder.baseline_git(tmp_path, "update-index", "--assume-unchanged", *policy)
+    for relative in policy:
+        (tmp_path / relative).write_text("would disable or break the checker")
+    assert not builder.baseline_git(tmp_path, "status", "--porcelain")
+    resolved, missing, findings = builder.audit_selection(
+        [row("old.txt", "successor.txt")], {"old.txt"}, tmp_path, None, None, commit,
+        builder.tree_entries(tmp_path, commit), {},
+    )
+    assert not missing
+    assert resolved[0]["company_terms"] == 1
+    assert findings == ["V5 migrated text (source): successor.txt: company_terms=1"]
+
+
+def test_scanner_reads_only_the_bundle_snapshot(tmp_path, monkeypatch):
+    release = tmp_path / "bundle"
+    predecessor = "business_architecture/ontology/releases/core/2.4.0/counts.json"
+    alias, versioned = "releases/core/counts.json", "releases/core/1.0.0/counts.json"
+    artifact = release / versioned
+    artifact.parent.mkdir(parents=True)
+    artifact.write_bytes(b'{"definition": "XPIMS"}')
+    index = release / "preview-index.json"
+    index.write_bytes(b"index")
+    scanned = []
+
+    def verify(snapshot, selected_index, **kwargs):
+        assert snapshot != release and selected_index.read_bytes() == b"index"
+        assert (snapshot / versioned).read_bytes() == b'{"definition": "XPIMS"}'
+        artifact.write_bytes(b"{}")
+        return {alias: versioned}, True, b"index"
+
+    def scan(name, payload):
+        scanned.append((name, payload))
+        return {}
+
+    monkeypatch.setattr(builder, "indexed_targets", verify)
+    monkeypatch.setattr(builder, "migrated_text_scan", lambda: scan)
+    for name in ("verified_viewer_targets", "verified_intake_targets", "verified_skill_targets"):
+        monkeypatch.setattr(builder, name, lambda *a, **kw: {})
+    with pytest.raises(ValueError, match="bundle or index changed"):
+        builder.audit_selection(
+            [row(predecessor, alias)], {predecessor}, tmp_path, release, index, "",
+            None, {}, inventory=True, preview=True, scan_text=True,
+        )
+    assert scanned == [(versioned, b'{"definition": "XPIMS"}')]
 
 
 def test_final_targets_use_committed_bytes_and_git_modes(tmp_path, monkeypatch):
