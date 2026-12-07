@@ -1,13 +1,14 @@
 """Check the Market Data vocabulary migration against the frozen release."""
 
+import csv
 from pathlib import Path
 import runpy
 
 import pytest
-from rdflib import Graph, Namespace
-from rdflib.namespace import RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
-from ds_business_process.validation.dsbp_checks import module_moved, read_map
+from ds_business_process.validation.dsbp_checks import module_moved
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -20,6 +21,13 @@ DEPLOYMENT_TERMS = {
 }
 KINDS = {"benchmark-kind/crude-marker", "benchmark-kind/product-benchmark"}
 SCHEMES = {"Series", "BenchmarkKind"}
+MARKET = PROJECT / "ontology/market-data"
+BASELINE_SERIES = "The benchmark series, benchmark prices and market prices the market-data module defines."
+CURRENT_SERIES = "The benchmark prices, market prices and price spreads the market-data module defines."
+MAPPING_PROPERTIES = (
+    OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, SKOS.exactMatch, SKOS.closeMatch,
+    SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch,
+)
 
 
 @pytest.fixture(scope="module")
@@ -27,16 +35,23 @@ def graphs():
     verifier = runpy.run_path(str(HERE.parent / "B66-release-file-map/build_files_map.py"))
     frozen = verifier["committed_blob"](verifier["REPO"], verifier["BASELINE"], FROZEN)
     original = Graph().parse(data=frozen, format="turtle")
-    working = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
+    working = Graph().parse(MARKET / "market-data.ttl")
     return original, working
 
 
-def test_mapped_vocabulary_resolves_against_frozen_terms(graphs):
-    original, working = graphs
+@pytest.fixture()
+def terms():
+    names = {str(OLD[name]) for name in DEPLOYMENT_TERMS | KINDS | SCHEMES}
+    with (PROJECT / "migration/market-data-term-map.csv").open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == ["baseline_iri", "new_iri", "status", "note"]
+        rows = list(reader)
+    assert all(None not in row and None not in row.values() for row in rows)
+    return [row for row in rows if row["baseline_iri"] in names]
+
+
+def assert_vocabulary_matches_frozen(original, working, rows):
     selected = DEPLOYMENT_TERMS | KINDS | SCHEMES
-    baseline_iris = {str(OLD[name]) for name in selected}
-    rows = [row for row in read_map(PROJECT / "migration/market-data-term-map.csv")
-            if row["baseline_iri"] in baseline_iris]
     source = Graph()
     for name in selected:
         for statement in original.triples((OLD[name], None, None)):
@@ -46,6 +61,31 @@ def test_mapped_vocabulary_resolves_against_frozen_terms(graphs):
     assert {name for name, row in by_name.items() if row["status"] == "excluded"} == DEPLOYMENT_TERMS
     assert {name for name, row in by_name.items() if row["status"] == "retained"} == KINDS
     assert {name for name, row in by_name.items() if row["status"] == "modified"} == SCHEMES
+
+
+def test_mapped_vocabulary_resolves_against_frozen_terms(graphs, terms):
+    assert_vocabulary_matches_frozen(*graphs, terms)
+    assert all("DSBP-DEC-0240" in row["note"] for row in terms)
+    shapes = Graph().parse(MARKET / "market-data-shapes.ttl")
+    used = {term for triple in shapes for term in triple}
+    assert not {namespace[name] for name in DEPLOYMENT_TERMS for namespace in (OLD, DS)} & used
+
+
+@pytest.mark.parametrize("change", ("missing", "duplicate", "old binding", "new binding", "changed definition"))
+def test_broken_vocabulary_fails(graphs, terms, change):
+    original, candidate = graphs
+    working = Graph() + candidate
+    if change == "missing":
+        terms.pop()
+    elif change == "duplicate":
+        terms.append(terms[0])
+    elif change in {"old binding", "new binding"}:
+        field = OLD.sourceView if change == "old binding" else DS.sourceView
+        working.add((DS.Series, field, Literal("example_view")))
+    else:
+        working.set((DS["benchmark-kind/crude-marker"], SKOS.definition, Literal("Changed definition", lang="en")))
+    with pytest.raises(AssertionError):
+        assert_vocabulary_matches_frozen(original, working, terms)
 
 
 def test_two_benchmark_kinds_keep_their_definitions_and_scheme(graphs):
@@ -71,3 +111,32 @@ def test_current_schemes_index_their_public_terms(graphs):
         assert members
         assert members == set(working.subjects(SKOS.topConceptOf, scheme))
         assert all((term, RDF.type, SKOS.Concept) in working for term in members)
+
+
+def test_modified_schemes_record_current_labels_definitions_and_members(graphs):
+    original, working = graphs
+    assert set(map(str, original.objects(OLD.Series, SKOS.definition))) == {BASELINE_SERIES}
+    assert set(map(str, working.objects(DS.Series, SKOS.definition))) == {CURRENT_SERIES}
+    assert set(map(str, working.objects(DS.Series, RDFS.label))) == {"market prices and spreads"}
+    assert set(map(str, working.objects(DS.BenchmarkKind, RDFS.label))) == {"benchmark kinds"}
+    assert set(working.objects(DS.BenchmarkKind, SKOS.definition)) == set(original.objects(OLD.BenchmarkKind, SKOS.definition))
+    with (HERE / "scheme-members.csv").open(newline="", encoding="utf-8") as stream:
+        inventory = [tuple(URIRef(row[column]) for column in ("scheme", "concept", "type"))
+                     for row in csv.DictReader(stream)]
+    assert len(inventory) == len(set(inventory))
+    assert {scheme for scheme, _, _ in inventory} == {DS.Series, DS.BenchmarkKind}
+    for scheme in (DS.Series, DS.BenchmarkKind):
+        members = {concept for recorded, concept, _ in inventory if recorded == scheme}
+        assert members == set(working.subjects(SKOS.inScheme, scheme))
+        assert members == set(working.objects(scheme, SKOS.hasTopConcept))
+    for _, concept, kind in inventory:
+        assert set(working.objects(concept, RDF.type)) == {SKOS.Concept, kind}
+
+
+def test_trace_adds_no_semantic_mapping_assertions(graphs):
+    _, working = graphs
+    for name in KINDS | SCHEMES:
+        term = DS[name]
+        for predicate in MAPPING_PROPERTIES:
+            assert (term, predicate, None) not in working
+            assert (None, predicate, term) not in working

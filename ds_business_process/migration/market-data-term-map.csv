@@ -1,7 +1,7 @@
 baseline_iri,new_iri,status,note
 https://w3id.org/mpc/ontology/modules/market-data/BenchmarkKind,https://w3id.org/ds-bp/ontology/BenchmarkKind,modified,Keeps the benchmark-kind scheme with a revised label and crude and product kinds. DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/Leg,https://w3id.org/ds-bp/ontology/Leg,modified,Keeps the leg of a crack spread recipe. The current model also records its position.
-https://w3id.org/mpc/ontology/modules/market-data/Series,https://w3id.org/ds-bp/ontology/Series,modified,Keeps the market definition scheme with a revised label and a public reference membership. DSBP-DEC-0240.
+https://w3id.org/mpc/ontology/modules/market-data/Series,https://w3id.org/ds-bp/ontology/Series,modified,Keeps the market definition scheme. Its label changes and its definition names price spreads in place of benchmark series. See the current reference membership in B116 under DSBP-DEC-0240 and DSBP-DEC-0243.
 https://w3id.org/mpc/ontology/modules/market-data/SeriesEnumeration,,excluded,Class for the predecessor's deployed pricing-view enumeration. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/barrels,https://w3id.org/ds-bp/ontology/barrels,modified,Keeps the positive number of barrels assigned to each recipe leg. The recipe establishes whether to add or subtract that leg.
 https://w3id.org/mpc/ontology/modules/market-data/benchmark,https://w3id.org/ds-bp/ontology/benchmark,modified,Keeps the link from a recipe leg to its benchmark price definition.
