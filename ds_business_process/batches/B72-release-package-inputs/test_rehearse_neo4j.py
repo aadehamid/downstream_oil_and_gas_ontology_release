@@ -157,7 +157,10 @@ def test_rehearsal_refuses_login_path_that_passes_through_bundle(rehearsal_args)
     assert not args.work.exists()
 
 
-@pytest.mark.parametrize("target_state", ["populated", "plugin", "different", "matches", "alias", "schema", "extra-schema", "old-server"])
+@pytest.mark.parametrize("target_state", [
+    "populated", "plugin", "different", "matches", "alias", "schema", "extra-schema", "old-server",
+    "missing-kernel", "duplicate-kernel", "enterprise", "old-source", "wrong-n10s", "wrong-apoc",
+])
 def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args, monkeypatch, target_state):
     args = rehearsal_args
     args.plan = False
@@ -183,13 +186,20 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
             if query.startswith("CALL db.info"):
                 records = [{"id": "source-id" if self.source or target_state == "alias" else "target-id", "name": "neo4j"}]
             elif query.startswith("CALL dbms.components"):
-                version = "4.4" if not self.source and target_state == "old-server" else rehearsal.SERVER_VERSION
-                records = [
-                    {"name": "Cypher", "versions": ["5", "25"], "edition": ""},
-                    {"name": "Neo4j Kernel", "versions": [version], "edition": "community"},
-                ]
-            elif query.startswith("RETURN apoc.version"):
-                records = [{"version": rehearsal.SERVER_VERSION}]
+                assert query == "CALL dbms.components() YIELD name, versions, edition RETURN name, versions, edition"
+                old = (self.source and target_state == "old-source") or (not self.source and target_state == "old-server")
+                edition = "enterprise" if target_state == "enterprise" else "community"
+                kernel = {"name": "Neo4j Kernel", "versions": ["4.4" if old else rehearsal.SERVER_VERSION],
+                          "edition": edition}
+                records = [{"name": "Cypher", "versions": ["5", "25"], "edition": ""}]
+                if target_state != "missing-kernel":
+                    records.append(kernel)
+                if target_state == "duplicate-kernel":
+                    records.append(kernel)
+            elif query == "RETURN n10s.version() AS n10s, apoc.version() AS apoc":
+                assert self.source
+                records = [{"n10s": "2025.05.0" if target_state == "wrong-n10s" else rehearsal.N10S_VERSION,
+                            "apoc": "2025.05.0" if target_state == "wrong-apoc" else rehearsal.APOC_VERSION}]
             elif query.startswith("SHOW CONSTRAINTS"):
                 records = self.constraints
             elif query.startswith("SHOW INDEXES"):
@@ -207,8 +217,10 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
                 self.reset = True
                 self.nodes = 0
                 records = []
-            else:
+            elif query == "MATCH (n) RETURN count(n) AS nodes":
                 records = [{"nodes": self.nodes}]
+            else:
+                raise AssertionError(f"Unexpected rehearsal query: {query}")
             return SimpleNamespace(records=records)
 
     def connect(address, *, auth, **_):
@@ -239,13 +251,17 @@ def test_live_rehearsal_checks_both_stores_before_load_and_reset(rehearsal_args,
         rehearsal.execute(args)
         assert all(store.reset for store in stores.values())
         receipt = json.loads((args.work / "rehearsal.json").read_bytes())
+        assert receipt["sourceN10sVersion"] == rehearsal.N10S_VERSION
+        assert receipt["sourceApocVersion"] == rehearsal.APOC_VERSION
         assert receipt["source"] == receipt["target"] == {
             "q01a_rows": 1, "after_reset_nodes": 0, "after_reset_constraints": 0, "after_reset_user_indexes": 0,
         }
     else:
         failure = {"populated": "not empty at start", "plugin": "must run without", "different": "q01a differs",
                    "alias": "same Neo4j database", "schema": "not empty at start", "extra-schema": "unexpected schema",
-                   "old-server": "must run Neo4j Community"}
+                   **dict.fromkeys(("old-server", "old-source", "missing-kernel", "duplicate-kernel", "enterprise"),
+                                   "must run Neo4j Community"),
+                   **dict.fromkeys(("wrong-n10s", "wrong-apoc"), "must run n10s")}
         with pytest.raises(ValueError, match=failure[target_state]):
             rehearsal.execute(args)
         assert not any(store.reset for store in stores.values())

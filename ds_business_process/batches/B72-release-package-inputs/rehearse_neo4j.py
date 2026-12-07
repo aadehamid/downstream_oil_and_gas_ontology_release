@@ -25,6 +25,8 @@ ANSWER = "ds_business_process/regression/answers/q01a-children.csv"
 CORE_SCHEME = "https://w3id.org/ds-bp/ontology/modules/core"
 STEPS = "load,review,tags,copy"
 SERVER_VERSION = "2025.06.2"
+N10S_VERSION = "2025.06.1"
+APOC_VERSION = "2025.06.2"
 LOGIN_KEYS = {"NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE"}
 SOURCE_PROCEDURES = {"n10s.rdf.import.inline", "n10s.rdf.export.cypher", "apoc.periodic.iterate"}
 
@@ -178,9 +180,11 @@ def check_empty_store(driver, role):
     if len(kernel) != 1 or kernel[0]["edition"] != "community" or kernel[0]["versions"] != [SERVER_VERSION]:
         raise ValueError(f"The {role} server must run Neo4j Community {SERVER_VERSION}.")
     if role == "source":
-        version = driver.execute_query("RETURN apoc.version() AS version", database_="neo4j").records
-        if len(version) != 1 or version[0]["version"] != SERVER_VERSION:
-            raise ValueError(f"The source server must run APOC Core {SERVER_VERSION}.")
+        plugins = driver.execute_query(
+            "RETURN n10s.version() AS n10s, apoc.version() AS apoc", database_="neo4j",
+        ).records
+        if len(plugins) != 1 or (plugins[0]["n10s"], plugins[0]["apoc"]) != (N10S_VERSION, APOC_VERSION):
+            raise ValueError(f"The source server must run n10s {N10S_VERSION} and APOC Core {APOC_VERSION}.")
     return info[0]["id"]
 
 
@@ -342,7 +346,8 @@ def execute(args):
         if not args.plan:
             evidence.update(verified_reports(projected, stdout, scratch=scratch, env=env))
             evidence["neo4jVersion"] = SERVER_VERSION
-            evidence["sourceApocVersion"] = SERVER_VERSION
+            evidence["sourceN10sVersion"] = N10S_VERSION
+            evidence["sourceApocVersion"] = APOC_VERSION
             for role, driver in drivers.items():
                 evidence[role] = {"q01a_rows": verify_taxonomy(driver, expected, config["separator"])}
             for role, driver in drivers.items():
