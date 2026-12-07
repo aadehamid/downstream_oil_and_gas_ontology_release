@@ -51,7 +51,7 @@ def test_b97_core_and_migration_reproduce_the_recorded_snapshot(tmp_path):
     assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths.values()} == expected
 
 
-def test_service_development_retains_its_identity_and_has_optional_pilots(current):
+def test_recorded_b97_retains_identity_and_introduces_pilots(current):
     assert current.value(DEVELOPMENT, SKOS.prefLabel, any=False) == NEW_LABEL
     assert (DEVELOPMENT, DS.priorPreferredLabel, OLD_LABEL) in current
     assert current.value(DEVELOPMENT, SKOS.notation, any=False) == Literal("DSBP-P-000503")

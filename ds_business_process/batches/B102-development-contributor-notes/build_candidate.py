@@ -20,7 +20,7 @@ IDENTS = {f"DSBP-P-{n:06}" for n in (*range(493, 505), *range(512, 522))}
 DECISION = "DSBP-DEC-0226"
 BOUNDARY = ("Names participating functional domains only; formal RACI assignments, company posts, "
             "and decision authority belong to the Organization module or the company layer.")
-ASSIGNMENT = re.compile(r"\b(?:responsible|accountable|consulted|informed|approv\w*|owns?|decides?|authority)\b", re.I)
+ASSIGNMENT = re.compile(r"\b(?:responsible|accountable|consulted|informed|approv\w*|owns?|decides?|decisions?|determines?|authority)\b", re.I)
 
 
 def contributor_notes():
@@ -33,7 +33,8 @@ def contributor_notes():
         participants = row["participants"].split(" | ")
         interfaces = row["interfaces"].split(" | ") if row["interfaces"] else []
         functions = participants + interfaces
-        if (len(participants) < 2 or len(functions) != len(set(functions))
+        normalized = {label.strip().casefold() for label in functions}
+        if (len(participants) < 2 or len(functions) != len(normalized)
                 or any(not label.strip() or ASSIGNMENT.search(label) for label in functions)):
             raise ValueError(f"Invalid scope of named functions for {row['process_id']}.")
         detail = f"Participating functions include {', '.join(participants)} as applicable."

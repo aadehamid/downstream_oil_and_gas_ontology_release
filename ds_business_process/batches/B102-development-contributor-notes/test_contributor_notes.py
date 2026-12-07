@@ -1,13 +1,14 @@
 """Check that the contributor notes carry no assignments of formal authority."""
 
 import hashlib
+import re
 from pathlib import Path
 import runpy
 import subprocess
 import sys
 
 import pytest
-from rdflib import Graph, Namespace
+from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import SKOS
 
 HERE = Path(__file__).resolve().parent
@@ -56,13 +57,21 @@ def test_exactly_the_twenty_two_notes_change(predecessor, snapshot):
 def test_participants_and_control_interfaces_are_distinct(snapshot):
     graph = snapshot[0]
     for number in NUMBERS:
-        note = str(graph.value(process(number), SKOS.note, any=False))
-        participants = note.split("Participating functions include ", 1)[1].split(".", 1)[0]
-        assert len(set(participants.split(", "))) >= 2
-        main = note.split("Names participating functional domains only;", 1)[0]
-        forbidden = ("approve", "approval", "owns", "decides", "determine", "responsible", "accountable",
-                     "consulted", "informed", "authority")
-        assert not any(word in main.lower() for word in forbidden)
+        value = graph.value(process(number), SKOS.note, any=False)
+        assert value.language == "en"
+        match = re.fullmatch(
+            r"Cross-functional domain detail: Participating functions include (.+) as applicable\."
+            r"(?: Control or interface input can come from (.+)\.)?"
+            r" Names participating functional domains only; formal RACI assignments, company posts, "
+            r"and decision authority belong to the Organization module or the company layer\.",
+            str(value),
+        )
+        assert match is not None, number
+        participants = [name.strip().casefold() for name in match[1].split(", ")]
+        interfaces = [name.strip().casefold() for name in match[2].split(", ")] if match[2] else []
+        assert len(participants) >= 2 and len(participants + interfaces) == len(set(participants + interfaces))
+        forbidden = r"\b(?:approv\w*|owns?|decides?|decisions?|determines?|responsible|accountable|consulted|informed|authority)\b"
+        assert not any(re.search(forbidden, name) for name in participants + interfaces)
     development = str(graph.value(process(503), SKOS.note))
     assert "Engineering and Operations" in development.split("Control or interface input", 1)[0]
     assert "Regulatory" in development.split("Control or interface input", 1)[1]
@@ -88,6 +97,56 @@ def test_bad_trace_fails_before_the_graph_changes(predecessor, builder, defect):
     with pytest.raises(ValueError, match="Unexpected contributor trace"):
         builder["apply"](graph, traces, approved)
     assert set(graph) == before
+
+
+@pytest.mark.parametrize("defect", ["missing approval", "extra note", "wrong domain"])
+def test_bad_predecessor_facts_fail_before_the_graph_changes(predecessor, builder, defect):
+    original, rows, approved, *_ = predecessor
+    graph = Graph()
+    graph += original
+    node = process(493)
+    domain = builder["DS"].businessDomain
+    if defect == "missing approval":
+        approved = approved - {"DSBP-P-000493"}
+        reason = "missing from the Core approved list"
+    elif defect == "extra note":
+        graph.add((node, SKOS.note, Literal("Another note", lang="en")))
+        reason = "Unexpected predecessor note or domain"
+    else:
+        graph.remove((node, domain, None))
+        reason = "Unexpected predecessor note or domain"
+    before = set(graph)
+    with pytest.raises(ValueError, match=reason):
+        builder["apply"](graph, rows, approved)
+    assert set(graph) == before
+
+
+@pytest.mark.parametrize("invalid", ["Marketing | marketing", "Marketing | determines budget"])
+def test_invalid_participants_are_rejected(builder, tmp_path, monkeypatch, invalid):
+    table = (HERE / "contributors.csv").read_text(encoding="utf-8")
+    first = "DSBP-P-000493,Product and Service Development | Commercial & Marketing,"
+    assert first in table
+    (tmp_path / "contributors.csv").write_text(table.replace(first, f"DSBP-P-000493,{invalid},"))
+    notes = builder["contributor_notes"]
+    monkeypatch.setitem(notes.__globals__, "HERE", tmp_path)
+    with pytest.raises(ValueError, match="Invalid scope of named functions"):
+        notes()
+
+
+def test_only_the_named_predecessor_notes_change(predecessor, snapshot):
+    assert predecessor[2:] == snapshot[2:]
+    prior = {row["baseline_iri"]: row for row in predecessor[1]}
+    current = {row["baseline_iri"]: row for row in snapshot[1]}
+    assert prior.keys() == current.keys()
+    moved = {str(process(number)) for number in NUMBERS}
+    for ident, before in prior.items():
+        after = current[ident]
+        if before["new_iri"] in moved:
+            assert {key for key in before if before[key] != after[key]} == {"note"}
+            assert after["note"].startswith(before["note"] + "; ")
+            assert "(DSBP-DEC-0226)" in after["note"]
+        else:
+            assert before == after
 
 
 def test_b102_reproduces_the_recorded_snapshot(tmp_path, snapshot):

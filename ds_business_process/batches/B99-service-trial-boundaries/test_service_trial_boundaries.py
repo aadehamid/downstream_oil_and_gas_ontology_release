@@ -71,12 +71,14 @@ def test_editorial_note_retains_each_limit_and_the_prior_label_is_in_the_trace(s
     current = snapshot[0]
     editorial = str(current.value(PROCESS, SKOS.editorialNote, any=False))
     for limit in ("wider deployment remained prospective", "no results by feature or customer",
-                  "employee-only", "no results for public customers or fuel purchases", "optional"):
+                  "employee-only", "no results for public customers or fuel purchases", "optional",
+                  "leave trial methods and organizational placement to the operator"):
         assert limit in editorial
     traces = [row for row in snapshot[1] if row["new_iri"] == str(PROCESS)]
     assert len(traces) == 1 and traces[0]["status"] == "modified"
     assert "prior label Conduct Product Development" in traces[0]["note"]
     assert "prototype and pilot evidence (DSBP-DEC-0222)" in traces[0]["note"]
+    assert "; named participating functions (DSBP-DEC-0223)" in traces[0]["note"]
 
 
 def test_only_the_authorized_annotations_change_and_previous_source_links_hold(snapshot, prior):
