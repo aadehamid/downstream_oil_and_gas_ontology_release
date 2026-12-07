@@ -104,3 +104,16 @@ For a [disposable Fuseki rehearsal](../../projection/README.md#rehearse-the-rele
 | `reset` | Use the graph to remove. The result retains the exact reference and fixed Logical Model graphs. |
 
 Save the reports for the live load, check, replacement and reset. If a check fails, compare content with the expected selection before repeating a write. Keep the deployment design file alongside the evidence for design and accountability queries. [Fuseki Graph Store Protocol](https://jena.apache.org/documentation/fuseki2/fuseki-config-endpoint.html)
+
+## Plan the Technical Graph projection for Neo4j
+
+Use the same reviewed Technical Graph selection and the output directory from the [offline reference projection](../../projection/README.md). Set `projection` to the directory containing the projection receipt.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/project_technical_graph.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/project_technical_graph.py \
+    --release-tree "$bundle" --index "$index" --projection "$projection" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"
+```
+
+Add `--preview` for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. The plan links to existing reference nodes where the verified projection contains them. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.

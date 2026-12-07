@@ -162,6 +162,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l3"><a href="#add-reviewed-deployment-bindings">Add reviewed deployment bindings</a></li>
 <li class="l3"><a href="#record-layers-versions-and-runs-with-their-evidence">Record layers, versions and runs with their evidence</a></li>
 <li class="l2"><a href="#rehearse-the-technical-graph-in-rdf-stores">Rehearse the Technical Graph in RDF stores</a></li>
+<li class="l2"><a href="#plan-the-technical-graph-projection-for-neo4j">Plan the Technical Graph projection for Neo4j</a></li>
         </ul>
       </details>
     </nav>
@@ -207,6 +208,13 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>For a <a href="../../projection/README.html#rehearse-the-release-in-fuseki">disposable Fuseki rehearsal</a>, load the indexed reference and the fixed model overlay first. Use <code>--dataset "$dataset"</code> in place of <code>--plan</code>, with <code>dataset</code> set to the disposable loopback URL. Use the owner's approved procedure before connecting to a target. Keep exclusive write access during the comparison and update.</p>
 <div class="tblwrap"><table><thead><tr><th>Action</th><th>Required state and inputs</th></tr></thead><tbody><tr><td><code>load</code></td><td>Use the reviewed graph. The dataset must match the fixed base or already contain the exact selected graph.</td></tr><tr><td><code>check</code></td><td>Use the reviewed graph. The check compares live content with the base and selected overlay.</td></tr><tr><td><code>replace</code></td><td>Use the new reviewed graph and add <code>--previous-technical-dataset</code> and <code>--previous-technical-sha256</code> for the exact overlay already present in the same deployment.</td></tr><tr><td><code>reset</code></td><td>Use the graph to remove. The result retains the exact reference and fixed Logical Model graphs.</td></tr></tbody></table></div>
 <p>Save the reports for the live load, check, replacement and reset. If a check fails, compare content with the expected selection before repeating a write. Keep the deployment design file alongside the evidence for design and accountability queries. <a href="https://jena.apache.org/documentation/fuseki2/fuseki-config-endpoint.html">Fuseki Graph Store Protocol</a></p>
+<h2 id="plan-the-technical-graph-projection-for-neo4j">Plan the Technical Graph projection for Neo4j<a class="hl" href="#plan-the-technical-graph-projection-for-neo4j" aria-label="Link to this section">#</a></h2>
+<p>Use the same reviewed Technical Graph selection and the output directory from the <a href="../../projection/README.html">offline reference projection</a>. Set <code>projection</code> to the directory containing the projection receipt.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/project_technical_graph.py \
+    --release-tree "$bundle" --index "$index" --projection "$projection" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"</code></pre>
+<p>Add <code>--preview</code> for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. The plan links to existing reference nodes where the verified projection contains them. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>
