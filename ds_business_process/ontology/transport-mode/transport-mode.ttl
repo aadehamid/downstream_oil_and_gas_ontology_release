@@ -166,7 +166,7 @@ dsbp:TransportMode a owl:Class ;
     skos:definition "A method of transportation by which crude oil or petroleum products move, or the transfer between methods at a terminal."@en .
 
 <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last amended by T.D. 9346, 72 FR 41223; eCFR text as of 2026-11-30"@en ;
+    dcterms:hasVersion "Section text including amendments through T.D. 9346, 72 FR 41223"@en ;
     dcterms:issued "2007-07-27"^^xsd:date ;
     dcterms:publisher "Internal Revenue Service, U.S. Department of the Treasury (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "26 CFR 48.4081-1, Taxable fuel; definitions"@en ;

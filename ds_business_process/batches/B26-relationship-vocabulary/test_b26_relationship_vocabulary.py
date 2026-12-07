@@ -335,6 +335,7 @@ LATER = {"batches/B30-system-module/sources.csv", "batches/B31-organization-modu
          "batches/B48-refining-depth/sources.csv",
          "batches/B49-renewable-fuels/sources.csv",
          "batches/B34-value-stream-module/sources.csv",
+         "batches/B35-kpi-module/sources.csv",
          "batches/B56-core-review-corrections/sources.csv",
          "batches/B57-order-to-cash/sources.csv"}
 LISTED_IN = "batches/B26-relationship-vocabulary/sources.csv"

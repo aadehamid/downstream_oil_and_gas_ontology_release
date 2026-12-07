@@ -1,0 +1,4 @@
+# CQ 14 and 34: each measure that is built from other measures, its parts and their roles.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?notation ?part ?role WHERE { ?m skos:notation ?notation ; dsbp:hasComponent ?c . ?c dsbp:componentMeasure ?p ; dsbp:componentRole ?role . ?p skos:notation ?part }

@@ -669,7 +669,7 @@ def test_the_readme_states_the_figures(counts):
 
 
 # The fix that moved SCADA's link to Manage Pipeline Control Room (2026-12-02), after its quick check.
-SCADA_FIX_CHECKED = "After 1742cc9, only the record of this review changed."
+SCADA_FIX_CHECKED = "The immediate follow-up recorded the 1742cc9 review."
 
 
 def test_the_decision_row_holds_the_figures(counts):
@@ -687,7 +687,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Independent reviewer (Claude Fable 5.2):" in owner and "DSBP-DEC-0104" in owner
          and "I agree with DSBP-DEC-0105 at 2571f15:" in owner
-         and "After 2571f15, only the record of this review changed." in owner
+         and "The immediate follow-up recorded the 2571f15 review." in owner
          and (owner.endswith("and the module is unchanged.")
               or owner.endswith("After 09132fc, only the record of this review changed.")
               or owner.endswith(SCADA_FIX_CHECKED)))
@@ -698,7 +698,7 @@ def test_the_decision_row_holds_the_figures(counts):
              "now fails an excluded term that comes back, the system approved list lost only excluded terms, and the "
              "rows and BUILD-STATUS agree apart from one sentence owed in the 0105 row.") in owner
     if owner.endswith(SCADA_FIX_CHECKED):
-        assert "After 09132fc, only the record of this review changed, until" in owner
+        assert "The immediate follow-up recorded the 09132fc review." in owner
         assert "moves it to DSBP-P-000737" in owner and "Quick check of 1742cc9" in owner
     assert not re.search(r"\d held", text)
 

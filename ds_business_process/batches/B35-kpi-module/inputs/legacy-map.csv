@@ -1,0 +1,42 @@
+old_measure,old_identifier,old_kind,disposition,new_measure,reason
+unit-utilization,OPM-0001,operational-metric,held,,No regulator or 3 refiners define a unit-level utilization; EIA defines only the crude unit. Stays a candidate.
+crude-utilization,OPM-0002,operational-metric,modified,crude-unit-utilization,EIA definition; company denominator wording removed.
+plan-vs-historical-averages,OPM-0003,plan-variance-diagnostic,excluded,,A comparison view over one team's plan; no public definition. Company layer.
+distillate-yield,OPM-0004,operational-metric,merged,refinery-yield,Product becomes a dimension of refinery yield (EIA); question S2.
+gasoline-yield,OPM-0005,operational-metric,merged,refinery-yield,As distillate yield.
+swing-stream-disposition,OPM-0006,operational-metric,excluded,,Calculation was undefined in 1.2; no public definition.
+clean-product-make,OPM-0007,operational-metric,modified,refinery-net-production,"A volume by product; EIA net production, product group = clean products."
+ngl-balance,OPM-0008,plan-variance-diagnostic,excluded,,One team's balance view; no public definition.
+pipeline-utilization,OPM-0009,operational-metric,held,pipeline-utilization,No public definition found.
+marine-utilization,OPM-0010,operational-metric,held,marine-utilization,No public definition found.
+interregional-volumes,OPM-0011,operational-metric,modified,inter-region-movements,EIA publishes movements between regions by transport mode (WB64 to WB67).
+demand-vs-forecast,OPM-0012,plan-variance-diagnostic,held,forecast-error,Would become forecast error (analysis role); held until forecast error has a tier-1 or 3-company source.
+supply-vs-forecast,OPM-0013,plan-variance-diagnostic,held,forecast-error,"As demand vs. forecast, with flow (supply) as a dimension."
+opening-inventory-vs-plan,OPM-0014,plan-variance-diagnostic,excluded,,Built from inventory (kept) and one team's plan; the variance itself has no public definition. Company layer.
+dpo-input-variance-alert,OPM-0015,alert,excluded,,An alert on one company's tool tables; not a measure.
+crude-value-to-breakeven,OPM-0016,decision-support-indicator,held,crude-breakeven-value,Vendor evidence only; question S4.
+crack-spreads,KPI-0001,market-indicator,relabeled,crack-spread,EIA formula; never a typical KPI.
+gasoline-prices,OPM-0017,market-indicator,merged,product-spot-price,Product becomes a dimension.
+distillate-prices,OPM-0018,market-indicator,merged,product-spot-price,Product becomes a dimension.
+crude-prices,OPM-0019,market-indicator,modified,crude-oil-spot-price,Benchmark instruments become grades and sources (dimensions); benchmark prices live in market-data.
+price-comparison,OPM-0020,market-indicator,modified,location-price-differential,Split: location and quality differentials (both EIA).
+additional-market-prices,OPM-0021,market-indicator,merged,product-spot-price,Renewables and NGL prices as product dimension values.
+tar-activities-tracker,,tracker-or-report,excluded,,"A tracker, not a measure."
+sales-purchase-status,,tracker-or-report,excluded,,"A status view, not a measure."
+production-rate-record,OPM-0022,alert,excluded,,"An event notification, not a measure."
+capital-project-evaluations,,tracker-or-report,excluded,,"A tracker, not a measure."
+mtp-submission-tracker,,tracker-or-report,excluded,,"A tracker, not a measure."
+key-activity-tracker,,tracker-or-report,excluded,,"A tracker, not a measure."
+plan-overview-key-changes,,tracker-or-report,excluded,,"A report, not a measure."
+marketing-performance-vs-plan,OPM-0023,plan-variance-diagnostic,excluded,,Undefined in 1.2 beyond its name; forecast-error covers the volume part.
+regional-site-monitoring,,not-a-measure,excluded,,"A parked capability, not a measure."
+ad-hoc-plan-trends,,not-a-measure,excluded,,"A parked capability, not a measure."
+rm-margin-per-barrel,OPM-0024,operational-metric,modified,refining-margin-per-barrel,Nature financial; one company's segment wording removed; denominator variants in the scope note.
+margin-capture,OPM-0025,operational-metric,modified,margin-capture-rate,Admitted with the analysis role only (stand-in KPI-S); nature financial; benchmark variants in the scope note.
+rm-margin-indicator,OPM-0026,market-indicator,excluded,,One company's own index; formula unpublished.
+refining-opex-per-barrel,OPM-0027,operational-metric,modified,refining-opex-per-barrel,Nature financial; 6 refiners.
+distribution-cost-per-barrel,OPM-0028,operational-metric,excluded,,Defined through one company's affiliate contracts (decision pack 1).
+turnaround-cost-per-barrel,OPM-0029,operational-metric,modified,turnaround-expense,Per-barrel form is one company's; turnaround expense meets the rule.
+turnaround-lost-margin,OPM-0030,operational-metric,excluded,,Needs a counterfactual; one academic source (decision pack 1).
+relative-refining-margin-by-region,KPI-0002,kpi,excluded,,One company's compensation metric (decision pack 1).
+relative-adjusted-ebitda-per-barrel,KPI-0003,kpi,excluded,,One company's compensation metric (decision pack 1).
