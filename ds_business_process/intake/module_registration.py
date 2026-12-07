@@ -8,8 +8,10 @@ from difflib import diff_bytes, unified_diff
 from hashlib import sha256
 from io import BytesIO, StringIO
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -326,7 +328,7 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision, *
 
 
 def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision, *, draft=None):
-    """Apply an approved training patch to a detached checkout and validate the preview."""
+    """Apply an approved training patch to a private checkout and validate the preview."""
     selection = document["selection"]
     if not selection["preview"]:
         raise ValueError("A module registration rehearsal requires a marked preview and a training approval.")
@@ -342,31 +344,45 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
     preview = work / "preview"
     batch = PROJECT / "batches/B72-release-package-inputs"
     module = document["proposal"]["module"]
+    environment = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
     with (work / "rehearsal.log").open("w", encoding="utf-8") as log:
         log.write(f"Source commit: {selection['commit']}\n"
                   f"Source package index SHA-256: {selection['packageIndexSha256']}\n"
+                  f"Proposal SHA-256: {sha256(plan_bytes).hexdigest()}\n"
+                  f"Approval SHA-256: {sha256(approval_bytes).hexdigest()}\n"
+                  f"Patch SHA-256: {sha256(patch).hexdigest()}\n"
                   f"Decision: {decision}\n")
         log.flush()
-        source_patch.command(["git", "--no-replace-objects", "-C", str(source_patch.ROOT), "worktree", "add",
-                              "--detach", str(checkout), selection["commit"]], stdout=log)
-        source_patch.command(["git", "apply", "--check", str(patch_file)], cwd=checkout, stdout=log)
-        source_patch.command(["git", "apply", str(patch_file)], cwd=checkout, stdout=log)
-        verify_registered(checkout, bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft)
-        renderer = checkout / "scripts/build_docs_html.py"
-        source_patch.command([sys.executable, str(renderer)], cwd=checkout, stdout=log)
-        if not (checkout / PROJECT / "ontology" / module / "README.html").is_file():
-            raise ValueError("Use a source commit whose guide builder renders new module README pages.")
-        source_patch.command([sys.executable, str(renderer), "--check"], cwd=checkout, stdout=log)
-        source_patch.command(["git", "diff", "--check"], cwd=checkout, stdout=log)
-        source_patch.command(["git", "add", "--", str(PROJECT)], cwd=checkout, stdout=log)
-        source_patch.command(["git", "-c", "user.name=Ontology rehearsal",
-                              "-c", "user.email=rehearsal@example.org", "commit",
-                              "-m", "Rehearse an approved module registration"], cwd=checkout, stdout=log)
-        source_patch.command([sys.executable, str(batch / "assemble_preview.py"), "--out", str(preview)],
-                             cwd=checkout, stdout=log)
-        source_patch.command([sys.executable, str(batch / "replay_questions.py"), "--release-tree", str(preview),
-                              "--index", str(preview / "preview-index.json"), "--preview"],
-                             cwd=checkout, stdout=log)
+        def run(command):
+            source_patch.command(command, cwd=checkout, stdout=log, env=environment)
+
+        try:
+            checkout.mkdir()
+            run(["git", "-c", "init.templateDir=", "init", "--quiet"])
+            run(["git", "fetch", "--no-tags", str(source_patch.ROOT), selection["commit"]])
+            run(["git", "checkout", "--detach", selection["commit"]])
+            run(["git", "apply", "--check", str(patch_file)])
+            run(["git", "apply", str(patch_file)])
+            verify_registered(checkout, bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft)
+            renderer = checkout / "scripts/build_docs_html.py"
+            run([sys.executable, str(renderer)])
+            if not (checkout / PROJECT / "ontology" / module / "README.html").is_file():
+                raise ValueError("Use a source commit whose guide builder renders new module README pages.")
+            run([sys.executable, str(renderer), "--check"])
+            run(["git", "add", "--", str(PROJECT)])
+            run(["git", "diff", "--cached", "--check"])
+            date = subprocess.check_output(["git", "show", "-s", "--format=%cI", "HEAD"], cwd=checkout,
+                                           env=environment, text=True).strip()
+            environment.update(GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+            run(["git", "-c", "user.name=Ontology rehearsal", "-c", "user.email=rehearsal@example.org",
+                 "-c", "commit.gpgsign=false", "commit", "-m", "Rehearse an approved module registration"])
+            run([sys.executable, str(batch / "assemble_preview.py"), "--out", str(preview)])
+            run([sys.executable, str(batch / "replay_questions.py"), "--release-tree", str(preview),
+                 "--index", str(preview / "preview-index.json"), "--preview"])
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            log.write(f"Rehearsal failed. {error}\n")
+            raise ValueError(f"Module registration rehearsal failed. See {work / 'rehearsal.log'}.") from error
+        log.write("Rehearsal complete. Package checks and competency replay passed.\n")
 
 
 def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *,

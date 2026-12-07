@@ -690,10 +690,12 @@ outside the checkout and bundle. Include `--with pyyaml==6.0.3` and
 
 To review the planned files first, stage the registration patch and run
 `git apply --stat "$patch"`. The rehearsal applies its patch to a detached
-checkout of the selected commit. It verifies the installed registration,
-builds the guides and preview, and runs the registered competency
+checkout of the selected commit in a private Git repository. It verifies
+the installed registration, builds the guides and preview, and runs the registered competency
 questions. Keep `registration.patch`, `rehearsal.log` and the preview index
-from the work directory with the rehearsal evidence.
+from the work directory with the rehearsal evidence. If the run fails
+after creating the work directory, it keeps the partial outputs and
+records the failure in the log. Use a new directory for a retry.
 
 For a worked example, use the [training vocabulary form](examples/onboarding/vocabulary.json)
 and [source locators](examples/onboarding/evidence.json) with a preview that
