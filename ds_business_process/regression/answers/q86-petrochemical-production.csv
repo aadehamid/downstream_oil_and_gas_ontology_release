@@ -1,0 +1,3 @@
+process,label,scope
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000891,Produce Base Petrochemicals,"Includes conversion of feeds such as naphtha and separation of the resulting chemical products. Refinery stream supply, feedstock sourcing, derivative production, sales and physical dispatch belong to their own processes."
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000892,Produce Petrochemical Derivatives,"Includes conversion of intermediates such as ethylene, propylene and ethylene oxide. The production process can use purchased or internally supplied intermediates. Sourcing, sales and physical dispatch belong to their own processes."

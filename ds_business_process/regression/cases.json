@@ -430,5 +430,10 @@
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],
     "queries": ["q76-fuel-ethanol-production", "q77-fuel-ethanol-measures", "q78-plant-dispatch", "q79-fuel-ethanol-shipments"]
+  },
+  "petrochemical-production": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q86-petrochemical-production"]
   }
 }

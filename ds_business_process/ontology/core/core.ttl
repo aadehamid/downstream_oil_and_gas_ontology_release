@@ -11017,20 +11017,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=P>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Make chemicals, synthetic rubber and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000713" ;
-    skos:prefLabel "Petrochemicals"@en ;
-    skos:scopeNote "Includes making and selling chemicals, synthetic rubber and plastics from petrochemical feedstocks, whether in the company's own plants or through a joint venture it holds. Supplying the feedstock streams from a refinery belongs to Refining. A company without this business leaves this process empty."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000714> a skos:Concept ;
     dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=R>,
         <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
@@ -11867,6 +11853,32 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:notation "DSBP-P-000890" ;
     skos:prefLabel "Dispatch Products from Production Sites"@en ;
     skos:scopeNote "Covers actual departure from the production site by any transport mode. For a loaded vehicle or vessel, use departure. For direct transfer, use the verified crossing of the outbound shipping interface. Loading, load administration, transport scheduling, commercial coordination, onward carriage, receipt, terminal operations and statutory reporting are separate. An order, shipping document or settlement entry alone does not establish departure. An onsite transfer that stays within the production site is outside physical dispatch, even when a survey counts it as a refinery shipment. ASCM Ship Product for customers and internal business units helps distinguish dispatch from loading and proof of delivery. Those references cover broader fulfillment and are comparative."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000891> a skos:Concept ;
+    dcterms:source <https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/Steamcracker>,
+        <https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm>,
+        <https://www.shell.com/business-customers/chemicals/manufacturing-locations.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> ;
+    skos:changeNote "B129 adds this production process under DSBP-DEC-0258."@en ;
+    skos:definition "Convert petroleum-derived feedstocks into base chemicals such as ethylene and propylene for subsequent production."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000891" ;
+    skos:prefLabel "Produce Base Petrochemicals"@en ;
+    skos:scopeNote "Includes conversion of feeds such as naphtha and separation of the resulting chemical products. Refinery stream supply, feedstock sourcing, derivative production, sales and physical dispatch belong to their own processes."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000892> a skos:Concept ;
+    dcterms:source <https://www.basf.com/global/en/investors/calendar-and-publications/factbook/segments/chemicals/petrochemicals>,
+        <https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm>,
+        <https://www.shell.com/business-customers/chemicals/manufacturing-locations.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> ;
+    skos:changeNote "B129 adds this production process under DSBP-DEC-0258."@en ;
+    skos:definition "Convert base petrochemical intermediates into downstream products such as polymers and glycols."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000892" ;
+    skos:prefLabel "Produce Petrochemical Derivatives"@en ;
+    skos:scopeNote "Includes conversion of intermediates such as ethylene, propylene and ethylene oxide. The production process can use purchased or internally supplied intermediates. Sourcing, sales and physical dispatch belong to their own processes."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -13775,6 +13787,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "SCOR DS / SCOR 12 Comparison Document"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.basf.com/global/en/investors/calendar-and-publications/factbook/segments/chemicals/petrochemicals> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher factbook as read on the access date"@en ;
+    dcterms:publisher "BASF"@en ;
+    dcterms:title "Petrochemicals"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/Steamcracker> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page as read on the access date"@en ;
+    dcterms:publisher "BASF"@en ;
+    dcterms:title "BASF's steam crackers"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
@@ -14801,6 +14825,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote "The customer's side is DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=P>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
+    skos:definition "Make chemicals, synthetic rubber and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000713" ;
+    skos:prefLabel "Petrochemicals"@en ;
+    skos:scopeNote "Includes making and selling chemicals, synthetic rubber and plastics from petrochemical feedstocks, whether in the company's own plants or through a joint venture it holds. Supplying the feedstock streams from a refinery belongs to Refining. A company without this business leaves this process empty."@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000785> a skos:Concept ;
     dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.106>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
@@ -15340,6 +15378,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "CVR Energy Announces Pricing of $1.25 Billion of 9.250% Senior Secured Notes Due 2032 (Exhibit 99.1 to Form 8-K)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FY2025 Form 10-K"@en ;
+    dcterms:issued "2026-02-20"^^xsd:date ;
+    dcterms:publisher "LyondellBasell Industries N.V."@en ;
+    dcterms:title "LyondellBasell Industries N.V., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001504461-26-000012"@en ;
     dcterms:issued "2026-05-28"^^xsd:date ;
@@ -15421,6 +15466,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "World Kinect Corporation"@en ;
     dcterms:title "World Kinect Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.shell.com/business-customers/chemicals/manufacturing-locations.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page as read on the access date"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Manufacturing locations"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5th edition"@en ;

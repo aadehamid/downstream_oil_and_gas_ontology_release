@@ -1,0 +1,11 @@
+# Which direct Petrochemicals processes make base chemicals and derivatives?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?scope WHERE {
+  ?process a skos:Concept ;
+      skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> ;
+      dsbp:taxonomyLevel 2 ;
+      skos:prefLabel ?label ; skos:scopeNote ?scope .
+}
+ORDER BY ?process

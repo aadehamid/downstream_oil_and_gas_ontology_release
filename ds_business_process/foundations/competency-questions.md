@@ -129,3 +129,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q83. Which product, grade, delivery terms and price basis identify each Chicago biofuel price, and what code does the publisher give it? (DSBP-DEC-0249, DSBP-DEC-0256)
 - Q84. Which settlement definitions does the NYMEX soybean oil and ULSD financial spread use, and how does the exchange calculate its floating price? (DSBP-DEC-0250)
 - Q85. Which publisher or regulator defines each credit price, and what product and timing distinguish the Enterprise NGL quotations? (DSBP-DEC-0251)
+- Q86. Which processes within Petrochemicals make base chemicals and derivatives, and what does each include? (DSBP-DEC-0258)

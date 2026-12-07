@@ -3826,7 +3826,23 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000713",
         "level": 1,
         "name": "Petrochemicals",
-        "description": "Make chemicals, synthetic rubber and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification."
+        "description": "Make chemicals, synthetic rubber and plastics from petroleum-derived feedstocks, in the company's own plants or through a joint venture it holds, and market them, so that those feedstocks reach chemical markets as products to specification.",
+        "children": [
+          {
+            "id": "DSBP-P-000891",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000891",
+            "level": 2,
+            "name": "Produce Base Petrochemicals",
+            "description": "Convert petroleum-derived feedstocks into base chemicals such as ethylene and propylene for subsequent production."
+          },
+          {
+            "id": "DSBP-P-000892",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000892",
+            "level": 2,
+            "name": "Produce Petrochemical Derivatives",
+            "description": "Convert base petrochemical intermediates into downstream products such as polymers and glycols."
+          }
+        ]
       },
       {
         "id": "DSBP-P-000860",
