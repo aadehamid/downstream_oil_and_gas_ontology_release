@@ -79,7 +79,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     architect = (output / guide.ARCHITECT).read_text()
     for obsolete in ("KGCL", "facts.csv", "an AI drafts", "`mkt:", "`vs:", "`dp:", "`orgx:", "`tg:"):
         assert obsolete not in architect
-    assert "(README.md#build-the-offline-forms)" in architect
+    assert "(README.md#change-the-form)" in architect
     assert "(README.md#build-a-pack-for-a-deployment)" in architect
     assert cat.explainer["block"][2]["p"] in respondent and cat.explainer["block"][2]["p"] in html
     assert "reporting cadence" in architect.lower() and "dsbp:grain" in architect
@@ -125,7 +125,9 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     built["lists"]["processes"] = [{"id": parent, "label": "Blend and certify finished fuels", "level": 2}]
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: built)
     pack = tmp_path / "intake"
-    index = tmp_path / "index.json"
+    source = tmp_path / "bundle"
+    source.mkdir()
+    index = source / "index.json"
     options = []
     settings = None
     if custom_settings:
@@ -135,10 +137,10 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
                             .replace('short = "Architect"', 'short = "Ontology reviewer"'), encoding="utf-8")
         options = ["--settings", str(settings)]
         cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=settings.read_bytes()))
-    render_pack.render(tmp_path, index, pack, settings=settings)
-    render_pack.render(tmp_path, index, pack, verify=True, settings=settings)
+    render_pack.render(source, index, pack, settings=settings)
+    render_pack.render(source, index, pack, verify=True, settings=settings)
     filled = tmp_path / f"filled.{format}"
-    args = [str(filled), "--source", str(tmp_path), "--index", str(index), "--pack", str(pack),
+    args = [str(filled), "--source", str(source), "--index", str(index), "--pack", str(pack),
             "--form", intake.form]
 
     def save():
@@ -159,6 +161,18 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
             check_answers.main(args)
         assert omitted.value.code == 2
         assert "settings.toml differs" in capsys.readouterr().err
+        with pytest.raises(SystemExit) as bundled:
+            check_answers.main(args + ["--settings", str(pack / "settings.toml")])
+        assert bundled.value.code == 2
+        assert "outside the pack" in capsys.readouterr().err
+        with pytest.raises(ValueError, match="outside the pack"):
+            render_pack.render(source, index, pack, verify=True, settings=pack / "settings.toml")
+        with pytest.raises(ValueError, match="protected input"):
+            render_pack.render(source, index, source / "intake", settings=settings)
+        unsafe = source / "settings.toml"
+        unsafe.write_bytes(settings.read_bytes())
+        with pytest.raises(ValueError, match="outside the pack"):
+            render_pack.render(source, index, pack, verify=True, settings=unsafe)
         original = settings.read_bytes()
         settings.write_bytes(original + b"\n# changed since the build\n")
         with pytest.raises(SystemExit) as changed:
@@ -215,6 +229,30 @@ def test_pack_build_verify_and_check_accept_a_directory_alias(tmp_path, monkeypa
     file = tmp_path / "answers.json"
     file.write_text(answers.dumps(answers.Intake(form="process-map-request")), encoding="utf-8")
     assert not check_answers.run(file, tmp_path, index, pack).complete
+
+
+def test_operator_directory_alias_is_allowed_but_settings_links_are_refused(tmp_path):
+    source, pack, operator = (tmp_path / name for name in ("source", "pack", "operator"))
+    for path in (source, pack, operator):
+        path.mkdir()
+    content = (render_pack.HERE / "settings.toml").read_bytes()
+    settings = operator / "settings.toml"
+    settings.write_bytes(content)
+    alias = tmp_path / "operator-alias"
+    try:
+        alias.symlink_to(operator, target_is_directory=True)
+        file_alias = operator / "alias.toml"
+        file_alias.symlink_to(settings)
+        hardlink = operator / "hardlink.toml"
+        (pack / "settings.toml").write_bytes(content)
+        os.link(pack / "settings.toml", hardlink)
+    except OSError:
+        pytest.skip("This workstation does not allow filesystem links.")
+    assert render_pack.read_settings(source, pack, alias / "settings.toml") == content
+    with pytest.raises(ValueError, match="regular file"):
+        render_pack.read_settings(source, pack, file_alias)
+    with pytest.raises(ValueError, match="pack copy"):
+        render_pack.read_settings(source, pack, hardlink)
 
 
 def test_checker_reports_invalid_package_turtle_as_input_error(tmp_path, monkeypatch, capsys):
@@ -284,9 +322,39 @@ def test_measure_examples_use_selected_package_records_and_keep_roles_in_order()
         measure_examples.build(spec.replace(b'[example.answers]', b'[example.answers]\n"99.9" = "typo"', 1), cat, selection)
     with pytest.raises(ValueError, match="needs reasons for these measure roles: benchmark"):
         measure_examples.build(spec.replace(b'benchmark = ', b'misspelled = ', 1), cat, selection)
+    local = (render_pack.HERE / "settings.toml").read_bytes()
+    local = local.replace(b'id = "market-price"', b'id = "market-intelligence"')
+    local_cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=local))
+    local_examples = measure_examples.build(spec, local_cat, selection, allow_inapplicable=True)
+    assert set(local_examples) == {"rm-margin-per-barrel"}
+    local = local.replace(b'id = "anyone"', b'id = "employees"')
+    local_cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=local))
+    assert measure_examples.build(spec, local_cat, selection, allow_inapplicable=True) == {}
     measures[1]["informs"] = []
     with pytest.raises(ValueError, match="does not inform the configured example process"):
         measure_examples.build(spec, cat, selection)
+
+
+@pytest.mark.parametrize(("old", "new", "message"), [
+    ('id = "architect"', 'missing_id = "architect"', "needs role entries"),
+    ('id = "architect"', 'id = "business-analyst"', "repeats a role ID"),
+    ('id = "customer"', 'missing_id = "customer"', "nonempty IDs and labels"),
+    ('id = "replica"', 'id = "copied-data"', "absent from 'platform-layers'"),
+])
+def test_checker_rejects_malformed_operator_settings(tmp_path, capsys, old, new, message):
+    from ds_business_process.intake import check_answers
+
+    source = tmp_path / "bundle"
+    source.mkdir()
+    settings = tmp_path / "operator-settings.toml"
+    defaults = (render_pack.HERE / "settings.toml").read_text(encoding="utf-8")
+    assert defaults.count(old) == 1
+    settings.write_text(defaults.replace(old, new), encoding="utf-8")
+    with pytest.raises(SystemExit) as error:
+        check_answers.main(["answer.json", "--source", str(source), "--index", str(source / "index.json"),
+                            "--pack", str(tmp_path / "pack"), "--settings", str(settings)])
+    assert error.value.code == 2
+    assert message in capsys.readouterr().err
 
 
 def test_new_module_checker_rejects_circular_broader_terms():

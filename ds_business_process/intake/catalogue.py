@@ -167,15 +167,32 @@ def load(folder=PACK, *, settings_content=None):
                 "explainer", "fact", "gap"):
         if key not in raw:
             problems.append(f"catalogue.toml has no `{key}`")
-    if "role" not in settings:
-        problems.append("settings.toml has no `role`")
+    roles = settings.get("role")
+    lists = settings.get("list", {})
+    if not isinstance(roles, list) or not roles or any(
+        not isinstance(role, dict) or not isinstance(role.get("id"), str) or not role["id"].strip()
+        for role in roles
+    ):
+        problems.append("settings.toml needs role entries with nonempty IDs.")
+    elif len({role["id"] for role in roles}) != len(roles):
+        problems.append("settings.toml repeats a role ID.")
+    if not isinstance(lists, dict) or any(
+        not isinstance(items, list) or any(
+            not isinstance(item, dict)
+            or any(not isinstance(item.get(key), str) or not item[key].strip() for key in ("id", "label"))
+            or ("active" in item and not isinstance(item["active"], bool))
+            for item in items
+        )
+        for items in lists.values()
+    ):
+        problems.append("settings.toml needs lists of choice entries with nonempty IDs and labels.")
     if problems:
         raise CatalogueError("\n".join(problems))
     cat = Catalogue(
         version=str(raw["version"]), release=str(raw["release"]),
-        roles={r["id"]: r for r in settings["role"]},
+        roles={r["id"]: r for r in roles},
         sections=raw["section"], questions=raw["question"], choices=raw.get("choices", {}),
-        settings_lists=settings.get("list", {}), outcomes=raw["outcome"], sign_off=raw["sign_off"],
+        settings_lists=lists, outcomes=raw["outcome"], sign_off=raw["sign_off"],
         request_fields=raw["request_field"], kind_rules=raw["kind_rule"], explainer=raw["explainer"],
         facts=raw["fact"], gaps=raw["gap"], architect_notes=raw.get("architect", {}).get("notes", []),
         pick_lists=settings.get("pick_list", {}))
@@ -213,7 +230,7 @@ def _problems(cat):
     out += _pick_list_problems(cat.pick_lists)
     for role_id, role in cat.roles.items():
         for key in ("title", "short", "definition", "in_intake"):
-            if not role.get(key):
+            if not isinstance(role.get(key), str) or not role[key].strip():
                 out.append(f"role {role_id!r} has no `{key}`")
     for q in cat.questions:
         qid = q.get("id")
@@ -275,6 +292,13 @@ def _problems(cat):
                 out.append(f"{where} depends on itself")
             if sum(key in cond for key in ("is", "is_not", "answered")) != 1:
                 out.append(f"{where}: a condition has exactly one of `is`, `is_not` and `answered`")
+            if target and target.get("source", "").startswith("settings:"):
+                list_name = target["source"].split(":", 1)[1]
+                allowed = {item["id"] for item in cat.settings_lists.get(list_name, [])}
+                allowed.update(option["id"] for option in target.get("option", []))
+                for condition in ("is", "is_not"):
+                    if condition in cond and cond[condition] not in allowed:
+                        out.append(f"{where} depends on {cond[condition]!r}, which is absent from {list_name!r}.")
         for key in ("narrow_by", "under", "per"):
             if key in q and q[key] not in cat.by_id:
                 out.append(f"{where}: `{key}` names the question {q[key]!r}, which does not exist")

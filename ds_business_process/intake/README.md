@@ -148,7 +148,7 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 The checker requires the settings file used to build the pack. If its bytes
 change, rebuild the pack in a new directory before using the changed choices.
-Keep the previous settings file and pack with requests already in progress.
+Keep the previous settings file and pack with requests already in progress. The pack omits a sample KPI if its example domain or visibility choice is missing from the local settings.
 Distribute the customized pack only to its intended deployment users.
 
 To hide a role, add its exact displayed name to `hide` under

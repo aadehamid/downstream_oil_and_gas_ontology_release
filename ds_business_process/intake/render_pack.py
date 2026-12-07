@@ -38,6 +38,21 @@ def load_selection(source, index, *, preview=False, deployment=None, settings_co
     return cat, built
 
 
+def read_settings(source, pack, settings):
+    """Read external operator settings or the checked-in reference defaults."""
+    verifier = build_picklists.package_index()
+    if settings is None:
+        return verifier.read_regular(HERE / "settings.toml")
+    path = Path(settings)
+    if any(verifier.selector.path_uses_root(path, root) for root in (source, HERE.parents[1], pack)):
+        raise ValueError("Keep intake settings outside the pack, reference bundle and source checkout.")
+    if verifier.same_path(path, Path(pack) / "settings.toml"):
+        raise ValueError("Use the operator's settings file instead of the pack copy.")
+    if verifier.selector.path_uses_root(pack, source):
+        raise ValueError("Keep a customized intake pack outside the reference bundle.")
+    return verifier.read_operator_file(path)
+
+
 def render(source, index, output, *, preview=False, verify=False, deployment=None, settings=None):
     source = Path(source).resolve()
     output = Path(output).absolute()
@@ -46,20 +61,21 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     protected = [Path(index).resolve()] + ([deployment] if deployment is not None else [])
     settings_path = Path(settings) if settings is not None else HERE / "settings.toml"
     protected.append(settings_path)
-    protected_tree = source if deployment is not None else source / "releases"
+    protected_tree = source if deployment is not None or settings is not None else source / "releases"
     verifier.protect_output_paths([output], protected, protected_tree)
     verifier.protect_output_paths([output], [], HERE.parents[1])
     output = verifier.operator_directory(output.parent) / output.name
     if output.is_symlink() or verify != output.is_dir() or (not verify and output.exists()):
         raise ValueError("Use a new output directory to build, or a regular pack directory with --verify.")
-    settings_content = verifier.read_operator_file(settings_path)
+    settings_content = read_settings(source, output, settings)
     cat, built = load_selection(source, index, preview=preview, deployment=deployment,
                                 settings_content=settings_content)
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES) if name != "settings.toml"}
     outputs["settings.toml"] = settings_content
     outputs[measure_examples.SPEC] = verifier.read_regular(HERE / measure_examples.SPEC)
-    filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built)
+    filled = measure_examples.build(outputs[measure_examples.SPEC], cat, built,
+                                    allow_inapplicable=settings is not None)
     column = example_column.example_column(cat, built["lists"], filled.values())
     for name, intake in filled.items():
         outputs[f"examples/{name}.json"] = answers.dumps(intake).encode("utf-8")

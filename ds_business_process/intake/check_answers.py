@@ -14,7 +14,7 @@ from ds_business_process.intake import answers, build_picklists, catalogue, chec
 def run(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None):
     """Read one JSON or workbook answer and return its completeness report."""
     verifier = build_picklists.package_index()
-    settings_content = verifier.read_operator_file(Path(settings) if settings is not None else HERE / "settings.toml")
+    settings_content = render_pack.read_settings(source, pack, settings)
     cat, data = render_pack.load_selection(source, index, preview=preview, deployment=deployment,
                                           settings_content=settings_content)
     pack = Path(pack)

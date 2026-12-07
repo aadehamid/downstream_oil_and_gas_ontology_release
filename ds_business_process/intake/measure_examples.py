@@ -63,7 +63,17 @@ def omit_hidden_choices(fields, questions, lists):
     return {key: value for key, value in fields.items() if value not in ("", [])}
 
 
-def build(specification, cat, built):
+def incompatible_settings(fields, questions, cat):
+    for key in fields:
+        source = questions.get(key, {}).get("source", "")
+        if source.startswith("settings:"):
+            choices = {item["id"] for item in cat.fixed_list(source)}
+            choices.update(item["id"] for item in questions[key].get("option", []))
+            if not set(rules.values(fields, key)) <= choices:
+                yield source
+
+
+def build(specification, cat, built, *, allow_inapplicable=False):
     if "kpi" not in built["versions"]:
         return {}
     measures = {row["notation"]: row for row in built["lists"]["measures"]}
@@ -80,6 +90,11 @@ def build(specification, cat, built):
             "3.7": "anyone", "3.9": "draft", "4.1": "yes", "7.1": "@no-data-yet",
             **spec["answers"],
         }
+        unavailable = set(incompatible_settings(fields, questions, cat))
+        if unavailable:
+            if allow_inapplicable:
+                continue
+            raise ValueError(f"Example {filename} needs choices in {', '.join(sorted(unavailable))}.")
         main_use = fields.get("1.3") or fields["1.2"]
         if main_use not in measure["informs"]:
             raise ValueError(f"{notation} does not inform the configured example process: {main_use}")

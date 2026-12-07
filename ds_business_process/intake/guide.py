@@ -68,7 +68,7 @@ def lists_text(cat, lists):
     today. It is rebuilt with the pack, so an entry the ontology gains and the settings hide shows here."""
     out = ["## The lists your settings change", "",
            "Four of the forms' lists come from the ontology. `settings.toml` says, under `[pick_list.<name>]`, what your organization hides from each and adds to each. The ontology is not changed. This table is rebuilt with the pack and shows each list as it stands.", "",
-           "The intake maintainer edits `settings.toml` when the domain list, role labels or available choices change. Use the build instructions for the same package selection and deployment records. [Rebuild the intake pack](README.md#build-the-offline-forms) · [Build for a deployment](README.md#build-a-pack-for-a-deployment)", "",
+           "The intake maintainer edits the local settings file when domain lists, role labels or choices change. Use the same package selection and deployment records when building or verifying a customized pack. [Rebuild a customized intake pack](README.md#change-the-form) · [Build for a deployment](README.md#build-a-pack-for-a-deployment)", "",
            "| List | Questions | Offered | Hidden | Added |", "|---|---|---|---|---|"]
     detail = []
     for name, module in catalogue.SETTINGS_LISTS.items():
