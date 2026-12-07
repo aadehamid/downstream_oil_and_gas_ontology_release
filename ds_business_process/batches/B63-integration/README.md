@@ -40,7 +40,7 @@ The file ledger proposes superseding five files from `business_architecture/onto
 
 The frozen suite passed all nine tests on December 7, 2026. To replay it, extract `business_architecture/ontology` from the pinned commit with `git archive`. Run this command at the extracted tree's root.
 
-```sh
+```sh usage=business_architecture/ontology/consumer/test_consumer_rules.py
 uv run --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 \
   python -m pytest -q business_architecture/ontology/consumer/test_consumer_rules.py
 ```
