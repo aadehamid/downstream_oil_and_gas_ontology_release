@@ -264,6 +264,7 @@ def test_measure_catalogue_uses_the_named_package_for_eligible_definitions():
     default.add((local.entry, RDF.type, dcat.CatalogRecord))
     default.add((local.entry, OWL.deprecated, Literal(False)))
     default.add((local.entry, foaf.primaryTopic, local.topic))
+    default.add((local.entry, DCTERMS.references, measures["DSBP-M-999999"]))
     for graph, entry, topic in ((default, local.deprecated, local.topic), (default, local.noTopic, None),
                                 (default, local.topicIsMeasure, active), (default, local.selfTopic, local.selfTopic),
                                 (default, local.literalTopic, Literal("dataset")), (default, local.blankTopic, BNode()),
