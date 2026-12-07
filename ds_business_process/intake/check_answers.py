@@ -80,7 +80,8 @@ def record_file(args, destination, document, *, verify, description):
             from ds_business_process.intake import approval
 
             proposal = document["proposal"]
-            decision = approval.verify(verifier.read_operator_file(args.approval), content,
+            approval_bytes = verifier.read_operator_file(args.approval)
+            decision = approval.verify(approval_bytes, content,
                                        preview=document["selection"]["preview"], route=proposal["route"],
                                        signoff_roles=proposal["signOffStatements"])
             if args.stage_source_patch is not None:
@@ -92,7 +93,10 @@ def record_file(args, destination, document, *, verify, description):
                 if patch.exists():
                     raise ValueError("The source patch already exists. Choose a new file.")
                 write_new_file(verifier, patch,
-                               source_patch.build_patch(args.source, args.index, document, sha256(content).hexdigest()),
+                               source_patch.build_patch(args.source, args.index, document,
+                                                        proposal_digest=sha256(content).hexdigest(),
+                                                        approval_digest=sha256(approval_bytes).hexdigest(),
+                                                        decision=decision),
                                "source patch")
             return f"Approval record {decision} matches"
         return "Verified"
@@ -166,7 +170,7 @@ def main(argv=None, *, prog=None):
     output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against --verify-term-change.")
-    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure rename into a Git patch.")
+    parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure term change into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     if args.approval is not None and args.verify_term_change is None:

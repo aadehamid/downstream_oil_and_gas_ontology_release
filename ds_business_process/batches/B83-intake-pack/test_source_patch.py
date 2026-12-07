@@ -73,3 +73,20 @@ def test_stage_requires_an_approval_and_saved_plan(tmp_path, capsys):
     assert wrong.value.code == 2
     assert "--stage-source-patch requires --approval and --verify-term-change" in capsys.readouterr().err
     assert not (tmp_path / "change.patch").exists()
+
+
+def test_source_staging_records_composite_edits_without_private_answers(tmp_path):
+    import json
+
+    path = tmp_path / source_patch.TERM_CHANGES
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"[]\n")
+    document = proposal()
+    document["changes"].append({"predicate": str(SKOS.altLabel), "remove": [], "add": ['"Other name"@en']})
+    document["signOffStatements"] = {"architect": "Private sign-off"}
+    relative, before, after = source_patch.edit_source(tmp_path, document, "a" * 64, "TRAINING-1")
+    assert relative == source_patch.TERM_CHANGES
+    assert before == b"[]\n"
+    assert json.loads(after) == [{"proposal": "a" * 64, "decision": "TRAINING-1",
+                                  "subject": MEASURE, "changes": document["changes"]}]
+    assert path.read_bytes() == before

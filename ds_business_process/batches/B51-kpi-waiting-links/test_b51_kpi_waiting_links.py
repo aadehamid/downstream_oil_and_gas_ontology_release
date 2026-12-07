@@ -759,3 +759,48 @@ def test_kpi_projection_ranges_infer_the_types_of_untyped_records(monkeypatch):
     for property_iri, record_type in expected.items():
         module.remove((property_iri, RDFS.range, record_type))
     assert len(rules.check_rule_1(module, config, sorted(expected))) == len(expected)
+
+
+def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
+    from term_changes import apply
+
+    ds = b51.DS
+    graph, core = rdflib.Graph(), rdflib.Graph()
+    measure = ds["measure/DSBP-M-000101"]
+    primary, old, replacement = (ds[f"process/DSBP-P-000{number}"] for number in (101, 102, 103))
+    for process in (primary, old, replacement):
+        core.add((process, ds.taxonomyLevel, rdflib.Literal(2)))
+        core.add((process, SKOS.inScheme, ds["modules/core"]))
+    graph.add((measure, RDF.type, ds.MeasureDefinition))
+    graph.add((measure, SKOS.notation, rdflib.Literal("DSBP-M-000101")))
+    graph.add((measure, SKOS.prefLabel, rdflib.Literal("Old name", lang="en")))
+    graph.add((measure, SKOS.altLabel, rdflib.Literal("Preferred spelling", lang="en")))
+    graph.add((measure, ds.isMeasureOf, primary))
+    graph.add((measure, ds.informsProcess, old))
+    row = {"notation": "DSBP-M-000101", "measure_key": "sample", "match": "exact", "reason": "Example",
+           "waits_for": ""}
+    links = [{**row, "link": "isMeasureOf", "process": "DSBP-P-000101"},
+             {**row, "link": "informsProcess", "process": "DSBP-P-000102"}]
+    path = tmp_path / "changes.json"
+    record = {"proposal": "a" * 64, "decision": "TRAINING-1", "subject": str(measure), "changes": [
+        {"predicate": str(SKOS.prefLabel), "remove": ['"Old name"@en'], "add": ['"Preferred spelling"@en']},
+        {"predicate": str(SKOS.altLabel), "remove": ['"Preferred spelling"@en'], "add": ['"Old name"@en']},
+        {"predicate": str(ds.informsProcess), "remove": [old.n3()], "add": [replacement.n3()]},
+    ]}
+    path.write_text(json.dumps([record]), encoding="utf-8")
+    wrong = [{**link, "waits_for": "Another process"} for link in links]
+    with pytest.raises(ValueError, match="Resolve the waiting link decision"):
+        apply(rdflib.Graph() + graph, wrong, core, ds, path)
+    duplicated = [*links, dict(links[-1])]
+    with pytest.raises(ValueError, match="unique rows"):
+        apply(rdflib.Graph() + graph, duplicated, core, ds, path)
+
+    result, decisions = apply(graph, links, core, ds, path)
+    assert decisions == ["TRAINING-1"]
+    assert set(graph.objects(measure, SKOS.prefLabel)) == {rdflib.Literal("Preferred spelling", lang="en")}
+    assert set(graph.objects(measure, SKOS.altLabel)) == {rdflib.Literal("Old name", lang="en")}
+    assert set(graph.objects(measure, ds.informsProcess)) == {replacement}
+    assert result == [links[0], {**row, "link": "informsProcess", "process": "DSBP-P-000103",
+                                  "reason": "Approved measure term change (TRAINING-1)."}]
+    with pytest.raises(ValueError, match="does not match the current measure"):
+        apply(graph, result, core, ds, path)

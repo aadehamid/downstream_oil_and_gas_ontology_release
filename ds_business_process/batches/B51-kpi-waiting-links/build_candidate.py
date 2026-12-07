@@ -23,6 +23,8 @@ B35_DIR = HERE.parent / "B35-kpi-module"
 DECISION = "DSBP-DEC-0131"
 
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
+sys.path.insert(0, str(HERE))
+from term_changes import apply as apply_term_changes
 _spec = importlib.util.spec_from_file_location("b35_build_candidate", B35_DIR / "build_candidate.py")
 b35 = importlib.util.module_from_spec(_spec)
 sys.modules.setdefault("b35_build_candidate", b35)
@@ -378,6 +380,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         and (b35.p_iri(row["process"]), RDF.type, SKOS.Concept) in core
     ]
     add_eia_grains(module_new, adopted_eia, ids, b35.read_quotes())
+    links, term_decisions = apply_term_changes(module_new, links, core, DS, HERE / "term-changes.json")
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
@@ -389,6 +392,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
     out["shapes"] = outputs["shapes"] + GRAIN_SHAPE
     manifest = json.loads(b35.manifest(module_text, out["shapes"].encode("utf-8"), len(module_new), c, ready))
     manifest["decisions"] += [DECISION, "DSBP-DEC-0176", RECORD_DECISION, GRAIN_DECISION]
+    manifest["decisions"].extend(decision for decision in term_decisions if decision not in manifest["decisions"])
     manifest["quotations"] += " B51's grain-quotes.csv stays outside the package."
     manifest["questions"]["29"] = ["q29-grain"]
     eia_decisions = b35.eia_decisions(ready)

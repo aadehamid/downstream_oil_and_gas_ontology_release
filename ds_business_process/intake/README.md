@@ -168,6 +168,7 @@ exact approval words in a JSON file in the operator directory. Use these fields.
 | Field | Value |
 | --- | --- |
 | `format` | The number `1`. |
+| `outcome` | `approved`. A rejected or deferred decision cannot stage a patch. |
 | `scope` | `reference` for an unmarked package or `rehearsal` for a marked preview. |
 | `proposalSha256` | The SHA-256 of the saved plan file, including its formatting. |
 | `decision` | The project decision ID for a reference change, or a training ID such as `TRAINING-1` for a rehearsal. |
@@ -180,9 +181,9 @@ decision and signers through the project's approval procedure. Keep the
 approval record with the plan and restrict access as you do for the filled form.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
-## Stage a source patch for a measure rename
+## Stage a source patch for a measure term change
 
-For a plan that changes one measure label, add `--stage-source-patch "$patch"`
+For a plan that changes a measure label, aliases or informed-process links, add `--stage-source-patch "$patch"`
 to the command with `--verify-term-change "$plan" --approval "$approval"`.
 Include `--with pyshacl==0.40.2 --with pyyaml==6.0.3` in the uv dependencies.
 Use a new patch file outside the checkout and bundle. The local checkout must
@@ -190,15 +191,17 @@ hold the Git commit recorded in the plan.
 
 The command rebuilds the selected package from that commit and rehearses the
 edit in a private source copy. It gives you a Git patch when the rebuilt KPI
-graph matches the approved label change. The patch includes the source table
-and the affected generated files. Its header gives the source commit, proposal
-digest and scope. Review the patch and check it with
+graph matches the approved change. A rename by itself edits its ready source
+row. To change aliases or informed-process links, select a package built with
+the delivery term-change register. The patch records those edits in that
+register and updates the generated process-link table when needed. Its header
+gives the source commit, decision, proposal and approval digests, and scope. Review the patch and check it with
 `git apply --check "$patch"` in an isolated checkout of the selected commit.
 Use the project's decision and change procedure before applying the patch.
 Use a patch for a marked preview in a disposable checkout for rehearsal.
 
-For a definition, alias or process-link change, use the graph change procedure
-with the verified plan. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
+For a definition change, use the graph change procedure with the verified plan
+and the public evidence that supports the revision. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 ## Practice with a filled form
 

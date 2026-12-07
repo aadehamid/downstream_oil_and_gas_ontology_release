@@ -13,3 +13,10 @@ The link builder uses B35's RDF graph directly. B35 gives each measure part, rol
 DSBP-DEC-0188 records the calculation grain for the refinery fenceline benzene measure. Section 63.658(f)(1) defines a facility-level result for each 14-day sampling period. Paragraph (f)(2) defines the annual average across the 26 most recent periods and says when to update it. These calculation rules are separate from the reporting schedule. [Verified passages](grain-quotes.csv) · [40 CFR 63.658(f)](https://www.ecfr.gov/current/title-40/section-63.658)
 
 The builder checks the two opened passages against the regulation cited by the measure. It writes the grain, its optional single-string constraint and the saved Q29 answer with the updated package hashes. The EIA-819 measures use the posted workbook cells for the Part 3 plant snapshot and the Part 4 product-line reporting grains. The builder verifies those cells and both EIA citations before adding the grains. A measure with no verified grain remains blank in Q29.
+
+
+The [term-change register](term-changes.json) records approved edits to labels,
+aliases and informed-process links after the waiting-link decisions have run.
+The builder checks each edit against the graph and updates the generated link
+table and manifest. Keep the signed records in the operator directory.
+[Stage a reviewed term change](../../intake/README.md#stage-a-source-patch-for-a-measure-term-change)

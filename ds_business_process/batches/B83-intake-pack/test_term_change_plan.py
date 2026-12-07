@@ -175,6 +175,7 @@ def approvals(plan_bytes, *, major=False, preview=False):
     return {
         "format": 1,
         "scope": "rehearsal" if preview else "reference",
+        "outcome": "approved",
         "proposalSha256": sha256(plan_bytes).hexdigest(),
         "decision": "TRAINING-1" if preview else "DSBP-DEC-9999",
         "signatures": {role: {"name": "Fictional reviewer", "date": "2026-12-07", "words": "Approved for this test."}
@@ -184,6 +185,8 @@ def approvals(plan_bytes, *, major=False, preview=False):
 
 @pytest.mark.parametrize(("field", "value", "message"), [
     ("scope", "reference", "rehearsal scope"),
+    ("outcome", "deferred", "does not approve"),
+    ("outcome", "rejected", "does not approve"),
     ("proposalSha256", "0" * 64, "different term change plan"),
     ("decision", "DSBP-DEC-9999", "training decision ID"),
     ("format", True, "needs format 1"),

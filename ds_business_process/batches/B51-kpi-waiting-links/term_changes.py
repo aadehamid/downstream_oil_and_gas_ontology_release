@@ -1,0 +1,101 @@
+"""Apply reviewed measure names, aliases and informed-process links to the KPI deliverables."""
+
+import json
+import re
+
+from rdflib import Literal, URIRef
+from rdflib.namespace import RDF, SKOS
+from rdflib.util import from_n3
+
+
+def apply(graph, links, core, ds, path):
+    records = json.loads(path.read_bytes())
+    if not isinstance(records, list):
+        raise ValueError("The measure term changes must be an ordered JSON list.")
+    applied = set()
+    decisions = []
+    for record in records:
+        if not isinstance(record, dict) or set(record) != {"proposal", "decision", "subject", "changes"}:
+            raise ValueError("A measure term change needs a proposal digest, decision, subject and changes.")
+        sequence, decision = record["proposal"], record["decision"]
+        if not isinstance(sequence, str) or not re.fullmatch(r"[0-9a-f]{64}", sequence) or sequence in applied:
+            raise ValueError("A measure term change needs a unique proposal SHA-256.")
+        if not isinstance(decision, str) or not re.fullmatch(r"(?:DSBP-DEC-[0-9]{4,}|TRAINING-[0-9]+)", decision):
+            raise ValueError("A measure term change needs a project or rehearsal decision ID.")
+        applied.add(sequence)
+        if decision not in decisions:
+            decisions.append(decision)
+        measure = URIRef(record["subject"])
+        if (measure, RDF.type, ds.MeasureDefinition) not in graph:
+            raise ValueError(f"The approved measure is absent from the KPI graph: {measure}.")
+        changes = record["changes"]
+        if not isinstance(changes, list) or not changes:
+            raise ValueError("An approved measure term change needs at least one RDF edit.")
+        predicates = set()
+        for row in changes:
+            if not isinstance(row, dict) or set(row) != {"predicate", "remove", "add"}:
+                raise ValueError("A measure RDF edit needs a predicate and its removals and additions.")
+            predicate = URIRef(row["predicate"])
+            if predicate not in {SKOS.prefLabel, SKOS.altLabel, ds.informsProcess} or predicate in predicates:
+                raise ValueError(f"Unsupported or repeated measure term predicate: {predicate}.")
+            predicates.add(predicate)
+            removed, added = terms(row["remove"]), terms(row["add"])
+            previous = set(graph.objects(measure, predicate))
+            if not (removed or added) or not removed <= previous or added & previous:
+                raise ValueError(f"The approved edit of {predicate} does not match the current measure.")
+            if predicate == ds.informsProcess:
+                links = edit_links(graph, links, core, ds, measure, decision, removed, added)
+            elif any(not isinstance(term, Literal) or term.language != "en" for term in removed | added):
+                raise ValueError("Measure names and aliases must be English literals.")
+            for term in removed:
+                graph.remove((measure, predicate, term))
+            for term in added:
+                graph.add((measure, predicate, term))
+        preferred = list(graph.objects(measure, SKOS.prefLabel))
+        aliases = {str(term).casefold() for term in graph.objects(measure, SKOS.altLabel)}
+        if (len(preferred) != 1 or not isinstance(preferred[0], Literal) or preferred[0].language != "en"
+                or str(preferred[0]).casefold() in aliases):
+            raise ValueError(f"The approved change gives {measure} an invalid preferred label.")
+    return links, decisions
+
+
+def terms(values):
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise ValueError("An approved RDF change needs a list of RDF terms.")
+    parsed = {from_n3(value) for value in values}
+    if len(parsed) != len(values):
+        raise ValueError("An approved RDF change repeats a term.")
+    return parsed
+
+
+def edit_links(graph, links, core, ds, measure, decision, removed, added):
+    if any(not isinstance(term, URIRef) for term in removed | added):
+        raise ValueError("An informed-process link needs a process IRI.")
+    primary = graph.value(measure, ds.isMeasureOf, any=False)
+    for target in added:
+        if (target == primary or (target, ds.taxonomyLevel, None) not in core
+                or (target, ds.conceptKind, ds["concept-kind/structural-anchor"]) in core
+                or (target, SKOS.inScheme, ds["modules/core"]) not in core):
+            raise ValueError(f"The approved informed-process target is ineligible: {target}.")
+    notation = str(graph.value(measure, SKOS.notation, any=False))
+    measure_rows = [row for row in links if row["notation"] == notation]
+    measure_keys = {row["measure_key"] for row in measure_rows}
+    if len(measure_keys) != 1:
+        raise ValueError(f"The measure needs one key in the delivery link table: {measure}.")
+    measure_key = measure_keys.pop()
+    deleting = {str(term).rsplit("/", 1)[-1] for term in removed}
+    adding = {str(term).rsplit("/", 1)[-1] for term in added}
+    related = [row for row in measure_rows if row["link"] == "informsProcess"]
+    removed_rows = [row for row in related if row["process"] in deleting]
+    if len(removed_rows) != len(deleting) or {row["process"] for row in removed_rows} != deleting:
+        raise ValueError("The removed process links do not match unique rows of the delivery link table.")
+    if any(row["waits_for"] for row in removed_rows):
+        raise ValueError("Resolve the waiting link decision before removing its process.")
+    if adding & {row["process"] for row in related}:
+        raise ValueError("The delivery table already lists an added informed-process target.")
+    keeping = [row for row in links if row not in removed_rows]
+    for target in added:
+        keeping.append({"notation": notation, "measure_key": measure_key, "link": "informsProcess",
+                        "process": str(target).rsplit("/", 1)[-1], "match": "exact",
+                        "reason": f"Approved measure term change ({decision}).", "waits_for": ""})
+    return keeping

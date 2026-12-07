@@ -1,4 +1,4 @@
-"""Stage the source patch for a verified KPI label-change proposal."""
+"""Stage a source patch for a verified KPI term-change proposal."""
 
 import csv
 from difflib import diff_bytes, unified_diff
@@ -26,6 +26,8 @@ INPUTS = PROJECT / "batches/B35-kpi-module/inputs"
 DELIVERY = PROJECT / "batches/B51-kpi-waiting-links/build_candidate.py"
 CORE = PROJECT / "ontology/core/core.ttl"
 MODULE = PROJECT / "ontology/kpi/kpi.ttl"
+TERM_CHANGES = DELIVERY.with_name("term-changes.json")
+LINK_TABLE = PROJECT / "migration/kpi-measure-process-links.csv"
 
 PACKAGE_GRAPH = """
 import json
@@ -118,7 +120,28 @@ def packaged_graph(checkout, root, header, source, output):
     return Graph().parse(output)
 
 
-def build_patch(root, index, document, proposal_digest):
+def edit_source(checkout, proposal, proposal_digest, decision):
+    predicates = {row["predicate"] for row in proposal["changes"]}
+    if predicates == {str(SKOS.prefLabel)}:
+        path, before, after, _, _ = rename_source(checkout, proposal)
+        return path, before, after
+    supported = {str(SKOS.prefLabel), str(SKOS.altLabel), str(build_picklists.DS.informsProcess)}
+    if not predicates or not predicates <= supported:
+        raise ValueError("Use the graph change procedure for a proposal that revises the measure definition.")
+    source = checkout / TERM_CHANGES
+    if not source.is_file():
+        raise ValueError("Choose a package whose source supports approved alias and informed-process edits.")
+    before = source.read_bytes()
+    records = json.loads(before)
+    if not isinstance(records, list):
+        raise ValueError("The measure term changes must be an ordered JSON list.")
+    records.append({"proposal": proposal_digest, "decision": decision, "subject": proposal["subject"],
+                    "changes": proposal["changes"]})
+    after = (json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    return TERM_CHANGES, before, after
+
+
+def build_patch(root, index, document, *, proposal_digest, approval_digest, decision):
     """Return a unified Git patch after checking complete before and after package graphs."""
     root = Path(root).resolve()
     selection = document["selection"]
@@ -147,7 +170,7 @@ def build_patch(root, index, document, proposal_digest):
     with TemporaryDirectory(prefix="kpi-source-patch-") as folder:
         workspace = Path(folder)
         checkout = restore_commit(selection["commit"], workspace)
-        path, source_before, source_after, old, new = rename_source(checkout, proposal)
+        path, source_before, source_after = edit_source(checkout, proposal, proposal_digest, decision)
         before_folder, after_folder = workspace / "before", workspace / "after"
         before = build(checkout, before_folder)
         if not isomorphic(packaged, packaged_graph(checkout, root, header, before_folder / MODULE,
@@ -158,26 +181,32 @@ def build_patch(root, index, document, proposal_digest):
         if before.keys() != after.keys():
             raise ValueError("The source change altered the set of generated KPI files.")
         subject = URIRef(proposal["subject"])
-        packaged.remove((subject, SKOS.prefLabel, old))
-        packaged.add((subject, SKOS.prefLabel, new))
+        for delta in proposal["changes"]:
+            predicate = URIRef(delta["predicate"])
+            for item in delta["remove"]:
+                packaged.remove((subject, predicate, from_n3(item)))
+            for item in delta["add"]:
+                packaged.add((subject, predicate, from_n3(item)))
         rebuilt = packaged_graph(checkout, root, header, after_folder / MODULE, workspace / "after.ttl")
         if not isomorphic(packaged, rebuilt):
             raise ValueError("The rebuilt KPI package does not match the approved RDF change.")
-        validate_renamed_graph(root, selected, rebuilt)
+        validate_kpi_graph(root, selected, rebuilt)
         changes = {path: (source_before, source_after)}
         for name in before:
             if before[name] != after[name]:
+                if name not in {MODULE, MODULE.with_name("manifest.json"), LINK_TABLE}:
+                    raise ValueError(f"The source change affected a generated file outside the term-change scope: {name}.")
                 if (checkout / name).read_bytes() != before[name]:
                     raise ValueError(f"The committed generated file is stale: {name}.")
                 changes[name] = before[name], after[name]
         scope = "rehearsal" if selection["preview"] else "reference"
-        preamble = (f"KPI measure label change ({scope})\n"
-                    f"Source commit: {selection['commit']}\n"
-                    f"Proposal SHA-256: {proposal_digest}\n\n").encode("ascii")
+        preamble = (f"KPI measure term change ({scope})\n"
+                    f"Source commit: {selection['commit']}\nDecision: {decision}\n"
+                    f"Proposal SHA-256: {proposal_digest}\nApproval SHA-256: {approval_digest}\n\n").encode("ascii")
         return preamble + b"".join(patch_file(name, *changes[name]) for name in sorted(changes))
 
 
-def validate_renamed_graph(root, index, rebuilt):
+def validate_kpi_graph(root, index, rebuilt):
     from pyshacl import validate
 
     shapes = build_picklists.read_graph(root, index["packageRecords"]["kpi"]["shapes"])
@@ -190,6 +219,8 @@ def validate_renamed_graph(root, index, rebuilt):
 
 
 def patch_file(path, before, after):
+    if any(content and not content.endswith(b"\n") for content in (before, after)):
+        raise ValueError(f"A patched source file requires a trailing newline: {path}.")
     name = path.as_posix().encode("utf-8")
     return b"".join(diff_bytes(unified_diff, before.splitlines(keepends=True), after.splitlines(keepends=True),
                               fromfile=b"a/" + name, tofile=b"b/" + name))
