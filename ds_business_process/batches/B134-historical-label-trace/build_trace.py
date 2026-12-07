@@ -8,13 +8,14 @@ import json
 from pathlib import Path
 import runpy
 
-from rdflib import Graph, Namespace, URIRef
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 FILES_MAP = runpy.run_path(str(HERE.parent / "B66-release-file-map/build_files_map.py"))
 REPO, BASELINE = FILES_MAP["REPO"], FILES_MAP["BASELINE"]
+AUTHORITY = runpy.run_path(str(PROJECT / "process-authority/authority_graph.py"))
 ORIGINAL_DIR = "business_architecture/ontology/step4/label-report/"
 LABEL_FILES = (
     "label-dispositions-v1.csv", "label-dispositions-v1.1.csv",
@@ -25,6 +26,10 @@ OLD_PROCESSES = "https://w3id.org/mpc/ontology/process/"
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 LABEL_ROLES = ((SKOS.prefLabel, "preferred"), (SKOS.altLabel, "alias"), (DS.priorPreferredLabel, "prior"))
 TRACE_FIELDS = ("predecessor_path", "data_row", "row_sha256", "target_iri", "label_role")
+MAP_FIELDS = ("baseline_iri", "new_iri", "status", "note")
+RECEIPT_FIELDS = ("predecessor_path", "sha256", "git_mode")
+LEDGER = PROJECT / "migration/historical-label-trace-files.csv"
+MERGE_APPROVALS = HERE.parent / "B39-trading-additions/expected-changes.csv"
 
 
 def original(name):
@@ -33,41 +38,69 @@ def original(name):
 
 def label_rows(name):
     blob = original(name).decode("utf-8")
-    reader = csv.DictReader(StringIO(blob, newline=""))
+    reader = csv.DictReader(StringIO(blob, newline=""), strict=True)
     rows = list(reader)
-    if not rows or any(
-        None in row or None in row.values() or not row.get("concept_slug") or not row.get("historical_label")
-        for row in rows
-    ):
+    headers = reader.fieldnames or []
+    if (len(headers) != len(set(headers)) or not {"concept_slug", "historical_label"} <= set(headers)
+            or not rows or any(None in row or None in row.values()
+                               or not row["concept_slug"].strip() or not row["historical_label"].strip()
+                               for row in rows)):
         raise ValueError(f"Invalid predecessor label table: {name}")
     return rows
 
 
-def trace_rows(name, rows, mapping, graph):
+def read_merges():
+    merged = {}
+    with MERGE_APPROVALS.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream, strict=True):
+            if row["change"] != "merge":
+                continue
+            predecessor = OLD_PROCESSES + row["baseline_id"]
+            if predecessor in merged or not row["new_parent"] or "DSBP-DEC-0114" not in row["decision"]:
+                raise ValueError("Expected one approved destination per merged process.")
+            merged[predecessor] = str(DS["process/" + row["new_parent"]])
+    return merged
+
+
+def trace_rows(name, rows, mapping, graph, merged):
+    scheme = AUTHORITY["core_scheme"](graph)
     for ordinal, row in enumerate(rows, 1):
         payload = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        digest = sha256(payload).hexdigest()
         predecessor = OLD_PROCESSES + row["concept_slug"]
+        if predecessor not in mapping:
+            raise ValueError(f"Missing predecessor process in {name}, row {ordinal}.")
         trace = mapping[predecessor]
         target = trace["new_iri"]
+        retired = trace["status"] == "excluded"
+        if retired:
+            old = URIRef(predecessor)
+            if target or not trace["note"].strip() or (old, None, None) in graph or (None, None, old) in graph:
+                raise ValueError(f"Inconsistent excluded process in {name}, row {ordinal}.")
+            target = merged.get(predecessor, "")
+        elif not target or trace["status"] not in {"retained", "relabeled", "modified", "deprecated"}:
+            raise ValueError(f"No current process disposition in {name}, row {ordinal}.")
         if not target:
-            if trace["status"] != "excluded" or not trace["note"].strip():
-                raise ValueError(f"No current process disposition in {name}, row {ordinal}.")
-            role = "excluded-process"
-        else:
-            term = URIRef(target)
-            if not (term, SKOS.prefLabel, None) in graph:
-                raise ValueError(f"Missing current process in {name}, row {ordinal}.")
-            roles = [role for predicate, role in LABEL_ROLES if
-                     row["historical_label"] in {str(value) for value in graph.objects(term, predicate)}]
-            if len(roles) != 1:
-                raise ValueError(f"Expected one verified label role in {name}, row {ordinal}.")
-            role, = roles
-        yield (ORIGINAL_DIR + name, ordinal, sha256(payload).hexdigest(), target, role)
+            yield (ORIGINAL_DIR + name, ordinal, digest, "", "excluded-process")
+            continue
+        term = URIRef(target)
+        AUTHORITY["process_identity"](graph, term, scheme)
+        if AUTHORITY["deprecated"](graph, term) != (trace["status"] == "deprecated"):
+            raise ValueError(f"Unexpected current deprecation state in {name}, row {ordinal}.")
+        label = Literal(row["historical_label"], lang="en")
+        roles = [role for predicate, role in LABEL_ROLES if (term, predicate, label) in graph]
+        if roles not in (["alias"], ["prior"]) or (retired and roles != ["alias"]):
+            raise ValueError(f"Expected one verified label role in {name}, row {ordinal}.")
+        role = "alias-on-merge-survivor" if retired else roles[0]
+        yield (ORIGINAL_DIR + name, ordinal, digest, target, role)
 
 
 def build():
     with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
+        reader = csv.DictReader(stream, strict=True)
+        rows = list(reader)
+    if reader.fieldnames != list(MAP_FIELDS) or any(None in row or None in row.values() for row in rows):
+        raise ValueError("Invalid Core process map.")
     mapping = {row["baseline_iri"]: row for row in rows}
     if len(mapping) != len(rows):
         raise ValueError("Core process mapping repeats a predecessor identity.")
@@ -75,21 +108,56 @@ def build():
     stream = StringIO()
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(TRACE_FIELDS)
+    merged = read_merges()
     for name in LABEL_FILES:
-        writer.writerows(trace_rows(name, label_rows(name), mapping, graph))
+        writer.writerows(trace_rows(name, label_rows(name), mapping, graph, merged))
     return stream.getvalue()
+
+
+def verify_archive():
+    modes = {path: mode for path, mode in FILES_MAP["baseline_modes"](REPO).items()
+             if path.startswith(ORIGINAL_DIR)}
+    if set(modes) != {ORIGINAL_DIR + name for name in HISTORICAL_FILES}:
+        raise ValueError("The protected label-report inventory changed.")
+    with (HERE / "history.csv").open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        receipts = list(reader)
+    expected = [{"predecessor_path": path, "git_mode": mode.decode("ascii"),
+                 "sha256": sha256(FILES_MAP["committed_blob"](REPO, BASELINE, path)).hexdigest()}
+                for path, mode in sorted(modes.items())]
+    if reader.fieldnames != list(RECEIPT_FIELDS) or receipts != expected:
+        raise ValueError("The historical label receipts differ from the protected predecessor.")
+    rows = FILES_MAP["collect"]([LEDGER])
+    _, missing, findings = FILES_MAP["audit"](rows, set(modes), REPO)
+    successor = (HERE / "README.md").relative_to(REPO).as_posix()
+    if missing or findings or any(
+        (row["target_path"], row["disposition"], row["kind"], row["basis"]) != (
+            successor, "superseded", "excluded", "DSBP-DEC-0262 (file exclusion awaits owner approval)"
+        ) or any(row[field] for field in FILES_MAP["COLUMNS"][-4:]) for row in rows
+    ):
+        raise ValueError("The historical label archive ledger differs from the proposed supersessions.")
+    shards = sorted(LEDGER.parent.glob("*-files.csv"))
+    selected = [row for row in FILES_MAP["collect"](shards) if row["path"].startswith(ORIGINAL_DIR)]
+    if selected != rows:
+        raise ValueError("The historical label archive must occur only in its own ledger.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check the checked-in trace without writing it.")
     args = parser.parse_args()
-    expected = build()
+    try:
+        FILES_MAP["verify_commit"](REPO, BASELINE)
+        if args.verify:
+            verify_archive()
+        expected = build()
+    except (OSError, ValueError, csv.Error) as error:
+        parser.exit(1, f"{error}\n")
     path = HERE / "label-trace.csv"
     if args.verify:
         if path.read_bytes() != expected.encode("utf-8"):
             parser.exit(1, "The historical label trace differs from the current Core.\n")
-        print("The historical label trace matches the current Core.")
+        print("The historical label receipts, ledger and trace agree with the protected predecessor and current Core.")
     else:
         print(expected, end="")
 
