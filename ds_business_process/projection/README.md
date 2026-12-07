@@ -420,6 +420,8 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 
 Review the planned name and type changes, new table entries and direct relationships. The plan records environment settings and accepted findings that need further evidence as separate rows. An unobserved object or column stays visible for follow-up. Before any approved change, check the plan against the deployment owner's decision and follow the [update guide](../HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment).
 
+After the deployment owner has approved the exact plan, repeat the command with `--approved-plan "$approved_plan"` and save the staged JSON separately. This stage checks the plan against its original evidence and applies its supported edits to a copy of the expected deployment. The output includes the revised `expected` object, the SHA-256 of its sorted-key JSON serialization, and any review rows that still need follow-up. Keep the stage and the approval together for review before changing the deployment.
+
 ## Compare the store check reports
 
 After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.

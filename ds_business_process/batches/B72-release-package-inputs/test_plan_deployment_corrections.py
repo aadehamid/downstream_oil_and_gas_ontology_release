@@ -107,8 +107,47 @@ def test_cli_writes_only_the_reconstructed_plan_and_refuses_tampering(tmp_path, 
     result = capsys.readouterr()
     assert json.loads(result.out) == corrections.plan(*docs) and not result.err
     assert {path.name for path in tmp_path.iterdir()} == {"expected", "observed", "comparison", "decisions", "review"}
+    approved = tmp_path / "approved-plan"
+    approved.write_bytes(result.out.encode())
+    monkeypatch.setattr(sys, "argv", command + ["--approved-plan", str(approved)])
+    corrections.main()
+    staged = capsys.readouterr()
+    assert json.loads(staged.out) == corrections.stage(*docs, approved.read_bytes()) and not staged.err
     (tmp_path / "review").write_bytes(b"{}")
     with pytest.raises(SystemExit) as error:
         corrections.main()
     assert error.value.code == 2
     assert capsys.readouterr().out == ""
+
+
+def test_approved_plan_stages_the_expected_metadata_and_preserves_follow_up():
+    docs = documents(*inputs())
+    proposal = corrections.plan(*docs)
+    approved = encode(proposal)
+    result = corrections.stage(*docs, approved)
+    assert result == corrections.stage(*docs, approved)
+    updated = result["expected"]
+    assert result["approvedPlanSha256"] == digest(approved)
+    assert result["previousExpectedSha256"] == digest(docs[0])
+    assert result["stagedExpectedSha256"] == digest(corrections.document(updated).encode())
+    assert updated["tables"][0] == {
+        "name": "sample.data.Orders", "type": "MANAGED",
+        "columns": [{"name": "item", "data_type": "LONG"}, {"name": "Price"}],
+    }
+    assert updated["table_edges"] == [{"source": "sample.data.Orders", "target": "sample.data.summary"}]
+    assert updated["tables"][-1] == {"name": "sample.data.history", "type": "MANAGED"}
+    assert result["followUpRows"] == proposal["followUpRows"]
+    assert result["environmentSettingRows"] == proposal["environmentSettingRows"]
+    proposal["actions"][0]["change"]["value"] = "Bad Edit"
+    with pytest.raises(ValueError, match="approved plan differs"):
+        corrections.stage(*docs, encode(proposal))
+
+
+def test_stage_refuses_unresolved_required_rows():
+    expected, observed, report, _, _ = documents(*inputs())
+    open_decisions = export_decisions(report).encode()
+    review = encode(record_decisions(report, open_decisions))
+    docs = (expected, observed, report, open_decisions, review)
+    approved = encode(corrections.plan(*docs))
+    with pytest.raises(ValueError, match="unresolved required rows"):
+        corrections.stage(*docs, approved)

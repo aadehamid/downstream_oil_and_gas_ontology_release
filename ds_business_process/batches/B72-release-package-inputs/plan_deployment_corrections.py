@@ -87,14 +87,70 @@ def plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revie
     }
 
 
+def stage(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, review_bytes, approved_plan_bytes):
+    """Prepare a replacement deployment description from an exact approved plan."""
+    proposal = plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, review_bytes)
+    approved = json.loads(approved_plan_bytes)
+    if document(approved) != document(proposal):
+        raise ValueError("The approved plan differs from the reconstructed correction plan.")
+    if proposal["unresolvedRequiredRows"]:
+        raise ValueError("The deployment review still has unresolved required rows.")
+
+    expected = json.loads(expected_bytes)
+    tables = {table["name"].lower(): table for table in expected["tables"]}
+    links = expected.get("table_edges", [])
+    for entry in proposal["actions"]:
+        change = entry["change"]
+        operation = change["operation"]
+        if operation == "add_table_edge":
+            links.append({"source": tables[change["source"].lower()]["name"],
+                          "target": tables[change["target"].lower()]["name"]})
+            expected["table_edges"] = links
+            continue
+        key = change["table"].lower()
+        value = change["value"]
+        if operation == "add_table":
+            new_table = {"name": change["table"], "type": value}
+            tables[key] = new_table
+            expected["tables"].append(new_table)
+        elif operation == "set_table_spelling":
+            tables[key]["name"] = value
+            for link in links:
+                for end in ("source", "target"):
+                    if link[end].lower() == key:
+                        link[end] = value
+        elif operation == "set_table_type":
+            tables[key]["type"] = value
+        elif operation in {"set_column_spelling", "set_column_type"}:
+            field = "name" if operation == "set_column_spelling" else "data_type"
+            column, = [column for column in tables[key]["columns"]
+                       if column["name"].lower() == change["column"].lower()]
+            column[field] = value
+        else:
+            raise ValueError(f"Unsupported staged operation: {operation}")
+    comparison(expected, json.loads(observed_bytes), as_of_us=json.loads(comparison_bytes).get("asOfUs"))
+    result_bytes = document(expected).encode()
+    return {
+        "format": 1,
+        "approvedPlanSha256": digest(approved_plan_bytes),
+        "previousExpectedSha256": proposal["expectedSha256"],
+        "stagedExpectedSha256": digest(result_bytes),
+        "appliedReviewRows": [key for entry in proposal["actions"] for key in entry["rowIds"]],
+        "followUpRows": proposal["followUpRows"],
+        "environmentSettingRows": proposal["environmentSettingRows"],
+        "expected": expected,
+    }
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for argument in ("expected", "observed", "comparison", "decisions", "review"):
         parser.add_argument(f"--{argument}", type=Path, required=True)
+    parser.add_argument("--approved-plan", type=Path, help="stage the correction after comparing this approved plan")
     args = parser.parse_args()
     try:
-        report = plan(*(getattr(args, name).read_bytes()
-                        for name in ("expected", "observed", "comparison", "decisions", "review")))
+        inputs = [getattr(args, name).read_bytes() for name in ("expected", "observed", "comparison", "decisions", "review")]
+        report = stage(*inputs, args.approved_plan.read_bytes()) if args.approved_plan else plan(*inputs)
     except (AttributeError, csv.Error, KeyError, OSError, TypeError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
     print(json.dumps(report, indent=2))
