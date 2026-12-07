@@ -1,6 +1,8 @@
 """Exercise signed domain activation without modifying the input settings."""
 
 import json
+import subprocess
+import sys
 import tomllib
 
 import pytest
@@ -50,12 +52,22 @@ def test_compare_refuses_unrelated_or_non_activation_edits(altered):
         domain_activation.compare(SETTINGS, altered)
 
 
-def test_compare_only_needs_standard_library(tmp_path, capsys):
+def test_compare_only_needs_standard_library(tmp_path):
     old, new = tmp_path / "before.toml", tmp_path / "after.toml"
     old.write_bytes(SETTINGS)
     new.write_bytes(SETTINGS.replace(b"active = false", b"active = true"))
-    assert intake_main(["compare-domain-settings", str(old), str(new)]) == 0
-    assert json.loads(capsys.readouterr().out)["activations"][0]["id"] == "customer"
+    result = subprocess.run([sys.executable, "-S", "-m", "ds_business_process.intake",
+                             "compare-domain-settings", str(old), str(new)],
+                            cwd=render_pack.HERE.parents[1], capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout)["activations"][0]["id"] == "customer"
+
+
+@pytest.mark.parametrize("question", ["D1", "D2"])
+def test_staging_refuses_blank_name_or_description(question):
+    form = request()
+    form["answers"][question] = "   "
+    with pytest.raises(ValueError, match="needs one domain name and its description|needs a nonblank"):
+        domain_activation.stage(SETTINGS, form)
 
 
 def test_check_stages_only_a_complete_signed_domain_request(tmp_path, monkeypatch, capsys):

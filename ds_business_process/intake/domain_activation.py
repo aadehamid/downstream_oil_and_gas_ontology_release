@@ -46,6 +46,8 @@ def stage(raw, request):
     if len(names) != 1 or len(descriptions) != 1:
         raise ValueError("A domain activation needs one domain name and its description.")
     name, description = (" ".join(values[0].split()) for values in (names, descriptions))
+    if not name or not description:
+        raise ValueError("A domain activation needs a nonblank domain name and description.")
     text = raw.decode("utf-8")
     original = tomllib.loads(text)
     entries = domains(original)
