@@ -1,21 +1,31 @@
 baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/modules/market-data/BenchmarkKind,https://w3id.org/ds-bp/ontology/BenchmarkKind,modified,Keeps the benchmark-kind scheme with a revised label and crude and product kinds. DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/Leg,https://w3id.org/ds-bp/ontology/Leg,modified,Keeps the leg of a crack spread recipe. The current model also records its position.
+https://w3id.org/mpc/ontology/modules/market-data/Series,https://w3id.org/ds-bp/ontology/Series,modified,Keeps the market definition scheme with a revised label and a public reference membership. DSBP-DEC-0240.
+https://w3id.org/mpc/ontology/modules/market-data/SeriesEnumeration,,excluded,Class for the predecessor's deployed pricing-view enumeration. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/barrels,https://w3id.org/ds-bp/ontology/barrels,modified,Keeps the positive number of barrels assigned to each recipe leg. The recipe establishes whether to add or subtract that leg.
 https://w3id.org/mpc/ontology/modules/market-data/benchmark,https://w3id.org/ds-bp/ontology/benchmark,modified,Keeps the link from a recipe leg to its benchmark price definition.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark-kind/crude-marker,https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker,retained,Keeps the published crude price role in crack spread recipes. DSBP-DEC-0240.
+https://w3id.org/mpc/ontology/modules/market-data/benchmark-kind/product-benchmark,https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,retained,Keeps the published refined-product price role in crack spread recipes. DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,modified,Carries the NYMEX NY Harbor ULSD futures contract under CME's contract specification.
 https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-rbob,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,modified,Carries the NYMEX RBOB gasoline futures contract under CME's contract specification.
 https://w3id.org/mpc/ontology/modules/market-data/benchmark/nymex-wti,https://w3id.org/ds-bp/ontology/benchmark/nymex-wti,modified,Carries the NYMEX WTI crude oil futures contract under CME's contract specification.
+https://w3id.org/mpc/ontology/modules/market-data/enumerates,,excluded,Links a deployment enumeration to the measure that it serves. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/additional-market-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/crack-spreads,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/crude-prices-benchmarks,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/crude-prices-differentials,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/distillate-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
 https://w3id.org/mpc/ontology/modules/market-data/enumeration/gasoline-prices,,excluded,Company pricing view and column binding kept in the protected predecessor under DSBP-DEC-0190.
+https://w3id.org/mpc/ontology/modules/market-data/groupColumn,,excluded,Names the grouping column in a deployed view. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
+https://w3id.org/mpc/ontology/modules/market-data/idColumn,,excluded,Names the identifier column in a deployed view. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/leg,https://w3id.org/ds-bp/ontology/leg,modified,Keeps the link from a recipe to its component legs.
 https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd,modified,Keeps the one-barrel ULSD position of the long CME 3:2:1 recipe.
 https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-rbob,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-rbob,modified,Keeps the two-barrel RBOB position of the long CME 3:2:1 recipe.
 https://w3id.org/mpc/ontology/modules/market-data/leg/crack-nymex-3-2-1--nymex-wti,https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-wti,modified,Keeps the three-barrel weight of the WTI leg. The long CME recipe subtracts that leg.
+https://w3id.org/mpc/ontology/modules/market-data/nameColumn,,excluded,Names the display-name column in a deployed view. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/price/propane-mt-belvieu-non-tet,https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet,modified,Defines the Non-TET propane assessment against the Enterprise location in the public OPIS methodology. The predecessor does not identify a publisher or timing window.
+https://w3id.org/mpc/ontology/modules/market-data/priceMasterId,,excluded,Links the definition to the predecessor's internal price master identifier. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/region/chicago,https://w3id.org/ds-bp/ontology/region/chicago,modified,Carries the Chicago market with separate narrower locations from public pricing methods.
 https://w3id.org/mpc/ontology/modules/market-data/region/group-3,https://w3id.org/ds-bp/ontology/region/group-3,modified,Carries the Tulsa pricing location described for the Group 3 market.
 https://w3id.org/mpc/ontology/modules/market-data/region/gulf-coast,,excluded,Company refinery portfolio and its facility memberships remain in the protected predecessor under DSBP-DEC-0205.
@@ -25,4 +35,6 @@ https://w3id.org/mpc/ontology/modules/market-data/region/pnw,https://w3id.org/ds
 https://w3id.org/mpc/ontology/modules/market-data/region/slc,https://w3id.org/ds-bp/ontology/region/slc,modified,Retains the city as a gasoline rack pricing location under DSBP-DEC-0205. Historical series identity stays open.
 https://w3id.org/mpc/ontology/modules/market-data/region/usgc,https://w3id.org/ds-bp/ontology/region/usgc,modified,Defines the U.S. Gulf Coast pricing location using EIA's spot table coverage of Texas and Louisiana ports.
 https://w3id.org/mpc/ontology/modules/market-data/region/west-coast,,excluded,Company refinery portfolio and its facility memberships remain in the protected predecessor under DSBP-DEC-0205.
+https://w3id.org/mpc/ontology/modules/market-data/rowFilter,,excluded,Records the selection rules for a deployed view. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
 https://w3id.org/mpc/ontology/modules/market-data/series/crack-nymex-3-2-1,https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,modified,Keeps the CME 3:2:1 futures recipe with the three named contracts and a recorded position for each leg.
+https://w3id.org/mpc/ontology/modules/market-data/sourceView,,excluded,Names the deployed view. Keep its exact definition in the protected predecessor under DSBP-DEC-0240.
