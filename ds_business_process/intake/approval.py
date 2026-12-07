@@ -17,8 +17,8 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles):
     """Check the record's scope, plan digest, decision reference and required sign-offs."""
     record = json.loads(raw, object_pairs_hook=unique_fields)
     keys = {"format", "outcome", "scope", "proposalSha256", "decision", "signatures"}
-    if not isinstance(record, dict) or set(record) != keys or type(record["format"]) is not int or record["format"] != 1:
-        raise ValueError("The approval record needs format 1, outcome, scope, proposalSha256, decision and signatures.")
+    if not isinstance(record, dict) or set(record) != keys or type(record["format"]) is not int or record["format"] != 2:
+        raise ValueError("The approval record needs format 2, outcome, scope, proposalSha256, decision and signatures.")
     if record["outcome"] != "approved":
         raise ValueError("The decision record does not approve the term change.")
     if record["proposalSha256"] != sha256(plan_bytes).hexdigest():

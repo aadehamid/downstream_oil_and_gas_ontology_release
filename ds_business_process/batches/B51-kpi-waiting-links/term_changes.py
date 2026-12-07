@@ -8,24 +8,36 @@ from rdflib.namespace import RDF, SKOS
 from rdflib.util import from_n3
 
 
-def apply(graph, links, core, ds, path):
+def apply(graph, links, core, ds, path, *, register, rehearsal=False):
     records = json.loads(path.read_bytes())
     if not isinstance(records, list):
         raise ValueError("The measure term changes must be an ordered JSON list.")
     applied = set()
     decisions = []
+    known_decisions = (set(re.findall(r"^\| (DSBP-DEC-[0-9]{4,}) \|", register.read_text(encoding="utf-8"), re.M))
+                       if records else set())
     for record in records:
-        if not isinstance(record, dict) or set(record) != {"proposal", "decision", "subject", "changes"}:
-            raise ValueError("A measure term change needs a proposal digest, decision, subject and changes.")
+        if not isinstance(record, dict) or set(record) != {"proposal", "approval", "decision", "subject", "changes"}:
+            raise ValueError("A measure term change needs proposal and approval digests, a decision, subject and changes.")
         sequence, decision = record["proposal"], record["decision"]
         if not isinstance(sequence, str) or not re.fullmatch(r"[0-9a-f]{64}", sequence) or sequence in applied:
             raise ValueError("A measure term change needs a unique proposal SHA-256.")
-        if not isinstance(decision, str) or not re.fullmatch(r"(?:DSBP-DEC-[0-9]{4,}|TRAINING-[0-9]+)", decision):
+        if not isinstance(record["approval"], str) or not re.fullmatch(r"[0-9a-f]{64}", record["approval"]):
+            raise ValueError("A measure term change needs an approval SHA-256.")
+        if not isinstance(decision, str):
             raise ValueError("A measure term change needs a project or rehearsal decision ID.")
+        if re.fullmatch(r"TRAINING-[0-9]+", decision):
+            if not rehearsal:
+                raise ValueError("A training term change requires a rehearsal build.")
+        elif decision not in known_decisions:
+            raise ValueError(f"The measure term change decision is absent from the register: {decision}.")
         applied.add(sequence)
         if decision not in decisions:
             decisions.append(decision)
-        measure = URIRef(record["subject"])
+        subject = record["subject"]
+        if not isinstance(subject, str) or not subject.startswith(f"{ds}measure/"):
+            raise ValueError("A measure term change needs a KPI measure IRI.")
+        measure = URIRef(subject)
         if (measure, RDF.type, ds.MeasureDefinition) not in graph:
             raise ValueError(f"The approved measure is absent from the KPI graph: {measure}.")
         changes = record["changes"]
@@ -45,14 +57,17 @@ def apply(graph, links, core, ds, path):
                 raise ValueError(f"The approved edit of {predicate} does not match the current measure.")
             if predicate == ds.informsProcess:
                 links = edit_links(graph, links, core, ds, measure, decision, removed, added)
-            elif any(not isinstance(term, Literal) or term.language != "en" for term in removed | added):
+            elif any(not isinstance(term, Literal) or term.language != "en" or not str(term).strip()
+                     for term in removed | added):
                 raise ValueError("Measure names and aliases must be English literals.")
             for term in removed:
                 graph.remove((measure, predicate, term))
             for term in added:
                 graph.add((measure, predicate, term))
         preferred = list(graph.objects(measure, SKOS.prefLabel))
-        aliases = {str(term).casefold() for term in graph.objects(measure, SKOS.altLabel)}
+        aliases = [str(term).casefold() for term in graph.objects(measure, SKOS.altLabel)]
+        if len(aliases) != len(set(aliases)):
+            raise ValueError(f"The approved change gives {measure} duplicate aliases.")
         if (len(preferred) != 1 or not isinstance(preferred[0], Literal) or preferred[0].language != "en"
                 or str(preferred[0]).casefold() in aliases):
             raise ValueError(f"The approved change gives {measure} an invalid preferred label.")

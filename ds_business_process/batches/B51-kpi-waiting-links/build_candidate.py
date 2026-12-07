@@ -352,7 +352,7 @@ def add_eia_grains(graph, adopted, ids, quotes):
         graph.set((measure, DS.grain, Literal(grain)))
 
 
-def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
+def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=False) -> dict:
     """Apply waiting links to the B35 graph without reassigning its blank-node identifiers."""
     module_new, remaining, links, report = apply(module, rows_of(outputs["pending"]), rows_of(outputs["links"]), core)
     module_new.add((DS.classificationValue, RDFS.range, SKOS.Concept))
@@ -380,7 +380,9 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph) -> dict:
         and (b35.p_iri(row["process"]), RDF.type, SKOS.Concept) in core
     ]
     add_eia_grains(module_new, adopted_eia, ids, b35.read_quotes())
-    links, term_decisions = apply_term_changes(module_new, links, core, DS, HERE / "term-changes.json")
+    links, term_decisions = apply_term_changes(module_new, links, core, DS, HERE / "term-changes.json",
+                                               register=b35.DSBP_ROOT / "registers/decision-register.md",
+                                               rehearsal=rehearsal)
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))
     module_text = (module_new.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
@@ -451,10 +453,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--core", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--rehearsal-term-changes", action="store_true", help="Allow training records in a disposable build.")
     args = parser.parse_args()
     core = b35.d.load(args.core)
     predecessor, module = b35.build_with_graph(core)
-    outputs = build(predecessor, core, module)
+    outputs = build(predecessor, core, module, rehearsal=args.rehearsal_term_changes)
     targets = {**b35.OUT, "report": HERE / "link-results.csv", "answer:q29-grain": GRAIN_ANSWER}
     for name in EIA_QUERIES.values():
         key = f"answer:{name}"

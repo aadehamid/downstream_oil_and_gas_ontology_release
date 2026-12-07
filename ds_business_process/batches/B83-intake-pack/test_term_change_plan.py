@@ -173,7 +173,7 @@ def test_command_refuses_two_output_actions(tmp_path, capsys, package):
 def approvals(plan_bytes, *, major=False, preview=False):
     roles = ("data-owner", "architect", "ontology-owner") if major else ("data-owner", "architect")
     return {
-        "format": 1,
+        "format": 2,
         "scope": "rehearsal" if preview else "reference",
         "outcome": "approved",
         "proposalSha256": sha256(plan_bytes).hexdigest(),
@@ -189,7 +189,8 @@ def approvals(plan_bytes, *, major=False, preview=False):
     ("outcome", "rejected", "does not approve"),
     ("proposalSha256", "0" * 64, "different term change plan"),
     ("decision", "DSBP-DEC-9999", "training decision ID"),
-    ("format", True, "needs format 1"),
+    ("format", True, "needs format 2"),
+    ("format", 1, "needs format 2"),
     ("signatures", {}, "sign-off roles"),
 ])
 def test_approval_record_refuses_changed_identity(field, value, message):

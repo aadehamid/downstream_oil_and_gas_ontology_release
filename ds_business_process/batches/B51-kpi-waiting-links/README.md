@@ -18,5 +18,8 @@ The builder checks the two opened passages against the regulation cited by the m
 The [term-change register](term-changes.json) records approved edits to labels,
 aliases and informed-process links after the waiting-link decisions have run.
 The builder checks each edit against the graph and updates the generated link
-table and manifest. Keep the signed records in the operator directory.
+table and manifest. Reference decisions must appear in the project decision
+register. The default build refuses training decisions. Use
+`--rehearsal-term-changes` in a disposable checkout. Keep the signed records in
+the operator directory.
 [Stage a reviewed term change](../../intake/README.md#stage-a-source-patch-for-a-measure-term-change)

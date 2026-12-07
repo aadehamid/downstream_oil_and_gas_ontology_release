@@ -105,9 +105,10 @@ def rename_source(checkout, proposal):
     return path, content, converted.getvalue().encode("utf-8"), old, new
 
 
-def build(checkout, output):
+def build(checkout, output, *, rehearsal=False):
+    flags = ["--rehearsal-term-changes"] if rehearsal else []
     command([sys.executable, "-I", "-B", str(checkout / DELIVERY), "--core", str(checkout / CORE),
-             "--out-dir", str(output / PROJECT)], cwd=checkout, stdout=subprocess.DEVNULL)
+             "--out-dir", str(output / PROJECT), *flags], cwd=checkout, stdout=subprocess.DEVNULL)
     return {path.relative_to(output): path.read_bytes() for path in output.rglob("*") if path.is_file()}
 
 
@@ -120,23 +121,24 @@ def packaged_graph(checkout, root, header, source, output):
     return Graph().parse(output)
 
 
-def edit_source(checkout, proposal, proposal_digest, decision):
+def edit_source(checkout, proposal, proposal_digest, approval_digest, decision):
     predicates = {row["predicate"] for row in proposal["changes"]}
-    if predicates == {str(SKOS.prefLabel)}:
-        path, before, after, _, _ = rename_source(checkout, proposal)
-        return path, before, after
+    source = checkout / TERM_CHANGES
+    before = source.read_bytes() if source.is_file() else None
+    records = json.loads(before) if before is not None else []
+    if not isinstance(records, list):
+        raise ValueError("The measure term changes must be an ordered JSON list.")
+    already_changed = any(record["subject"] == proposal["subject"] for record in records)
+    if predicates == {str(SKOS.prefLabel)} and not already_changed:
+        path, previous, after, _, _ = rename_source(checkout, proposal)
+        return path, previous, after
     supported = {str(SKOS.prefLabel), str(SKOS.altLabel), str(build_picklists.DS.informsProcess)}
     if not predicates or not predicates <= supported:
         raise ValueError("Use the graph change procedure for a proposal that revises the measure definition.")
-    source = checkout / TERM_CHANGES
-    if not source.is_file():
+    if before is None:
         raise ValueError("Choose a package whose source supports approved alias and informed-process edits.")
-    before = source.read_bytes()
-    records = json.loads(before)
-    if not isinstance(records, list):
-        raise ValueError("The measure term changes must be an ordered JSON list.")
-    records.append({"proposal": proposal_digest, "decision": decision, "subject": proposal["subject"],
-                    "changes": proposal["changes"]})
+    records.append({"proposal": proposal_digest, "approval": approval_digest, "decision": decision,
+                    "subject": proposal["subject"], "changes": proposal["changes"]})
     after = (json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     return TERM_CHANGES, before, after
 
@@ -170,14 +172,14 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="kpi-source-patch-") as folder:
         workspace = Path(folder)
         checkout = restore_commit(selection["commit"], workspace)
-        path, source_before, source_after = edit_source(checkout, proposal, proposal_digest, decision)
+        path, source_before, source_after = edit_source(checkout, proposal, proposal_digest, approval_digest, decision)
         before_folder, after_folder = workspace / "before", workspace / "after"
         before = build(checkout, before_folder)
         if not isomorphic(packaged, packaged_graph(checkout, root, header, before_folder / MODULE,
                                                   workspace / "before.ttl")):
             raise ValueError("The unmodified source does not rebuild the selected KPI package.")
         (checkout / path).write_bytes(source_after)
-        after = build(checkout, after_folder)
+        after = build(checkout, after_folder, rehearsal=selection["preview"] and path == TERM_CHANGES)
         if before.keys() != after.keys():
             raise ValueError("The source change altered the set of generated KPI files.")
         subject = URIRef(proposal["subject"])

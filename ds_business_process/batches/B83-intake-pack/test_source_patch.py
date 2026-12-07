@@ -84,9 +84,20 @@ def test_source_staging_records_composite_edits_without_private_answers(tmp_path
     document = proposal()
     document["changes"].append({"predicate": str(SKOS.altLabel), "remove": [], "add": ['"Other name"@en']})
     document["signOffStatements"] = {"architect": "Private sign-off"}
-    relative, before, after = source_patch.edit_source(tmp_path, document, "a" * 64, "TRAINING-1")
+    relative, before, after = source_patch.edit_source(tmp_path, document, "a" * 64, "b" * 64, "TRAINING-1")
     assert relative == source_patch.TERM_CHANGES
     assert before == b"[]\n"
-    assert json.loads(after) == [{"proposal": "a" * 64, "decision": "TRAINING-1",
+    assert json.loads(after) == [{"proposal": "a" * 64, "approval": "b" * 64, "decision": "TRAINING-1",
                                   "subject": MEASURE, "changes": document["changes"]}]
     assert path.read_bytes() == before
+
+
+def test_later_rename_uses_the_existing_term_change_register(tmp_path):
+    import json
+
+    path = tmp_path / source_patch.TERM_CHANGES
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps([{"subject": MEASURE}]), encoding="utf-8")
+    relative, _, after = source_patch.edit_source(tmp_path, proposal(), "a" * 64, "b" * 64, "TRAINING-1")
+    assert relative == source_patch.TERM_CHANGES
+    assert len(json.loads(after)) == 2

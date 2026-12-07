@@ -782,20 +782,29 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     links = [{**row, "link": "isMeasureOf", "process": "DSBP-P-000101"},
              {**row, "link": "informsProcess", "process": "DSBP-P-000102"}]
     path = tmp_path / "changes.json"
-    record = {"proposal": "a" * 64, "decision": "TRAINING-1", "subject": str(measure), "changes": [
+    register = tmp_path / "decision-register.md"
+    register.write_text("| DSBP-DEC-1234 | Test decision |\n", encoding="utf-8")
+    record = {"proposal": "a" * 64, "approval": "b" * 64,
+              "decision": "TRAINING-1", "subject": str(measure), "changes": [
         {"predicate": str(SKOS.prefLabel), "remove": ['"Old name"@en'], "add": ['"Preferred spelling"@en']},
         {"predicate": str(SKOS.altLabel), "remove": ['"Preferred spelling"@en'], "add": ['"Old name"@en']},
         {"predicate": str(ds.informsProcess), "remove": [old.n3()], "add": [replacement.n3()]},
     ]}
     path.write_text(json.dumps([record]), encoding="utf-8")
+    with pytest.raises(ValueError, match="requires a rehearsal"):
+        apply(rdflib.Graph() + graph, links, core, ds, path, register=register)
+    path.write_text(json.dumps([{**record, "decision": "DSBP-DEC-9999"}]), encoding="utf-8")
+    with pytest.raises(ValueError, match="absent from the register"):
+        apply(rdflib.Graph() + graph, links, core, ds, path, register=register)
+    path.write_text(json.dumps([record]), encoding="utf-8")
     wrong = [{**link, "waits_for": "Another process"} for link in links]
     with pytest.raises(ValueError, match="Resolve the waiting link decision"):
-        apply(rdflib.Graph() + graph, wrong, core, ds, path)
+        apply(rdflib.Graph() + graph, wrong, core, ds, path, register=register, rehearsal=True)
     duplicated = [*links, dict(links[-1])]
     with pytest.raises(ValueError, match="unique rows"):
-        apply(rdflib.Graph() + graph, duplicated, core, ds, path)
+        apply(rdflib.Graph() + graph, duplicated, core, ds, path, register=register, rehearsal=True)
 
-    result, decisions = apply(graph, links, core, ds, path)
+    result, decisions = apply(graph, links, core, ds, path, register=register, rehearsal=True)
     assert decisions == ["TRAINING-1"]
     assert set(graph.objects(measure, SKOS.prefLabel)) == {rdflib.Literal("Preferred spelling", lang="en")}
     assert set(graph.objects(measure, SKOS.altLabel)) == {rdflib.Literal("Old name", lang="en")}
@@ -803,4 +812,4 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     assert result == [links[0], {**row, "link": "informsProcess", "process": "DSBP-P-000103",
                                   "reason": "Approved measure term change (TRAINING-1)."}]
     with pytest.raises(ValueError, match="does not match the current measure"):
-        apply(graph, result, core, ds, path)
+        apply(graph, result, core, ds, path, register=register, rehearsal=True)

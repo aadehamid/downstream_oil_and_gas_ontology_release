@@ -167,7 +167,7 @@ exact approval words in a JSON file in the operator directory. Use these fields.
 
 | Field | Value |
 | --- | --- |
-| `format` | The number `1`. |
+| `format` | The number `2`. |
 | `outcome` | `approved`. A rejected or deferred decision cannot stage a patch. |
 | `scope` | `reference` for an unmarked package or `rehearsal` for a marked preview. |
 | `proposalSha256` | The SHA-256 of the saved plan file, including its formatting. |
@@ -195,10 +195,14 @@ graph matches the approved change. A rename by itself edits its ready source
 row. To change aliases or informed-process links, select a package built with
 the delivery term-change register. The patch records those edits in that
 register and updates the generated process-link table when needed. Its header
-gives the source commit, decision, proposal and approval digests, and scope. Review the patch and check it with
+gives the source commit, decision, proposal and approval digests, and scope.
+For a reference change recorded in the term-change register, use a selected
+source commit that contains its project decision. Review the patch and check it with
 `git apply --check "$patch"` in an isolated checkout of the selected commit.
 Use the project's decision and change procedure before applying the patch.
 Use a patch for a marked preview in a disposable checkout for rehearsal.
+Pass `--rehearsal-term-changes` to the delivery builder when that patch
+adds a training decision to the term-change register.
 
 For a definition change, use the graph change procedure with the verified plan
 and the public evidence that supports the revision. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
