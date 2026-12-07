@@ -31,7 +31,7 @@ to review scope, evidence and competency questions. For a vocabulary request,
 start from the [reviewed source archive](../intake/README.md#stage-vocabulary-source-files)
 or its registration patch. The patch adds the module README, source
 changelog, dependency row and an asserted example in this guide. Keep the
-signed request with the approval record.
+signed records with the approval record.
 
 1. Record the module owner and approval in the [decision register](../registers/decision-register.md).
    Record every public citation in the [source register](../registers/sources.md).

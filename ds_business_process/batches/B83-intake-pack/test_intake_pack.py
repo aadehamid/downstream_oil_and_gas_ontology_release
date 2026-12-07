@@ -4,6 +4,7 @@ from datetime import date
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -1151,13 +1152,24 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     readme_bytes = readme.read_bytes()
     assert b"example-table-reference-table.rq" in readme_bytes
     assert b"disposable rehearsal under TRAINING-1" in readme_bytes
-    changelog = (module / "CHANGELOG.md").read_bytes()
+    links = re.findall(rb"\]\((\.\./\.\./regression/[^)]+)\)", readme_bytes)
+    assert {Path(link.decode()).name for link in links} == {
+        "example-table-reference-table.rq", "example-table-reference-table.csv",
+    }
+    assert all((module / link.decode()).is_file() for link in links)
+    changelog_file = module / "CHANGELOG.md"
+    changelog = changelog_file.read_bytes()
     assert b"## 1.0.0 source registration" in changelog and b"TRAINING-1" in changelog
     readme.write_bytes(readme_bytes + b"Local guide edits.\n")
     with pytest.raises(ValueError, match="differs from the approved registration.*README.md"):
         registration.verify_registered(applied, *records)
     registration.verify_registered(applied, *records, source_only=True)
     readme.write_bytes(readme_bytes)
+    changelog_file.write_bytes(changelog + b"Later source note.\n")
+    with pytest.raises(ValueError, match="differs from the approved registration.*CHANGELOG.md"):
+        registration.verify_registered(applied, *records)
+    registration.verify_registered(applied, *records, source_only=True)
+    changelog_file.write_bytes(changelog)
     (applied / registration.REGRESSION / "cases.json").write_text("{}\n", encoding="utf-8")
     with pytest.raises(ValueError, match="differs from the approved registration.*cases.json"):
         registration.verify_registered(applied, *records)
@@ -1202,6 +1214,19 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     Collection(shapes, example.allowed, [example.existing])
     with pytest.raises(ValueError, match="violates the selected shapes"):
         reference_table_source.source_archive(*records)
+
+
+def test_reference_module_documents_name_the_recorded_approval_and_ownership():
+    from ds_business_process.intake.module_registration import module_documents
+
+    pages = module_documents("example-registry", "1.0.0", "vocabulary", ["example-query"], "DSBP-DEC-9999")
+    readme = pages["README.md"].decode("utf-8")
+    assert (
+        "See DSBP-DEC-9999 in the [decision register](../../registers/decision-register.md) "
+        "for the approval and module ownership."
+    ) in readme
+    assert "disposable rehearsal" not in readme
+    assert "DSBP-DEC-9999" in pages["CHANGELOG.md"].decode("utf-8")
 
 
 def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):
