@@ -203,6 +203,17 @@ evidence, including the preview marker when present. Keep it with the request
 and restrict access as you do for the filled form. Use the project approval
 and graph change procedure after the review. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+## Check a KGCL change file
+
+Run `python -m ds_business_process.intake normalize-kgcl "$changes"` to
+validate a UTF-8 Knowledge Graph Change Language file. The command writes
+the normalized statements to standard output. It accepts the eight
+statement forms used by the predecessor workflow. These cover exact
+synonyms, definitions, renames, edges, and node creation. Use CURIEs for
+identifiers. The command preserves the predecessor's reversible encoding
+for straight apostrophes. Current intake approvals use the RDF changes in
+the saved JSON plan.
+
 ## Check the approval record
 
 After the reviewer has checked the plan, record the decision and the signers'

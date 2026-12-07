@@ -8,7 +8,8 @@ COMMANDS = {"build": "render_pack", "check": "check_answers", "check-module-draf
             "resolve-kpi-links": "linked_kpi", "compare-term-changes": "compare_terms",
             "compare-domain-settings": "domain_activation", "compare-reference-items": "compare_reference_items",
             "compare-new-measures": "compare_new_measures", "compare-core-process-map": "compare_core_process_map",
-            "compare-process-responsibility": "compare_process_responsibility", "folders": "folders"}
+            "compare-process-responsibility": "compare_process_responsibility", "normalize-kgcl": "kgcl",
+            "folders": "folders"}
 
 
 def main(argv=None):
