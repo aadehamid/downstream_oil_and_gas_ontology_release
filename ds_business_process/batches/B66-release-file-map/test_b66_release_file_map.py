@@ -9,6 +9,7 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from zipfile import ZipFile
@@ -102,6 +103,25 @@ def test_text_scan_uses_source_blob_and_ignores_exclusions(tmp_path):
     resolved, _, findings = builder.audit(rows, {old, excluded}, tmp_path, text_scan=scan)
     assert resolved[0]["company_terms"] == 2
     assert findings == [f"V5 migrated text (source): {target}: company_terms=2"]
+
+
+def test_regulatory_evidence_brief_covers_every_frozen_source():
+    ledger = builder.PROJECT / "migration/feedstock-regulatory-evidence-files.csv"
+    migration, = builder.collect([ledger])
+    assert (migration["disposition"], migration["kind"], migration["basis"]) == (
+        "migrate-generalized", "generalized", "DSBP-DEC-0281")
+    old = builder.committed_blob(builder.REPO, builder.BASELINE, migration["path"]).decode("utf-8")
+    source_ids = {line.split("|")[1].strip() for line in old.splitlines()
+                  if line.startswith(("| RG-", "| SD-"))}
+    assert len(source_ids) == 6
+    current = (builder.REPO / migration["target_path"]).read_text(encoding="utf-8")
+    assert source_ids <= set(re.findall(r"\b(?:RG|SD)-\d{2}\b", current))
+    assert "origin requirement is enacted" in current
+    assert "proposes detailed feedstock and eligibility substantiation" in current
+    resolved, missing, findings = builder.audit(
+        [migration], {migration["path"]}, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings
+    assert all(resolved[0][column] == 0 for column in builder.COLUMNS[-4:])
 
 
 def test_legacy_viewer_support_exclusion_matches_the_frozen_comparison_and_sources():
