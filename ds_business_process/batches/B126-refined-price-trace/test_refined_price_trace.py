@@ -8,7 +8,7 @@ import runpy
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 from ds_business_process.validation.dsbp_checks import module_moved, module_terms, read_map
 
@@ -26,6 +26,10 @@ TRACE_PATHS = (
     "B125-credit-and-ngl-price-scopes/credit-and-ngl-trace.csv",
     "B126-refined-price-trace/refined-price-trace.csv",
 )
+PROTECTED_ANALOGUE_ROWS = {1, 2, 9, 10}
+SEMANTIC_MAPPINGS = (OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, SKOS.mappingRelation,
+                     SKOS.exactMatch, SKOS.closeMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch,
+                     DCTERMS.replaces, DCTERMS.isReplacedBy)
 ANALOGUES = {
     1: ("price/opis-chicago-wolverine-cbob-cash",),
     2: ("price/opis-group-3-suboctane-cash",),
@@ -103,13 +107,19 @@ def test_all_frozen_market_data_terms_have_exactly_one_disposition(frozen, ledge
     assert module_moved(original, ledger + sources, market, [], OLD) == []
 
 
-def test_refined_price_trace_reuses_existing_benchmarks_and_cites_public_analogues(frozen, trace, ledger, market):
+@pytest.fixture()
+def shapes():
+    return Graph().parse(PROJECT / "ontology/market-data/market-data-shapes.ttl")
+
+
+def check_refined_bindings(frozen, trace, ledger, market, shapes):
     table, _ = frozen
     selected = [entry for entry in trace if "term_disposition" in entry]
     assert [int(entry["source_row"]) for entry in selected] == [*range(1, 12), 13, 14, 15, 16]
     by_iri = {row["baseline_iri"]: row for row in ledger}
     with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as handle:
-        registered = {row["address"] for row in csv.DictReader(handle) if row["status"] == "read"}
+        registered = {row["address"] for row in csv.DictReader(handle)
+                      if row["status"] == "read" and not row["flag"].strip()}
     for row in selected:
         ordinal = int(row["source_row"])
         source_row = table[ordinal - 1]
@@ -117,7 +127,9 @@ def test_refined_price_trace_reuses_existing_benchmarks_and_cites_public_analogu
             OLD[f"price/{source_row['slug'].removeprefix('price-')}"]
         )
         disposition = by_iri[str(old)]
-        assert row["term_disposition"] == disposition["status"] == ("modified" if ordinal == 16 else "excluded")
+        assert row["term_disposition"] == disposition["status"] == (
+            "modified" if ordinal == 16 else "excluded"
+        ), f"Incorrect protected binding disposition for row {ordinal}"
         assert row["binding_gap"].strip()
         urls = set(row["public_sources"].split())
         assert urls and urls <= registered
@@ -126,24 +138,63 @@ def test_refined_price_trace_reuses_existing_benchmarks_and_cites_public_analogu
         for uri in analogues:
             iri = URIRef(uri)
             assert set(market.objects(iri, DCTERMS.source)) & set(map(URIRef, urls))
-            for predicate in (OWL.sameAs, SKOS.exactMatch, SKOS.closeMatch):
-                assert (iri, predicate, None) not in market
-                assert (None, predicate, iri) not in market
-        if not source_row["reuses"]:
+            for predicate in SEMANTIC_MAPPINGS:
+                assert (iri, predicate, None) not in market, f"Unexpected mapping involving {iri}"
+                assert (None, predicate, iri) not in market, f"Unexpected mapping involving {iri}"
+        if ordinal == 16:
+            assert analogues == [disposition["new_iri"]]
+        else:
             assert not disposition["new_iri"]
+            for iri in (old, DS[str(old).removeprefix(str(OLD))]):
+                assert not any(next(shapes.triples(pattern), None) for pattern in (
+                    (iri, None, None), (None, iri, None), (None, None, iri),
+                )), f"Protected binding leaked into shapes: {iri}"
+        if not source_row["reuses"]:
             assert row["binding_gap"] in disposition["note"]
             assert "DSBP-DEC-0252" in disposition["note"]
+            if ordinal in PROTECTED_ANALOGUE_ROWS:
+                assert all(uri + "." in disposition["note"] for uri in analogues), "Missing analogue in term note"
 
+
+def test_refined_price_trace_reuses_existing_benchmarks_and_cites_public_analogues(
+    frozen, trace, ledger, market, shapes,
+):
+    check_refined_bindings(frozen, trace, ledger, market, shapes)
+
+
+@pytest.mark.parametrize(("defect", "message"), [
+    ("disposition", "Incorrect protected binding disposition"),
+    ("shape", "Protected binding leaked into shapes"),
+    ("mapping", "Unexpected mapping involving"),
+    ("note", "Missing analogue in term note"),
+])
+def test_refined_price_trace_refuses_wrong_binding_changes(frozen, trace, ledger, market, shapes, defect, message):
+    old = OLD["price/chi-cbob-wolvy"]
+    public = DS[ANALOGUES[1][0]]
+    row = next(record for record in ledger if record["baseline_iri"] == str(old))
+    if defect == "disposition":
+        row["status"] = "modified"
+    elif defect == "shape":
+        shapes.add((DS["price/chi-cbob-wolvy"], RDF.type, DS.MarketPrice))
+    elif defect == "mapping":
+        market.add((public, SKOS.relatedMatch, old))
+    else:
+        row["note"] = row["note"].replace(str(public) + ".", "")
+    with pytest.raises(AssertionError, match=message):
+        check_refined_bindings(frozen, trace, ledger, market, shapes)
 
 
 def test_price_table_file_points_to_the_complete_trace_index():
-    ledger = PROJECT / "migration/market-price-table-trace-files.csv"
-    with ledger.open(encoding="utf-8", newline="") as handle:
-        row, = list(csv.DictReader(handle))
+    helper = runpy.run_path(str(HERE.parent / "B66-release-file-map/build_files_map.py"))
+    row, = helper["collect"]([PROJECT / "migration/market-price-table-trace-files.csv"])
     assert (row["path"], row["disposition"], row["kind"]) == (TABLE, "superseded", "excluded")
     assert row["target_path"] == "ds_business_process/batches/B126-refined-price-trace/README.md"
-    assert "awaits owner approval" in row["basis"]
-    index = (PROJECT.parent / row["target_path"]).read_text(encoding="utf-8")
+    assert "awaits owner approval" in row["basis"] and row["reason"].strip()
+    repo = helper["REPO"]
+    assert helper["regular_target"](repo, row["target_path"])
+    with pytest.raises(ValueError, match="needs the owner's approved exclusion list"):
+        helper["verify_owner_exclusions"]([row], repo, helper["BASELINE"], set())
+    index = (repo / row["target_path"]).read_text(encoding="utf-8")
     for relative in TRACE_PATHS:
         batch_name, file_name = relative.split("/")
         target = file_name if batch_name == HERE.name else "../" + relative
