@@ -317,6 +317,34 @@ Pass the same `--source`, `--index`, `--item-namespace` and, for a preview,
 facts. The comparison refuses any graph change outside the one addition.
 Keep the signed form with the review record.
 
+## Stage roles and responsibilities from a process-map request
+
+Build an intake pack with the current deployment Turtle file. Include the
+documents that support the request as bibliography records in that file or
+in the selected reference packages. Give their exact IRIs in P7.
+
+For a new role, enter its name in P1 and select the new-role option in P2.
+Add the same name and its definition in P5. For responsibility assignments,
+use an existing Core process ID as context in P1 or add the ID in P6. In P6
+give the process ID, the role's exact name or IRI and the RACI level on each
+line. Use a standard CSV quoted field if a role name contains a comma.
+
+Record the Global Process Owner and Architect sign-offs. Run the form
+check with the verified packages and the same deployment file. Add
+`--stage-process-responsibility "$updated" --item-namespace "$namespace"`.
+Use a new Turtle file for `updated` and an HTTP or HTTPS namespace owned by
+the deployment for `namespace`. It must end in `/`.
+
+The command validates the new graph with the selected Organization shapes.
+Review it and rebuild the pack to offer the new roles on later forms.
+If the request needs a new Core process or business area, approve and
+build that Core change first.
+
+Run `python -m ds_business_process.intake compare-process-responsibility`
+with the previous and staged Turtle files. Pass the same package index,
+source, item namespace and preview option. The result gives the added roles,
+assignments, supporting documents and input hashes for review.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

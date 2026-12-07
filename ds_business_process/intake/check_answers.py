@@ -150,18 +150,17 @@ def stage_domain_settings(args, document):
     write_new_file(verifier, destination, staged, "staged domain settings")
 
 
-def stage_reference_item(args, document):
+def stage_deployment(args, document, destination, *, build_addition, roles):
     from ds_business_process.intake import approval, reference_item
 
     verifier = build_picklists.package_index()
-    destination = args.stage_reference_item
     protected = [args.file, args.index, args.deployment]
     if args.settings is not None:
         protected.append(args.settings)
     for root in (args.source, args.pack, HERE.parents[1]):
         verifier.protect_output_paths([destination], protected, root)
-    approval.require_signed_form(document["request"], ("data-owner", "architect"))
-    staged = reference_item.stage(args, document)
+    approval.require_signed_form(document["request"], roles)
+    staged = reference_item.stage(args, document, build_addition=build_addition)
     write_new_file(verifier, destination, staged, "staged deployment graph")
 
 
@@ -212,7 +211,9 @@ def main(argv=None, *, prog=None):
     output.add_argument("--checked-request", type=Path, help="Save a complete request for proposal review.")
     output.add_argument("--stage-domain-settings", type=Path, help="Stage a signed domain activation in new settings.")
     output.add_argument("--stage-reference-item", type=Path, help="Stage a signed system or declared replica in a new graph.")
-    parser.add_argument("--item-namespace", help="HTTP(S) namespace for the deployment item and its local roles.")
+    output.add_argument("--stage-process-responsibility", type=Path,
+                        help="Stage signed deployment roles and responsibility assignments in a new graph.")
+    parser.add_argument("--item-namespace", help="HTTP(S) namespace for the deployment records.")
     output.add_argument("--verify-request", type=Path, help="Check a saved request against current answers and inputs.")
     output.add_argument("--propose-term-change", type=Path, help="Save the RDF changes proposed by a term-change form.")
     output.add_argument("--verify-term-change", type=Path, help="Rebuild and compare a saved term change plan.")
@@ -223,10 +224,12 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved measure plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
-    if args.stage_reference_item is not None and (args.deployment is None or args.item_namespace is None):
-        parser.error("--stage-reference-item requires --deployment and --item-namespace")
-    if args.item_namespace is not None and args.stage_reference_item is None:
-        parser.error("--item-namespace requires --stage-reference-item")
+    deployment_output = args.stage_reference_item or args.stage_process_responsibility
+    if deployment_output is not None and (args.deployment is None or args.item_namespace is None):
+        option = "--stage-reference-item" if args.stage_reference_item else "--stage-process-responsibility"
+        parser.error(f"{option} requires --deployment and --item-namespace")
+    if args.item_namespace is not None and deployment_output is None:
+        parser.error("--item-namespace requires a deployment staging option")
     if args.stage_domain_settings is not None and args.settings is None:
         parser.error("--stage-domain-settings requires the operator's --settings file")
     new_plan = args.propose_new_measure or args.verify_new_measure
@@ -242,9 +245,9 @@ def main(argv=None, *, prog=None):
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
-                                                                 args.stage_reference_item)),
+                                                                 deployment_output)),
                                         plan=plan is not None,
-                                        bind_deployment=args.stage_reference_item is not None,
+                                        bind_deployment=deployment_output is not None,
                                         authoring=args.authoring)
         description = "new measure plan" if new_plan else "term change plan" if plan else "checked request"
         verify = bool(args.verify_request or args.verify_term_change or args.verify_new_measure)
@@ -252,8 +255,17 @@ def main(argv=None, *, prog=None):
                   if receipt is not None and request is not None else None)
         if args.stage_domain_settings is not None and request is not None:
             stage_domain_settings(args, request)
-        if args.stage_reference_item is not None and request is not None:
-            stage_reference_item(args, request)
+        if deployment_output is not None and request is not None:
+            if args.stage_reference_item:
+                from ds_business_process.intake import reference_item
+
+                stage_deployment(args, request, deployment_output, build_addition=reference_item.proposal,
+                                 roles=("data-owner", "architect"))
+            else:
+                from ds_business_process.intake import process_responsibility
+
+                stage_deployment(args, request, deployment_output, build_addition=process_responsibility.proposal,
+                                 roles=("global-process-owner", "architect"))
         content = report.text()
         saved = save_report(args, content) if args.report else None
         sys.stdout.write(content)
@@ -261,8 +273,8 @@ def main(argv=None, *, prog=None):
             print(f"Saved the report as {saved.name}.")
         if args.stage_domain_settings is not None and request is not None:
             print(f"Saved the staged domain settings as {args.stage_domain_settings.name}.")
-        if args.stage_reference_item is not None and request is not None:
-            print(f"Saved the staged deployment graph as {args.stage_reference_item.name}.")
+        if deployment_output is not None and request is not None:
+            print(f"Saved the staged deployment graph as {deployment_output.name}.")
         if result:
             print(f"{result} the {description} as {receipt.name}.")
             if args.stage_source_patch is not None:

@@ -408,6 +408,7 @@ def deployment_options(path, source, verified, graphs, lists):
             raise ValueError(f"Deployment intake must not redefine a reference identifier: {subject}")
     schema_modules = {
         "system": (DS.System,),
+        "organization": (ORG.Role, DS.ResponsibilityAssignment),
         "technical-graph": (DS.Table, DS.View, DS.MetricView),
         "data-product": (DPROD.DataProduct,),
     }
@@ -425,8 +426,8 @@ def deployment_options(path, source, verified, graphs, lists):
                 if not any((term, predicate, None) in overlay for predicate in (SKOS.prefLabel, DCTERMS.title, RDFS.label)):
                     raise ValueError(f"Deployment {name} choice needs a label or title: {term}")
         selected[name] = records
-    if not selected:
-        raise ValueError("The deployment file has no system, table, view or data product for intake")
+    if not selected and any(kind != DCTERMS.BibliographicResource for kind in overlay.objects(None, RDF.type)):
+        raise ValueError("The deployment file has no recognized intake records.")
 
     reference = Graph()
     for graph in graphs.values():
@@ -460,6 +461,15 @@ def deployment_options(path, source, verified, graphs, lists):
                 existing[str(document)] = {"id": str(document), "label": label}
         lists[name] = unique_items(list(existing.values()), limit=200)
 
+    if organization := selected.get("organization"):
+        for document in sources_for(organization, (DCTERMS.source,)):
+            if str(document).startswith("file:") or (document, RDF.type, DCTERMS.BibliographicResource) not in combined:
+                raise ValueError(f"No stable bibliographic record for deployment organization source {document}")
+        roles = items(choices(overlay, set(overlay.subjects(RDF.type, ORG.Role))))
+        for row in roles:
+            row["group"] = "Deployment roles"
+        if "roles" in lists:
+            lists["roles"] = unique_items(lists["roles"] + roles)
     lists["systems"] = unique_items(system_choices(graphs["system"]) + system_choices(overlay), limit=200)
     assets = deployment_lists({"data-product": overlay, "technical-graph": overlay}, [])
     for name in ("data-products", "platform-tables"):

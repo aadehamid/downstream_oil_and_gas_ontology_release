@@ -61,8 +61,8 @@ def recover(reference, before, after, namespace):
     return {"id": str(subject), **facts}
 
 
-def main(argv=None, *, prog=None):
-    parser = ArgumentParser(prog=prog, description=__doc__)
+def main(argv=None, *, prog=None, recover_addition=recover, description=__doc__):
+    parser = ArgumentParser(prog=prog, description=description)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--source", required=True, type=Path)
@@ -84,7 +84,7 @@ def main(argv=None, *, prog=None):
         for row in selection["inputs"]:
             reference += build_picklists.read_graph(args.source, row)
         before, after = (verifier.read_operator_file(path) for path in (args.before, args.after))
-        record = recover(reference,
+        record = recover_addition(reference,
                          build_picklists.parse_graph(before, args.before.resolve(), args.before.name),
                          build_picklists.parse_graph(after, args.after.resolve(), args.after.name),
                          args.item_namespace)

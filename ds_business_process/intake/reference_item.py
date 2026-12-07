@@ -119,7 +119,7 @@ def serialized_candidate(candidate, output_path):
     raise ValueError("The staged deployment graph differs after serialization.")
 
 
-def stage(args, document):
+def stage(args, document, *, build_addition=proposal):
     verifier = build_picklists.package_index()
     namespace = deployment_namespace(args.item_namespace)
     content = verifier.read_operator_file(args.deployment)
@@ -134,8 +134,8 @@ def stage(args, document):
     for graph in graphs.values():
         reference += graph
     overlay = build_picklists.parse_graph(content, args.deployment.resolve(), args.deployment.name)
-    candidate = overlay + proposal(reference, overlay, namespace, document["request"])
-    with TemporaryDirectory(prefix="deployment-reference-item-") as scratch:
+    candidate = overlay + build_addition(reference, overlay, namespace, document["request"])
+    with TemporaryDirectory(prefix="deployment-intake-") as scratch:
         staged = Path(scratch).resolve() / "deployment.ttl"
         output = serialized_candidate(candidate, staged)
         staged.write_bytes(output)
