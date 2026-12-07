@@ -285,12 +285,15 @@ def save(wb, path):
 
 def snapshot(wb):
     """What two workbooks must agree on to be the same form."""
+    from openpyxl.xml.functions import tostring
+
     out = []
     for ws in wb.worksheets:
         cells = {cell.coordinate: cell.value for row in ws.iter_rows() for cell in row if cell.value is not None}
-        validations = sorted((str(dv.sqref), dv.type, dv.formula1) for dv in ws.data_validations.dataValidation)
+        validations = ws.data_validations
+        rules_xml = sorted(tostring(rule.to_tree()) for rule in validations.dataValidation)
         hidden = sorted(letter for letter, dim in ws.column_dimensions.items() if dim.hidden)
-        out.append((ws.title, ws.sheet_state, cells, validations, hidden))
+        out.append((ws.title, ws.sheet_state, cells, dict(validations), rules_xml, hidden))
     return out
 
 
