@@ -856,3 +856,22 @@ def test_vocabulary_sparql_target_runs_in_source_and_competency_validation(tmp_p
         replay.checked_graph(case, {module: graph}, shapes)
     findings = structure(graph, shapes=shape_file)
     assert any("SHACL shapes do not conform" in finding and "notation" in finding for finding in findings)
+
+
+def test_ask_competency_replay_and_inspection_use_one_boolean_answer(tmp_path, capsys):
+    query = tmp_path / "queries" / "example-ask.rq"
+    answers = tmp_path / "answers" / "example-ask.csv"
+    query.parent.mkdir()
+    answers.parent.mkdir()
+    query.write_text("ASK { <https://example.org/item> a <https://example.org/Class> }\n", encoding="utf-8")
+    data = Graph()
+    case = {"modules": ["example"], "queries": ["example-ask"]}
+    answers.write_text("answer\nfalse\n", encoding="utf-8")
+    assert not replay.case_findings(case, {"example": data}, tmp_path)
+    replay.show_question(data, query, 10)
+    assert capsys.readouterr().out.splitlines()[-2:] == ["  answer", "  false"]
+
+    data.add((URIRef("https://example.org/item"), RDF.type, URIRef("https://example.org/Class")))
+    assert replay.case_findings(case, {"example": data}, tmp_path)
+    answers.write_text("answer\ntrue\n", encoding="utf-8")
+    assert not replay.case_findings(case, {"example": data}, tmp_path)

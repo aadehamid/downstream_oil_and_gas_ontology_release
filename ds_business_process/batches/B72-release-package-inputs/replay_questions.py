@@ -19,7 +19,7 @@ PROJECT = Path(__file__).resolve().parents[2]
 REGRESSION = PROJECT / "regression"
 sys.path.insert(0, str(PROJECT / "validation"))
 from dsbp_checks import (  # noqa: E402
-    competency_questions, fixture_defects, question_graph, read_answer, valid_fixture_namespace,
+    competency_questions, fixture_defects, query_rows, question_graph, read_answer, valid_fixture_namespace,
 )
 
 
@@ -177,15 +177,13 @@ def show_question(graph, path, limit):
 
     text = path.read_text(encoding="utf-8")
     try:
-        result = question_graph(graph, path).query(text)
-        if result.type != "SELECT":
-            raise ValueError("Inspection expects a SELECT query.")
-        rows = list(result)
+        columns, results = query_rows(question_graph(graph, path).query(text))
+        rows = list(results)
     except Exception as error:  # The query engine can raise parser, algebra and evaluation errors.
         raise ValueError(f"{path.name}: {type(error).__name__}: {error}") from error
     print(query_description(text) or path.stem)
     print(f"{len(rows)} row(s)")
-    print("  " + " | ".join(map(str, result.vars)))
+    print("  " + " | ".join(columns))
     for row in rows[:limit]:
         print("  " + " | ".join(display(value) for value in row))
 

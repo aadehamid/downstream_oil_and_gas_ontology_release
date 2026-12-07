@@ -1329,11 +1329,19 @@ def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namesp
     return sorted(defects | set(company_neutral(fixture)))
 
 
+def query_rows(result):
+    """Return the columns and RDF values of a SELECT or the boolean row of an ASK."""
+    if result.type == "ASK":
+        return ["answer"], [(Literal(result.askAnswer),)]
+    if result.type != "SELECT":
+        raise ValueError("A competency question needs an ASK or SELECT query.")
+    return list(map(str, result.vars)), result
+
+
 def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]]:
-    """The query's variables and its rows, each value as an answer file writes it."""
-    result = graph.query(query)
-    names = [str(v) for v in result.vars]
-    return names, [tuple(_cell(r[v]) for v in result.vars) for r in result]
+    """The query's columns and rows as its answer file records them."""
+    columns, rows = query_rows(graph.query(query))
+    return columns, [tuple(_cell(value) for value in row) for row in rows]
 
 
 def question_graph(graph: rdflib.Graph, query: Path) -> rdflib.Graph:
