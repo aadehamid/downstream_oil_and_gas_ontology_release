@@ -60,6 +60,26 @@ def validate_history(identity, index):
             raise ValueError(f"Historical move disagrees with /{index}/level or parent_slug.")
 
 
+def snapshot_index(identities):
+    if not isinstance(identities, list) or not identities or any(not isinstance(row, dict) for row in identities):
+        raise ValueError("Expected historical identity records.")
+    for index, identity in enumerate(identities):
+        validate_history(identity, index)
+        proposed = identity["skos_notation"] or identity["slug"]
+        if identity["proposed_repo_id"] != proposed:
+            raise ValueError(f"Invalid proposed ID at historical identity /{index}.")
+    by_slug = unique(identities, "slug", "predecessor slug")
+    by_iri = unique(identities, "uri", "predecessor IRI")
+    unique(identities, "proposed_repo_id", "historical proposed ID")
+    for index, identity in enumerate(identities):
+        slug = identity["parent_slug"]
+        parent = by_slug.get(slug)
+        if ((slug is None and identity["level"] != 0)
+                or (slug is not None and (parent is None or parent["level"] + 1 != identity["level"]))):
+            raise ValueError(f"Unresolved or inconsistent historical parent at /{index}/parent_slug.")
+    return by_iri, by_slug
+
+
 def trace(contents, current):
     identities = json.loads(contents)
     if not isinstance(identities, list) or len(identities) != 707 or any(not isinstance(row, dict) for row in identities):
@@ -71,11 +91,7 @@ def trace(contents, current):
             raise ValueError(f"Invalid current migration row {index}.")
         if row["status"] == "excluded" and not nonblank(row["note"]):
             raise ValueError(f"Missing exclusion note in current migration row {index}.")
-    for index, identity in enumerate(identities):
-        validate_history(identity, index)
-    by_slug = unique(identities, "slug", "predecessor slug")
-    by_iri = unique(identities, "uri", "predecessor IRI")
-    unique(identities, "proposed_repo_id", "historical proposed ID")
+    by_iri, by_slug = snapshot_index(identities)
     dispositions = unique(current, "baseline_iri", "baseline disposition")
     if dispositions.keys() != by_iri.keys():
         raise ValueError("The predecessor identities and the current disposition set differ.")
@@ -86,9 +102,6 @@ def trace(contents, current):
     for index, identity in enumerate(identities):
         slug = identity["parent_slug"]
         parent = by_slug.get(slug)
-        if ((slug is None and identity["level"] != 0)
-                or (slug is not None and (parent is None or parent["level"] + 1 != identity["level"]))):
-            raise ValueError(f"Unresolved or inconsistent historical parent at /{index}/parent_slug.")
         current_row = dispositions[identity["uri"]]
         status = current_row["status"]
         if (status not in STATUSES or bool(current_row["new_iri"]) == (status == "excluded")

@@ -373,7 +373,10 @@ def package_alias(row):
     aliases = set()
     if source == (*prefix, "catalog.ttl"):
         expected = "releases/catalog.ttl"
-    if source == ("business_architecture", "ontology", "build", "output", "step3-taxonomy.ttl"):
+    if source in {
+        ("business_architecture", "ontology", "build", "output", "step3-taxonomy.ttl"),
+        ("business_architecture", "ontology", "step4", "baseline", "step3-taxonomy.ttl"),
+    }:
         expected = "releases/core/core.ttl"
     if len(source) == 6 and source[:3] == prefix:
         _, _, _, module, _, name = source

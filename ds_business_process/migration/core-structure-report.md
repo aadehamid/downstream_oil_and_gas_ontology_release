@@ -29,6 +29,40 @@ The current migration map records one disposition for every curated identity.
 | Processes with a generated identifier | 14 | 10 |
 | Deprecated processes | 1 | 1 |
 
+## Verified predecessor taxonomy
+
+The two archived Step 3 taxonomy files contain the same graph bytes.
+The archived report counts below were checked against that graph.
+The Core process map records a disposition for each of its process IRIs.
+
+| Archived Step 3 measure | Count |
+|---|---:|
+| Process concepts | 683 |
+| Triples | 14496 |
+| Direct parent links | 681 |
+| Processes with a notation | 669 |
+| Processes with a definition | 680 |
+| Untagged prose literals | 0 |
+| Roots | 2 |
+| Workbook-approved processes | 503 |
+| Workbook alternative labels | 317 |
+| Workbook APQC references | 500 |
+| Blocked processes | 1 |
+| Retired processes | 1 |
+
+## Archived inputs
+
+Protected source commit: `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`.
+
+| Source path | SHA-256 |
+|---|---|
+| `business_architecture/ontology/step4/baseline/step2-identity-map.json` | `915653d6bc0017156bc267b17c537fd7955e4bdad8b27e6a04a062209952658a` |
+| `business_architecture/ontology/build/output/step2-identity-map.json` | `d9466cce768a4dd29df6fc6ee81bc5c589e5b5e5ddb5b77faaca64108e62f091` |
+| `business_architecture/ontology/build/output/step2-identity-report.md` | `c0e83860726d966d3568f6defc9ec19b9f021e766c5a7c31051da3343452722d` |
+| `business_architecture/ontology/build/output/step3-taxonomy.ttl` | `f72289fd0af828f2653c9a47733ceb68859731a7bf2661ec2bc40c820a593489` |
+| `business_architecture/ontology/step4/baseline/step3-taxonomy.ttl` | `f72289fd0af828f2653c9a47733ceb68859731a7bf2661ec2bc40c820a593489` |
+| `business_architecture/ontology/build/output/step3-taxonomy-report.md` | `2a6018be14b261d327ef5782b7976f44e3fd4a616e7738bc39506160522e49b7` |
+
 Every process ID in the current tree comes from the Core notation.
 The exports use the IRI to connect a process across modules.
 [Process map export](../process-authority/downstream_process_map.json)

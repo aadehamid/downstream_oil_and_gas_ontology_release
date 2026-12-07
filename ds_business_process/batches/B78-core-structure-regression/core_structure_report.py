@@ -2,13 +2,14 @@
 
 from collections import Counter
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import runpy
 
-from rdflib import Graph, Literal
-from rdflib.namespace import OWL, RDF, SKOS
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -21,7 +22,23 @@ IDENTITY_INPUTS = (
     f"{OLD_ONTOLOGY}/build/output/step2-identity-map.json",
 )
 IDENTITY_REPORT = f"{OLD_ONTOLOGY}/build/output/step2-identity-report.md"
+TAXONOMY_INPUTS = (
+    f"{OLD_ONTOLOGY}/build/output/step3-taxonomy.ttl",
+    f"{OLD_ONTOLOGY}/step4/baseline/step3-taxonomy.ttl",
+)
+TAXONOMY_REPORT = f"{OLD_ONTOLOGY}/build/output/step3-taxonomy-report.md"
+ORIGINAL_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
+INTAKE = Namespace("https://w3id.org/mpc/ontology/intake/")
+LANGUAGE_PROPERTIES = {
+    SKOS.prefLabel, SKOS.altLabel, SKOS.definition, SKOS.scopeNote, DCTERMS.title, DCTERMS.description,
+    *(INTAKE[name] for name in (
+        "keyInputs", "primaryOutput", "relatedConcepts", "responsibleDomain", "processHorizon", "primaryPurpose",
+        "referenceSources", "terminologyNotes", "conceptTypeCheck", "parkedChildren", "status", "level", "apqcDecision",
+    )),
+}
 ASSIGNABLE_FIELDS = {"skos_notation", "minted", "proposed_repo_id"}
+IDENTITY = runpy.run_path(str(HERE / "trace_predecessor_identity.py"))
+AUTHORITY = runpy.run_path(str(PROJECT / "process-authority/authority_graph.py"))
 
 
 def snapshot_counts(rows):
@@ -34,14 +51,16 @@ def snapshot_counts(rows):
 
 
 def compare_identity_snapshots(earlier, curated, historical_report):
-    baseline = {row["uri"]: row for row in earlier}
-    updated = {row["uri"]: row for row in curated}
-    if len(baseline) != len(earlier) or not baseline.keys() <= updated.keys():
+    baseline, _ = IDENTITY["snapshot_index"](earlier)
+    updated, _ = IDENTITY["snapshot_index"](curated)
+    if not baseline.keys() <= updated.keys():
         raise ValueError("The original snapshot must have unique IRIs preserved in the curated snapshot.")
     assignments = 0
     for iri, previous in baseline.items():
         current = updated[iri]
-        changed = {field for field in previous.keys() | current.keys() if previous.get(field) != current.get(field)}
+        changed = (previous.keys() ^ current.keys()) | {
+            field for field in previous.keys() & current.keys() if previous[field] != current[field]
+        }
         if not changed:
             continue
         if (changed != ASSIGNABLE_FIELDS or previous["minted"] is not True or previous["skos_notation"] is not None
@@ -51,24 +70,89 @@ def compare_identity_snapshots(earlier, curated, historical_report):
         assignments += 1
     before, after = snapshot_counts(earlier), snapshot_counts(curated)
     for label, count in before.items():
-        values = re.findall(rf"^- {re.escape(label)}: (\d+)\b", historical_report, re.MULTILINE)
+        values = re.findall(rf"^- {re.escape(label)}: (\d+)(?= |$)", historical_report, re.MULTILINE)
         if values != [str(count)]:
             raise ValueError(f"The historical report disagrees with the original snapshot for {label}.")
+    for check in ("Slug collisions", "URI collisions", "Orphan nodes"):
+        if re.findall(rf"^- {check}: (.*)$", historical_report, re.MULTILINE) != ["none"]:
+            raise ValueError(f"The historical report requires a clean {check.lower()} result.")
+    stubs = re.findall(r"^\| L(\d+) \| (.*?) \| `(.*?)` \| `(.*?)` \|$", historical_report, re.MULTILINE)
+    expected = [(str(row["level"]), row["name"], row["slug"], row["proposed_repo_id"])
+                for row in earlier if row["minted"]]
+    if stubs != expected:
+        raise ValueError("The historical report disagrees with the original minted identity table.")
     return before, after, assignments
 
 
-def render(graph, dispositions, identity_comparison=None):
+def verify_taxonomy_snapshot(original, duplicate, identities, report):
+    if original != duplicate:
+        raise ValueError("The two frozen Step 3 taxonomy files have different bytes.")
+    graph = Graph().parse(data=original, format="turtle")
+    records = {URIRef(row["uri"]): row for row in identities}
+    by_slug = {row["slug"]: iri for iri, row in records.items()}
+    nodes = set(graph.subjects(SKOS.inScheme, ORIGINAL_SCHEME))
+    if nodes != records.keys() or nodes != set(graph.subjects(RDF.type, SKOS.Concept)):
+        raise ValueError("The Step 3 process set disagrees with the earlier Step 2 identities.")
+    roots = {iri for iri, row in records.items() if row["parent_slug"] is None}
+    if roots != set(graph.objects(ORIGINAL_SCHEME, SKOS.hasTopConcept)):
+        raise ValueError("The Step 3 root set disagrees with the earlier Step 2 identities.")
+    for node, row in records.items():
+        parents = {by_slug[row["parent_slug"]]} if row["parent_slug"] is not None else set()
+        notations = {Literal(row["skos_notation"])} if row["skos_notation"] is not None else set()
+        if (set(graph.objects(node, SKOS.broader)) != parents
+                or set(graph.objects(node, SKOS.notation)) != notations
+                or set(graph.objects(node, SKOS.prefLabel)) != {Literal(row["name"], lang="en")}):
+            raise ValueError(f"The frozen taxonomy and identity snapshot disagree for {node}.")
+
+    blocked = {node for node in nodes if (node, INTAKE.status, Literal("blocked", lang="en")) in graph}
+    retired = {node for node in nodes if (node, OWL.deprecated, Literal(True)) in graph}
+    definitions = {node for node in nodes if (node, SKOS.definition, None) in graph}
+    if (blocked | retired) & definitions:
+        raise ValueError("The archived taxonomy defines a blocked or retired process.")
+    workbook = set(graph.subjects(DCTERMS.title, Literal("Step 3c definition workbook, approved row", lang="en")))
+    approved = {node for node in nodes if workbook.intersection(graph.objects(node, DCTERMS.source))}
+    if not approved <= definitions:
+        raise ValueError("An approved workbook process lacks its archived definition.")
+    alt_labels = sum(len(list(graph.objects(node, SKOS.altLabel))) for node in approved)
+    references = sum(len(list(graph.objects(node, DCTERMS.references))) for node in approved)
+    untagged = sum(
+        isinstance(value, Literal) and value.language is None and isinstance(value.value, str)
+        for predicate in LANGUAGE_PROPERTIES for value in graph.objects(None, predicate)
+    )
+    metrics = {
+        "Concepts": ("Process concepts", len(nodes)),
+        "Triples": ("Triples", len(graph)),
+        "`skos:broader` links": ("Direct parent links", len(nodes - roots)),
+        "`skos:notation` present": ("Processes with a notation", sum(row["skos_notation"] is not None for row in identities)),
+        "`skos:definition` present": ("Processes with a definition", len(definitions)),
+        "Untagged literals": ("Untagged prose literals", untagged),
+    }
+    for report_label, (_, count) in metrics.items():
+        values = re.findall(rf"^- {re.escape(report_label)}: (\d+)\b", report, re.MULTILINE)
+        if values != [str(count)]:
+            raise ValueError(f"The historical Step 3 report disagrees with its graph for {report_label}.")
+    overlay = re.search(
+        r"^- Workbook overlay: (\d+) approved rows .*?, (\d+) altLabels, (\d+) APQC references, "
+        r"intake annotations\); (\d+) blocked rows .*?; (\d+) retired row", report, re.MULTILINE
+    )
+    overlay_counts = (len(approved), alt_labels, references, len(blocked), len(retired))
+    if not overlay or tuple(map(int, overlay.groups())) != overlay_counts:
+        raise ValueError("The historical Step 3 workbook counts disagree with its graph.")
+    labels = ("Workbook-approved processes", "Workbook alternative labels", "Workbook APQC references",
+              "Blocked processes", "Retired processes")
+    return [*metrics.values(), ("Roots", len(roots)), *zip(labels, overlay_counts)]
+
+
+def render(graph, dispositions, identity_comparison=None, old_taxonomy=None, receipts=None):
     scheme, = graph.subjects(RDF.type, OWL.Ontology)
     processes = set(graph.subjects(SKOS.inScheme, scheme))
-    deprecated = {
-        process for process, flag in graph.subject_objects(OWL.deprecated)
-        if isinstance(flag, Literal) and flag.value is True
-    }
-    active = processes - deprecated
-    roots = sorted((str(graph.value(root, SKOS.notation, any=False)),
-                    str(graph.value(root, SKOS.prefLabel, any=False)))
+    active = {process for process in processes if not AUTHORITY["deprecated"](graph, process)}
+    roots = sorted((AUTHORITY["literal"](graph, root, SKOS.notation),
+                    AUTHORITY["literal"](graph, root, SKOS.prefLabel))
                    for root in graph.objects(scheme, SKOS.hasTopConcept))
     counts = Counter(row["status"] for row in dispositions)
+    if counts.keys() - IDENTITY["STATUSES"]:
+        raise ValueError("Unrecognized Core process disposition.")
     lines = [
         "# Core identity and taxonomy",
         "",
@@ -107,6 +191,30 @@ def render(graph, dispositions, identity_comparison=None):
             )),
             "",
         ]
+    if old_taxonomy is not None:
+        lines += [
+            "## Verified predecessor taxonomy",
+            "",
+            "The two archived Step 3 taxonomy files contain the same graph bytes.",
+            "The archived report counts below were checked against that graph.",
+            "The Core process map records a disposition for each of its process IRIs.",
+            "",
+            "| Archived Step 3 measure | Count |",
+            "|---|---:|",
+            *(f"| {label} | {count} |" for label, count in old_taxonomy),
+            "",
+        ]
+    if receipts is not None:
+        lines += [
+            "## Archived inputs",
+            "",
+            f"Protected source commit: `{IDENTITY['BASELINE']}`.",
+            "",
+            "| Source path | SHA-256 |",
+            "|---|---|",
+            *(f"| `{path}` | `{digest}` |" for path, digest in receipts),
+            "",
+        ]
     lines += [
         "Every process ID in the current tree comes from the Core notation.",
         "The exports use the IRI to connect a process across modules.",
@@ -139,18 +247,32 @@ def render(graph, dispositions, identity_comparison=None):
 
 def current_report():
     with (MIGRATION / "core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream))
-    identity = runpy.run_path(str(HERE / "trace_predecessor_identity.py"))
-    repo, commit = identity["REPO"], identity["BASELINE"]
-    identity["verify_commit"](repo, commit)
-    earlier_bytes, curated_bytes, old_report = [
-        identity["committed_blob"](repo, commit, path) for path in (*IDENTITY_INPUTS, IDENTITY_REPORT)
-    ]
-    curated = identity["trace"](curated_bytes, rows)["identities"]
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != list(IDENTITY["MAP_FIELDS"]):
+            raise ValueError("Unexpected current migration columns.")
+        rows = list(reader)
+    repo, commit = IDENTITY["REPO"], IDENTITY["BASELINE"]
+    IDENTITY["verify_commit"](repo, commit)
+    paths = (*IDENTITY_INPUTS, IDENTITY_REPORT, *TAXONOMY_INPUTS, TAXONOMY_REPORT)
+    inputs = {path: IDENTITY["committed_blob"](repo, commit, path) for path in paths}
+    receipts = [(path, sha256(blob).hexdigest()) for path, blob in inputs.items()]
+    earlier_bytes, curated_bytes, old_report, original, duplicate, report = inputs.values()
+    curated = IDENTITY["trace"](curated_bytes, rows)["identities"]
+    earlier = json.loads(earlier_bytes)
     comparison = compare_identity_snapshots(
-        json.loads(earlier_bytes), [row["historical"] for row in curated], old_report.decode("utf-8")
+        earlier, [row["historical"] for row in curated], old_report.decode("utf-8")
     )
-    return render(Graph().parse(CORE), rows, comparison)
+    taxonomy = verify_taxonomy_snapshot(original, duplicate, earlier, report.decode("utf-8"))
+    graph = Graph().parse(CORE)
+    scheme = AUTHORITY["core_scheme"](graph)
+    for row in rows:
+        if row["status"] == "excluded":
+            continue
+        process = URIRef(row["new_iri"])
+        AUTHORITY["process_identity"](graph, process, scheme)
+        if AUTHORITY["deprecated"](graph, process) != (row["status"] == "deprecated"):
+            raise ValueError(f"Current deprecation disagrees with the disposition for {process}.")
+    return render(graph, rows, comparison, taxonomy, receipts)
 
 
 if __name__ == "__main__":

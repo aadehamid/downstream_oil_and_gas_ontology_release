@@ -113,8 +113,8 @@ def test_curated_predecessor_identity_map_matches_core_migration(predecessor_pro
 
 def test_structure_report_matches_the_current_core_and_dispositions():
     report = runpy.run_path(str(BATCH / "core_structure_report.py"))
-    actual = (PROJECT / "migration/core-structure-report.md").read_text(encoding="utf-8")
-    assert actual == report["current_report"](), "Run core_structure_report.py after changing the working Core."
+    actual = (PROJECT / "migration/core-structure-report.md").read_bytes()
+    assert actual == report["current_report"]().encode("utf-8"), "Run core_structure_report.py after changing the working Core."
 
 
 def test_original_and_curated_snapshots_keep_every_earlier_iri_and_explain_report_counts():
@@ -135,14 +135,50 @@ def test_original_and_curated_snapshots_keep_every_earlier_iri_and_explain_repor
         "RF 1", "RF 1.1", "RF 1.2", "MS 1",
     }
     first = earlier[0]["uri"]
+    parent_slugs = {row["parent_slug"] for row in curated}
+    leaf = next(row["uri"] for row in curated if row["uri"] in earlier_by_iri and row["slug"] not in parent_slugs)
     with pytest.raises(ValueError, match="preserved in the curated snapshot"):
-        compare(earlier, [row for row in curated if row["uri"] != first], historical)
-    with pytest.raises(ValueError, match="identity snapshot shift"):
+        compare(earlier, [row for row in curated if row["uri"] != leaf], historical)
+    with pytest.raises(ValueError, match="historical parent"):
         compare(earlier, [
             dict(row, parent_slug="a-different-parent") if row["uri"] == first else row for row in curated
         ], historical)
     with pytest.raises(ValueError, match="historical report disagrees"):
         compare(earlier, curated, historical.replace("Nodes processed: 683", "Nodes processed: 682"))
+
+    with pytest.raises(ValueError, match="historical report disagrees"):
+        compare(earlier, curated, historical.replace("Nodes processed: 683", "Nodes processed: 683.5"))
+    with pytest.raises(ValueError, match="orphan nodes"):
+        compare(earlier, curated, historical.replace("Orphan nodes: none", "Orphan nodes: 1"))
+    with pytest.raises(ValueError, match="minted identity table"):
+        compare(earlier, curated, historical.replace("| L0 | Downstream Operations |",
+                                                     "| L0 | Incorrect name |", 1))
+    with pytest.raises(ValueError, match="historical identity or level"):
+        compare([dict(earlier[0], minted=1), *earlier[1:]], curated, historical)
+    with pytest.raises(ValueError, match="proposed ID"):
+        compare([dict(earlier[0], proposed_repo_id="wrong"), *earlier[1:]], curated, historical)
+    with pytest.raises(ValueError, match="Duplicate or blank predecessor slug"):
+        compare(earlier, [*curated, curated[0]], historical)
+    with pytest.raises(ValueError, match="identity snapshot shift"):
+        compare([dict(earlier[0], scoped_historical_alias=None), *earlier[1:]], curated, historical)
+
+
+def test_current_report_rejects_a_bad_header_or_current_target(tmp_path, monkeypatch):
+    report = runpy.run_path(str(BATCH / "core_structure_report.py"))["current_report"]
+    source = PROJECT / "migration/core-process-map.csv"
+    monkeypatch.setitem(report.__globals__, "MIGRATION", tmp_path)
+    target = tmp_path / source.name
+    actual = source.read_text(encoding="utf-8")
+    target.write_text(actual.replace("baseline_iri,new_iri,status,note",
+                                     "baseline_iri,new_iri,status,note,status", 1), encoding="utf-8")
+    with pytest.raises(ValueError, match="migration columns"):
+        report()
+    rows = list(csv.DictReader(actual.splitlines()))
+    retained = next(row for row in rows if row["new_iri"])
+    content = actual.replace(retained["new_iri"], "https://w3id.org/ds-bp/ontology/process/DSBP-P-999999", 1)
+    target.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="needs non-empty text"):
+        report()
 
 
 @pytest.mark.parametrize(("lexical", "is_active"), [("true", False), ("1", False), ("0", True)])
@@ -162,6 +198,24 @@ def test_core_hierarchy_and_report_use_the_boolean_deprecation_value(lexical, is
     assert bool(list(graph.query(query))) is is_active
     render = runpy.run_path(str(BATCH / "core_structure_report.py"))["render"]
     assert f"| Active processes | {1 + is_active} |" in render(graph, [])
+
+
+def test_archived_taxonomy_copy_and_report_agree_with_the_earlier_snapshot():
+    report = runpy.run_path(str(BATCH / "core_structure_report.py"))
+    original, duplicate = [predecessor(Path(path)) for path in report["TAXONOMY_INPUTS"]]
+    earlier = json.loads(predecessor(Path(report["IDENTITY_INPUTS"][0])))
+    historical = predecessor(Path(report["TAXONOMY_REPORT"])).decode("utf-8")
+    verify = report["verify_taxonomy_snapshot"]
+    metrics = dict(verify(original, duplicate, earlier, historical))
+    assert (metrics["Process concepts"], metrics["Direct parent links"], metrics["Roots"]) == (683, 681, 2)
+    assert (metrics["Workbook-approved processes"], metrics["Workbook APQC references"]) == (503, 500)
+
+    with pytest.raises(ValueError, match="different bytes"):
+        verify(original, duplicate + b"\n", earlier, historical)
+    with pytest.raises(ValueError, match="workbook counts disagree"):
+        verify(original, duplicate, earlier, historical.replace("503 approved rows", "502 approved rows"))
+    with pytest.raises(ValueError, match="taxonomy and identity snapshot disagree"):
+        verify(original, duplicate, [dict(earlier[0], name="Incorrect title"), *earlier[1:]], historical)
 
 
 def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):
