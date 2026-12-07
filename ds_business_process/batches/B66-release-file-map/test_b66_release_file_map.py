@@ -1498,6 +1498,65 @@ def test_ontology_open_items_migration_traces_every_predecessor_section():
     assert not missing and not findings
 
 
+def test_apqc_crosscheck_migration_separates_scope_history_and_scores(tmp_path):
+    ontology = "business_architecture/ontology"
+    build = f"{ontology}/build/apqc_crosscheck.py"
+    output = f"{ontology}/build/output/apqc_crosscheck_results.json"
+    report = f"{ontology}/apqc-crosscheck-report.md"
+    scope = f"{ontology}/apqc-scope-decisions.md"
+    workbook = "business_architecture/reference/APQC-PCF-Downstream-Petroleum-v7.2.2.xlsx"
+    process_map = "business_architecture/business_process/downstream_process_map.json"
+
+    def frozen(relative):
+        return builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{relative}")
+
+    for relative in (build, workbook, process_map):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(frozen(relative))
+    replay = subprocess.run([sys.executable, str(tmp_path / build)], check=True, capture_output=True, text=True)
+    assert "PCF elements loaded: 2012" in replay.stderr
+    assert "Repo nodes: 707" in replay.stderr
+    for identifier in (12894, 12895, 12897, 12893, 10153, 20085):
+        assert f"{identifier}: FOUND " in replay.stdout
+    assert "10006: NOT FOUND in 7.2.2" in replay.stdout
+
+    archived = {row["label"]: row for row in json.loads(frozen(output))}
+    rebuilt = {row["label"]: row for row in json.loads((tmp_path / output).read_bytes())}
+    assert len(archived) == 74 and archived.keys() == rebuilt.keys()
+    assert all(archived[label]["n"] == rebuilt[label]["n"] for label in archived)
+    scores_changed = sum(archived[label]["avg"] != rebuilt[label]["avg"] for label in archived)
+    gaps_changed = sum(archived[label]["gaps"] != rebuilt[label]["gaps"] for label in archived)
+    assert (scores_changed, gaps_changed) == (19, 48)
+    assert "(680 nodes, L0–L6)" in frozen(report).decode()
+
+    old_scope = frozen(scope).decode().split("## Summary (", 1)[1]
+    guide = builder.PROJECT / "regression/README.md"
+    trace = guide.read_text(encoding="utf-8").split("### Predecessor APQC review\n", 1)[1].split("\n## ", 1)[0]
+    assert f"matches the archive's {len(archived)} groups" in trace
+    assert f"Average scores change in {scores_changed} groups, and gap details change in {gaps_changed} groups." in trace
+    scope_rows = re.findall(r"^\| (\d+) \| [^|]+ \| (IN SCOPE|OUT — boundary note) \|", old_scope, re.M)
+    assert len(scope_rows) == 7
+    dispositions = {"IN SCOPE": "In scope", "OUT — boundary note": "Outside scope"}
+    assert re.findall(r"^\| (\d+) \| [^|]+ \| ([^|]+) \|", trace, re.M) == [
+        (number, dispositions[status]) for number, status in scope_rows
+    ]
+
+    paths = {report, scope, build, output}
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/apqc-edition-files.csv"])
+            if row["path"] in paths]
+    assert len(rows) == len(paths)
+    assert {row["path"]: row["disposition"] for row in rows} == {
+        report: "migrate-generalized", scope: "migrate-generalized",
+        build: "superseded", output: "superseded",
+    }
+    scan = builder.migrated_text_scan()
+    _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=scan)
+    assert not missing and not findings
+    html = guide.with_suffix(".html")
+    assert not any(scan(html.relative_to(builder.REPO).as_posix(), html.read_bytes()).values())
+
+
 def test_business_closeout_migration_preserves_each_numbered_point():
     source = "business_architecture/ontology/business-closeout"
     guide = "ds_business_process/KNOWN-OPEN-ITEMS"

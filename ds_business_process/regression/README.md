@@ -30,6 +30,24 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_busine
 
 Use `--write` to rebuild the replay file from that workbook.
 
+### Predecessor APQC review
+
+The predecessor's crosscheck report described a 680-node process map. Replaying its archived script against the protected 1.2 map reads 707 nodes and all 2,012 elements of the APQC edition. The replay confirms five of the six original citations. It also confirms element 20085 for Manage Customer Service and the absence of the earlier identifier 10006 in edition 7.2.2.
+
+The old output groups elements by their APQC hierarchy and scores the word overlap with process labels and paths. The protected-map replay matches the archive's 74 groups. Average scores change in 19 groups, and gap details change in 48 groups. Keep the archived report, script and scores together as historical review evidence. Use the edition check and Q11 and Q12 above for the current reference. [APQC survey and attribution](../foundations/survey-register.md)
+
+These rows preserve the earlier scope decisions. The current coverage records govern the reference release. Use the current review path when a team needs to revisit a boundary.
+
+| Predecessor decision | Earlier APQC area | Earlier scope | Current review path |
+| --- | --- | --- | --- |
+| 1 | 6.4 Product recalls and regulatory audits | In scope | Check product conformity, recall obligations and the handoff to regulatory reporting. [Coverage register](../registers/coverage.md) |
+| 2 | 7.2, 7.3 and 7.5 Human capital | In scope | Check recruitment, onboarding, development and reward in the current workforce scope. [HR and IT additions](../batches/B41-hr-it-additions/README.md) |
+| 3 | 8.4 Information and data governance | In scope | Check the scope of information management and the boundary between IT and deployment responsibilities. [HR and IT additions](../batches/B41-hr-it-additions/README.md) |
+| 4 | 9.4 Fixed-asset project accounting | Outside scope | Review accounting boundaries and the evidence needed for capital project and maintenance handoffs. [Finance and tax](../batches/B40-finance-tax/README.md) |
+| 5 | 11.3 Remediation | In scope | Review incident response, the remediation boundary and the handoff to corrective maintenance. [Environment, health and safety](../batches/B36-ehs-processes/README.md) |
+| 6 | 12.2, 12.3 and 12.5 External relationships | Outside scope | Review the current Legal and External Affairs boundary and the evidence for government, board and public relations. [Coverage register](../registers/coverage.md) |
+| 7 | 10.x Asset maintenance | In scope | Check maintenance planning and execution and the turnaround boundary. [Core process additions](../batches/B37-core-c2-processes/README.md) · [Coverage register](../registers/coverage.md) |
+
 ## Shared names
 
 Q15a lists the resource identifiers that share an English preferred label or alias. Q15b reports recorded realization, replacement and mapping links between resources with a shared label. Read the predicate to see what the link asserts. A shared label alone supplies no identity assertion. [SKOS lexical labels](https://www.w3.org/TR/skos-reference/#labels) · [SKOS mapping properties](https://www.w3.org/TR/skos-reference/#mapping)
