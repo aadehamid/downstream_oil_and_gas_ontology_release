@@ -88,3 +88,5 @@ DSBP-DEC-0007 calls for evidence before promoting a planned input or output into
 ### Earlier classification questions
 
 The predecessor's `openDecisions` list under Commercial & Marketing asks where to place Renewables, Supply & Trading and Marketing, and whether material differences warrant process variants. The migration trace points to DSBP-DEC-0020 and DSBP-DEC-0028 for the Commercial and Trading names, DSBP-DEC-0129 for the Renewable Fuels area, and DSBP-DEC-0114 and DSBP-DEC-0117 for the applied commodity and material rules. The [variant ledger](../../migration/process-authority-variants.csv) traces the resulting scopes. [Decision register](../../registers/decision-register.md)
+
+The frozen builder replay runs the six original source and package tests from the protected Git commit. It also verifies that the replay fails when one of the four committed process-map inputs is absent. Current consumers verify exact package and dependency pins with the release index. [Frozen builder replay](test_predecessor_process_authority.py) · [Indexed package tests](../B72-release-package-inputs/test_b72_release_package_inputs.py)

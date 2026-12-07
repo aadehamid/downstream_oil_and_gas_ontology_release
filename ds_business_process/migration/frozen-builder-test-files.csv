@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/release/test_frozen_sources.py,migrate-generalized,generalized,ds_business_process/batches/B78-core-structure-regression/test_predecessor_process_authority.py,"Replay all six original frozen source and package tests against protected files. Check missing source detection and use the current indexed package tests for active dependency and shape selection.",GOAL.md done lines 1 and 5,,,,

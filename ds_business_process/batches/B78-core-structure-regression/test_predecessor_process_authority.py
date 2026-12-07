@@ -16,7 +16,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 BATCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BATCH.parent / "B66-release-file-map"))
 try:
-    from build_files_map import BASELINE, PROJECT, REPO, committed_blob, verify_commit
+    from build_files_map import BASELINE, PROJECT, REPO, committed_blob, tree_paths, verify_commit
 finally:
     sys.path.pop(0)
 
@@ -64,6 +64,47 @@ def test_predecessor_integrity_suite_replays_at_the_frozen_commit(tmp_path, brok
     else:
         assert result.returncode == 0, result.stderr
         assert result.stderr.strip().endswith("OK")
+
+
+OLD_ONTOLOGY = OLD_AUTHORITY.parent / "ontology"
+OLD_RELEASE = OLD_ONTOLOGY / "release"
+OLD_FROZEN = OLD_RELEASE / "frozen"
+
+
+@pytest.fixture(scope="module")
+def frozen_builder_inputs():
+    verify_commit(REPO, BASELINE)
+    packages = OLD_ONTOLOGY / "releases"
+    files = {}
+    for name in sorted(tree_paths(REPO, BASELINE)):
+        path = Path(name)
+        if ((path.parent == OLD_RELEASE and path.suffix == ".py")
+                or (path.parent == OLD_FROZEN and path.suffix == ".json")
+                or (path.is_relative_to(packages) and path.name in {"manifest.json", "shapes.ttl"})):
+            files[path] = committed_blob(REPO, BASELINE, name)
+    return files
+
+
+@pytest.mark.parametrize("missing_map", [False, True])
+def test_predecessor_frozen_builder_suite_replays_at_the_frozen_commit(tmp_path, frozen_builder_inputs, missing_map):
+    removed = OLD_FROZEN / "4906666a0650-downstream_process_map.json"
+    assert removed in frozen_builder_inputs
+    for path, data in frozen_builder_inputs.items():
+        if missing_map and path == removed:
+            continue
+        destination = tmp_path / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+
+    suite = tmp_path / OLD_RELEASE / "test_frozen_sources.py"
+    result = subprocess.run([sys.executable, "-B", str(suite)], cwd=tmp_path,
+                            capture_output=True, text=True)
+    assert "Ran 6 tests " in result.stderr, result.stderr
+    if missing_map:
+        assert result.returncode == 1
+        assert "FAIL: test_the_frozen_maps_are_the_four_the_core_builders_name" in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
 
 
 @pytest.fixture(scope="module")
