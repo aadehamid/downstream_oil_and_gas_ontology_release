@@ -770,7 +770,7 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     primary, old, replacement = (ds[f"process/DSBP-P-000{number}"] for number in (101, 102, 103))
     for process in (primary, old, replacement):
         core.add((process, ds.taxonomyLevel, rdflib.Literal(2)))
-        core.add((process, SKOS.inScheme, ds["modules/core"]))
+        core.add((process, RDF.type, SKOS.Concept))
     graph.add((measure, RDF.type, ds.MeasureDefinition))
     graph.add((measure, SKOS.notation, rdflib.Literal("DSBP-M-000101")))
     graph.add((measure, SKOS.prefLabel, rdflib.Literal("Old name", lang="en")))

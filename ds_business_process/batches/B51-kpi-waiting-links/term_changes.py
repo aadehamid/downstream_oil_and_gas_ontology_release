@@ -73,9 +73,9 @@ def edit_links(graph, links, core, ds, measure, decision, removed, added):
         raise ValueError("An informed-process link needs a process IRI.")
     primary = graph.value(measure, ds.isMeasureOf, any=False)
     for target in added:
-        if (target == primary or (target, ds.taxonomyLevel, None) not in core
-                or (target, ds.conceptKind, ds["concept-kind/structural-anchor"]) in core
-                or (target, SKOS.inScheme, ds["modules/core"]) not in core):
+        if (target == primary or not str(target).startswith(f"{ds}process/")
+                or (target, RDF.type, SKOS.Concept) not in core or (target, ds.taxonomyLevel, None) not in core
+                or (target, ds.conceptKind, ds["concept-kind/structural-anchor"]) in core):
             raise ValueError(f"The approved informed-process target is ineligible: {target}.")
     notation = str(graph.value(measure, SKOS.notation, any=False))
     measure_rows = [row for row in links if row["notation"] == notation]
