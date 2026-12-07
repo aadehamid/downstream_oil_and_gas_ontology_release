@@ -49,6 +49,20 @@ The output contains a byte copy of the export and a separate annotation graph.
 The adapter reads the export's key declarations and leaves execution of the
 vendor's uniqueness queries to the deployment.
 
+## Build a named-graph dataset
+
+Add `--with pyoxigraph==0.5.13` to the adapter's uv command and pass
+`--named-graphs`. The build adds `model-dataset.nq` to the regular outputs.
+The model IRI ends in its slug. Its `/export` and `/annotations` graph IRIs
+identify the two validated source graphs. The dataset uses canonical N-Quads
+so the same inputs give the same bytes, including when RDF lists use blank
+nodes. The original Turtle export still keeps its source bytes.
+
+Use `--named-graphs --verify` to compare the dataset and the two Turtle
+files with a fresh build. Keep the output and its inputs in the deployment
+workspace. The dataset is a file for rehearsal and comparison. Store loading
+and reset for the separate deployed model graphs still need verification.
+
 ## Replay the questions
 
 Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph `https://w3id.org/ds-bp/ontology/modules/party`. Q53 reads declared keys for entities that describe a customer account. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.

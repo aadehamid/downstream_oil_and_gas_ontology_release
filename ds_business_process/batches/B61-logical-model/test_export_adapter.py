@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from rdflib import Dataset, Graph, Literal, URIRef
+from rdflib.compare import isomorphic
 from rdflib.namespace import RDF, SH, SKOS
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +62,27 @@ def test_source_export_is_preserved_and_annotation_replays_reference_questions(r
     for question, count in expected.items():
         query, = questions.glob(f"{question}-*.rq")
         assert len(list(dataset.query(query.read_text()))) == count
+
+
+def test_named_dataset_preserves_separate_validated_graphs(reference):
+    outputs, _ = adapter.build([model()], BASE, *reference, named_graphs=True)
+    named_bytes = outputs.pop("model-dataset.nq")
+    assert outputs == adapter.build([model()], BASE, *reference)[0]
+    again, _ = adapter.build([model()], BASE, *reference, named_graphs=True)
+    assert again["model-dataset.nq"] == named_bytes
+    dataset = Dataset().parse(data=named_bytes.decode(), format="nquads")
+    names = {str(graph.identifier) for graph in dataset.graphs() if len(graph)}
+    assert names == {BASE + SLUG + "/export", BASE + SLUG + "/annotations"}
+    assert not len(dataset.default_graph)
+    for suffix, filename in (("export", f"{SLUG}.erstudio.ttl"), ("annotations", f"{SLUG}.layer.ttl")):
+        graph = dataset.graph(URIRef(BASE + SLUG + "/" + suffix))
+        assert isomorphic(graph, Graph().parse(data=outputs[filename].decode(), format="turtle"))
+    export = dataset.graph(URIRef(BASE + SLUG + "/export"))
+    layer = dataset.graph(URIRef(BASE + SLUG + "/annotations"))
+    dataset.default_graph += export
+    dataset.default_graph += layer
+    query, = (PROJECT / "regression/queries").glob("q53a-*.rq")
+    assert len(list(dataset.query(query.read_text()))) == 2
 
 
 def test_compound_key_needs_explicit_order_and_uses_it(reference, tmp_path):

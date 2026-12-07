@@ -212,7 +212,24 @@ def collisions(exports, errors):
                 errors.append(f"models {a} and {b} both define {iri}")
 
 
-def build(models, model_base, graphs, shapes, order_rows=()):
+def named_graph_bytes(model_graphs):
+    """Keep each validated export and annotation graph in a distinct named graph."""
+    try:
+        import pyoxigraph as ox
+    except ImportError as error:
+        raise ValueError("Install pyoxigraph to emit a named-graph model dataset.") from error
+    dataset = ox.Dataset()
+    for model, export, layer in model_graphs:
+        for suffix, graph in (("export", export), ("annotations", layer)):
+            graph_name = ox.NamedNode(f"{model}/{suffix}")
+            content = graph.serialize(format="nt", encoding="utf-8")
+            for triple in ox.parse(content, format=ox.RdfFormat.N_TRIPLES, rename_blank_nodes=True):
+                dataset.add(ox.Quad(triple.subject, triple.predicate, triple.object, graph_name))
+    dataset.canonicalize(ox.CanonicalizationAlgorithm.RDFC_1_0)
+    return "".join(sorted(f"{quad} .\n" for quad in dataset)).encode("utf-8")
+
+
+def build(models, model_base, graphs, shapes, order_rows=(), *, named_graphs=False):
     """Validate each deployment graph against the selected reference profile."""
     slugs = [slug for _, _, slug, _ in models]
     if not slugs or len(set(slugs)) != len(slugs) or any(not SLUG.fullmatch(slug) for slug in slugs):
@@ -226,6 +243,7 @@ def build(models, model_base, graphs, shapes, order_rows=()):
     orders = explicit_orders(order_rows)
     outputs, reports, exports = {}, {}, {}
     generated = set()
+    model_graphs = []
     for export_path, link_path, slug, title in models:
         raw = index_builder().read_operator_file(export_path)
         export = Graph().parse(data=raw.decode("utf-8-sig"), format="turtle")
@@ -276,6 +294,8 @@ def build(models, model_base, graphs, shapes, order_rows=()):
         lines = sorted(layer.serialize(format="nt").splitlines())
         outputs[f"{slug}.layer.ttl"] = ("\n".join(lines) + "\n").encode("utf-8")
         reports[slug] = doubts
+        if named_graphs:
+            model_graphs.append((model, export, layer))
     if orders:
         raise ValueError(f"Key order has no matching export declaration: {sorted(orders)}")
     for graph in (*graphs.values(), *exports.values()):
@@ -285,6 +305,8 @@ def build(models, model_base, graphs, shapes, order_rows=()):
     collisions(exports, errors)
     if errors:
         raise ValueError("\n".join(errors))
+    if named_graphs:
+        outputs["model-dataset.nq"] = named_graph_bytes(model_graphs)
     return outputs, reports
 
 
@@ -301,6 +323,7 @@ def main(argv=None):
     parser.add_argument("--model-base", required=True)
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--deployment-graph", type=Path)
+    parser.add_argument("--named-graphs", action="store_true", help="emit the validated deployment dataset as N-Quads")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--write", action="store_true")
     modes.add_argument("--verify", action="store_true")
@@ -326,7 +349,7 @@ def main(argv=None):
             graphs["deployment"] = deployment
         rows = read_table(args.key_order, ORDER_COLUMNS) if args.key_order else ()
         models = list(zip(args.export, args.links, args.model, args.title, strict=True))
-        outputs, reports = build(models, args.model_base, graphs, shapes, rows)
+        outputs, reports = build(models, args.model_base, graphs, shapes, rows, named_graphs=args.named_graphs)
         if args.verify:
             if out.is_symlink() or not out.is_dir() or set(outputs) != {path.name for path in out.iterdir()}:
                 raise ValueError("The existing export folder differs from the build inventory.")
