@@ -140,7 +140,16 @@ Shell's 2025 report describes a council with “business and functional experts�
 
 Test a candidate coordination process that defines an improvement objective, examines performance evidence and checks the result with the process owners. Compare it with Develop Root-Cause Analyses and Action Plans (DSBP-P-000650), which identifies cross-process causes and tracks agreed actions while owners implement them. Keep Marketing and Service operating-model design with DSBP-P-000486 and DSBP-P-000661. Use Manage Process Change (DSBP-P-000725) for covered process-safety changes. Manage Technology (DSBP-P-000665) covers business-side service platform configuration. Information Technology has no child that covers general technology implementation.
 
-Draft competency question. For a cross-functional cycle-time improvement, distinguish the work to evaluate the opportunity, the process owner's implementation, any covered process-safety change and any business-side system configuration. Test the case against the existing processes before adding a child.
+Chevron's Operational Excellence Management System sets improvement objectives, assesses performance against them, prioritizes gaps and checks progress and effectiveness after action. The documented cycle governs operating risks and safeguards. It supports the assessment and verification activities in that context. ISO's process approach also covers assigning responsibility, defining interfaces and controls, setting measures, and using results to improve the process. [Chevron, Operational Excellence Management System overview, pp. 9–13](https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf) · [ISO, The Process Approach in ISO 9001:2015](https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf)
+
+Perplexity Deep Research proposed two candidate processes. [APQC's downstream framework](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-2) provides a classification comparison. Two operator job pages yielded a missing page and a title without duties. The candidate relies on the ISO process approach, with Chevron and Shell as examples of use in narrower operating contexts.
+
+| Candidate | Scope to test |
+| --- | --- |
+| Govern and Design Business Processes | Define or maintain process ownership, boundaries and handoffs. Specify and update activities, process controls and measures. |
+| Assess and Improve Business Processes | Compare performance with objectives. Evaluate gaps and opportunities. Coordinate approved improvements with process owners and check the effect on the process. |
+
+Draft competency question. For a cross-functional cycle-time improvement, distinguish who defines the measurement and handoffs, who evaluates and checks the improvement, who implements the operational change, and who owns any covered process-safety or technology work. Test the case against the existing processes before adding children.
 
 ### Marketing routes to market
 
