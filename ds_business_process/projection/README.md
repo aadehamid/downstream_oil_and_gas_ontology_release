@@ -142,7 +142,7 @@ The [saved walks](exploration-walks.json) give the projection skill's comparison
 | Integration rule | The measure relationship carries a process placement rule. |
 | Company reference fact | The pinned predecessor retains that walk and its start. |
 
-The tests verify that every reference start has a relationship of the kind the walk is meant to examine. Compare both live stores to verify equality of their edges, nodes and module tags.
+The tests verify that every reference start has a relationship of the kind the walk is meant to examine. Add `--fuseki-jar "$fuseki_jar"` to the [Neo4j rehearsal](#rehearse-the-projection-in-disposable-neo4j-databases) to compare both Neo4j databases with a fresh in-memory Fuseki dataset before resetting them. Use the pinned jar from the [Fuseki procedure](#rehearse-the-release-in-fuseki). The run reads the saved walks from the indexed Git commit and writes two comparison reports in the rehearsal output. Each report must show matching nonempty walks and a matching module map. The rehearsal receipt records both report hashes. With `--plan`, check the jar and verify that the plan includes `explore` without connecting to a store.
 
 ## Retain the indexed inference outputs with the release
 

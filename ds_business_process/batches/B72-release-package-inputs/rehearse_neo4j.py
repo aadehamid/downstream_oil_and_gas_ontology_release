@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 
 import build_index as indexer
 import retain_projection_outputs as retention
+from rehearse_fuseki import disposable_server, verify_jar
 import run_indexed_projection as indexed
 
 PLUGIN_DIGESTS = {
@@ -22,6 +23,7 @@ PLUGIN_DIGESTS = {
     "4c461087e08405c7cb472ecfefc043e9e8ed93628ed74988e4fda1f1bac54b3e": "neosemantics.jar",
 }
 ANSWER = "ds_business_process/regression/answers/q01a-children.csv"
+WALKS = "ds_business_process/projection/exploration-walks.json"
 CORE_SCHEME = "https://w3id.org/ds-bp/ontology/modules/core"
 STEPS = "load,review,tags,copy"
 SERVER_VERSION = "2025.06.2"
@@ -229,10 +231,10 @@ def verify_taxonomy(driver, expected, separator):
     return len(actual)
 
 
-def verify_plan(command, *, cwd, env):
+def verify_plan(command, *, cwd, env, steps=STEPS):
     plan = subprocess.run(command + ["--plan"], cwd=cwd, env=env, check=True, capture_output=True, text=True)
     planned = [line.split(":", 1)[0] for line in plan.stdout.splitlines() if line.endswith(": runs")]
-    if planned != STEPS.split(","):
+    if planned != steps.split(","):
         raise ValueError("The driver plan does not schedule the expected rehearsal steps.")
     print(plan.stdout, end="")
 
@@ -268,12 +270,38 @@ def verified_reports(projected, stdout, *, scratch, env):
     return {"graphHash": hashes[0], "reports": reports}
 
 
+def verify_walk_reports(projected, queries):
+    expected = {(row["name"], row["iri"], row["hops"]) for row in queries}
+    if not expected or len(expected) != len(queries) or len({name for name, _, _ in expected}) != len(expected):
+        raise ValueError("The committed saved walks must have distinct names.")
+    receipts = {}
+    for name in ("explore-report.json", "explore-report-target.json"):
+        content = indexer.read_package_file(projected, name)
+        report = json.loads(content)
+        rows = report["walks"]
+        actual = {(row["name"], row["iri"], row["hops"]) for row in rows}
+        module_map = report["module_map"]
+        module_rows = module_map["rows"]
+        if (report["agree"] is not True or module_map["equal"] is not True
+                or len(module_rows) != 2 or module_rows[0] != module_rows[1]
+                or type(module_rows[0]) is not int or module_rows[0] <= 0
+                or len(rows) != len(expected) or actual != expected
+                or any(row["equal"] is not True or len(row["edges"]) != 2
+                       or row["edges"][0] != row["edges"][1]
+                       or any(type(count) is not int or count <= 0 for count in row["edges"]) for row in rows)):
+            raise ValueError(f"The saved walk comparison did not verify all walks: {name}")
+        receipts[name] = sha256(content).hexdigest()
+    return receipts
+
+
 def execute(args):
     bundle = indexer.operator_directory(args.bundle)
     run = indexer.operator_directory(args.run)
     plugins = indexer.operator_directory(args.plugins)
     checkout = indexed.preflight.PROJECT.parent
     protected_trees = (bundle, run, plugins, checkout)
+    if args.fuseki_jar is not None:
+        verify_jar(args.fuseki_jar)
     if args.plan and (args.source_env is not None or args.target_env is not None):
         raise ValueError("Omit --source-env and --target-env for --plan.")
     logins = {}
@@ -289,11 +317,14 @@ def execute(args):
         logins[role] = store_login(indexer.read_operator_file(path), role)
     if logins["source"][0] == logins["target"][0]:
         raise ValueError("Use different loopback ports for the source and target.")
+    protected_files = [args.index] if args.fuseki_jar is None else [args.index, args.fuseki_jar]
     for protected in protected_trees:
-        indexer.protect_output_paths([args.work], [args.index], protected)
+        indexer.protect_output_paths([args.work], protected_files, protected)
     work = indexer.operator_directory(args.work.parent) / args.work.name
     commit, config, outputs, skill, records = verified_inputs(bundle, args.index, run, preview=args.preview)
-    answer = indexed.committed_files(commit, (ANSWER,))[ANSWER]
+    names = (ANSWER,) if args.fuseki_jar is None else (ANSWER, WALKS)
+    committed = indexed.committed_files(commit, names)
+    answer = committed[ANSWER]
     expected = {(row["parent"], row["child"]) for row in csv.DictReader(io.StringIO(answer.decode("utf-8")))}
     if not expected:
         raise ValueError("The indexed Core taxonomy answer has no rows.")
@@ -307,6 +338,13 @@ def execute(args):
     snapshots = snapshot_inputs(run, work, config, records)
     snapshots.update(outputs)
     snapshots.update({f"plugins/{name}": digest for digest, name in PLUGIN_DIGESTS.items()})
+    steps = STEPS
+    if args.fuseki_jar is not None:
+        walks = work / "walks.json"
+        walks.write_bytes(committed[WALKS])
+        snapshots[walks.name] = sha256(committed[WALKS]).hexdigest()
+        config["queries"] = str(walks)
+        steps += ",explore"
     config.pop("replace_target", None)
     config.update(out=str(projected), plugins_dir=str(work / "plugins"))
     plan = work / "neo4j-run.json"
@@ -317,7 +355,7 @@ def execute(args):
     with ExitStack() as resources:
         scratch = Path(resources.enter_context(TemporaryDirectory(prefix="driver-", dir=work)))
         skill_receipt = snapshot_skill(bundle, scratch, skill, preview=args.preview)
-        command = [sys.executable, "-B", str(scratch / indexed.DRIVER), "--config", str(plan), "--only", STEPS]
+        command = [sys.executable, "-B", str(scratch / indexed.DRIVER), "--config", str(plan), "--only", steps]
         drivers, database_ids = {}, set()
         for role, (address, auth) in logins.items():
             if not args.plan:
@@ -333,10 +371,13 @@ def execute(args):
             login = scratch / f"{role}.env"
             write_login(login, address, auth)
             config["neo4j_env" if role == "source" else "target_env"] = str(login)
+        if args.fuseki_jar is not None:
+            config["explore_fuseki"] = ("http://127.0.0.1:1/plan" if args.plan else
+                                        resources.enter_context(disposable_server(args.fuseki_jar, work)))
         plan_bytes = indexer.document_bytes(config)
         plan.write_bytes(plan_bytes)
         snapshots[plan.name] = sha256(plan_bytes).hexdigest()
-        verify_plan(command, cwd=scratch, env=env)
+        verify_plan(command, cwd=scratch, env=env, steps=steps)
         stdout = "" if args.plan else run_driver(command, cwd=scratch, env=env)
         for name, expected_digest in snapshots.items():
             checked_file(work, name, expected_digest)
@@ -345,6 +386,12 @@ def execute(args):
             raise ValueError("The snapshotted skill receipt changed during rehearsal.")
         if not args.plan:
             evidence.update(verified_reports(projected, stdout, scratch=scratch, env=env))
+            if args.fuseki_jar is not None:
+                queries = json.loads(committed[WALKS])["queries"]
+                evidence["walks"] = {
+                    "count": len(queries), "queriesSha256": snapshots[walks.name],
+                    "reports": verify_walk_reports(projected, queries),
+                }
             evidence["neo4jVersion"] = SERVER_VERSION
             evidence["sourceN10sVersion"] = N10S_VERSION
             evidence["sourceApocVersion"] = APOC_VERSION
@@ -369,6 +416,7 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--source-env", type=Path)
     parser.add_argument("--target-env", type=Path)
+    parser.add_argument("--fuseki-jar", type=Path, help="Compare saved walks with a disposable Fuseki dataset.")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--plan", action="store_true", help="Check the file inputs and print the plan without opening a store.")
     args = parser.parse_args()

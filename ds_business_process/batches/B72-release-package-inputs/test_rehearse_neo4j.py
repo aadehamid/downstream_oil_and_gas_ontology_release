@@ -94,7 +94,8 @@ def rehearsal_args(tmp_path, monkeypatch):
         (tmp_path / name).mkdir()
     args = SimpleNamespace(bundle=tmp_path / "pack", run=tmp_path / "run", index=tmp_path / "index.json",
                            plugins=tmp_path / "plugins", work=tmp_path / "work", preview=True, plan=True,
-                           source_env=tmp_path / "input-source.env", target_env=tmp_path / "input-target.env")
+                           source_env=tmp_path / "input-source.env", target_env=tmp_path / "input-target.env",
+                           fuseki_jar=None)
     args.source_env.write_bytes(sample_login("bolt://127.0.0.1:7687"))
     args.target_env.write_bytes(sample_login("bolt://127.0.0.1:7688"))
 
@@ -352,3 +353,58 @@ def test_verify_live_reports_binds_copy_to_the_validated_load(tmp_path, monkeypa
         with pytest.raises(ValueError, match="Expected a regular file|same graph hash|model review"):
             rehearsal.verified_reports(tmp_path, stdout, scratch=tmp_path, env={})
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("broken", [None, "empty-start", "incorrect-hops", "duplicate", "empty-map"])
+def test_reports_cover_every_walk_in_both_stores(tmp_path, broken):
+    queries = [{"name": "Core walk", "iri": "https://example.org/start", "hops": 2}]
+    report = {"agree": True, "module_map": {"equal": True, "rows": [1, 1]},
+              "walks": [{**queries[0], "equal": True, "edges": [2, 2]}]}
+    (tmp_path / "explore-report.json").write_text(json.dumps(report))
+    if broken == "empty-start":
+        report["walks"][0]["edges"] = [0, 0]
+    elif broken == "incorrect-hops":
+        report["walks"][0]["hops"] = 3
+    elif broken == "duplicate":
+        report["walks"] *= 2
+    elif broken == "empty-map":
+        report["module_map"]["rows"] = [0, 0]
+    target = tmp_path / "explore-report-target.json"
+    target.write_text(json.dumps(report))
+    if broken:
+        with pytest.raises(ValueError, match="did not verify all walks: explore-report-target"):
+            rehearsal.verify_walk_reports(tmp_path, queries)
+    else:
+        assert rehearsal.verify_walk_reports(tmp_path, queries)["explore-report-target.json"] == (
+            sha256(target.read_bytes()).hexdigest()
+        )
+
+
+def test_walk_plan_checks_jar_and_uses_no_live_fuseki(rehearsal_args, monkeypatch):
+    args = rehearsal_args
+    args.source_env = args.target_env = None
+    args.fuseki_jar = args.work.parent / "fuseki.jar"
+    verified = []
+    monkeypatch.setattr(rehearsal, "verify_jar", verified.append)
+
+    def unexpected_server(*args):
+        raise AssertionError("Plan started Fuseki")
+
+    monkeypatch.setattr(rehearsal, "disposable_server", unexpected_server)
+    walks = b'{"queries": [{"name": "Walk", "iri": "https://example.org/start", "hops": 2}]}'
+    monkeypatch.setattr(rehearsal.indexed, "committed_files", lambda *args: {
+        rehearsal.ANSWER: b"parent,child\nDSBP-P-000001,DSBP-P-000002\n",
+        rehearsal.WALKS: walks,
+    })
+
+    def verify(command, *, cwd, env, steps):
+        assert steps == rehearsal.STEPS + ",explore"
+        assert command[-1] == steps
+        config = json.loads((args.work / "neo4j-run.json").read_bytes())
+        assert config["explore_fuseki"] == "http://127.0.0.1:1/plan"
+        assert Path(config["queries"]).read_bytes() == walks
+
+    monkeypatch.setattr(rehearsal, "verify_plan", verify)
+    rehearsal.execute(args)
+    assert verified == [args.fuseki_jar]
+    assert (args.work / "walks.json").read_bytes() == walks

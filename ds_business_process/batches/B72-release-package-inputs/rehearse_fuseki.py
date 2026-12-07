@@ -1,6 +1,7 @@
 """Rehearse the release against a fresh, in-memory Fuseki instance."""
 
 import argparse
+from contextlib import contextmanager
 import csv
 import io
 from hashlib import file_digest
@@ -78,31 +79,51 @@ def check_core_taxonomy(url, expected, commit):
     return len(rows)
 
 
-def rehearse(args):
-    protected = [args.index, args.jar]
-    protect_output_paths([args.work], protected, args.bundle)
-    protect_output_paths([args.work], protected, PROJECT.parent)
-    work = operator_directory(args.work.parent) / args.work.name
-    with args.jar.open("rb") as file:
+def verify_jar(jar):
+    with jar.open("rb") as file:
         if file_digest(file, "sha256").hexdigest() != JAR_SHA256:
             raise ValueError("The Fuseki jar hash differs from the pinned Jena Fuseki 6.2.0 download.")
-    expected, commit, rdfstore = release_dataset(args.bundle, args.index, preview=args.preview)
-    work.mkdir()
+
+
+@contextmanager
+def disposable_server(jar, work):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     name = "dsbp-test-" + secrets.token_hex(8)
-    store = local_store(f"http://127.0.0.1:{port}/{name}", rdfstore)
-    command = ["java", "-jar", str(args.jar.resolve()), "--mem", "--update", "--localhost",
+    url = f"http://127.0.0.1:{port}/{name}"
+    command = ["java", "-jar", str(jar.resolve()), "--mem", "--update", "--localhost",
                "--port", str(port), f"/{name}"]
-    print(json.dumps({"commit": commit, "preview": args.preview, "jar_sha256": JAR_SHA256,
-                      "dataset": name, "port": port}), flush=True)
+    print(json.dumps({"jar_sha256": JAR_SHA256, "dataset": name, "port": port}), flush=True)
     log_path = work / "fuseki.log"
     environment = dict(os.environ, FUSEKI_BASE=str(work / "runtime"))
     with log_path.open("xb") as log:
         server = subprocess.Popen(command, cwd=work, env=environment, stdout=log, stderr=subprocess.STDOUT)
         try:
-            wait_until_ready(server, store.query_url)
+            wait_until_ready(server, url + "/query")
+            yield url
+        finally:
+            failing = sys.exc_info()[0] is not None
+            try:
+                stop_server(server)
+            except (OSError, subprocess.SubprocessError) as error:
+                if not failing:
+                    raise
+                print(f"Fuseki shutdown also failed: {error}", file=sys.stderr)
+
+
+def rehearse(args):
+    protected = [args.index, args.jar]
+    protect_output_paths([args.work], protected, args.bundle)
+    protect_output_paths([args.work], protected, PROJECT.parent)
+    work = operator_directory(args.work.parent) / args.work.name
+    verify_jar(args.jar)
+    expected, commit, rdfstore = release_dataset(args.bundle, args.index, preview=args.preview)
+    work.mkdir()
+    print(json.dumps({"commit": commit, "preview": args.preview}), flush=True)
+    with disposable_server(args.jar, work) as url:
+        store = local_store(url, rdfstore)
+        try:
             for name, action, published in (("first-load", "load", True), ("check", "check", None),
                                             ("repeat-load", "load", False)):
                 passed, report = operate(store, expected, action, rdfstore)
@@ -122,14 +143,6 @@ def rehearse(args):
             print(json.dumps({"action": "reset", "actual_quads": 0, "passed": True}), flush=True)
         except rdfstore.BadInput as error:
             raise ValueError(str(error)) from error
-        finally:
-            failing = sys.exc_info()[0] is not None
-            try:
-                stop_server(server)
-            except (OSError, subprocess.SubprocessError) as error:
-                if not failing:
-                    raise
-                print(f"Fuseki shutdown also failed: {error}", file=sys.stderr)
 
 
 def main():
