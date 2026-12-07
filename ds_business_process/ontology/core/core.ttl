@@ -6968,13 +6968,15 @@ Out of scope: Enterprise KPI approval, publication, and governance (KPI Store wo
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000494> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10109> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    dcterms:references <https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true>,
+        <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10109> ;
+    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000493> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Identify the market needs the innovation program should serve — unmet and emerging customer, consumer, and channel needs read from the governed evidence base on the innovation-opportunity lens — prioritized as innovation opportunities with their evidence."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Needs step of the visioning lifecycle; opportunity-selection wording per review — prioritizes for exploration, never selects for funding; continuously informed by Market Sensing. APQC 'Identify market segments' STRONG, no validator — false-direction match (segmentation ≠ needs identification); comparative only."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Needs step of the visioning lifecycle; opportunity-selection wording per review — prioritizes for exploration, never selects for funding; continuously informed by Market Sensing. APQC 'Identify market segments' STRONG, no validator — false-direction match (segmentation ≠ needs identification); comparative only. Aramco's downstream review gives examples of refining research priorities. Petrobras's refinery decarbonization report compares how an operator identifies and prioritizes opportunities. These accounts concern internally framed needs. Evidence on external detection of market needs and their validation remains open."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000494" ;
     skos:note "Cross-functional domain detail: Product and service development uses Commercial & Marketing findings to frame needs for research planning and ideation. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
@@ -7022,13 +7024,14 @@ Out of scope: The analyses (DSBP-P-000400) | improper competitive intelligence (
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000496> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20624> ;
+    dcterms:references <https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true>,
+        <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20624> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000493> ;
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Develop the R&D implementation plans that mobilize the innovation vision — programs, priorities, capability and partner needs, and resource requirements — as approval-ready recommendations into the applicable delegated authorities."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Planning step of the visioning lifecycle; review investment distinction verbatim in scope note — plans recommend, delegated authorities commit people, capital, and budget. APQC 'Develop IT transformation plans' is a FALSE lexical match (IT plans, not R&D plans)."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Planning step of the visioning lifecycle; review investment distinction verbatim in scope note — plans recommend, delegated authorities commit people, capital, and budget. APQC 'Develop IT transformation plans' is a FALSE lexical match (IT plans, not R&D plans). Petrobras's refinery decarbonization report gives a comparison for unit roadmaps, a portfolio work plan and cost estimates. It covers a decarbonization program with technologies at different stages of maturity. The comparison supports planning activities and leaves the content of an approval-ready R&D plan open."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000496" ;
     skos:note "Cross-functional domain detail: Research and development prepares implementation plans and identifies resource, procurement and partnership needs. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
@@ -13753,6 +13756,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "API Recommended Practice 580, Risk-based Inspection, Third Edition (product sheet)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2017 annual review"@en ;
+    dcterms:publisher "Saudi Aramco"@en ;
+    dcterms:title "Saudi Aramco Annual Review 2017, Downstream operations"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Comparison of SCOR DS and SCOR 12.0"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
@@ -14396,6 +14405,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Sunoco Pipeline L.P."@en ;
     dcterms:title "Sunoco Pipeline L.P., Local and Proportional Pipeline Tariff, F.E.R.C. No. 195.19.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 sustainability report"@en ;
+    dcterms:publisher "Petrobras"@en ;
+    dcterms:title "Petrobras Sustainability Report 2025"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
     skos:definition "The APQC element's text was adopted for the concept."@en ;
