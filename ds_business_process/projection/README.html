@@ -163,6 +163,8 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#rehearse-the-projection-in-disposable-neo4j-databases">Rehearse the projection in disposable Neo4j databases</a></li>
 <li class="l2"><a href="#rehearse-the-release-in-fuseki">Rehearse the release in Fuseki</a></li>
 <li class="l3"><a href="#check-a-dedicated-local-dataset">Check a dedicated local dataset</a></li>
+<li class="l3"><a href="#replace-a-release-in-the-dedicated-fuseki-dataset">Replace a release in the dedicated Fuseki dataset</a></li>
+<li class="l2"><a href="#rehearse-databricks-row-encoding-offline">Rehearse Databricks row encoding offline</a></li>
         </ul>
       </details>
     </nav>
@@ -234,11 +236,26 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>The command starts a new in-memory dataset on a loopback port. It verifies that the first load writes the package graphs and that the repeat load leaves them in place without a write. It checks the store hash and replays the Core parent-child question and answer from the package index’s Git commit. It resets the matching dataset and verifies through SPARQL that the dataset is empty. The command stops its own server and force-stops it if shutdown times out. Keep the four step reports and the Fuseki log as release evidence.</p>
 <p>The version IRI names each primary module graph. A suffix names each shape, catalog or other Turtle file in the package. The collection catalog has its own graph. The command resolves relative Turtle identifiers against those package identifiers.</p>
 <h3 id="check-a-dedicated-local-dataset">Check a dedicated local dataset<a class="hl" href="#check-a-dedicated-local-dataset" aria-label="Link to this section">#</a></h3>
-<p>The same loader can use a running Fuseki dataset dedicated to this release. Set <code>fuseki_dataset</code> to its dataset URL with an explicit loopback port. Run the command with <code>load</code>, <code>check</code> or <code>reset</code> as needed. The example uses a preview. Clear an earlier release with its own verified package before loading a new one. Reserve the dataset for the release during load and reset.</p>
+<p>The same loader can use a running Fuseki dataset dedicated to this release. Set <code>fuseki_dataset</code> to its dataset URL with an explicit loopback port. Run the command with <code>load</code>, <code>check</code> or <code>reset</code> as needed. The example uses a preview. Reserve the dataset for the release during load and reset.</p>
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/load_fuseki.py check \
     --release-tree "$bundle" --index "$index" --dataset "$fuseki_dataset" --preview</code></pre>
 <p>The loader reports matching hashes when the store holds the selected release. A load of the same release takes no action. Reset compares the live data with the full selection before dropping the named graphs and checking the result. Any other graph or a different value stops a write.</p>
+<h3 id="replace-a-release-in-the-dedicated-fuseki-dataset">Replace a release in the dedicated Fuseki dataset<a class="hl" href="#replace-a-release-in-the-dedicated-fuseki-dataset" aria-label="Link to this section">#</a></h3>
+<p>Keep both indexed packages. Set <code>previous_bundle</code> and <code>previous_index</code> to the package already loaded. Set <code>bundle</code> and <code>index</code> to the incoming package. The example uses two previews. Omit <code>--preview</code> when both are issued packages.</p>
+<p>Reserve the dataset for this command during replacement. The command reads the running dataset and checks its hash against the previous package. This read is a separate request from the write, so other writers must stay stopped through the readback. If the contents match, one update request removes the previous graphs and inserts the incoming graphs. A transactional Fuseki dataset applies those operations together. The command then reads the dataset back and checks the new hash. <a href="https://www.w3.org/TR/sparql11-update/#updateServices">W3C SPARQL Update Services</a> · <a href="https://jena.apache.org/documentation/txn/">Apache Jena Transactions</a></p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/load_fuseki.py replace \
+    --release-tree "$bundle" --index "$index" --dataset "$fuseki_dataset" \
+    --previous-release-tree "$previous_bundle" --previous-index "$previous_index" --preview</code></pre>
+<p>Save the JSON report. An already current dataset returns <code>published: false</code>. A successful change returns <code>published: true</code> with both the previous hash and the new hash. To restore the previous package, swap the two package and index pairs and repeat the command. If a load or readback fails, compare the live dataset against both packages before retrying.</p>
+<h2 id="rehearse-databricks-row-encoding-offline">Rehearse Databricks row encoding offline<a class="hl" href="#rehearse-databricks-row-encoding-offline" aria-label="Link to this section">#</a></h2>
+<p>Use the same verified dataset as the Fuseki load. The rehearsal encodes it as seven Delta table columns, reconstructs the RDF from those rows and compares the RDFC-1.0 hashes. The column layout uses Databricks string columns. Datatype and language apply where the RDF term requires them. The package dataset uses named graphs. <a href="https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using">Databricks CREATE TABLE</a> · <a href="https://www.w3.org/TR/rdf-canon/">RDF Dataset Canonicalization 1.0</a></p>
+<p>Start from the Git checkout and set <code>bundle</code> and <code>index</code> as for Fuseki. Pass <code>--preview</code> only for a marked preview. Save the JSON output in the rehearsal evidence.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
+    --release-tree "$bundle" --index "$index" --preview</code></pre>
+<p>Exit 0 means the row count and dataset hashes agree. The report gives the source commit, column names, row count and graph counts. Exit 1 means the comparison failed. The command runs entirely on local files. The first Databricks load remains an owner step. Staging, promotion and readback still need verification in the target workspace.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
     </article>
   </div>
