@@ -6,6 +6,7 @@ It reads the lists that hold the sources, and the working core for what cites th
 
 * `../batches/*/sources.csv`: the public sources each batch added (B5, B7, B24, B25 and B26 so far; a new batch's list is read too);
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
+* `../migration/core-source-map.csv`: earlier Core source addresses and their recorded successors;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
   its standards-by-module table (one row per module, naming the standards for it, with those read for decisions); a
   surveyed standard that a batch's list also holds, under a key named in `HANDOVER`, keeps its survey row, with its
@@ -56,11 +57,8 @@ OUT_TRACE = HERE / "core-source-trace.csv"
 COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "issued", "access_date", "tier",
            "kind", "listed_in", "status", "flag", "cited_by", "note"]
 
-MINTED = "https://w3id.org/mpc/ontology/source/"
-# Where batch B21 moved the records still under 1.2's source namespace, each with its local path (DSBP-DEC-0092).
-MOVED = "https://w3id.org/ds-bp/ontology/source/"
-APQC_MINTED = MINTED + "src-apqc-pcf-001"
-APQC_MOVED = MOVED + "src-apqc-pcf-001"
+SOURCE_MAP = ROOT / "migration" / "core-source-map.csv"
+APQC_SOURCE = "src-apqc-pcf-001"
 ANSWER = re.compile(r"urn:epm:comment:(\d+)$")
 URL = re.compile(r"(?<!`)https?://[^\s`),;]+")
 
@@ -106,17 +104,32 @@ def _batch_rows() -> list[dict]:
     return rows
 
 
-def _b6_rows() -> list[dict]:
+def _historical_addresses() -> dict[str, tuple[str, str]]:
+    addresses = {}
+    with SOURCE_MAP.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            old, current = row["baseline_iri"], row["new_iri"]
+            key = old.rsplit("/", 1)[-1]
+            if not key or key in addresses:
+                raise ValueError(f"The Core source map must identify each source once: {key}")
+            addresses[key] = (old, current)
+    return addresses
+
+
+def _b6_rows(addresses: dict[str, tuple[str, str]]) -> list[dict]:
     rows = []
     with B6.open(newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            row = {"key": r["id"], "address": r["url"], "also_cited_as": MINTED + r["id"], "title": r["title"],
+            old, current = addresses[r["id"]]
+            row = {"key": r["id"], "address": r["url"], "also_cited_as": old, "title": r["title"],
                    "publisher": r["publisher"], "version": r["version"], "issued": r["issued"],
                    "access_date": r["access_date"], "kind": "1.2 source",
                    "listed_in": "batches/B6-sources/register.csv", "status": r["disposition"], "note": r["note"]}
             if r["disposition"] == "not-found":
                 # B6 left the minted record; batch B21 moved it to the new namespace, and the core cites it there.
-                row["also_cited_as"] += " " + MOVED + r["id"]
+                if not current:
+                    raise ValueError(f"The Core source map needs the moved address for {r['id']}.")
+                row["also_cited_as"] += " " + current
             if r["disposition"] in NO_ACCESS_DATE and r["access_date"]:
                 # B6's date is the day the page was read; the core gives these sources no access date.
                 row["access_date"] = ""
@@ -145,7 +158,7 @@ def _slug(text: str) -> str:
     return slug if len(slug) <= 40 else slug[:40].rsplit("-", 1)[0]
 
 
-def _survey_rows() -> list[dict]:
+def _survey_rows(addresses: dict[str, tuple[str, str]]) -> list[dict]:
     text = SURVEY.read_text(encoding="utf-8")
     listed_in = "foundations/survey-register.md"
     rows = []
@@ -164,10 +177,13 @@ def _survey_rows() -> list[dict]:
             # 1.2 cites APQC's framework, with no version, by an IRI it minted; batch B6 left that node, since APQC is
             # a crosswalk only, and batch B21 moved it to the new namespace with its local path (DSBP-DEC-0092). The
             # register counts its citations on this row, the version the survey re-checked.
-            row["also_cited_as"] = f"{APQC_MINTED} {APQC_MOVED}"
+            old, current = addresses[APQC_SOURCE]
+            if not current:
+                raise ValueError("The Core source map needs the moved APQC source address.")
+            row["also_cited_as"] = f"{old} {current}"
             row["status"] = "crosswalk only"
             row["note"] += (" The core cites 1.2's unversioned node for APQC's framework, which 1.2 minted as "
-                            f"{APQC_MINTED} and batch B21 moved to {APQC_MOVED}; its citations are counted here.")
+                            f"{old} and batch B21 moved to {current}; its citations are counted here.")
         rows.append(row)
     for module, standards, status in _table(text, "Standards by module", "| Module or area |", 3):
         rows.append({"key": "module-" + _slug(module), "title": f"Standards for {module}: {standards}",
@@ -198,7 +214,8 @@ def build_rows(core: rdflib.Graph) -> list[dict]:
                        for field in marine_sources[0] if field != "listed_in")):
             raise ValueError("Core and Transport Mode disagree on the shared marine applicability source.")
         batch_rows.remove(paths[predecessor])
-    rows = batch_rows + _b6_rows() + _survey_rows()
+    addresses = _historical_addresses()
+    rows = batch_rows + _b6_rows(addresses) + _survey_rows(addresses)
     # A standard the survey register lists and a batch later cites keeps its survey row, but its address moves to the
     # batch's row, which counts its citations. Only the batch keys in HANDOVER may take a survey row's address; any
     # other address on two rows is still refused below.

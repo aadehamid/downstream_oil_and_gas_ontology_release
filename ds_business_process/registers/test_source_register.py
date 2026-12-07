@@ -47,6 +47,22 @@ def test_files_are_what_the_script_writes(rows):
     assert reg.OUT_MD.read_text(encoding="utf-8") == md_text, "sources.md is stale: run build_source_register.py"
 
 
+def test_historical_source_lookup_uses_the_mapped_addresses(tmp_path, monkeypatch):
+    source_map = tmp_path / "source-map.csv"
+    old = "https://example.org/earlier/source-one"
+    successor = "https://example.org/current/revised-source"
+    header = "baseline_iri,new_iri,status,note\n"
+    source_map.write_text(header + f"{old},{successor},retained,test\n", encoding="utf-8")
+    monkeypatch.setattr(reg, "SOURCE_MAP", source_map)
+    assert reg._historical_addresses() == {"source-one": (old, successor)}
+    source_map.write_text(
+        header + f"{old},{successor},retained,test\nhttps://example.org/other/source-one,,excluded,test\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="identify each source once"):
+        reg._historical_addresses()
+
+
 def test_core_source_trace_has_every_process_edge_and_preserves_evidence_status(rows):
     graph = rdflib.Graph().parse(reg.CORE)
     scheme, = graph.subjects(RDF.type, OWL.Ontology)
