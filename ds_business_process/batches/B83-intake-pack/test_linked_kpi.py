@@ -167,7 +167,7 @@ def test_link_review_binds_both_verified_packs_and_the_original_answers(proposal
 def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answers(
     proposal_inputs, tmp_path, monkeypatch, capsys,
 ):
-    from ds_business_process.intake import new_measure
+    from ds_business_process.intake import new_measure, source_patch
 
     old_cat, old, cat, data, intake = proposal_inputs
     old.update({"commit": "a" * 40, "packageIndexSha256": "b" * 64})
@@ -186,7 +186,8 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     def build(source, catalogue, selection, resolved, raw):
         assert resolved.answers["1.3"] == "blend-step"
         assert "1.3.detail" not in resolved.answers
-        return {"kind": "new-measure", "name": resolved.answers["2.1"]}
+        return {"kind": "new-measure", "route": "minor", "name": resolved.answers["2.1"],
+                "signOffStatements": {role: "Example approval." for role in ("data-owner", "domain-confirmation", "architect")}}
 
     monkeypatch.setattr(new_measure, "build", build)
     form, authoring, activation, core, approval, plan = (
@@ -196,9 +197,14 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     form.write_bytes(raw)
     for evidence in (authoring, activation, core, approval):
         evidence.write_bytes(b"test input")
-    base = ["check", str(form), "--source", "after", "--index", "after.json", "--pack", "after-pack",
-            "--prior-source", "prior", "--prior-index", "before.json", "--prior-pack", "prior-pack",
-            "--authoring", str(authoring), "--domain-activation-form", str(activation)]
+    unlinked = ["check", str(form), "--source", "after", "--index", "after.json", "--pack", "after-pack",
+                "--authoring", str(authoring)]
+    with pytest.raises(SystemExit) as unresolved:
+        intake_main([*unlinked, "--propose-new-measure", str(plan)])
+    assert unresolved.value.code == 2 and not plan.exists()
+    assert "needs verified linked prerequisites" in capsys.readouterr().err
+    base = [*unlinked, "--prior-source", "prior", "--prior-index", "before.json", "--prior-pack", "prior-pack",
+            "--domain-activation-form", str(activation)]
     with pytest.raises(SystemExit) as missing:
         intake_main([*base, "--propose-new-measure", str(plan)])
     assert missing.value.code == 2 and not plan.exists()
@@ -211,7 +217,35 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     assert document["prerequisites"]["formSha256"] == sha256(raw).hexdigest()
     assert document["prerequisites"]["corePrerequisite"]["approvalSha256"] == sha256(approval.read_bytes()).hexdigest()
     assert intake_main([*base, "--verify-new-measure", str(plan)]) == 0
+    measure_approval = tmp_path / "measure-approval.json"
+    measure_approval.write_text(json.dumps({
+        "format": 2, "outcome": "approved", "scope": "reference", "decision": "DSBP-DEC-9999",
+        "proposalSha256": sha256(plan.read_bytes()).hexdigest(),
+        "signatures": {role: {"name": "Example", "date": "2026-12-07", "words": "Approved."}
+                       for role in document["proposal"]["signOffStatements"]},
+    }), encoding="utf-8")
 
+    def stage(source, index, received, **authority):
+        assert received == document and authority["decision"] == "DSBP-DEC-9999"
+        return b"example patch\n"
+
+    monkeypatch.setattr(source_patch, "build_patch", stage)
+    patch = tmp_path / "measure.patch"
+    assert intake_main([*base, "--verify-new-measure", str(plan), "--approval", str(measure_approval),
+                        "--stage-source-patch", str(patch)]) == 0
+    assert patch.read_bytes() == b"example patch\n"
+
+    with pytest.raises(SystemExit) as repeated:
+        intake_main([*base, "--domain-activation-form", str(activation), "--verify-new-measure", str(plan)])
+    assert repeated.value.code == 2
+    assert "Pass --domain-activation-form once" in capsys.readouterr().err
+
+    old["preview"] = True
+    with pytest.raises(SystemExit) as preview:
+        intake_main([*base, "--verify-new-measure", str(plan)])
+    assert preview.value.code == 2
+    assert "requires an updated preview" in capsys.readouterr().err
+    del old["preview"]
     approval.write_bytes(b"changed evidence")
     with pytest.raises(SystemExit) as mismatch:
         intake_main([*base, "--verify-new-measure", str(plan)])

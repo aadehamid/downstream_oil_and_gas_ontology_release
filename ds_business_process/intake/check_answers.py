@@ -82,6 +82,10 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         raise ValueError("A measure term change plan requires a term-change form.")
     if authoring is not None and intake.form != "kpi-intake":
         raise ValueError("A new measure plan requires a KPI intake form.")
+    if authoring is not None and prerequisite_proof is None:
+        from ds_business_process.intake import linked_kpi
+
+        linked_kpi.require_resolved_choices(cat, data, intake)
     if core_plan and intake.form != "process-map-request":
         raise ValueError("A Core process plan requires a process-map request.")
     if vocabulary_plan and intake.form != "new-module":
@@ -371,6 +375,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     linked_kpi.add_prerequisite_arguments(parser)
     args = parser.parse_args(argv)
+    linked_kpi.single_prerequisite_arguments(args, parser)
     deployment_output = args.stage_reference_item or args.stage_process_responsibility
     if deployment_output is not None and (args.deployment is None or args.item_namespace is None):
         option = "--stage-reference-item" if args.stage_reference_item else "--stage-process-responsibility"

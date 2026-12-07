@@ -124,9 +124,29 @@ def add_prerequisite_arguments(parser, *, required=False):
         parser.add_argument(f"--prior-{label}", required=required, type=Path)
     parser.add_argument("--prior-settings", type=Path)
     parser.add_argument("--prior-preview", action="store_true")
-    parser.add_argument("--domain-activation-form", type=Path, help="Verify a signed domain activation in JSON or Excel.")
-    parser.add_argument("--core-prerequisite", nargs=2, type=Path, metavar=("PLAN", "APPROVAL"),
+    parser.add_argument("--domain-activation-form", action="append", type=Path,
+                        help="Verify a signed domain activation in JSON or Excel.")
+    parser.add_argument("--core-prerequisite", action="append", nargs=2, type=Path, metavar=("PLAN", "APPROVAL"),
                         help="Verify the applied Core addition against its saved plan and approval record.")
+
+
+def single_prerequisite_arguments(args, parser):
+    for name in ("domain_activation_form", "core_prerequisite"):
+        values = getattr(args, name) or []
+        if len(values) > 1:
+            parser.error(f"Pass --{name.replace('_', '-')} once.")
+        setattr(args, name, next(iter(values), None))
+
+
+def require_resolved_choices(cat, data, intake):
+    """Require prerequisite proof when the original form still names a missing choice."""
+    for key in QUESTIONS:
+        question = cat.by_id[key]
+        resolver = rules.resolver(cat, data["lists"], question)
+        selected = {resolver.get(value, (value, False))[0] for value in rules.positions(intake.answers, key)}
+        inactive = {item["id"] for item in rules.options(cat, data["lists"], question) if item.get("active") is False}
+        if MISSING in selected or selected & inactive:
+            raise ValueError(f"Question {key} needs verified linked prerequisites before planning the measure.")
 
 
 def review(file, options, current_source, current_pack, current_settings, cat, data, digests, *, require_evidence=False):
@@ -135,6 +155,8 @@ def review(file, options, current_source, current_pack, current_settings, cat, d
         options.prior_source, options.prior_index, options.prior_pack, preview=options.prior_preview,
         settings=options.prior_settings,
     )
+    if require_evidence and old_data.get("preview") and not data.get("preview"):
+        raise ValueError("A linked prerequisite from a preview requires an updated preview selection.")
     verifier = build_picklists.package_index()
     raw = verifier.read_operator_file(file)
     original = read_intake(file, raw, old_cat, old_data)
@@ -176,6 +198,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--settings", type=Path)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
+    single_prerequisite_arguments(args, parser)
     try:
         cat, data, digests = check_answers.verified_pack(
             args.source, args.index, args.pack, preview=args.preview, settings=args.settings,
