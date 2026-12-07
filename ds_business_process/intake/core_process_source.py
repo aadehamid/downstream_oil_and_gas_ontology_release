@@ -37,8 +37,9 @@ prepare_core(Graph().parse(source, format="turtle"), rehearsal=mode == "rehearsa
 
 def reserve_ids(graph, approved, legacy, count):
     candidates = [*approved, *legacy, *map(str, graph.all_nodes())]
+    namespace = str(DS["process/"])
     numbers = [int(match[1]) for value in candidates
-               if (match := re.fullmatch(r"(?:(?:https://w3id.org/ds-bp/ontology/process/))?DSBP-P-([0-9]{6})", value))]
+               if (match := re.fullmatch(r"DSBP-P-([0-9]{6})", value.removeprefix(namespace)))]
     start = max(numbers, default=0) + 1
     if start + count > 1_000_000:
         raise ValueError("The Core process identifier range is full.")
@@ -127,10 +128,23 @@ def source_additions(checkout, proposal, working, *, decision):
         legacy = [row["new_iri"] for row in csv.DictReader(handle)]
     identifiers = reserve_ids(working, names, legacy, len(proposal["processes"]))
     graph = addition(working, proposal, identifiers, decision)
+    if names != sorted(set(names)) or any(not line or line.startswith("#") or line != line.strip() for line in names):
+        raise ValueError("The Core approval roster must contain sorted, unique entries.")
     updated = set(names) | set(identifiers)
     if area := proposal["businessArea"]:
         updated.add(area["subject"])
     return graph, approved, ("\n".join(sorted(updated)) + "\n").encode("utf-8"), identifiers
+
+
+def verify_reference_decision(register, *, rehearsal, decision, proposal_digest, approval_digest):
+    pattern = r"TRAINING-[0-9]+" if rehearsal else r"DSBP-DEC-[0-9]{4,}"
+    if not re.fullmatch(pattern, decision):
+        raise ValueError("The Core decision ID must match the source patch scope.")
+    if not rehearsal:
+        rows = re.findall(rf"^\| {re.escape(decision)} \|.*$", register, re.M)
+        markers = (f"Proposal SHA-256 `{proposal_digest}`", f"Approval SHA-256 `{approval_digest}`")
+        if len(rows) != 1 or not all(marker in rows[0] for marker in markers):
+            raise ValueError("Record both digests under the approved decision in the current Core decision register.")
 
 
 def build_patch(root, index, document, *, proposal_digest, approval_digest, decision):
@@ -147,6 +161,10 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     entry, = (row for row in selected["inputs"] if row["module"] == "core")
     if selected["commit"] != selection["commit"] or entry["sha256"] != proposal["moduleGraphSha256"]:
         raise ValueError("The approved plan identifies a different Core package.")
+    rehearsal = selection["preview"]
+    register = "" if rehearsal else (source_patch.ROOT / DECISIONS).read_text(encoding="utf-8")
+    verify_reference_decision(register, rehearsal=rehearsal, decision=decision,
+                              proposal_digest=proposal_digest, approval_digest=approval_digest)
     packaged = build_picklists.read_graph(root, entry)
     record = selected["packageRecords"]["core"]["manifest"]
     data = verifier.read_package_file(root, record["path"])
@@ -163,9 +181,8 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="core-source-patch-") as folder:
         workspace = Path(folder)
         checkout = source_patch.restore_commit(selection["commit"], workspace)
-        register = (checkout / DECISIONS).read_text(encoding="utf-8")
-        if not selection["preview"] and not re.search(rf"^\| {re.escape(decision)} \|", register, re.M):
-            raise ValueError("Record the approved Core decision in the source decision register before staging.")
+        if not (checkout / PROJECT / "intake/core_process_source.py").is_file():
+            raise ValueError("The selected Core source commit predates source patch support.")
         baseline = checkout / CORE
         if not isomorphic(packaged, prepared(checkout, root, header, baseline, workspace / "before.ttl")):
             raise ValueError("The unmodified source does not rebuild the selected Core package.")
@@ -173,8 +190,12 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         working = Graph().parse(baseline, format="turtle")
         changes, approved_before, approved_after, identifiers = source_additions(
             checkout, proposal, working, decision=decision)
-        source_after = source_before + b"\n" + changes.serialize(format="turtle", encoding="utf-8")
+        for prefix, namespace in working.namespaces():
+            changes.bind(prefix, namespace, replace=True)
+        new_facts = changes.serialize(format="turtle", encoding="utf-8").rstrip()
+        source_after = source_before + b"\n" + new_facts + b"\n"
         baseline.write_bytes(source_after)
+        (checkout / APPROVED).write_bytes(approved_after)
         if not isomorphic(working + changes, Graph().parse(baseline, format="turtle")):
             raise ValueError("Appending the Core facts changed statements outside the approved addition.")
         rebuilt = prepared(checkout, root, header, baseline, workspace / "after.ttl", rehearsal=selection["preview"])
@@ -184,11 +205,10 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         conforms, _, report = validate(rebuilt, shacl_graph=shapes, inference="none")
         if not conforms:
             raise ValueError(f"The rebuilt Core graph violates its packaged shapes.\n{report}")
-        (checkout / APPROVED).write_bytes(approved_after)
         changed = {CORE: (source_before, source_after), APPROVED: (approved_before, approved_after)}
         changed.update(refresh_registers(checkout))
         changed.update(refresh_answers(checkout, root, selected, rebuilt))
-        scope = "rehearsal" if selection["preview"] else "reference"
+        scope = "rehearsal" if rehearsal else "reference"
         preamble = (f"Core process-map addition ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
                     f"Proposal SHA-256: {proposal_digest}\nApproval SHA-256: {approval_digest}\n\n").encode("ascii")
         return preamble + b"".join(source_patch.patch_file(name, *changed[name]) for name in sorted(changed))
@@ -266,8 +286,17 @@ def update_answers(root, index_file, graph_file):
                 raise ValueError(f"The committed Core competency answer is stale: {name}.")
             if names != result_names:
                 raise ValueError(f"The Core addition changed the result columns: {name}.")
+            if name in case.get("empty_result_controls", {}):
+                if result:
+                    raise ValueError(f"The Core addition violates an answer that must stay empty: {name}.")
+                control = replay["scoped_graph"](
+                    case, alternate, extra_fixtures=(case["empty_result_controls"][name],))
+                control_names, control_rows = answer_rows(question_graph(control, query), text)
+                expected_names, expected_rows = read_answer(regression / "control-answers" / f"{name}.csv")
+                if control_names != expected_names or not expected_rows or Counter(control_rows) != Counter(expected_rows):
+                    raise ValueError(f"The Core addition changes the competency control: {name}.")
             if Counter(rows) != Counter(result):
-                if not result and name not in case.get("empty_result_controls", {}):
+                if not result:
                     raise ValueError(f"The Core addition empties a competency answer without a control: {name}.")
                 remaining = Counter(result)
                 ordered = []

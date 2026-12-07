@@ -61,3 +61,26 @@ def test_allocation_respects_ledger_and_historical_identifiers(graph_pair):
     assert core_process_source.reserve_ids(before, ["DSBP-P-000240"], [str(CHILD)], 2) == [
         "DSBP-P-000302", "DSBP-P-000303",
     ]
+
+
+def test_reservation_refuses_exhausted_identity_range(graph_pair):
+    before, _ = graph_pair
+    with pytest.raises(ValueError, match="identifier range is full"):
+        core_process_source.reserve_ids(before, ["DSBP-P-999999"], [], 1)
+
+
+@pytest.mark.parametrize(("rehearsal", "decision"), [(True, "DSBP-DEC-0420"), (False, "TRAINING-7")])
+def test_reject_decision_from_the_other_scope(rehearsal, decision):
+    with pytest.raises(ValueError, match="must match the source patch scope"):
+        core_process_source.verify_reference_decision(
+            "", rehearsal=rehearsal, decision=decision, proposal_digest="abc", approval_digest="def",
+        )
+
+
+def test_reference_register_binds_the_exact_plan_and_approval():
+    row = "| DSBP-DEC-0420 | Add check controls | Proposal SHA-256 `abc`. Approval SHA-256 `def`. |"
+    values = {"rehearsal": False, "decision": "DSBP-DEC-0420", "proposal_digest": "abc", "approval_digest": "def"}
+    core_process_source.verify_reference_decision(row, **values)
+    for wrong_row in (row.replace("`abc`", "`other`"), row.replace("`def`", "`other`"), f"{row}\n{row}"):
+        with pytest.raises(ValueError, match="Record both digests"):
+            core_process_source.verify_reference_decision(wrong_row, **values)

@@ -341,6 +341,19 @@ exact decision record and sign-offs. Add `--stage-source-patch "$patch"` to
 rebuild Core locally and prepare the reviewed additions as a Git patch. The
 patch includes any competency answers affected by the new terms.
 
+For reference changes, add the exact plan and approval SHA-256 digests to
+the decision row in the current working checkout before staging. Use this
+format for the digests.
+
+```text
+Proposal SHA-256 `<plan digest>`
+Approval SHA-256 `<approval digest>`
+```
+
+The selected package still determines the source snapshot for the patch.
+After applying the patch, run `scripts/check-dsbp.sh` before opening the pull
+request.
+
 Compare the built Core graphs with
 `python -m ds_business_process.intake compare-core-process-map before.ttl after.ttl`.
 Use graphs built from the same package basis. The command reports the decision

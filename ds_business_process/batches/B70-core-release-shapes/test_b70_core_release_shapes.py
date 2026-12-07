@@ -364,3 +364,13 @@ def test_controlled_values_target_objects_and_use_the_right_scheme(profile, prop
                and (result, SH.sourceConstraintComponent, SH.HasValueConstraintComponent) in report
                and (result, SH.resultSeverity, SH.Violation) in report
                for result in report.subjects(RDF.type, SH.ValidationResult))
+
+
+def test_training_addition_is_refused_by_the_ordinary_core_build():
+    working = Graph()
+    working.add((SCHEME, RDF.type, OWL.Ontology))
+    note = (OTHER_PROCESS, SKOS.changeNote, Literal("Core intake decision TRAINING-7.", lang="en"))
+    working.add(note)
+    with pytest.raises(ValueError, match="only in a disposable Core rehearsal"):
+        core_stage.prepare_core(working)
+    assert note in core_stage.prepare_core(working, rehearsal=True)
