@@ -1498,6 +1498,34 @@ def test_ontology_open_items_migration_traces_every_predecessor_section():
     assert not missing and not findings
 
 
+def test_business_closeout_migration_preserves_each_numbered_point():
+    source = "business_architecture/ontology/business-closeout"
+    guide = "ds_business_process/KNOWN-OPEN-ITEMS"
+    pairs = {f"{source}.{extension}": f"{guide}.{extension}" for extension in ("md", "html")}
+    old_markdown, old_html = (
+        builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{predecessor}").decode()
+        for predecessor in pairs
+    )
+    points = re.findall(r"^\| (\d+) \|", old_markdown, re.MULTILINE)
+    assert points == [str(number) for number in range(1, 19)]
+    assert points == re.findall(r'<tr><td class="num">(\d+)</td>', old_html)
+
+    current = (builder.REPO / f"{guide}.md").read_text(encoding="utf-8")
+    trace = current.split("### Earlier business closeout questions\n", 1)[1].split(
+        "### Earlier module changelog questions\n", 1
+    )[0]
+    assert re.findall(r"^\| (\d+) \|", trace, re.MULTILINE) == points
+    for topic in ("Supply Chain ontology mapping", "Resolvable identifiers", "Held process rows"):
+        assert f"| {topic} |" in trace
+
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] in pairs]
+    assert len(rows) == len(pairs)
+    assert {row["path"]: row["target_path"] for row in rows} == pairs
+    _, missing, findings = builder.audit(rows, set(pairs), builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings
+
+
 @pytest.mark.parametrize(("guide", "trace_heading", "extensions"), (
     ("HANDOUT", "handout", {"md", "html"}),
     ("README", "release overview", {"md"}),

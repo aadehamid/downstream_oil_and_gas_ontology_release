@@ -44,7 +44,7 @@ Five support files remain pending. The workspace helper and its test need a rehe
 
 Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.
 
-The root open-items guide maps to [Known open items](../../KNOWN-OPEN-ITEMS.md#trace-to-the-predecessor-operator-guide). It traces the earlier platform and deployment limitations to the current operator checks. The separate ontology open-items guide still needs its trace to the current business questions and scope decisions.
+The root open-items guide maps to [Known open items](../../KNOWN-OPEN-ITEMS.md#trace-to-the-predecessor-operator-guide). It traces the earlier platform and deployment limitations to the current operator checks. The same successor traces the ontology open-items guide's business questions and scope decisions. Its [business closeout trace](../../KNOWN-OPEN-ITEMS.md#earlier-business-closeout-questions) covers all 18 points and the three parked topics. It retains each predecessor disposition and routes further questions to the current reference or deployment record.
 
 | Predecessor task | Working instructions | Remaining work |
 | --- | --- | --- |

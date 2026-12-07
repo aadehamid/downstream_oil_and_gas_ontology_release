@@ -74,15 +74,43 @@ The protected predecessor commit keeps the original ontology open-items guide an
 
 ### Earlier business closeout questions
 
-| Earlier points or module | Where to take the question |
+The numbers refer to the points in the predecessor's business closeout package. The dispositions describe the predecessor decisions. Use the current reference and deployment records for any new decision.
+
+| Point | Earlier disposition | What to check and who can answer |
+| --- | --- | --- |
+| 1 | Parked in the predecessor | For each concept scheme, identify who owns its meaning, who stewards the data and who maintains the systems. Have the scheme's accountable owner confirm any concept that follows a different assignment. [Organization](ontology/organization/README.md) |
+| 2 | Provisional mandate | Ask the deployment governance owner to confirm the accountable group for market data and the scope of its mandate. [Organization](ontology/organization/README.md) · [Market Data](ontology/market-data/README.md) |
+| 3 | Closed with four fields undefined | Keep the local field codes in the deployment. Reopen an individual definition when a consumer needs it and the system owner can verify its meaning. [Technical Graph](ontology/technical-graph/README.md) |
+| 4 | Local terminal identifier reading retained | Ask the deployment owner to validate the identifier's scope and the site it identifies before reusing the mapping in another deployment. [Party](ontology/party/README.md) |
+| 5 | Product list settled, family codes open | Have the deployment owner confirm the traded product families and their code edition with the code publisher. Record the source before mapping the codes to the reference product scheme. [Party](ontology/party/README.md) |
+| 6 | Role equivalence open | Have the planning owner compare the duties and scope of the two forecasting assignments. If they confirm equivalence, review the impact on consumers and trace the old role identifier to its successor. [Organization](ontology/organization/README.md) · [Change classification](HOW-TO-UPDATE.md#classify-the-change-before-editing) |
+| 7 | Local role name confirmed | Keep the confirmed expansion with that assignment. Use the role's responsibilities to assess whether it maps to a reference role. [Organization](ontology/organization/README.md) |
+| 8 | Local safety assignment confirmed | Keep the confirmed process safety management expansion with that assignment. Ask the role owner to verify the scope before transferring the mapping to another deployment. [Organization](ontology/organization/README.md) |
+| 9 | Business planning definition confirmed, three open | Ask the role owners to verify the boundaries of each working definition. Retain the earlier confirmation in its own deployment record. [Organization](ontology/organization/README.md) |
+| 10 | Measure scopes open where evidence was missing | Ask the measure owner what the population includes and excludes. Use the predecessor measure map for earlier identifiers and verify benchmark terms separately from measure definitions. [KPI](ontology/kpi/README.md) · [Market Data](ontology/market-data/README.md) |
+| 11 | Three vendor definitions documented, interfaces open | Ask the system owners to verify the remaining application description, which records each interface supplies and where they go. [Technical Graph](ontology/technical-graph/README.md) |
+| 12 | Two internal capabilities open | Ask each system owner to document the capability and the process that uses it. Keep application identities and their evidence with the deployment. [System](ontology/system/README.md) |
+| 13 | Two descriptions remained provisional | Ask the system owners to verify capabilities as well as inputs and outputs. Confirm whether the allocation application allocates product. [System](ontology/system/README.md) · [Technical Graph](ontology/technical-graph/README.md) |
+| 14 | Exact products open | Ask application owners to identify the exact products in use, with their editions when known. Keep the deployment evidence with each product identification. [System](ontology/system/README.md) |
+| 15 | Product origin tentative, function open | Ask the scheduling system owner to confirm its capabilities and whether it was built or bought. If purchased, verify the vendor and product. [System](ontology/system/README.md) |
+| 16 | Local descriptions accepted for the predecessor | Have each owner confirm or correct its description against what the application does today. Record the evidence in the deployment. [System](ontology/system/README.md) |
+| 17 | Billing customer key relationship open | Ask the billing and customer system owners whether their keys are identical, mapped or independent. Test the mapping before relying on it for a join. [Logical Model](ontology/logical-model/README.md) |
+| 18 | Fuel volume data flow unconfirmed | Ask the application and data platform owners whether fuel volumes reach the recipient platform. Verify the route and evidence of delivery. [Technical Graph](ontology/technical-graph/README.md) |
+
+The predecessor also named three conditions for reopening work.
+
+| Earlier item | When to reopen it |
 | --- | --- |
-| Points 1 and 2, ownership and mandate | Identify the maintainers of the module, its data and its deployed systems. Record market data accountability in organization and deployment governance. [Organization](ontology/organization/README.md) · [Market Data](ontology/market-data/README.md) |
-| Point 5, product codes | Confirm product codes and their traded scope with the deployment owner. Map codes to the Party product scheme with the source and edition recorded. [Party](ontology/party/README.md) |
-| Points 6 and 9, local roles | Verify the activities and responsibilities of the roles before proposing a merge or changing a definition. [Organization](ontology/organization/README.md) · [Change classification](HOW-TO-UPDATE.md#classify-the-change-before-editing) |
-| Point 10 and KPI changelog, measure scope and earlier identifiers | Verify what each measure counts. Use the predecessor measure map to trace earlier identifiers, and validate the benchmark and measure as separate terms. [KPI](ontology/kpi/README.md) · [Measure migration](migration/kpi-term-map.csv) |
-| Points 11 to 18 and System changelogs, systems and interfaces | Verify local system capabilities, source-to-target flows, identifiers, records supplied and product editions with their maintainers. Keep platform names, account key mappings and partner data exchanges in the deployment. [System](ontology/system/README.md) · [Logical Model](ontology/logical-model/README.md) · [Technical Graph](ontology/technical-graph/README.md) |
+| Supply Chain ontology mapping | Reassess when logistics assets or movements enter scope or a consumer needs the external terms. Check the current survey and mappings first. [Standards survey](foundations/survey-register.md) |
+| Resolvable identifiers | Resume when the release owner approves hosting and namespace registration. [URI policy](foundations/policies.md) |
+| Held process rows | Reassess when the source is corrected. Record the new evidence and disposition before changing the reference hierarchy. [Core coverage](registers/coverage.md) · [Decision register](registers/decision-register.md) |
+
+### Earlier module changelog questions
+
+| Earlier area | What to check |
+| --- | --- |
 | Market Data changelog, price definitions and series legs | Check each series and component against publisher evidence. Record the terms, recipe and issue that apply to the selected series. [Market Data](ontology/market-data/README.md) |
-| Data Product changelogs, local portfolio and benchmark lineage | Verify the deployed products, data windows, scaling, source joins, measures and lineage. Keep their implementation records with the deployment and apply the reference profile to shared concepts. [Data Product](ontology/data-product/README.md) · [Reference and deployment edits](HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment) |
+| Data Product changelogs, local portfolio and benchmark lineage | Verify the deployed products, data windows, scaling, source joins, measures and lineage. Keep their implementation records with the deployment and apply the reference profile to shared concepts. [Data Product](ontology/data-product/README.md) |
 
 ### Earlier process and stream gaps
 
