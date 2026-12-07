@@ -135,7 +135,23 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     assert selected == [current[0], previous[0]]
 
 
-@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree", "filter", "user-attributes"])
+@pytest.mark.parametrize(("mode", "kind", "content", "message"), [
+    (b"100644", b"blob", b"altered", "differs from Git"),
+    (b"100644", b"blob", None, "Expected a regular file"),
+    (b"160000", b"commit", None, "unsupported Git entry"),
+])
+def test_historical_tree_refuses_unverified_entries(tmp_path, mode, kind, content, message):
+    from hashlib import sha1
+
+    digest = sha1(b"blob 4\0safe", usedforsecurity=False).hexdigest().encode()
+    entries = b" ".join((mode, kind, digest)) + b"\tsupport.py\0"
+    if content is not None:
+        (tmp_path / "support.py").write_bytes(content)
+    with pytest.raises(ValueError, match=message):
+        replacement.verify_staged_tree(tmp_path, entries)
+
+
+@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree", "filter", "user-attributes", "committed-attributes"])
 def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
     import json
     import subprocess
@@ -151,6 +167,8 @@ def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
         'assert VALUE == "safe"\n'
         'from pathlib import Path\n'
         'assert Path(__file__).with_name("support.py").read_bytes() == b"VALUE = \'safe\'\\n"\n'
+        'assert subprocess.check_output(["git", "check-attr", "eol", "--", "support.py"], text=True).strip() '
+        '== "support.py: eol: unspecified"\n'
         'assert "--plan" in sys.argv and "--preview" in sys.argv\n'
         'assert "--login" not in sys.argv\n'
         'print(json.dumps({"sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),'
@@ -179,6 +197,16 @@ def test_staged_history_uses_only_committed_tools(tmp_path, monkeypatch, dirty):
         (root / ".git/info/attributes").write_text("support.py filter=hide\n")
         subprocess.run(["git", "-C", str(root), "config", "filter.hide.clean", "cat"], check=True)
         support.write_text("raise AssertionError('filtered tracked edit')")
+    elif dirty == "committed-attributes":
+        (root / ".gitattributes").write_text("support.py text eol=crlf\n")
+        subprocess.run(["git", "-C", str(root), "add", ".gitattributes"], check=True)
+        subprocess.run(["git", "-C", str(root), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+                        "commit", "-qm", "Convert checkout line endings"], check=True)
+        commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+        index.write_text(json.dumps({"commit": commit}))
+        with pytest.raises(ValueError, match="differs from Git:.*support.py"):
+            replacement.historical_check(paths, preview=True)
+        return
     elif dirty == "user-attributes":
         config = tmp_path / "xdg" / "git"
         config.mkdir(parents=True)

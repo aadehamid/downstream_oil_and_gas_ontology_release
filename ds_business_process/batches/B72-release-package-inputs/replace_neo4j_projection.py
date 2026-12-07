@@ -166,6 +166,12 @@ def historical_check(paths, *, preview):
     git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     git_env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1",
                    GIT_NO_REPLACE_OBJECTS="1")
+    settings = {"core.hooksPath": os.devnull, "core.autocrlf": "false",
+                "core.symlinks": "false", "core.attributesFile": os.devnull}
+    git_env["GIT_CONFIG_COUNT"] = str(len(settings))
+    for index, (key, value) in enumerate(settings.items()):
+        git_env[f"GIT_CONFIG_KEY_{index}"] = key
+        git_env[f"GIT_CONFIG_VALUE_{index}"] = value
     git = ["git", "--no-replace-objects"]
     trusted = subprocess.run(git + ["-C", str(REPO_ROOT), "ls-tree", "-r", "-z", commit],
                              capture_output=True, env=git_env)
@@ -183,10 +189,7 @@ def historical_check(paths, *, preview):
                                 capture_output=True, env=git_env)
         if cloned.returncode:
             raise ValueError("Could not stage the previous commit in a private checkout.")
-        staged = subprocess.run(git + ["-C", str(checkout), "-c", "core.hooksPath=" + os.devnull,
-                                       "-c", "core.autocrlf=false", "-c", "core.symlinks=false",
-                                       "-c", "core.attributesFile=" + os.devnull,
-                                       "checkout", "--quiet", "--detach", commit],
+        staged = subprocess.run(git + ["-C", str(checkout), "checkout", "--quiet", "--detach", commit],
                                 capture_output=True, env=git_env)
         if staged.returncode:
             raise ValueError("The private checkout did not produce the previous committed projection checker.")
