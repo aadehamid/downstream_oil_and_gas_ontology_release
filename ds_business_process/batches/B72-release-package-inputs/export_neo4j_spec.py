@@ -23,6 +23,10 @@ TOOL = "skills/ontology-to-lpg/scripts/"
 RESOURCE = "Resource"
 
 
+class SpecMismatch(ValueError):
+    """The staged bytes differ from a fresh export."""
+
+
 def annotations(data, term):
     info = {"reference": str(term)}
     for predicate in (SKOS.definition, RDFS.comment):
@@ -107,18 +111,20 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
     index = build_index.verify_index_bytes(bundle, selection, allow_preview=preview)
     if set(index["modules"]) != build_index.MODULES or index.get("preview", False) != preview:
         raise ValueError("Select a complete reference package and its matching preview mode.")
-    profile, _, receipt = indexed.committed_projection(index)
+    profile, committed_tools, receipt = indexed.committed_projection(index)
     skill_recipe = indexed.preflight.PROJECT / indexed.SKILL_SOURCE
     if build_index.read_operator_file(skill_recipe) != receipt:
         raise ValueError("The staged skill recipe differs from the package source commit.")
     indexed.preflight.skills.verify_receipt(bundle, receipt, allow_preview=preview)
-    exporter_path = Path(__file__)
+    exporter_path = Path(__file__).resolve()
     exporter_bytes = build_index.read_operator_file(exporter_path)
     schema = indexed.committed_files(index["commit"], (SCHEMA,))[SCHEMA]
+    tools = indexed.operator_tools()
     if require_committed_exporter:
         relative = exporter_path.relative_to(indexed.preflight.PROJECT.parent).as_posix()
-        if indexed.committed_files(index["commit"], (relative,))[relative] != exporter_bytes:
-            raise ValueError("The Neo4j exporter differs from the package source commit.")
+        if (indexed.committed_files(index["commit"], (relative,))[relative] != exporter_bytes
+                or tools != committed_tools):
+            raise ValueError("The Neo4j exporter or its projection helpers differ from the package source commit.")
 
     data = verified_graph(bundle, index)
     shapes = to_canonical_graph(verified_graph(bundle, index, shapes=True))
@@ -141,6 +147,7 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
         "skillReceiptSha256": sha256(receipt).hexdigest(), "schemaSha256": sha256(schema).hexdigest(),
         "profileSha256": sha256(profile).hexdigest(),
         "exporterSha256": sha256(exporter_bytes).hexdigest(),
+        "operatorTools": tools,
     }
     return document(data, nodes, relations, omissions, settings.prefixes, json.loads(schema), index, provenance)
 
@@ -159,7 +166,7 @@ def verified_staged(bundle, selection, *, preview=False):
     actual = build_index.read_package_file(bundle, DESTINATION)
     expected = build_index.document_bytes(design(bundle, selection, preview=preview, require_committed_exporter=True))
     if actual != expected:
-        raise ValueError("The staged Neo4j specification differs from the verified package export.")
+        raise SpecMismatch("The staged Neo4j specification differs from the verified package export.")
     return {DESTINATION: DESTINATION}
 
 
@@ -197,6 +204,8 @@ def main():
         build_index.protect_output_paths((args.out,), (), indexed.preflight.PROJECT.parent)
         with args.out.open("xb") as stream:
             stream.write(content)
+    except SpecMismatch as error:
+        parser.exit(1, f"{error}\n")
     except (OSError, ValueError, KeyError, SyntaxError, ValidationError) as error:
         parser.exit(2, f"{error}\n")
 

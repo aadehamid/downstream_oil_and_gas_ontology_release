@@ -42,6 +42,7 @@ AUTHORITY_MIGRATIONS["business_architecture/schema/value_stream.schema.json"] = 
 VALUE_STREAM_EXPORTS = {
     "process-authority/value_stream_commercial_lifecycle.json", "process-authority/value_stream_order_to_cash.json",
 }
+NEO4J_SPEC = "projection/neo4j-spec.json"
 AUTHORITY_GENERATOR_INPUTS = (
     "batches/B72-release-package-inputs/build_index.py",
     "batches/B72-release-package-inputs/process_authority_files.py",
@@ -81,7 +82,7 @@ INTAKE_MIGRATIONS = {
 PROJECTION_MIGRATIONS = {
     "business_architecture/ontology/projection/inferred.nt": "projection/offline/inferred.nt",
     "business_architecture/ontology/projection/projection-manifest.json": "projection/offline/indexed-projection.json",
-    "business_architecture/ontology/projection/neo4j-spec.json": "projection/neo4j-spec.json",
+    "business_architecture/ontology/projection/neo4j-spec.json": NEO4J_SPEC,
 }
 
 
@@ -368,12 +369,20 @@ def verified_projection_targets(release, index_bytes, *, preview):
     scripts = str(HERE.parent / "B72-release-package-inputs")
     sys.path.insert(0, scripts)
     try:
-        from export_neo4j_spec import verified_staged
         from retain_projection_outputs import verified_retained
+        verified = verified_retained(release, index_bytes, preview=preview)
+        staged = release / NEO4J_SPEC
+        if staged.exists() or staged.is_symlink():
+            try:
+                from export_neo4j_spec import verified_staged
+            except ModuleNotFoundError as error:
+                if error.name != "jsonschema":
+                    raise
+                raise ValueError("The staged Neo4j specification requires jsonschema for verification.") from None
+            verified.update(verified_staged(release, index_bytes, preview=preview))
+        return verified
     finally:
         sys.path.remove(scripts)
-    return (verified_retained(release, index_bytes, preview=preview)
-            | verified_staged(release, index_bytes, preview=preview))
 
 
 def package_alias(row):
@@ -641,7 +650,7 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
     with tempfile.TemporaryDirectory(prefix="dsbp-file-audit-") as directory:
         scratch = Path(directory).resolve()
         selected_release, selected_index = release, index
-        if release and check_text:
+        if release:
             if scratch.is_relative_to(release):
                 raise ValueError("The audit snapshot must be outside the release tree.")
             selected_release = scratch / "bundle"
@@ -680,7 +689,7 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
         result = audit(
             rows, expected, repo, selected_release, aliases, source_tree=None if inventory else source_tree,
             predecessor_modes=predecessor_modes, skill_modes=skill_modes, text_scan=scan)
-        if release and check_text:
+        if release:
             if bundle_receipt(selected_release) != receipt or read_index(selected_index) != index_contents:
                 raise ValueError("The audit snapshot changed during verification.")
             if bundle_receipt(release) != receipt or read_index(index) != index_contents:

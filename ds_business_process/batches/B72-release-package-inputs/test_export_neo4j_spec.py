@@ -100,8 +100,13 @@ def test_staged_spec_requires_exact_package_export(tmp_path, monkeypatch):
     destination.write_bytes(b"changed")
     with pytest.raises(ValueError, match="differs from the verified package export"):
         exporter.verified_staged(tmp_path, index.read_bytes(), preview=True)
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as overwrite:
         exporter.main()
+    assert overwrite.value.code == 2
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--verify"])
+    with pytest.raises(SystemExit) as mismatch:
+        exporter.main()
+    assert mismatch.value.code == 1
     assert destination.read_bytes() == b"changed"
 
 

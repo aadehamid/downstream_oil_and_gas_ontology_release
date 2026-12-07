@@ -1,5 +1,6 @@
 """Check the frozen inventory and successor-file requirements."""
 
+import builtins
 import hashlib
 import importlib.util
 from io import BytesIO
@@ -602,7 +603,8 @@ def test_final_text_scan_uses_the_committed_policy(tmp_path):
     assert findings == ["V5 migrated text (source): successor.txt: company_terms=1"]
 
 
-def test_scanner_reads_only_the_bundle_snapshot(tmp_path, monkeypatch):
+@pytest.mark.parametrize("scan_text", [True, False])
+def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text):
     release = tmp_path / "bundle"
     predecessor = "business_architecture/ontology/releases/core/2.4.0/counts.json"
     alias, versioned = "releases/core/counts.json", "releases/core/1.0.0/counts.json"
@@ -630,9 +632,26 @@ def test_scanner_reads_only_the_bundle_snapshot(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="bundle or index changed"):
         builder.audit_selection(
             [row(predecessor, alias)], {predecessor}, tmp_path, release, index, "",
-            None, {}, inventory=True, preview=True, scan_text=True,
+            None, {}, inventory=True, preview=True, scan_text=scan_text,
         )
-    assert scanned == [(versioned, b'{"definition": "XPIMS"}')]
+    assert scanned == ([(versioned, b'{"definition": "XPIMS"}')] if scan_text else [])
+
+
+def test_projection_audit_requires_jsonschema_only_for_a_staged_spec(tmp_path, monkeypatch):
+    original = builtins.__import__
+
+    def unavailable(name, *args, **kwargs):
+        if name == "export_neo4j_spec":
+            raise ModuleNotFoundError("fixture dependency unavailable", name="jsonschema")
+        return original(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", unavailable)
+    assert builder.verified_projection_targets(tmp_path, b"index", preview=True) == {}
+    artifact = tmp_path / builder.NEO4J_SPEC
+    artifact.parent.mkdir()
+    artifact.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="requires jsonschema"):
+        builder.verified_projection_targets(tmp_path, b"index", preview=True)
 
 
 def test_final_targets_use_committed_bytes_and_git_modes(tmp_path, monkeypatch):
