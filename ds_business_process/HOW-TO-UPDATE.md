@@ -85,3 +85,44 @@ Keep your 1.2 checkout and its last working bundle available. Record the source 
 4. Keep the two packs until the requests opened on 1.2 have been checked there or entered and signed again on 1.0. Refresh the shared intake folder after the new pack passes verification. [Shared intake folders](intake/README.md#set-up-a-shared-intake-folder)
 
 The 1.2 upgrade command applies to newer versions of the 1.2 tool layout. Use the new directory to bring the approved changes forward into the 1.0 layout. Review store settings with the deployment maintainer before switching any connection.
+
+## Trace to the predecessor update guide
+
+The protected 1.2 commit keeps the original commands and worked examples. The trace below points to the 1.0 procedures for the same tasks. Where the current tools stop at a review or rehearsal, keep the resulting evidence with the request or package. The [known open items](KNOWN-OPEN-ITEMS.md) track the deployment and release steps still to implement. [Migration baseline](GOAL.md)
+
+| Predecessor section | Current procedure |
+| --- | --- |
+| The words this guide uses | Use the current module and change-type names. A preview selects exact versioned packages by index. A deployment keeps its own systems, tables and assignments. [Module guide](ontology/MODULES.md) · [Change classification](#classify-the-change-before-editing) |
+| Before you change anything | Keep the starting commit, package index, local settings and forms. Start from a clean checkout. [Operator handout](HANDOUT.md) |
+| Choose the way a change goes | Choose a form by the task and route company records to the deployment maintainer. [Route the request](#route-the-request) |
+| Patch, minor or major | Check whether any saved answer or integration depends on the current meaning. Apply the version and approval rule. [Change classification](#classify-the-change-before-editing) |
+| A correction through the loop | Record the defect and its expected result, edit the owning graph, and assemble and compare a new preview. Use the current approval process before cutting a release. [Change the owning graph](#change-the-owning-graph) |
+| The release steps | Assemble the new selection, verify its exact files and replay the saved questions. The release owner approves the cut. [Package assembly](batches/B72-release-package-inputs/README.md) · [Release acceptance](GOAL.md) |
+| Change a measure with the term-change form | Separate a wording change from a change in measured process, formula or population. [Route the request](#route-the-request) |
+| Add a system or a table with the reference-item form | Use deployment evidence and a pack built from the same records. Route shared capabilities to the reference maintainer. [Deployment changes](#keep-deployment-changes-with-the-deployment) |
+| Add a KPI with the KPI intake form | Record the process measured, defined population and evidence. Check the filled form before review. [Intake check](intake/README.md#check-a-filled-form) |
+| Activate a domain with the domain activation form | Apply an accepted request to the deployment settings and regenerate its pack. [Deployment pack](intake/README.md#build-a-pack-for-a-deployment) |
+| Add roles and RACI entries with the process map request | Identify the process, the role and the RACI level. Keep named assignments in the deployment. [Organization guide](ontology/organization/README.md) |
+| Use AI to suggest answers (optional) | Verify suggested answers and sources with the assigned reviewer. The earlier provider commands remain in the protected release. The current proposal automation remains open. [Intake and modeling gaps](KNOWN-OPEN-ITEMS.md#intake-and-modeling-gaps) |
+| Change a concept's definition | Record the supported meaning and decision, then update the owning graph and affected questions. [Change the owning graph](#change-the-owning-graph) |
+| Add a concept or a property | Check existing concepts, evidence, definition and shapes for the proposed difference. [Modeling guides](best-practices/README.md) |
+| The worked examples of the next five sections | Use the current intake and shape examples for rehearsal. The protected predecessor retains the earlier worked edits and their commands. [Practice with a filled form](intake/README.md#practice-with-a-filled-form) |
+| Deprecate a term | Keep its statements and identifier, mark it deprecated and record its successor and approval. [Change classification](#classify-the-change-before-editing) |
+| Change the kind of a term | Check whether the new kind changes the meaning or invalidates a dependent answer. Update the owning graph and affected tests together. [Change classification](#classify-the-change-before-editing) |
+| Move catalog entries to another class | Check the domain or portfolio mapping against the deployment records. Review consequences for lookups, shapes and saved questions. [Deployment changes](#keep-deployment-changes-with-the-deployment) |
+| Change the RACI | Review the process and role assignment with the deployment maintainer. Check its validity in the selected graph. [Organization guide](ontology/organization/README.md) |
+| Add a controlled list to a module | Record membership, identifiers, sources and local crosswalk rules. [Controlled vocabulary guide](best-practices/controlled-vocabulary.md) |
+| Add a process, a step or a business area with the process map request | Specify the kind and parent in the request. Test its placement and the relationships that depend on it. [Route the request](#route-the-request) |
+| Propose a KPI with the forms it waits on | Record missing terms and dependencies as requests. Resolve them against the same package selection before submitting the measure for approval. [Check a filled form](intake/README.md#check-a-filled-form) |
+| Change a process | Review its scope, hierarchy and affected flows in the owning graph. Check the corresponding trace and expected answers. [Change the owning graph](#change-the-owning-graph) |
+| A new environment | Prepare a separate operator directory and deployment pack. Rehearse first against the indexed preview. [Deployment changes](#keep-deployment-changes-with-the-deployment) |
+| Add a module with the new-module form | Select vocabulary, reference table or new modeling and identify existing ownership and dependencies. [Route the request](#route-the-request) |
+| Draft new modelling with AI (optional) | Keep evidence and approval with any proposed terms or rules. The current intake checker verifies the request for handoff. Provider and application workflows remain open. [Intake and modeling gaps](KNOWN-OPEN-ITEMS.md#intake-and-modeling-gaps) |
+| Onboard another module | Identify dependencies, record working files and package pins, and run the package shape and question checks. Deployment discovery registration is a separate task. [Module guide](ontology/MODULES.md) · [Package dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change) |
+| Add a logical model | Retain the original model export. Declare keys and mapping evidence, then replay the logical-model questions. [Logical Model guide](ontology/logical-model/README.md) |
+| Keep the catalog, the regression and the projection current | Assemble the catalog and replay the questions from the same source commit. Regenerate the verified projection for that package selection. [Assembly and replay](batches/B72-release-package-inputs/README.md) · [Projection guide](projection/README.md) |
+| Keep every store in step | Compare the indexed package with each dedicated test store. Test repeat load, mismatch and reset. Complete target-platform sync under the approved runbook. [Store rehearsals](projection/README.md) |
+| Upgrade the tools from a newer release | Keep the original working copy and compare both selections. Reconcile the approved local settings and in-progress forms. [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2) |
+| The optional check against this release | Keep the older verified package index and compare package contents to the replacement. Save the comparison before rollout. [Check a replacement bundle](#check-a-replacement-bundle) |
+| The namespace | Retain stable reference identifiers and use the deployment's own namespace for local data. Hosting decisions stay with the release owner. [Change the ontology](README.md#change-the-ontology) |
+| What you can ignore | Use the package index to identify required files for each operation. Keep related receipts and preserve older packages needed for recovery. [Bundle contents](README.md#what-the-bundle-contains) |

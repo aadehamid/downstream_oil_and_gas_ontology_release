@@ -1501,6 +1501,7 @@ def test_ontology_open_items_migration_traces_every_predecessor_section():
 @pytest.mark.parametrize(("guide", "trace_heading", "extensions"), (
     ("HANDOUT", "handout", {"md", "html"}),
     ("README", "release overview", {"md"}),
+    ("HOW-TO-UPDATE", "update guide", {"md", "html"}),
 ))
 def test_root_operator_guide_preserves_the_predecessor_section_trace(guide, trace_heading, extensions):
     archived = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{guide}.md")
