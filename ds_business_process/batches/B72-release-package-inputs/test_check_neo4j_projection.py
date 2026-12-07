@@ -41,14 +41,22 @@ def selection(tmp_path, monkeypatch):
             '    return [] if manifest["input_fingerprint"] == report["input_fingerprint"] else ["wrong input"]\n')
         (scripts / "load_verify.py").write_text(
             'def hash_graph(tx):\n'
-            '    assert tx == "read transaction"\n'
+            '    assert hasattr(tx, "run")\n'
             '    return "b" * 64, 12, 25, 2\n')
         (scripts / "neo4j.py").write_text(
             'from contextlib import nullcontext\n'
             'READ_ACCESS = "READ"\n'
+            'class Result:\n'
+            '    def single(self, *, strict):\n'
+            '        assert strict is True\n'
+            '        return {"id": "database-one"}\n'
+            'class Transaction:\n'
+            '    def run(self, query):\n'
+            '        assert query == "CALL db.info() YIELD id RETURN id"\n'
+            '        return Result()\n'
             'class Session:\n'
             '    def execute_read(self, callback):\n'
-            '        return callback("read transaction")\n'
+            '        return callback(Transaction())\n'
             'class Driver:\n'
             '    def session(self, *, database, default_access_mode):\n'
             '        assert database == "ontology" and default_access_mode == READ_ACCESS\n'
@@ -90,6 +98,7 @@ def test_reads_neo4j_in_read_access_and_reports_equal_or_different_hash(selectio
     login.write_bytes(LOGIN)
     first = sync.check(*selection, login_path=login)
     assert first["nodes"] == 12 and first["relationships"] == 25
+    assert first["databaseId"] == "database-one"
     assert first["actualGraphHash"] == "b" * 64
     assert first["matches"] is False
     assert "fixture-only" not in json.dumps(first)

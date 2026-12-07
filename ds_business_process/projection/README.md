@@ -324,3 +324,20 @@ print(json.dumps(report, indent=2))
 if not passed:
     raise RuntimeError("The Databricks table still contains rows.")
 ```
+
+
+## Compare the store check reports
+
+After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.
+
+Set `neo4j_source_report`, `neo4j_copy_report`, `fuseki_report` and `databricks_report` to the four saved check results. Use the same `bundle`, `index`, `output` and `load_report` as the Neo4j check.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --neo4j-source "$neo4j_source_report" --neo4j-copy "$neo4j_copy_report" \
+    --fuseki "$fuseki_report" --databricks "$databricks_report"
+```
+
+Exit 0 means all four reports show the selected contents at the time of the checks. Exit 1 identifies differences or missing observations. Exit 2 means an input could not be verified or read. This command compares files and opens no store connection. Retain the four inputs with the summary. Run a fresh check after a write, failure or reset. Verify the deployment's logical-model mapping and its competency questions separately.

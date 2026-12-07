@@ -172,6 +172,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#rehearse-databricks-row-encoding-offline">Rehearse Databricks row encoding offline</a></li>
 <li class="l3"><a href="#first-databricks-load">First Databricks load</a></li>
 <li class="l3"><a href="#check-replace-or-reset-the-databricks-table">Check, replace or reset the Databricks table</a></li>
+<li class="l2"><a href="#compare-the-store-check-reports">Compare the store check reports</a></li>
         </ul>
       </details>
     </nav>
@@ -334,6 +335,15 @@ passed, report = reset_verified(spark, Path(bundle), Path(index), target_table)
 print(json.dumps(report, indent=2))
 if not passed:
     raise RuntimeError("The Databricks table still contains rows.")</code></pre>
+<h2 id="compare-the-store-check-reports">Compare the store check reports<a class="hl" href="#compare-the-store-check-reports" aria-label="Link to this section">#</a></h2>
+<p>After approval and load, save a read-only check report from each Neo4j database, the Fuseki dataset and the Databricks notebook. Use the same selected package for all four checks. The report comparison verifies the RDF hash and named graph counts, or the projection graph hash linked to the verified load report. It requires separate Neo4j database identities. A plan, load message or matching total alone cannot replace a check report.</p>
+<p>Set <code>neo4j_source_report</code>, <code>neo4j_copy_report</code>, <code>fuseki_report</code> and <code>databricks_report</code> to the four saved check results. Use the same <code>bundle</code>, <code>index</code>, <code>output</code> and <code>load_report</code> as the Neo4j check.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --neo4j-source "$neo4j_source_report" --neo4j-copy "$neo4j_copy_report" \
+    --fuseki "$fuseki_report" --databricks "$databricks_report"</code></pre>
+<p>Exit 0 means all four reports show the selected contents at the time of the checks. Exit 1 identifies differences or missing observations. Exit 2 means an input could not be verified or read. This command compares files and opens no store connection. Retain the four inputs with the summary. Run a fresh check after a write, failure or reset. Verify the deployment's logical-model mapping and its competency questions separately.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
     </article>
   </div>

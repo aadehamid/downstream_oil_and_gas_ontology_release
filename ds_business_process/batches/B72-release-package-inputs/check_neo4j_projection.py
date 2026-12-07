@@ -43,16 +43,24 @@ if login is None:
     sys.exit(0)
 
 from neo4j import GraphDatabase, READ_ACCESS
+
+def observe(tx):
+    graph = hash_graph(tx)
+    identity = tx.run('CALL db.info() YIELD id RETURN id').single(strict=True)['id']
+    if not isinstance(identity, str) or not identity:
+        raise ValueError('missing database identity')
+    return graph, identity
+
 try:
     with GraphDatabase.driver(login['NEO4J_URI'],
                               auth=(login['NEO4J_USERNAME'], login['NEO4J_PASSWORD']),
                               connection_timeout=5, max_transaction_retry_time=0) as driver:
         with driver.session(database=login['NEO4J_DATABASE'], default_access_mode=READ_ACCESS) as session:
-            actual, nodes, relationships, _ = session.execute_read(hash_graph)
+            (actual, nodes, relationships, _), database_id = session.execute_read(observe)
 except Exception:
     sys.exit(3)
 print(json.dumps({'expectedGraphHash': expected, 'actualGraphHash': actual, 'nodes': nodes,
-                  'relationships': relationships, 'matches': actual == expected, 'planned': False}))
+                  'relationships': relationships, 'databaseId': database_id, 'matches': actual == expected, 'planned': False}))
 """
 
 
