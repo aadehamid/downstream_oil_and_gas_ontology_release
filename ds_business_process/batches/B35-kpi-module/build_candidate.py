@@ -344,7 +344,7 @@ WORKING = re.compile(r"not quoted here|before the build|before release|held if n
                      r"|[Dd]eprecated after|1\.2(?:'s)? (?:\w+ )?planners|Further properties", re.I)
 ECFR_URL = re.compile(r"^https?://(?:www\.)?ecfr\.gov/", re.I)
 ECFR_HISTORY_ATTRIBUTION = re.compile(
-    r"(?:\b\d{4}-\d{2}-\d{2}, per eCFR's (?:section history|versions of title [0-9]+)\b"
+    r"(?:\blast amended \d{4}-\d{2}-\d{2}, per eCFR's (?:section history|versions of title [0-9]+)\b"
     r"|\bno amendment in eCFR's versions of title [0-9]+\b"
     r"|\b(?:Earliest|Only) version (?:listed )?in the eCFR section history"
     r"(?=:\s*\d{4}-\d{2}-\d{2}\b| \(dated \d{4}-\d{2}-\d{2}\)))",
@@ -353,8 +353,8 @@ ECFR_HISTORY_ATTRIBUTION = re.compile(
 VERSION_WORKING_NOTE = re.compile(
     r"\b(?:accessed|retrieved|consulted|viewed|as read|search date|snippets?|at build|to confirm)\b"
     r"|\b(?:on (?:the )?access date|eCFR)\b"
-    r"|\b(?:current|up to date|text|displayed)[\s,(]+as of\b"
-    r"|^(?:current (?:CFR|text|web page)|live page)$"
+    r"|\b(?:current|up to date|text|displayed)[\s,:;(]+as of\b"
+    r"|\bcurrent (?:CFR|text|web page)\b|^live page$"
     r"|\bread (?:on )?\d{4}-\d{2}-\d{2}\b", re.I,
 )
 

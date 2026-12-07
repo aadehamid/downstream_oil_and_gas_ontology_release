@@ -823,6 +823,7 @@ def test_the_source_register_lists_the_batch_sources():
         rows = {r["address"]: r for r in csv.DictReader(fh)}
     for r in read_csv(HERE / "sources.csv"):
         assert rows[r["url"]]["listed_in"] == "batches/B35-kpi-module/sources.csv", r["url"]
+        assert rows[r["url"]]["version"] == r["version"], r["url"]
 
 
 # The checks and the map -------------------------------------------------------------------------------------------
@@ -1172,7 +1173,11 @@ def test_reused_ecfr_citation_rejects_display_date(module):
                                      "eCFR text", "eCFR up to date (as of 2026-11-30)",
                                      "72 FR 41223 (eCFR title 40 text)", "eCFR (title 40)",
                                      "section last amended 2020-12-04, per eCFR's versions of title 40; "
-                                     "up to date (as of 2026-11-30)"])
+                                     "up to date (as of 2026-11-30)",
+                                     "read 2026-12-06, per eCFR's section history",
+                                     "2026-12-06, per eCFR's section history",
+                                     "72 FR 41223; displayed: as of 2026-11-30",
+                                     "72 FR 41223; current CFR"])
 def test_reused_ecfr_dependency_guards_versions_on_the_bare_host(version):
     source = URIRef("https://ecfr.gov/current/title-40/section-63.11132")
     module = rdflib.Graph()
