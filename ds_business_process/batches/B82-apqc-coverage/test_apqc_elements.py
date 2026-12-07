@@ -1,8 +1,12 @@
 """Verify the full edition used to answer Q11."""
 
+import runpy
+
 import pytest
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS, XSD
+
+from ds_business_process.validation.dsbp_checks import competency_questions
 
 from build_apqc_elements import (
     EDITION, OUTPUT, REPO, SOURCE, WORKBOOK, check_crosswalk, checked_rows, elements, render,
@@ -76,6 +80,7 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
     review = Namespace("https://example.org/dsbp/apqc-review/")
     dsbp = Namespace("https://w3id.org/ds-bp/ontology/")
     decision = Namespace(str(dsbp) + "apqc-mapping-decision/")
+    register = (project / "registers/decision-register.md").read_text(encoding="utf-8")
     seen = set()
     for record in reviewed.subjects(RDF.type, RDF.Statement):
         process = reviewed.value(record, RDF.subject, any=False)
@@ -97,6 +102,8 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
         elif outcome == review["comparison-only"]:
             if citation.startswith("DSBP-DEC-0278;"):
                 assert process == dsbp["process/DSBP-P-000484"]
+                assert element == SOURCE["apqc-pcf-7.2.2/element/16852"]
+                assert "| DSBP-DEC-0278 |" in register
                 assert (process, dsbp.apqcMappingDecision, decision["review-link"]) in core
             else:
                 assert "genuine comparative anchor" in notes
@@ -105,7 +112,6 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
             assert "false-direction match" in notes or "unrelated IT candidate" in notes
     assert seen
 
-    register = (project / "registers/decision-register.md").read_text(encoding="utf-8")
     for record in reviewed.subjects(RDF.type, review.Boundary):
         process = reviewed.value(record, DCTERMS.subject, any=False)
         outcome = reviewed.value(record, review.outcome, any=False)
@@ -122,3 +128,14 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
             assert (process, DCTERMS.references, element) in core
             assert (element, DCTERMS.isPartOf, EDITION) in edition
             assert (process, dsbp.apqcMappingDecision, outcome) in core
+
+
+def test_q11_replays_on_staged_core_and_reviewed_apqc_pairs():
+    project = REPO / "ds_business_process"
+    prepare_core = runpy.run_path(str(project / "batches/B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    graph = prepare_core(Graph().parse(project / "ontology/core/core.ttl"))
+    graph += Graph().parse(OUTPUT)
+    regression = project / "regression"
+    graph += Graph().parse(regression / "fixtures/apqc-review.ttl")
+    findings = competency_questions(graph, regression / "queries", regression / "answers", ["q11-apqc-references"])
+    assert not findings, "\n".join(findings)
