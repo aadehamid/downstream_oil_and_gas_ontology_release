@@ -42,21 +42,36 @@ def upgrade_pins(planned, current, previous_dependencies, module, version):
     return dict(sorted({**current, **dict.fromkeys(affected, version)}.items()))
 
 
+def next_patch(version):
+    """Advance the patch component of a verified issued version."""
+    base, _, _ = version.partition("-correction.")
+    prefix, patch = base.rsplit(".", 1)
+    return f"{prefix}.{int(patch) + 1}"
+
+
 def next_correction(version):
     """Apply the correction numbering rule to a verified issued version."""
     base, _, correction = version.partition("-correction.")
     if correction:
         return f"{base}-correction.{int(correction) + 1}"
-    prefix, patch = base.rsplit(".", 1)
-    return f"{prefix}.{int(patch) + 1}-correction.1"
+    return f"{next_patch(base)}-correction.1"
 
 
-def correction_pins(planned, current, previous_dependencies, module):
-    """Propose new correction pins without writing to the issued selection."""
+def issued_pins(planned, current, previous_dependencies, module, version=None):
+    """Propose pins for a release change from the verified issued selection."""
     affected = affected_selection(planned, current, previous_dependencies, module, "issued selection")
     if build_index.candidate_phase(current.values()):
-        raise ValueError("A correction plan requires issued package versions.")
-    changed = {name: next_correction(current[name]) for name in affected}
+        raise ValueError("An issued plan requires issued package versions.")
+    if version is None:
+        changed = {name: next_correction(current[name]) for name in affected}
+    else:
+        if "-" in version or not build_index.selector.package_version(version):
+            raise ValueError("The proposed version must be a plain issued version.")
+        order = build_index.selector.package_version_key
+        if order(version) <= order(current[module]):
+            raise ValueError(f"{module}: {version} must advance beyond {current[module]}.")
+        changed = {name: next_patch(current[name]) for name in affected}
+        changed[module] = version
     return dict(sorted({**current, **changed}.items()))
 
 
@@ -65,11 +80,14 @@ def main():
     parser.add_argument("module")
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--from-preview", type=Path, help="use the verified preview as the starting selection")
-    sources.add_argument("--from-issued", type=Path, help="plan a correction from the verified issued index")
+    sources.add_argument("--from-issued", type=Path, help="plan from the verified issued index")
+    parser.add_argument("--issued-version", help="plan an ordinary release at this version for the selected module")
     parser.add_argument("--candidate", help="propose this candidate version for the affected modules")
     args = parser.parse_args()
     if bool(args.from_preview) != bool(args.candidate):
         parser.error("--from-preview and --candidate must be used together.")
+    if args.issued_version is not None and args.from_issued is None:
+        parser.error("--issued-version requires --from-issued.")
     try:
         planned = inputs()
         source = args.from_preview or args.from_issued
@@ -82,7 +100,7 @@ def main():
             if args.from_preview:
                 proposed = upgrade_pins(planned, current, previous_dependencies, args.module, args.candidate)
             else:
-                proposed = correction_pins(planned, current, previous_dependencies, args.module)
+                proposed = issued_pins(planned, current, previous_dependencies, args.module, args.issued_version)
             print(f"# Previous {phase} Git commit {index['commit']}")
             for module, version in proposed.items():
                 print(module, version)

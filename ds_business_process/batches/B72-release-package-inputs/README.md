@@ -71,6 +71,29 @@ The command verifies the issued index and preserves the pins for unaffected modu
 
 Review the proposed pins against the issued version history before using them. This plan leaves the issued bundle untouched and creates no package. Use candidate pins to rehearse a change through the preview command above. Use the approval and release procedures before creating an issued package. [Update guide](../../HOW-TO-UPDATE.md#classify-the-change-before-editing)
 
+### Plan an ordinary version change to an issued bundle
+
+Use the same issued index. Set `version` to the proposed plain version for the selected module.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/package_impact.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
+  ds_business_process/batches/B72-release-package-inputs/package_impact.py "$module" \
+  --from-issued "$issued" --issued-version "$version" > "$pins"
+```
+
+The selected module must advance from its indexed version. Each additional affected module advances to the next ordinary patch of its own current version. For example, a dependent at `1.2.1-correction.2` advances to `1.2.2`. Save the proposed pins beside the verified issued index. Record the reasons and approvals with the change request. Use the preview and package comparison steps above to verify the candidate before submitting it for release approval.
+
 ### Trace to the predecessor version helper
 
 Read the current Core version and path from the verified bundle index. The assembler's working input list names its Core source explicitly. The predecessor derived both from directory or builder names. The version ordering still uses numeric components and correction numbers. The package builder refuses to write into an existing issued version directory. A release correction takes a new version, and the approved issued package remains available for comparison and rollback.
+
+### Trace to the predecessor release and dependency workflow
+
+| Predecessor step | Current procedure |
+| --- | --- |
+| Start | Record the approved change and its version, update the working graphs and manifests, and record the dependency pins and changes in the preview changelog record. |
+| Current | Read the module's version and paths from the verified issued index. |
+| Finish | Assemble and verify the proposed bundle in a separate directory. Compare both indexes. After approval, give each consumer the new verified index. Keep the previous bundle available for rollback. |
+| Cascade | Use the dependency plan to find every affected module and propose its next pin. Assemble the full selection and verify its dependency closure, shapes and competency questions. |
+
+The assembler stages the complete candidate before making the proposed directory available. If a build check fails, keep using the previous bundle. Correct the input or the failing check and retry with an unused output path. Compare the completed bundle with the starting index before routing it for approval. Each package's evidence and rights checks apply to the proposed files. Historical exceptions stay with the historical package.

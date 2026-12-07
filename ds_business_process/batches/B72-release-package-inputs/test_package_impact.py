@@ -2,6 +2,7 @@
 
 import pytest
 
+import assemble_preview
 import package_impact
 
 from assemble_preview import inputs, preview_versions
@@ -96,11 +97,55 @@ def test_issued_correction_plan_advances_each_affected_pin_from_its_own_version(
         "core": "1.0.0", "measure": "1.1.0", "recipe": "1.1.2-correction.9",
         "detached": "1.0.6", "publisher": "2.1.3-correction.1", "unrelated": "1.2.3",
     }
-    assert package_impact.correction_pins(planned, issued, before, "measure") == {
+    assert package_impact.issued_pins(planned, issued, before, "measure") == {
         "core": "1.0.0", "measure": "1.1.1-correction.1", "recipe": "1.1.2-correction.10",
         "detached": "1.0.7-correction.1", "publisher": "2.1.3-correction.2", "unrelated": "1.2.3",
     }
     with pytest.raises(ValueError, match="verified issued selection"):
-        package_impact.correction_pins(planned, {"core": "1.0.0"}, before, "measure")
+        package_impact.issued_pins(planned, {"core": "1.0.0"}, before, "measure")
     with pytest.raises(ValueError, match="requires issued package versions"):
-        package_impact.correction_pins(planned, dict.fromkeys(planned, "1.0.0-rc.1"), before, "measure")
+        package_impact.issued_pins(planned, dict.fromkeys(planned, "1.0.0-rc.1"), before, "measure")
+
+
+def test_issued_release_plan_advances_dependents_by_their_own_next_patch():
+    planned = {
+        "core": (None, None, set()),
+        "measure": (None, None, {"core"}),
+        "recipe": (None, None, {"measure"}),
+        "unrelated": (None, None, set()),
+    }
+    before = {name: data[2] for name, data in planned.items()}
+    issued = {"core": "1.0.0", "measure": "1.1.0-correction.2", "recipe": "2.1.8", "unrelated": "1.1.2"}
+    assert package_impact.issued_pins(planned, issued, before, "measure", "1.2.0") == {
+        "core": "1.0.0", "measure": "1.2.0", "recipe": "2.1.9", "unrelated": "1.1.2",
+    }
+    assert package_impact.issued_pins(planned, issued, before, "core", "1.0.1")["measure"] == "1.1.1"
+    with pytest.raises(ValueError, match="must advance beyond"):
+        package_impact.issued_pins(planned, issued, before, "measure", "1.1.0")
+    for version in ("1.2.0-rc.1", "1.2.0-correction.1", "1.02.0"):
+        with pytest.raises(ValueError, match="plain issued version"):
+            package_impact.issued_pins(planned, issued, before, "measure", version)
+
+
+def test_preview_assembly_removes_a_partial_stage_after_a_write_error(tmp_path, monkeypatch):
+    target = tmp_path / "proposed"
+    previous = tmp_path / "previous"
+    previous.mkdir()
+    baseline = previous / "preview-index.json"
+    baseline.write_bytes(b"fixture verified selection")
+
+    def fake_git(operation, *arguments):
+        return "a" * 40 if operation == "rev-parse" else ""
+
+    def failed_package_write(answers, releases):
+        releases.mkdir()
+        (releases / "partial").write_bytes(b"staged data")
+        raise OSError("interrupted package write")
+
+    monkeypatch.setattr(assemble_preview, "git", fake_git)
+    monkeypatch.setattr(assemble_preview.build_package, "write", failed_package_write)
+    with pytest.raises(OSError, match="interrupted package write"):
+        assemble_preview.assemble(target)
+    assert set(tmp_path.iterdir()) == {previous}
+    assert set(previous.iterdir()) == {baseline}
+    assert baseline.read_bytes() == b"fixture verified selection"
