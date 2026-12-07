@@ -703,6 +703,21 @@ contains the EIA glossary citation. Create the approval with scope
 `rehearsal`, a training decision ID, and the SHA-256 of the plan generated
 from those inputs.
 
+The [specialist training form](examples/onboarding/specialist/form.json)
+and [draft files](examples/onboarding/specialist/draft) show a second
+pattern. They link a fictional refinery area to a Core process. The EIA
+glossary supplies context for the example. The area and its mapping are
+fictional. Run the specialist draft check with `--module sample-area`
+and `--requires core`. The passing example uses the process already
+defined in Core. The shape requires the Core concept scheme. The
+negative example removes the process link, and the competency question
+returns the area and process.
+
+Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
+to record a review and create a proposal from this draft. Use a training
+approval with scope `rehearsal`. Repeat the verified specialist proposal
+command with its draft inputs and `--rehearse-module-registration "$work"`.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

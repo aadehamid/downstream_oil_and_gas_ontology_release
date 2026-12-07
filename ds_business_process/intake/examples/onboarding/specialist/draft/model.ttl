@@ -1,0 +1,17 @@
+@prefix a: <https://w3id.org/ds-bp/ontology/modules/sample-area/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+a:Area a owl:Class ;
+    rdfs:label "Sample refinery area"@en ;
+    skos:definition "An area in a fictional refinery used to practice process mapping."@en ;
+    dc:source <https://www.eia.gov/tools/glossary/> .
+
+a:coversProcess a owl:ObjectProperty ;
+    rdfs:label "covers process"@en ;
+    skos:definition "Links a sample area to a selected Core process in a training example."@en ;
+    rdfs:domain a:Area ;
+    rdfs:range skos:Concept ;
+    dc:source <https://www.eia.gov/tools/glossary/> .

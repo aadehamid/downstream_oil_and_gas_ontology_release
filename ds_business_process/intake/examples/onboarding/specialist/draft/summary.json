@@ -1,0 +1,17 @@
+[
+  {
+    "term": "https://w3id.org/ds-bp/ontology/modules/sample-area/Area",
+    "meaning": "A fictional area for training.",
+    "example": "Planning desk."
+  },
+  {
+    "term": "https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess",
+    "meaning": "A link to a process from Core.",
+    "example": "Planning desk covers Refinery Planning and Optimization."
+  },
+  {
+    "term": "https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area",
+    "meaning": "Require a process link for each sample area.",
+    "example": "A planning desk without a process link fails."
+  }
+]

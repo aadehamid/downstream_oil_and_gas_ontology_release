@@ -1397,6 +1397,32 @@ def draft_example():
     return files, reference, term, shape, local, source
 
 
+def test_specialist_model_can_link_to_core_skos_concepts(draft_example):
+    from rdflib import URIRef
+    from rdflib.namespace import RDF, SKOS
+
+    from ds_business_process.intake.check_module_draft import model_terms, turtle
+
+    files, reference, term, _, _, source = draft_example
+    predicate = URIRef(f"{term}/coversProcess")
+    model = turtle(files["model.ttl"] + f"""
+      <{predicate}> a owl:ObjectProperty ;
+          rdfs:label "covers process"@en ;
+          skos:definition "Links an entry to a selected process."@en ;
+          rdfs:domain <{term}> ;
+          rdfs:range skos:Concept ;
+          dcterms:source <{source}> .
+    """, "model.ttl")
+
+    with pytest.raises(ValueError, match="Invalid schema relationship"):
+        model_terms(model, reference, term.removesuffix("Entry"))
+
+    process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-000128")
+    reference.add((process, RDF.type, SKOS.Concept))
+    _, properties = model_terms(model, reference, term.removesuffix("Entry"))
+    assert properties == {predicate}
+
+
 def test_module_draft_checks_answers_and_each_negative_shape(draft_example):
     from rdflib import Graph
 

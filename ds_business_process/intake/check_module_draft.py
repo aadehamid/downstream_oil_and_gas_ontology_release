@@ -87,7 +87,10 @@ def model_terms(model, reference, namespace):
     term_kinds = {term: set(model.objects(term, RDF.type)) & KINDS for term in terms}
     classes = {term for graph in (model, reference) for kind in (OWL.Class, RDFS.Class)
                for term in graph.subjects(RDF.type, kind)}
-    known_values = terms | declared | KINDS | {RDF.langString, RDFS.Literal}
+    if (None, RDF.type, SKOS.Concept) in reference:
+        # Core uses the standard SKOS class without declaring it locally.
+        classes.add(SKOS.Concept)
+    known_values = terms | declared | classes | KINDS | {RDF.langString, RDFS.Literal}
     properties = {term for term, kinds in term_kinds.items() if kinds & {OWL.ObjectProperty, OWL.DatatypeProperty}}
     known_properties = properties | {term for kind in (OWL.ObjectProperty, OWL.DatatypeProperty, RDF.Property)
                                      for term in reference.subjects(RDF.type, kind)}

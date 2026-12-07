@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Q1",
+    "question": "Which Core process does the sample area cover?",
+    "sparql": "SELECT ?area ?process WHERE { ?area <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> ?process . }",
+    "expected": [
+      [
+        "https://example.org/ds-bp/draft/sample-area/planning-desk",
+        "https://w3id.org/ds-bp/ontology/process/DSBP-P-000128"
+      ]
+    ]
+  }
+]

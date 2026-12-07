@@ -1,0 +1,12 @@
+{
+  "pass": "<https://example.org/ds-bp/draft/sample-area/planning-desk> a <https://w3id.org/ds-bp/ontology/modules/sample-area/Area> .\n<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> .\n",
+  "fail": [
+    {
+      "id": "missing-process",
+      "breaks": "A sample area needs a process.",
+      "shape": "https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area",
+      "add": "",
+      "remove": "<https://example.org/ds-bp/draft/sample-area/planning-desk> <https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess> <https://w3id.org/ds-bp/ontology/process/DSBP-P-000128> ."
+    }
+  ]
+}
