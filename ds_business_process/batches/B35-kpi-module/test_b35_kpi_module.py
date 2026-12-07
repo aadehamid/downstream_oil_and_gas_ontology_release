@@ -1667,3 +1667,12 @@ def test_check_sh_runs_this_test():
         [sys.executable, str(HERE.parent / "batch_suite.py"), "tests"], capture_output=True, check=True,
     )
     assert "ds_business_process/batches/B35-kpi-module/test_b35_kpi_module.py" in out.stdout.decode().split()
+
+
+def test_operable_capacity_preserves_the_two_idle_qualification_windows(module, ids):
+    subject = b35.m_iri(ids["crude-unit-operable-capacity"])
+    definition = str(module.value(subject, SKOS.definition, any=False))
+    notes = {str(value) for value in module.objects(subject, SKOS.scopeNote)}
+    assert "at the start of the reporting period" in definition and "calendar-day basis" in definition
+    assert any("outside active repair that can be placed in operation within 30 days" in note and
+               "under active repair that can be completed within 90 days" in note for note in notes)

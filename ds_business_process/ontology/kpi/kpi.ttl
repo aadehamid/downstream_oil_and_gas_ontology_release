@@ -5481,11 +5481,12 @@ m:DSBP-M-000002 a skos:Concept,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm> ;
-    skos:definition "The amount of crude a refinery's atmospheric distillation units can process in a day, counting units operating or able to start within 30 days."@en ;
+    skos:definition "The processing capacity of atmospheric crude oil distillation units that qualifies as operating or idle at the start of the reporting period, expressed on a calendar-day basis."@en ;
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000002" ;
     skos:prefLabel "Operable atmospheric crude distillation capacity"@en ;
-    skos:scopeNote "Additivity: semi-additive (adds across refineries, not across time)."@en ;
+    skos:scopeNote "Additivity: semi-additive (adds across refineries, not across time)."@en,
+        "Include capacity in operation. Also include idle capacity outside active repair that can be placed in operation within 30 days and idle capacity under active repair that can be completed within 90 days."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;

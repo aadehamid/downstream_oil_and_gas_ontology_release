@@ -289,6 +289,12 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
+    "crude-unit-operable-capacity": (
+        "The processing capacity of atmospheric crude oil distillation units that qualifies as operating or idle "
+        "at the start of the reporting period, expressed on a calendar-day basis. Scope: Include capacity in "
+        "operation. Also include idle capacity outside active repair that can be placed in operation within "
+        "30 days and idle capacity under active repair that can be completed within 90 days."
+    ),
     "employees-covered-by-collective-bargaining": (
         "The number of people in a stated employee population who are covered by a collective bargaining "
         "agreement or a similar arrangement included in the reporting basis at the reporting date."
@@ -744,6 +750,8 @@ def ready_measures() -> list[dict]:
         r = dict(r)
         if r["key"] in ADDED_EVIDENCE:
             r["evidence"] = "; ".join([r["evidence"], *ADDED_EVIDENCE[r["key"]]])
+        if r["key"] == "crude-unit-operable-capacity":
+            r["evidence"] += "; A3"  # The utilization row identifies the units and calendar-day capacity basis.
         if r["key"] in CONSTRUCTION_FIXES:
             r["construction"] = CONSTRUCTION_FIXES[r["key"]]
         if r["key"] in COMPONENT_FIXES:
