@@ -177,7 +177,7 @@ def test_current_report_rejects_a_bad_header_or_current_target(tmp_path, monkeyp
     retained = next(row for row in rows if row["new_iri"])
     content = actual.replace(retained["new_iri"], "https://w3id.org/ds-bp/ontology/process/DSBP-P-999999", 1)
     target.write_text(content, encoding="utf-8")
-    with pytest.raises(ValueError, match="needs non-empty text"):
+    with pytest.raises(ValueError, match="No working Core process exists"):
         report()
 
 
@@ -223,6 +223,54 @@ def test_archived_taxonomy_copy_and_report_agree_with_the_earlier_snapshot():
         verify(original, duplicate, earlier, historical.replace("`L0-enabling-functions`", "`missing-root`"))
     with pytest.raises(ValueError, match="taxonomy and identity snapshot disagree"):
         verify(original, duplicate, [dict(earlier[0], name="Incorrect title"), *earlier[1:]], historical)
+
+
+@pytest.mark.parametrize(("defect", "message"), [
+    ("untagged publisher", "Untagged literals"),
+    ("deprecated identity", "deprecation flags"),
+    ("unidentified reference", "APQC reference"),
+])
+def test_archive_report_rejects_bad_graph_content(defect, message):
+    tools = runpy.run_path(str(BATCH / "core_structure_report.py"))
+    earlier = json.loads(predecessor(Path(tools["IDENTITY_INPUTS"][0])))
+    historical = predecessor(Path(tools["TAXONOMY_REPORT"])).decode("utf-8")
+    graph = Graph().parse(data=predecessor(Path(tools["TAXONOMY_INPUTS"][0])), format="turtle")
+    apqc = tools["ORIGINAL_APQC"]
+    if defect == "untagged publisher":
+        label = graph.value(apqc, DCTERMS.publisher, any=False)
+        graph.set((apqc, DCTERMS.publisher, Literal(str(label))))
+    elif defect == "deprecated identity":
+        subject, value = next(graph.subject_objects(OWL.deprecated))
+        graph.set((subject, OWL.deprecated, Literal(not value.toPython())))
+    else:
+        _, target = next(graph.subject_objects(DCTERMS.references))
+        graph.set((target, DCTERMS.identifier, Literal("not-an-element")))
+    broken = graph.serialize(format="turtle", encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        tools["verify_taxonomy_snapshot"](broken, broken, earlier, historical)
+
+
+@pytest.mark.parametrize(("defect", "message"), [
+    ("predecessor predicate", "predecessor process map"),
+    ("untyped process", "taxonomy levels disagree"),
+    ("wrong root", "root set differs"),
+])
+def test_current_taxonomy_checks_the_entire_graph(defect, message):
+    tools = runpy.run_path(str(BATCH / "core_structure_report.py"))
+    graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    scheme = tools["AUTHORITY"]["core_scheme"](graph)
+    root = next(graph.objects(scheme, SKOS.hasTopConcept))
+    if defect == "predecessor predicate":
+        old_iri = next(row["baseline_iri"] for row in rows if row["status"] == "excluded")
+        graph.add((root, URIRef(old_iri), Literal("synthetic legacy predicate")))
+    elif defect == "untyped process":
+        graph.add((URIRef("https://example.org/malformed"), SKOS.inScheme, scheme))
+    else:
+        graph.remove((scheme, SKOS.hasTopConcept, root))
+    with pytest.raises(ValueError, match=message):
+        tools["verify_current_core"](graph, rows)
 
 
 def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predecessor_processes):

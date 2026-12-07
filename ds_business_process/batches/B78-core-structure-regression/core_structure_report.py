@@ -9,7 +9,7 @@ import re
 import runpy
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -29,8 +29,10 @@ TAXONOMY_INPUTS = (
 TAXONOMY_REPORT = f"{OLD_ONTOLOGY}/build/output/step3-taxonomy-report.md"
 ORIGINAL_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 INTAKE = Namespace("https://w3id.org/mpc/ontology/intake/")
+ORIGINAL_APQC = URIRef("https://w3id.org/mpc/ontology/source/apqc-pcf-7.2.2")
 LANGUAGE_PROPERTIES = {
-    SKOS.prefLabel, SKOS.altLabel, SKOS.definition, SKOS.scopeNote, DCTERMS.title, DCTERMS.description,
+    SKOS.prefLabel, SKOS.altLabel, SKOS.definition, SKOS.scopeNote, SKOS.example, RDFS.label, RDFS.comment,
+    DCTERMS.title, DCTERMS.description, DCTERMS.publisher, DCTERMS.rights,
     *(INTAKE[name] for name in (
         "keyInputs", "primaryOutput", "relatedConcepts", "responsibleDomain", "processHorizon", "primaryPurpose",
         "referenceSources", "terminologyNotes", "conceptTypeCheck", "parkedChildren", "status", "level", "apqcDecision",
@@ -88,7 +90,8 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
     if original != duplicate:
         raise ValueError("The two frozen Step 3 taxonomy files have different bytes.")
     graph = Graph().parse(data=original, format="turtle")
-    records = {URIRef(row["uri"]): row for row in identities}
+    indexed, _ = IDENTITY["snapshot_index"](identities)
+    records = {URIRef(iri): row for iri, row in indexed.items()}
     by_slug = {row["slug"]: iri for iri, row in records.items()}
     nodes = set(graph.subjects(SKOS.inScheme, ORIGINAL_SCHEME))
     if nodes != records.keys() or nodes != set(graph.subjects(RDF.type, SKOS.Concept)):
@@ -105,16 +108,39 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
             raise ValueError(f"The frozen taxonomy and identity snapshot disagree for {node}.")
 
     blocked = {node for node in nodes if (node, INTAKE.status, Literal("blocked", lang="en")) in graph}
-    retired = {node for node in nodes if (node, OWL.deprecated, Literal(True)) in graph}
+    retired = {node for node in nodes if AUTHORITY["deprecated"](graph, node)}
+    if retired != {node for node, record in records.items() if record["deprecated"]}:
+        raise ValueError("The archived taxonomy deprecation flags disagree with its identity snapshot.")
     definitions = {node for node in nodes if (node, SKOS.definition, None) in graph}
+    for node in definitions:
+        AUTHORITY["literal"](graph, node, SKOS.definition)
     if (blocked | retired) & definitions:
         raise ValueError("The archived taxonomy defines a blocked or retired process.")
     workbook = set(graph.subjects(DCTERMS.title, Literal("Step 3c definition workbook, approved row", lang="en")))
     approved = {node for node in nodes if workbook.intersection(graph.objects(node, DCTERMS.source))}
     if not approved <= definitions:
         raise ValueError("An approved workbook process lacks its archived definition.")
-    alt_labels = sum(len(list(graph.objects(node, SKOS.altLabel))) for node in approved)
-    references = sum(len(list(graph.objects(node, DCTERMS.references))) for node in approved)
+    labels = list(graph.subject_objects(SKOS.altLabel))
+    references = list(graph.subject_objects(DCTERMS.references))
+    if any(node not in approved for node, _ in labels + references):
+        raise ValueError("An archived alternative label or reference lacks its workbook approval.")
+    if any((target, DCTERMS.isPartOf, ORIGINAL_APQC) not in graph
+           or (target, RDF.type, DCTERMS.BibliographicResource) not in graph
+           or not str(graph.value(target, DCTERMS.identifier, any=False)).isdigit()
+           for _, target in references):
+        raise ValueError("An archived APQC reference lacks its verified edition or element identifier.")
+    adopted = {node for node in definitions for source in graph.objects(node, DCTERMS.source)
+               if (source, DCTERMS.isPartOf, ORIGINAL_APQC) in graph}
+    authored = {node for node in definitions for source in graph.objects(node, DCTERMS.source)
+                if str(graph.value(source, DCTERMS.title)).startswith("Human-authored definition, approved")}
+    breakdown = re.findall(
+        r"^- `skos:definition` present: (\d+) of (\d+) \((\d+) triangulated APQC/EIA, "
+        r"(\d+) human-authored L1-L3, (\d+) workbook-approved\)$", report, re.MULTILINE
+    )
+    if len(breakdown) != 1 or tuple(map(int, breakdown[0])) != (
+        len(definitions), len(nodes), len(adopted), len(authored), len(approved)
+    ):
+        raise ValueError("The historical Step 3 definition breakdown disagrees with its graph.")
     untagged = sum(
         isinstance(value, Literal) and value.language is None and isinstance(value.value, str)
         for predicate in LANGUAGE_PROPERTIES for value in graph.objects(None, predicate)
@@ -142,7 +168,7 @@ def verify_taxonomy_snapshot(original, duplicate, identities, report):
         r"^- Workbook overlay: (\d+) approved rows .*?, (\d+) altLabels, (\d+) APQC references, "
         r"intake annotations\); (\d+) blocked rows .*?; (\d+) retired row", report, re.MULTILINE
     )
-    overlay_counts = (len(approved), alt_labels, references, len(blocked), len(retired))
+    overlay_counts = (len(approved), len(labels), len(references), len(blocked), len(retired))
     if len(overlay) != 1 or tuple(map(int, overlay[0])) != overlay_counts:
         raise ValueError("The historical Step 3 workbook counts disagree with its graph.")
     labels = ("Workbook-approved processes", "Workbook alternative labels", "Workbook APQC references",
@@ -252,6 +278,33 @@ def render(graph, dispositions, identity_comparison=None, old_taxonomy=None, rec
     return "\n".join(lines) + "\n"
 
 
+def verify_current_core(graph, dispositions):
+    scheme = AUTHORITY["core_scheme"](graph)
+    processes = set(graph.subjects(SKOS.inScheme, scheme))
+    legacy = {URIRef(row["baseline_iri"]) for row in dispositions}
+    used = {term for triple in graph for term in triple if isinstance(term, URIRef)}
+    if legacy & used:
+        raise ValueError("The working Core contains an IRI from the predecessor process map.")
+    if processes != set(graph.subjects(AUTHORITY["DS"].taxonomyLevel, None)):
+        raise ValueError("The working Core process scheme and taxonomy levels disagree.")
+    roots = set()
+    for process in processes:
+        _, level = AUTHORITY["process_identity"](graph, process, scheme)
+        AUTHORITY["literal"](graph, process, SKOS.prefLabel)
+        if level == 0:
+            roots.add(process)
+    if roots != set(graph.objects(scheme, SKOS.hasTopConcept)):
+        raise ValueError("The working Core root set differs from its level-zero processes.")
+    for row in dispositions:
+        if row["status"] == "excluded":
+            continue
+        process = URIRef(row["new_iri"])
+        if process not in processes:
+            raise ValueError(f"No working Core process exists for {process}.")
+        if AUTHORITY["deprecated"](graph, process) != (row["status"] == "deprecated"):
+            raise ValueError(f"Current deprecation disagrees with the disposition for {process}.")
+
+
 def current_report():
     with (MIGRATION / "core-process-map.csv").open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream, strict=True)
@@ -271,14 +324,7 @@ def current_report():
     )
     taxonomy = verify_taxonomy_snapshot(original, duplicate, earlier, report.decode("utf-8"))
     graph = Graph().parse(CORE)
-    scheme = AUTHORITY["core_scheme"](graph)
-    for row in rows:
-        if row["status"] == "excluded":
-            continue
-        process = URIRef(row["new_iri"])
-        AUTHORITY["process_identity"](graph, process, scheme)
-        if AUTHORITY["deprecated"](graph, process) != (row["status"] == "deprecated"):
-            raise ValueError(f"Current deprecation disagrees with the disposition for {process}.")
+    verify_current_core(graph, rows)
     return render(graph, rows, comparison, taxonomy, receipts)
 
 
