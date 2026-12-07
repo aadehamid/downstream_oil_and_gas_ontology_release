@@ -1446,3 +1446,121 @@ dsbp:effectiveUntil a owl:DatatypeProperty ;
     rdfs:label "Effective until"@en ;
     skos:definition "The first calendar date after the period on which the blend profile no longer applies."@en ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Crude Methodology and Specifications Guide"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/commodity/crude-oil> a skos:Concept ;
+    skos:prefLabel "Crude oil"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Argus WTI Formula Basis"@en ;
+    skos:definition "An Argus pricing reference that uses NYMEX WTI settlement through futures expiry and then uses the mean of first-month Argus WTI Cushing spot assessments for the three business days before pipeline scheduling."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-cma-nymex> a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Argus CMA Nymex"@en ;
+    skos:definition "Argus's daily projection of a WTI calendar-month average. The calculation extends the current prompt-month NYMEX WTI settlement through its expiry and uses the second-month settlement for the rest of the month. After expiry it extends the new prompt-month settlement through month end."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-bakken-patoka-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Bakken Patoka differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-bakken-patoka-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-bakken-patoka-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Bakken crude" ;
+    dsbp:quotationDeliveryTerms "FOB Patoka, Illinois pipeline hub for the named delivery month" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-cma-nymex> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus WTI Midland differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-wti-midland-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Permian-quality West Texas Intermediate crude" ;
+    dsbp:quotationDeliveryTerms "Prompt-month delivery at the Enterprise and Plains terminals in Midland, Texas" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus WTI Houston differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-wti-houston-meh-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Permian-quality West Texas Intermediate crude" ;
+    dsbp:quotationDeliveryTerms "Prompt-month delivery at Magellan East Houston, Texas" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus LLS month 1 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-lls-month-one-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
+    dsbp:quotationDeliveryTerms "Month One FOB delivery at eligible St. James terminals in Louisiana" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus LLS month 2 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-lls-month-two-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
+    dsbp:quotationDeliveryTerms "Month Two FOB delivery at eligible St. James terminals in Louisiana" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Mars month 1 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-mars-month-one-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Mars medium sour crude blend" ;
+    dsbp:quotationDeliveryTerms "Month One FOB delivery at Clovelly, Louisiana" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential> a dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Mars month 2 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-mars-month-two-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Mars medium sour crude blend" ;
+    dsbp:quotationDeliveryTerms "Month Two FOB delivery at Clovelly, Louisiana" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .

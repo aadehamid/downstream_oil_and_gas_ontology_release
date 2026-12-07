@@ -406,6 +406,11 @@
     "queries": ["q81-dated-crack-blend-weights"],
     "fixtures": ["batches/B111-weighted-crack-series/fixtures/regional-weights.ttl"]
   },
+  "argus-crude-differentials": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q82-argus-crude-differential-profiles"]
+  },
   "fuel-ethanol-production": {
     "modules": ["core", "kpi", "party"],
     "default_graph_shapes": ["core", "kpi"],

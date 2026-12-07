@@ -1,0 +1,16 @@
+# Which pricing reference and physical delivery terms does each Argus crude differential use?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?price ?profile ?marker ?terms ?methodologyVersion WHERE {
+  ?price a dsbp:CrudeDifferential .
+  ?profile a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition ?price ;
+    dsbp:differentialMarker ?marker ;
+    dsbp:quotationDeliveryTerms ?terms ;
+    dcterms:source ?source ;
+    dsbp:profileMethodologyVersion ?methodologyVersion .
+  ?marker dcterms:source ?source .
+  FILTER(?source = <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>)
+}
+ORDER BY ?price ?profile

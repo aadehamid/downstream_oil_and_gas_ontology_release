@@ -24,10 +24,10 @@
       "purpose": "public source record for the EIA Petroleum Marketing Monthly glossary"
     }
   },
-  "triples": 1298,
+  "triples": 1398,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "0a635222077906d06527c2b105e42a46754addd95a4d504e28349440d30f675f",
+    "market-data.ttl": "bd52e8c36d7e82d4010623eadca8f67ce6da077623f0a352c35b7eed35c43d6c",
     "market-data-shapes.ttl": "d72cb7c59e3bdbec9b8e16a344b104ef2143248c7dd6b8278e1209dc9e5fa52e"
   },
   "recovered_from": {
@@ -44,6 +44,9 @@
     ],
     "34": [
       "q34a-quantified-market-concepts"
+    ],
+    "82": [
+      "q82-argus-crude-differential-profiles"
     ]
   },
   "decisions": [
@@ -60,6 +63,7 @@
     "DSBP-DEC-0205",
     "DSBP-DEC-0217",
     "DSBP-DEC-0234",
-    "DSBP-DEC-0235"
+    "DSBP-DEC-0235",
+    "DSBP-DEC-0247"
   ]
 }
