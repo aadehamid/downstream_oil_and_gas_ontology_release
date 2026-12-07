@@ -713,7 +713,7 @@ dsbp:BenchmarkSeries a owl:Class ;
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    rdfs:subClassOf dsbp:PriceSpread ;
+    rdfs:subClassOf dsbp:CrackSpreadSeries, dsbp:PriceSpread ;
     skos:altLabel "benchmark series"@en ;
     skos:definition "A price spread between a basket of refined-product prices and a crude price, in a stated ratio of barrels, used across the industry as a market indicator of refining margin; it is not a realized margin. Two crack spreads with the same name and different legs or ratios are different spreads."@en ;
     skos:example "For our Big Spring refinery, we compare our per barrel refining margin to the Gulf Coast 3-2-1 crack spread consisting of (Argus pricing) WTI Cushing crude, U.S. Gulf Coast CBOB gasoline and Gulf Coast ultra-low sulfur diesel. (Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en,
@@ -1381,3 +1381,68 @@ dsbp:publishedRecipeName a owl:DatatypeProperty ;
     dcterms:hasVersion "W3C Recommendation"@en ;
     dcterms:issued "2012-04-05"^^xsd:date ;
     dsbp:accessDate "2026-12-05"^^xsd:date .
+
+dsbp:CrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:PriceSpread ;
+    rdfs:label "Crack spread series"@en ;
+    skos:definition "A named series that describes the price difference between crude and refined products as a benchmark of refining margin."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> .
+
+dsbp:CompositeCrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:CrackSpreadSeries ;
+    rdfs:label "Composite crack spread series"@en ;
+    skos:definition "A crack spread series calculated by weighting other named crack spread series under a dated calculation method."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:DatedBlendProfile a owl:Class ;
+    rdfs:label "Dated blend profile"@en ;
+    skos:definition "The set of constituent series and weights that applies to one composite calculation during a specified period."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:BlendSeriesComponent a owl:Class ;
+    rdfs:label "Blend series component"@en ;
+    skos:definition "One constituent crack spread series and its normalized share in a dated blend profile."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:blendProfile a owl:ObjectProperty ;
+    rdfs:domain dsbp:CompositeCrackSpreadSeries ;
+    rdfs:range dsbp:DatedBlendProfile ;
+    rdfs:label "Blend profile"@en ;
+    skos:definition "A dated calculation profile for the composite series."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:blendComponent a owl:ObjectProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range dsbp:BlendSeriesComponent ;
+    rdfs:label "Blend component"@en ;
+    skos:definition "A constituent series and its weight in the dated profile."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:constituentSeries a owl:ObjectProperty ;
+    rdfs:domain dsbp:BlendSeriesComponent ;
+    rdfs:range dsbp:CrackSpreadSeries ;
+    rdfs:label "Constituent series"@en ;
+    skos:definition "The named crack spread series that supplies a weighted contribution to the composite."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:seriesWeight a owl:DatatypeProperty ;
+    rdfs:domain dsbp:BlendSeriesComponent ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Series weight"@en ;
+    skos:definition "The decimal fraction of the blend contributed by the constituent series during the stated period."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range xsd:date ;
+    rdfs:label "Effective from"@en ;
+    skos:definition "The first calendar date on which the blend profile applies."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:effectiveUntil a owl:DatatypeProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range xsd:date ;
+    rdfs:label "Effective until"@en ;
+    skos:definition "The first calendar date after the period on which the blend profile no longer applies."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .

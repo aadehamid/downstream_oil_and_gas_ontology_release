@@ -1,0 +1,7 @@
+# Dated crack spread blends
+
+Marathon Petroleum's public FY2025 filing describes three reporting spreads and a blend weighted by refining capacity. The prior periods reported in the filing use 40% Gulf Coast, 40% Mid-Continent and 20% West Coast. From the second quarter of 2024 the weights are 42%, 40% and 18%. The fixture represents periods covered by the filing. It uses the first and last dates of those periods to check the change in weights. [Marathon Petroleum FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm) · [Marathon Petroleum FY2024 Form 10-K](https://www.sec.gov/Archives/edgar/data/1510295/000151029525000012/mpc-20241231.htm)
+
+A dated profile records its source, the first applicable date, and an optional exclusive end date. Each component identifies a constituent series and its decimal weight. A composite can use another composite as a constituent. The validation checks dates, unique constituents, the total weight and cycles. Publisher-specific treatments such as RIN costs belong with the publisher's stated methodology. [SHACL standard](https://www.w3.org/TR/shacl/)
+
+Perplexity Context verified the filings and validation standard in request `eeeaedbe-c4fe-42b5-bc26-aec076f77779`. Q81 reads the fixture on either side of the April 1 boundary. [Decision register](../../registers/decision-register.md) · [Expected results](expected-results.md) · [Q81](../../regression/queries/q81-dated-crack-blend-weights.rq)

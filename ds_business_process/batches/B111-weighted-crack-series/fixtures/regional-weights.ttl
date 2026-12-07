@@ -1,0 +1,35 @@
+@prefix ex: <https://example.org/regional-crack-blend/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:blended a dsbp:CompositeCrackSpreadSeries ;
+    skos:prefLabel "Blended 3-2-1 reporting crack spread"@en ;
+    dsbp:blendProfile ex:prior, ex:subsequent .
+
+ex:gulf a dsbp:CrackSpreadSeries ;
+    skos:prefLabel "Gulf Coast MEH crack spread"@en .
+ex:mid a dsbp:CrackSpreadSeries ;
+    skos:prefLabel "Mid-Continent WTI crack spread"@en .
+ex:west a dsbp:CrackSpreadSeries ;
+    skos:prefLabel "West Coast ANS crack spread"@en .
+
+ex:prior a dsbp:DatedBlendProfile ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    dsbp:effectiveFrom "2024-01-01"^^xsd:date ;
+    dsbp:effectiveUntil "2024-04-01"^^xsd:date ;
+    dsbp:blendComponent ex:prior-gulf, ex:prior-mid, ex:prior-west .
+
+ex:subsequent a dsbp:DatedBlendProfile ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    dsbp:effectiveFrom "2024-04-01"^^xsd:date ;
+    dsbp:effectiveUntil "2026-01-01"^^xsd:date ;
+    dsbp:blendComponent ex:subsequent-gulf, ex:subsequent-mid, ex:subsequent-west .
+
+ex:prior-gulf a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:gulf ; dsbp:seriesWeight 0.40 .
+ex:prior-mid a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:mid ; dsbp:seriesWeight 0.40 .
+ex:prior-west a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:west ; dsbp:seriesWeight 0.20 .
+ex:subsequent-gulf a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:gulf ; dsbp:seriesWeight 0.42 .
+ex:subsequent-mid a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:mid ; dsbp:seriesWeight 0.40 .
+ex:subsequent-west a dsbp:BlendSeriesComponent ; dsbp:constituentSeries ex:west ; dsbp:seriesWeight 0.18 .

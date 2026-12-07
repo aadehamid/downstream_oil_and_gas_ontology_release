@@ -20,6 +20,10 @@ A benchmark series names its recipe legs. Each leg names its benchmark and the n
 
 Use the fractional recipe profile when the publisher specifies a split product leg. Each crude input and product output has a price definition and positive decimal barrels. Record the name the publisher uses, including any ratio in the name. Q80 retrieves the filed Martinez example, which splits the distillate share between diesel and jet fuel. [Benchmark evidence and tests](../../batches/B110-fractional-crack-recipes/README.md) · [Q80](../../regression/queries/q80-fractional-crack-recipe.rq)
 
+## Dated crack spread blends
+
+A composite spread names the contributing series and their decimal weights for each effective period. The weights sum to one and the periods for a composite cannot overlap. Q81 shows which weights apply on either side of a reported change in refinery capacity weights. [Composite evidence and tests](../../batches/B111-weighted-crack-series/README.md) · [Q81](../../regression/queries/q81-dated-crack-blend-weights.rq)
+
 ## Assessments and issue history
 
 An observation records the market price or spread, the time it assesses, the source, unit and methodology version. Add the delivery period when the assessment specifies one. Its closed shape accepts those fields and an optional quotation profile. Keep price values and publication evidence in their separate records.
