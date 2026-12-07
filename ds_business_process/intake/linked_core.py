@@ -17,7 +17,10 @@ RELEASE_FIELDS = {OWL.priorVersion, OWL.versionIRI, OWL.versionInfo, DCTERMS.iss
 
 
 def core_entry(data):
-    return next(row for row in data["inputs"] if row["module"] == "core")
+    entry = next((row for row in data["inputs"] if row["module"] == "core"), None)
+    if entry is None:
+        raise ValueError("Core prerequisite verification needs the selected Core package.")
+    return entry
 
 
 def release_independent(graph):
@@ -70,11 +73,13 @@ def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan
     processes = {str(build_picklists.DS[f"process/{identifier}"]) for identifier in identifiers}
     area = proposal["businessArea"]
     approved_choices = {"1.1": {area["subject"]} if area else set(), "1.2": processes, "1.3": processes}
-    linked = {link["question"]: link["selected"] for link in links if link["question"] in approved_choices}
-    if not linked or any(selected not in approved_choices[question] for question, selected in linked.items()):
+    linked = [(link["question"], link["selected"]) for link in links if link["question"] in approved_choices]
+    if (not linked or len(dict(linked)) != len(linked)
+            or any(not isinstance(selected, str) or selected not in approved_choices[question]
+                   for question, selected in linked)):
         raise ValueError("The approved Core addition must introduce each linked business area and process used by the KPI.")
     return {
         "decision": decision, "proposalSha256": plan_digest, "approvalSha256": approval_digest,
         "priorGraphSha256": prior_entry["sha256"], "appliedGraphSha256": applied_entry["sha256"],
-        "choices": linked,
+        "choices": dict(linked),
     }

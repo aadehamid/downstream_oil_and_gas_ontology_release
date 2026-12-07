@@ -1,10 +1,13 @@
 """Verify Core placement and evidence boundaries in a process proposal."""
 
-import pytest
-from rdflib import Graph, Literal
-from rdflib.namespace import OWL, RDF, SKOS
+from hashlib import sha256
+import json
 
-from ds_business_process.intake import core_process_plan
+import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
+
+from ds_business_process.intake import answers, catalogue, check_answers, checker, core_process_plan, linked_core, render_pack
 from ds_business_process.intake.build_picklists import DS
 
 
@@ -123,3 +126,68 @@ def test_keep_roles_without_optional_purposes():
         {"name": "First role", "purpose": "First purpose"},
         {"name": "Second role", "purpose": ""},
     ]
+
+
+@pytest.mark.parametrize("problem", ["none", "selection", "scope", "graph", "choice", "duplicate"])
+def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, monkeypatch, problem):
+    from ds_business_process.intake import core_process_source as core
+
+    scheme = DS["modules/core"]
+    parent = DS["process/DSBP-P-000217"]
+    process = DS["process/DSBP-P-000231"]
+    source = URIRef("https://example.org/reference")
+    for fact in [
+        (scheme, RDF.type, OWL.Ontology), (scheme, RDF.type, SKOS.ConceptScheme),
+        (parent, SKOS.inScheme, scheme), (source, RDF.type, DCTERMS.BibliographicResource),
+        (source, DCTERMS.title, Literal("Synthetic manual")), (source, DCTERMS.publisher, Literal("Example")),
+        (source, DCTERMS.hasVersion, Literal("1")), (source, DS.accessDate, Literal("2026-12-01")),
+    ]:
+        graph.add(fact)
+    # The roster reserves a deleted identifier above the current graph's highest process.
+    for path, content in [(core.APPROVED, "DSBP-P-000230\n"), (core.IDENTITY_MAP, "new_iri\n")]:
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+    (tmp_path / core.CORE).parent.mkdir(parents=True, exist_ok=True)
+    graph.serialize(destination=tmp_path / core.CORE, format="turtle")
+    before = {"commit": "a" * 40, "preview": True, "packageIndexSha256": "a" * 64,
+              "inputs": [{"module": "core", "sha256": "b" * 64}]}
+    after = {**before, "inputs": [{"module": "core", "sha256": "c" * 64}]}
+    cat = catalogue.load(render_pack.HERE)
+    signatures = {role: {"name": role, "date": "2026-12-01"} for role in ("global-process-owner", "architect")}
+    request = answers.Intake(form="process-map-request", sign_offs=signatures, answers={
+        "P1": ["Check sample volumes"], "P2": [str(parent)], "P3": ["Check measured sample volumes."],
+        "P7": [str(source)],
+    })
+    monkeypatch.setattr(linked_core.checker, "check", lambda *args: checker.Report())
+    monkeypatch.setattr(linked_core.source_patch, "restore_commit", lambda *args: tmp_path)
+    graphs = {"before": graph}
+    monkeypatch.setattr(linked_core.build_picklists, "read_graph", lambda root, entry: graphs[root])
+    proposal = core_process_plan.build("before", cat, before, request)
+    graphs["after"] = graph + core.addition(graph, proposal, ["DSBP-P-000231"], "TRAINING-7")
+    if problem == "graph":
+        graphs["after"].add((parent, SKOS.scopeNote, Literal("Unapproved edit.")))
+    selection = check_answers.selected_inputs(before, {})
+    if problem == "selection":
+        selection["commit"] = "d" * 40
+    plan = json.dumps({"format": 1, "selection": selection, "request": request.as_dict(), "proposal": proposal}).encode()
+    approval = json.dumps({
+        "format": 2, "outcome": "approved", "scope": "reference" if problem == "scope" else "rehearsal",
+        "proposalSha256": sha256(plan).hexdigest(), "decision": "TRAINING-7",
+        "signatures": {role: {**signature, "words": "Approved for rehearsal."} for role, signature in signatures.items()},
+    }).encode()
+    links = [{"question": "1.3", "selected": str(parent if problem == "choice" else process)}]
+    if problem == "duplicate":
+        links.insert(0, {"question": "1.3", "selected": str(parent)})
+    arguments = ("before", cat, before, {}, "after", after, plan, approval, links)
+    if problem == "none":
+        proof = linked_core.prove(*arguments)
+        assert proof["choices"] == {"1.3": str(process)}
+        assert proof["proposalSha256"] == sha256(plan).hexdigest()
+        assert proof["approvalSha256"] == sha256(approval).hexdigest()
+    else:
+        error = {"selection": "verified prior selection", "scope": "rehearsal scope",
+                 "graph": "differs from the approved addition", "choice": "must introduce each linked",
+                 "duplicate": "must introduce each linked"}[problem]
+        with pytest.raises(ValueError, match=error):
+            linked_core.prove(*arguments)
