@@ -10,7 +10,7 @@ Start with the source commit or assembled file preview that your team gave you. 
 | Request a change | Open the browser form or workbook in `intake/` in the assembled bundle. Start with the offline form guide in that folder. |
 | Build a preview from source | Follow [Assemble and check the preview](#assemble-and-check-the-preview). |
 | Compare an updated bundle with the one you use | Follow [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle). |
-| Carry intake settings forward from 1.2 | Follow [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-12). |
+| Carry intake settings forward from 1.2 | Follow [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2). |
 | Try loading a copy into a dedicated test store | Read [Rehearse a store load](#rehearse-a-store-load). |
 
 ## Assemble and check the preview

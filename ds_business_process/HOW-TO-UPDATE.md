@@ -73,7 +73,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
   --release-tree "$proposed" --index "$index"
 ```
 
-After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-12). [Viewer verification](batches/B69-offline-viewer/README.md) · [Intake verification](intake/README.md#build-the-offline-forms)
+After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2). [Viewer verification](batches/B69-offline-viewer/README.md) · [Intake verification](intake/README.md#build-the-offline-forms)
 
 ## Carry local settings forward from 1.2
 
