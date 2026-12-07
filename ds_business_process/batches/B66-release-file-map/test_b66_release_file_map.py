@@ -1538,3 +1538,22 @@ def test_business_glossary_migration_covers_every_predecessor_term():
     assert {row["target_path"] for row in rows} == {f"{target}.md", f"{target}.html"}
     _, missing, findings = builder.audit(rows, paths, builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+def test_data_domain_register_migration_preserves_the_predecessor_domains():
+    source = "business_architecture/domain/data-domain-register.md"
+    target = "ds_business_process/DATA-DOMAIN-REGISTER.md"
+    old = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{source}").decode()
+    current = (builder.REPO / target).read_text(encoding="utf-8")
+
+    def domains(markdown):
+        section = markdown.split("## Domains\n", 1)[1].split("\n## ", 1)[0]
+        return [line.split("|")[1].strip().strip("*") for line in section.splitlines()
+                if line.startswith("| ") and not line.startswith(("| Domain |", "| ---"))]
+
+    assert domains(old) and domains(old) == domains(current)
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] == source]
+    assert [row["target_path"] for row in rows] == [target]
+    _, missing, findings = builder.audit(rows, {source}, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings

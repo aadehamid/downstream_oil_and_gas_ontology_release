@@ -183,6 +183,7 @@ def all_pages():
         "KNOWN-OPEN-ITEMS.md": "Review the evidence and decisions still needed for a release.",
         "HOW-TO-UPDATE.md": "Route ontology changes and validate them against the selected packages.",
         "BUSINESS-GLOSSARY.md": "Find the current meaning of terms used in ontology guides and requests.",
+        "DATA-DOMAIN-REGISTER.md": "Find the data responsibilities and boundaries for commercial records.",
     }.items():
         spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process operations")
         spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
