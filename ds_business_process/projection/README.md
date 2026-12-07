@@ -93,6 +93,8 @@ Expect `project` and `graph-type` to be marked to run. The plan skips every othe
 
 From the checkout for the commit named in the package index, set `index` to the index for the selected bundle, `authority` to the HTTPS authority for generated identifiers, `robot` to the pinned ROBOT jar and `output` to a new directory outside the checkout and package. Pass `--preview` for an explicitly marked preview. Use `--candidate` for an unmarked prerelease selection. Omit both flags for issued packages.
 
+Use a Python package registry or prepare uv's cache before working offline. Cache the command's pinned dependencies and the projection driver's Python environment. The driver uses RDFLib, PySHACL and the Neo4j Python driver during the file-only build. The build opens no store connection. [Projection skill prerequisites](../../skills/ontology-to-lpg/references/running.md)
+
 Set `authority` to a scheme and host, such as `https://example.org` for a disposable rehearsal. Use the same authority in each run that compares generated identifiers. The command appends `/.well-known/genid/` to form the identifier prefix.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py
