@@ -184,6 +184,7 @@ def all_pages():
         "HOW-TO-UPDATE.md": "Route ontology changes and validate them against the selected packages.",
         "BUSINESS-GLOSSARY.md": "Find the current meaning of terms used in ontology guides and requests.",
         "DATA-DOMAIN-REGISTER.md": "Find the data responsibilities and boundaries for commercial records.",
+        "MARKET-DATA-AND-COMMERCIAL-RISK.md": "Trace market inputs and commercial risk responsibilities to the current reference.",
     }.items():
         spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process operations")
         spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)

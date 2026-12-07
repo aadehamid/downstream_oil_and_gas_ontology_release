@@ -2,6 +2,8 @@
 
 Use this register to decide where a downstream data definition belongs and which records it references. The domains describe responsibilities for data. The process tree describes work, and each deployment assigns that work to its teams and systems. The protected 1.2 baseline retains the earlier domain register and its dated decisions. [Business glossary](BUSINESS-GLOSSARY.md) · [Process and module guide](ontology/MODULES.md) · [Migration baseline](GOAL.md)
 
+See how the predecessor proposal maps to current definitions and deployment responsibilities. [Market Data and Commercial Risk](MARKET-DATA-AND-COMMERCIAL-RISK.md)
+
 ## Evidence rule
 
 Use legislation and regulator definitions for claims about their scope. Use publisher specifications for the meaning, timing and use of a published market series. Use issuer filings or public agreements to establish that a commercial arrangement exists, and check independent operators before generalizing it. Use cross-industry sources for the part of the model they substantiate. The model's domain assignments and each deployment's stewardship decisions need their own record. [Source register](registers/sources.md) · [Decision register](registers/decision-register.md)

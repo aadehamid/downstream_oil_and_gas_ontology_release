@@ -1557,3 +1557,18 @@ def test_data_domain_register_migration_preserves_the_predecessor_domains():
     assert [row["target_path"] for row in rows] == [target]
     _, missing, findings = builder.audit(rows, {source}, builder.REPO, text_scan=builder.migrated_text_scan())
     assert not missing and not findings
+
+
+def test_market_data_and_commercial_risk_draft_migration_covers_predecessor_sections():
+    source = "business_architecture/domain/market-data-and-commercial-risk-draft.md"
+    target = "ds_business_process/MARKET-DATA-AND-COMMERCIAL-RISK.md"
+    old = builder.baseline_git(builder.REPO, "show", f"{builder.BASELINE}:{source}").decode()
+    current = (builder.REPO / target).read_text(encoding="utf-8")
+    headings = [line for line in old.splitlines() if line.startswith("## ")]
+    assert headings and headings == [line for line in current.splitlines() if line.startswith("## ")]
+
+    rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])
+            if row["path"] == source]
+    assert [row["target_path"] for row in rows] == [target]
+    _, missing, findings = builder.audit(rows, {source}, builder.REPO, text_scan=builder.migrated_text_scan())
+    assert not missing and not findings
