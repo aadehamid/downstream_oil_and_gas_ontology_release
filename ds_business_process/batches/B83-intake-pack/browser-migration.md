@@ -9,13 +9,16 @@ installation, browser selection and screenshots.
 
 The list below follows the checks in the protected 1.2 browser harness. The
 [1.0 test](test_intake_browser.mjs) uses the reviewed package choices and the
-current questionnaire.
+current questionnaire. It runs one sequence and stops at the first failure.
+The sequence preserves answers across related actions such as switching forms
+and reloading a draft. The table traces equivalent checks without promising
+one result or screenshot for every predecessor case.
 
 | 1.2 check | 1.0 evidence |
 | --- | --- |
 | 1. Load | Load the form from disk and check the heading, sections, tabs, buttons and offline behavior. |
-| 2. Fill | Check required counts before and after answering the name, definition and objective. |
-| 3. Narrow list | Check offered processes and steps against the area and process hierarchy in the indexed pack. |
+| 2. Fill | Check required counts after typing answers and selecting access. |
+| 3. Narrow list | Change the area and process. Check the changed lists against the indexed hierarchy. |
 | 4. Conditional | Change whether the request defines a measure and check whether nature is shown. Check that the former classification sequence is absent. |
 | 5. Routing | Open Domain activation and Process map request. Check the restricted-data reviewer list. |
 | 6. Save | Download answers and check the saved form, values, filenames and signatures. |
@@ -46,24 +49,20 @@ labels and catalogue counts.
 
 ## Rehearse an added role
 
-Copy the default settings file to a workspace outside the reference bundle
-and source checkout. Add a role under `[[pick_list.roles.add]]`. Set its
-`id` to `"sample-review-coordinator"` and its `label` to
-`"Sample Review Coordinator"`.
+Use the source checkout with the browser tooling installed. Run
+`bash ds_business_process/batches/B83-intake-pack/rehearse_added_role.sh "$bundle" "$index" "$work" --preview`.
+Set `work` to a new directory in an existing operator workspace outside the
+reference bundle and checkout. Omit `--preview` for a release index.
 
-Build a pack with that settings file. Follow
-[Build a pack for a deployment](../../intake/README.md#build-a-pack-for-a-deployment)
-and pass `--settings` with your external file. Use a new output directory
-outside the reference bundle. A package index and settings file are sufficient
-for this rehearsal.
+The command copies the default settings, adds Sample Review Coordinator,
+and builds a pack. It runs the browser harness with `--added-role-output`
+and sends the browser's saved answer to the checker. It verifies the
+checker's exit status and the two expected messages. The rehearsal exits
+successfully when the checker reports that the unfinished request stays in
+intake and that the Architect should confirm the role in the deployment's
+organization module. Keep the workspace with the rehearsal evidence.
 
-Run the browser check against that pack. Add `--added-role-output` and a new
-path ending in `.kpi-intake.json`. The harness writes the browser download to
-that path after its checks pass. It refuses to overwrite an existing file.
-
-Run the [answer checker](../../intake/README.md#check-a-filled-form) with the
-same index, pack and settings. Expect exit status 1 because the sample
-request is unfinished. In the Routing section, the report says no answer
-routes the request elsewhere. Under “To add to the ontology first”, it asks
-the Architect to confirm Sample Review Coordinator in the deployment's
-organization module.
+When the pack already includes the sample role, use the browser harness
+with `--added-role-output` and a new path ending in `.kpi-intake.json`.
+The harness writes the file after its checks pass. It refuses to overwrite
+an existing file.

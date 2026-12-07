@@ -72,6 +72,12 @@ try {
   assert.equal(await objectiveProgress.innerText(), "1 required answer left · 2 optional unanswered");
   await page.locator('[data-question="2.5"] textarea').fill("Prevent stockouts at a terminal.");
   assert.equal(await objectiveProgress.innerText(), "Required answers complete · 2 optional unanswered");
+  const factsProgress = page.locator('[data-section="3"] .section-progress');
+  const beforeAccess = await factsProgress.innerText();
+  assert.ok(await page.locator('[data-question="3.9"] input[value="draft"]').isChecked());
+  await page.locator('[data-question="3.7"] input[value="anyone"]').check();
+  assert.notEqual(await factsProgress.innerText(), beforeAccess);
+  assert.match(await factsProgress.innerText(), /^5 required answers left/);
   await shot("kpi-intake");
   assert.deepEqual(await page.locator("#tabs [role=tab]").allTextContents(), [
     "KPI intake", "Domain activation", "Process map request", "Term change", "Reference item",
@@ -127,6 +133,7 @@ try {
   const exampleDownload = page.waitForEvent("download");
   await page.locator("#save").click();
   const exampleFile = await exampleDownload;
+  assert.equal(exampleFile.suggestedFilename(), "crack-spread.kpi-intake.json");
   const roundTrip = JSON.parse(await readFile(await exampleFile.path(), "utf8"));
   assert.deepEqual(roundTrip, example);
   assert.match(await page.locator("#status").innerText(), /^Download requested: .*Check that the file appears/);
@@ -200,6 +207,27 @@ try {
   const processes = await offered("1.2");
   assert.ok(processes.includes(example.answers["1.2"]));
   assert.ok(processes.every((id) => byProcess.get(id).areas.includes(example.answers["1.1"])));
+  const hasSteps = new Set(processData.map((row) => row.parent));
+  const otherArea = (await offered("1.1")).find((id) => id !== example.answers["1.1"]
+    && processData.some((row) => row.areas?.includes(id) && hasSteps.has(row.id)));
+  assert.ok(otherArea, "The preview must offer an area with a second process tree.");
+  await choose("1.1", otherArea);
+  const otherProcesses = await offered("1.2");
+  assert.notDeepEqual(otherProcesses, processes);
+  assert.ok(otherProcesses.every((id) => byProcess.get(id).areas.includes(otherArea)));
+  const otherProcess = otherProcesses.find((id) => hasSteps.has(id) && id !== example.answers["1.2"]);
+  assert.ok(otherProcess, "The second area must offer a process with steps.");
+  await choose("1.2", otherProcess);
+  const otherSteps = await offered("1.3");
+  assert.ok(otherSteps.length);
+  assert.notDeepEqual(otherSteps, steps);
+  for (const id of otherSteps) {
+    let ancestor = byProcess.get(id).parent;
+    while (ancestor && ancestor !== otherProcess) ancestor = byProcess.get(ancestor)?.parent;
+    assert.equal(ancestor, otherProcess);
+  }
+  await load(example, "restore-process-example.json");
+  await statusLine.getByText(/Loaded restore-process-example\.json/).waitFor();
   await choose("4.1", "no");
   await question("4.10").waitFor({ state: "hidden" });
   await choose("4.1", "yes");
@@ -211,6 +239,8 @@ try {
   await choose("1.5", "customer");
   const domainRoute = question("1.5").locator('[data-notice="domain-activation"]');
   assert.match(await domainRoute.innerText(), /Domain activation required/);
+  assert.match(await page.locator('[data-section="1"] .section-progress').innerText(), /^Routed: domain activation/);
+  assert.match(await page.locator('[data-nav="1"] .nav-count').innerText(), /^Routed: domain activation/);
   assert.match(await domainRoute.locator(".notice-who").innerText(), /The Domain Owner answers and signs/);
   assert.doesNotMatch(await domainRoute.innerText(), /settings\.toml/);
   assert.equal(await domainRoute.locator(".notice-analyst").evaluate((node) => node.open), false);

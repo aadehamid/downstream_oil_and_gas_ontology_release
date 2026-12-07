@@ -61,7 +61,11 @@ the second positional argument. Pass `--shots /path/to/screenshots` to save
 screenshots of the form, routes, sign-off, mobile layout and guide. Choose a
 folder without earlier intake screenshots. The check
 returns a nonzero status if an assertion fails or the browser reports an
-unexpected request or error. For the added-role rehearsal see the B83 browser migration guide in the source checkout.
+unexpected request or error.
+
+Use `--added-role-output` with a new answer file path when rehearsing an added
+role. The B83 browser migration guide in the source checkout gives the
+command that builds the settings pack and checks the exported answer.
 
 ## Build a pack for a deployment
 
