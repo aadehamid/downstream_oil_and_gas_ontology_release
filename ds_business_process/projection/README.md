@@ -350,7 +350,13 @@ On Databricks Runtime 16.2 or later, pass `include_metric_definitions=True` to d
 
 Pass `include_builders=True` when the Spark session can read the Lakeflow jobs and pipelines system tables. The collector looks up only jobs and pipelines reported on the scoped lineage edges. It uses workspace and entity ID together, retains the most recent record available, and preserves recorded deletions. A missing or unreadable record and competing versions at the latest timestamp each have a report status. [Lakeflow system tables](https://docs.databricks.com/aws/en/admin/system-tables/jobs)
 
-Retain the requested scope with the report. Each query observes what the session can read at the time it runs. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for measure proposals and correction review.
+Retain the requested scope with the report. Each query observes what the session can read at the time it runs.
+
+### Collect Genie configuration
+
+Pass the Databricks SDK's `WorkspaceClient().genie` to `read_genie_spaces` from `discover_genie.py`. Provide `space_ids` to select spaces by ID, or pass `all_visible=True` to inventory every space the client can list in that workspace. Read access to the configuration is required. Save the result with the deployment's access-controlled records. The report includes configured tables and metric views, authored SQL filters, expressions and measures, and example questions with their SQL. The collector uses the SDK's read-only configuration methods. [Genie SDK](https://databricks-sdk-py.readthedocs.io/en/latest/workspace/dashboards/genie.html) · [Serialized configuration](https://docs.databricks.com/aws/en/genie-agents/conversation-api)
+
+The report marks unreadable, missing, invalid and unsupported configurations for follow-up. Review the saved SQL and its dependencies before using it as evidence for a measure proposal. Keep deployment permissions and local business meaning with the proposal. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
 
 ## Compare the store check reports
 
