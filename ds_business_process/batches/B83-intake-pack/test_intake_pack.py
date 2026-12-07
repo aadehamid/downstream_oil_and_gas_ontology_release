@@ -1037,6 +1037,31 @@ def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, data
         typed_value(invalid, iri)
 
 
+def test_reference_table_registration_accepts_valid_calendar_literal_after_reasoning(monkeypatch):
+    from owlrl import DatatypeHandling
+    from rdflib import Graph, Literal, Namespace
+    from rdflib.namespace import SH, XSD
+    from rdflib.term import _toPythonMapping
+    from pyshacl import validate
+
+    from ds_business_process.intake.reference_table_source import literal_for
+
+    converter = DatatypeHandling.AltXSDToPYTHON[XSD.gYear]
+    monkeypatch.setitem(_toPythonMapping, XSD.gYear, converter)
+    assert Literal("2024Z", datatype=XSD.gYear, normalize=False).ill_typed is True
+    column = {"kind": "typed", "datatype": str(XSD.gYear)}
+    literal = literal_for(column, "2024Z")
+    example = Namespace("urn:calendar-test:")
+    data = Graph().add((example.item, example.edition, literal))
+    shapes = Graph().add((example.shape, SH.targetNode, example.item))
+    shapes.add((example.shape, SH.path, example.edition))
+    shapes.add((example.shape, SH.datatype, XSD.gYear))
+    assert str(literal) == "2024Z" and literal.datatype == XSD.gYear
+    assert validate(data, shacl_graph=shapes)[0]
+    with pytest.raises(ValueError, match="not valid"):
+        literal_for(column, "2024+14:01")
+
+
 def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path, monkeypatch):
     from hashlib import sha256
     from io import BytesIO

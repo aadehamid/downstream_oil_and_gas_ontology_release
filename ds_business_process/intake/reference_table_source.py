@@ -29,7 +29,12 @@ def literal_for(column, value):
         return URIRef(value)
     if column["kind"] == "typed":
         reference_table_plan.typed_value(value, column["datatype"])
-        return Literal(value, datatype=URIRef(column["datatype"]), normalize=False)
+        datatype = URIRef(column["datatype"])
+        if datatype in reference_table_plan.CALENDAR_TYPES:
+            # Retype the validated lexical literal. An OWL-RL run can leave converters
+            # installed that mark valid timezone-bearing XSD calendar strings ill-typed.
+            return Literal(Literal(value), datatype=datatype, normalize=False)
+        return Literal(value, datatype=datatype, normalize=False)
     return Literal(value, lang="en")
 
 

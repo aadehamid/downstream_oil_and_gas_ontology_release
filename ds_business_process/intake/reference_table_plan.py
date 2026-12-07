@@ -8,6 +8,8 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 from ds_business_process.intake import build_picklists, module_proposal, reference_choices, request_validation, rules
 
+CALENDAR_TYPES = {XSD.gYear, XSD.gYearMonth, XSD.dateTimeStamp}
+
 
 def object_value(schema, column, cell):
     """Resolve an IRI, name or local key within the property's declared range."""
@@ -75,7 +77,7 @@ def typed_value(cell, datatype):
     from ds_business_process.validation.dsbp_checks import INTEGER_TYPES
 
     iri = URIRef(datatype)
-    if iri in {XSD.gYear, XSD.gYearMonth, XSD.dateTimeStamp}:
+    if iri in CALENDAR_TYPES:
         if not valid_xsd_calendar(cell, iri):
             raise ValueError(f"N11 value {cell!r} is not valid for {datatype}.")
         return
