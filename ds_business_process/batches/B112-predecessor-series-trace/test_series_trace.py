@@ -19,9 +19,15 @@ TABLE = "business_architecture/ontology/market-data/series.csv"
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 EX = Namespace("https://example.org/regional-crack-blend/")
 REPORT = URIRef("https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm")
+QUARTER = URIRef("https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm")
 CME = URIRef("https://www.cmegroup.com/articles/2024/trading-crack-spreads.html")
 SERIES = DS["series/crack-nymex-3-2-1"]
 PUBLIC = [EX.gulf, EX.mid, EX.west, EX.blended, SERIES]
+PUBLIC_SLUGS = [
+    "crack-gulf-coast-3-2-1", "crack-mid-continent-3-2-1", "crack-west-coast-3-2-1",
+    "crack-blended-3-2-1", "crack-nymex-3-2-1",
+]
+FIXTURE = HERE.parent / "B111-weighted-crack-series/fixtures/regional-weights.ttl"
 
 
 @pytest.fixture(scope="module")
@@ -34,19 +40,25 @@ def predecessor():
 @pytest.fixture()
 def trace():
     with (HERE / "series-trace.csv").open(newline="", encoding="utf-8") as stream:
-        return list(csv.DictReader(stream))
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == ["source_row", "row_sha256", "disposition", "target", "public_source"]
+        return list(reader)
 
 
 def check_trace(predecessor, trace):
     assert [int(row["source_row"]) for row in trace] == list(range(1, len(predecessor) + 1))
     assert len(predecessor) == 15
+    assert [row["slug"] for row in predecessor[:5]] == PUBLIC_SLUGS
+    assert [row["source"] for row in predecessor[:5]] == ["MPC-S01"] * 4 + ["CME-CRACK"]
     for index, (original, row) in enumerate(zip(predecessor, trace, strict=True)):
+        assert None not in row and None not in row.values()
         payload = json.dumps(original, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
         assert row["row_sha256"] == sha256(payload).hexdigest()
         if index < 5:
             assert row["disposition"] == ("reporting-example" if index < 4 else "reference")
             assert row["target"] == str(PUBLIC[index])
-            assert row["public_source"] == str(REPORT if index < 4 else CME)
+            expected_sources = (REPORT, QUARTER) if index == 3 else (REPORT if index < 4 else CME,)
+            assert row["public_source"].split(" | ") == list(map(str, expected_sources))
         else:
             assert original["source"] in {"MPC-ECON", "OWNER-ASSETS"}
             assert original["mpr"]
@@ -76,14 +88,14 @@ def test_public_destinations_have_the_verified_sources():
     market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
     assert (SERIES, RDF.type, DS.BenchmarkSeries) in market
     assert (SERIES, DCTERMS.source, CME) in market
-    fixture = Graph().parse(HERE.parent / "B111-weighted-crack-series/fixtures/regional-weights.ttl")
+    fixture = Graph().parse(FIXTURE)
     assert (EX.blended, RDF.type, DS.CompositeCrackSpreadSeries) in fixture
     for series in (EX.gulf, EX.mid, EX.west, EX.blended):
         assert (series, DCTERMS.source, REPORT) in fixture
 
 
 def test_public_regional_recipes_retain_the_published_barrels(predecessor):
-    fixture = Graph().parse(HERE.parent / "B111-weighted-crack-series/fixtures/regional-weights.ttl")
+    fixture = Graph().parse(FIXTURE)
     price_labels = {
         "meh": "MEH crude", "wti": "WTI crude", "ans": "ANS crude",
         "usgc-cbob": "USGC CBOB gasoline", "usgc-ulsd": "USGC ULSD",
@@ -102,3 +114,40 @@ def test_public_regional_recipes_retain_the_published_barrels(predecessor):
         }
         frozen_legs = (component.split(":") for component in predecessor[index]["legs"].split(";"))
         assert actual == {price_labels[slug]: Decimal(barrels) for slug, barrels in frozen_legs}
+
+
+def test_filed_and_exchange_leg_roles(predecessor):
+    fixture = Graph().parse(FIXTURE)
+    for series, crude_slug in zip(PUBLIC[:3], ("gulf", "mid", "west"), strict=True):
+        assert set(fixture.objects(series, DS.crudeLeg)) == {EX[f"{crude_slug}-crude"]}
+        assert set(fixture.objects(series, DS.productLeg)) == {
+            EX[f"{crude_slug}-gasoline"], EX[f"{crude_slug}-diesel"]
+        }
+    regions = dict(zip(PUBLIC_SLUGS[:3], PUBLIC[:3], strict=True))
+    constituents = {regions[name] for name in predecessor[3]["blend_of"].split(";")}
+    for profile in fixture.objects(EX.blended, DS.blendProfile):
+        components = list(fixture.objects(profile, DS.blendComponent))
+        assert len(components) == len(constituents)
+        assert {fixture.value(component, DS.constituentSeries) for component in components} == constituents
+    assert set(fixture.objects(EX["first-half-2026"], DCTERMS.source)) == {QUARTER}
+
+    market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
+    expected = [entry.split(":") for entry in predecessor[4]["legs"].split(";")]
+    actual = [
+        (int(market.value(leg, DS.recipeLegPosition)),
+         str(market.value(leg, DS.benchmark)).removeprefix(str(DS["benchmark/"])),
+         int(market.value(leg, DS.barrels)))
+        for leg in market.objects(SERIES, DS.leg)
+    ]
+    assert sorted(actual) == [(position, slug, int(barrels))
+                              for position, (slug, barrels) in enumerate(expected, 1)]
+
+
+def test_company_only_series_stay_outside_the_replay(predecessor):
+    fixture = Graph().parse(FIXTURE)
+    market = Graph().parse(PROJECT / "ontology/market-data/market-data.ttl")
+    check = runpy.run_path(str(PROJECT / "validation/dsbp_checks.py"))
+    assert check["company_neutral"](fixture) == []
+    private_slugs = {row["slug"] for row in predecessor[5:]}
+    for graph in (fixture, market):
+        assert all(str(node).rsplit("/", 1)[-1] not in private_slugs for node in graph.all_nodes())

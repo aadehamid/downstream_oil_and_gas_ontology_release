@@ -3,7 +3,7 @@ PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?date ?profile ?series ?weight WHERE {
-  VALUES ?date { "2024-03-31"^^xsd:date "2024-04-01"^^xsd:date "2026-06-30"^^xsd:date "2026-07-01"^^xsd:date }
+  VALUES ?date { "2024-03-31"^^xsd:date "2024-04-01"^^xsd:date "2025-12-31"^^xsd:date "2026-01-01"^^xsd:date "2026-06-30"^^xsd:date "2026-07-01"^^xsd:date }
   ?blend a dsbp:CompositeCrackSpreadSeries ; dsbp:blendProfile ?profile .
   ?profile dsbp:effectiveFrom ?start ; dsbp:blendComponent ?component .
   OPTIONAL { ?profile dsbp:effectiveUntil ?end }

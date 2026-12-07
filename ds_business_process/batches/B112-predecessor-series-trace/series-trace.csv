@@ -2,7 +2,7 @@ source_row,row_sha256,disposition,target,public_source
 1,05e8514c045589352866e95dab34c679a4e2950bda41168de03534932f31ed89,reporting-example,https://example.org/regional-crack-blend/gulf,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
 2,38c4d5350d95ddfa7bed5b63877f69cfdb70a0607286b23a5c40b1a3b9e436ae,reporting-example,https://example.org/regional-crack-blend/mid,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
 3,c711a8108e15f821ac17228ee99083b8041ead154f6f7ca26b137a21d3f6ddce,reporting-example,https://example.org/regional-crack-blend/west,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
-4,a2df9c3a1a868874e0c864607a837ac64d7c3628aa49fa9da4a987636693dc0e,reporting-example,https://example.org/regional-crack-blend/blended,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+4,a2df9c3a1a868874e0c864607a837ac64d7c3628aa49fa9da4a987636693dc0e,reporting-example,https://example.org/regional-crack-blend/blended,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm | https://www.sec.gov/Archives/edgar/data/1510295/000151029526000061/mpc-20260630.htm
 5,28d9e3d5991d2d2bd8c83638e9697c983338527c318798397bc8d6277a2ac4a6,reference,https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html
 6,17c9782814c9920c9177c3d5820318e7004ddfad44cd9acb40235c93a0837354,company-layer,,
 7,7edbbd3e0e95c492a985943a071c3e700285871a62fb4ff0d1adc425b1d50c0d,company-layer,,
