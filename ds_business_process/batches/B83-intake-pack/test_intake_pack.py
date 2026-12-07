@@ -1056,7 +1056,7 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     data.add((example.source, DCTERMS.title, Literal("Example source")))
     publisher = (example.source, DCTERMS.publisher, Literal("Example publisher"))
     data.add(publisher)
-    data.add((example.source, DCTERMS.hasVersion, Literal("Issue 2024")))
+    data.add((example.source, DCTERMS.hasVersion, Literal("Edition 2024")))
     data.add((example.source, DSBP.accessDate, Literal("2026-12-07")))
     data.add((example.source, OWL.deprecated, Literal(False)))
     shapes = Graph()
