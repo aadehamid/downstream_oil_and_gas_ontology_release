@@ -135,7 +135,8 @@ def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tm
     assert selected == [current[0], previous[0]]
 
 
-def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path, monkeypatch):
+@pytest.mark.parametrize("dirty", ["untracked", "ignored", "assume-unchanged", "skip-worktree"])
+def test_prior_checkout_runs_only_the_original_file_only_verifier(tmp_path, monkeypatch, dirty):
     import json
     import subprocess
 
@@ -150,6 +151,9 @@ def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path, monkeypat
         'assert "--login" not in sys.argv\n'
         'print(json.dumps({"sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),'
         ' "planned": True, "expectedGraphHash": "a"*64, "loadReportSha256": "b"*64}))\n')
+    support = version / "support.py"
+    support.write_text("VALUE = 'safe'\n")
+    (root / ".gitignore").write_text("shadow.py\n")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     subprocess.run(["git", "-C", str(root), "add", "."], check=True)
     subprocess.run(["git", "-C", str(root), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
@@ -162,6 +166,14 @@ def test_prior_checkout_runs_the_original_file_only_verifier(tmp_path, monkeypat
         replacement.previous_checkout_check(paths, root, preview=True)
     monkeypatch.setattr(replacement, "REPO_ROOT", root)
     assert replacement.previous_checkout_check(paths, root, preview=True)["sourceCommit"] == commit
-    (root / "dirty.txt").write_text("changed")
+    if dirty == "untracked":
+        subprocess.run(["git", "-C", str(root), "config", "status.showUntrackedFiles", "no"], check=True)
+        (root / "dirty.txt").write_text("changed")
+    elif dirty == "ignored":
+        (version / "shadow.py").write_text("raise AssertionError('ignored Python module')")
+    else:
+        subprocess.run(["git", "-C", str(root), "update-index", f"--{dirty}",
+                        support.relative_to(root).as_posix()], check=True)
+        support.write_text("raise AssertionError('hidden tracked edit')")
     with pytest.raises(ValueError, match="clean previous checkout"):
         replacement.previous_checkout_check(paths, root, preview=True)

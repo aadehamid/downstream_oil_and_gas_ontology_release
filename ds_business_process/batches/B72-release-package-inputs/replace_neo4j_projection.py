@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -143,14 +144,18 @@ def previous_checkout_check(paths, checkout, *, preview):
     if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
         raise ValueError("The previous package index must identify an exact Git commit.")
     git = ["git", "--no-replace-objects", "-C"]
+    git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     trusted = subprocess.run(git + [str(REPO_ROOT), "cat-file", "blob", f"{commit}:{CHECK_SCRIPT}"],
-                             capture_output=True)
+                             capture_output=True, env=git_env)
     if trusted.returncode or indexer.read_package_file(checkout, CHECK_SCRIPT) != trusted.stdout:
         raise ValueError("The previous projection checker must match a commit in the source repository.")
     command = git + [str(checkout)]
-    head = subprocess.run(command + ["rev-parse", "HEAD"], capture_output=True, text=True, check=False)
-    status = subprocess.run(command + ["status", "--short"], capture_output=True, text=True, check=False)
-    if head.returncode or head.stdout.strip() != commit or status.returncode or status.stdout:
+    head = subprocess.run(command + ["rev-parse", "HEAD"], capture_output=True, env=git_env)
+    status = subprocess.run(command + ["status", "--porcelain", "--untracked-files=all", "--ignored=matching",
+                                       "--ignore-submodules=none"], capture_output=True, env=git_env)
+    flags = subprocess.run(command + ["ls-files", "-v", "-z"], capture_output=True, env=git_env)
+    if (head.returncode or head.stdout.strip() != commit.encode("ascii") or status.returncode or status.stdout
+            or flags.returncode or any(not row.startswith(b"H ") for row in flags.stdout.split(b"\0") if row)):
         raise ValueError("Use a clean previous checkout of the commit named in the previous index.")
     script = checkout / CHECK_SCRIPT
     arguments = ["--release-tree", str(paths[0].resolve()), "--index", str(paths[1].resolve()),
@@ -158,7 +163,7 @@ def previous_checkout_check(paths, checkout, *, preview):
     if preview:
         arguments.append("--preview")
     result = subprocess.run([sys.executable, "-I", "-B", "-c", CHECK_PREVIOUS, str(script), *arguments],
-                            cwd=checkout, capture_output=True, text=True)
+                            cwd=checkout, capture_output=True, text=True, env=git_env)
     if result.returncode:
         raise ValueError("The previous checkout could not verify the retained package and projection.")
     previous = json.loads(result.stdout)
