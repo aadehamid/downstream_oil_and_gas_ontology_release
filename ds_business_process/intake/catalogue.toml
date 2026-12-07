@@ -1779,7 +1779,7 @@ type = "choice"
 source = "system-kinds"
 required = "required"
 ask_when = [{ question = "R2", is = "system" }]
-why = "An application, an office tool and a working document are read in different ways."
+why = "The kind identifies the system as an application or an office tool."
 feeds = "`dsbp:systemKind`."
 fact = []
 
@@ -1794,7 +1794,7 @@ required = "required"
 ask_when = [{ question = "R2", is = "system" }]
 help = "The list holds documents cited by the systems available to this pack. Ask the deployment maintainer about a missing source."
 why = "Every system of the ontology is named by a document that a reader can check."
-feeds = "`dcterms:source` links the system to its source."
+feeds = "`dcterms:source` and the deployment relationship that identifies the naming document."
 fact = []
 
 [[question]]
@@ -1821,7 +1821,7 @@ source = "systems"
 required = "required"
 ask_when = [{ question = "R2", is = "table" }]
 help = "A system that is not in the list goes in first, with a reference-item form of its own."
-why = "A replica is a copy of one system's table, and the lineage of every table built from it reaches that system."
+why = "The declaration identifies the system associated with the source table."
 feeds = "The source system recorded for the replica in the deployment."
 fact = []
 

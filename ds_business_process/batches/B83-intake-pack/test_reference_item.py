@@ -67,7 +67,7 @@ def test_system_stages_its_names_kind_definition_and_evidence(overlay):
     }}
     subject = LOCAL["system/example-scheduler"]
     staged = reference_item.proposal(reference, overlay, str(LOCAL), request)
-    assert set(staged) == {
+    assert set(staged.triples((subject, None, None))) - set(staged.triples((subject, DCAT.qualifiedRelation, None))) == {
         (subject, RDF.type, DS.System),
         (subject, SKOS.prefLabel, Literal("Example scheduler", lang="en")),
         (subject, SKOS.altLabel, Literal("Scheduler alias", lang="en")),
@@ -75,6 +75,9 @@ def test_system_stages_its_names_kind_definition_and_evidence(overlay):
         (subject, DS.systemKind, kind),
         (subject, DCTERMS.source, LOCAL.registry),
     }
+    relation = staged.value(subject, DCAT.qualifiedRelation, any=False)
+    assert (relation, DCTERMS.relation, LOCAL.registry) in staged
+    assert (relation, DCAT.hadRole, LOCAL["roles/system-name-evidence"]) in staged
 
 
 @pytest.mark.parametrize("namespace", [str(DS), "file:///operator/", "https://example.org/operator",

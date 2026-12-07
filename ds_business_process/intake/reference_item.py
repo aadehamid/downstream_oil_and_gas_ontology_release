@@ -39,6 +39,16 @@ def require_type(graph, value, kind):
     return term
 
 
+def qualified_relation(graph, subject, target, role, document):
+    relation = BNode()
+    graph.add((role, RDF.type, DCAT.Role))
+    graph.add((subject, DCAT.qualifiedRelation, relation))
+    graph.add((relation, RDF.type, DCAT.Relationship))
+    graph.add((relation, DCTERMS.relation, target))
+    graph.add((relation, DCAT.hadRole, role))
+    graph.add((relation, DCTERMS.source, document))
+
+
 def proposal(reference, deployment, namespace, intake):
     if intake["form"] != "reference-item":
         raise ValueError("Staging a reference item needs the reference item form.")
@@ -61,7 +71,10 @@ def proposal(reference, deployment, namespace, intake):
         edited.add((subject, DS.systemKind, system_kind))
         for alias in rules.values(answers, "R4"):
             edited.add((subject, SKOS.altLabel, Literal(alias, lang="en")))
-        for source in {one(answers, "R6"), *rules.values(answers, "R7")}:
+        name_source = require_type(combined, one(answers, "R6"), DCTERMS.BibliographicResource)
+        edited.add((subject, DCTERMS.source, name_source))
+        qualified_relation(edited, subject, name_source, URIRef(namespace + "roles/system-name-evidence"), name_source)
+        for source in rules.values(answers, "R7"):
             edited.add((subject, DCTERMS.source, require_type(combined, source, DCTERMS.BibliographicResource)))
     elif kind == "table":
         if not request_validation.FULL_NAME.fullmatch(name):
@@ -74,14 +87,7 @@ def proposal(reference, deployment, namespace, intake):
         edited.add((subject, DCTERMS.title, Literal(name)))
         edited.add((subject, DCTERMS.source, document))
         for target, role in ((system, "declared-replica-source-system"), (source_table, "declared-replica-source-table")):
-            relation = BNode()
-            role_iri = URIRef(namespace + "roles/" + role)
-            edited.add((role_iri, RDF.type, DCAT.Role))
-            edited.add((subject, DCAT.qualifiedRelation, relation))
-            edited.add((relation, RDF.type, DCAT.Relationship))
-            edited.add((relation, DCTERMS.relation, target))
-            edited.add((relation, DCAT.hadRole, role_iri))
-            edited.add((relation, DCTERMS.source, document))
+            qualified_relation(edited, subject, target, URIRef(namespace + "roles/" + role), document)
     else:
         raise ValueError("Send this reference item to the specialist named by the form.")
     if (subject, None, None) in combined or (None, None, subject) in combined:
