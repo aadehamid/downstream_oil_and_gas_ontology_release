@@ -153,15 +153,16 @@ def record_file(args, destination, document, *, verify, description):
                 write_new_file(verifier, archive, vocabulary_source.source_archive(
                     document, content, approval_bytes, decision
                 ), "vocabulary source archive")
-            if args.stage_vocabulary_registration is not None:
-                from ds_business_process.intake import vocabulary_registration
+            registration = args.stage_vocabulary_registration or args.stage_reference_table_registration
+            if registration is not None:
+                from ds_business_process.intake import module_registration
 
-                patch = args.stage_vocabulary_registration
+                patch = registration
                 for root in (args.source, args.pack, HERE.parents[1]):
                     verifier.protect_output_paths([patch], [*protected, destination, args.approval], root)
-                write_new_file(verifier, patch, vocabulary_registration.build_patch(
+                write_new_file(verifier, patch, module_registration.build_patch(
                     args.source, args.index, document, content, approval_bytes, decision
-                ), "vocabulary registration patch")
+                ), "module registration patch")
             if args.stage_reference_table_source is not None:
                 from ds_business_process.intake import reference_table_source
 
@@ -292,13 +293,15 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
     parser.add_argument("--reference-table-evidence", type=Path, help="Public sources and locators for table items.")
-    vocabulary_output = parser.add_mutually_exclusive_group()
-    vocabulary_output.add_argument("--stage-reference-table-source", type=Path,
+    module_output = parser.add_mutually_exclusive_group()
+    module_output.add_argument("--stage-reference-table-source", type=Path,
                                    help="Build a source archive from a verified reference-table proposal.")
-    vocabulary_output.add_argument("--stage-vocabulary-source", type=Path,
+    module_output.add_argument("--stage-vocabulary-source", type=Path,
                                    help="Build a source archive from a verified vocabulary plan.")
-    vocabulary_output.add_argument("--stage-vocabulary-registration", type=Path,
+    module_output.add_argument("--stage-vocabulary-registration", type=Path,
                                    help="Prepare a Git patch for registering a verified vocabulary.")
+    module_output.add_argument("--stage-reference-table-registration", type=Path,
+                               help="Prepare a Git patch for registering a verified reference table.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
@@ -325,10 +328,10 @@ def main(argv=None, *, prog=None):
             parser.error(f"{option} requires --verify-new-vocabulary, --approval and --vocabulary-evidence")
     if args.reference_table_evidence is not None and table_plan is None:
         parser.error("--reference-table-evidence requires a reference-table proposal option")
-    if args.stage_reference_table_source is not None and not (
-        args.verify_reference_table and args.approval and args.reference_table_evidence
-    ):
-        parser.error("--stage-reference-table-source requires --verify-reference-table, --approval and --reference-table-evidence")
+    for option, requested in (("--stage-reference-table-source", args.stage_reference_table_source),
+                              ("--stage-reference-table-registration", args.stage_reference_table_registration)):
+        if requested is not None and not (args.verify_reference_table and args.approval and args.reference_table_evidence):
+            parser.error(f"{option} requires --verify-reference-table, --approval and --reference-table-evidence")
     if args.approval is not None and not (args.verify_term_change or args.verify_new_measure
                                          or args.verify_core_process_map or args.verify_new_vocabulary or args.verify_reference_table):
         parser.error("--approval requires --verify-term-change, --verify-new-measure, "
@@ -401,6 +404,8 @@ def main(argv=None, *, prog=None):
                 print(f"Saved the vocabulary registration patch as {args.stage_vocabulary_registration.name}.")
             if args.stage_reference_table_source is not None:
                 print(f"Saved the reference-table source archive as {args.stage_reference_table_source.name}.")
+            if args.stage_reference_table_registration is not None:
+                print(f"Saved the reference-table registration patch as {args.stage_reference_table_registration.name}.")
         elif verify:
             noun = "request" if description == "checked request" else description
             print(f"The saved {noun} could not be verified because the form is incomplete.")

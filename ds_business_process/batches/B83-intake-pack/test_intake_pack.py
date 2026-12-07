@@ -788,7 +788,7 @@ def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
 
 
 def test_registration_updates_complete_query_scopes_only():
-    from ds_business_process.intake.vocabulary_registration import register_module, register_questions
+    from ds_business_process.intake.module_registration import register_module, register_questions
 
     registry = b'MODULES = frozenset({\n    "core", "party",\n})\n'
     extended = register_module(registry, "example-vocabulary", {"core", "party"})
@@ -816,7 +816,7 @@ def test_registration_updates_complete_query_scopes_only():
 
 
 def test_registration_refuses_citations_outside_the_complete_graph():
-    from ds_business_process.intake.vocabulary_registration import register_questions
+    from ds_business_process.intake.module_registration import register_questions
 
     cases = b'{"citations": {"modules": ["core"], "queries": ["q44-sources"]}}'
     with pytest.raises(ValueError, match="citation question must use the complete package selection"):
@@ -824,7 +824,7 @@ def test_registration_refuses_citations_outside_the_complete_graph():
 
 
 def test_registration_preserves_citation_bytes_and_refuses_unrelated_changes(tmp_path, monkeypatch):
-    from ds_business_process.intake import vocabulary_registration as registration
+    from ds_business_process.intake import module_registration as registration
 
     reg = tmp_path / registration.REGRESSION
     query = reg / "queries" / "q44-sources.rq"
@@ -840,7 +840,7 @@ def test_registration_preserves_citation_bytes_and_refuses_unrelated_changes(tmp
     _, updated = registration.citation_answers(tmp_path, None, {"new"})
     assert updated == original + b"new,source\n"
     rows.append(("foreign", "source"))
-    with pytest.raises(ValueError, match="add only the staged vocabulary"):
+    with pytest.raises(ValueError, match="add only the staged module"):
         registration.citation_answers(tmp_path, None, {"new"})
     rows.pop()
     rows.remove(previous[0])
@@ -849,7 +849,7 @@ def test_registration_preserves_citation_bytes_and_refuses_unrelated_changes(tmp
 
 
 def test_registration_new_file_patch_applies_to_empty_worktree(tmp_path):
-    from ds_business_process.intake.vocabulary_registration import new_file_patch
+    from ds_business_process.intake.module_registration import new_file_patch
 
     target = Path("ontology/example/manifest.json")
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
@@ -862,7 +862,7 @@ def test_registration_new_file_patch_applies_to_empty_worktree(tmp_path):
 
 
 def test_registration_requires_both_digests_for_reference_decision():
-    from ds_business_process.intake.vocabulary_registration import core_process_source
+    from ds_business_process.intake.module_registration import core_process_source
 
     proposal, approval = "a" * 64, "b" * 64
     row = f"| DSBP-DEC-9999 | Example | Proposal SHA-256 `{proposal}` |"
@@ -878,7 +878,7 @@ def test_registration_requires_both_digests_for_reference_decision():
 
 @pytest.mark.parametrize("pins", [{"missing": None}, {"party": None}, {"party": "1.1.0"}])
 def test_registration_refuses_unknown_or_different_dependency_versions(pins):
-    from ds_business_process.intake.vocabulary_registration import verify_dependency_versions
+    from ds_business_process.intake.module_registration import verify_dependency_versions
 
     selected = {"party": {"version": "1.0.0"}}
     verify_dependency_versions({"party": "1.0.0"}, selected)
@@ -887,7 +887,7 @@ def test_registration_refuses_unknown_or_different_dependency_versions(pins):
 
 
 def test_registration_question_includes_transitive_dependencies_once():
-    from ds_business_process.intake.vocabulary_registration import dependency_closure, register_questions
+    from ds_business_process.intake.module_registration import dependency_closure, register_questions
 
     graph = {"vocabulary": {"kpi"}, "kpi": {"party", "core"}, "party": {"core"}, "core": set()}
     closure = dependency_closure("vocabulary", graph)
@@ -957,6 +957,9 @@ def test_reference_table_resolves_ordered_cells_and_enforces_ranges():
     ("inf", "INF", "float"),
     ("20261207", "2026-12-07", "date"),
     ("TRUE", "true", "boolean"),
+    ("2026-12-07 12:30:00", "2026-12-07T12:30:00", "dateTime"),
+    ("T123000", "12:30:00", "time"),
+    ("P", "P1D", "duration"),
 ])
 def test_reference_table_checks_rdf_datatype_lexical_values(invalid, valid, datatype):
     from ds_business_process.intake.reference_table_plan import typed_value
@@ -1003,3 +1006,57 @@ def test_reference_table_staging_checks_the_selected_class_shapes(monkeypatch):
     Collection(shapes, example.allowed, [example.existing])
     with pytest.raises(ValueError, match="violates the selected shapes"):
         reference_table_source.source_archive(*records)
+
+
+def test_reference_table_staging_refuses_another_index(tmp_path):
+    from ds_business_process.intake.reference_table_source import selected_graphs
+
+    index = tmp_path / "index.json"
+    index.write_text("different selection", encoding="utf-8")
+    with pytest.raises(ValueError, match="identifies a different package index"):
+        selected_graphs(tmp_path, index, {"packageIndexSha256": "0" * 64})
+
+
+def test_reference_table_evidence_requires_item_keys_and_selected_sources():
+    from ds_business_process.intake.reference_table_source import evidence_for
+
+    proposal = {"items": [{"key": "first"}]}
+    with pytest.raises(ValueError, match="every requested key"):
+        evidence_for(None, {"inputs": []}, proposal, b'{"format":1,"items":{}}')
+    with pytest.raises(ValueError, match="one selected bibliography owner"):
+        evidence_for(None, {"inputs": []}, proposal,
+                     b'{"format":1,"items":{"first":{"source":"https://example.org/source","locator":"Item table"}}}')
+
+
+def test_reference_table_refuses_a_source_column_that_differs_from_its_evidence():
+    from rdflib.namespace import DCTERMS, SKOS
+
+    from ds_business_process.intake.reference_table_source import build_table
+
+    proposal = {
+        "module": "example-table", "title": "Example table", "description": "Synthetic table.",
+        "class": "https://example.org/Item",
+        "evidence": {"items": {"first": {"source": "https://example.org/reviewed"}}},
+        "columns": [{"id": str(DCTERMS.source), "kind": "item", "range": str(DCTERMS.BibliographicResource)}],
+        "items": [{"key": "first", "name": "First", "values": ["https://example.org/other"]}],
+    }
+    with pytest.raises(ValueError, match="differs from its reviewed evidence"):
+        build_table(proposal, SKOS.prefLabel)
+
+
+@pytest.mark.parametrize("option", ["--stage-reference-table-source", "--stage-reference-table-registration"])
+def test_reference_table_stage_needs_exact_approval_and_evidence(tmp_path, capsys, option):
+    bundle = tmp_path / "bundle"
+    args = ["check", str(tmp_path / "form.json"), "--source", str(bundle),
+            "--index", str(bundle / "index.json"), "--pack", str(tmp_path / "pack")]
+    with pytest.raises(SystemExit) as invalid:
+        intake_main([*args, option, str(tmp_path / "output")])
+    assert invalid.value.code == 2
+    assert f"{option} requires --verify-reference-table, --approval and --reference-table-evidence" in capsys.readouterr().err
+
+
+def test_reference_table_explains_an_unsupported_datatype():
+    from ds_business_process.intake.reference_table_plan import typed_value
+
+    with pytest.raises(ValueError, match="need a lexical validator for .*NCName"):
+        typed_value("example", "http://www.w3.org/2001/XMLSchema#NCName")

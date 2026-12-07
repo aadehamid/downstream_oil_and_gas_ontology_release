@@ -63,12 +63,34 @@ def typed_value(cell, datatype):
         pattern = r"(?:[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[+-]?INF|NaN)"
     elif iri == XSD.boolean:
         pattern = r"true|false|0|1"
-    elif iri == XSD.date:
-        pattern = r"-?[0-9]{4,}-[0-9]{2}-[0-9]{2}(?:Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)?"
-    else:
+    elif iri in {XSD.date, XSD.dateTime, XSD.dateTimeStamp, XSD.time, XSD.gYear, XSD.gYearMonth}:
+        year = r"-?[0-9]{4,}"
+        day = year + r"-[0-9]{2}-[0-9]{2}"
+        clock = r"[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?"
+        zone = r"(?:Z|[+-](?:0[0-9]|1[0-3]):[0-5][0-9]|[+-]14:00)"
+        if iri == XSD.dateTimeStamp:
+            pattern = day + "T" + clock + zone
+        else:
+            formats = {XSD.date: day, XSD.dateTime: day + "T" + clock, XSD.time: clock,
+                       XSD.gYear: year, XSD.gYearMonth: year + r"-[0-9]{2}"}
+            pattern = formats[iri] + zone + "?"
+    elif iri in {XSD.duration, XSD.yearMonthDuration, XSD.dayTimeDuration}:
+        month = r"(?:[0-9]+Y)?(?:[0-9]+M)?"
+        time = r"T(?=[0-9])(?:[0-9]+H)?(?:[0-9]+M)?(?:[0-9]+(?:\.[0-9]+)?S)?"
+        day_time = r"(?:[0-9]+D)?(?:" + time + ")?"
+        period = {XSD.duration: month + day_time, XSD.yearMonthDuration: month,
+                  XSD.dayTimeDuration: day_time}[iri]
+        pattern = r"-?P(?=[0-9T])" + period
+    elif iri == XSD.string:
         pattern = None
-    if ((pattern is not None and not re.fullmatch(pattern, cell))
-            or Literal(cell, datatype=iri, normalize=False).ill_typed is not False):
+    else:
+        raise ValueError(f"Reference-table proposals need a lexical validator for {datatype}.")
+    if pattern is not None and not re.fullmatch(pattern, cell):
+        raise ValueError(f"N11 value {cell!r} is not valid for {datatype}.")
+    valid = Literal(cell, datatype=iri, normalize=False).ill_typed
+    if valid is None:
+        raise ValueError(f"Reference-table proposals need a datatype converter for {datatype}.")
+    if valid:
         raise ValueError(f"N11 value {cell!r} is not valid for {datatype}.")
 
 

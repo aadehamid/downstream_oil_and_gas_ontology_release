@@ -1,4 +1,4 @@
-"""Prepare registration changes for the exact reviewed vocabulary and source checkout."""
+"""Prepare registration changes for a reviewed module and exact source checkout."""
 
 import ast
 from collections import Counter
@@ -14,7 +14,8 @@ from zipfile import ZipFile
 
 from rdflib import Graph
 
-from ds_business_process.intake import build_picklists, core_process_source, source_patch, vocabulary_source
+from ds_business_process.intake import build_picklists, core_process_source, source_patch
+from ds_business_process.validation.dsbp_checks import DSBP
 from ds_business_process.validation.dsbp_checks import answer_rows, evidence, package_bibliography, read_answer
 
 PROJECT = source_patch.PROJECT
@@ -88,7 +89,7 @@ def citation_answers(checkout, combined, terms):
     after_header, after = answer_rows(combined, query)
     added = Counter(after) - Counter(before)
     if header != after_header or Counter(before) - Counter(after) or {row[0] for row in added} != terms:
-        raise ValueError("Citation replay must retain the existing answers and add only the staged vocabulary definitions.")
+        raise ValueError("Citation replay must retain the existing answers and add only the staged module's citations.")
     original = (checkout / path).read_bytes()
     if not original.endswith(b"\n"):
         raise ValueError("The existing citation answers need a final newline.")
@@ -113,25 +114,25 @@ def verify_dependency_versions(requires, selected_rows):
         raise ValueError("The proposal's source dependency versions differ from the selected packages.")
 
 
-def registration_changes(checkout, bundle, selected, document, archive_bytes, decision):
+def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *, pattern, citation_terms):
     proposal = document["proposal"]
     key = proposal["module"]
     selected_keys = set(selected["modules"])
     registration = PROJECT / "ontology" / key
-    query = f"{key}-vocabulary"
+    query = f"{key}-{pattern}"
     if (checkout / registration).exists():
         raise ValueError("The new module already has a source directory.")
     with ZipFile(BytesIO(archive_bytes)) as archive:
         files = {name: archive.read(name) for name in (f"{key}.ttl", f"{key}-shapes.ttl")}
         changes = {
-            REGRESSION / f"queries/{query}.rq": archive.read("vocabulary.rq"),
+            REGRESSION / f"queries/{query}.rq": archive.read(f"{pattern}.rq"),
             REGRESSION / f"answers/{query}.csv": archive.read("expected.csv"),
         }
+        requires = json.loads(archive.read("source-selection.json"))["requires"]
     if any((checkout / path).exists() for path in changes):
         raise ValueError("The new query or answer file already exists.")
     changes.update({registration / name: data for name, data in files.items()})
     graph = Graph().parse(data=files[f"{key}.ttl"], format="turtle")
-    requires = proposal["evidence"]["requires"]
     selected_rows = {row["module"]: row for row in selected["inputs"]}
     verify_dependency_versions(requires, selected_rows)
     dependencies = {}
@@ -150,10 +151,9 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
         combined += module
     findings = package_bibliography(graphs, dependencies) + evidence(Graph(), graph, [], records=combined)
     if findings:
-        raise ValueError("Vocabulary evidence failed:\n" + "\n".join(findings))
-    module = f"{vocabulary_source.DSBP}modules/{key}"
-    terms = {f"{module}/scheme", *(f"{module}/term/{term['key']}" for term in proposal["terms"])}
-    citations, answers = citation_answers(checkout, combined, terms)
+        raise ValueError("New module evidence failed:\n" + "\n".join(findings))
+    module = f"{DSBP}modules/{key}"
+    citations, answers = citation_answers(checkout, combined, citation_terms)
     changes[citations] = answers
     cases = REGRESSION / "cases.json"
     changes[cases] = register_questions((checkout / cases).read_bytes(), key, query, selected_keys, dependency_closure(key, dependencies))
@@ -181,25 +181,44 @@ def build_patch(bundle, index, document, plan_bytes, approval_bytes, decision):
     """Produce a reviewable registration patch for the exact package selection."""
     selection = document["selection"]
     bundle = Path(bundle).resolve()
+    proposal = document["proposal"]
+    module = f"{DSBP}modules/{proposal['module']}"
+    kind = proposal["kind"]
+    if kind == "new-vocabulary":
+        from ds_business_process.intake import vocabulary_source
+
+        pattern, label = "vocabulary", "Vocabulary"
+        citation_terms = {f"{module}/scheme", *(f"{module}/term/{term['key']}" for term in proposal["terms"])}
+    elif kind == "new-reference-table":
+        from ds_business_process.intake import reference_table_source
+
+        pattern, label = "reference-table", "Reference table"
+        citation_terms = {f"{module}/item/{row['key']}" for row in proposal["items"]}
+    else:
+        raise ValueError("A module registration needs an approved vocabulary or reference table.")
     verifier = build_picklists.package_index()
     index_bytes = verifier.read_operator_file(index)
     if sha256(index_bytes).hexdigest() != selection["packageIndexSha256"]:
-        raise ValueError("The approved vocabulary identifies a different package index.")
+        raise ValueError("The approved module identifies a different package index.")
     selected = verifier.verify_index_bytes(bundle, index_bytes, allow_preview=selection["preview"])
     if selected["commit"] != selection["commit"]:
-        raise ValueError("The approved vocabulary identifies a different source commit.")
+        raise ValueError("The approved module identifies a different source commit.")
     rehearsal = selection["preview"]
     proposal_sha = sha256(plan_bytes).hexdigest()
     approval_sha = sha256(approval_bytes).hexdigest()
     register = "" if rehearsal else (source_patch.ROOT / core_process_source.DECISIONS).read_text(encoding="utf-8")
     core_process_source.verify_reference_decision(register, rehearsal=rehearsal, decision=decision,
                                                   proposal_digest=proposal_sha, approval_digest=approval_sha)
-    snapshot = vocabulary_source.source_archive(document, plan_bytes, approval_bytes, decision)
-    with TemporaryDirectory(prefix="vocabulary-registration-") as folder:
+    if kind == "new-vocabulary":
+        snapshot = vocabulary_source.source_archive(document, plan_bytes, approval_bytes, decision)
+    else:
+        snapshot = reference_table_source.source_archive(bundle, index, document, plan_bytes, approval_bytes, decision)
+    with TemporaryDirectory(prefix="module-registration-") as folder:
         checkout = source_patch.restore_commit(selection["commit"], Path(folder))
-        changes = registration_changes(checkout, bundle, selected, document, snapshot, decision)
+        changes = registration_changes(checkout, bundle, selected, document, snapshot, decision,
+                                       pattern=pattern, citation_terms=citation_terms)
         scope = "rehearsal" if rehearsal else "reference"
-        header = (f"Vocabulary registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
+        header = (f"{label} registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
                   f"Proposal SHA-256: {proposal_sha}\nApproval SHA-256: {approval_sha}\n\n").encode("ascii")
         patches = []
         for path, data in sorted(changes.items()):

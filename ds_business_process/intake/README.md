@@ -488,6 +488,21 @@ and refuses the sample's proposed additions. Follow the
 [module registration procedure](../ontology/MODULES.md#register-an-approved-module)
 for source files that pass the checks.
 
+## Prepare a reference-table registration patch
+
+Use the verified reference-table check and evidence file with
+`--stage-reference-table-registration "$patch"` in place of the source
+archive option. Use a new patch file outside the checkout, package and
+intake pack. For a reference request, record both digests in the decision
+register as described in the
+[vocabulary registration instructions](#prepare-a-vocabulary-registration-patch).
+
+The command runs the selected package shapes again before writing the
+patch. It records the evidence packages and other direct dependencies,
+adds the competency query with its dependency closure and updates the
+edition's citation answers. Apply the reviewed patch as part of the
+[project's registration procedure](../ontology/MODULES.md#register-an-approved-module).
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

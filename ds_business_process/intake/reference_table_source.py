@@ -107,7 +107,10 @@ def selected_graphs(bundle, index, selection):
     data, shapes = Graph(), Graph()
     for record in selected["inputs"]:
         data += build_picklists.read_graph(bundle, record)
-        shapes += build_picklists.read_graph(bundle, selected["packageRecords"][record["module"]]["shapes"])
+        package_shapes = selected["packageRecords"][record["module"]].get("shapes")
+        if package_shapes is None:
+            raise ValueError(f"The selected {record['module']} package needs its SHACL shapes.")
+        shapes += build_picklists.read_graph(bundle, package_shapes)
     return data, shapes
 
 
