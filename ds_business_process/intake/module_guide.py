@@ -24,8 +24,9 @@ EXAMPLES = {
 }
 
 
-def register_guide(raw, key, pattern, graph, selected, requires):
+def register_guide(raw, proposal, pattern, graph, selected, requires):
     """Add a dependency row and an asserted example to the existing module guide."""
+    key = proposal["module"]
     text = raw.decode("utf-8")
     rows = list(DEPENDENCY_ROW.finditer(text))
     examples = list(MODULE_BLOCK.finditer(text))
@@ -37,6 +38,11 @@ def register_guide(raw, key, pattern, graph, selected, requires):
         raise ValueError("The module dependency table must precede the guide examples.")
     predicate, object_iri, description, question = EXAMPLES[pattern]
     namespace = f"{DSBP}modules/{key}/"
+    if pattern == "reference-table":
+        namespace += "item/"
+        object_iri = URIRef(proposal["class"])
+    elif pattern == "vocabulary":
+        namespace += "term/"
     triples = [triple for triple in graph.triples((None, predicate, object_iri))
                if str(triple[0]).startswith(namespace) and all(isinstance(term, URIRef) for term in triple)]
     if not triples:

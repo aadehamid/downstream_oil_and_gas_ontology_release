@@ -130,7 +130,8 @@ def register_projection_namespace(raw, key):
     return (json.dumps(profile, indent=2) + "\n").encode("utf-8")
 
 
-def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *, pattern, citation_terms, draft=None):
+def registration_changes(checkout, bundle, selected, document, archive_bytes, decision, *,
+                         pattern, citation_terms, draft=None, include_guide=True):
     proposal = document["proposal"]
     key = proposal["module"]
     selected_keys = set(selected["modules"])
@@ -197,10 +198,11 @@ def registration_changes(checkout, bundle, selected, document, archive_bytes, de
     changes[cases] = register_questions((checkout / cases).read_bytes(), key, queries, selected_keys,
                                         dependency_closure(key, dependencies), fixture=fixture)
     changes[REGISTRY] = register_module((checkout / REGISTRY).read_bytes(), key, selected_keys)
-    guide = module_guide.GUIDE
-    changes[guide] = module_guide.register_guide(
-        (checkout / guide).read_bytes(), key, pattern, graph, selected_keys, requires,
-    )
+    if include_guide:
+        guide = module_guide.GUIDE
+        changes[guide] = module_guide.register_guide(
+            (checkout / guide).read_bytes(), proposal, pattern, graph, selected_keys, requires,
+        )
     manifest = {
         "module": key, "version": proposal["moduleVersion"], "released": False,
         "ontology_iri": module,
@@ -221,7 +223,7 @@ def new_file_patch(path, content):
 
 
 @contextmanager
-def registration(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft):
+def registration(bundle, index, document, plan_bytes, approval_bytes, decision, *, draft, include_guide=True):
     """Restore the selected checkout and calculate the approved registration once."""
     selection = document["selection"]
     bundle = Path(bundle).resolve()
@@ -266,8 +268,10 @@ def registration(bundle, index, document, plan_bytes, approval_bytes, decision, 
         snapshot = None
     with TemporaryDirectory(prefix="module-registration-") as folder:
         checkout = source_patch.restore_commit(selection["commit"], Path(folder))
-        changes = registration_changes(checkout, bundle, selected, document, snapshot, decision,
-                                       pattern=pattern, citation_terms=citation_terms, draft=draft)
+        changes = registration_changes(
+            checkout, bundle, selected, document, snapshot, decision,
+            pattern=pattern, citation_terms=citation_terms, draft=draft, include_guide=include_guide,
+        )
         scope = "rehearsal" if rehearsal else "reference"
         header = (f"{label} registration ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
                   f"Proposal SHA-256: {proposal_sha}\nApproval SHA-256: {approval_sha}\n\n").encode("ascii")
@@ -293,9 +297,8 @@ def verify_registered(target, bundle, index, document, plan_bytes, approval_byte
     verifier = build_picklists.package_index()
     target = verifier.operator_directory(target)
     module = PROJECT / "ontology" / document["proposal"]["module"]
-    with registration(bundle, index, document, plan_bytes, approval_bytes, decision, draft=draft) as (
-        original, changes, _
-    ):
+    with registration(bundle, index, document, plan_bytes, approval_bytes, decision,
+                      draft=draft, include_guide=not source_only) as (original, changes, _):
         if source_only:
             model_files = {module / f"{module.name}.ttl", module / f"{module.name}-shapes.ttl"}
             if model_files - changes.keys():

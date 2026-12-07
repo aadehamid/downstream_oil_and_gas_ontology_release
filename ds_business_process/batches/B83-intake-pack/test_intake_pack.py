@@ -823,7 +823,7 @@ def seed_module_guide(checkout, modules):
 
 def test_registration_documents_a_numeric_module_and_its_asserted_example(tmp_path):
     from rdflib import Graph, Namespace
-    from rdflib.namespace import RDF
+    from rdflib.namespace import OWL, RDF
 
     from ds_business_process.intake.module_guide import DEPENDENCY_ROW, MODULE_BLOCK, register_guide
     from ds_business_process.validation.dsbp_checks import DSBP
@@ -831,15 +831,18 @@ def test_registration_documents_a_numeric_module_and_its_asserted_example(tmp_pa
     original = seed_module_guide(tmp_path, ("core",)).read_bytes()
     terms = Namespace(f"{DSBP}modules/table-2/item/")
     graph = Graph()
-    graph.add((terms.one, RDF.type, DSBP.TransportMode))
-    guide = register_guide(original, "table-2", "reference-table", graph, {"core"}, {"core": "1.0.0"})
+    described = (terms.one, RDF.type, DSBP.TransportMode)
+    graph.add(described)
+    graph.add((terms.one, RDF.type, OWL.NamedIndividual))
+    proposal = {"module": "table-2", "class": str(DSBP.TransportMode)}
+    guide = register_guide(original, proposal, "reference-table", graph, {"core"}, {"core": "1.0.0"})
     assert DEPENDENCY_ROW.findall(guide.decode()) == [("core", "None"), ("table-2", "`core`")]
-    assert set(Graph().parse(data=MODULE_BLOCK.findall(guide.decode())[-1][1], format="turtle")) == set(graph)
-    assert register_guide(original, "table-2", "reference-table", graph, {"core"}, {"core": "1.0.0"}) == guide
+    assert set(Graph().parse(data=MODULE_BLOCK.findall(guide.decode())[-1][1], format="turtle")) == {described}
+    assert register_guide(original, proposal, "reference-table", graph, {"core"}, {"core": "1.0.0"}) == guide
     with pytest.raises(ValueError, match="document each selected module once"):
-        register_guide(original, "table-2", "reference-table", graph, {"core", "party"}, {})
+        register_guide(original, proposal, "reference-table", graph, {"core", "party"}, {})
     with pytest.raises(ValueError, match="no asserted statement"):
-        register_guide(original, "table-2", "reference-table", Graph(), {"core"}, {})
+        register_guide(original, proposal, "reference-table", Graph(), {"core"}, {})
 
 
 def test_registration_updates_complete_query_scopes_only():
@@ -1127,6 +1130,11 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     approved_data.write_bytes(approved_data.read_bytes() + b"# Unreviewed file change\n")
     with pytest.raises(ValueError, match="differs from the approved registration.*example-table.ttl"):
         registration.verify_registered(applied, *records, source_only=True)
+    approved_data.write_bytes(approved_data.read_bytes().removesuffix(b"# Unreviewed file change\n"))
+    guide_bytes = guide.read_bytes()
+    guide.unlink()
+    registration.verify_registered(applied, *records, source_only=True)
+    guide.write_bytes(guide_bytes)
 
     data.remove(publisher)
     with pytest.raises(ValueError, match="bibliography.*lacks publisher"):
