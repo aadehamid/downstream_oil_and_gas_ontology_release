@@ -8,9 +8,12 @@ import json
 from pathlib import Path
 import re
 import runpy
+import subprocess
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import SKOS
+from rdflib.exceptions import ParserError
+from rdflib.plugins.parsers.notation3 import BadSyntax
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -78,6 +81,34 @@ def read_merges():
     return merged
 
 
+def old_iri_present(graph, predecessor):
+    term = URIRef(predecessor)
+    return any(pattern in graph for pattern in ((term, None, None), (None, term, None), (None, None, term)))
+
+
+def validate_target(graph, term, scheme, deprecated, context):
+    _, level = AUTHORITY["process_identity"](graph, term, scheme)
+    labels = set(graph.objects(term, SKOS.prefLabel))
+    if (level == 0 or (term, SKOS.topConceptOf, None) in graph or (None, SKOS.hasTopConcept, term) in graph
+            or (term, DS.conceptKind, DS["concept-kind/structural-anchor"]) in graph
+            or len(labels) != 1 or any(not isinstance(label, Literal) or label.language != "en"
+                                       or not str(label).strip() for label in labels)):
+        raise ValueError(f"Expected a non-root process with one English preferred label in {context}.")
+    if AUTHORITY["deprecated"](graph, term) != deprecated:
+        raise ValueError(f"Unexpected current deprecation state in {context}.")
+
+
+def verify_merges(graph, mapping, merged):
+    scheme = AUTHORITY["core_scheme"](graph)
+    for predecessor, target in merged.items():
+        row = mapping.get(predecessor)
+        if row is None or row["status"] != "excluded" or row["new_iri"] or not row["note"].strip():
+            raise ValueError("An approved B39 merge lacks an excluded predecessor disposition.")
+        if old_iri_present(graph, predecessor):
+            raise ValueError(f"Unexpected predecessor IRI in Core for B39 merge {predecessor}.")
+        validate_target(graph, URIRef(target), scheme, False, f"B39 merge {predecessor}")
+
+
 def trace_rows(name, rows, mapping, graph, merged):
     scheme = AUTHORITY["core_scheme"](graph)
     for ordinal, row in enumerate(rows, 1):
@@ -89,8 +120,7 @@ def trace_rows(name, rows, mapping, graph, merged):
         trace = mapping[predecessor]
         target = trace["new_iri"]
         retired = trace["status"] == "excluded"
-        old = URIRef(predecessor)
-        if any(pattern in graph for pattern in ((old, None, None), (None, old, None), (None, None, old))):
+        if old_iri_present(graph, predecessor):
             raise ValueError(f"Unexpected predecessor IRI in Core for {name}, row {ordinal}.")
         if retired:
             if target or not trace["note"].strip():
@@ -102,16 +132,7 @@ def trace_rows(name, rows, mapping, graph, merged):
             yield (ORIGINAL_DIR + name, ordinal, digest, "", "excluded-process")
             continue
         term = URIRef(target)
-        _, level = AUTHORITY["process_identity"](graph, term, scheme)
-        if (level == 0 or (term, SKOS.topConceptOf, None) in graph or (None, SKOS.hasTopConcept, term) in graph
-                or (term, DS.conceptKind, DS["concept-kind/structural-anchor"]) in graph):
-            raise ValueError(f"Expected a non-root process with one English preferred label in {name}, row {ordinal}.")
-        labels = set(graph.objects(term, SKOS.prefLabel))
-        if (len(labels) != 1 or any(not isinstance(label, Literal) or label.language != "en"
-                                   or not str(label).strip() for label in labels)):
-            raise ValueError(f"Expected a non-root process with one English preferred label in {name}, row {ordinal}.")
-        if AUTHORITY["deprecated"](graph, term) != (trace["status"] == "deprecated"):
-            raise ValueError(f"Unexpected current deprecation state in {name}, row {ordinal}.")
+        validate_target(graph, term, scheme, trace["status"] == "deprecated", f"{name}, row {ordinal}")
         label = Literal(row["historical_label"], lang="en")
         roles = [role for predicate, role in LABEL_ROLES if (term, predicate, label) in graph]
         if roles not in (["alias"], ["prior"]) or (retired and roles != ["alias"]):
@@ -129,15 +150,15 @@ def build():
     mapping = {row["baseline_iri"]: row for row in rows}
     if len(mapping) != len(rows):
         raise ValueError("Core process mapping repeats a predecessor identity.")
+    targets = [row["new_iri"] for row in rows if row["new_iri"]]
+    if len(set(targets)) != len(targets):
+        raise ValueError("Core process mapping repeats a current identity.")
     graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
     stream = StringIO()
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(TRACE_FIELDS)
     merged = read_merges()
-    for predecessor in merged:
-        row = mapping.get(predecessor)
-        if row is None or row["status"] != "excluded" or row["new_iri"] or not row["note"].strip():
-            raise ValueError("An approved B39 merge lacks an excluded predecessor disposition.")
+    verify_merges(graph, mapping, merged)
     for name in LABEL_FILES:
         writer.writerows(trace_rows(name, label_rows(name), mapping, graph, merged))
     return stream.getvalue()
@@ -206,12 +227,15 @@ def main():
             verify_archive()
             verify_protected_text()
         expected = build()
+        if args.verify and (HERE / "label-trace.csv").read_bytes() != expected.encode("utf-8"):
+            raise ValueError("The historical label trace differs from the current Core.")
+    except subprocess.CalledProcessError:
+        parser.exit(1, "Could not read the protected predecessor from Git.\n")
+    except (BadSyntax, ParserError):
+        parser.exit(1, "The current Core Turtle could not be parsed.\n")
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(1, f"{error}\n")
-    path = HERE / "label-trace.csv"
     if args.verify:
-        if path.read_bytes() != expected.encode("utf-8"):
-            parser.exit(1, "The historical label trace differs from the current Core.\n")
         print("The historical label receipts, ledger and trace agree with the protected predecessor and current Core.")
     else:
         print(expected, end="")
