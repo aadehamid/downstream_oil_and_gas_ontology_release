@@ -852,3 +852,31 @@ def test_projection_accepts_a_temporary_directory_alias(full_selection, tmp_path
     assert preflight.check(tree, index, profile, candidate=True, authority="https://example.org",
                            derived_out=output) == 0
     assert (real_work / "derived" / "derived-inputs.json").is_file()
+
+
+def test_preview_notes_explain_the_party_change_and_each_rebuilt_dependency():
+    from assemble_preview import CHANGE_NOTES, inputs, preview_change_lines
+
+    notes = json.loads(CHANGE_NOTES.read_bytes())
+    version = "1.0.0-rc.6"
+    before = "1.0.0-rc.5"
+    planned = inputs()
+    cohort = {"party", "integration", "kpi", "logical-model", "market-data",
+              "technical-graph", "transport-mode", "value-stream"}
+    versions = {module: version if module in cohort else "1.0.0-rc.3" for module in planned}
+    for module in cohort:
+        requires = {dependency: versions[dependency] for dependency in planned[module][2]}
+        lines = preview_change_lines(notes, module, version, requires)
+        assert len(lines) >= 1
+        if module == "party":
+            assert "Major" in lines[0] and "DSBP-DEC-0279" in lines[0]
+            assert any("DSBP-DEC-0282" in line for line in lines)
+            assert any("filing" in line for line in lines)
+        else:
+            assert lines[0].startswith("Dependency pins")
+            assert all(f"{name} {version}" in lines[0] for name in requires if name in cohort)
+        assert preview_change_lines(notes, module, before, requires) == [
+            "Package the working module for file-only review."
+        ]
+        with pytest.raises(ValueError, match="dependency pins"):
+            preview_change_lines(notes, module, version, {**requires, "core": before})

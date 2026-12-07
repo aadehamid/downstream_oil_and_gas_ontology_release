@@ -1,0 +1,100 @@
+{
+  "integration": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "kpi": "1.0.0-rc.6",
+        "lane": "1.0.0-rc.3",
+        "market-data": "1.0.0-rc.6",
+        "value-stream": "1.0.0-rc.6"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, market-data 1.0.0-rc.6, value-stream 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "kpi": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "party": "1.0.0-rc.6"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "logical-model": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "party": "1.0.0-rc.6",
+        "system": "1.0.0-rc.3"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "market-data": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "kpi": "1.0.0-rc.6",
+        "party": "1.0.0-rc.6"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "party": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3"
+      },
+      "changes": [
+        "Major meaning change within the unissued candidate. Narrow Rack customer and Bulk customer to resale purchases using EIA reporting categories (DSBP-DEC-0279).",
+        "Patch clarification. Use qualifying resale purchases as evidence for dated account classification and record the lifting guidance in the local transaction modeling note (DSBP-DEC-0282).",
+        "Minor additive provenance. Cite the original operator filing for rack and bulk end users through Core's existing bibliography."
+      ]
+    }
+  },
+  "technical-graph": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "kpi": "1.0.0-rc.6",
+        "system": "1.0.0-rc.3"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against kpi 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "transport-mode": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "organization": "1.0.0-rc.3",
+        "party": "1.0.0-rc.6"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  },
+  "value-stream": {
+    "1.0.0-rc.6": {
+      "requires": {
+        "core": "1.0.0-rc.3",
+        "data-product": "1.0.0-rc.3",
+        "kpi": "1.0.0-rc.6",
+        "party": "1.0.0-rc.6"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    }
+  }
+}

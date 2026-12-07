@@ -25,6 +25,7 @@ PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 MODULE_DIR = PROJECT / "ontology"
 NOTICE = HERE.parent / "B75-release-rights/APQC-NOTICE.txt"
+CHANGE_NOTES = HERE / "preview-change-notes.json"
 RIGHTS = "Pre-release working copy. On release this module is licensed under CC BY 4.0."
 
 sys.path.insert(0, str(PROJECT / "validation"))
@@ -84,6 +85,15 @@ def preview_versions(version, pins):
     return selected
 
 
+def preview_change_lines(notes, module, version, requires):
+    record = notes.get(module, {}).get(version)
+    if record is None:
+        return ["Package the working module for file-only review."]
+    if record["requires"] != requires:
+        raise ValueError(f"{module} {version}: the recorded changelog dependency pins differ from the selected pins.")
+    return record["changes"]
+
+
 def assemble(out, version="1.0.0-rc.2", *, pins=None):
     versions = preview_versions(version, pins)
     out = out.resolve()
@@ -93,6 +103,7 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
         raise ValueError("Commit the ontology, assembly tools and checked-in skills before staging.")
     commit = git("rev-parse", "HEAD")
     planned = inputs()
+    notes = json.loads(CHANGE_NOTES.read_bytes())
     order = list(assembly_order(planned))
     graphs = {module: Graph().parse(source) for module, (source, _, _) in planned.items()}
     dependencies = {module: requires for module, (_, _, requires) in planned.items()}
@@ -115,14 +126,15 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
                 selected_source = temp / "core.ttl"
                 graph.serialize(selected_source, format="turtle")
             iri = URIRef(build_index.MODULE_NAMESPACE + module)
+            requires = {name: versions[name] for name in sorted(dependencies)}
             answers = {
                 "module": module, "version": version, "ontology_iri": str(iri),
                 "title": str(graph.value(iri, DCTERMS.title, any=False) or ""),
                 "description": str(graph.value(iri, DCTERMS.description, any=False) or ""),
                 "sources": [str(selected_source)], "shapes": [str(shapes)],
-                "requires": {name: versions[name] for name in sorted(dependencies)},
+                "requires": requires,
                 "rights": RIGHTS, "notice": str(stage / NOTICE.name),
-                "changes": ["Package the working module for file-only review."],
+                "changes": preview_change_lines(notes, module, version, requires),
                 "known_gaps": [{"gap": "Release acceptance", "reason": "The working preview awaits review.",
                                 "record": "ds_business_process/GOAL.md"}],
             }

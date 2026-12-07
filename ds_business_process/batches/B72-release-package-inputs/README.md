@@ -34,7 +34,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
   --from-preview "$previous" --candidate 1.0.0-rc.3 > "$pins"
 ```
 
-Build the new preview from the reviewed pins. Each package records the exact version selected for every required module.
+Build the new preview from the reviewed pins. Each package records the exact version selected for every required module. For a reviewed change, add an entry to [the preview changelog records](preview-change-notes.json) keyed by the module and candidate version. Record the complete dependency pins and describe the change, reason and classification. For a rebuild that changes only dependencies, name the pins that changed. Assembly checks the pins before adding the entry to the package changelog.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/assemble_preview.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
