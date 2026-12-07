@@ -1263,6 +1263,8 @@ DSBP-P-000865
 DSBP-P-000890
 DSBP-P-000891
 DSBP-P-000892
+DSBP-P-000893
+DSBP-P-000894
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -2101,6 +2103,7 @@ https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-service
 https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm
 https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
 https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf
+https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf
 https://www.chevron.com/worldwide/netherlands
 https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf
 https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf
@@ -2218,6 +2221,7 @@ https://www.irs.gov/newsroom/frequently-asked-questions-about-applying-for-regis
 https://www.irs.gov/pub/irs-pdf/f637.pdf
 https://www.irs.gov/publications/p510
 https://www.isda.org/book-taxonomy/mas-and-user-guides/
+https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf
 https://www.iso.org/standard/30414
 https://www.iso.org/standard/45001
 https://www.iso.org/standard/64076.html
@@ -2250,6 +2254,7 @@ https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh99
 https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualreportandacco.htm
 https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm

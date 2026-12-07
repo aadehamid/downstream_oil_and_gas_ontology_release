@@ -5,9 +5,10 @@ import csv
 from datetime import date
 from pathlib import Path
 import runpy
+from urllib.parse import urlsplit
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, SKOS, XSD
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = HERE.parent / "B113-research-partner-authority/build_candidate.py"
@@ -16,33 +17,58 @@ PROCESS = Namespace(DS + "process/")
 ADDITIONS = ("DSBP-P-000891", "DSBP-P-000892")
 PARENT = PROCESS["DSBP-P-000713"]
 CORE_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
+AUTHORITY = runpy.run_path(str(HERE.parents[1] / "process-authority/authority_graph.py"))
+SOURCE_FIELDS = ["key", "url", "title", "publisher", "version", "issued", "access_date", "tier", "kind"]
 
 
-def apply(graph, approved):
-    patch = Graph().parse(HERE / "add.ttl")
-    processes = {PROCESS[identifier] for identifier in ADDITIONS}
+def apply_process_additions(graph, approved, folder, identifiers, parent):
+    patch = Graph().parse(folder / "add.ttl")
+    processes = {PROCESS[identifier] for identifier in identifiers}
     if set(patch.subjects()) != processes or set(patch.subjects(RDF.type, SKOS.Concept)) != processes:
-        raise ValueError("Expected the two approved petrochemical processes.")
-    if set(ADDITIONS) & approved or graph.all_nodes() & processes:
-        raise ValueError("The petrochemical process identifiers are already in use.")
-    if (PARENT, SKOS.inScheme, CORE_SCHEME) not in graph:
-        raise ValueError("Petrochemicals is absent from the working Core.")
+        raise ValueError("Expected only the approved process additions.")
+    if set(identifiers) & approved or graph.all_nodes() & processes:
+        raise ValueError("The process identifiers are already in use.")
+    if (parent, SKOS.inScheme, CORE_SCHEME) not in graph:
+        raise ValueError("The approved parent is absent from the working Core.")
+    _, level = AUTHORITY["process_identity"](graph, parent, CORE_SCHEME)
+    if level != 1 or AUTHORITY["deprecated"](graph, parent):
+        raise ValueError("Expected an active Level 1 parent in Core.")
     for process in processes:
-        if set(patch.objects(process, SKOS.broader)) != {PARENT}:
-            raise ValueError("Expected Petrochemicals as the direct parent.")
-    with (HERE / "sources.csv").open(newline="", encoding="utf-8") as handle:
-        records = list(csv.DictReader(handle))
+        _, level = AUTHORITY["process_identity"](patch, process, CORE_SCHEME)
+        if level != 2 or (process, OWL.deprecated, None) in patch:
+            raise ValueError("Expected an active Level 2 process in the patch.")
+        if set(patch.objects(process, SKOS.broader)) != {parent}:
+            raise ValueError("Expected only the approved direct parent.")
+        for predicate in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote):
+            AUTHORITY["literal"](patch, process, predicate)
+        if not any(patch.objects(process, DCTERMS.source)):
+            raise ValueError("A process lacks a public source.")
+    with (folder / "sources.csv").open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != SOURCE_FIELDS:
+            raise ValueError("Unexpected process source columns.")
+        records = list(reader)
+    if any(None in row or None in row.values() for row in records):
+        raise ValueError("Malformed process source record.")
     source_urls = {row["url"] for row in records}
     if len(source_urls) != len(records):
         raise ValueError("The source records repeat a URL.")
     if {URIRef(url) for url in source_urls} != set(patch.objects(None, DCTERMS.source)):
-        raise ValueError("The production evidence and source records differ.")
+        raise ValueError("The cited evidence and source records differ.")
+    graph_nodes = graph.all_nodes()
     for row in records:
         if any(not row.get(field, "").strip() for field in ("url", "title", "publisher", "version", "access_date")):
-            raise ValueError("A production source lacks citation metadata.")
+            raise ValueError("A process source lacks citation metadata.")
+        address = row["url"]
+        uri = urlsplit(address)
+        if (address != address.strip() or uri.scheme not in {"https", "http"} or not uri.hostname
+                or (uri.hostname == "w3id.org" and uri.path.startswith(("/mpc/", "/ds-bp/")))):
+            raise ValueError("Expected a public process source URL.")
         dates = {field: date.fromisoformat(row[field]).isoformat() for field in ("access_date", "issued") if row[field]}
-        source = URIRef(row["url"])
-        if (source, None, None) in graph:
+        if any(row[field] != normalized for field, normalized in dates.items()):
+            raise ValueError("Source dates must use YYYY-MM-DD.")
+        source = URIRef(address)
+        if source in graph_nodes or address in approved:
             raise ValueError(f"A source record already exists: {source}")
         patch.add((source, RDF.type, DCTERMS.BibliographicResource))
         patch.add((source, DS.accessDate, Literal(dates["access_date"], datatype=XSD.date)))
@@ -53,7 +79,11 @@ def apply(graph, approved):
             patch.add((source, DCTERMS.issued, Literal(dates["issued"], datatype=XSD.date)))
     for triple in patch:
         graph.add(triple)
-    return approved.union(ADDITIONS, source_urls)
+    return approved.union(identifiers, source_urls)
+
+
+def apply(graph, approved):
+    return apply_process_additions(graph, approved, HERE, ADDITIONS, PARENT)
 
 
 def build():

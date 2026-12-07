@@ -1,0 +1,3 @@
+process,label,scope
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000893,Govern and Design Business Processes,"Maintain process ownership and definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to the teams that carry out changes."
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000894,Assess and Improve Business Processes,"Analyze performance, gaps and cross-process interactions. Agree improvements with process owners, coordinate their work and verify the effect against the agreed objectives. Process owners and delivery teams implement the changes."

@@ -435,5 +435,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q86-petrochemical-production"]
+  },
+  "business-process-excellence": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q87-business-process-excellence"]
   }
 }

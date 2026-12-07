@@ -1,0 +1,16 @@
+# Which active Core processes govern design and coordinate improvement within Business Process Excellence?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000893 proc:DSBP-P-000894 }
+  proc:DSBP-P-000709 a skos:Concept ; skos:inScheme mod:core .
+  ?process a skos:Concept ; skos:inScheme mod:core ; skos:broader proc:DSBP-P-000709 ;
+      dsbp:taxonomyLevel 2 ; skos:prefLabel ?label ; skos:scopeNote ?scope .
+  FILTER NOT EXISTS { proc:DSBP-P-000709 owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process

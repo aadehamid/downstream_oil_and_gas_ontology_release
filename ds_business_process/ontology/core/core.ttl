@@ -11005,18 +11005,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:scopeNote "Tracking the turnaround against its planned dates while the work runs, and revising what is reported on it, belongs to the sibling Monitor Turnaround Execution; this process compares the completed turnaround with its plan. Accounting for turnaround costs in the financial statements belongs to Finance."@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> a skos:Concept ;
-    dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000709" ;
-    skos:prefLabel "Business Process Excellence"@en ;
-    skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000714> a skos:Concept ;
     dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=R>,
         <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
@@ -11865,7 +11853,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000891" ;
     skos:prefLabel "Produce Base Petrochemicals"@en ;
-    skos:scopeNote "Includes conversion of feeds such as naphtha and separation of the resulting chemical products. Refinery stream supply, feedstock sourcing, derivative production, sales and physical dispatch belong to their own processes."@en ;
+    skos:scopeNote "Includes conversion of feeds such as naphtha and separation of the resulting base chemicals."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000892> a skos:Concept ;
@@ -11879,6 +11867,30 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:notation "DSBP-P-000892" ;
     skos:prefLabel "Produce Petrochemical Derivatives"@en ;
     skos:scopeNote "Includes conversion of intermediates such as ethylene, propylene and ethylene oxide. The production process can use purchased or internally supplied intermediates. The scope covers conversion itself."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000893> a skos:Concept ;
+    dcterms:source <https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> ;
+    skos:changeNote "B135 adds this process under DSBP-DEC-0263."@en ;
+    skos:definition "Define and maintain how business processes are owned and designed, including their boundaries, handoffs, controls and measures."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000893" ;
+    skos:prefLabel "Govern and Design Business Processes"@en ;
+    skos:scopeNote "Maintain process ownership and definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to the teams that carry out changes."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000894> a skos:Concept ;
+    dcterms:source <https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf>,
+        <https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualreportandacco.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> ;
+    skos:changeNote "B135 adds this process under DSBP-DEC-0263."@en ;
+    skos:definition "Evaluate business process results against objectives, coordinate approved improvements with process owners and verify their effects."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000894" ;
+    skos:prefLabel "Assess and Improve Business Processes"@en ;
+    skos:scopeNote "Analyze performance, gaps and cross-process interactions. Agree improvements with process owners, coordinate their work and verify the effect against the agreed objectives. Process owners and delivery teams implement the changes."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -13817,6 +13829,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Franchising"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher document as read on access date"@en ;
+    dcterms:publisher "Chevron"@en ;
+    dcterms:title "Operational Excellence Management System overview"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.chevron.com/worldwide/netherlands> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -14280,6 +14298,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:issued "2023-02-23"^^xsd:date ;
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Energy Corporation Form 10-K"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualreportandacco.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual report"@en ;
+    dcterms:issued "2026-03-12"^^xsd:date ;
+    dcterms:publisher "Shell plc"@en ;
+    dcterms:title "Annual Report and Accounts 2025"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm> a dcterms:BibliographicResource ;
@@ -14825,6 +14850,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote "The customer's side is DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> a skos:Concept ;
+    dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000709" ;
+    skos:prefLabel "Business Process Excellence"@en ;
+    skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
+    dsbp:taxonomyLevel 1 .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
     dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=P>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
@@ -15306,6 +15343,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "About Form 7218, Clean Fuel Production Credit"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Guidance for ISO 9001:2015"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "The process approach in ISO 9001:2015"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.iso.org/standard/45001> a dcterms:BibliographicResource ;
     dcterms:hasVersion "edition 1 (confirmed 2024)"@en ;

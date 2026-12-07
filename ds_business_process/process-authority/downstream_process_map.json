@@ -4433,7 +4433,23 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000709",
         "level": 1,
         "name": "Business Process Excellence",
-        "description": "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost."
+        "description": "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost.",
+        "children": [
+          {
+            "id": "DSBP-P-000893",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000893",
+            "level": 2,
+            "name": "Govern and Design Business Processes",
+            "description": "Define and maintain how business processes are owned and designed, including their boundaries, handoffs, controls and measures."
+          },
+          {
+            "id": "DSBP-P-000894",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000894",
+            "level": 2,
+            "name": "Assess and Improve Business Processes",
+            "description": "Evaluate business process results against objectives, coordinate approved improvements with process owners and verify their effects."
+          }
+        ]
       },
       {
         "id": "DSBP-P-000710",

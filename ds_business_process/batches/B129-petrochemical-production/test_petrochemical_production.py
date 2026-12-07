@@ -8,7 +8,7 @@ import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS, XSD
 
 from ds_business_process.validation.dsbp_checks import competency_questions
 
@@ -59,9 +59,10 @@ def test_competency_query_rejects_putting_derivative_production_under_base_produ
 
 
 @pytest.mark.parametrize("retired", [BASE, AREA])
-def test_production_question_excludes_deprecated_processes(retired):
+@pytest.mark.parametrize("flag", [Literal(True), Literal("1", datatype=XSD.boolean, normalize=False)])
+def test_production_question_excludes_deprecated_processes(retired, flag):
     graph = Graph().parse(RELEASE_FILES["--out"])
-    graph.add((retired, OWL.deprecated, Literal(True)))
+    graph.add((retired, OWL.deprecated, flag))
     assert replay(graph)
 
 
@@ -77,11 +78,13 @@ def test_production_question_excludes_other_children_and_requires_core_scheme():
 
 
 @pytest.mark.parametrize(("defect", "message"), [
-    ("existing subject", "Expected the two approved"),
+    ("existing subject", "Expected only the approved"),
     ("missing parent", "absent from the working Core"),
     ("missing source metadata", "lacks citation metadata"),
     ("duplicate source", "repeat a URL"),
     ("bad source date", "Invalid isoformat"),
+    ("compact date", "Source dates must use"),
+    ("short source row", "Malformed process source record"),
 ])
 def test_builder_refuses_invalid_input_before_changing_core(tmp_path, monkeypatch, defect, message):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
@@ -90,7 +93,10 @@ def test_builder_refuses_invalid_input_before_changing_core(tmp_path, monkeypatc
     patch = Graph().parse(HERE / "add.ttl")
     graph = Graph()
     if defect != "missing parent":
+        graph.add((AREA, RDF.type, SKOS.Concept))
         graph.add((AREA, SKOS.inScheme, CORE_SCHEME))
+        graph.add((AREA, SKOS.notation, Literal("DSBP-P-000713")))
+        graph.add((AREA, DS.taxonomyLevel, Literal(1)))
     if defect == "existing subject":
         patch.add((AREA, SKOS.prefLabel, Literal("Unexpected change", lang="en")))
     patch.serialize(tmp_path / "add.ttl")
@@ -102,10 +108,14 @@ def test_builder_refuses_invalid_input_before_changing_core(tmp_path, monkeypatc
         records.append(records[0])
     elif defect == "bad source date":
         records[-1]["access_date"] = "not-a-date"
+    elif defect == "compact date":
+        records[-1]["access_date"] = "20261206"
     with (tmp_path / "sources.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(records[0]))
         writer.writeheader()
         writer.writerows(records)
+        if defect == "short source row":
+            stream.write("synthetic,only-two-columns\n")
     prior = set(graph)
     approvals = {"existing"}
     with pytest.raises(ValueError, match=message):
@@ -127,6 +137,7 @@ def test_used_process_identifier_is_refused_before_the_patch_changes_core():
 def test_core_and_migration_outputs_reproduce(tmp_path):
     outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
     cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *cli], check=True)
+    builder = HERE.parent / "B135-business-process-excellence/build_candidate.py"
+    subprocess.run([sys.executable, str(builder), *cli], check=True)
     for flag, path in outputs.items():
         assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
