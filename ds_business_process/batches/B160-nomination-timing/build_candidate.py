@@ -47,15 +47,16 @@ def apply(graph, approved):
         raise ValueError("The prior allocation boundary has changed.")
     planning = (
         before + " Pipeline capacity is a constraint on the plan. The carrier allocates or apportions that capacity "
-        "under its governing rules (DSBP-P-000692)." + marker + after
+        "under its governing rules when nominations exceed available capacity (DSBP-P-000692)." + marker + after
     )
     shipper, marker, limits = str(scopes[SHIPPER]).partition("\nIn scope:")
     if not marker:
         raise ValueError("The prior shipper boundary has changed.")
     shipper += (
-        " Cadence follows the applicable carrier and service. One refined-products pipeline tariff requires initial "
-        "nominations by the first Tuesday of the month before shipment and sets closing dates for each cycle. "
-        "One crude pipeline's service standards set monthly nomination dates and provide for revisions during the month."
+        " Cadence follows the applicable carrier and service. One refined-products pipeline tariff requires nominations "
+        "by the first Tuesday of the month before shipment. It also requires batches of fungible gasoline and distillate "
+        "to be nominated and confirmed by closing dates published by the carrier. One petroleum pipeline's service "
+        "standards refer to published nomination dates and provide for revisions during the month."
     ) + marker + limits
     carrier = str(scopes[CARRIER]) + (
         " The carrier may revise the schedule during the period. A changed nomination affects the movement schedule when "

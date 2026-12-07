@@ -32,7 +32,7 @@ def test_scope_and_cadence_keep_the_carrier_and_shipper_boundaries(predecessor):
     assert not list(graph.objects(shipper, ds.cadence))
     assert (shipper, ds.operatingMode, BUILDER["PERIODIC"]) in graph
     assert "The carrier allocates or apportions that capacity" in str(graph.value(planning, SKOS.scopeNote))
-    assert "sets closing dates for each cycle" in str(graph.value(shipper, SKOS.scopeNote))
+    assert "closing dates published by the carrier" in str(graph.value(shipper, SKOS.scopeNote))
     carrier_scope = str(graph.value(carrier, SKOS.scopeNote))
     assert "separately from the movement schedule" in carrier_scope
     assert "when the carrier reflects it in an update" in carrier_scope
@@ -46,6 +46,16 @@ def test_scope_and_cadence_keep_the_carrier_and_shipper_boundaries(predecessor):
     for source in new_sources:
         require_public_bibliography(graph, source)
     assert not evidence(prior, graph, [])
+    assert set(prior - graph) == {
+        (shipper, ds.cadence, BUILDER["MONTHLY"]),
+        *((process, SKOS.scopeNote, prior.value(process, SKOS.scopeNote)) for process in (planning, shipper, carrier)),
+    }
+    for subject, predicate, _ in graph - prior:
+        assert subject in new_sources or (
+            subject in {planning, shipper, carrier} and predicate in {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source}
+        )
+    fact_map = (PROJECT / "migration/core-fact-map.csv").read_text(encoding="utf-8")
+    assert "DSBP-P-000105" not in fact_map and "cadence/monthly" not in fact_map
 
 
 def test_builder_refuses_changed_predecessor_cadence_without_writing(predecessor):
