@@ -398,14 +398,19 @@ def package_alias(row):
 
 
 def audit(rows, expected, repo, release=None, release_targets=None, *, source_tree=None,
-          predecessor_modes=None, skill_modes=None):
+          predecessor_modes=None, skill_modes=None, text_scan=None):
     counts = Counter(row["path"] for row in rows)
     missing = sorted(expected - counts.keys())
     findings = [f"Unknown predecessor path: {path}" for path in sorted(counts.keys() - expected)]
     findings += [f"Duplicate disposition: {path}" for path, count in sorted(counts.items()) if count > 1]
     resolved = []
+    scanned = {}
     for row in rows:
         old, target, disposition = (row[name] for name in ("path", "target_path", "disposition"))
+        migrated = disposition in ("migrate-as-is", "migrate-generalized")
+        scan = text_scan is not None and migrated
+        actual = None
+        scan_columns = dict.fromkeys(COLUMNS[-4:], "") if text_scan is not None else {}
         if not row["reason"].strip() or not row["basis"].strip():
             findings.append(f"Missing reason or basis: {old}")
         if old in VIEWER_MIGRATIONS and (disposition, row["kind"], target) != (
@@ -468,21 +473,37 @@ def audit(rows, expected, repo, release=None, release_targets=None, *, source_tr
                 mode, kind, blob = source_tree.get(target, (None, None, None))
                 if safe_relative(target) is None or mode not in REGULAR_MODES or kind != b"blob":
                     findings.append(f"Target is not a regular file at the source commit: {old} -> {target}")
-                elif disposition == "migrate-as-is" and old in expected:
+                elif scan or (disposition == "migrate-as-is" and old in expected):
                     actual = baseline_git(repo, "cat-file", "blob", blob.decode("ascii"))
-                    findings.extend(as_is_findings(repo, old, actual, mode, predecessor_modes))
+                    if disposition == "migrate-as-is" and old in expected:
+                        findings.extend(as_is_findings(repo, old, actual, mode, predecessor_modes))
             else:
                 artifact = regular_target(root, target) if root else None
                 if artifact is None:
                     findings.append(f"Missing or unsafe target: {old} -> {row['target_path']}")
-                elif disposition == "migrate-as-is" and old in expected:
-                    recorded = (skill_modes or {}).get(target) if alias else None
-                    mode = (recorded.encode("ascii") if recorded else
-                            b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644")
-                    findings.extend(as_is_findings(repo, old, artifact.read_bytes(), mode, predecessor_modes))
+                elif scan or (disposition == "migrate-as-is" and old in expected):
+                    actual = artifact.read_bytes()
+                    if disposition == "migrate-as-is" and old in expected:
+                        recorded = (skill_modes or {}).get(target) if alias else None
+                        mode = (recorded.encode("ascii") if recorded else
+                                b"100755" if artifact.stat().st_mode & stat.S_IXUSR else b"100644")
+                        findings.extend(as_is_findings(repo, old, actual, mode, predecessor_modes))
+            if scan and actual is not None:
+                key = (bool(alias), target)
+                if key not in scanned:
+                    origin = "bundle" if alias else "source"
+                    try:
+                        scanned[key] = text_scan(target, actual)
+                    except ValueError as error:
+                        scanned[key] = scan_columns
+                        findings.append(f"V5 migrated text ({origin}): {target}: {error}")
+                    issues = ", ".join(f"{name}={value}" for name, value in scanned[key].items() if value)
+                    if issues:
+                        findings.append(f"V5 migrated text ({origin}): {target}: {issues}")
+                scan_columns = scanned[key]
         elif disposition != "superseded":
             findings.append(f"Unknown disposition: {old} -> {disposition}")
-        resolved.append(dict(row, target_path=target))
+        resolved.append(dict(row, target_path=target, **scan_columns))
     return resolved, missing, findings
 
 
@@ -569,10 +590,19 @@ def protect_map_output(output, repo, release, index, tracked, rows, *, review, g
         raise ValueError("The output would replace a tracked source file.")
 
 
+def migrated_text_scan():
+    path = HERE.parents[1] / "validation/migrated_text.py"
+    spec = importlib.util.spec_from_file_location("dsbp_migrated_text", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.MigratedTextScan()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", action="store_true", help="print an audit without writing a file map")
     parser.add_argument("--preview", action="store_true", help="allow a marked preview index during an inventory")
+    parser.add_argument("--scan-text", action="store_true", help="scan available migrated text during an inventory")
     parser.add_argument("--release-tree", type=Path)
     parser.add_argument("--package-index", type=Path)
     parser.add_argument("--out", type=Path, default=PROJECT / "migration/files.csv")
@@ -625,10 +655,13 @@ def main():
                 aliases.update(verified_projection_targets(release, index_bytes, preview=marked_preview))
         resolved, missing, findings = audit(
             rows, expected, repo, release, aliases, source_tree=None if args.inventory else source_tree, predecessor_modes=predecessor_modes,
-            skill_modes=skill_modes)
+            skill_modes=skill_modes, text_scan=migrated_text_scan() if args.scan_text or not args.inventory else None)
     except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")
+    if args.scan_text or not args.inventory:
+        scanned_rows = sum(row["company_terms"] != "" for row in resolved)
+        print(f"V5 migrated text scanned for {scanned_rows} predecessor rows.")
     for path in missing:
         print(f"Missing predecessor path: {path}")
     for finding in findings:

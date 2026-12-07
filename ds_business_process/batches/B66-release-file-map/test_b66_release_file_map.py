@@ -58,6 +58,76 @@ def test_package_alias_resolves_only_to_the_verified_target(tmp_path, predecesso
     assert builder.audit(rows, {old}, tmp_path, tmp_path)[2]
 
 
+def test_text_scan_uses_verified_package_bytes_and_sanitizes_findings(tmp_path):
+    predecessor = "business_architecture/ontology/releases/core/2.4.0/counts.json"
+    alias, relative = "releases/core/counts.json", "releases/core/1.0.0/counts.json"
+    repo, release = tmp_path / "repo", tmp_path / "bundle"
+    for root in (repo, release):
+        (root / relative).parent.mkdir(parents=True)
+    (repo / relative).write_text("{}")
+    value = "synthetic-sensitive-value-123"
+    (release / relative).write_text(json.dumps({"description": "XPIMS", "password": value}))
+    resolved, missing, findings = builder.audit(
+        [row(predecessor, alias)], {predecessor}, repo, release, {alias: relative},
+        text_scan=builder.migrated_text_scan(),
+    )
+    assert not missing
+    assert resolved[0]["company_terms"] == resolved[0]["credential_like"] == 1
+    [finding] = findings
+    assert f"(bundle): {relative}" in finding
+    assert value not in finding
+
+
+def test_text_scan_uses_source_blob_and_ignores_exclusions(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    target, old, excluded = "runbook.md", "old.md", "private.md"
+    (tmp_path / target).write_text("Use the neutral store.")
+    subprocess.run(["git", "-C", str(tmp_path), "add", target], check=True)
+    treeish = builder.baseline_git(tmp_path, "write-tree").decode().strip()
+    tree = builder.tree_entries(tmp_path, treeish)
+    (tmp_path / target).write_text("Use MPC or XPIMS.")
+    scan = builder.migrated_text_scan()
+    rows = [row(old, target), row(excluded, "", "exclude", "excluded")]
+    resolved, missing, findings = builder.audit(
+        rows, {old, excluded}, tmp_path, source_tree=tree, text_scan=scan,
+    )
+    assert not missing and not findings
+    assert resolved[0]["company_terms"] == 0
+    assert resolved[1]["company_terms"] == ""
+    resolved, _, findings = builder.audit(rows, {old, excluded}, tmp_path, text_scan=scan)
+    assert resolved[0]["company_terms"] == 2
+    assert findings == [f"V5 migrated text (source): {target}: company_terms=2"]
+
+
+def test_text_scan_applies_rdf_citation_and_example_rules():
+    scan = builder.migrated_text_scan()
+    graph = b"""
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix dct: <http://purl.org/dc/terms/> .
+        <urn:process> dct:source <https://marathonpetroleum.com/report> ;
+            skos:example "Marathon" .
+        <https://marathonpetroleum.com/report> dct:title "Marathon report" .
+    """
+    assert scan("concepts.ttl", graph)["company_terms"] == 0
+    assert scan("concepts.ttl", graph.replace(b'"Marathon" .', b'"XPIMS" .'))["company_terms"] == 1
+    with pytest.raises(ValueError, match="could not parse local RDF"):
+        scan("concepts.jsonld", b'{"@context":"https://example.org/external"}')
+
+
+def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
+    scan = builder.migrated_text_scan()
+    assert scan("operator.md", b"https://w3id.org/mpc/ontology/ and KPI_STORE_NEO4J_USER") == {
+        "company_terms": 1, "env_names": 1, "old_ns_iris": 1, "credential_like": 0,
+    }
+    assert scan("settings", b"NEO4J_PASSWORD=change-me\n")["credential_like"] == 0
+    assert scan("settings", b"NEO4J_PASSWORD=alphabeticsecret\n")["credential_like"] == 1
+    assert scan("image.png", b"\x89PNG\r\n\x1a\n")["company_terms"] == ""
+    with pytest.raises(ValueError, match="recognized binary signature"):
+        scan("image.png", b"hidden text")
+    with pytest.raises(ValueError, match="UTF-8 text"):
+        scan("unknown", b"\xff")
+
+
 @pytest.mark.parametrize("predecessor", (
     "catalog.ttl", "core/2.4.0/core.ttl", "core/2.4.0/counts.json", "market-data/1.1.0/new-artifact.csv",
 ))
@@ -238,7 +308,7 @@ def test_final_audit_checks_committed_targets_for_migrations_and_supersessions(t
 
 
 @pytest.mark.parametrize("state", (
-    "inventory", "unapproved", "untracked", "stale", "partial", "wrong-order", "crlf", "approved",
+    "inventory", "unapproved", "untracked", "stale", "partial", "wrong-order", "crlf", "approved", "v5-fail",
 ))
 def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
         tmp_path, monkeypatch, capsys, state):
@@ -261,7 +331,7 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     shard = migration / "test-files.csv"
     builder.write_map(shard, rows)
     tracked = {target, shard.relative_to(tmp_path).as_posix()}
-    if state in {"stale", "partial", "wrong-order", "crlf", "approved"}:
+    if state in {"stale", "partial", "wrong-order", "crlf", "approved", "v5-fail"}:
         tracked.add(builder.APPROVED_EXCLUSIONS)
     expected = (
         b"path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like\n"
@@ -286,6 +356,8 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
             return f"{tmp_path / '.git'}\n{tmp_path / '.git'}\n".encode()
         if args == ("rev-parse", "--verify", "--end-of-options", "source-commit^{commit}"):
             return b"source-commit"
+        if args == ("cat-file", "blob", "id"):
+            return b"XPIMS" if state == "v5-fail" else b"current"
         pytest.fail(f"Unexpected Git call: {args}")
 
     reads = []
@@ -312,7 +384,11 @@ def test_file_map_requires_the_exact_approved_exclusions_only_at_final_cut(
     if state == "inventory":
         args.extend(["--inventory", "--exclusions-out", str(review)])
     monkeypatch.setattr(sys, "argv", args)
-    if state not in {"inventory", "approved"}:
+    if state == "v5-fail":
+        assert builder.main() == 1
+        assert "V5 migrated text (source): current.txt: company_terms=1" in capsys.readouterr().out
+        assert not final.exists()
+    elif state not in {"inventory", "approved"}:
         with pytest.raises(SystemExit) as exc:
             builder.main()
         assert exc.value.code == 1

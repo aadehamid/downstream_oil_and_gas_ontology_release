@@ -65,7 +65,7 @@ Renamed to the new IDs and otherwise unchanged (the tests' identity candidate), 
 
 ## Limits
 
-- V5 reads the RDF only. The check of every migrated text file (done line 5 of `../GOAL.md`) is still to be built.
+- V5 in this runner reads RDF. The [file migration audit](../batches/B66-release-file-map/README.md#predecessor-file-migration) scans the resolved migrated text successors for done line 5 of `../GOAL.md`.
 - V5 finds only the terms in the register. A company reference written another way passes.
 - V7 compares direct statements between processes, in the core namespace and `skos:related`.
 - V3 compares a blank node through the named subject that points at it. Blank nodes that no named subject reaches are compared as a group, by content and count, a detached loop of them included; one whose every statement is on an ignored property is left out. A blank node that two statements share is compared as two copies of its content, so sharing one blank node and using two equal ones look the same.
