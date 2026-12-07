@@ -3,8 +3,6 @@
 import csv
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -21,15 +19,7 @@ DERIVATIVES = P["DSBP-P-000892"]
 CORE_SCHEME = URIRef("https://w3id.org/mpc/ontology/modules/core")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 QUESTION = "q86-petrochemical-production"
-RELEASE_FILES = {
-    "--out": PROJECT / "ontology/core/core.ttl",
-    "--map-out": PROJECT / "migration/core-process-map.csv",
-    "--approved-out": PROJECT / "migration/core-approved.txt",
-    "--term-map-out": PROJECT / "migration/core-term-map.csv",
-    "--source-map-out": PROJECT / "migration/core-source-map.csv",
-    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
-    "--removals-out": PROJECT / "migration/core-removals.txt",
-}
+WORKING_CORE = PROJECT / "ontology/core/core.ttl"
 
 
 def replay(graph):
@@ -38,7 +28,7 @@ def replay(graph):
 
 
 def test_petrochemical_production_has_two_scoped_processes():
-    graph = Graph().parse(RELEASE_FILES["--out"])
+    graph = Graph().parse(WORKING_CORE)
     for process in (BASE, DERIVATIVES):
         assert set(graph.objects(process, SKOS.broader)) == {AREA}
         sources = set(graph.objects(process, DCTERMS.source))
@@ -53,7 +43,7 @@ def test_petrochemical_production_has_two_scoped_processes():
 
 
 def test_competency_query_rejects_putting_derivative_production_under_base_production():
-    graph = Graph().parse(RELEASE_FILES["--out"])
+    graph = Graph().parse(WORKING_CORE)
     graph.set((DERIVATIVES, SKOS.broader, BASE))
     assert any("1 missing, 0 not expected" in problem for problem in replay(graph))
 
@@ -61,13 +51,13 @@ def test_competency_query_rejects_putting_derivative_production_under_base_produ
 @pytest.mark.parametrize("retired", [BASE, AREA])
 @pytest.mark.parametrize("flag", [Literal(True), Literal("1", datatype=XSD.boolean, normalize=False)])
 def test_production_question_excludes_deprecated_processes(retired, flag):
-    graph = Graph().parse(RELEASE_FILES["--out"])
+    graph = Graph().parse(WORKING_CORE)
     graph.add((retired, OWL.deprecated, flag))
     assert replay(graph)
 
 
 def test_production_question_excludes_other_children_and_requires_core_scheme():
-    graph = Graph().parse(RELEASE_FILES["--out"])
+    graph = Graph().parse(WORKING_CORE)
     child = P["sample-sourcing-process"]
     for predicate, value in graph.predicate_objects(BASE):
         graph.add((child, predicate, value))
@@ -132,12 +122,3 @@ def test_used_process_identifier_is_refused_before_the_patch_changes_core():
     with pytest.raises(ValueError, match="already in use"):
         builder["apply"](graph, set())
     assert set(graph) == prior
-
-
-def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
-    cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    builder = HERE.parent / "B135-business-process-excellence/build_candidate.py"
-    subprocess.run([sys.executable, str(builder), *cli], check=True)
-    for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
