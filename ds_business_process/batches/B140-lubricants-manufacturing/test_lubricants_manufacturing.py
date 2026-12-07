@@ -67,6 +67,15 @@ def test_replay_rejects_mandatory_internal_supply_and_packaging(working_core):
     assert any("1 missing" in problem for problem in replay(working_core))
 
 
+def test_replay_rejects_counting_product_release_as_bulk_dispatch(working_core):
+    scope = working_core.value(FINISHED, SKOS.scopeNote, any=False)
+    dispatch = "Dispatch Products from Production Sites records physical departure or crossing the outbound shipping interface."
+    assert dispatch in str(scope)
+    replacement = "Finished lubricant manufacturing records dispatch as soon as the product is released."
+    working_core.set((FINISHED, SKOS.scopeNote, Literal(str(scope).replace(dispatch, replacement), lang="en")))
+    assert any("1 missing" in problem for problem in replay(working_core))
+
+
 def test_replay_excludes_a_retired_manufacturing_process(working_core):
     deprecated = Literal("1", datatype=XSD.boolean, normalize=False)
     working_core.add((FINISHED, OWL.deprecated, deprecated))

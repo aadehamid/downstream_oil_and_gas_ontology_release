@@ -11905,7 +11905,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000895" ;
     skos:prefLabel "Manufacture Base Oils"@en ;
-    skos:scopeNote "Covers conversion to the specified base oil grade and applicable quality checks and disposition before transfer. Use existing Refining processes for shared refinery operations and fuel production. Use Manufacture Finished Lubricants when the base oil becomes a finished lubricant."@en ;
+    skos:scopeNote "Covers conversion to the specified base oil grade and applicable quality checks and release before transfer. Use existing Refining processes for shared refinery operations and fuel production. Use Manufacture Finished Lubricants when the base oil becomes a finished lubricant."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000896> a skos:Concept ;
@@ -11919,7 +11919,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000896" ;
     skos:prefLabel "Manufacture Finished Lubricants"@en ;
-    skos:scopeNote "Use purchased or internally produced base oils. Include the applicable production checks and release decision. Fill and package where the product ships in containers, or prepare it for bulk transfer. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
+    skos:scopeNote "Use purchased or internally produced base oils. Include the applicable production checks and product release. Fill and package where the product ships in containers. Hand off bulk product for the applicable loading and dispatch steps. Dispatch Products from Production Sites records physical departure or crossing the outbound shipping interface. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -14202,7 +14202,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
 <https://www.exxonmobil.com/en-us/basestocks/pds/gl-xx-americas-core> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Americas CORE product data sheet dated August 2020"@en ;
+    dcterms:hasVersion "Publisher product data sheet as read on the access date"@en ;
     dcterms:publisher "ExxonMobil"@en ;
     dcterms:title "Americas CORE base stocks"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
