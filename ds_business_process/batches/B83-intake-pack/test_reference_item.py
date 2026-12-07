@@ -85,3 +85,38 @@ def test_system_stages_its_names_kind_definition_and_evidence(overlay):
 def test_system_namespace_must_be_an_independent_absolute_http_namespace(namespace):
     with pytest.raises(ValueError, match="deployment namespace"):
         reference_item.deployment_namespace(namespace)
+
+
+def test_recover_replica_facts_refuses_unrelated_edits(overlay):
+    from ds_business_process.intake import compare_reference_items
+
+    request = replica(LOCAL.source)
+    staged = reference_item.proposal(Graph(), overlay, str(LOCAL), request)
+    rebuilt = Graph().parse(data=(overlay + staged).serialize(format="turtle"), format="turtle")
+    assert compare_reference_items.recover(Graph(), overlay, rebuilt, str(LOCAL)) == {
+        "id": str(LOCAL["table/risk.replicas.copied"]), **request,
+    }
+    rebuilt.add((LOCAL.ledger, SKOS.altLabel, Literal("Unreviewed change", lang="en")))
+    with pytest.raises(ValueError, match="outside the recovered deployment addition"):
+        compare_reference_items.recover(Graph(), overlay, rebuilt, str(LOCAL))
+
+
+def test_recover_system_keeps_naming_evidence_distinct(overlay):
+    from ds_business_process.intake import compare_reference_items
+
+    reference = Graph()
+    kind = DS["system-kind/application"]
+    reference.add((kind, SKOS.inScheme, DS.SystemKind))
+    overlay.add((LOCAL.description, RDF.type, DCTERMS.BibliographicResource))
+    request = {"form": "reference-item", "answers": {
+        "R1": "Example scheduler", "R2": "system", "R3": "Coordinates a sample schedule.",
+        "R4": [], "R5": str(kind), "R6": str(LOCAL.registry), "R7": [str(LOCAL.description)],
+    }}
+    staged = reference_item.proposal(reference, overlay, str(LOCAL), request)
+    after = overlay + staged
+    assert compare_reference_items.recover(reference, overlay, after, str(LOCAL)) == {
+        "id": str(LOCAL["system/example-scheduler"]), **request,
+    }
+    after.remove((LOCAL.source, DCTERMS.title, None))
+    with pytest.raises(ValueError, match="outside the recovered deployment addition"):
+        compare_reference_items.recover(reference, overlay, after, str(LOCAL))

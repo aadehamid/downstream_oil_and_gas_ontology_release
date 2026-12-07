@@ -264,6 +264,13 @@ replica relationships record the declared source system and table. Observed
 lineage requires separate records of the versions or activity. Review the
 new file before using it to rebuild and verify the intake pack. [DCAT 3 qualified relationships](https://www.w3.org/TR/vocab-dcat-3/#qualified-forms)
 
+To recover the facts for review, run `python -m ds_business_process.intake compare-reference-items`
+with the old and staged deployment files as the two positional arguments.
+Pass the same `--source`, `--index`, `--item-namespace` and, for a preview,
+`--preview`. The JSON output records the two file hashes and the recovered
+facts. The comparison refuses any graph change outside the one addition.
+Keep the signed form with the review record.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

@@ -5,7 +5,8 @@ from importlib import import_module
 import sys
 
 COMMANDS = {"build": "render_pack", "check": "check_answers", "compare-term-changes": "compare_terms",
-            "compare-domain-settings": "domain_activation", "folders": "folders"}
+            "compare-domain-settings": "domain_activation", "compare-reference-items": "compare_reference_items",
+            "folders": "folders"}
 
 
 def main(argv=None):
