@@ -36,14 +36,21 @@ from rdflib.compare import to_canonical_graph
 
 root = Path(sys.argv[1])
 sys.path.insert(0, str(root / sys.argv[2]))
-from build import check_prefixes, element_types, load_config
+from build import check_prefixes, element_types, load_config, multivalued
 
 settings = load_config(root / "projection-config.json")
 check_prefixes(settings.prefixes, "_")
 data = Graph().parse(root / "data.nt", format="nt")
 shapes = to_canonical_graph(Graph().parse(root / "shapes.nt", format="nt"))
 nodes, relations, omissions = element_types(settings, shapes, data, "_")
-print(json.dumps([nodes, {key: sorted(pairs) for key, pairs in relations.items()}, omissions, settings.prefixes]))
+loader_shapes = Graph().parse(root / "loader-shapes.nt", format="nt")
+arrays = set(multivalued(data, loader_shapes))
+for props in nodes.values():
+    for key, (base, _, required) in props.items():
+        prefix, _, local = key.partition("_")
+        props[key] = [base, settings.prefixes[prefix] + local in arrays, required]
+print(json.dumps([nodes, {key: sorted(pairs) for key, pairs in relations.items()}, omissions, settings.prefixes],
+                 ensure_ascii=False))
 """
 
 
@@ -136,7 +143,7 @@ def export(bundle, index_path, *, preview=False):
     return design(bundle, selection, preview=preview)
 
 
-def map_elements(bundle, receipt, profile, data, shapes):
+def map_elements(bundle, receipt, profile, data, shapes, *, loader_shapes=None):
     scripts = {row["path"]: row["sha256"] for row in json.loads(receipt)["files"]}
     if missing := MAPPER_FILES - scripts.keys():
         raise ValueError(f"The staged skill recipe is missing Neo4j mapper files: {', '.join(sorted(missing))}")
@@ -152,6 +159,8 @@ def map_elements(bundle, receipt, profile, data, shapes):
             indexed.checked_copy(bundle, path, scripts[path], root / path)
         data.serialize(destination=root / "data.nt", format="nt", encoding="utf-8")
         shapes.serialize(destination=root / "shapes.nt", format="nt", encoding="utf-8")
+        loader_shapes = shapes if loader_shapes is None else loader_shapes
+        loader_shapes.serialize(destination=root / "loader-shapes.nt", format="nt", encoding="utf-8")
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-X", "utf8", "-c", MAPPER, str(root), TOOL],
             cwd=root, capture_output=True, encoding="utf-8",
@@ -233,9 +242,17 @@ def active_mapping_shapes(shapes):
             for cls in classes:
                 positives.add((wrapper, SH.targetClass, cls))
         for node in properties & active:
-            path = shapes.value(node, SH.path)
-            count = shapes.value(node, SH.maxCount)
-            if isinstance(count, Literal) and type(count.toPython()) is int and count.toPython() == 0:
+            paths = set(shapes.objects(node, SH.path))
+            if len(paths) != 1:
+                omissions.add(f"{shape_name(node)}: expected one sh:path for graph specification mapping")
+                continue
+            path, = paths
+            bounds = {
+                predicate: [value.toPython() for value in shapes.objects(node, predicate)
+                            if isinstance(value, Literal) and type(value.toPython()) is int]
+                for predicate in (SH.minCount, SH.maxCount)
+            }
+            if 0 in bounds[SH.maxCount]:
                 if isinstance(path, URIRef):
                     universal = (root, SH.targetSubjectsOf, path) in shapes
                     prohibited[path].update(classes)
@@ -244,14 +261,27 @@ def active_mapping_shapes(shapes):
                     if classes or universal:
                         omissions.add(f"{shape_name(root)}: sh:maxCount 0 prohibits {path} for its matching targets")
                 continue
-            if classes:
-                positives.add((wrapper, SH.property, node))
-                for predicate, value in shapes.predicate_objects(node):
+            if not classes:
+                continue
+            types = {predicate: set(shapes.objects(node, predicate)) for predicate in (SH["class"], SH.datatype)}
+            if any(len(values) > 1 for values in types.values()):
+                omissions.add(f"{shape_name(node)}: multiple sh:class or sh:datatype constraints on {shape_name(path)} "
+                              "require packaged SHACL validation")
+                continue
+            positives.add((wrapper, SH.property, node))
+            positives.add((node, SH.path, path))
+            for predicate, values in types.items():
+                for value in values:
                     positives.add((node, predicate, value))
-                mapped_properties.add(node)
+            for predicate, select in ((SH.minCount, max), (SH.maxCount, min)):
+                if bounds[predicate]:
+                    positives.add((node, predicate, Literal(select(bounds[predicate]))))
+            mapped_properties.add(node)
 
     for node in referenced_shapes(shapes, list(roots), active):
-        structural = {SH.path, SH.property}
+        structural = {SH.path}
+        if (node, SH.path, None) not in shapes or not (set(shapes.objects(node, SH.property)) & active):
+            structural.add(SH.property)
         translated = {SH.targetClass} if node in roots else set()
         if node in mapped_properties:
             translated |= {SH["class"], SH.datatype, SH.minCount, SH.maxCount}
@@ -293,13 +323,25 @@ def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
                         candidates.add(candidate)
         return candidates
 
-    for label, properties in nodes.items():
-        for key in tuple(properties):
+    narrowed_nodes = {label: {} for label in nodes}
+    conflicts = set()
+    for label, properties in sorted(nodes.items()):
+        for key, typed in sorted(properties.items()):
             path = expanded(key, prefixes)
-            if (not source_allowed(label, path) or not endpoints[SH.targetSubjectsOf][path] <= classes(label)
-                    or endpoints[SH.targetObjectsOf][path]):
-                del properties[key]
+            allowed = (set() if endpoints[SH.targetObjectsOf][path] else {
+                candidate for candidate in endpoint_labels(label, endpoints[SH.targetSubjectsOf][path])
+                if source_allowed(candidate, path)
+            })
+            if not allowed:
                 extra.add(f"{label}.{key}: omitted from the single-label design. See packaged SHACL.")
+            for candidate in allowed:
+                properties_for_label = narrowed_nodes.setdefault(candidate, {})
+                if key in properties_for_label and properties_for_label[key] != typed:
+                    conflicts.add((candidate, key))
+                properties_for_label.setdefault(key, typed)
+    for label, key in conflicts:
+        del narrowed_nodes[label][key]
+        extra.add(f"{label}.{key}: conflicting property mappings require packaged SHACL validation.")
     allowed_relationships = defaultdict(set)
     for key, pairs in relations.items():
         path = expanded(key, prefixes)
@@ -313,7 +355,7 @@ def checked_elements(data, shapes, nodes, relations, omissions, prefixes):
                 extra.add(f"{source}.{key} to {target}: omitted from the single-label design. See packaged SHACL.")
     allowed_relationships = {key: sorted(pairs) for key, pairs in allowed_relationships.items()}
     cleaned = [re.sub(r"\(cb[0-9a-f]+\)", "(anonymous shape)", item) for item in omissions]
-    return nodes, allowed_relationships, [*cleaned, *sorted(extra)]
+    return narrowed_nodes, allowed_relationships, [*cleaned, *sorted(extra)]
 
 
 def design(bundle, selection, *, preview=False, require_committed_exporter=False):
@@ -336,8 +378,10 @@ def design(bundle, selection, *, preview=False, require_committed_exporter=False
             raise ValueError("The Neo4j exporter or its projection helpers differ from the package source commit.")
 
     data = verified_graph(bundle, index)
-    shape_scope = active_mapping_shapes(verified_graph(bundle, index, shapes=True))
-    nodes, relations, omissions, prefixes = map_elements(bundle, receipt, profile, data, shape_scope[0])
+    shapes = verified_graph(bundle, index, shapes=True)
+    shape_scope = active_mapping_shapes(shapes)
+    nodes, relations, omissions, prefixes = map_elements(bundle, receipt, profile, data, shape_scope[0],
+                                                        loader_shapes=shapes)
     nodes, relations, omissions = checked_elements(data, shape_scope, nodes, relations, omissions, prefixes)
     provenance = {
         "sourceCommit": index["commit"], "sourceIndexSha256": sha256(selection).hexdigest(),

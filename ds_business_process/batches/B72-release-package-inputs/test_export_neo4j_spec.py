@@ -138,10 +138,12 @@ def test_mapping_keeps_alternatives_and_applies_same_focus_restrictions(mapper_i
 def test_relationship_uses_required_subclass_from_conjunctive_endpoint(mapper_inputs):
     shapes = Graph().parse(data="""
         @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
         @prefix ex: <urn:example:> .
         ex:Shape sh:targetClass ex:Source ;
-            sh:property [ sh:path ex:link ; sh:class ex:Target ] .
-        ex:SourceRestriction sh:targetSubjectsOf ex:link ;
+            sh:property [ sh:path ex:link ; sh:class ex:Target ],
+                        [ sh:path ex:label ; sh:datatype xsd:string ] .
+        ex:SourceRestriction sh:targetSubjectsOf ex:link, ex:label ;
             sh:node [ sh:class ex:SpecificSource ] .
         ex:TargetRestriction sh:targetObjectsOf ex:link ;
             sh:and ( [ sh:class ex:Target ] [ sh:class ex:SpecificTarget ] ) .
@@ -154,8 +156,41 @@ def test_relationship_uses_required_subclass_from_conjunctive_endpoint(mapper_in
     """, format="turtle")
     scope = exporter.active_mapping_shapes(shapes)
     nodes, relationships, omissions, prefixes = exporter.map_elements(*mapper_inputs, data, scope[0])
-    _, relationships, _ = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+    nodes, relationships, _ = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+    assert not nodes["ex_Source"]
+    assert set(nodes["ex_SpecificSource"]) == {"ex_label"}
     assert relationships == {"ex_link": [("ex_SpecificSource", "ex_SpecificTarget")]}
+
+
+def test_mapper_keeps_loader_cardinality_and_property_value_focus(mapper_inputs):
+    data = Graph().parse(data='<urn:example:instance> <urn:example:label> "One" .', format="turtle")
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:RecordShape sh:targetClass ex:Record ;
+            sh:property [ sh:path ex:label ; sh:datatype xsd:string ],
+                        [ sh:path ex:illegal ; sh:datatype xsd:string ],
+                        [ sh:path ex:overlap ; sh:class ex:First, ex:Second ] .
+        ex:ByIdentity sh:targetNode ex:instance ;
+            sh:node [ sh:property [ sh:path ex:label ; sh:maxCount 1 ] ] .
+        ex:DirectProperty sh:targetClass ex:Record ; sh:path ex:link ; sh:class ex:Target ;
+            sh:property ex:Nested, ex:Deactivated .
+        ex:TargetShape sh:targetClass ex:Target ; sh:property ex:Nested .
+        ex:Nested sh:path ex:inner ; sh:datatype xsd:string .
+        ex:Deactivated sh:path ex:ignored ; sh:datatype xsd:string ; sh:deactivated true .
+        ex:Prohibition sh:targetClass ex:Record ; sh:path ex:illegal ; sh:maxCount 1, 0 .
+    """, format="turtle")
+    scope = exporter.active_mapping_shapes(shapes)
+    nodes, relationships, omissions, prefixes = exporter.map_elements(
+        *mapper_inputs, data, scope[0], loader_shapes=shapes)
+    nodes, relationships, omissions = exporter.checked_elements(data, scope, nodes, relationships, omissions, prefixes)
+    assert nodes["ex_Record"] == {"ex_label": exporter.PropertyType("STRING", False, False)}
+    assert set(nodes["ex_Target"]) == {"ex_inner"}
+    assert relationships == {"ex_link": [("ex_Record", "ex_Target")]}
+    assert any("DirectProperty: sh:property requires packaged SHACL validation" in note for note in omissions)
+    assert any("multiple sh:class or sh:datatype constraints on urn:example:overlap" in note for note in omissions)
+    assert not any("non-predicate path" in note for note in omissions)
 
 
 def test_mapper_reads_utf8_temp_directory_in_ascii_locale(mapper_inputs, tmp_path, monkeypatch):
@@ -165,9 +200,17 @@ def test_mapper_reads_utf8_temp_directory_in_ascii_locale(mapper_inputs, tmp_pat
     monkeypatch.setenv("LC_ALL", "C")
     monkeypatch.setenv("PYTHONCOERCECLOCALE", "0")
     monkeypatch.setenv("PYTHONUTF8", "0")
-    data = Graph().parse(data='<urn:example:résumé> <urn:example:label> "Été" .', format="turtle")
-    nodes, relationships, _, prefixes = exporter.map_elements(*mapper_inputs, data, Graph())
-    assert (nodes, relationships, prefixes) == ({}, {}, {"ex": "urn:example:"})
+    data = Graph().parse(data='<urn:example:résumé> <urn:example:libellé> "Été" .', format="turtle")
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        @prefix ex: <urn:example:> .
+        ex:Shape sh:targetClass ex:Résumé ;
+            sh:property [ sh:path ex:libellé ; sh:datatype xsd:string ] .
+    """, format="turtle")
+    nodes, relationships, _, prefixes = exporter.map_elements(*mapper_inputs, data, shapes)
+    assert (relationships, prefixes) == ({}, {"ex": "urn:example:"})
+    assert nodes == {"ex_Résumé": {"ex_libellé": exporter.PropertyType("STRING", True, False)}}
 
 
 def test_spec_keeps_properties_and_all_relationship_pairs():
