@@ -1194,9 +1194,12 @@ def test_builder_detects_working_notes_in_a_bibliographic_version(module):
 
 def test_eia_table_definition_records_keep_their_publisher_notes(module):
     sources = {row["key"]: row for row in read_csv(HERE / "sources.csv")}
-    for key, version in (("kpi-a1", "no date shown"), ("kpi-c7", "undated on page")):
+    for key, version, access_date in (
+        ("kpi-a1", "no date shown", "2026-12-07"),
+        ("kpi-c7", "undated on page", "2026-12-02"),
+    ):
         source = sources[key]
-        assert source["access_date"] == "2026-12-02"
+        assert source["access_date"] == access_date
         assert source["version"] == version
         assert set(module.objects(URIRef(source["url"]), DCTERMS.hasVersion)) == {Literal(version, lang="en")}
 
@@ -1637,8 +1640,8 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
     "links": "80cedeae4c16dc3f5f9abd9608859c10dccb9e459d51b7b1563f5cadf0af91f3",
-    "manifest": "4edd157a077e5fd1cbd4f05036f1a0003f73624bab67af2647edcd95a69857ad",
-    "module": "d5d54fdcf707b3845e9fed948b0279ecbbfae86d39c243078e1dc634155e7058",
+    "manifest": "2a43baeb3925b0bdd67cda0703c82d4f67d6c8bbaba38dbdf4dd7cccaffee13c",
+    "module": "f08dd9c65ee1c72fdc7394212366c5aaf70c11c5caef35427dcba0687fe78c70",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
 }
 
