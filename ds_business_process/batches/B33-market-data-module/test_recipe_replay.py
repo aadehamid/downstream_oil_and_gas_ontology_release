@@ -467,7 +467,9 @@ def assert_reviewed_market_row(row, original_iri, expected_type, registered_urls
     links = tuple(map(URIRef, filter(None, row["reference_iris"].split(";"))))
     disposition = migrated.get(original_iri)
     if row["coverage"] == "unresolved":
-        assert not links and disposition is None
+        assert not links
+        if disposition is not None:
+            assert disposition["status"] == "excluded" and not disposition["new_iri"]
         return
     assert links and len(set(links)) == len(links)
     for link in links:
@@ -476,8 +478,11 @@ def assert_reviewed_market_row(row, original_iri, expected_type, registered_urls
         assert (link, SKOS.inScheme, DS.Series) in graph
         assert any(str(source).startswith("https://") for source in graph.objects(link, DCTERMS.source))
     if disposition is not None:
-        assert disposition["status"] in {"retained", "relabeled", "modified"}
-        assert disposition["new_iri"] in set(map(str, links))
+        if disposition["status"] == "excluded":
+            assert row["coverage"] == "public-analogue" and not disposition["new_iri"]
+        else:
+            assert disposition["status"] in {"retained", "relabeled", "modified"}
+            assert disposition["new_iri"] in set(map(str, links))
     if row["coverage"] == "public-identity":
         assert disposition is not None and len(links) == 1
         assert (links[0], DCTERMS.source, URIRef(row["evidence_url"])) in graph
@@ -498,6 +503,16 @@ def test_reviewed_market_row_rejects_unlogged_evidence_and_conflicting_map():
     row = {"scope": "Compare the published market price.", "evidence_url": source,
            "reference_iris": str(target), "coverage": "public-analogue"}
     assert_reviewed_market_row(row, old, DS.MarketPrice, {source}, graph, {})
+    excluded = {old: {"status": "excluded", "new_iri": ""}}
+    unresolved = dict(row, reference_iris="", coverage="unresolved")
+    assert_reviewed_market_row(row, old, DS.MarketPrice, {source}, graph, excluded)
+    assert_reviewed_market_row(unresolved, old, DS.MarketPrice, {source}, graph, excluded)
+    with pytest.raises(AssertionError):
+        assert_reviewed_market_row(dict(row, coverage="public-identity"), old, DS.MarketPrice,
+                                   {source}, graph, excluded)
+    with pytest.raises(AssertionError):
+        assert_reviewed_market_row(unresolved, old, DS.MarketPrice, {source}, graph,
+                                   {old: {"status": "modified", "new_iri": str(target)}})
     with pytest.raises(AssertionError):
         assert_reviewed_market_row(dict(row, evidence_url=""), old, DS.MarketPrice, {source}, graph, {})
     with pytest.raises(AssertionError):
