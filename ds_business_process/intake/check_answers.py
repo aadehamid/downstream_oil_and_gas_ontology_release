@@ -22,7 +22,8 @@ def run(file, source, index, pack, *, form=None, preview=False, deployment=None,
     return report
 
 
-def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None):
+def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
+                  capture=False):
     """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
@@ -41,10 +42,15 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
     intake = answers.read(file, cat, data["lists"], form)
     report = checker.check(cat, data, intake)
+    if not capture or not report.complete:
+        return report, None
+    commit, digest = data.get("commit"), data.get("packageIndexSha256")
+    if not commit or not digest:
+        raise ValueError("The checked request requires a verified package commit and index.")
     selection = {
         "preview": bool(data.get("preview")),
-        "commit": data["commit"],
-        "packageIndexSha256": data.get("packageIndexSha256"),
+        "commit": commit,
+        "packageIndexSha256": digest,
         "catalogueSha256": sha256(catalogue_content).hexdigest(),
         "settingsSha256": sha256(settings_content).hexdigest(),
         "pickListsSha256": sha256(picklists_content).hexdigest(),
@@ -54,8 +60,6 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
 
 def checked_request_file(args, request):
     """Save once, or verify the saved request against the current checked inputs."""
-    if not request["selection"]["packageIndexSha256"]:
-        raise ValueError("The checked request requires a verified package index.")
     verifier = build_picklists.package_index()
     destination = args.checked_request or args.verify_request
     protected = [args.file, args.index, *[path for path in (args.settings, args.deployment) if path is not None]]
@@ -75,6 +79,8 @@ def checked_request_file(args, request):
             temporary = Path(stream.name)
             stream.write(content)
         link(temporary, target)
+    except FileExistsError:
+        raise ValueError("The checked request already exists. Choose a new file.") from None
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -130,10 +136,11 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
-        report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
-                                        preview=args.preview, deployment=args.deployment, settings=args.settings)
         receipt = args.checked_request or args.verify_request
-        result = checked_request_file(args, request) if receipt and report.complete else None
+        report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
+                                        preview=args.preview, deployment=args.deployment, settings=args.settings,
+                                        capture=receipt is not None)
+        result = checked_request_file(args, request) if request is not None else None
         content = report.text()
         saved = save_report(args, content) if args.report else None
         sys.stdout.write(content)
@@ -141,6 +148,8 @@ def main(argv=None, *, prog=None):
             print(f"Saved the report as {saved.name}.")
         if result:
             print(f"{result} the checked request as {receipt.name}.")
+        elif args.verify_request:
+            print("The saved request could not be verified because the form is incomplete.")
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
         parser.exit(2, f"{exc}\n")

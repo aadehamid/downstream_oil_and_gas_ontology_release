@@ -1,5 +1,6 @@
 """Check the offline forms against the release's intake inputs."""
 
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -134,7 +135,9 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
 
 @pytest.mark.parametrize("format", ["json", "xlsx"])
 @pytest.mark.parametrize("custom_settings", [False, True])
-def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format, custom_settings):
+@pytest.mark.parametrize("preview", [False, True])
+def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkeypatch, capsys, format, custom_settings,
+                                                               preview):
     from ds_business_process.intake import check_answers
     from ds_business_process.intake import picklist_settings, workbook
 
@@ -146,6 +149,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
         "release": cat.release,
         "commit": "a" * 40,
         "packageIndexSha256": "b" * 64,
+        **({"preview": True} if preview else {}),
         "versions": {"core": "1.0.0"},
         "lists": {name: [] for name in cat.ontology_lists},
     }
@@ -164,6 +168,8 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
                             .replace('short = "Architect"', 'short = "Ontology reviewer"'), encoding="utf-8")
         options = ["--settings", str(settings)]
         cat = classification.apply(catalogue.load(render_pack.HERE, settings_content=settings.read_bytes()))
+    if preview:
+        options.append("--preview")
     build = ["build", "--source", str(source), "--index", str(index), "--out", str(pack), *options]
     intake_main(build)
     intake_main([*build, "--verify"])
@@ -177,6 +183,10 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
             filled.write_text(answers.dumps(intake), encoding="utf-8")
         else:
             book = workbook.build(cat, built["lists"], {}, others={intake.form: intake})
+            sheet = book[catalogue.FORMS[intake.form]]
+            for row in sheet.iter_rows(max_col=workbook.KEY_COLUMN):
+                if row[workbook.KEY_COLUMN - 1].value == "sign:architect" and "architect" in intake.sign_offs:
+                    row[workbook.SECOND_COLUMN - 1].value = date.fromisoformat(intake.sign_offs["architect"]["date"])
             workbook.save(book, filled)
 
     save()
@@ -196,7 +206,8 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     assert recorded["request"]["answers"]["P2"] == intake.answers["P2"]
     assert recorded["selection"]["packageIndexSha256"] == "b" * 64
     assert recorded["selection"]["commit"] == "a" * 40
-    assert recorded["selection"]["preview"] is False
+    assert recorded["selection"]["preview"] is preview
+    assert recorded["request"]["sign_offs"]["architect"]["date"] == intake.sign_offs["architect"]["date"]
     assert "Saved the checked request" in capsys.readouterr().out
     assert intake_main(["check", *args, *options, "--verify-request", str(receipt)]) == 0
     assert "Verified the checked request" in capsys.readouterr().out
@@ -204,6 +215,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     with pytest.raises(SystemExit) as duplicate:
         intake_main(["check", *args, *options, "--checked-request", str(receipt)])
     assert duplicate.value.code == 2 and receipt.read_bytes() == saved
+    assert "already exists" in capsys.readouterr().err
 
     intake.sign_offs["architect"]["name"] = "Another reviewer"
     save()
@@ -271,6 +283,9 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     unsigned = tmp_path / "unsigned.json"
     assert intake_main(["check", *args, *options, "--checked-request", str(unsigned)]) == 1
     assert not unsigned.exists()
+    assert intake_main(["check", *args, *options, "--verify-request", str(receipt)]) == 1
+    assert "could not be verified" in capsys.readouterr().out
+    assert receipt.read_bytes() == saved
 
     (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
@@ -357,7 +372,7 @@ def test_pack_build_verify_and_check_accept_a_directory_alias(tmp_path, monkeypa
     except OSError:
         pytest.skip("This workstation does not allow symlinks.")
     cat = classification.apply(catalogue.load(render_pack.HERE))
-    artefacts = {"release": cat.release, "commit": "a" * 40, "versions": {"core": "1.0.0"},
+    artefacts = {"release": cat.release, "versions": {"core": "1.0.0"},
                  "lists": {name: [] for name in cat.ontology_lists}}
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: artefacts)
     index = tmp_path / "index.json"
