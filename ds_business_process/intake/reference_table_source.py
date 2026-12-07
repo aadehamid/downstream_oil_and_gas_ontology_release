@@ -7,7 +7,6 @@ from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
 from ds_business_process.intake import build_picklists, module_source, reference_table_plan
-from ds_business_process.validation.dsbp_checks import require_public_bibliography
 
 
 def evidence_for(source, selection, proposal, raw):
@@ -35,10 +34,17 @@ def literal_for(column, value):
 
 
 def approved_item_sources(proposal):
-    items = proposal.get("evidence", {}).get("items")
+    evidence = proposal.get("evidence")
+    items = evidence.get("items") if isinstance(evidence, dict) else None
     if not isinstance(items, dict) or set(items) != {row["key"] for row in proposal["items"]}:
         raise ValueError("Supply exactly one approved bibliography record per table row.")
-    return {key: URIRef(record["source"]) for key, record in items.items()}
+    citations = {}
+    for key, record in items.items():
+        source = record.get("source") if isinstance(record, dict) else None
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError(f"Item {key} needs an approved bibliography IRI.")
+        citations[key] = URIRef(source)
+    return citations
 
 
 def build_table(proposal, label):
@@ -113,9 +119,7 @@ def verify_item_evidence(proposal, table, reference):
         item = URIRef(base + key)
         if set(table.objects(item, DCTERMS.source)) != {citation}:
             raise ValueError(f"Item {key} must cite exactly its approved bibliography record.")
-        require_public_bibliography(reference, citation)
-        if (citation, OWL.deprecated, Literal(True)) in reference:
-            raise ValueError(f"Item {key} needs a current bibliography record: {citation}.")
+        module_source.require_current_bibliography(reference, citation)
 
 
 def selected_graphs(bundle, index, selection):

@@ -14,6 +14,13 @@ from ds_business_process.intake import approval, build_picklists
 from ds_business_process.validation.dsbp_checks import require_public_bibliography
 
 
+def require_current_bibliography(graph, citation):
+    """Verify the public record and refuse retired or invalid status flags."""
+    require_public_bibliography(graph, citation)
+    if any(value != Literal(False) for value in graph.objects(citation, OWL.deprecated)):
+        raise ValueError(f"Choose a current bibliography record for {citation}.")
+
+
 def bind_evidence(source, selection, raw, *, field, targets):
     """Resolve one selected bibliography record for each requested source locator."""
     author = json.loads(raw, object_pairs_hook=approval.unique_fields)
@@ -42,9 +49,7 @@ def bind_evidence(source, selection, raw, *, field, targets):
         if len(owners[citation]) != 1:
             raise ValueError(f"Choose one selected bibliography owner for {citation}.")
         (owner, graph), = owners[citation]
-        require_public_bibliography(graph, citation)
-        if (citation, OWL.deprecated, Literal(True)) in graph:
-            raise ValueError(f"Choose a current bibliography record for {citation}.")
+        require_current_bibliography(graph, citation)
         bibliography[str(citation)] = owner
     return {
         "sha256": sha256(raw).hexdigest(),

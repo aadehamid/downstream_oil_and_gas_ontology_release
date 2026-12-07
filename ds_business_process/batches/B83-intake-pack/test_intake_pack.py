@@ -771,6 +771,8 @@ def test_vocabulary_rejects_empty_alias_slots():
     assert "give each other name" in request_validation.vocabulary_problem(answers)
     answers["N6"] = ["Summary; Abstract"]
     assert request_validation.vocabulary_problem(answers) is None
+    answers["N6"] = ["  "]
+    assert request_validation.vocabulary_problem(answers) is None
 
 
 def test_vocabulary_archive_refuses_a_different_definition(monkeypatch):
@@ -1087,12 +1089,16 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
             citation_terms={f"{DSBP}modules/example-table/item/one"},
         )
     data.add(publisher)
-    data.set((example.source, OWL.deprecated, Literal(True)))
-    with pytest.raises(ValueError, match="needs a current bibliography record"):
-        reference_table_source.source_archive(*records)
+    for status in (Literal(True), Literal("true")):
+        data.set((example.source, OWL.deprecated, status))
+        with pytest.raises(ValueError, match="Choose a current bibliography record"):
+            reference_table_source.source_archive(*records)
     data.set((example.source, OWL.deprecated, Literal(False)))
     source = evidence["items"].pop("one")
     with pytest.raises(ValueError, match="one approved bibliography record per table row"):
+        reference_table_source.source_archive(*records)
+    evidence["items"]["one"] = {}
+    with pytest.raises(ValueError, match="Item one needs an approved bibliography IRI"):
         reference_table_source.source_archive(*records)
     evidence["items"]["one"] = source
     proposal["items"][0]["values"] = ["2024+15:00"]
