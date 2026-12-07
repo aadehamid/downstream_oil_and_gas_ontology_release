@@ -41,6 +41,8 @@ def apply_process_additions(graph, approved, folder, identifiers, parent):
             raise ValueError("Expected only the approved direct parent.")
         for predicate in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote):
             AUTHORITY["literal"](patch, process, predicate)
+            if patch.value(process, predicate).language != "en":
+                raise ValueError(f"{process} needs English text for {predicate}.")
         if not any(patch.objects(process, DCTERMS.source)):
             raise ValueError("A process lacks a public source.")
     with (folder / "sources.csv").open(newline="", encoding="utf-8") as handle:
@@ -53,16 +55,19 @@ def apply_process_additions(graph, approved, folder, identifiers, parent):
     source_urls = {row["url"] for row in records}
     if len(source_urls) != len(records):
         raise ValueError("The source records repeat a URL.")
+    if len({row["key"] for row in records}) != len(records):
+        raise ValueError("The source records repeat a key.")
     if {URIRef(url) for url in source_urls} != set(patch.objects(None, DCTERMS.source)):
         raise ValueError("The cited evidence and source records differ.")
     graph_nodes = graph.all_nodes()
     for row in records:
-        if any(not row.get(field, "").strip() for field in ("url", "title", "publisher", "version", "access_date")):
+        if any(not row[field].strip() for field in SOURCE_FIELDS if field != "issued"):
             raise ValueError("A process source lacks citation metadata.")
         address = row["url"]
         uri = urlsplit(address)
         if (address != address.strip() or uri.scheme not in {"https", "http"} or not uri.hostname
-                or (uri.hostname == "w3id.org" and uri.path.startswith(("/mpc/", "/ds-bp/")))):
+                or (uri.hostname == "w3id.org" and uri.path.startswith(("/mpc/", "/ds-bp/")))
+                or "step3c-definition-workbook" in address.lower()):
             raise ValueError("Expected a public process source URL.")
         dates = {field: date.fromisoformat(row[field]).isoformat() for field in ("access_date", "issued") if row[field]}
         if any(row[field] != normalized for field, normalized in dates.items()):

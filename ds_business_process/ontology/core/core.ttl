@@ -11853,7 +11853,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000891" ;
     skos:prefLabel "Produce Base Petrochemicals"@en ;
-    skos:scopeNote "Includes conversion of feeds such as naphtha and separation of the resulting base chemicals."@en ;
+    skos:scopeNote "Includes conversion of feeds such as naphtha and separation of the resulting chemical products. Refinery stream supply, feedstock sourcing, derivative production, sales and physical dispatch belong to their own processes."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000892> a skos:Concept ;
@@ -11877,7 +11877,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000893" ;
     skos:prefLabel "Govern and Design Business Processes"@en ;
-    skos:scopeNote "Maintain process ownership and definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to the teams that carry out changes."@en ;
+    skos:scopeNote "Record assigned process ownership and maintain process definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to delivery teams. Route financial audit, execution of operating controls, process-safety management of change, and IT delivery to their respective processes."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000894> a skos:Concept ;
@@ -13829,12 +13829,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Franchising"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
-<https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Publisher document as read on access date"@en ;
-    dcterms:publisher "Chevron"@en ;
-    dcterms:title "Operational Excellence Management System overview"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.chevron.com/worldwide/netherlands> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -14851,15 +14845,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000709> a skos:Concept ;
-    dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
+    dcterms:source <https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf>,
+        <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
+        <https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost."@en ;
+    skos:changeNote "DSBP-DEC-0264 revises the process scope."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Govern the design, measurement and improvement of business processes so they reliably deliver intended results."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000709" ;
     skos:prefLabel "Business Process Excellence"@en ;
-    skos:scopeNote "Includes process architecture and ownership, process measurement and improvement, and business transformation programs. Information Technology supplies and runs the technology those processes use."@en ;
+    skos:scopeNote "Define process ownership, boundaries, handoffs, controls and measures. Assess results and verify improvements with process owners. Lead or coordinate approved process transformation programs. Process owners and delivery teams implement the changes."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
@@ -15170,6 +15167,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "General Terms & Conditions for Sales and Purchases of Crude Oil, 2014 Edition Version 2.0, U.S. Domestic Supplement"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher document as read on access date"@en ;
+    dcterms:publisher "Chevron"@en ;
+    dcterms:title "Operational Excellence Management System overview"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.colpipe.com/wp-content/uploads/2025/02/FERC-98.66.1.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FERC No. 98.66.1, effective 2024-12-01"@en ;
     dcterms:issued "2024-12-20"^^xsd:date ;
@@ -15343,12 +15346,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "About Form 7218, Clean Fuel Production Credit"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
-
-<https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Guidance for ISO 9001:2015"@en ;
-    dcterms:publisher "International Organization for Standardization"@en ;
-    dcterms:title "The process approach in ISO 9001:2015"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.iso.org/standard/45001> a dcterms:BibliographicResource ;
     dcterms:hasVersion "edition 1 (confirmed 2024)"@en ;
@@ -16413,6 +16410,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Form 637, Application for Registration (For Certain Excise Tax Activities)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Guidance for ISO 9001:2015"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "The process approach in ISO 9001:2015"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-017024"@en ;

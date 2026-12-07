@@ -13,6 +13,7 @@ SELECT ?process ?label ?scope WHERE {
       skos:inScheme ?scheme ;
       dsbp:taxonomyLevel 2 ;
       skos:prefLabel ?label ; skos:scopeNote ?scope .
+  FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
   FILTER NOT EXISTS { proc:DSBP-P-000713 owl:deprecated ?flag . FILTER(?flag = true) }
   FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
 }

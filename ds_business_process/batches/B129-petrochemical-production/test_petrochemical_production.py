@@ -71,7 +71,11 @@ def test_production_question_excludes_other_children_and_requires_core_scheme():
     ("existing subject", "Expected only the approved"),
     ("missing parent", "absent from the working Core"),
     ("missing source metadata", "lacks citation metadata"),
+    ("missing source kind", "lacks citation metadata"),
     ("duplicate source", "repeat a URL"),
+    ("duplicate source key", "repeat a key"),
+    ("internal source address", "Expected a public process source URL"),
+    ("non-English definition", "needs English text"),
     ("bad source date", "Invalid isoformat"),
     ("compact date", "Source dates must use"),
     ("short source row", "Malformed process source record"),
@@ -89,17 +93,30 @@ def test_builder_refuses_invalid_input_before_changing_core(tmp_path, monkeypatc
         graph.add((AREA, DS.taxonomyLevel, Literal(1)))
     if defect == "existing subject":
         patch.add((AREA, SKOS.prefLabel, Literal("Unexpected change", lang="en")))
-    patch.serialize(tmp_path / "add.ttl")
+    elif defect == "non-English definition":
+        patch.set((BASE, SKOS.definition, Literal("An untagged definition")))
     with (HERE / "sources.csv").open(newline="", encoding="utf-8") as stream:
         records = list(csv.DictReader(stream))
     if defect == "missing source metadata":
         records[-1]["title"] = ""
+    elif defect == "missing source kind":
+        records[-1]["kind"] = ""
     elif defect == "duplicate source":
         records.append(records[0])
+    elif defect == "duplicate source key":
+        records[-1]["key"] = records[0]["key"]
+    elif defect == "internal source address":
+        previous = URIRef(records[-1]["url"])
+        internal = URIRef("https://example.org/STEP3C-DEFINITION-WORKBOOK.xlsx")
+        for process in list(patch.subjects(DCTERMS.source, previous)):
+            patch.remove((process, DCTERMS.source, previous))
+            patch.add((process, DCTERMS.source, internal))
+        records[-1]["url"] = str(internal)
     elif defect == "bad source date":
         records[-1]["access_date"] = "not-a-date"
     elif defect == "compact date":
         records[-1]["access_date"] = "20261206"
+    patch.serialize(tmp_path / "add.ttl")
     with (tmp_path / "sources.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(records[0]))
         writer.writeheader()

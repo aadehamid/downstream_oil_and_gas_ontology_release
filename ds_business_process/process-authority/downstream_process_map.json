@@ -4433,7 +4433,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000709",
         "level": 1,
         "name": "Business Process Excellence",
-        "description": "Design, measure and improve how the company's work is done, and run its transformation programs, so that each process delivers its outcome reliably and at lower cost.",
+        "description": "Govern the design, measurement and improvement of business processes so they reliably deliver intended results.",
         "children": [
           {
             "id": "DSBP-P-000893",

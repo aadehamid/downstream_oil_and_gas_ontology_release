@@ -7,7 +7,7 @@ proc:DSBP-P-000893 a skos:Concept ;
     skos:prefLabel "Govern and Design Business Processes"@en ;
     skos:notation "DSBP-P-000893" ;
     skos:definition "Define and maintain how business processes are owned and designed, including their boundaries, handoffs, controls and measures."@en ;
-    skos:scopeNote "Maintain process ownership and definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to the teams that carry out changes."@en ;
+    skos:scopeNote "Record assigned process ownership and maintain process definitions. Document inputs, outputs, interfaces, roles, activities, controls and measures. Provide agreed process requirements to delivery teams. Route financial audit, execution of operating controls, process-safety management of change, and IT delivery to their respective processes."@en ;
     skos:broader proc:DSBP-P-000709 ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:changeNote "B135 adds this process under DSBP-DEC-0263."@en ;

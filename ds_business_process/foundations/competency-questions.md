@@ -130,4 +130,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q84. Which settlement definitions does the NYMEX soybean oil and ULSD financial spread use, and how does the exchange calculate its floating price? (DSBP-DEC-0250)
 - Q85. Which publisher or regulator defines each credit price, and what product and timing distinguish the Enterprise NGL quotations? (DSBP-DEC-0251)
 - Q86. Which processes within Petrochemicals make base chemicals and derivatives, and what does each include? (DSBP-DEC-0258)
-- Q87. Which Business Process Excellence processes define ownership and design, or assess results and coordinate improvements? (DSBP-DEC-0263)
+- Q87. What does Business Process Excellence cover, and which processes govern design and coordinate improvement? (DSBP-DEC-0263 and DSBP-DEC-0264)
