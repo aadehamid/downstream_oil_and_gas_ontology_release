@@ -1,0 +1,23 @@
+# Q89. Which Enterprise Risk Management processes set criteria, assess enterprise exposure and coordinate site risks?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?definition ?scope WHERE {
+  proc:DSBP-P-000711 a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 .
+  ?process skos:broader proc:DSBP-P-000711 .
+  OPTIONAL {
+    ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
+        skos:prefLabel ?label ; skos:definition ?definition .
+    FILTER(LANG(?label) = "en" && LANG(?definition) = "en")
+  }
+  OPTIONAL {
+    ?process skos:scopeNote ?scope .
+    FILTER(?process != proc:DSBP-P-000146 && LANG(?scope) = "en")
+  }
+  FILTER NOT EXISTS { proc:DSBP-P-000711 owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process

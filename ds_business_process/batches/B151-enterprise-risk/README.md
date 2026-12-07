@@ -1,0 +1,5 @@
+# Enterprise risk management
+
+Set Enterprise Risk Governance and Criteria establishes the framework and who has authority under it. Assess and Monitor Enterprise Risks evaluates enterprise exposure, including information from multiple sites and risk domains. Coordinate Site Business Risk Management retains local assessment, coordination and follow-up. Perplexity Reason approved both additions under DSBP-DEC-0267. [Decision register](../../registers/decision-register.md) · [Primary evidence](../../research/module-coverage-review.md#enterprise-risk-governance-and-assessment)
+
+For a risk that becomes material across several sites, the site process coordinates the local assessment and sends it for enterprise review. Enterprise assessment applies the agreed criteria and escalates the result to the assigned authority. Site and specialist risk owners keep their controls and treatments. Apply the organization's own approval and reporting rules. The source examples describe different arrangements. [Competency question 89](../../regression/queries/q89-enterprise-risk-governance.rq)

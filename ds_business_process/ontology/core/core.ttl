@@ -11922,6 +11922,33 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Use purchased or internally produced base oils. Include the applicable production checks and product release. Fill and package where the product ships in containers. Hand off bulk product for the applicable loading and dispatch steps. Dispatch Products from Production Sites records physical departure or crossing the outbound shipping interface. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000897> a skos:Concept ;
+    dcterms:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    skos:definition "Establish and review the framework, responsibilities, assessment criteria, and reporting and escalation expectations that guide enterprise risk management."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000897" ;
+    skos:prefLabel "Set Enterprise Risk Governance and Criteria"@en ;
+    skos:scopeNote "Top management operates the framework. Oversight bodies oversee risk management and approve decisions assigned to them. Set criteria for the amount and type of risk the organization accepts in pursuit of its objectives. Site and specialist processes apply those criteria and keep their assigned controls."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000898> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    skos:definition "Identify and assess significant or emerging enterprise risks, track exposure and treatment progress, and report or escalate significant matters to the assigned authorities."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000898" ;
+    skos:prefLabel "Assess and Monitor Enterprise Risks"@en ;
+    skos:scopeNote "Combine relevant site and specialist assessments to evaluate enterprise exposure against the agreed criteria. Coordinate Site Business Risk Management retains site-level coordination and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance and management of market, credit, cyber and process-safety risks remain with their owning processes."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12073,6 +12100,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ISO 31000:2018 standards-body preview"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "ISO 31000 Risk management Guidelines"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "June 2019 issue"@en ;
@@ -12921,17 +12954,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:notation "DSBP-P-000710" ;
     skos:prefLabel "Strategy & Business Development"@en ;
     skos:scopeNote "Includes vision and strategy, portfolio planning, the strategic business plan (Develop Strategic Business Plan), and business development."@en ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
-    dcterms:source <https://www.iso.org/standard/65694.html> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
-    skos:definition "Identify, analyze, evaluate, treat, monitor and communicate the effects of uncertainty on the company's objectives, across the company and its sites, in one common framework, so that risks are taken knowingly and within the limits the company accepts."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000711" ;
-    skos:prefLabel "Enterprise Risk Management"@en ;
-    skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
@@ -15451,6 +15473,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-03-19"^^xsd:date ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-066795"@en ;
     dcterms:issued "2026-10-22"^^xsd:date ;
@@ -15479,6 +15508,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "NGL Energy Partners LP, Form 10-K for the fiscal year ended March 31, 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-03-16"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001510295-26-000069"@en ;
     dcterms:issued "2026-11-03"^^xsd:date ;
@@ -15506,6 +15542,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Inc., Form 10-Q for the quarterly period ended September 30, 2026"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 definitive proxy"@en ;
+    dcterms:issued "2026-04-02"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "2026 Proxy Statement"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552275-26-000096"@en ;
@@ -16271,6 +16314,17 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     skos:scopeNote "The customer's side is DSBP-P-000394 Negotiate Storage / Throughput Agreements, DSBP-P-000112 Manage Third Party Storage, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en,
         "The line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
     dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
+    dcterms:source <https://www.iso.org/standard/65694.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
+    skos:definition "Identify, analyze, evaluate, treat, monitor and communicate the effects of uncertainty on the company's objectives, across the company and its sites, in one common framework, so that risks are taken knowingly and within the limits the company accepts."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000711" ;
+    skos:prefLabel "Enterprise Risk Management"@en ;
+    skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
     dcterms:source <https://www.eia.gov/tools/glossary/index.php?id=L>,

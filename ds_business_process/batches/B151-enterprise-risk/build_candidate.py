@@ -1,0 +1,25 @@
+"""Add the approved Enterprise Risk Management processes to Core."""
+
+import argparse
+from pathlib import Path
+import runpy
+
+HERE = Path(__file__).resolve().parent
+PRECEDING = runpy.run_path(str(HERE.parent / "B140-lubricants-manufacturing/build_candidate.py"))
+SHARED = PRECEDING["SHARED"]
+ADDITIONS = ("DSBP-P-000897", "DSBP-P-000898")
+
+
+def build():
+    graph, rows, approved, terms, sources, facts, removals, table = PRECEDING["build"]()
+    parent = SHARED["PROCESS"]["DSBP-P-000711"]
+    approved = SHARED["apply_process_additions"](graph, approved, HERE, ADDITIONS, parent)
+    return graph, rows, approved, terms, sources, facts, removals, table
+
+
+if __name__ == "__main__":
+    previous = runpy.run_path(str(SHARED["PREVIOUS"]))
+    writer = runpy.run_path(str(previous["MARKET"]))["tools"]()._previous_batch()
+    parser = argparse.ArgumentParser(description=__doc__)
+    writer.output_arguments(parser)
+    writer.write_outputs(build(), parser.parse_args(), canonical_end=True)

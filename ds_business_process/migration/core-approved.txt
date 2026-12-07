@@ -1267,6 +1267,8 @@ DSBP-P-000893
 DSBP-P-000894
 DSBP-P-000895
 DSBP-P-000896
+DSBP-P-000897
+DSBP-P-000898
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1333,6 +1335,7 @@ https://maverik.com/xfleet-business-account-agreement/
 https://ofac.treasury.gov/
 https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
+https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf
 https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf
 https://scor.ascm.org/processes/fulfill/F2.10
 https://scor.ascm.org/processes/fulfill/F3.9
@@ -2256,6 +2259,7 @@ https://www.sciencedirect.com/science/article/pii/S2214716021000129
 https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm
 https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm
@@ -2268,12 +2272,14 @@ https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.
 https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm
 https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm
 https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000119312511309609/d248076dex102.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm

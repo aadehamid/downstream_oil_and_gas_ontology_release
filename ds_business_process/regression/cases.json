@@ -445,5 +445,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q88-lubricants-manufacturing"]
+  },
+  "enterprise-risk-governance": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q89-enterprise-risk-governance"]
   }
 }

@@ -4494,6 +4494,20 @@
             "level": 2,
             "name": "Coordinate Site Business Risk Management",
             "description": "Identify, assess, document, prioritize, coordinate treatment of, monitor, and escalate site-specific business risks affecting refinery objectives, production reliability, cost, schedule, asset availability, supply, product disposition, and local stakeholder commitments, in accordance with enterprise risk policy, delegated authority, and specialist-control requirements."
+          },
+          {
+            "id": "DSBP-P-000897",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000897",
+            "level": 2,
+            "name": "Set Enterprise Risk Governance and Criteria",
+            "description": "Establish and review the framework, responsibilities, assessment criteria, and reporting and escalation expectations that guide enterprise risk management."
+          },
+          {
+            "id": "DSBP-P-000898",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000898",
+            "level": 2,
+            "name": "Assess and Monitor Enterprise Risks",
+            "description": "Identify and assess significant or emerging enterprise risks, track exposure and treatment progress, and report or escalate significant matters to the assigned authorities."
           }
         ]
       }
