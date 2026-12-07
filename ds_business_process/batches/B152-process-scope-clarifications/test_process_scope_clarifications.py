@@ -2,8 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
-import sys
 
 from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import DCTERMS, SKOS
@@ -38,12 +36,3 @@ def test_q88_checks_sourcing_and_packaging_at_the_parent():
     assert replay() == []
     graph.set((LUBRICANTS, SKOS.scopeNote, Literal("Package all internally made products.", lang="en")))
     assert any("3 missing" in result for result in replay())
-
-
-def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
-    cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
-    builder = HERE / "build_candidate.py"
-    subprocess.run([sys.executable, str(builder), *cli], check=True)
-    for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name

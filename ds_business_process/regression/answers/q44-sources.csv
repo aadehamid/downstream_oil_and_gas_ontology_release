@@ -2361,9 +2361,11 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000897,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000897,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm,2026 Proxy Statement
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000897,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm,2026 Proxy Statement
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000897,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm,2026 Proxy Statement
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000897,http://purl.org/dc/terms/source,https://www.iso.org/standard/65694.html,"ISO 31000:2018, Risk management: Guidelines"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000898,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm,2026 Proxy Statement
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000898,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm,2026 Proxy Statement
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000898,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm,2026 Proxy Statement
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000898,http://purl.org/dc/terms/source,https://www.iso.org/standard/65694.html,"ISO 31000:2018, Risk management: Guidelines"
 https://w3id.org/ds-bp/ontology/produces,http://purl.org/dc/terms/source,https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl,The Data Product (DPROD) Ontology
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1,"26 CFR 48.4081-1, Taxable fuel; definitions"
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"

@@ -5,8 +5,10 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?process ?label ?definition ?scope WHERE {
-  proc:DSBP-P-000711 a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 .
+SELECT ?process ?label ?definition ?scope ?parentDefinition ?parentScope WHERE {
+  proc:DSBP-P-000711 a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 ;
+      skos:definition ?parentDefinition ; skos:scopeNote ?parentScope .
+  FILTER(LANG(?parentDefinition) = "en" && LANG(?parentScope) = "en")
   ?process skos:broader proc:DSBP-P-000711 .
   OPTIONAL {
     ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 ;
@@ -15,9 +17,9 @@ SELECT ?process ?label ?definition ?scope WHERE {
   }
   OPTIONAL {
     ?process skos:scopeNote ?scope .
-    FILTER(?process != proc:DSBP-P-000146 && LANG(?scope) = "en")
+    FILTER(LANG(?scope) = "en")
   }
   FILTER NOT EXISTS { proc:DSBP-P-000711 owl:deprecated ?flag . FILTER(?flag = true) }
   FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
 }
-ORDER BY ?process
+ORDER BY ?process ?scope

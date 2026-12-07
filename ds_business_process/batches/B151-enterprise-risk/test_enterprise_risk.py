@@ -49,7 +49,7 @@ def test_risk_governance_assessment_and_site_coordination(working_core):
 
 def test_replay_refuses_removing_site_coordination(working_core):
     working_core.set((SITE, SKOS.broader, GOVERNANCE))
-    assert any("1 missing" in result for result in replay(working_core))
+    assert any("2 missing" in result for result in replay(working_core))
 
 
 def test_replay_refuses_transfer_of_domain_controls_to_enterprise(working_core):

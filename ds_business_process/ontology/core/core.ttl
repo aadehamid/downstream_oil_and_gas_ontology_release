@@ -1213,7 +1213,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000146> a skos:Concept ;
-    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The taxonomy holds no enterprise risk capability; this row must not be read as one."@en ;
+    dcterms:provenance "Parked by 1.2's change that moved nodes out of Refinery Planning, 2026-09-18. the subject matter expert accepted Option A: this node leaves Refinery Planning. Renamed 2026-09-21 by 1.2's tree pass for that change (naming-pass discipline: prior name 'Manage Site Specific Business Risk' retained as altLabel and in migration metadata); moved to Refining L2 'Refinery Performance and Risk Coordination', level 5 → 3. 'Coordinate' is deliberate: this process coordinates ownership, treatment, monitoring, and escalation of site business risks — it does not set enterprise risk policy or own specialist controls. The 1.2 taxonomy had no separate enterprise risk capability."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17462> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
         <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -1221,7 +1221,8 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
         <https://www.iso.org/standard/65694.html> ;
     skos:altLabel "Manage Site Specific Business Risk"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:changeNote "Revised by batch B12 under DSBP-DEC-0083."@en,
+    skos:changeNote "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+        "Revised by batch B12 under DSBP-DEC-0083."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
     skos:definition "Identify, assess, document, prioritize, coordinate treatment of, monitor, and escalate site-specific business risks affecting refinery objectives, production reliability, cost, schedule, asset availability, supply, product disposition, and local stakeholder commitments, in accordance with enterprise risk policy, delegated authority, and specialist-control requirements."@en ;
@@ -1234,7 +1235,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:scopeNote """Coordinates site-level risk ownership, treatment, monitoring, and escalation; it does not set enterprise risk appetite or policy, replace EHS / process-safety management, administer insurance, approve capital, manage financial-market risk, conduct Internal Audit, or own Legal, Compliance, Security, Cybersecurity, or business-continuity authorities. The process is event-driven when new or changed risks, incidents, material threshold breaches, or escalation conditions arise; it also performs periodic monitoring and review of existing site-risk ownership, treatment plans, and status.
 In scope: identification, assessment, documentation, and prioritization of site-specific business risks | coordination of risk ownership and treatment | risk monitoring and escalation
 Out of scope: enterprise risk appetite and policy | EHS and process-safety management | insurance administration | capital approval | financial-market risk | Internal Audit | Legal, Compliance, Security, Cybersecurity, and business-continuity authorities | operation of refinery units"""@en,
-        "It is part of Enterprise Risk Management, which sets the common way risks are assessed and reported across the company."@en ;
+        "It is part of Enterprise Risk Management, which sets the common way risks are assessed and reported across the company. Use Set Enterprise Risk Governance and Criteria for the enterprise framework and Assess and Monitor Enterprise Risks for the assessment of combined enterprise exposure. Coordinate local inputs and follow-up under the assigned site arrangements."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/refining> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11925,29 +11926,33 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000897> a skos:Concept ;
     dcterms:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
+        <https://www.iso.org/standard/65694.html>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en,
+        "DSBP-DEC-0270 clarifies risk responsibilities."@en ;
     skos:definition "Establish and review the framework, responsibilities, assessment criteria, and reporting and escalation expectations that guide enterprise risk management."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000897" ;
     skos:prefLabel "Set Enterprise Risk Governance and Criteria"@en ;
-    skos:scopeNote "Top management operates the framework. Oversight bodies oversee risk management and approve decisions assigned to them. Set criteria for the amount and type of risk the organization accepts in pursuit of its objectives. Site and specialist processes apply those criteria and keep their assigned controls."@en ;
+    skos:scopeNote "Top management is accountable for managing risk. Oversight bodies are accountable for overseeing risk management. Set criteria for the amount and type of risk the organization may or may not take in pursuit of its objectives. Define how to evaluate risk significance. Review the criteria as obligations and context change. Use Assess and Monitor Enterprise Risks to apply the criteria to enterprise exposure."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000898> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+    dcterms:source <https://www.iso.org/standard/65694.html>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
-    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en,
+        "DSBP-DEC-0270 clarifies risk responsibilities."@en ;
     skos:definition "Identify and assess significant or emerging enterprise risks, track exposure and treatment progress, and report or escalate significant matters to the assigned authorities."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000898" ;
     skos:prefLabel "Assess and Monitor Enterprise Risks"@en ;
-    skos:scopeNote "Combine relevant site and specialist assessments to evaluate enterprise exposure against the agreed criteria. Coordinate Site Business Risk Management retains site-level coordination and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance and management of market, credit, cyber and process-safety risks remain with their owning processes."@en ;
+    skos:scopeNote "Identify and assess significant or emerging risks at enterprise level, including risks that arise across sites or domains. Consider how risks interact. Aggregate relevant site and specialist assessments as inputs and evaluate enterprise exposure against the criteria set by Set Enterprise Risk Governance and Criteria. Coordinate Site Business Risk Management coordinates local assessment and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance is outside this process."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -15410,13 +15415,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "ISO 45001:2018, Occupational health and safety management systems: Requirements with guidance for use"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.iso.org/standard/65694.html> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "edition 2"@en ;
-    dcterms:issued "2018-02"^^xsd:gYearMonth ;
-    dcterms:publisher "International Organization for Standardization"@en ;
-    dcterms:title "ISO 31000:2018, Risk management: Guidelines"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
-
 <https://www.law.cornell.edu/cfr/text/17/229.106> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;
     dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
@@ -16312,12 +16310,13 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
     dcterms:source <https://www.iso.org/standard/65694.html> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
-    skos:definition "Identify, analyze, evaluate, treat, monitor and communicate the effects of uncertainty on the company's objectives, across the company and its sites, in one common framework, so that risks are taken knowingly and within the limits the company accepts."@en ;
+    skos:changeNote "DSBP-DEC-0270 clarifies risk responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0027)."@en ;
+    skos:definition "Establish how the enterprise manages risk, assess and monitor enterprise exposure, and coordinate site business risk so the organization can act on risks to its objectives."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000711" ;
     skos:prefLabel "Enterprise Risk Management"@en ;
-    skos:scopeNote "Sets the common way risks are assessed and reported across the company, and coordinates site business risk (Coordinate Site Business Risk Management). The process-safety and other EHS risks themselves are managed in Environment, Health & Safety, and cybersecurity risk in Information Technology."@en ;
+    skos:scopeNote "Includes Set Enterprise Risk Governance and Criteria, Assess and Monitor Enterprise Risks, and Coordinate Site Business Risk Management. The assigned site and specialist authorities retain risk treatment and controls."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
@@ -17357,6 +17356,13 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Form EIA-810, Monthly Refinery Report, Instructions"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.iso.org/standard/65694.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "edition 2"@en ;
+    dcterms:issued "2018-02"^^xsd:gYearMonth ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "ISO 31000:2018, Risk management: Guidelines"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://www.law.cornell.edu/cfr/text/17/229.101> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;

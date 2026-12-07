@@ -4486,7 +4486,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000711",
         "level": 1,
         "name": "Enterprise Risk Management",
-        "description": "Identify, analyze, evaluate, treat, monitor and communicate the effects of uncertainty on the company's objectives, across the company and its sites, in one common framework, so that risks are taken knowingly and within the limits the company accepts.",
+        "description": "Establish how the enterprise manages risk, assess and monitor enterprise exposure, and coordinate site business risk so the organization can act on risks to its objectives.",
         "children": [
           {
             "id": "DSBP-P-000146",
