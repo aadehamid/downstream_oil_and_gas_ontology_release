@@ -34,7 +34,8 @@ def test_pack_links_the_guide_to_the_generated_form(selection):
     form = (output / render_pack.HTML).read_text(encoding="utf-8")
     assert f'href="{render_pack.HTML}"' in guide
     assert 'href="README.md#build-the-offline-forms"' not in guide
-    assert f'href="{render_pack.page.GUIDE}"' in form
+    script = form.split('<script id="intake-data" type="application/json">', 1)[1].split("</script>", 1)[0]
+    assert json.loads(script)["guide"] == render_pack.page.GUIDE
     render_pack.render(source, index, output, verify=True)
 
 
