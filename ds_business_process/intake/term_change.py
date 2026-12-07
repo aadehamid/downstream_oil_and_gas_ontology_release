@@ -1,10 +1,11 @@
 """Build the file-only RDF change proposed by a checked measure term request."""
 
 from rdflib import Literal, URIRef
-from rdflib.namespace import RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 from ds_business_process.intake import build_picklists, rules
 from ds_business_process.intake.build_picklists import DS
+from ds_business_process.validation.dsbp_checks import require_public_bibliography
 
 
 def build(source, cat, selection, intake):
@@ -39,6 +40,13 @@ def build(source, cat, selection, intake):
             if predicate == SKOS.prefLabel:
                 preferred = {proposed}
             changes.append(delta(predicate, previous, [proposed]))
+
+    evidence = None
+    if rules.values(answers, "T3"):
+        evidence = definition_evidence(source, selection, graph, answers)
+        citation = URIRef(evidence["source"])
+        if (measure, DCTERMS.source, citation) not in graph:
+            changes.append(delta(DCTERMS.source, [], [citation]))
 
     for predicate, add, remove, make_term, read_values in (
         (SKOS.altLabel, "T4", "T5", english, rules.values),
@@ -85,7 +93,26 @@ def build(source, cat, selection, intake):
         "subject": str(measure),
         "changes": changes,
         "signOffStatements": statements,
+        **({"definitionEvidence": evidence} if evidence else {}),
     }
+
+
+def definition_evidence(source, selection, graph, answers):
+    citations = rules.values(answers, "T9")
+    locators = rules.values(answers, "T10")
+    if len(citations) != 1 or len(locators) != 1 or not citations[0].startswith(("https://", "http://")):
+        raise ValueError("A definition change needs one selected public source IRI and its supporting locator.")
+    citation = URIRef(citations[0])
+    owners = [graph] if (citation, RDF.type, DCTERMS.BibliographicResource) in graph else []
+    for entry in selection["inputs"]:
+        if entry["module"] in {"core", "party"}:
+            dependency = build_picklists.read_graph(source, entry)
+            if (citation, RDF.type, DCTERMS.BibliographicResource) in dependency:
+                owners.append(dependency)
+    if len(owners) != 1:
+        raise ValueError(f"The definition needs one public bibliography owner in the selected KPI dependencies: {citation}.")
+    require_public_bibliography(owners[0], citation)
+    return {"source": str(citation), "locator": locators[0]}
 
 
 def english(value):

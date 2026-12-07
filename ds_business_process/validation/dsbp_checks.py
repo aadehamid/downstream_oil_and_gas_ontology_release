@@ -1111,6 +1111,14 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
     return missing
 
 
+def require_public_bibliography(graph: rdflib.Graph, source: URIRef) -> None:
+    """Refuse a proposed citation without an identified public bibliography record."""
+    if (source, RDF.type, DCTERMS.BibliographicResource) not in graph:
+        raise ValueError(f"No selected bibliography record for {source}.")
+    if missing := _public(graph, source):
+        raise ValueError(f"The bibliography for {source} lacks {', '.join(missing)}.")
+
+
 def reuse_public_bibliography(consumer: rdflib.Graph, owner: rdflib.Graph, source: URIRef) -> None:
     """Keep the citation and let the named owner supply the public source record."""
     if (source, RDF.type, DCTERMS.BibliographicResource) not in owner or _public(owner, source):

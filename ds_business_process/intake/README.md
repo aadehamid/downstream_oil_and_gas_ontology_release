@@ -183,7 +183,8 @@ approval record with the plan and restrict access as you do for the filled form.
 
 ## Stage a source patch for a measure term change
 
-For a plan that changes a measure label, aliases or informed-process links, add `--stage-source-patch "$patch"`
+For a plan that changes a measure label, definition, aliases or informed-process
+links, add `--stage-source-patch "$patch"`
 to the command with `--verify-term-change "$plan" --approval "$approval"`.
 Include `--with pyshacl==0.40.2 --with pyyaml==6.0.3` in the uv dependencies.
 Use a new patch file outside the checkout and bundle. The local checkout must
@@ -192,7 +193,7 @@ hold the Git commit recorded in the plan.
 The command rebuilds the selected package from that commit and rehearses the
 edit in a private source copy. It gives you a Git patch when the rebuilt KPI
 graph matches the approved change. A rename by itself edits its ready source
-row. To change aliases or informed-process links, select a package built with
+row. To change a definition, aliases or informed-process links, select a package built with
 the delivery term-change register. The patch records those edits in that
 register and updates the generated process-link table when needed. Its header
 gives the source commit, decision, proposal and approval digests, and scope.
@@ -204,8 +205,12 @@ Use a patch for a marked preview in a disposable checkout for rehearsal.
 Pass `--rehearsal-term-changes` to the delivery builder when that patch
 adds a training decision to the term-change register.
 
-For a definition change, use the graph change procedure with the verified plan
-and the public evidence that supports the revision. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
+For a definition change, enter the source IRI and the page, table or section
+that supports the revision. Use a public bibliography record owned by KPI,
+Core or Party. If the source is new, register and check the publication before
+building the package for the proposal. The reviewer verifies that the cited
+passage supports the new meaning. The patch preserves the locator and adds the
+citation when needed. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 ## Practice with a filled form
 

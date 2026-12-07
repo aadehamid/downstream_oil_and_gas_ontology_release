@@ -1665,6 +1665,30 @@ feeds = "The route of the proposal. The answer can only raise the route that the
 fact = []
 
 [[question]]
+id = "T9"
+section = "T"
+text = "Which public source supports the revised definition?"
+asked_of = ["data-owner", "architect"]
+type = "text"
+required = "required"
+ask_when = [{ question = "T3", answered = true }]
+why = "The reviewer needs a public publication that supports the revised meaning."
+feeds = "The IRI of a bibliography record in the selected KPI package or its Core or Party dependency."
+fact = []
+
+[[question]]
+id = "T10"
+section = "T"
+text = "Where does the source support the revised definition?"
+asked_of = ["data-owner", "architect"]
+type = "long_text"
+required = "required"
+ask_when = [{ question = "T3", answered = true }]
+why = "The reviewer can open the cited page or section and check the basis, scope and exclusions."
+feeds = "The page, table or section and what it supports. Keep the review evidence with the proposed definition."
+fact = []
+
+[[question]]
 id = "R1"
 section = "R"
 text = "What is the new item called?"

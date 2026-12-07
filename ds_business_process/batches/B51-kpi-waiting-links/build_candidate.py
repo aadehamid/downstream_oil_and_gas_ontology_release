@@ -382,6 +382,7 @@ def build(outputs: dict, core: rdflib.Graph, module: rdflib.Graph, *, rehearsal=
     add_eia_grains(module_new, adopted_eia, ids, b35.read_quotes())
     links, term_decisions = apply_term_changes(module_new, links, core, DS, HERE / "term-changes.json",
                                                register=b35.DSBP_ROOT / "registers/decision-register.md",
+                                               party_path=b35.DSBP_ROOT / "ontology/party/party.ttl",
                                                rehearsal=rehearsal)
     if problems := b35.module_text_problems(module_new):
         raise ValueError("the module's own text: " + "; ".join(problems[:20]))

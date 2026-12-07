@@ -132,13 +132,18 @@ def edit_source(checkout, proposal, proposal_digest, approval_digest, decision):
     if predicates == {str(SKOS.prefLabel)} and not already_changed:
         path, previous, after, _, _ = rename_source(checkout, proposal)
         return path, previous, after
-    supported = {str(SKOS.prefLabel), str(SKOS.altLabel), str(build_picklists.DS.informsProcess)}
+    supported = {str(SKOS.prefLabel), str(SKOS.altLabel), str(SKOS.definition),
+                 str(DCTERMS.source), str(build_picklists.DS.informsProcess)}
     if not predicates or not predicates <= supported:
-        raise ValueError("Use the graph change procedure for a proposal that revises the measure definition.")
+        raise ValueError("The proposal contains an unsupported measure term change.")
+    evidence = proposal.get("definitionEvidence")
+    if str(SKOS.definition) in predicates and evidence is None:
+        raise ValueError("A revised definition requires its approved public evidence.")
     if before is None:
         raise ValueError("Choose a package whose source supports approved alias and informed-process edits.")
     records.append({"proposal": proposal_digest, "approval": approval_digest, "decision": decision,
-                    "subject": proposal["subject"], "changes": proposal["changes"]})
+                    "subject": proposal["subject"], "changes": proposal["changes"],
+                    **({"definitionEvidence": evidence} if evidence is not None else {})})
     after = (json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     return TERM_CHANGES, before, after
 

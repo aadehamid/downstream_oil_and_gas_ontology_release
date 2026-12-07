@@ -774,6 +774,13 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     graph.add((measure, RDF.type, ds.MeasureDefinition))
     graph.add((measure, SKOS.notation, rdflib.Literal("DSBP-M-000101")))
     graph.add((measure, SKOS.prefLabel, rdflib.Literal("Old name", lang="en")))
+    graph.add((measure, SKOS.definition, rdflib.Literal("Original definition", lang="en")))
+    publication = URIRef("https://example.com/public-measure-method")
+    core.add((publication, RDF.type, DCTERMS.BibliographicResource))
+    core.add((publication, DCTERMS.title, rdflib.Literal("Synthetic method fixture")))
+    core.add((publication, DCTERMS.publisher, rdflib.Literal("Example publisher")))
+    core.add((publication, DCTERMS.hasVersion, rdflib.Literal("Example edition 1")))
+    core.add((publication, ds.accessDate, rdflib.Literal("2026-12-07")))
     graph.add((measure, SKOS.altLabel, rdflib.Literal("Preferred spelling", lang="en")))
     graph.add((measure, ds.isMeasureOf, primary))
     graph.add((measure, ds.informsProcess, old))
@@ -789,7 +796,9 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
         {"predicate": str(SKOS.prefLabel), "remove": ['"Old name"@en'], "add": ['"Preferred spelling"@en']},
         {"predicate": str(SKOS.altLabel), "remove": ['"Preferred spelling"@en'], "add": ['"Old name"@en']},
         {"predicate": str(ds.informsProcess), "remove": [old.n3()], "add": [replacement.n3()]},
-    ]}
+        {"predicate": str(SKOS.definition), "remove": ['"Original definition"@en'], "add": ['"Updated definition"@en']},
+        {"predicate": str(DCTERMS.source), "remove": [], "add": [publication.n3()]},
+    ], "definitionEvidence": {"source": str(publication), "locator": "Section 2."}}
     path.write_text(json.dumps([record]), encoding="utf-8")
     with pytest.raises(ValueError, match="requires a rehearsal"):
         apply(rdflib.Graph() + graph, links, core, ds, path, register=register)
@@ -804,7 +813,15 @@ def test_approved_term_changes_update_graph_and_delivery_rows(tmp_path):
     with pytest.raises(ValueError, match="unique rows"):
         apply(rdflib.Graph() + graph, duplicated, core, ds, path, register=register, rehearsal=True)
 
+    incomplete_source = rdflib.Graph() + core
+    incomplete_source.remove((publication, DCTERMS.publisher, None))
+    with pytest.raises(ValueError, match="lacks publisher"):
+        apply(rdflib.Graph() + graph, links, incomplete_source, ds, path, register=register, rehearsal=True)
+
     result, decisions = apply(graph, links, core, ds, path, register=register, rehearsal=True)
+    assert (measure, SKOS.definition, rdflib.Literal("Updated definition", lang="en")) in graph
+    assert (measure, DCTERMS.source, publication) in graph
+    assert (publication, RDF.type, DCTERMS.BibliographicResource) not in graph
     assert decisions == ["TRAINING-1"]
     assert set(graph.objects(measure, SKOS.prefLabel)) == {rdflib.Literal("Preferred spelling", lang="en")}
     assert set(graph.objects(measure, SKOS.altLabel)) == {rdflib.Literal("Old name", lang="en")}

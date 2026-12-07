@@ -13,9 +13,14 @@ def test_rendered_catalogue_preserves_question_ids_and_classification_fact_route
     assert cat.version == "dsbp-1.0"
     assert Counter(q["section"] for q in cat.questions) == {
         "1": 6, "2": 5, "3": 13, "4": 8, "5": 4, "6": 9, "7": 10,
-        "D": 10, "P": 8, "T": 8, "R": 9, "N": 13,
+        "D": 10, "P": 8, "T": 10, "R": 9, "N": 13,
     }
     assert len(cat.by_id) == len(cat.questions)
+    for field in ("T9", "T10"):
+        evidence = cat.by_id[field]
+        assert evidence["required"] == "required"
+        assert not rules.is_asked(cat, {}, evidence)
+        assert rules.is_asked(cat, {"T3": "A revised measure definition."}, evidence)
     assert len({cat.form_of(q) for q in cat.questions}) == 6
     assert not {"4.2", "4.3", "4.4", "4.5", "4.6", "4.7"} & set(cat.by_id)
     assert cat.by_id["4.1"]["source"] == "choices:yes-no"

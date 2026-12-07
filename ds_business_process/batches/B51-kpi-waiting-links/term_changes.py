@@ -3,21 +3,25 @@
 import json
 import re
 
-from rdflib import Literal, URIRef
-from rdflib.namespace import RDF, SKOS
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, RDF, SKOS
 from rdflib.util import from_n3
 
+from dsbp_checks import require_public_bibliography
 
-def apply(graph, links, core, ds, path, *, register, rehearsal=False):
+
+def apply(graph, links, core, ds, path, *, register, party_path=None, rehearsal=False):
     records = json.loads(path.read_bytes())
     if not isinstance(records, list):
         raise ValueError("The measure term changes must be an ordered JSON list.")
     applied = set()
     decisions = []
+    party = None
     known_decisions = (set(re.findall(r"^\| (DSBP-DEC-[0-9]{4,}) \|", register.read_text(encoding="utf-8"), re.M))
                        if records else set())
     for record in records:
-        if not isinstance(record, dict) or set(record) != {"proposal", "approval", "decision", "subject", "changes"}:
+        required = {"proposal", "approval", "decision", "subject", "changes"}
+        if not isinstance(record, dict) or set(record) - {"definitionEvidence"} != required:
             raise ValueError("A measure term change needs proposal and approval digests, a decision, subject and changes.")
         sequence, decision = record["proposal"], record["decision"]
         if not isinstance(sequence, str) or not re.fullmatch(r"[0-9a-f]{64}", sequence) or sequence in applied:
@@ -43,12 +47,17 @@ def apply(graph, links, core, ds, path, *, register, rehearsal=False):
         changes = record["changes"]
         if not isinstance(changes, list) or not changes:
             raise ValueError("An approved measure term change needs at least one RDF edit.")
+        citation = None
+        if "definitionEvidence" in record:
+            if party is None and party_path is not None:
+                party = Graph().parse(party_path, format="turtle")
+            citation = public_citation(record["definitionEvidence"], (graph, core, party))
         predicates = set()
         for row in changes:
             if not isinstance(row, dict) or set(row) != {"predicate", "remove", "add"}:
                 raise ValueError("A measure RDF edit needs a predicate and its removals and additions.")
             predicate = URIRef(row["predicate"])
-            if predicate not in {SKOS.prefLabel, SKOS.altLabel, ds.informsProcess} or predicate in predicates:
+            if predicate not in {SKOS.prefLabel, SKOS.altLabel, SKOS.definition, ds.informsProcess, DCTERMS.source} or predicate in predicates:
                 raise ValueError(f"Unsupported or repeated measure term predicate: {predicate}.")
             predicates.add(predicate)
             removed, added = terms(row["remove"]), terms(row["add"])
@@ -57,13 +66,22 @@ def apply(graph, links, core, ds, path, *, register, rehearsal=False):
                 raise ValueError(f"The approved edit of {predicate} does not match the current measure.")
             if predicate == ds.informsProcess:
                 links = edit_links(graph, links, core, ds, measure, decision, removed, added)
+            elif predicate == DCTERMS.source:
+                if citation is None or removed or added != {citation}:
+                    raise ValueError("Add only the approved definition source to the measure.")
             elif any(not isinstance(term, Literal) or term.language != "en" or not str(term).strip()
                      for term in removed | added):
-                raise ValueError("Measure names and aliases must be English literals.")
+                raise ValueError("Measure names, aliases and definitions must be English literals.")
             for term in removed:
                 graph.remove((measure, predicate, term))
             for term in added:
                 graph.add((measure, predicate, term))
+        if SKOS.definition in predicates:
+            definitions = set(graph.objects(measure, SKOS.definition))
+            if citation is None or len(definitions) != 1 or (measure, DCTERMS.source, citation) not in graph:
+                raise ValueError("A revised definition needs one definition and its approved public citation.")
+        elif citation is not None:
+            raise ValueError("A definition evidence record needs a revised definition.")
         preferred = list(graph.objects(measure, SKOS.prefLabel))
         aliases = [str(term).casefold() for term in graph.objects(measure, SKOS.altLabel)]
         if len(aliases) != len(set(aliases)):
@@ -72,6 +90,19 @@ def apply(graph, links, core, ds, path, *, register, rehearsal=False):
                 or str(preferred[0]).casefold() in aliases):
             raise ValueError(f"The approved change gives {measure} an invalid preferred label.")
     return links, decisions
+
+
+def public_citation(evidence, dependencies):
+    if (not isinstance(evidence, dict) or set(evidence) != {"source", "locator"}
+            or any(not isinstance(value, str) or not value.strip() for value in evidence.values())):
+        raise ValueError("A definition evidence record needs one public source IRI and its supporting locator.")
+    source = URIRef(evidence["source"])
+    owners = [owner for owner in dependencies if owner is not None
+              and (source, RDF.type, DCTERMS.BibliographicResource) in owner]
+    if len(owners) != 1:
+        raise ValueError(f"The definition needs one public bibliography owner in the KPI dependencies: {source}.")
+    require_public_bibliography(owners[0], source)
+    return source
 
 
 def terms(values):
