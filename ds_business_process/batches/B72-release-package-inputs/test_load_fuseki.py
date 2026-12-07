@@ -232,6 +232,13 @@ def spark(rdfstore, monkeypatch):
             return table in self.tables
 
         def sql(self, sql):
+            create_staging = re.match(r"CREATE TABLE (\S+) \(", sql)
+            if create_staging:
+                if create_staging[1] in self.tables:
+                    raise RuntimeError("Staging already exists")
+                result = super().sql(sql.replace("CREATE TABLE ", "CREATE OR REPLACE TABLE ", 1))
+                self.statements[-1] = sql
+                return result
             create = re.fullmatch(r"CREATE TABLE (\S+) USING DELTA AS SELECT \* FROM (\S+)", sql)
             if not create:
                 return super().sql(sql)
@@ -254,7 +261,7 @@ def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_packa
     assert report["source_commit"] == "source-commit" and report["table"] == table
     assert report["staging"]["hashes_equal"] and report["hashes_equal"]
     assert set(spark.tables) == {table}
-    assert spark.statements[0].startswith(f"CREATE OR REPLACE TABLE {table}__staging_")
+    assert spark.statements[0].startswith(f"CREATE TABLE {table}__staging_")
     assert any(statement.startswith(f"CREATE TABLE {table} USING DELTA AS SELECT * FROM ")
                for statement in spark.statements)
 
