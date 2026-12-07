@@ -519,19 +519,26 @@ and a public source IRI from the selected dependencies.
 | `summary.json` | One `term` IRI, `meaning` and `example` for each class, property and named shape. |
 
 Use `https://example.org/ds-bp/draft/<module>/` for example subjects.
-Keep these example graphs with the draft evidence. The packaged ontology
+Give each named shape a focus node in the passing graph. Refer to a
+draft term or example in each competency query. Keep the example graphs
+with the draft evidence. The packaged ontology
 uses the model and its shapes.
 
 Run `python -m ds_business_process.intake check-module-draft "$draft"`
 with `--module "$module" --source "$bundle" --index "$index" --out "$report"`.
 Add `--requires "$dependency"` for each direct dependency and `--preview`
-for a marked preview. Include `--with pyshacl==0.40.2` in the uv
+for a marked preview. Include `--with pyshacl==0.40.2 --with owlrl==7.6.2` in the uv
 dependencies. Use a new report file outside both input directories.
 
+The checker runs OWL 2 RL on the dependency closure, then on the same
+reference with the draft and its passing examples. It checks for
+contradictions and new statements about existing terms. An inference from
+an existing inverse or symmetric property can link back to a new term.
+
 The report records the exact source commit, dependency pins, file hashes,
-competency results, failed-shape examples and summary check. Carry the
-report into the reasoning, independent review and approval steps before
-the module enters the release.
+competency results, failed-shape examples, summary and reasoning check.
+It also records the checker hashes and tool versions.
+Carry it into independent review and approval before registering the module.
 
 ## Practice with a filled form
 

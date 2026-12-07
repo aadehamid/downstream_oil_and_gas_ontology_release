@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
+from importlib.metadata import version
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from rdflib.plugins.sparql.algebra import translateQuery
 from rdflib.plugins.sparql.parser import parseQuery
 from rdflib.plugins.sparql.parserutils import CompValue
 
-from ds_business_process.intake import approval, build_picklists, check_answers, module_registration, request_validation
+from ds_business_process.intake import approval, build_picklists, check_answers, draft_reasoning, module_registration, request_validation
 from ds_business_process.validation.dsbp_checks import DSBP, fixture_defects, require_public_bibliography
 
 FILES = ("model.ttl", "shapes.ttl", "questions.json", "examples.json", "summary.json")
@@ -42,25 +43,31 @@ def turtle(text, path):
         raise ValueError(f"Invalid Turtle in {path}: {error}") from None
 
 
-def local_query(text):
-    """Parse an ASK or SELECT over supplied graphs. Refuse remote clauses before evaluation."""
-    from pyparsing import ParseBaseException
-
-    try:
-        tree = parseQuery(text)
-    except ParseBaseException as error:
-        raise ValueError(f"Invalid competency query: {error}") from None
-
+def query_nodes(tree):
     pending = [tree]
     while pending:
         value = pending.pop()
-        if isinstance(value, CompValue) and value.name in {"ServiceGraphPattern", "DatasetClause"}:
-            raise ValueError("Draft queries must use the supplied graph. SERVICE and dataset clauses are unavailable.")
+        yield value
         if isinstance(value, dict):
             pending.extend(value.values())
         elif isinstance(value, (list, tuple, ParseResults)):
             pending.extend(value)
-    query = translateQuery(tree)
+
+
+def local_query(text):
+    """Parse an ASK or SELECT over supplied graphs. Refuse external and named graph clauses."""
+    try:
+        tree = parseQuery(text)
+    except Exception as error:
+        raise ValueError(f"Invalid competency query: {error}") from None
+
+    unavailable = {"ServiceGraphPattern", "DatasetClause", "GraphGraphPattern"}
+    if any(isinstance(value, CompValue) and value.name in unavailable for value in query_nodes(tree)):
+        raise ValueError("Draft queries must use the supplied graph. SERVICE, GRAPH and dataset clauses are unavailable.")
+    try:
+        query = translateQuery(tree)
+    except Exception as error:
+        raise ValueError(f"Invalid competency query: {error}") from None
     if query.algebra.name not in {"SelectQuery", "AskQuery"}:
         raise ValueError("A draft competency question needs an ASK or SELECT query.")
     return query
@@ -124,6 +131,8 @@ def validate_shape_scope(shapes, namespace, terms, properties):
         raise ValueError("Use named node shapes in the module's shapes namespace.")
     if any(predicate not in SHACL_CORE for predicate in shapes.predicates()):
         raise ValueError("Use active SHACL Core constraints in the draft.")
+    if any(subject not in roots for target in TARGETS for subject in shapes.subjects(target, None)):
+        raise ValueError("Only named root shapes may declare a target.")
     reached_by_root = {}
     for root in roots:
         reachable, pending = set(), [root]
@@ -145,7 +154,7 @@ def validate_shape_scope(shapes, namespace, terms, properties):
     return reached_by_root
 
 
-def question_ids(data, questions):
+def question_ids(data, questions, namespaces):
     if not isinstance(questions, list) or not questions:
         raise ValueError("Provide at least one competency question.")
     seen = set()
@@ -154,26 +163,70 @@ def question_ids(data, questions):
                 or any(not isinstance(row[key], str) or not row[key].strip() for key in ("id", "question", "sparql"))
                 or row["id"] in seen):
             raise ValueError("Each competency question needs a distinct ID, question, query and expected result.")
-        result = data.query(local_query(row["sparql"]))
+        query = local_query(row["sparql"])
+        from rdflib.paths import Path as RDFPath
+
+        references = list(query_nodes(query.algebra))
+        values = []
+        while references:
+            term = references.pop()
+            if isinstance(term, URIRef):
+                values.append(term)
+            elif isinstance(term, RDFPath):
+                parts = vars(term).values()
+                references.extend(value for part in parts for value in (part if isinstance(part, list) else [part]))
+        if not any(str(term).startswith(namespaces) for term in values):
+            raise ValueError(f"Competency question {row['id']} must refer to a draft term or example.")
         expected = row["expected"]
-        if result.type == "ASK":
-            matches = type(expected) is bool and result.askAnswer == expected
-        else:
-            matches = (isinstance(expected, list) and bool(expected)
-                       and all(isinstance(item, list) and len(item) == len(result.vars)
-                               and all(isinstance(value, str) for value in item) for item in expected)
-                       and Counter(tuple(str(v) if v is not None else "" for v in record) for record in result)
-                       == Counter(tuple(record) for record in expected))
+        try:
+            result = data.query(query)
+            if result.type == "ASK":
+                matches = type(expected) is bool and result.askAnswer == expected
+            else:
+                matches = (isinstance(expected, list) and bool(expected)
+                           and all(isinstance(item, list) and len(item) == len(result.vars)
+                                   and all(isinstance(value, str) for value in item) for item in expected)
+                           and Counter(tuple(str(v) if v is not None else "" for v in record) for record in result)
+                           == Counter(tuple(record) for record in expected))
+        except Exception as error:
+            raise ValueError(f"Could not run draft competency question {row['id']}: {error}") from None
         if not matches:
             raise ValueError(f"Competency answer differs for {row['id']}.")
         seen.add(row["id"])
     return sorted(seen)
 
 
-def check_examples(reference, data, shapes, examples, example_namespace, reachable):
+def validate_draft_shapes(data, shapes, *, focus=None, advanced=False):
     from pyshacl import validate
 
-    conforms, _, report = validate(reference + data, shacl_graph=shapes)
+    try:
+        conforms, report, summary = validate(data, shacl_graph=shapes, advanced=advanced, focus_nodes=focus)
+    except Exception as error:
+        raise ValueError(f"Could not validate draft shapes: {error}") from None
+    if not isinstance(report, Graph):
+        raise ValueError(f"Could not validate draft shapes: {summary}")
+    return conforms, report, summary
+
+
+def require_passing_targets(reference, examples, shapes, roots):
+    example_nodes = set(examples.subjects()) | set(examples.objects())
+    data = reference + examples
+    for root in roots:
+        focus = set(shapes.objects(root, SH.targetNode))
+        for cls in shapes.objects(root, SH.targetClass):
+            for child in data.transitive_subjects(RDFS.subClassOf, cls):
+                focus.update(data.subjects(RDF.type, child))
+        for predicate in shapes.objects(root, SH.targetSubjectsOf):
+            focus.update(data.subjects(predicate, None))
+        for predicate in shapes.objects(root, SH.targetObjectsOf):
+            focus.update(data.objects(None, predicate))
+        if not focus & example_nodes:
+            raise ValueError(f"Give shape {root} a focus node in the passing example.")
+
+
+def check_examples(reference, data, shapes, examples, example_namespace, reachable):
+    require_passing_targets(reference, data, shapes, reachable)
+    conforms, _, report = validate_draft_shapes(reference + data, shapes)
     if not conforms:
         raise ValueError(f"The passing draft example violates its shapes:\n{report}")
     broken, ids = set(), set()
@@ -191,7 +244,7 @@ def check_examples(reference, data, shapes, examples, example_namespace, reachab
                 or fixture_defects(add, reference, example_namespace)):
             raise ValueError(f"{item['id']} must edit the isolated example graph only.")
         changed = reference + (data - remove) + add
-        conforms, reports, _ = validate(changed, shacl_graph=shapes)
+        conforms, reports, _ = validate_draft_shapes(changed, shapes)
         failed = set(reports.objects(None, SH.sourceShape))
         if conforms or not failed & reachable[root]:
             raise ValueError(f"{item['id']} did not fail its named shape {root}.")
@@ -233,17 +286,18 @@ def review_draft(files, key, dependency_data, dependency_shapes):
     if not passing or defects:
         raise ValueError("The passing example needs local example facts. " + " ".join(defects))
     failed = check_examples(reference, passing, shapes, examples["fail"], example_namespace, reachable)
-    from pyshacl import validate
-
     focus = sorted(terms | set(passing.subjects()), key=str)
     if dependency_shapes:
-        conforms, _, report = validate(reference + passing, shacl_graph=dependency_shapes, advanced=True, focus_nodes=focus)
+        conforms, _, report = validate_draft_shapes(reference + passing, dependency_shapes, advanced=True, focus=focus)
         if not conforms:
             raise ValueError(f"A new term or example violates a dependency shape:\n{report}")
-    questions = question_ids(reference + passing, json.loads(files["questions.json"], object_pairs_hook=approval.unique_fields))
+    questions = question_ids(reference + passing,
+                             json.loads(files["questions.json"], object_pairs_hook=approval.unique_fields),
+                             (namespace, example_namespace))
     summary_terms(json.loads(files["summary.json"], object_pairs_hook=approval.unique_fields),
                   set(model.subjects(RDF.type, OWL.Class)) | properties | reachable.keys())
-    return {"questions": questions, "failingExamples": failed, "summary": "pass"}
+    draft_reasoning.check_reasoning(dependency_data, model, passing, (namespace, example_namespace))
+    return {"questions": questions, "failingExamples": failed, "summary": "pass", "reasoning": "pass"}
 
 
 def main(argv=None, *, prog=None):
@@ -287,7 +341,10 @@ def main(argv=None, *, prog=None):
             shapes += build_picklists.read_graph(args.source, selected["packageRecords"][key]["shapes"])
         result = review_draft(files, args.module, data, shapes)
         report = {
-            "checks": ["model", "shapes", "competency", "examples", "summary"],
+            "checks": ["model", "shapes", "competency", "examples", "summary", "owl-rl"],
+            "checker": {Path(path).name: sha256(Path(path).read_bytes()).hexdigest()
+                        for path in (__file__, draft_reasoning.__file__)},
+            "toolVersions": {name: version(name) for name in ("rdflib", "pyshacl", "owlrl")},
             "format": 1, "module": args.module, "preview": bool(selected.get("preview")), "commit": selected["commit"],
             "packageIndexSha256": sha256(index).hexdigest(), "requires": {key: inputs[key]["version"] for key in args.requires},
             "files": {name: sha256(content).hexdigest() for name, content in files.items()}, **result,
@@ -296,5 +353,5 @@ def main(argv=None, *, prog=None):
                                      "draft check report")
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
-    print("The draft's competency questions, examples and summary passed.")
+    print("The draft's competency questions, examples, summary and OWL RL check passed.")
     return 0

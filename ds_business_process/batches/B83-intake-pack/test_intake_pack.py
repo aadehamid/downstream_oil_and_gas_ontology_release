@@ -1107,7 +1107,7 @@ def test_module_draft_checks_answers_and_each_negative_shape():
         "summary.json": json.dumps(summary),
     }
     assert review_draft(files, "example-draft", reference, Graph()) == {
-        "questions": ["Q1"], "failingExamples": ["missing-label"], "summary": "pass",
+        "questions": ["Q1"], "failingExamples": ["missing-label"], "summary": "pass", "reasoning": "pass",
     }
     questions[0]["expected"] = [[local + "unknown"]]
     with pytest.raises(ValueError, match="Competency answer differs"):
@@ -1117,6 +1117,12 @@ def test_module_draft_checks_answers_and_each_negative_shape():
     with pytest.raises(ValueError, match="failing example for every named node shape"):
         review_draft({**files, "examples.json": json.dumps(examples)}, "example-draft", reference, Graph())
     examples["fail"] = original
+    examples["pass"] = f'<{local}entry> <http://www.w3.org/2000/01/rdf-schema#label> "Unrelated"@en .'
+    with pytest.raises(ValueError, match="focus node in the passing example"):
+        review_draft({**files, "examples.json": json.dumps(examples)}, "example-draft", reference, Graph())
+    nested = shapes.replace("sh:minCount 1", f"sh:minCount 1 ; sh:targetClass <{term}>")
+    with pytest.raises(ValueError, match="Only named root shapes"):
+        review_draft({**files, "shapes.ttl": nested}, "example-draft", reference, Graph())
     with pytest.raises(ValueError, match="may declare only new terms"):
         review_draft({**files, "model.ttl": model.replace(term, str(source))}, "example-draft", reference, Graph())
 
@@ -1124,6 +1130,7 @@ def test_module_draft_checks_answers_and_each_negative_shape():
 @pytest.mark.parametrize("query", [
     "SELECT ?subject FROM <https://example.org/dataset> WHERE { ?subject ?p ?o }",
     "ASK { SERVICE <https://example.org/sparql> { ?subject ?p ?o } }",
+    "ASK { GRAPH <https://example.org/graph> { ?subject ?p ?o } }",
     "SELECT ?subject WHERE { { SELECT ?subject WHERE { SERVICE <https://example.org/sparql> { ?subject ?p ?o } } } }",
 ])
 def test_module_draft_does_not_run_queries_outside_the_given_graph(query):
@@ -1131,3 +1138,105 @@ def test_module_draft_does_not_run_queries_outside_the_given_graph(query):
 
     with pytest.raises(ValueError, match="must use the supplied graph"):
         local_query(query)
+
+
+def test_draft_reasoning_allows_only_the_expected_inferred_backlink():
+    from rdflib import Graph, Namespace
+    from rdflib.namespace import OWL, RDF
+
+    from ds_business_process.intake.draft_reasoning import check_reasoning
+
+    ref = Namespace("https://example.org/existing/")
+    own = Namespace("https://example.org/draft/")
+    baseline = Graph()
+    baseline.add((ref.thing, RDF.type, OWL.NamedIndividual))
+    baseline.add((ref.forward, RDF.type, OWL.ObjectProperty))
+    baseline.add((ref.reverse, RDF.type, OWL.ObjectProperty))
+    baseline.add((ref.forward, OWL.inverseOf, ref.reverse))
+    example = Graph()
+    example.add((own.thing, ref.forward, ref.thing))
+    check_reasoning(baseline, Graph(), example, (str(own),))
+
+    example.add((ref.thing, ref.reverse, own.thing))
+    with pytest.raises(ValueError, match="new statements about existing terms"):
+        check_reasoning(baseline, Graph(), example, (str(own),))
+
+
+def test_draft_reasoning_refuses_inconsistent_example():
+    from rdflib import Graph, Namespace
+    from rdflib.namespace import OWL, RDF
+
+    from ds_business_process.intake.draft_reasoning import check_reasoning
+
+    own = Namespace("https://example.org/draft/")
+    model = Graph()
+    model.add((own.First, RDF.type, OWL.Class))
+    model.add((own.Second, RDF.type, OWL.Class))
+    model.add((own.First, OWL.disjointWith, own.Second))
+    example = Graph()
+    example.add((own.thing, RDF.type, own.First))
+    check_reasoning(Graph(), model, example, (str(own),))
+
+    example.add((own.thing, RDF.type, own.Second))
+    with pytest.raises(ValueError, match="contradiction with the draft"):
+        check_reasoning(Graph(), model, example, (str(own),))
+
+
+def test_draft_reasoning_refuses_nonlocal_entailment_without_an_asserted_edit():
+    from rdflib import Graph, Namespace
+    from rdflib.namespace import OWL, RDF, RDFS
+
+    from ds_business_process.intake.draft_reasoning import check_reasoning
+
+    ref = Namespace("https://example.org/existing/")
+    own = Namespace("https://example.org/draft/")
+    baseline = Graph()
+    baseline.add((ref.Category, RDF.type, OWL.Class))
+    baseline.add((ref.item, RDF.type, OWL.NamedIndividual))
+    model = Graph()
+    model.add((own.pointsTo, RDF.type, OWL.ObjectProperty))
+    model.add((own.pointsTo, RDFS.range, ref.Category))
+    examples = Graph()
+    examples.add((own.example, own.pointsTo, ref.item))
+    with pytest.raises(ValueError, match="new statements about existing terms") as failure:
+        check_reasoning(baseline, model, examples, (str(own),))
+    assert ref.item.n3() in str(failure.value)
+    assert ref.Category.n3() in str(failure.value)
+
+
+def test_module_draft_receipt_binds_exact_input_bytes_and_refuses_overwrite(tmp_path, monkeypatch, capsys):
+    from hashlib import sha256
+
+    from ds_business_process.intake import check_module_draft
+
+    folder = tmp_path / "draft"
+    bundle = tmp_path / "bundle"
+    folder.mkdir()
+    bundle.mkdir()
+    contents = {name: name.encode() for name in check_module_draft.FILES}
+    for name, value in contents.items():
+        (folder / name).write_bytes(value)
+    index, report = bundle / "index.json", tmp_path / "receipt.json"
+    index.write_bytes(b"verified preview index")
+    verifier = check_module_draft.build_picklists.package_index()
+
+    def checked(source, content, *, allow_preview):
+        assert source == bundle and content == index.read_bytes() and allow_preview
+        return {"inputs": [], "packageRecords": {}, "commit": "a" * 40, "preview": True}
+
+    monkeypatch.setattr(verifier, "verify_index_bytes", checked)
+    monkeypatch.setattr(check_module_draft.build_picklists, "package_index", lambda: verifier)
+    monkeypatch.setattr(check_module_draft, "review_draft", lambda files, *_: {"summary": "pass"} if files == contents else {})
+    args = [str(folder), "--module", "example-draft", "--source", str(bundle), "--index", str(index), "--preview"]
+    assert check_module_draft.main([*args, "--out", str(report)]) == 0
+    record = json.loads(report.read_bytes())
+    assert record["packageIndexSha256"] == sha256(index.read_bytes()).hexdigest()
+    assert record["files"] == {name: sha256(value).hexdigest() for name, value in contents.items()}
+    with pytest.raises(SystemExit) as conflict:
+        check_module_draft.main([*args, "--out", str(report)])
+    assert conflict.value.code == 2
+    assert "already exists" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as unknown:
+        check_module_draft.main([*args, "--requires", "missing", "--out", str(tmp_path / "missing.json")])
+    assert unknown.value.code == 2
+    assert not (tmp_path / "missing.json").exists()
