@@ -21,3 +21,17 @@ Use a qualified DCAT relationship with the deployment-defined design-link role t
 Use the Technical Graph vocabulary in the default graph for the asset transition and deployment queries. Load KPI definitions when validating reported measures. The accountability replay also loads Core, Organization, Value Stream and Data Product. To validate its design and placement records, include the Integration vocabulary and shapes. In Q48, Q48b, Q49 and Q71, bind the `profile:` terms to the deployment’s role and layer identifiers before running on deployment data. [Replay inputs](../../regression/cases.json)
 
 Run the [package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions) to check the saved answers with synthetic deployment records.
+
+## Export saved table discovery evidence
+
+Use the [scoped Databricks discovery procedure](../../projection/README.md#collect-deployment-metadata-and-lineage). Save the report in the operator directory. Set `discovery_report` to that report, `deployment_namespace` to an HTTPS namespace you control that ends in a slash, and `observation_graph_file` to a new output file. Keep the report with the exported graph. The command reads files and makes no store connection.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/export_technical_discovery.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/export_technical_discovery.py \
+    --discovery "$discovery_report" --namespace "$deployment_namespace" > "$observation_graph_file"
+```
+
+The export creates one named graph with observed assets and qualified direct relationships. It retains the exact input digest. Each reported table-lineage relationship carries the latest event time in the saved report and any associated entity identifiers. Dependencies read from metric-view definitions use a separate relationship role. If a definition names a source outside the collected inventory, the export retains the unresolved name on the view. [Databricks lineage fields](https://docs.databricks.com/aws/en/admin/system-tables/lineage) · [Databricks metric-view sources](https://docs.databricks.com/aws/en/uc-semantics/metric-views/basic-modeling) · [DCAT qualified relationships](https://www.w3.org/TR/vocab-dcat-3/#Property:resource_qualified_relation)
+
+Keep asset versions, executions, designated builders and measure mappings in the deployment's verified records. The saved table inventory cannot establish those facts. The export currently covers table-level evidence. [PROV-O entities, activities and derivation](https://www.w3.org/TR/prov-o/)
