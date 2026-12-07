@@ -36,6 +36,7 @@ NEW_MEASURE_OUTPUTS = {
         "q13c-measure-natures", "q27b-typical-kpis", "q28-measure-population", "q29-grain",
         "q33b-measure-of-process", "q34b-measure-components",
         "q37a-typical-kpi-placement", "q39b-meaning-dependents", "q44-sources",
+        "q44b-evidence-priority", "q44c-multiple-cited-sources",
     )),
 }
 

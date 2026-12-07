@@ -41,7 +41,8 @@ BENZENE_GRAIN = "Per refinery and 14-day sampling period, as a rolling average o
 BENZENE_SOURCE = URIRef("https://www.ecfr.gov/current/title-40/section-63.658")
 GRAIN_QUERY = HERE.parents[1] / "regression/queries/q29-grain.rq"
 GRAIN_ANSWER = HERE.parents[1] / "regression/answers/q29-grain.csv"
-CATALOGUE_ANSWERS = ("q37a-typical-kpi-placement", "q39b-meaning-dependents", "q44-sources")
+CATALOGUE_ANSWERS = ("q37a-typical-kpi-placement", "q39b-meaning-dependents", "q44-sources",
+                     "q44b-evidence-priority", "q44c-multiple-cited-sources")
 GRAIN_SHAPE = r"""
 shp:Measure sh:class dsbp:MeasureDefinition ;
     sh:property shp:Grain ;
@@ -468,6 +469,9 @@ def extend_measure_answers(out, additions, graphs):
     new_rows = {name: [] for name in (
         "q27b-typical-kpis", "q28-measure-population", "q34b-measure-components", *CATALOGUE_ANSWERS,
     )}
+    priority_question = "q44b-evidence-priority"
+    cited_sources = {row["source"] for row in rows_of(out[f"answer:{priority_question}"])}
+    priorities = None
     for row in additions:
         notation, measure = row["notation"], row["measure"]
         iri = str(b35.m_iri(notation))
@@ -490,11 +494,21 @@ def extend_measure_answers(out, additions, graphs):
                 new_rows["q34b-measure-components"].append(
                     (notation, component.rsplit("/", 1)[-1], str(DS[f"component-role/{part['role']}"])))
                 dependents.append((component, str(DS.componentMeasure), iri, "definition"))
-        for evidence in measure["definitionEvidence"]:
+        evidence_rows = measure["definitionEvidence"]
+        if len(evidence_rows) > 1:
+            new_rows["q44c-multiple-cited-sources"].append((iri, str(len(evidence_rows)), ""))
+        for evidence in evidence_rows:
             source = evidence["source"]
             owner = graphs[evidence["sourceOwner"]]
             title = str(owner.value(URIRef(source), DCTERMS.title, any=False) or "")
             new_rows["q44-sources"].append((iri, str(DCTERMS.source), source, title))
+            if source not in cited_sources:
+                if priorities is None:
+                    priorities = rdflib.Graph().parse(b35.DSBP_ROOT / "ontology/integration/integration.ttl")
+                tier = priorities.value(URIRef(source), DS.evidenceTier, any=False)
+                rank = priorities.value(tier, DS.rank, any=False) if tier is not None else None
+                new_rows[priority_question].append((source, str(tier or ""), str(rank or "")))
+                cited_sources.add(source)
             if source == measure["populationSource"]:
                 new_rows["q44-sources"].append((iri, str(DS.measurePopulation), source, title))
     out[f"answer:{nature_query}"] = b35.csv_text(b35.HEADERS[nature_query], sorted(counts.items()))
