@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+KNOWN-OPEN-ITEMS.md,migrate-generalized,generalized,ds_business_process/KNOWN-OPEN-ITEMS.md,"Carry forward operator and validation gaps, deployment decisions, intake limits and modeling follow-up using the current package and store architecture.",GOAL.md done lines 5 and 10–16,,,,
