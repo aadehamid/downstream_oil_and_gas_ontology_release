@@ -29,9 +29,10 @@ FILES = {
 }
 
 
-def load_selection(source, index, *, preview=False, deployment=None, settings_content=None):
+def load_selection(source, index, *, preview=False, deployment=None, settings_content=None, catalogue_content=None):
     """Load the questions and build their choices from the selected packages."""
-    cat = classification.apply(catalogue.load(HERE, settings_content=settings_content))
+    cat = classification.apply(catalogue.load(HERE, settings_content=settings_content,
+                                             catalogue_content=catalogue_content))
     options = {"deployment": deployment} if deployment is not None else {}
     built = build_picklists.build(source, index, preview=preview, **options)
     picklist_settings.apply_settings(built, cat.pick_lists)

@@ -145,6 +145,7 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     built = {
         "release": cat.release,
         "commit": "a" * 40,
+        "packageIndexSha256": "b" * 64,
         "versions": {"core": "1.0.0"},
         "lists": {name: [] for name in cat.ontology_lists},
     }
@@ -186,6 +187,43 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     report = tmp_path / report_name
     assert "the intake is complete and signed" in report.read_text(encoding="utf-8")
     assert f"Saved the report as {report_name}." in output
+
+    receipt = tmp_path / "checked-request.json"
+    assert intake_main(["check", *args, *options, "--checked-request", str(receipt)]) == 0
+    saved = receipt.read_bytes()
+    recorded = json.loads(saved)
+    assert recorded["request"]["form"] == intake.form
+    assert recorded["request"]["answers"]["P2"] == intake.answers["P2"]
+    assert recorded["selection"]["packageIndexSha256"] == "b" * 64
+    assert recorded["selection"]["commit"] == "a" * 40
+    assert recorded["selection"]["preview"] is False
+    assert "Saved the checked request" in capsys.readouterr().out
+    assert intake_main(["check", *args, *options, "--verify-request", str(receipt)]) == 0
+    assert "Verified the checked request" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit) as duplicate:
+        intake_main(["check", *args, *options, "--checked-request", str(receipt)])
+    assert duplicate.value.code == 2 and receipt.read_bytes() == saved
+
+    intake.sign_offs["architect"]["name"] = "Another reviewer"
+    save()
+    with pytest.raises(SystemExit) as changed:
+        intake_main(["check", *args, *options, "--verify-request", str(receipt)])
+    assert changed.value.code == 2
+    assert "differs from the saved request" in capsys.readouterr().err
+    assert receipt.read_bytes() == saved
+
+    intake.sign_offs["architect"]["name"] = recorded["request"]["sign_offs"]["architect"]["name"]
+    save()
+    built["packageIndexSha256"] = "c" * 64
+    alternate_pack = tmp_path / "alternate"
+    intake_main([*build[:5], "--out", str(alternate_pack), *options])
+    revised_args = [str(alternate_pack) if value == str(pack) else value for value in args]
+    with pytest.raises(SystemExit) as revised:
+        intake_main(["check", *revised_args, *options, "--verify-request", str(receipt)])
+    assert revised.value.code == 2
+    assert "differs from the saved request" in capsys.readouterr().err
+    built["packageIndexSha256"] = "b" * 64
 
     for protected in (source, pack):
         protected_input = protected / filled.name
@@ -229,6 +267,10 @@ def test_check_command_checks_the_same_workflow_in_both_formats(tmp_path, monkey
     missing = f"{cat.roles['architect']['short']} has not signed"
     assert missing in capsys.readouterr().out
     assert missing in report.read_text(encoding="utf-8")
+
+    unsigned = tmp_path / "unsigned.json"
+    assert intake_main(["check", *args, *options, "--checked-request", str(unsigned)]) == 1
+    assert not unsigned.exists()
 
     (pack / picklist_settings.FILE).write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit) as stale:
@@ -315,7 +357,7 @@ def test_pack_build_verify_and_check_accept_a_directory_alias(tmp_path, monkeypa
     except OSError:
         pytest.skip("This workstation does not allow symlinks.")
     cat = classification.apply(catalogue.load(render_pack.HERE))
-    artefacts = {"release": cat.release, "versions": {"core": "1.0.0"},
+    artefacts = {"release": cat.release, "commit": "a" * 40, "versions": {"core": "1.0.0"},
                  "lists": {name: [] for name in cat.ontology_lists}}
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: artefacts)
     index = tmp_path / "index.json"

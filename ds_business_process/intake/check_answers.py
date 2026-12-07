@@ -1,6 +1,9 @@
 """Check one filled 1.0 intake form against its selected packages."""
 
 from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from os import link
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
@@ -14,24 +17,68 @@ from ds_business_process.intake import answers, build_picklists, catalogue, chec
 
 def run(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None):
     """Read one JSON or workbook answer and return its completeness report."""
+    report, _ = check_request(file, source, index, pack, form=form, preview=preview, deployment=deployment,
+                              settings=settings)
+    return report
+
+
+def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None):
+    """Check the answers and retain the exact inputs used for a proposal review."""
     verifier = build_picklists.package_index()
     settings_content = render_pack.read_settings(source, pack, settings)
+    catalogue_content = verifier.read_regular(HERE / "catalogue.toml")
     cat, data = render_pack.load_selection(source, index, preview=preview, deployment=deployment,
-                                          settings_content=settings_content)
+                                          settings_content=settings_content, catalogue_content=catalogue_content)
     pack = Path(pack)
     if pack.is_symlink():
         raise ValueError("Use the intake pack directory.")
     pack = verifier.operator_directory(pack)
-    for name, expected in (
-        ("catalogue.toml", verifier.read_regular(HERE / "catalogue.toml")),
-        ("settings.toml", settings_content),
-    ):
+    for name, expected in (("catalogue.toml", catalogue_content), ("settings.toml", settings_content)):
         if verifier.read_regular(pack / name) != expected:
             raise ValueError(f"Rebuild the intake pack. Its {name} differs from the checker input.")
-    if verifier.read_regular(pack / picklist_settings.FILE) != picklist_settings.dumps(data).encode("utf-8"):
+    picklists_content = picklist_settings.dumps(data).encode("utf-8")
+    if verifier.read_regular(pack / picklist_settings.FILE) != picklists_content:
         raise ValueError("Rebuild the intake pack. Its pick lists differ from the selected packages and settings.")
     intake = answers.read(file, cat, data["lists"], form)
-    return checker.check(cat, data, intake)
+    report = checker.check(cat, data, intake)
+    selection = {
+        "preview": bool(data.get("preview")),
+        "commit": data["commit"],
+        "packageIndexSha256": data.get("packageIndexSha256"),
+        "catalogueSha256": sha256(catalogue_content).hexdigest(),
+        "settingsSha256": sha256(settings_content).hexdigest(),
+        "pickListsSha256": sha256(picklists_content).hexdigest(),
+    }
+    return report, {"format": 1, "selection": selection, "request": intake.as_dict()}
+
+
+def checked_request_file(args, request):
+    """Save once, or verify the saved request against the current checked inputs."""
+    if not request["selection"]["packageIndexSha256"]:
+        raise ValueError("The checked request requires a verified package index.")
+    verifier = build_picklists.package_index()
+    destination = args.checked_request or args.verify_request
+    protected = [args.file, args.index, *[path for path in (args.settings, args.deployment) if path is not None]]
+    for root in (args.source, args.pack, HERE.parents[1]):
+        verifier.protect_output_paths([destination], protected, root)
+    content = (json.dumps(request, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    if args.verify_request:
+        if verifier.read_operator_file(destination) != content:
+            raise ValueError("The checked request differs from the saved request.")
+        return "Verified"
+
+    directory = verifier.operator_directory(destination.parent)
+    target = directory / destination.name
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=directory, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+        link(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return "Saved"
 
 
 def report_path(file, form):
@@ -76,17 +123,24 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--form", choices=catalogue.FORMS, help="Choose the workbook form. Default: kpi-intake.")
     parser.add_argument("--deployment", type=Path, help="Same deployment Turtle file used to build the pack.")
     parser.add_argument("--settings", type=Path, help="Same intake settings used to build the pack.")
-    parser.add_argument("--report", action="store_true", help="Save the report beside the local answer file.")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--report", action="store_true", help="Save the report beside the local answer file.")
+    output.add_argument("--checked-request", type=Path, help="Save a complete request for proposal review.")
+    output.add_argument("--verify-request", type=Path, help="Check a saved request against current answers and inputs.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     args = parser.parse_args(argv)
     try:
-        report = run(args.file, args.source, args.index, args.pack, form=args.form, preview=args.preview,
-                     deployment=args.deployment, settings=args.settings)
+        report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
+                                        preview=args.preview, deployment=args.deployment, settings=args.settings)
+        receipt = args.checked_request or args.verify_request
+        result = checked_request_file(args, request) if receipt and report.complete else None
         content = report.text()
         saved = save_report(args, content) if args.report else None
         sys.stdout.write(content)
         if saved:
             print(f"Saved the report as {saved.name}.")
+        if result:
+            print(f"{result} the checked request as {receipt.name}.")
         sys.stdout.flush()
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as exc:
         parser.exit(2, f"{exc}\n")

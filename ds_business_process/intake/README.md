@@ -123,6 +123,21 @@ report beside the local answer file. A workbook report includes the selected
 form in its name. The report records the intake disposition and applies no
 ontology change. [Saved answer and report tests](../batches/B83-intake-pack/test_intake_answer_contract.py)
 
+## Save a checked request for proposal review
+
+Run the same check with `--checked-request "$request_record"` in place of
+`--report`. Set `request_record` to a new file in the operator directory.
+The checker saves the selected form's answers and sign-offs with the verified
+package commit, index and intake input hashes. It keeps the preview marker when
+the source is a preview. Keep the record with the proposal and restrict access
+as you do for the filled form. A request that needs work produces no record.
+
+Before review, repeat the command with `--verify-request "$request_record"`.
+Use the same form and package inputs. The command rechecks the form and compares
+the record with those inputs. If the answers, sign-offs or selection changed,
+review the changes and save a new record. Record the change class and approval
+with the proposal. [Classify the change](../HOW-TO-UPDATE.md#classify-the-change-before-editing)
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions
