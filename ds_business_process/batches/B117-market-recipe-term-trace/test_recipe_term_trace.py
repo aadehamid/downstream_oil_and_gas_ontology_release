@@ -20,6 +20,10 @@ FIXTURE = HERE.parent / "B111-weighted-crack-series/fixtures/regional-weights.tt
 SERIES_TABLE = "business_architecture/ontology/market-data/series.csv"
 BENCHMARK_TABLE = "business_architecture/ontology/market-data/benchmarks.csv"
 PUBLIC_SERIES = "B112-predecessor-series-trace/series-trace.csv"
+EXAMPLE_NOTE = "Preserve the issuer-specific recipe evidence with the sourced replay. Qualification example {}. DSBP-DEC-0241."
+PROTECTED_NOTE = "Company planning or deployed recipe evidence stays in the protected predecessor under DSBP-DEC-0241."
+TERM_PREFIXES = (str(OLD["series/"]), str(OLD["leg/"]))
+IDENTITY_PREDICATES = (OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, SKOS.exactMatch, SKOS.closeMatch)
 PUBLIC_PRICE_DEFINITIONS = "B115-predecessor-benchmark-trace/benchmark-trace.csv"
 
 
@@ -71,14 +75,16 @@ def public_fixture_targets(original, qualification):
     return targets
 
 
-def test_all_frozen_recipe_terms_have_their_reviewed_dispositions(graphs):
+@pytest.fixture()
+def rows():
+    return [row for row in read_map(PROJECT / "migration/market-data-term-map.csv")
+            if row["baseline_iri"].startswith(TERM_PREFIXES)]
+
+
+def assert_recipe_trace(graphs, rows):
     original, working, qualification = graphs
-    terms = {term for term in module_terms(original, OLD)
-             if str(term).startswith((str(OLD["series/"]), str(OLD["leg/"])))}
+    terms = {term for term in module_terms(original, OLD) if str(term).startswith(TERM_PREFIXES)}
     assert len(terms) == 43
-    names = set(map(str, terms))
-    ledger = read_map(PROJECT / "migration/market-data-term-map.csv")
-    rows = [row for row in ledger if row["baseline_iri"] in names]
     baseline_subset = Graph()
     for term in terms:
         for statement in original.triples((term, None, None)):
@@ -94,8 +100,16 @@ def test_all_frozen_recipe_terms_have_their_reviewed_dispositions(graphs):
     assert sum(str(term).startswith(str(OLD["series/"])) for term in protected) == 10
     assert sum(str(term).startswith(str(OLD["leg/"])) for term in protected) == 16
 
+    neutral_reference = {DS[str(term).removeprefix(str(OLD))] for term in reference}
+    prices = set(qualification.objects(None, DS.legPriceDefinition))
     graph = working + qualification
-    used_iris = {node for triple in graph for node in triple if isinstance(node, URIRef)}
+    for term in neutral_reference | set(public_examples.values()) | prices:
+        for predicate in IDENTITY_PREDICATES:
+            assert (term, predicate, None) not in graph
+            assert (None, predicate, term) not in graph
+
+    shapes = Graph().parse(PROJECT / "ontology/market-data/market-data-shapes.ttl")
+    used_iris = {node for triple in (graph + shapes) for node in triple if isinstance(node, URIRef)}
     for row in rows:
         term = URIRef(row["baseline_iri"])
         neutral = DS[str(term).removeprefix(str(OLD))]
@@ -107,9 +121,31 @@ def test_all_frozen_recipe_terms_have_their_reviewed_dispositions(graphs):
             assert term not in used_iris and neutral not in used_iris
             if term in public_examples:
                 target = public_examples[term]
-                assert f"Qualification example {target}." in row["note"]
+                assert row["note"] == EXAMPLE_NOTE.format(target)
                 assert (target, RDF.type, None) in qualification
-                assert not any((target, relation, None) in graph or (None, relation, target) in graph
-                               for relation in (OWL.sameAs, SKOS.exactMatch))
             else:
-                assert "protected predecessor" in row["note"]
+                assert row["note"] == PROTECTED_NOTE
+
+
+def test_all_frozen_recipe_terms_have_their_reviewed_dispositions(graphs, rows):
+    assert_recipe_trace(graphs, rows)
+
+
+@pytest.mark.parametrize("defect", ["missing", "bogus", "private target", "wrong public note", "identity"])
+def test_broken_recipe_trace_is_refused(graphs, rows, defect):
+    original, working, qualification = graphs
+    working = Graph() + working
+    if defect == "missing":
+        rows.pop()
+    elif defect == "bogus":
+        rows.append({**rows[0], "baseline_iri": str(OLD["series/fictional"])})
+    elif defect == "private target":
+        row = next(row for row in rows if row["note"] == PROTECTED_NOTE)
+        row["note"] += " Qualification example https://example.org/regional-crack-blend/gulf."
+    elif defect == "wrong public note":
+        row = next(row for row in rows if row["note"].startswith("Preserve the issuer-specific"))
+        row["note"] += " Qualification example https://example.org/regional-crack-blend/unrelated."
+    else:
+        working.add((DS["series/crack-nymex-3-2-1"], OWL.sameAs, DS["series/crack-usgc-lls-3-2-1"]))
+    with pytest.raises(AssertionError):
+        assert_recipe_trace((original, working, qualification), rows)
