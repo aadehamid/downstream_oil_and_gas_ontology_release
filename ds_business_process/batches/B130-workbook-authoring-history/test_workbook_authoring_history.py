@@ -12,8 +12,10 @@ from pyshacl import validate
 from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import SH, SKOS
 
-from ds_business_process.intake import answers, build_picklists, catalogue, checker
-from ds_business_process.validation.dsbp_checks import read_terms
+from ds_business_process.intake import answers, build_picklists, catalogue, checker, classification, picklist_settings
+from ds_business_process.validation.dsbp_checks import (
+    BASELINE_CORE, facts_dispositioned, load, read_map, read_removals, read_terms, relationships_kept,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -26,6 +28,7 @@ SCRIPTS = {
 }
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 FACT = DS["fact/DSBP-F-000001"]
+CORRECTED_FACT = DS["fact/DSBP-F-999999"]
 OTHER_TARGET = DS["process/DSBP-P-000217"]
 CORE = PROJECT / "ontology/core"
 LEDGER = PROJECT / "migration/workbook-authoring-history-files.csv"
@@ -100,17 +103,6 @@ def test_workbook_tool_history_refuses_changed_ledger(receipts, field, value, me
         check_ledger(ledger, {row["predecessor_path"] for row in receipts})
 
 
-def test_pending_workbook_exclusions_need_the_owner_record():
-    selected = HELPER["baseline_git"](REPO, "rev-parse", "HEAD").decode().strip()
-    tracked = HELPER["tree_paths"](REPO, selected)
-    if HELPER["APPROVED_EXCLUSIONS"] in tracked:
-        pytest.skip("The complete approved inventory is checked by the release file audit.")
-    ledger = HELPER["collect"]([LEDGER])
-    verify = HELPER["verify_owner_exclusions"]
-    with pytest.raises(ValueError, match="needs the owner's approved exclusion list"):
-        verify(ledger, REPO, selected, tracked)
-
-
 def test_workbook_history_preserves_the_original_boundary():
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     assert BASELINE in readme
@@ -154,15 +146,17 @@ def test_published_fact_history_links_the_inherited_identifier_to_the_current_fa
 @pytest.fixture()
 def delta(tmp_path):
     working = Graph().parse(CORE / "core.ttl")
-    stage = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
-    graph = stage(working)
+    graph = working
     process = graph.value(FACT, DS.factSubject, any=False)
     predicate = graph.value(FACT, DS.factPredicate, any=False)
     old_target = graph.value(FACT, DS.factObject, any=False)
     note = graph.value(process, SKOS.scopeNote, any=False)
     revised_note = Literal(f"{note} Record discrepancies.", lang=note.language)
-    old = {(process, predicate, old_target), (FACT, DS.factObject, old_target), (process, SKOS.scopeNote, note)}
-    new = {(process, predicate, OTHER_TARGET), (FACT, DS.factObject, OTHER_TARGET), (process, SKOS.scopeNote, revised_note)}
+    previous_fact = set(graph.triples((FACT, None, None)))
+    replacement = {(CORRECTED_FACT, key, OTHER_TARGET if key == DS.factObject else value)
+                   for _, key, value in previous_fact}
+    old = previous_fact | {(process, predicate, old_target), (process, SKOS.scopeNote, note)}
+    new = replacement | {(process, predicate, OTHER_TARGET), (process, SKOS.scopeNote, revised_note)}
     for name, statements in (("remove.ttl", old), ("add.ttl", new)):
         patch = Graph()
         for statement in statements:
@@ -171,15 +165,31 @@ def delta(tmp_path):
     return graph, process, old, new
 
 
-def test_current_delta_changes_the_canonical_relationship_and_scope_once(delta, tmp_path):
+def test_current_delta_records_replacement_fact_and_validates_migration(delta, tmp_path):
     graph, process, old, new = delta
     before = set(graph)
     apply = runpy.run_path(str(HERE.parent / "B87-nomination-information-flow/build_candidate.py"))["apply_changes"]
-    assert apply(graph, tmp_path, "editorial test") == {str(FACT), str(process)}
+    assert apply(graph, tmp_path, "editorial test") == {str(FACT), str(CORRECTED_FACT), str(process)}
     expected = (before - old) | new
     assert set(graph) == expected
+
+    baseline = load(BASELINE_CORE)
+    migration = PROJECT / "migration"
+    process_map = read_map(migration / "core-process-map.csv")
+    fact_map = read_map(migration / "core-fact-map.csv")
+    removals = set(read_removals(migration / "core-removals.txt"))
+    assert any("retained but its" in item for item in facts_dispositioned(baseline, fact_map, graph, process_map))
+    assert any("CM-1-3-7-3 governedBy CM-1-3-7-4 is gone" in item
+               for item in relationships_kept(baseline, graph, process_map, removals))
+    inherited, = [row for row in fact_map if row["new_iri"] == str(FACT)]
+    inherited.update(status="excluded", new_iri="", note="Example reviewed correction. The replacement has its own fact ID.")
+    removals.add("CM-1-3-7-3 governedBy CM-1-3-7-4")
+    assert facts_dispositioned(baseline, fact_map, graph, process_map) == []
+    assert relationships_kept(baseline, graph, process_map, removals) == []
+
+    stage = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
     shapes = Graph().parse(CORE / "core-shapes.ttl")
-    okay, _, report = validate(graph, shacl_graph=shapes, focus_nodes=[str(FACT), str(process)])
+    okay, _, report = validate(stage(graph), shacl_graph=shapes, focus_nodes=[str(CORRECTED_FACT), str(process)])
     assert okay, report
     with pytest.raises(ValueError, match="does not match"):
         apply(graph, tmp_path, "editorial test")
@@ -199,7 +209,7 @@ def test_validation_refuses_a_direct_relationship_without_its_matching_fact(delt
 
 def test_current_delta_refuses_a_stale_predecessor_without_editing(delta, tmp_path):
     graph, _, old, _ = delta
-    statement, = [triple for triple in old if triple[0] == FACT]
+    statement, = [triple for triple in old if triple[:2] == (FACT, DS.factObject)]
     graph.remove(statement)
     before = set(graph)
     apply = runpy.run_path(str(HERE.parent / "B87-nomination-information-flow/build_candidate.py"))["apply_changes"]
@@ -208,14 +218,27 @@ def test_current_delta_refuses_a_stale_predecessor_without_editing(delta, tmp_pa
     assert set(graph) == before
 
 
+def test_current_delta_refuses_an_already_present_addition(delta, tmp_path):
+    graph, process, old, new = delta
+    addition, = [triple for triple in new if triple[0] == process and triple[1] != SKOS.scopeNote]
+    graph.add(addition)
+    before = set(graph)
+    assert old <= before
+    apply = runpy.run_path(str(HERE.parent / "B87-nomination-information-flow/build_candidate.py"))["apply_changes"]
+    with pytest.raises(ValueError, match="does not match"):
+        apply(graph, tmp_path, "editorial test")
+    assert set(graph) == before
+
+
 def test_current_intake_checker_uses_its_own_fields_and_signatures():
     intake_dir = PROJECT / "intake"
-    cat = catalogue.load(intake_dir)
+    cat = classification.apply(catalogue.load(intake_dir))
     request = answers.read_json(intake_dir / "examples/sample-blend-planning.process-map-request.json")
     working = Graph().parse(CORE / "core.ttl")
     kpi = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
     lists = {name: [] for name in cat.ontology_lists}
     lists.update(build_picklists.pick_lists(working, kpi))
+    picklist_settings.apply_settings({"lists": lists}, cat.pick_lists)
     data = {"lists": lists}
     assert checker.check(cat, data, request).complete
     request.answers["stage3c_status"] = ["complete"]
