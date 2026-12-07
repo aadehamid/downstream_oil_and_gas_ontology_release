@@ -3,6 +3,8 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import pyoxigraph as ox
@@ -67,6 +69,7 @@ def test_notebook_replaces_and_resets_technical_overlay_without_altering_base(
     spark.statements.clear()
     with pytest.raises(ValueError, match="verified previous package"):
         run(action="reset", **initial)
+    assert spark.statements
     assert all(sql.startswith(("DESCRIBE DETAIL ", "SELECT ")) for sql in spark.statements)
 
     reset = run(action="reset", **replacement)
@@ -76,3 +79,69 @@ def test_notebook_replaces_and_resets_technical_overlay_without_altering_base(
     assert set(spark.tables) == {table}
     assert run()["actual_hash"] == reset["actual_hash"]
     assert run(action="reset", **replacement)["published"] is False
+
+
+def test_notebook_binds_the_technical_verifier_in_a_fresh_interpreter(selection, tmp_path):
+    dataset, _, reference, commit, library = selection
+    reference_path = tmp_path / "reference.nq"
+    reference_path.write_bytes(ox.serialize(reference, format=ox.RdfFormat.N_QUADS))
+    worktree = Path(__file__).resolve().parents[3]
+    code = """
+import importlib.util
+import json
+from pathlib import Path
+import sys
+from types import ModuleType, SimpleNamespace
+import pyoxigraph as ox
+
+repo, reference_file, dataset, library_file = map(Path, sys.argv[1:5])
+commit, digest, mode = sys.argv[5:]
+batch = repo / "ds_business_process/batches/B72-release-package-inputs"
+initial_path = list(sys.path)
+sys.path.insert(0, str(batch))
+import load_databricks_first
+sys.path[:] = initial_path
+assert "technical_rdf_stores" not in sys.modules
+
+spec = importlib.util.spec_from_file_location("fixture_store", library_file)
+library = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(library)
+reference = ox.Dataset(ox.parse(path=reference_file, format=ox.RdfFormat.N_QUADS))
+load_databricks_first.release_dataset = lambda *args: (reference, commit, library)
+
+settings = dict(source_checkout=str(repo), bundle="fixture-bundle", index="fixture-index",
+                target_table="example_catalog.reference_store.rdf_quads",
+                technical_dataset=str(dataset), technical_sha256=digest)
+widgets = SimpleNamespace(text=settings.setdefault, dropdown=lambda key, default, choices:
+                          settings.setdefault(key, default), get=settings.__getitem__)
+calls = []
+spark = SimpleNamespace(catalog=SimpleNamespace(tableExists=lambda table: calls.append(table) or False))
+notebook = repo / "ds_business_process/projection/databricks-package-notebook.py"
+if mode == "foreign":
+    substitute = ModuleType("technical_rdf_stores")
+    substitute.__file__ = "/foreign/technical_rdf_stores.py"
+    sys.modules["technical_rdf_stores"] = substitute
+try:
+    exec(compile(notebook.read_bytes(), str(notebook), "exec"),
+         {"spark": spark, "dbutils": SimpleNamespace(widgets=widgets)})
+except RuntimeError as error:
+    if mode == "foreign":
+        assert "Technical Graph verifier from this source checkout" in str(error)
+        assert not calls
+    else:
+        assert str(error) == "The Databricks operation did not verify."
+        assert calls == [settings["target_table"]]
+        verifier = sys.modules["technical_rdf_stores"]
+        assert Path(verifier.__file__).resolve() == batch / "technical_rdf_stores.py"
+else:
+    raise AssertionError("Expected the missing-table or wrong-checkout result.")
+assert sys.path == initial_path
+"""
+    for mode in ("clean", "foreign"):
+        report = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", code, str(worktree), str(reference_path), str(dataset),
+             library.__file__, commit, sha256(dataset.read_bytes()).hexdigest(), mode],
+            capture_output=True, text=True, check=True,
+        )
+        if mode == "clean":
+            assert json.loads(report.stdout)["technical_dataset_sha256"] == sha256(dataset.read_bytes()).hexdigest()

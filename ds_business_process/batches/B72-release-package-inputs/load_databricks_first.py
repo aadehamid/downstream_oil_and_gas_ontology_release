@@ -1,5 +1,6 @@
 """Maintain one verified RDF package table from an owner's Spark notebook."""
 
+from pathlib import Path
 import re
 from uuid import uuid4
 
@@ -72,9 +73,15 @@ def selection(bundle, index, table, *, model_dataset=None, model_sha256=None,
     reference, commit, rdfstore = release_dataset(bundle, index)
     dataset = append_model_dataset(reference, rdfstore, model_dataset, model_sha256)
     if technical_dataset is not None:
-        from technical_rdf_stores import read_technical_dataset
+        import technical_rdf_stores
 
-        technical = read_technical_dataset(technical_dataset, technical_sha256, reference, commit, rdfstore)
+        expected = Path(__file__).resolve().with_name("technical_rdf_stores.py")
+        verifier = getattr(technical_rdf_stores, "__file__", None)
+        if verifier is None or Path(verifier).resolve() != expected:
+            raise RuntimeError("Restart Python before using the Technical Graph verifier from this source checkout.")
+        technical = technical_rdf_stores.read_technical_dataset(
+            technical_dataset, technical_sha256, reference, commit, rdfstore,
+        )
         dataset = with_named_overlay(dataset, technical, rdfstore, label="technical")
     return dataset, commit, rdfstore
 
