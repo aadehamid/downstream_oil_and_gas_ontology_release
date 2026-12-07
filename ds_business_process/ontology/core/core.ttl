@@ -6974,7 +6974,7 @@ Out of scope: Enterprise KPI approval, publication, and governance (KPI Store wo
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Identify the market needs the innovation program should serve — unmet and emerging customer, consumer, and channel needs read from the governed evidence base on the innovation-opportunity lens — prioritized as innovation opportunities with their evidence."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Needs step of the visioning lifecycle; opportunity-selection wording per review — prioritizes for exploration, never selects for funding; continuously informed by Market Sensing. APQC 'Identify market segments' STRONG, no validator — false-direction match (segmentation ≠ needs identification); comparative only. Aramco's downstream review gives examples of refining research priorities. Petrobras's refinery decarbonization report compares how an operator identifies and prioritizes opportunities. These accounts concern internally framed needs. Evidence on external detection of market needs and their validation remains open."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Needs step of the visioning lifecycle; opportunity-selection wording per review — prioritizes for exploration, never selects for funding; continuously informed by Market Sensing. APQC 'Identify market segments' STRONG, no validator — false-direction match (segmentation ≠ needs identification); comparative only. Aramco describes one operator's refining research priorities for heavy-oil upgrading and new catalysts. Petrobras identifies and prioritizes opportunities for refinery decarbonization as a comparison. The reports describe internal technical priorities. Evidence for detecting and validating customer, consumer and channel market needs remains open."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000494" ;
     skos:note "Cross-functional domain detail: Participating functions include Product and Service Development, Commercial & Marketing as applicable. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
@@ -7031,7 +7031,7 @@ Out of scope: The analyses (DSBP-P-000400) | improper competitive intelligence (
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Develop the R&D implementation plans that mobilize the innovation vision — programs, priorities, capability and partner needs, and resource requirements — as approval-ready recommendations into the applicable delegated authorities."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-20. Planning step of the visioning lifecycle; review investment distinction verbatim in scope note — plans recommend, delegated authorities commit people, capital, and budget. APQC 'Develop IT transformation plans' is a FALSE lexical match (IT plans, not R&D plans). Petrobras's refinery decarbonization report gives a comparison for unit roadmaps, a portfolio work plan and cost estimates. It covers a decarbonization program with technologies at different stages of maturity. The comparison supports planning activities and leaves the content of an approval-ready R&D plan open."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-20. Planning step of the visioning lifecycle; review investment distinction verbatim in scope note — plans recommend, delegated authorities commit people, capital, and budget. APQC 'Develop IT transformation plans' is a FALSE lexical match (IT plans, not R&D plans). Petrobras describes preliminary roadmaps by operating unit, a portfolio work plan and estimates for refinery decarbonization. This case illustrates the planning activities in that program. The estimates inform investment authorization. Evidence for an approval-ready R&D plan that specifies resources, dependencies, sequencing and collaboration remains open."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000496" ;
     skos:note "Cross-functional domain detail: Participating functions include Research and Development, Commercial & Marketing as applicable. Control or interface input can come from Procurement, Research Partners. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
@@ -7563,20 +7563,20 @@ Out of scope: Technical-service delivery (DSBP-P-000659) | account management (D
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10092> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000517> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B105 leaves business-domain classification open under DSBP-DEC-0229."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Collaborate with external research partners — universities, institutes, suppliers, and technology providers — on research and development of mutual interest, under agreements Legal executes and the IP framework governs."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Partner channel; review provenance requirement verbatim (provenance, permitted-use rights, confidentiality classification, IP allocation assumptions, publication/review controls, data-sharing restrictions before integration) — extends the batch 21 evidence-lineage discipline; batch 25 procurement/Legal boundary governs. APQC 'Collaborate on design with suppliers and external partners' is a WEAK adjacent match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000520" ;
-    skos:note "Cross-functional domain detail: Participating functions include Research and Development, Research Partners as applicable. Control or interface input can come from Legal and Intellectual Property, Procurement. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
+    skos:note "Research and Development coordinates work with external research partners, including universities, research institutes, suppliers and technology providers. Legal and procurement support, partnership facilitation and intellectual-asset management are interfaces where applicable. The internal business-domain classification remains open. Formal roles and decision rights follow the Organization module or the applicable company layer."@en ;
     skos:prefLabel "Collaborate with Research Partners"@en ;
     skos:scopeNote """Covers the research-partner channel: identifying and engaging partners against the technology needs (DSBP-P-000513) and R&D plans (DSBP-P-000496); shaping collaboration scope, contributions, and IP positions within the intellectual-asset framework (DSBP-P-000506); operating joint work under Legal-executed agreements sourced through Procurement (batch 25 boundary); and integrating partner results into concepts and development. Partner results must have defined provenance, permitted-use rights, confidentiality classification, IP allocation assumptions, publication/review controls, and data-sharing restrictions before integration into concepts or development. Partner selection and contracting follow Procurement and Legal; IP allocation positions are business input to Legal's drafting. Excludes partner contracting and agreement execution (Procurement, Legal); IP legal terms (Legal); the research/development work governance (DSBP-P-000500, DSBP-P-000502). Collaborate with Research Partners (DSBP-P-000520) brings partner research and findings that inform Conduct Research (DSBP-P-000499).
 In scope: Engage partners against technology needs and plans | shape scope, contributions, and IP positions as business input | operate joint work under executed agreements | integrate results only with defined provenance, rights, and restrictions
 Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal terms (Legal) | research/development governance (DSBP-P-000500, DSBP-P-000502)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Technology needs (DSBP-P-000513)"@en,
         "executed agreements (Legal, Procurement)"@en,
@@ -7584,7 +7584,6 @@ Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal te
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/continuous> ;
     dsbp:primaryOutputFlow "Governed partner collaborations and integrated results with provenance and rights"@en ;
     dsbp:primaryPurpose "Outside brains on inside problems, on paper Legal wrote."@en ;
-    dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000521> a skos:Concept ;

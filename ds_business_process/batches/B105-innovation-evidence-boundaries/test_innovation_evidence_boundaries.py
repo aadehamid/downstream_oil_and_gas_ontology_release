@@ -48,7 +48,7 @@ def test_partner_note_leaves_classification_open():
     assert not list(graph.objects(PARTNERS, DS.businessDomain))
     assert not list(graph.objects(PARTNERS, DS.responsibleDomain))
     note = str(graph.value(PARTNERS, SKOS.note, any=False))
-    for fragment in ("external research partners", "Legal", "Procurement", "classification remains open"):
+    for fragment in ("external research partners", "Legal and procurement support", "classification remains open"):
         assert fragment in note
 
 
