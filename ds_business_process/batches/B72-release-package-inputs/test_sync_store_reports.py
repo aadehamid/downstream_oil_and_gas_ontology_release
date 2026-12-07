@@ -11,7 +11,7 @@ import sync_store_reports as sync
 from neo4j_model_lifecycle import TECHNICAL
 from project_technical_graph import project as project_technical
 from technical_rdf_stores import read_technical_dataset
-from test_load_fuseki import rdfstore
+from test_load_fuseki import rdfstore, write_model_selection
 from test_technical_deployment_mapping import approved
 from test_technical_execution_evidence import recorded
 from test_technical_rdf_stores import selection
@@ -175,17 +175,33 @@ def test_overlays_require_the_model_digest_and_observed_content(reports, monkeyp
 
 @pytest.mark.parametrize("role, problem, result", [
     (None, None, "current"),
+    (None, "with-model", "current"),
     ("neo4j-source", "missing", "missing-technical-observation"),
     ("neo4j-copy", "different-marker", "different-technical-content"),
     ("neo4j-copy", "different-selection", "different-technical-selection"),
     ("fuseki", "different-digest", "different-technical-selection"),
     ("databricks", "different-counts", "different-content"),
 ])
-def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, role, problem, result):
+def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, tmp_path, role, problem, result):
     path, reference_digest, reference, commit, library = selection
     digest = sha256(path.read_bytes()).hexdigest()
     overlay_graph = read_technical_dataset(path, digest, reference, commit, library)
-    combined = sync.with_named_overlay(reference, overlay_graph, library, label="technical")
+    base = reference
+    model_options = {}
+    if problem == "with-model":
+        model_path = tmp_path / "model.nq"
+        model_options = write_model_selection(model_path, "model value", library)
+        model_digest = model_options["model_sha256"]
+        models = sync.read_model_dataset(model_path, model_digest, library)
+        base = sync.with_model_graphs(reference, models, library)
+        model_projection = {"nodes": [{"labels": ["LogicalModel"], "props": {"uri": "urn:model"}}], "edges": []}
+        monkeypatch.setattr(sync, "project", lambda dataset, rdf_library: model_projection)
+        model_expected = sync.expectation({
+            "source_commit": commit, "model_dataset_sha256": model_digest, **model_projection,
+        })
+        model_observed = dict(model_expected, empty=False, inbound=False,
+                              content_sha256=model_expected["marker"]["content_sha256"])
+    combined = sync.with_named_overlay(base, overlay_graph, library, label="technical")
     _, rdf_expected = library.compare(combined, combined)
     expected = sync.expectation({
         "source_commit": commit, "technical_dataset_sha256": digest, "reference_sha256": reference_digest,
@@ -205,8 +221,12 @@ def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, ro
         if key.startswith("neo4j"):
             payload["sourceCommit"] = commit
             payload["technicalOverlay"] = {"expected": expected, "observed": observed, "matches": True}
+            if model_options:
+                payload["modelOverlay"] = {"expected": model_expected, "observed": model_observed, "matches": True}
         else:
             payload.update(rdf_expected, technical_dataset_sha256=digest, source_commit=commit, commit=commit)
+            if model_options:
+                payload["model_dataset_sha256"] = model_digest
         if key == role:
             if problem == "missing":
                 payload.pop("technicalOverlay")
@@ -220,7 +240,20 @@ def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, ro
                 payload["actual_quads"] = 0
         receipt.write_text(json.dumps(payload))
     status = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
-                            technical_dataset=path, technical_sha256=digest)
+                            technical_dataset=path, technical_sha256=digest, **model_options)
     assert status["technicalOverlay"] == expected and status["passed"] is (role is None)
     for key in reports:
         assert status["stores"][key]["status"] == (result if key == role else "current")
+
+
+@pytest.mark.parametrize("role, field", [
+    ("neo4j-copy", "technicalOverlay"), ("databricks", "technical_dataset_sha256"),
+])
+def test_unselected_technical_graph_does_not_pass(reports, role, field):
+    path = reports[role]
+    payload = json.loads(path.read_text())
+    payload[field] = "unexpected"
+    path.write_text(json.dumps(payload))
+    result = reconcile(reports)
+    assert result["stores"][role]["status"] == "different-technical-selection"
+    assert not result["passed"]
