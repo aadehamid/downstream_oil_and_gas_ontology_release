@@ -310,10 +310,7 @@ def test_p4_fails_on_a_copy_with_a_link_dropped(module, baseline, process_rows, 
 # P-5: each new or changed definition and relabel has a public source and a quotation --------------------------------
 
 def sources_by_url() -> dict[str, dict]:
-    rows = read("sources.csv")
-    with (DSBP_ROOT / "batches" / "B7-sources" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows += [r for r in csv.DictReader(fh) if r["key"] in b32.B7_KEYS]
-    return {r["url"]: r for r in rows}
+    return {row["url"]: row for row in b32.sources().values()}
 
 
 def changed_terms(module: rdflib.Graph, baseline: rdflib.Graph) -> list[URIRef]:
@@ -360,6 +357,19 @@ def test_party_resolves_the_act_through_core(module, core, baseline):
     missing.remove((url, None, None))
     with pytest.raises(ValueError, match="owning module must supply"):
         b32.build_module(baseline, b32.term_rows(baseline), missing)
+
+
+def test_rack_scope_cites_the_operator_filing_from_core(module, core):
+    rack = new("customer-class/terminal-rack-customer")
+    filing = URIRef("https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm")
+    assert (rack, DCTERMS.source, filing) in module
+    assert (filing, RDF.type, DCTERMS.BibliographicResource) in core
+    assert not list(module.predicate_objects(filing))
+    assert any(
+        row["terms"] == "customer-class/terminal-rack-customer" and row["source"] == "vlo-10k"
+        and "truck-delivered end users" in row["quote"]
+        for row in read("quotes.csv")
+    )
 
 
 def test_p5_fails_on_a_copy_without_gasoline_sources(module, baseline, core):

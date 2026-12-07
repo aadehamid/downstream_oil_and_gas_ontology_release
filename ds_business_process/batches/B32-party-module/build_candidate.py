@@ -62,8 +62,10 @@ SHAPES_NS = rdflib.Namespace(f"{ONTOLOGY}/shapes/")
 OLD_SHAPES_NS = f"{OLD_NS}shapes/"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 LANE = DSBP_ROOT / "ontology" / "lane" / "lane.ttl"
-B7_SOURCES = DSBP_ROOT / "batches" / "B7-sources" / "sources.csv"
-B7_KEYS = ("pmpa-2801",)  # the Petroleum Marketing Practices Act, which batch B7 already lists
+CORE_CITATIONS = {
+    "B5-definitions": "vlo-10k",
+    "B7-sources": "pmpa-2801",
+}
 MAP_COLUMNS = ["baseline_iri", "new_iri", "status", "note"]
 FILE_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"]
 COUNT_COLUMNS = ["company_terms", "env_names", "old_ns_iris", "credential_like"]  # the full-file builder's
@@ -148,7 +150,9 @@ def new_terms() -> list[dict]:
 
 def sources() -> dict[str, dict]:
     rows = {r["key"]: r for r in read_csv(HERE / "sources.csv")}
-    rows.update({r["key"]: r for r in read_csv(B7_SOURCES) if r["key"] in B7_KEYS})
+    for batch, key in CORE_CITATIONS.items():
+        citations = read_csv(DSBP_ROOT / "batches" / batch / "sources.csv")
+        rows[key] = next(row for row in citations if row["key"] == key)
     return rows
 
 
@@ -284,7 +288,7 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
-    for key in B7_KEYS:
+    for key in CORE_CITATIONS.values():
         d.reuse_public_bibliography(g, core, URIRef(srcs[key]["url"]))
     for term in sorted(d.module_terms(baseline, OLD_NS), key=str):
         if term not in gone and d._same_predicate(term) in used:
