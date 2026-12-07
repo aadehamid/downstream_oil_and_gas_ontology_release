@@ -214,6 +214,20 @@ longer support the measure. The patch preserves the locator, adds the reviewed
 citation when needed and removes only the direct citations you list. It keeps
 the bibliography records and the citations from other subjects. [Change the owning graph](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+## Compare two built KPI graphs
+
+Run `python -m ds_business_process.intake compare-term-changes "$before" "$after"`
+with `rdflib` available. Set `before` and `after` to two KPI Turtle files that
+share the same package basis. For example, compare the working graph before
+and after a source patch has been applied and rebuilt.
+
+The command prints JSON with the file digests and the exact values removed and
+added for each measure. It ignores differences in blank-node labels. It refuses
+changes outside measure term editing, including version metadata, units and
+measured-process assignments. A citation change must accompany a revised
+definition. Use the comparison to check the rebuild against the saved plan
+before submitting it for review.
+
 ## Practice with a filled form
 
 Run the same check on any of these JSON files. The requests, source descriptions

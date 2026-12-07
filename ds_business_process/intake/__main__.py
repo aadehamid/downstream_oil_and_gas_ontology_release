@@ -1,10 +1,11 @@
-"""Build or verify intake packs, check filled forms, or refresh a shared intake folder."""
+"""Build intake packs, check forms, compare measure changes or refresh a shared intake folder."""
 
 from argparse import ArgumentParser
 from importlib import import_module
 import sys
 
-COMMANDS = {"build": "render_pack", "check": "check_answers", "folders": "folders"}
+COMMANDS = {"build": "render_pack", "check": "check_answers", "compare-term-changes": "compare_terms",
+            "folders": "folders"}
 
 
 def main(argv=None):
