@@ -21,7 +21,7 @@ SITE = PROCESSES["DSBP-P-000146"]
 GOVERNANCE = PROCESSES["DSBP-P-000897"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
-RELEASE_FILES = {
+SNAPSHOT_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--map-out": PROJECT / "migration/core-process-map.csv",
     "--approved-out": PROJECT / "migration/core-approved.txt",
@@ -34,7 +34,7 @@ RELEASE_FILES = {
 
 @pytest.fixture
 def core():
-    return Graph().parse(RELEASE_FILES["--out"])
+    return Graph().parse(SNAPSHOT_FILES["--out"])
 
 
 def replay(graph):
@@ -114,7 +114,7 @@ def test_patch_checks_preconditions_before_writing(failure):
 
 
 def test_core_and_migration_outputs_reproduce(tmp_path):
-    outputs = {flag: tmp_path / source.name for flag, source in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / source.name for flag, source in SNAPSHOT_FILES.items()}
     cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
     builder = HERE / "build_candidate.py"
     subprocess.run([sys.executable, str(builder), *cli], check=True)
@@ -127,4 +127,4 @@ def test_core_and_migration_outputs_reproduce(tmp_path):
         if flag in b157:
             assert sha256(path.read_bytes()).hexdigest() == b157[flag], path.name
         else:
-            assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+            assert path.read_bytes() == SNAPSHOT_FILES[flag].read_bytes(), path.name

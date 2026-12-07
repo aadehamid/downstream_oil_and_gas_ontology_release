@@ -58,18 +58,19 @@ def test_builder_refuses_changed_predecessor_cadence_without_writing(predecessor
     assert set(graph) == original
 
 
-def test_working_core_and_approvals_reproduce(tmp_path):
-    names = {
-        "--out": ("core.ttl", CORE),
-        "--approved-out": ("core-approved.txt", PROJECT / "migration/core-approved.txt"),
-        "--map-out": ("core-process-map.csv", None),
-        "--term-map-out": ("core-term-map.csv", None),
-        "--source-map-out": ("core-source-map.csv", None),
-        "--fact-map-out": ("core-fact-map.csv", None),
-        "--removals-out": ("core-removals.txt", None),
-    }
-    args = [part for option, (name, _) in names.items() for part in (option, str(tmp_path / name))]
+RELEASE_FILES = {
+    "--out": CORE,
+    "--approved-out": PROJECT / "migration/core-approved.txt",
+    "--map-out": PROJECT / "migration/core-process-map.csv",
+    "--term-map-out": PROJECT / "migration/core-term-map.csv",
+    "--source-map-out": PROJECT / "migration/core-source-map.csv",
+    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
+    "--removals-out": PROJECT / "migration/core-removals.txt",
+}
+
+
+def test_working_core_and_migration_outputs_reproduce(tmp_path):
+    args = [part for option, path in RELEASE_FILES.items() for part in (option, str(tmp_path / path.name))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for name, committed in names.values():
-        if committed:
-            assert (tmp_path / name).read_bytes() == committed.read_bytes()
+    for path in RELEASE_FILES.values():
+        assert (tmp_path / path.name).read_bytes() == path.read_bytes()
