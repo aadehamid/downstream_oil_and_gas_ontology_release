@@ -621,7 +621,10 @@ mechanical check report. Record the review in JSON. Use format 2 for new proposa
 use a model. To verify a saved format 1 proposal, use its original review
 file. Verification compares the saved proposal byte for byte. It cannot
 determine when someone created that file. Use the original approval
-records when accepting a format 1 model review.
+records when accepting a format 1 model review. If its mechanical report
+names an earlier checker, verify with that checker in its original
+source checkout. To use the current checker for a new proposal, rerun the
+mechanical check and obtain approval on the rebuilt proposal.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
