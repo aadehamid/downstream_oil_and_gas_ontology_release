@@ -242,6 +242,20 @@ words. Run patch staging separately.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 
+## Trace the earlier propose and apply commands
+
+The [proposal and apply ledger](../migration/kpi-proposal-apply-files.csv) traces the earlier intake commands and approval records. The predecessor could apply several approved proposals, rebuild packages and commit the result in one command. The current procedures stage an individual verified plan. Use source review and the release procedure for changes that depend on one another.
+
+| Earlier step | Current procedure |
+| --- | --- |
+| Validate and route a signed request | [Save the checked request](#save-a-checked-request-for-proposal-review). Use the same intake pack, package and form during verification. Follow [the request route](../HOW-TO-UPDATE.md#route-the-request) for a KPI, term change, process-map request, reference item, domain activation or new module. |
+| Write a proposal with its exact changes and approval evidence | Keep the JSON plan, its exact RDF change or typed request data, the source commit and any prerequisite decisions. Use [the approval check](#check-the-approval-record) to confirm the plan digest, scope, route and required roles. Retain the exact decision and signed words separately. [KGCL format check](#check-a-kgcl-change-file) |
+| Reject conflicts, mixed changes and replays before writing | Verify each plan against the current selected package before staging. If an earlier change affects the plan or its dependencies, regenerate it and obtain fresh review. Check the patch against the clean source checkout before applying it. Keep the earlier approvals and patches for the comparison. |
+| Stage the source change and compare the rebuilt graph | For a measure term change, use the [source patch procedure](#stage-a-source-patch-for-a-measure-term-change) and [graph comparison](#compare-two-built-kpi-graphs). Use the dedicated procedures below for process changes, deployment records and new modules. Keep staged files outside the original inputs. |
+| Version packages and verify the replacement | Apply the approved source change through the [owning-graph procedure](../HOW-TO-UPDATE.md#change-the-owning-graph). Use the dependency report to stage the affected versions. Rebuild the catalog, projection inputs, intake pack and viewers for the new index. Run competency, shapes and release checks on the proposed selection before using it. [Bundle checks](../HOW-TO-UPDATE.md#check-a-replacement-bundle) |
+
+The previous one-command apply, grouped conflict scan and automatic commit stay with the frozen tool. The current patch procedure stops before changing the checked source. Apply the patch only through the approved change process. The check for an approved package and the authority to load it into stores are separate steps.
+
 ## Review suggestions before signing a form
 
 Use an unsigned JSON form, its verified intake pack, and the selected
