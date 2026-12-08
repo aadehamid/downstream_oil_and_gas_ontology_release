@@ -1446,6 +1446,13 @@
                     ]
                   }
                 ]
+              },
+              {
+                "id": "DSBP-P-000909",
+                "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000909",
+                "level": 3,
+                "name": "Trade Electric Power",
+                "description": "Buy and sell electric energy through bilateral transactions or organized markets under the applicable rules. Coordinate trade commitments with the assigned scheduling and settlement functions."
               }
             ]
           },

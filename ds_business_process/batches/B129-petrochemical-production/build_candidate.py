@@ -22,7 +22,7 @@ SOURCE_CHECKS = runpy.run_path(str(HERE.parents[1] / "validation/dsbp_checks.py"
 SOURCE_FIELDS = ["key", "url", "title", "publisher", "version", "issued", "access_date", "tier", "kind"]
 
 
-def apply_process_additions(graph, approved, folder, identifiers, parent):
+def apply_process_additions(graph, approved, folder, identifiers, parent, *, expected_level=2):
     patch = Graph().parse(folder / "add.ttl")
     processes = {PROCESS[identifier] for identifier in identifiers}
     if set(patch.subjects()) != processes or set(patch.subjects(RDF.type, SKOS.Concept)) != processes:
@@ -32,12 +32,12 @@ def apply_process_additions(graph, approved, folder, identifiers, parent):
     if (parent, SKOS.inScheme, CORE_SCHEME) not in graph:
         raise ValueError("The approved parent is absent from the working Core.")
     _, level = AUTHORITY["process_identity"](graph, parent, CORE_SCHEME)
-    if level != 1 or AUTHORITY["deprecated"](graph, parent):
-        raise ValueError("Expected an active Level 1 parent in Core.")
+    if level != expected_level - 1 or AUTHORITY["deprecated"](graph, parent):
+        raise ValueError(f"Expected an active Level {expected_level - 1} parent in Core.")
     for process in processes:
         _, level = AUTHORITY["process_identity"](patch, process, CORE_SCHEME)
-        if level != 2 or (process, OWL.deprecated, None) in patch:
-            raise ValueError("Expected an active Level 2 process in the patch.")
+        if level != expected_level or (process, OWL.deprecated, None) in patch:
+            raise ValueError(f"Expected an active Level {expected_level} process in the patch.")
         if set(patch.objects(process, SKOS.broader)) != {parent}:
             raise ValueError("Expected only the approved direct parent.")
         for predicate in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote):

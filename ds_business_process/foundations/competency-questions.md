@@ -141,3 +141,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q95. Which active processes sit directly under Information Technology? (DSBP-DEC-0296)
 - Q96. Which activities does Human Resources cover, and which processes sit directly below it? (DSBP-DEC-0297)
 - Q97. What does refinery production planning and scheduling cover, and which processes sit directly below it? (DSBP-DEC-0299)
+- Q98. Where does Trade Electric Power sit and what does it cover? (DSBP-DEC-0300)

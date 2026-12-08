@@ -21,7 +21,7 @@ Use these cases in review. Removing liquids from a natural gas stream belongs to
 
 ## Trade Electric Power
 
-Proposed Level 3 placement under Supply & Trading (DSBP-P-000229).
+B170 places Trade Electric Power at Level 3 under Supply & Trading (DSBP-P-000229) under DSBP-DEC-0300.
 
 “Buy and sell electric energy through bilateral transactions or organized markets under the applicable rules. Coordinate trade commitments with the assigned scheduling and settlement functions.”
 

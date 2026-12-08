@@ -1992,15 +1992,16 @@ Out of scope: Financial forecasting and budgeting (Finance) | official, controll
     dcterms:source <https://www.eia.gov/tools/glossary/> ;
     skos:altLabel "Generation Forecast Intake"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000231> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "B170 clarifies power trade execution, capture and settlement under DSBP-DEC-0300."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Receive and incorporate power generation forecasts — from company cogeneration and any contracted or merchant generation — into the trading forward view, validating them and translating expected generation into tradable positions by period."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Third of the three consume-not-produce intake siblings; dispatch and grid-operations exclusion worded per the subject matter expert's batch 07 edit for precision. APQC: no meaningful candidate."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000237" ;
     skos:prefLabel "Receive Power Generation Forecast"@en ;
-    skos:scopeNote """Covers the intake side only: generation forecasts are produced by the asset operators (Refining for cogeneration) or external suppliers; this node consumes them into the forward view, reconciles period granularity, and flags material changes. Excludes producing generation forecasts (asset operators and suppliers); excludes physical generation dispatch and grid/system operations, owned by the asset operators and the relevant system authorities; excludes power trade execution and settlement, owned by Trade Capture (DSBP-P-000250) and the Settlements cluster. Receive Power Generation Forecast (DSBP-P-000237) supplies validated generation forecasts translated into tradable positions by period that Perform Asset Optimization (DSBP-P-000235) consumes when valuing generation availability.
+    skos:scopeNote """Covers the intake side only: generation forecasts are produced by the asset operators (Refining for cogeneration) or external suppliers; this node consumes them into the forward view, reconciles period granularity, and flags material changes. Excludes producing generation forecasts (asset operators and suppliers); excludes physical generation dispatch and grid/system operations, owned by the asset operators and the relevant system authorities; excludes power trade execution, trade capture and settlement, assigned to Trade Electric Power (DSBP-P-000909), Trade Capture (DSBP-P-000250) and the applicable settlement process respectively. Receive Power Generation Forecast (DSBP-P-000237) supplies validated generation forecasts translated into tradable positions by period that Perform Asset Optimization (DSBP-P-000235) consumes when valuing generation availability.
 In scope: Receive and validate generation forecasts | translate expected generation to tradable positions by period | refresh the forward view on forecast changes | flag material generation changes to trading
-Out of scope: Generation forecast production (asset operators, suppliers) | physical generation dispatch and grid/system operations (asset operators, system authorities) | power trade execution and settlement (DSBP-P-000250, Settlements)"""@en ;
+Out of scope: Generation forecast production (asset operators, suppliers) | physical generation dispatch and grid/system operations (asset operators, system authorities) | power trade execution, trade capture and settlement (DSBP-P-000909, DSBP-P-000250, applicable settlement process)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/daily> ;
@@ -12082,6 +12083,23 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Triage and resolve or refer requests under the assigned support arrangements. Refer separate access authorization to the assigned authority. Refer changes that require a release to solution delivery, including after emergency service restoration. Manage Cybersecurity Risk retains specialist investigation and response. Engineering and operations retain authority over physical plant changes."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000909> a skos:Concept ;
+    dcterms:source <https://trading.totalenergies.com/en/expertise/trading-power/>,
+        <https://www.bp.com/en/global/bp-supply-trading-and-shipping/news/press-releases/bp-and-finerge-sign-their-first-wind-power-ppa-in-spain.html>,
+        <https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf>,
+        <https://www.caiso.com/market-operations/scheduling-coordinator>,
+        <https://www.ferc.gov/electric-power-markets>,
+        <https://www.ferc.gov/sites/default/files/2020-07/07-2019-E-4.pdf>,
+        <https://www.fourleafdigital.shell.com/webapps/power_player/> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
+    skos:changeNote "B170 adds this process under DSBP-DEC-0300."@en ;
+    skos:definition "Buy and sell electric energy through bilateral transactions or organized markets under the applicable rules. Coordinate trade commitments with the assigned scheduling and settlement functions."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000909" ;
+    skos:prefLabel "Trade Electric Power"@en ;
+    skos:scopeNote "Use the existing trade-capture, confirmation and settlement processes for their assigned work. The market or utility retains grid operation. The assigned resource operator retains physical generation. Fuel transactions and environmental attributes retain their own identities. A power contract can include attributes when its terms specify them. Schedule, settle and pay through the applicable roles and agreements."@en ;
+    dsbp:taxonomyLevel 3 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12289,6 +12307,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:hasVersion "Publisher page and 2025 association review references"@en ;
     dcterms:publisher "TotalEnergies"@en ;
     dcterms:title "Professional Associations the Company Is Member Of"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://trading.totalenergies.com/en/expertise/trading-power/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "TotalEnergies Trading"@en ;
+    dcterms:title "Buy, Optimize, Supply: Power Trading by TotalEnergies"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
@@ -13966,6 +13990,26 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Franchising"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.bp.com/en/global/bp-supply-trading-and-shipping/news/press-releases/bp-and-finerge-sign-their-first-wind-power-ppa-in-spain.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "11 December 2024 press release"@en ;
+    dcterms:issued "2024-12-11"^^xsd:date ;
+    dcterms:publisher "bp"@en ;
+    dcterms:title "bp and Finerge sign their first wind power PPA in Spain"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Revision 11 March 2025"@en ;
+    dcterms:issued "2025-03-11"^^xsd:date ;
+    dcterms:publisher "California Independent System Operator"@en ;
+    dcterms:title "Scheduling Coordinator Training Roles Matrix"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.caiso.com/market-operations/scheduling-coordinator> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "California Independent System Operator"@en ;
+    dcterms:title "Scheduling Coordinator"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2023 report BH 0323-2663502"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -14329,6 +14373,25 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "ExxonMobil"@en ;
     dcterms:title "Americas CORE base stocks"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.ferc.gov/electric-power-markets> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "Federal Energy Regulatory Commission"@en ;
+    dcterms:title "Electric Power Markets"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ferc.gov/sites/default/files/2020-07/07-2019-E-4.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Order issued 18 July 2019"@en ;
+    dcterms:issued "2019-07-18"^^xsd:date ;
+    dcterms:publisher "Federal Energy Regulatory Commission"@en ;
+    dcterms:title "North American Natural Resources, Inc., 168 FERC ¶ 61,041"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.fourleafdigital.shell.com/webapps/power_player/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Historical interactive using 2019 portfolio data"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell & The Integrated Power System"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.franchise-circlek.com/why-circle-k> a dcterms:BibliographicResource ;
     dcterms:hasVersion "online guidance as read"@en ;
@@ -18903,24 +18966,6 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dcterms:title "Delek Logistics Partners, LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
-        "Revised by batch B9 under DSBP-DEC-0079."@en ;
-    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000229" ;
-    skos:prefLabel "Supply & Trading"@en ;
-    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services). Supplier contracts and purchases for resale of finished lubricants and specialties belong here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
-    dsbp:priorPreferredLabel "Supply And Trading"@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000238> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682> ;
     dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
@@ -18993,6 +19038,24 @@ dsbp:HoldStatus a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/hold-status/implementation-hold>,
         <https://w3id.org/ds-bp/ontology/hold-status/no-hold>,
         <https://w3id.org/ds-bp/ontology/hold-status/ownership-hold> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en ;
+    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000229" ;
+    skos:prefLabel "Supply & Trading"@en ;
+    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services). Supplier contracts and purchases for resale of finished lubricants and specialties belong here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
+    dsbp:priorPreferredLabel "Supply And Trading"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000529> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10102> ;

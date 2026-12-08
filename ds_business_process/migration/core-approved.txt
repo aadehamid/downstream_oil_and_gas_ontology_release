@@ -1280,6 +1280,7 @@ DSBP-P-000905
 DSBP-P-000906
 DSBP-P-000907
 DSBP-P-000908
+DSBP-P-000909
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1367,6 +1368,7 @@ https://store.astm.org/d1655-25.html
 https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
 https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member
+https://trading.totalenergies.com/en/expertise/trading-power/
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
 https://usw.org/news/oil-workers-reach-new-deal/
@@ -2125,8 +2127,11 @@ https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-defi
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
 https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf
 https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising
+https://www.bp.com/en/global/bp-supply-trading-and-shipping/news/press-releases/bp-and-finerge-sign-their-first-wind-power-ppa-in-spain.html
 https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html
 https://www.brenntag.com/en-us/industries/lubricants/
+https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf
+https://www.caiso.com/market-operations/scheduling-coordinator
 https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
@@ -2238,8 +2243,11 @@ https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-pro
 https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program
 https://www.epa.gov/sites/default/files/2020-03/documents/caa112_rmp_factsheet_march_2020_final.pdf
 https://www.exxonmobil.com/en-us/basestocks/pds/gl-xx-americas-core
+https://www.ferc.gov/electric-power-markets
 https://www.ferc.gov/power-sales-and-markets/rtos-and-isos
+https://www.ferc.gov/sites/default/files/2020-07/07-2019-E-4.pdf
 https://www.fmcsa.dot.gov/regulations
+https://www.fourleafdigital.shell.com/webapps/power_player/
 https://www.franchise-circlek.com/why-circle-k
 https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/price-discrimination-robinson-patman-violations
 https://www.ftc.gov/business-guidance/advertising-marketing
