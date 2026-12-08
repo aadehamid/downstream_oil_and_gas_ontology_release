@@ -14,8 +14,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000009,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000011,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000012,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000018,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000019,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000020,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000021,definition
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000019,definition
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000021,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000024,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000025,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000081,definition
@@ -34,9 +32,9 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/nyh-ulsd,definition
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/usgc-jet,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/price/usgc-jet,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031,https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob,definition
@@ -73,6 +71,8 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000134,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000135,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000138,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000143,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000144,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000152,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000059,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000019,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000021,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000007,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000038,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000008,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000049,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000010,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000070,definition
@@ -176,6 +176,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000083,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000085,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000113,definition
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000723,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000084,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000727,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000086,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000729,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000022,definition
