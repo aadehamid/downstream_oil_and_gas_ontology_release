@@ -28,7 +28,7 @@ https://w3id.org/mpc/ontology/modules/party/address-usage/billing,https://w3id.o
 https://w3id.org/mpc/ontology/modules/party/address-usage/mailing,https://w3id.org/ds-bp/ontology/address-usage/mailing,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/address-usage/operating-location,https://w3id.org/ds-bp/ontology/address-usage/operating-location,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/address-usage/registered-office,https://w3id.org/ds-bp/ontology/address-usage/registered-office,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/agreement-type,https://w3id.org/ds-bp/ontology/agreement-type,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/agreement-type/brand-license,https://w3id.org/ds-bp/ontology/agreement-type/brand-license,modified,"label Franchise, the Petroleum Marketing Practices Act's term for the same agreements; 1.2's label kept as an alternative label"
 https://w3id.org/mpc/ontology/modules/party/agreement-type/consignment-commission,https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission,retained,"PMPA names ""sale, consignment, or distribution"" of motor fuel; Phillips 66 and Sunoco name consignment or commission agents."
@@ -333,7 +333,7 @@ https://w3id.org/mpc/ontology/modules/party/contact-type,https://w3id.org/ds-bp/
 https://w3id.org/mpc/ontology/modules/party/contact-type/email,https://w3id.org/ds-bp/ontology/contact-type/email,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/contact-type/fax,https://w3id.org/ds-bp/ontology/contact-type/fax,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/contact-type/telephone,https://w3id.org/ds-bp/ontology/contact-type/telephone,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/contactType,https://w3id.org/ds-bp/ontology/contactType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/contactType,https://w3id.org/ds-bp/ontology/contactType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/correspondsTo,,excluded,"held: it links the business lifecycle stages to the system stages, which are held"
 https://w3id.org/mpc/ontology/modules/party/coversBrand,https://w3id.org/ds-bp/ontology/coversBrand,modified,"definition names the franchise, the new label of the brand-license agreement type"
 https://w3id.org/mpc/ontology/modules/party/creditTerms,https://w3id.org/ds-bp/ontology/creditTerms,modified,"DSBP-DEC-0322 records account-level credit limits and conditions; the scope note records the separate role-based exposure relationship"
@@ -426,10 +426,10 @@ https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,ht
 https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,retained,FIBO TaxIdentifier.
-https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
+https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,modified,Definition retained and evidence scope clarified under DSBP-DEC-0312.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
@@ -477,8 +477,8 @@ https://w3id.org/mpc/ontology/modules/party/party-role/vendor,,excluded,"merged 
 https://w3id.org/mpc/ontology/modules/party/party-type,https://w3id.org/ds-bp/ontology/party-type,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/party-type/organization,https://w3id.org/ds-bp/ontology/party-type/organization,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/party-type/person,https://w3id.org/ds-bp/ontology/party-type/person,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/paymentTerms,https://w3id.org/ds-bp/ontology/paymentTerms,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/pidxProductFamily,https://w3id.org/ds-bp/ontology/pidxProductFamily,modified,"PIDX mapping kept (decision pack 1, decision 2).; DSBP-DEC-0322 records the reviewed definition and public evidence"
 https://w3id.org/mpc/ontology/modules/party/plays,https://w3id.org/ds-bp/ontology/plays,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
@@ -519,7 +519,7 @@ https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https
 https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,retained,"Commons Situation (control, ownership)."
 https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
 https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
-https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,modified,Structural property of the kept entity model.; DSBP-DEC-0321 records the definition and the CHS product clause
 https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
@@ -652,8 +652,8 @@ https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3i
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.org/ds-bp/ontology/transaction-kind/trade,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,modified,Generic code-list value. Scope extended under DSBP-DEC-0317.
-https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/validFrom,https://w3id.org/ds-bp/ontology/validFrom,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/validTo,https://w3id.org/ds-bp/ontology/validTo,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording

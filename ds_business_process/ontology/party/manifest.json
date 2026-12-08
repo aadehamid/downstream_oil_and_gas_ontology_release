@@ -29,7 +29,8 @@
     "DSBP-DEC-0319",
     "DSBP-DEC-0320",
     "DSBP-DEC-0321",
-    "DSBP-DEC-0322"
+    "DSBP-DEC-0322",
+    "DSBP-DEC-0323"
   ],
   "questions": {
     "19": [
@@ -59,11 +60,11 @@
     ]
   },
   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv.",
-  "triples": 1348,
+  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv.",
+  "triples": 1395,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
-    "party.ttl": "be6f93852aa5bd400227608a71c6dd83b1e689cb822e1329c52f0ba2caa9c68b"
+    "party.ttl": "8ff1013422a18c72acc13ec4fae39ff3c9249b73feaab1cc489fc3238d6ad5e3"
   }
 }

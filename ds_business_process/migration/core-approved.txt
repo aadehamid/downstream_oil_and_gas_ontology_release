@@ -1350,6 +1350,7 @@ https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appe
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
 https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/
+https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf
 https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services
 https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize
 https://marathonarcorewards.com/faq
@@ -1380,6 +1381,7 @@ https://trading.totalenergies.com/en/expertise/trading-power/
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
 https://usw.org/news/oil-workers-reach-new-deal/
+https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf
 https://w3id.org/ds-bp/ontology/CanonicalFact
 https://w3id.org/ds-bp/ontology/EvidenceBases
 https://w3id.org/ds-bp/ontology/ScopeUnits
@@ -1387,6 +1389,7 @@ https://w3id.org/ds-bp/ontology/ScopedSequence
 https://w3id.org/ds-bp/ontology/accessDate
 https://w3id.org/ds-bp/ontology/apqcMappingDecision
 https://w3id.org/ds-bp/ontology/assuredBy
+https://w3id.org/ds-bp/ontology/businessDomain
 https://w3id.org/ds-bp/ontology/cadence
 https://w3id.org/ds-bp/ontology/conceptKind
 https://w3id.org/ds-bp/ontology/constrainedBy
@@ -1407,6 +1410,7 @@ https://w3id.org/ds-bp/ontology/factPredicate
 https://w3id.org/ds-bp/ontology/factSubject
 https://w3id.org/ds-bp/ontology/governanceStatus
 https://w3id.org/ds-bp/ontology/governedBy
+https://w3id.org/ds-bp/ontology/holdReason
 https://w3id.org/ds-bp/ontology/holdStatus
 https://w3id.org/ds-bp/ontology/informedBy
 https://w3id.org/ds-bp/ontology/keyInputFlow
@@ -1417,8 +1421,10 @@ https://w3id.org/ds-bp/ontology/operatingMode
 https://w3id.org/ds-bp/ontology/plannedChildNote
 https://w3id.org/ds-bp/ontology/plannedInput
 https://w3id.org/ds-bp/ontology/plannedOutput
+https://w3id.org/ds-bp/ontology/planningLevel
 https://w3id.org/ds-bp/ontology/precedes
 https://w3id.org/ds-bp/ontology/primaryOutputFlow
+https://w3id.org/ds-bp/ontology/primaryPurpose
 https://w3id.org/ds-bp/ontology/priorPreferredLabel
 https://w3id.org/ds-bp/ontology/refinesSequence
 https://w3id.org/ds-bp/ontology/requires
@@ -2330,6 +2336,7 @@ https://www.mpcsupplierrelations.com/
 https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf
 https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf
 https://www.naesb.org/wgq/imp.asp
+https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294
 https://www.nyelubricants.com/new-video-research-development-at-fuchs
 https://www.omg.org/spec/BPMN/2.0.2/PDF
 https://www.oneok.com/customers/ngl

@@ -26,6 +26,11 @@ SHARED = {CHS, URIRef("https://www.omg.org/spec/BPMN/2.0.2/PDF"), ARCHIMATE}
 
 
 BATCH = HERE.name
+CORE_OUTPUT_HASHES = {
+    "--out": "bd5b2af30bc8c3f40baf8a051172a67de7e32067aa5ca5a719842100392159b5",
+    "--approved-out": "d69999dea7e0e9cb92ef404db72117af00d77b51fa608841765b06873706663b",
+    "--term-map-out": "57185f61ebbe5af43c004afcabd940f41b40bcad567fbb11f2d7a0f4c5309f0e",
+}
 PARTY_OUTPUT_HASHES = {
     "party-approved.txt": "edc637a064a806a4194f0def550137b90e0949766c616e7f2bf024ffdb130cc1",
     "party-term-map.csv": "7701ba6296212f226e53c6500c602adc2748b60f71d4794b314c52b32b0acddc",
@@ -38,7 +43,11 @@ def test_core_value_stream_and_historical_party_replay(tmp_path):
     paths = {key.lstrip("-").replace("-", "_"): tmp_path / expected.name for key, expected in RELEASE_FILES.items()}
     BUILDER["WRITER"]["write_outputs"](BUILDER["build"](), argparse.Namespace(**paths), canonical_end=True)
     for key, expected in RELEASE_FILES.items():
-        assert paths[key.lstrip("-").replace("-", "_")].read_bytes() == expected.read_bytes(), key
+        rebuilt = paths[key.lstrip("-").replace("-", "_")].read_bytes()
+        if key in CORE_OUTPUT_HASHES:
+            assert hashlib.sha256(rebuilt).hexdigest() == CORE_OUTPUT_HASHES[key], key
+        else:
+            assert rebuilt == expected.read_bytes(), key
     for module in ("party", "value-stream"):
         files = replay(module, *predecessor_outputs(module), through=BATCH)
         for path, data in files.items():
@@ -57,8 +66,10 @@ def test_shared_records_keep_their_uris_and_dependents():
         outputs, paths = predecessor_outputs(module)
         rebuilt = replay(module, outputs, paths, through=batch)
         old[module] = Graph().parse(data=rebuilt[paths["module"].relative_to(PROJECT)], format="turtle")
-    current = {module: Graph().parse(PROJECT / "ontology" / module / f"{module}.ttl")
-               for module in ("core", "value-stream")}
+    current = {
+        "core": BUILDER["build"]()[0],
+        "value-stream": Graph().parse(PROJECT / "ontology/value-stream/value-stream.ttl"),
+    }
     outputs, paths = predecessor_outputs("party")
     party_replay = replay("party", outputs, paths, through=BATCH)
     current["party"] = Graph().parse(data=party_replay[paths["module"].relative_to(PROJECT)], format="turtle")

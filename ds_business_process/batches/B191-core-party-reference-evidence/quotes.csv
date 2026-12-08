@@ -1,0 +1,19 @@
+term,source,section,quote
+addressUsage,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,PartyLegalEntityType/RegistrationAddress,The registered address of the party within a corporate registration scheme.
+addressUsage,https://www.rfc-editor.org/rfc/rfc6350.html,"Section 6.3.1, ADR",To specify the components of the delivery address
+businessDomain,https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf,"Section 3.1, printed page 15",Processes are collected into process groups according to the domain of activities they address.
+businessDomain,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Assignment","Represents the allocation of responsibility, performance of behavior, storage, or execution."
+contactType,https://www.rfc-editor.org/rfc/rfc6350.html,"Section 5.6, TYPE",class characteristics of the associated property
+holdReason,https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294,"Section 4.4, Voting Requirements",defer until further information is gathered
+identifierType,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd,IdentifierType/schemeID,The identification of the identification scheme.
+issuer,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd,IdentifierType/schemeAgencyName,The name of the agency that maintains the identification scheme.
+issuer,https://www.gleif.org/en/organizational-identity/become-an-lei-issuer,Opening description,An organization authorized to issue Legal Entity Identifiers (LEIs) to legal entities
+issuer,https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd,Registration/ManagingLOU,responsible for administering this LEI registration
+partyStatus,https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd,Entity/EntityStatus,The operational and/or legal registration status of the legal entity
+partyType,https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl,Party definition,person or organization
+planningLevel,https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf,"Exhibit 1-18, printed page 1-63",Note that the horizons shown are for illustrative purposes and could differ depending on the industry.
+primaryPurpose,https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf,"Section 3.1, printed page 15",For each process a purpose statement is formulated that contains the unique functional objectives of the process when performed in a particular environment.
+roleType,https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl,PartyRole scope note,"a supplier, buyer, customer"
+transactionKind,https://ref.gs1.org/standards/cbv/2.0.0/,"Section 7.3, Business Transaction Types",This section specifies standard identifier values for the EPCIS BusinessTransactionTypeID vocabulary.
+transactionKind,https://ref.gs1.org/standards/epcis/2.0.0/,"Section 7.3.6.3, BusinessTransactionTypeID",elements denote a specific type of business transaction.
+transactionReference,https://ref.gs1.org/standards/epcis/2.0.0/,"Section 7.3.6.3, BusinessTransactionID",An identifier that denotes a specific business transaction.

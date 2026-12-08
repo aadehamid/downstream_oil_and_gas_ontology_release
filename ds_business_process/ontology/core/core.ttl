@@ -47,9 +47,12 @@ dsbp:assuredBy a owl:ObjectProperty ;
 dsbp:businessDomain a owl:ObjectProperty ;
     rdfs:label "business domain"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-13 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The business domain that owns the concept, a process or a capability: a concept of the business domain list."@en .
+    skos:definition "Links a concept, such as a process or capability, to the business domain that owns it, from the business-domain list."@en ;
+    skos:scopeNote "The local modeling decision establishes the ownership criterion. Confirm ownership from the source for each assignment."@en .
 
 dsbp:cadence a owl:ObjectProperty ;
     rdfs:label "cadence"@en ;
@@ -172,9 +175,11 @@ dsbp:governanceStatus a owl:ObjectProperty ;
 dsbp:holdReason a owl:DatatypeProperty ;
     rdfs:label "hold reason"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "Why the concept is held, in words."@en .
+    skos:definition "Records the stated reason for holding a concept."@en ;
+    skos:scopeNote "Record the stated reason in words. The hold-status list supplies the separate category."@en .
 
 dsbp:holdStatus a owl:ObjectProperty ;
     rdfs:label "hold status"@en ;
@@ -262,9 +267,11 @@ dsbp:plannedOutput a owl:DatatypeProperty ;
 dsbp:planningLevel a owl:ObjectProperty ;
     rdfs:label "planning level"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
+    dcterms:source <https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The planning horizon the process works at, taken from the planning level list."@en .
+    skos:definition "Links a process to the category of planning horizon it addresses, from the planning-level list."@en ;
+    skos:scopeNote "The local planning-level list supplies the categories. The category implies no fixed duration or cadence."@en .
 
 dsbp:precedes a owl:ObjectProperty ;
     rdfs:label "precedes"@en ;
@@ -288,9 +295,11 @@ dsbp:primaryOutputFlow a owl:DatatypeProperty ;
 dsbp:primaryPurpose a owl:DatatypeProperty ;
     rdfs:label "primary purpose"@en ;
     dcterms:bibliographicCitation "1.2's modelling ledger, primaryPurpose"@en ;
+    dcterms:source <https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "Why the process exists, in one statement from the source author."@en .
+    skos:definition "Records the source author's statement of why the process exists."@en ;
+    skos:scopeNote "Records one statement from the source author. Automotive SPICE distinguishes the purpose from the associated expected outcomes."@en .
 
 dsbp:priorPreferredLabel a owl:AnnotationProperty ;
     rdfs:label "prior preferred label"@en ;
@@ -12366,6 +12375,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 6.2, 2020 edition, exhibit 1-18"@en ;
+    dcterms:publisher "APICS"@en ;
+    dcterms:title "APICS CPIM Learning System"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Research tasks section live edition"@en ;
     dcterms:publisher "TotalEnergies Lubmarine"@en ;
@@ -14668,6 +14683,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     rdfs:comment "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ENG-CCB-0001 revision 1, §4.4"@en ;
+    dcterms:publisher "NASA"@en ;
+    dcterms:title "Facilities, Systems, Equipment and Utilities Configuration Control Board Plan"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.nyelubricants.com/new-video-research-development-at-fuchs> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Article of 1 February 2024"@en ;
     dcterms:issued "2024-02-01"^^xsd:date ;
@@ -15056,6 +15077,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "Shell TechXplorer Digest January 2024 printed pages 49 and 50"@en ;
     dcterms:publisher "Shell"@en ;
     dcterms:title "Pathways from bright ideas to brilliant solutions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 4.0, §3.1"@en ;
+    dcterms:issued "2023-11-29"^^xsd:date ;
+    dcterms:publisher "VDA Quality Management Center"@en ;
+    dcterms:title "Automotive SPICE Process Reference Model and Process Assessment Model"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/refining> a skos:Concept ;
@@ -15997,13 +16025,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Marathon Petroleum Corporation"@en ;
     dcterms:title "Supply Chain"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
-    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
-    dcterms:publisher "The Open Group"@en ;
-    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -17156,6 +17177,13 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "International Organization for Standardization"@en ;
     dcterms:title "The process approach in ISO 9001:2015"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
+    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+    dcterms:publisher "The Open Group"@en ;
+    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2026 definitive proxy"@en ;

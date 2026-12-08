@@ -1780,20 +1780,25 @@ def test_core_vocabulary_preserves_the_protected_release_with_reviewed_changes()
     reviewed = Graph().parse(
         builder.PROJECT / "batches/B189-core-definition-evidence/core-definition-evidence.ttl"
     )
+    follow_up = Graph().parse(
+        builder.PROJECT / "batches/B191-core-party-reference-evidence/core-reviewed-evidence.ttl"
+    )
+    reviewed += follow_up
     changed_definitions = {
         triple for triple in expected
         if triple[1] == SKOS.definition and any(
             value != triple[2] for value in reviewed.objects(triple[0], SKOS.definition)
         )
     }
-    assert len(changed_definitions) == 18
+    assert len(changed_definitions) == 22
     changed_terms = {term for term, _, _ in changed_definitions}
     for entry in rows:
         term = URIRef(entry["new_iri"])
         assert entry["status"] == ("modified" if term in changed_terms else "retained")
         if term in changed_terms:
             assert set(core.objects(term, SKOS.definition)) == set(reviewed.objects(term, SKOS.definition))
-            assert "DSBP-DEC-0321" in entry["note"]
+            decision = "DSBP-DEC-0323" if (term, SKOS.definition, None) in follow_up else "DSBP-DEC-0321"
+            assert decision in entry["note"]
     assert expected - set(core) == changed_definitions
     stage = runpy.run_path(str(builder.REPO / builder.CORE_STAGE))["prepare_core"]
     staged = stage(core)
