@@ -54,7 +54,7 @@ uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-
   --previous "$previous" --proposed "$proposed"
 ```
 
-The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. [Semantic Versioning 2.0.0, rule 3](https://semver.org/spec/v2.0.0.html) · [DCAT 3, checksum](https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum)
+For a forward upgrade, add `--upgrade` to require every changed package to advance in version. For an approved rollback, compare without that flag and follow the store-specific recovery procedure. The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. [Semantic Versioning 2.0.0, rule 3](https://semver.org/spec/v2.0.0.html) · [DCAT 3, checksum](https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum)
 
 Set `index` to `$proposed/package-index.json`. Run the rights, combined SHACL and question checks with that index. For a rehearsal with two complete marked previews, use `$proposed/preview-index.json` and add `--preview` to the comparison and all three checks.
 
@@ -85,6 +85,23 @@ Keep your 1.2 checkout and its last working bundle available. Record the source 
 4. Keep the two packs until the requests opened on 1.2 have been checked there or entered and signed again on 1.0. Refresh the shared intake folder after the new pack passes verification. [Shared intake folders](intake/README.md#set-up-a-shared-intake-folder)
 
 The 1.2 upgrade command applies to newer versions of the 1.2 tool layout. Use the new directory to bring the approved changes forward into the 1.0 layout. Review store settings with the deployment maintainer before switching any connection.
+
+
+## Trace the predecessor upgrade program
+
+The [upgrade file ledger](migration/kpi-store-upgrade-files.csv) traces the
+1.2 upgrade program, tool path list and tests at `ddf6b68`. The old program
+merged updated tools and preserved selected local content in a Git
+checkout. Its tests verified the merge, temporary worktree, local tags,
+ZIP input and failure recovery. Keep those original tests with the
+predecessor. Use the following checks for a 1.0 replacement.
+
+| 1.2 upgrade behavior | Current procedure |
+| --- | --- |
+| Verify archive contents, reject unsafe names and compare from the shipped version | Open the approved assembled package in a separate directory. Verify the reviewed index and package files before testing it. Keep the prior selection and compare the proposed package versions with it. Preserve the checked bytes when transferring the bundle. Include the intended platform in the clean rehearsal before distributing it. [Replacement check](#check-a-replacement-bundle) · [Indexed package tests](batches/B72-release-package-inputs/test_b72_release_package_inputs.py) |
+| Classify changed files as tools or local content, and merge changes | Record the differences from the delivered 1.2 source to the team's checkout. Keep this inventory with the previous bundle. For each local difference, record whether it belongs to the deployment, a proposed reference change, or the retained historical copy. Check changed fields or columns with the maintainer before bringing corresponding data or settings forward. The earlier wildcard list describes the 1.2 tool layout. [Local carry-forward](#carry-local-settings-forward-from-1-2) · [Change classification](#classify-the-change-before-editing) |
+| Plan without changing the checkout and check the proposed result | Review the version plan, affected dependency pins and bundle comparison before publishing. Build the candidate separately. Run the full release and read-only checks on the proposed selection. Keep the current issued bundle available throughout. [Version and dependency plan](batches/B72-release-package-inputs/README.md#rehearse-a-version-change) |
+| Resume from a tool tag or restore after a failed check | Keep the original checkout and previous verified package. Use the reviewed source commit and package index as the start of the next comparison. After a failed plan or assembly, retain the evidence and keep readers on their verified bundle. Use the approved recovery procedure if a target already changed. The old automatic merge and local upgrade tags remain part of the frozen workflow. [Store recovery](projection/ontology-stores-runbook.md#trace-the-12-store-runner) |
 
 ## Trace to the predecessor update guide
 
