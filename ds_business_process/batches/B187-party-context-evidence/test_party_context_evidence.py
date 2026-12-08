@@ -29,11 +29,13 @@ def test_party_annotations_reproduce_the_current_module():
                      if "DSBP-DEC-0319" in row["note"]}
     assert len(decisions) == 24
 
+    expected_citations = set()
     for term, row in decisions.items():
         citations = set(current.objects(term, DCTERMS.source))
         assert citations
         for source in citations:
             require_public_bibliography(current, source)
+            expected_citations.add((term, source))
             current.remove((term, DCTERMS.source, source))
         revised = row["note"].endswith("and revised wording")
         assert (current.value(term, SKOS.definition) != prior.value(term, SKOS.definition)) == revised
@@ -42,6 +44,19 @@ def test_party_annotations_reproduce_the_current_module():
         for predicate in (SKOS.definition, SKOS.scopeNote):
             current.remove((term, predicate, None))
             prior.remove((term, predicate, None))
+
+    with (PROJECT / "registers/source-log.csv").open(newline="", encoding="utf-8") as stream:
+        addresses = {row["key"]: URIRef(row["address"]) for row in csv.DictReader(stream)}
+    batch = Path(__file__).parent
+    with (batch / "quotes.csv").open(newline="", encoding="utf-8") as stream:
+        quotes = list(csv.DictReader(stream))
+    assert all(row["section"].strip() and row["quote"].strip() for row in quotes)
+    assert {(URIRef(f"https://w3id.org/ds-bp/ontology/{row['term']}"), addresses[row["source"]])
+            for row in quotes} == expected_citations
+    assert {row["section"] for row in quotes if row["term"] == "paymentTerms"} == {
+        "PaymentTermsType / PaymentDueDate", "PaymentTermsType / PaymentMeansID",
+        "PaymentTermsType / SettlementPeriod",
+    }
 
     for record in set(current.subjects(RDF.type, DCTERMS.BibliographicResource)) - set(
         prior.subjects(RDF.type, DCTERMS.BibliographicResource)
