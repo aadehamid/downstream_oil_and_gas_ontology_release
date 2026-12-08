@@ -15,6 +15,7 @@ FIELDS = {
     "approved_on", "asked_on", "skills", "prompt_sha256", "output_sha256", "suggestions",
 }
 SUGGESTION_FIELDS = {"question", "current", "suggested", "reason", "answer", "accepted"}
+PROVIDERS = {"databricks", "anthropic", "openai", "by-hand"}
 DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
@@ -26,20 +27,32 @@ def answer_value(value):
     return isinstance(value, str) or isinstance(value, list) and all(isinstance(item, str) for item in value)
 
 
+def read_json(raw, label):
+    try:
+        return json.loads(raw, object_pairs_hook=approval.unique_fields)
+    except (ValueError, RecursionError):
+        raise ValueError(f"{label} needs valid JSON with unique fields.") from None
+
+
 def audit(form_bytes, evidence_bytes, cat):
     """Validate format 1 evidence and return a summary without answer text."""
-    intake = answers.from_dict(json.loads(form_bytes, object_pairs_hook=approval.unique_fields))
+    try:
+        intake = answers.from_dict(read_json(form_bytes, "The intake form"))
+    except answers.AnswersError:
+        raise ValueError("The input does not match the intake form format.") from None
     if intake.catalogue_version != cat.version:
         raise ValueError("The intake form uses a different catalogue version.")
-    record = json.loads(evidence_bytes, object_pairs_hook=approval.unique_fields)
+    record = read_json(evidence_bytes, "The suggestion evidence")
     if not isinstance(record, dict) or set(record) != FIELDS or type(record["format"]) is not int or record["format"] != 1:
         raise ValueError("The suggestion evidence needs exactly the format 1 fields.")
     if record["form"] != intake.form:
         raise ValueError("The suggestion evidence identifies a different intake form.")
     if any(not isinstance(record[key], str) for key in FIELDS - {"format", "skills", "suggestions"}):
         raise ValueError("The suggestion evidence metadata needs text values.")
-    if not nonblank(record["provider"]) or not nonblank(record["approved_by"]):
-        raise ValueError("Record the provider and its approver.")
+    if record["provider"] not in PROVIDERS:
+        raise ValueError("Use a format 1 provider: anthropic, by-hand, databricks or openai.")
+    if not nonblank(record["approved_by"]):
+        raise ValueError("Record who approved the provider.")
     if record["provider"] == "by-hand":
         if not nonblank(record["assistant"]) or record["endpoint"]:
             raise ValueError("By-hand suggestion evidence needs an assistant name and an empty endpoint.")

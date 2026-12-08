@@ -251,15 +251,18 @@ restricted directory. Run `python -m ds_business_process.intake audit-suggestion
 The command accepts the predecessor's format 1 suggestion record. The record
 names the provider, the person who authorized its use, the approval and call
 dates, the skills and their digests, the prompt and response digests, and
-each person's recorded choice. For a call made by an operator, use
-`by-hand`, give the assistant's name and leave the endpoint empty. A provider
-call names its model and endpoint.
+each person's recorded choice. The format recognizes `anthropic`, `by-hand`,
+`databricks` and `openai`. For an operator-mediated call, use `by-hand`, give
+the assistant's name and leave the endpoint empty. A provider call names its
+model and endpoint. The approval date must be on or before the suggestion
+date. List each skill path and each question once.
 
-The result identifies the exact input files by SHA-256. For each question it
-reports the recorded choice and whether the form still contains the proposed
-answer. Retain the two input files for evidence of the values and the reason
-for the suggestion. Use the project's signed-plan approval procedure for any
-source change. The command makes no provider calls and leaves both files intact.
+Select the form and record from the same request. The predecessor format names
+the form type, and the result identifies the exact pair you supply by SHA-256.
+For each question, it reports the recorded choice and whether the form still
+contains the proposed answer. The command checks the format of the digests
+stored in the evidence. Retain the input files for the answer values and
+reasons. Use the project's signed-plan approval procedure for any source change.
 
 ## Stage a source patch for a measure term change
 

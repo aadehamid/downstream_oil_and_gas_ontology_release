@@ -66,7 +66,9 @@ def test_cli_keeps_choice_separate_from_the_final_answer_without_echoing_private
     ({"output_sha256": "wrong"}, "SHA-256"),
     ({"skills": [{"path": "ontology/SKILL.md", "sha256": "wrong"}]}, "skill path"),
     ({"endpoint": "https://example.org/endpoint"}, "empty endpoint"),
-    ({"provider": "Operator gateway"}, "model and endpoint"),
+    ({"provider": "openai"}, "model and endpoint"),
+    ({"provider": "Operator gateway", "model": "Synthetic model", "endpoint": "https://example.org"}, "format 1 provider"),
+    ({"provider": " by-hand", "model": "Synthetic model", "endpoint": "https://example.org"}, "format 1 provider"),
     ({"prompt": "Private form text"}, "exactly the format 1 fields"),
 ])
 def test_rejects_invalid_suggestion_evidence(audit_inputs, change, message):
@@ -86,3 +88,31 @@ def test_requires_one_explicit_choice_for_each_known_question(audit_inputs, chan
     evidence["suggestions"].append(duplicate)
     with pytest.raises(ValueError, match="distinct question|Boolean choice"):
         suggestion_evidence.audit(answers.dumps(form).encode(), json.dumps(evidence).encode(), cat)
+
+
+@pytest.mark.parametrize("invalid", ["duplicate", "unknown-form", "list", "deep", "unknown-field"])
+def test_cli_rejects_invalid_forms_without_printing_private_content(tmp_path, capsys, audit_inputs, invalid):
+    _, form, evidence = audit_inputs
+    form_path = tmp_path / "answers.json"
+    evidence_path = tmp_path / "evidence.json"
+    form_value = form.as_dict()
+    evidence_bytes = json.dumps(evidence).encode()
+    if invalid == "duplicate":
+        evidence_bytes = b'{"form":"Private evidence text","form":"term-change"}'
+    elif invalid == "unknown-form":
+        form_value["form"] = "Private form name"
+    elif invalid == "list":
+        form_value = []
+    elif invalid == "unknown-field":
+        form_value["Private field"] = "Private answer"
+    form_bytes = b"[" * 5000 + b"]" * 5000 if invalid == "deep" else json.dumps(form_value).encode()
+    form_path.write_bytes(form_bytes)
+    evidence_path.write_bytes(evidence_bytes)
+
+    with pytest.raises(SystemExit) as rejected:
+        intake_main(["audit-suggestions", str(form_path), str(evidence_path)])
+    assert rejected.value.code == 2
+    read = capsys.readouterr()
+    assert read.out == ""
+    assert "private" not in read.err.casefold()
+    assert "Traceback" not in read.err
