@@ -4,6 +4,23 @@ The System module defines the kinds of system capability that can support downst
 
 The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Product names can appear as examples of a capability. Read each example with its source and stated scope.
 
+
+## Structural evidence under review
+
+NIST CSF 2.0 outcome ID.AM-02 calls for maintaining “inventories of software, services, and systems managed by the organization.” It documents the inventory purpose. Its list of assets does not specify which codes the project should assign to a deployed system. NIST's application glossary, drawing on SP 800-137, defines an application as “a software program hosted by an information system.” That definition supports the software meaning. The local Application code currently also covers a database, dashboard or integration run by the business. Those inclusions and the division between Application and Office tool require a local design decision. The NIST sources do not define Office tool. [NIST CSF 2.0, February 2024, Appendix A](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · [NIST application glossary](https://csrc.nist.gov/glossary/term/application)
+
+The Open Group's ArchiMate 3.2 reference cards define Capability as an “ability that an active structure element, such as an organization, person, or system, possesses.” The Serving relationship means that an element “provides its functionality to another element.” These are comparisons for recording an ability of a system and how functionality can support work. They do not establish a particular process-support link. Such a link still needs a source that names relevant work and capability. The cards give no ontology IRI to map the local relations to. If the System graph cites this PDF, reuse the bibliography owned by Value Stream and verify the selection and query scopes with that direct dependency. [The Open Group, document N221, PDF pages 2 and 5](https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf) · [Value Stream source record](../../batches/B177-value-stream-structure/sources.csv)
+
+| Structural term | Boundary to review |
+| --- | --- |
+| SystemKind and systemKind | Record one choice from the local system kind code list on a system in the deployment layer. The code assignment is separate from OWL class membership. Use NIST CSF 2.0 as evidence for the inventory context and record why the local list is useful. |
+| Application and Office tool | Use the NIST glossary to corroborate the software meaning of Application. Record the local inclusion of databases, dashboards and integrations and how the deployment chooses a code for multipurpose software. Office tool still lacks a directly checked source for its present definition. |
+| systemCapability | Record capabilities a deployed system provides. Compare ArchiMate's ability and serving concepts with the local usage. A capability neither names an installed product nor states which work uses it. |
+| capabilityUsedIn | Retain source-backed typical use of a capability in a Core process. The assertion establishes no deployment, recommendation, required use or inherited link to a child process. The published serving concept is a design comparison. Check each use against the evidence of the work. |
+
+Check that a sample deployment accepts one code and rejects two codes. Query a process and its child with different capability links. Require evidence for the link returned for each process. Keep the owed-source treatment for each term until its citation scope or local decision clears review.
+
+
 ## Files and checks
 
 | File | Use |
