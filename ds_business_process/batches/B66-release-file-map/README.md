@@ -34,6 +34,10 @@ The [identity and taxonomy checks](../B78-core-structure-regression/README.md#hi
 
 The [workspace helper ledger](../../migration/workspace-rehearsal-files.csv) traces the former scripts to the neutral plan and its checks. The approved workspace replay remains open. The [published figures ledger](../../migration/published-figure-test-files.csv) traces the figures test to the checks for both viewers. The [facts utility ledger](../../migration/reference-facts-files.csv) traces the remaining reporting functions to the [verified reference reports](../../validation/README.md#report-facts-from-a-verified-reference). The [viewer support ledger](../../migration/viewer-support-files.csv) records the proposed exclusion of the predecessor's private title substitution helper.
 
+### Company anchor records
+
+The [anchor ledger](../../migration/company-anchor-files.csv) proposes keeping the company reference introduction and both issuer fact sheets in the protected predecessor. The fact sheets describe ownership, facilities, reporting segments and the operations of their respective issuers. Use the [reference evidence policy](../../foundations/policies.md) to decide when public issuer evidence supports a reference concept. Read examples and removed scope passages in the [scope-note trace](../B23-scope-note-examples/README.md). The [Core source trace](../../registers/core-source-trace.csv) identifies the cited filings and associated process IDs. The release owner still needs to approve the exact exclusions.
+
 ## Operator guide migration
 
 Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.
