@@ -2018,7 +2018,7 @@ def test_packaged_core_disallows_a_skipped_gate():
 def test_packaged_core_approves_only_bibliographic_stubs_of_mapped_excluded_sequences():
     from rdflib import Graph
     from rdflib.namespace import DCTERMS, OWL
-    from ds_business_process.validation.packaged_core import archived_stubs
+    from ds_business_process.validation.packaged_core import archived_stubs, prune_archived_stubs
 
     source = URIRef("urn:example:archived-citation")
     sequence = URIRef("https://example.org/sequence/approved-removal")
@@ -2033,6 +2033,21 @@ def test_packaged_core_approves_only_bibliographic_stubs_of_mapped_excluded_sequ
         archived_stubs(rows, [], old, Graph())
     with pytest.raises(ValueError, match="no longer an unused"):
         archived_stubs(rows, facts, old, old)
+
+    active_citation = (URIRef("https://example.org/active-process"), DCTERMS.source, source)
+    candidate = Graph()
+    for predicate, value in old.predicate_objects(source):
+        candidate.add((source, predicate, value))
+    candidate.add(active_citation)
+    current = set(candidate)
+    with pytest.raises(ValueError, match="no longer an unused"):
+        prune_archived_stubs(rows, facts, old, candidate)
+    assert set(candidate) == current
+
+    candidate.remove(active_citation)
+    prune_archived_stubs(rows, facts, old, candidate)
+    assert not len(candidate)
+
     old.add((source, RDF.type, OWL.Class))
     with pytest.raises(ValueError, match="no longer an unused"):
         archived_stubs(rows, facts, old, Graph())

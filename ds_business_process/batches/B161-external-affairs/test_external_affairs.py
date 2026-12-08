@@ -7,13 +7,13 @@ import runpy
 import subprocess
 import sys
 
-from rdflib import Graph, URIRef
+from rdflib import Graph
 from rdflib.namespace import DCTERMS, SKOS
 
 from ds_business_process.validation.dsbp_checks import (
     BASELINE_CORE, evidence, load, read_map, require_public_bibliography,
 )
-from ds_business_process.validation.packaged_core import ARCHIVE_MAP, archived_stubs
+from ds_business_process.validation.packaged_core import ARCHIVE_MAP, prune_archived_stubs
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -71,11 +71,7 @@ def check_core_outputs(builder, outputs, tmp_path, *, expected_commit, check_cur
     rebuilt = load(tmp_path / CORE.name)
     baseline = load(BASELINE_CORE)
     fact_map = read_map(tmp_path / outputs["--fact-map-out"].name)
-    for source in archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, load(CORE)):
-        iri = URIRef(source)
-        assert set(rebuilt.predicate_objects(iri)) == set(baseline.predicate_objects(iri))
-        assert not list(rebuilt.subject_predicates(iri))
-        rebuilt.remove((iri, None, None))
+    prune_archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, rebuilt)
     core_bytes = (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
 
     for option, path in outputs.items():

@@ -13,7 +13,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
 
 
-def archived_stubs(rows, fact_rows, baseline, authoring):
+def archived_stubs(rows, fact_rows, baseline, authoring, *, allow_unreferenced_stubs=False):
     """Allow only approved removals of unused title-and-type bibliography stubs."""
     approved = set()
     excluded_sequences = {URIRef(row["baseline_iri"]) for row in fact_rows
@@ -26,12 +26,21 @@ def archived_stubs(rows, fact_rows, baseline, authoring):
         previous = set(baseline.predicate_objects(iri))
         types = {o for p, o in previous if p == RDF.type}
         citations = set(baseline.subject_predicates(iri))
+        current = set(authoring.predicate_objects(iri))
+        unexpected = bool(current) and (not allow_unreferenced_stubs or current != previous)
         if (types != {DCTERMS.BibliographicResource} or not all(p in {RDF.type, DCTERMS.title} for p, _ in previous)
                 or not citations or any(p != DCTERMS.source or source not in excluded_sequences for source, p in citations)
-                or (iri, None, None) in authoring or (None, None, iri) in authoring):
+                or unexpected or (None, None, iri) in authoring):
             raise ValueError("An archived Core source is no longer an unused bibliography stub.")
         approved.add(str(iri))
     return approved
+
+
+def prune_archived_stubs(rows, fact_rows, baseline, candidate):
+    """Remove only unchanged, unreferenced stubs whose archive has been approved."""
+    approved = archived_stubs(rows, fact_rows, baseline, candidate, allow_unreferenced_stubs=True)
+    for source in approved:
+        candidate.remove((URIRef(source), None, None))
 
 
 def import_package_tools():

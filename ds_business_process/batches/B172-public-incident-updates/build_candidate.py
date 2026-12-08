@@ -3,11 +3,17 @@
 import argparse
 from pathlib import Path
 import runpy
+import sys
 
 from rdflib import Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(HERE.parents[1] / "validation"))
+from dsbp_checks import BASELINE_CORE, load, read_map
+from packaged_core import ARCHIVE_MAP, prune_archived_stubs
+
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 PREVIOUS = runpy.run_path(str(HERE.parent / "B171-ngl-fractionation/build_candidate.py"))
 READ_SOURCES = runpy.run_path(str(HERE.parent / "B48-refining-depth/build_candidate.py"))["read_sources"]
@@ -40,6 +46,7 @@ def build():
     graph.add((TERM, SKOS.changeNote, Literal(
         "B172 adds the public incident update scope under DSBP-DEC-0302.", lang="en",
     )))
+    prune_archived_stubs(read_map(ARCHIVE_MAP), facts, load(BASELINE_CORE), graph)
     return graph, rows, approved | urls, terms, sources, facts, removals, table
 
 

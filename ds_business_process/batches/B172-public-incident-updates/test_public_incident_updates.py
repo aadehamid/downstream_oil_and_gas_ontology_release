@@ -13,7 +13,9 @@ BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
 def test_public_incident_updates_preserve_the_existing_process_and_reporting():
-    previous, _, previous_approvals, *_ = BUILDER["PREVIOUS"]["build"]()
+    previous, _, previous_approvals, _, _, facts, *_ = BUILDER["PREVIOUS"]["build"]()
+    BUILDER["prune_archived_stubs"](BUILDER["read_map"](BUILDER["ARCHIVE_MAP"]), facts,
+                                    BUILDER["load"](BUILDER["BASELINE_CORE"]), previous)
     graph, _, approvals, *_ = BUILDER["build"]()
     term = BUILDER["TERM"]
     process = BUILDER["PROCESS"]
