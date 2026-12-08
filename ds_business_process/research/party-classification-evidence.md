@@ -10,7 +10,7 @@ The ULSD assertion for S conflates a family with a prefix in use. Families row 3
 
 Proposed definition for `pidxProductFamily`. Records a one-letter identifier for a related first-level category in the published PIDX Downstream Product Families table. Proposed scope. The relation compares a local product family with a PIDX category. Check the full active code and product description before matching a grade. Keep the plain string and the inherited citation. Remove the S assertion from the ULSD family in the candidate after review. Retain V with the scope above. Preserve the predecessor and the decision trail for S. No bulk workbook data belongs in the release. [PIDX workbook and license](https://pidx.org/license/)
 
-Test a query that returns V and only V for ULSD, and verify that removing S leaves the eight other product and family assertions unchanged. The existing letter-pattern shape alone allows S. Test the reviewed vocabulary assertions separately from the generic format shape.
+A read-only probe on candidate `0af710b9` verified all nine original assertions. Removing the one S assertion leaves V for ULSD and preserves the other product and family pairs. The current letter-pattern shape accepts both versions. Test the reviewed vocabulary assignments separately from the format shape.
 
 ## Site, account and supply patterns
 
