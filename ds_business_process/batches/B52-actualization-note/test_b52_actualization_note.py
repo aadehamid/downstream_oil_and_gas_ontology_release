@@ -120,8 +120,10 @@ def test_n1_the_note_sits_on_the_operations_lane(module):
 
 def test_n1_the_lane_module_on_disk_holds_the_note():
     graph = d.load(LANE_DIR / "lane.ttl")
-    office_lane = URIRef(str(OPERATIONS).removesuffix("lane/operations") + "officeLane")
-    graph.remove((office_lane, SKOS.scopeNote, None))
+    # Later decisions add scope notes to the property (B193) and the scheme (B195).
+    assert len(set(graph.objects(d.DSBP.OfficeLanes, SKOS.scopeNote))) == 1
+    graph.remove((d.DSBP.officeLane, SKOS.scopeNote, None))
+    graph.remove((d.DSBP.OfficeLanes, SKOS.scopeNote, None))
     assert n1(graph) == []
 
 
