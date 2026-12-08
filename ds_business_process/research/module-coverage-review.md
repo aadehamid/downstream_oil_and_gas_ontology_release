@@ -521,6 +521,15 @@ applicable terms. A Finance invoice check uses the applicable records and
 tolerances. B162 records the reviewed receipt and service confirmation scope. B165 records the
 [approved Finance handoff](../batches/B165-supplier-payables/README.md).
 
+
+#### Reviewed Procurement and Finance handoff
+
+Q91 and Q94 returned the expected four Procurement and seven Finance children in the packaged preview at source commit `3042abc8`. The published workflows support the scope already approved in DSBP-DEC-0295. Shell's U.S. terms distinguish delivery or service acceptance in clauses 26.1–26.2 from invoice verification under clause 11.1. ExxonMobil's evaluated receipt settlement creates a self-billed invoice after the goods receipt or service acceptance is booked. Its minimum invoice requirements give a separate route when the invoice has no purchase reference. Marathon's section 8 allows an approved timesheet to serve as the basis for payment and as the invoice for services in its specified cost control system. [Shell U.S. terms](https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf) · [ExxonMobil payables](https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables) · [Marathon terms](https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf)
+
+These cases cover goods receipt, completed services, self-billing and the supplier's route without a purchase reference. The Finance scope allows these routes under the applicable controls. The Procurement scope retains the upstream records. Commodity trade settlement follows its assigned commercial process. [Order and receipt scope](../batches/B162-procurement-transactions/README.md) · [Payables scope](../batches/B165-supplier-payables/README.md)
+
+Perplexity located additional BP New Zealand and Suncor/Syncrude leads. Direct retrieval returned HTTP 403. The cases above use the original documents verified in this pass.
+
 #### Candidate receipt and service confirmation process
 
 **Receive Goods and Confirm Services.** Record delivered goods and the results
