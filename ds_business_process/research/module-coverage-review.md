@@ -586,7 +586,23 @@ Perplexity recommended checking whether existing Manage Public Communications ca
 
 Martinez Refining Company's page on the 1 February 2025 incident links to public authorities and says “MRC has established a claim hotline to address costs or expenses incurred as a result of the fire.” This establishes company publication of contact and claims information. The captured page supplies no dated company status statement about the incident response. Perplexity also pointed to a 21 September 2022 bp statement. The old URL lands on the general bp press release index, so the statement's original wording remains unverified. [Martinez incident page](https://martinezrefiningcompany.com/refinery-incident/) · [bp press releases](https://www.bp.com/en-US/press-and-publications/press-releases)
 
-The open scope question is whether the evidence supports adding company media statements and public status updates to the existing process. Statutory notifications, public emergency warnings, incident command and investor disclosures need separate authority and channel checks.
+Perplexity found two more issuer statements. The first links it supplied returned 404 on direct retrieval. I checked the replacement originals below on 8 December 2026. The Suncor compilation was retrieved again through publisher PDF capture `01a2554f-ac91-74bf-bd38-b70a380fd292`.
+
+| Issuer and date | What the original establishes |
+| --- | --- |
+| Suncor Energy, 8 January 2020 | "Suncor has safely completed the re-start of the fluidized catalytic cracker unit (FCC) at our Commerce City Refinery." The dated community update reports restoration after the 11 December 2019 release. [Suncor notices](https://www.suncor.com/-/media/project/suncor/files/about-us/commerce-city/public-notifications/2019-10-opacity-incident-en.pdf?la=en-ca&modified=20201209211809&hash=D26D748460D6E473F8FC040ABF33E10A7B2C08DA) |
+| Enbridge, 18 February 2017 | "Enbridge crews are working to clean up the release, which is contained in an excavation pit." The issuer's newsroom release describes response in progress after a suspected Line 2A strike in Strathcona County, Alberta. [Enbridge release](https://enbridge.mediaroom.com/index.php?s=2429&item=122512) |
+| South Bow, 16 April 2025, update 7 | "South Bow restarted the Keystone Pipeline System." The update reports the restart under the terms of the U.S. Pipeline and Hazardous Materials Safety Administration's Corrective Action Order and describes ongoing remediation. [South Bow incident updates](https://www.southbow.com/incident-response/) |
+
+The three issuers show how a company may notify the public of incident status and recovery. The examples cover a refinery and pipelines. Each publisher describes its own incident. The examples leave the choice of approver, publication timing and the conditions that require a public statement to the applicable arrangements. South Bow's update reports regulatory approval for restart. That approval belongs to the response and regulatory authorities.
+
+Proposed change for delegated review. Replace the final sentence of the Manage Public Communications scope note (DSBP-P-000902) with the following two sentences. Keep its definition, placement and preceding scope boundaries.
+
+> Prepare and issue approved public status updates about incidents and recovery using information confirmed by the responsible functions. Emergency warnings, incident command and statutory filings follow their assigned authorities and processes.
+
+The approval and confirmation wording follows the existing approved-statement definition and the project's assignment of response and reporting responsibilities. It makes no claim about the issuers' internal approval procedures. The existing sentence on securities filings and required incident notifications continues to apply. National Response Center notification under 40 CFR 110.6, where applicable, remains within Prevent and Respond to Spills and Releases (DSBP-P-000731). Written regulatory follow-up remains within Regulatory Reporting. [Discharge notice rule](https://www.ecfr.gov/current/title-40/section-110.6)
+
+Proposed validation. Query the existing process by its IRI and check its Level 2 placement, unchanged definition and exact updated scope. Check that the source set retains its original bibliographic links and adds the three issuer records. Keep the existing EHS boundary and regulatory reporting scopes unchanged. In the release questions, an issuer's recovery update maps to Manage Public Communications, a required spill notice maps to the response process, and a written regulatory follow-up maps to Regulatory Reporting.
 
 ### Human Resources and contractor responsibilities
 
