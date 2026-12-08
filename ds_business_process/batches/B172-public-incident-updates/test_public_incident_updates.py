@@ -49,6 +49,6 @@ def test_chain_reproduces_the_reviewed_and_current_outputs(tmp_path):
         HERE / "build_candidate.py",
         history["CORE_OUTPUTS"],
         tmp_path,
-        expected_commit="f9ddebcbeff37e31f64c14bfc87d0a60821f8315",
+        expected_commit="7b0a3a1136ffb00c45cc6069b78e8d465348c156",
         check_current=True,
     )
