@@ -107,3 +107,18 @@ The successor tests require a recorded derivation from a source version and a se
 The [package case register](../../regression/cases.json) names the fixture files, module inputs, queries and expected-answer keys. The [retired term records](../../migration/technical-graph-term-map.csv) give the disposition of properties that described the older deployment.
 
 Perplexity conditionally approved the two proposed supersessions after reviewing PROV-O and SHACL. It required executable successor evidence, an explicit account of changed test obligations and exact owner approval of the exclusion list. The [file ledger](../../migration/technical-graph-files.csv) records the candidate dispositions. Approval of that list remains open.
+
+## Trace the earlier composite questions
+
+The 1.2 question runner joined a company governance graph and a technical graph in Neo4j. It used confirmed schema roles and joined records by system code or qualified table name. The reference questions below cover parts of that workflow. A deployment still needs its own approved inputs and a verified join to its governance records.
+
+| Earlier question | Current evidence |
+| --- | --- |
+| Q1. Migration progress by system and layer | [Q48c](../../regression/queries/q48c-recorded-replacement-coverage.rq) counts explicit replacements against a declared source inventory. Use name matches to propose links for review. Keep transfer, validation and cutover status as separate deployment evidence. |
+| Q4. Impact of a late source system | [Q47c](../../regression/queries/q47c-source-system-deployment-impact.rq) follows recorded lineage from the identified source and reports affected products and measures where the links exist. Use an operational observation to establish lateness. |
+| Q6. Measure lineage and quality results | [Q45a](../../regression/queries/q45a-reported-measure-lineage.rq) traces recorded derivations from a report's output. [Q46b](../../regression/queries/q46b-checks-on-reported-versions.rq) shows checks recorded for those versions. The earlier governance inventory and table samples still require a deployment join. |
+| Q7. Measures that depend on sources identified by governance | The lineage questions supply version evidence. A governance query still needs the reviewed identifier mapping, the source classification or policy and its effective scope. Keep the original four templates and their fixtures at the frozen 1.2 commit for replay. |
+
+For the fourth question, report the source's governance statement alongside the recorded lineage path. Join on approved identifiers and retain the date and provenance of the governance statement. Use each predicate for its stated role. PROV-O derivation relates entities, DCAT themes categorize a resource, and access rights describe who can access it or its security status. An ODRL policy linked through `odrl:hasPolicy` applies to the identified asset. Copying that link onto the report would assert that the report is also a policy target. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [DCAT 3 themes](https://www.w3.org/TR/vocab-dcat-3/#Property:resource_theme) · [DCAT 3 access rights](https://www.w3.org/TR/vocab-dcat-3/#Property:resource_access_rights) · [ODRL target policy property](https://www.w3.org/TR/odrl-model/#x2-2-3-target-policy-property)
+
+Use separate evidence for a measure's own classification, financial control scope and control execution. A missing or ambiguous mapping leaves applicability unresolved. The proposed join and its expired, absent and ambiguous mapping cases still need implementation and replay against an approved deployment model.
