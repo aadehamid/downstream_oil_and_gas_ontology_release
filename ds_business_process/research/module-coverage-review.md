@@ -868,6 +868,8 @@ The delegated review approved the exact Human Resources definition in DSBP-DEC-0
 
 Keep supplier selection and performance with Procurement. Site access, safety orientation and work controls follow the assigned site responsibilities. The contractor's responsibilities follow its employment and contract arrangements and applicable law. Workforce reporting follows the applicable population and reporting basis, including contractor populations where a particular report calls for them. Association with an operator's system alone supplies no employment or workforce-count classification. The source citation review checked this boundary against B41 and the original sources. Q96 verifies the definition and the five children in Core.
 
+Valero, Phillips 66 and Neste report year-end employee headcounts. Neste distinguishes that population from its annual average headcount and the site workers in its contractor-inclusive injury metric. This corroborates workforce reporting while preserving the population and reporting period for each measure. [Issuer disclosures and hierarchy evidence](../batches/B201-workforce-reporting-evidence/README.md)
+
 ### IT strategy and architecture
 
 Perplexity proposed a separate child for IT direction and architecture. The original APQC 7.2.2 Combined worksheet separates IT business strategy (row 1056), business technology and governance strategy (row 1057), portfolio strategy (row 1064) and enterprise architecture (row 1071). These activities are useful crosswalks. The plan and the operating structure remain local decisions. [Pinned APQC edition](../foundations/survey-register.md#reference-framework)
