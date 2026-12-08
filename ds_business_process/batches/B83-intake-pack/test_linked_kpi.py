@@ -232,10 +232,24 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
         assert received == document and authority["decision"] == "DSBP-DEC-9999"
         return b"example patch\n"
 
-    monkeypatch.setattr(source_patch, "build_patch", stage)
     patch = tmp_path / "measure.patch"
-    assert intake_main([*base, "--verify-new-measure", str(plan), "--approval", str(measure_approval),
-                        "--stage-source-patch", str(patch)]) == 0
+    stage_args = [*base, "--verify-new-measure", str(plan), "--approval", str(measure_approval),
+                  "--stage-source-patch", str(patch)]
+    reviewed_inputs = {file: file.read_bytes() for file in (form, plan, measure_approval)}
+
+    def refuse_rebuild(*args, **kwargs):
+        raise ValueError("The rebuilt KPI package does not match the approved RDF change.")
+
+    monkeypatch.setattr(source_patch, "build_patch", refuse_rebuild)
+    with pytest.raises(SystemExit) as failed_stage:
+        intake_main(stage_args)
+    assert failed_stage.value.code == 2
+    assert "does not match the approved RDF change" in capsys.readouterr().err
+    assert not patch.exists()
+    assert {file: file.read_bytes() for file in reviewed_inputs} == reviewed_inputs
+
+    monkeypatch.setattr(source_patch, "build_patch", stage)
+    assert intake_main(stage_args) == 0
     assert patch.read_bytes() == b"example patch\n"
 
     link_requests = tmp_path / "measure-link-requests.json"

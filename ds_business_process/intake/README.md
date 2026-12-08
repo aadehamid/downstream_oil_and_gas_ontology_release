@@ -280,6 +280,13 @@ The [proposal and apply ledger](../migration/kpi-proposal-apply-files.csv) trace
 | Stage the source change and compare the rebuilt graph | For a measure term change, use the [source patch procedure](#stage-a-source-patch-for-a-measure-term-change) and [graph comparison](#compare-two-built-kpi-graphs). Use the dedicated procedures below for process changes, deployment records and new modules. Keep staged files outside the original inputs. |
 | Version packages and verify the replacement | Apply the approved source change through the [owning-graph procedure](../HOW-TO-UPDATE.md#change-the-owning-graph). Use the dependency report to stage the affected versions. Rebuild the catalog, projection inputs, intake pack and viewers for the new index. Run competency, shapes and release checks on the proposed selection before using it. [Bundle checks](../HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 
+The [intake test ledger](../migration/kpi-intake-test-files.csv) links each predecessor test file to its main successor. Replay the original tests at the pinned 1.2 commit for the earlier command contracts.
+
+| Behavior | Current test coverage |
+| --- | --- |
+| Route a checked request and verify approval for the exact plan | `test_term_change_plan.py` covers change severity, sign-off roles and the exact plan digest. `test_linked_kpi.py` covers linked prerequisites and the refusal to emit a patch after a failed rebuild. |
+| Represent supported changes and recover them from rebuilt RDF | `test_kgcl.py` checks supported statements against the official grammar. `test_compare_terms.py` covers round trips and refuses RDF differences outside the supported changes. `test_source_patch.py` checks source scope and the data recorded for review. |
+
 The previous one-command apply, grouped conflict scan and automatic commit stay with the frozen tool. The current patch procedure stops before changing the checked source. Apply the patch only through the approved change process. The check for an approved package and the authority to load it into stores are separate steps.
 
 ## Review suggestions before signing a form
