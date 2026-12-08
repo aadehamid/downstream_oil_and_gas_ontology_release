@@ -1873,7 +1873,10 @@ def test_specialist_draft_approval_requires_all_three_module_roles():
         approval.verify(json.dumps(record), proposal, **options)
 
 
-def test_specialist_proposal_and_registration_use_the_normal_approval_command(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("destination_case", ["ordinary", "hard-link", "symbolic-links"])
+def test_specialist_proposal_and_registration_use_the_normal_approval_command(
+    tmp_path, monkeypatch, capsys, destination_case
+):
     from hashlib import sha256
 
     from ds_business_process.intake import check_module_draft, draft_proposal, module_registration, picklist_settings
@@ -1942,21 +1945,20 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     refuse_stage(tmp_path / "pack" / ".." / "bundle" / "patch", protected_message)
     refuse_stage(output, "module registration patch already exists")
 
-    hardlink = tmp_path / "patch-hardlink"
-    try:
-        os.link(approval, hardlink)
-    except OSError:
-        pass  # The filesystem may lack support for hard links.
-    else:
+    if destination_case == "hard-link":
+        hardlink = tmp_path / "patch-hardlink"
+        try:
+            os.link(approval, hardlink)
+        except OSError as error:
+            pytest.skip(f"This filesystem does not allow hard links: {error}")
         refuse_stage(hardlink, protected_message)
         assert hardlink.samefile(approval)
-
-    symlink = tmp_path / "patch-link"
-    try:
-        symlink.symlink_to(approval)
-    except OSError:
-        pass  # Creating symbolic links can require privileges on Windows.
-    else:
+    elif destination_case == "symbolic-links":
+        symlink = tmp_path / "patch-link"
+        try:
+            symlink.symlink_to(approval)
+        except OSError as error:
+            pytest.skip(f"This workstation does not allow symbolic links: {error}")
         refuse_stage(symlink, protected_message)
         assert symlink.is_symlink()
 
@@ -1970,6 +1972,22 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
         alias.symlink_to(operator, target_is_directory=True)
         assert intake_main([*verify, "--stage-module-draft-registration", str(alias / "patch")]) == 0
         assert (operator / "patch").read_bytes() == b"synthetic patch\n"
+    else:
+        rejected = tmp_path / "unapproved.patch"
+        with pytest.raises(SystemExit) as no_approval:
+            intake_main([*verify[:-2], "--stage-module-draft-registration", str(rejected)])
+        assert no_approval.value.code == 2
+        assert not rejected.exists()
+        assert "--approval" in capsys.readouterr().err
+
+        def refuse_patch(*args, **kwargs):
+            wrong_registry = b'MODULES = frozenset({\n    "party",\n})\n'
+            return module_registration.register_module(wrong_registry, checked["module"], set(checked["requires"]))
+
+        with monkeypatch.context() as context:
+            context.setattr(module_registration, "build_patch", refuse_patch)
+            refuse_stage(tmp_path / "invalid.patch", "working module registry differs")
+        assert not (tmp_path / "invalid.patch").exists()
 
     assert approval.read_bytes() == approval_bytes
     assert not (source / "patch").exists()
