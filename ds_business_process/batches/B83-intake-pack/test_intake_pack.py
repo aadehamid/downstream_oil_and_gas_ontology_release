@@ -1853,6 +1853,50 @@ def test_specialist_design_review_binds_form_check_and_independent_model_family(
             check_review(json.dumps({**review, **changes}), report, form)
 
 
+def specialist_model_execution():
+    return {
+        "provider": "by-hand", "assistant": "Synthetic assistant", "model": "", "model_version": "",
+        "endpoint": "", "approved_by": "Synthetic operator", "approved_on": "2026-12-06",
+        "asked_on": "2026-12-07", "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "prompt_sha256": "a" * 64, "output_sha256": "b" * 64,
+    }
+
+
+def test_specialist_model_execution_evidence_is_checked_for_both_actors():
+    from ds_business_process.intake.draft_proposal import answer_digest, check_review
+
+    form = {"N3": "new-modelling"}
+    report = "d" * 64
+    model = {"kind": "model", "name": "Drafter", "family": "Family A", "execution": specialist_model_execution()}
+    release = {
+        "format": 2, "answerSha256": answer_digest(form), "checkSha256": report,
+        "drafter": model, "reviewer": {**model, "name": "Reviewer", "family": "Family B", "execution": {
+            **specialist_model_execution(), "provider": "openai", "assistant": "", "model": "Synthetic model",
+            "endpoint": "https://example.invalid/models",
+        }},
+        "reviewedOn": "2026-12-07", "recordedIn": "Training", "verdict": "PASS", "findings": [],
+    }
+    assert check_review(json.dumps(release), report, form) == release
+    for actor in ("drafter", "reviewer"):
+        for replacement, error in (
+            ({"provider": []}, "execution evidence fields"),
+            ({"provider": "unknown"}, "supported provider"),
+            ({"approved_on": "2026-12-08"}, "approval and use"),
+            ({"asked_on": "20261207"}, "approval and use"),
+            ({"asked_on": "2026-12-08"}, "approval and use"),
+            ({"output_sha256": "not-a-digest"}, "digests of the prompt and output"),
+            ({"skills": model["execution"]["skills"] * 2}, "distinct skill paths"),
+            ({"prompt": "Private prompt text"}, "execution evidence fields"),
+        ):
+            actor_record = release[actor]
+            changed = {**actor_record, "execution": {**actor_record["execution"], **replacement}}
+            with pytest.raises(ValueError, match=error):
+                check_review(json.dumps({**release, actor: changed}), report, form)
+    absent = {key: value for key, value in model.items() if key != "execution"}
+    with pytest.raises(ValueError, match="Identify each drafter and reviewer"):
+        check_review(json.dumps({**release, "drafter": absent}), report, form)
+
+
 def test_specialist_draft_approval_requires_all_three_module_roles():
     from hashlib import sha256
 
@@ -1873,7 +1917,7 @@ def test_specialist_draft_approval_requires_all_three_module_roles():
         approval.verify(json.dumps(record), proposal, **options)
 
 
-@pytest.mark.parametrize("destination_case", ["ordinary", "hard-link", "symbolic-links"])
+@pytest.mark.parametrize("destination_case", ["ordinary", "hard-link", "symbolic-links", "model-evidence"])
 def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     tmp_path, monkeypatch, capsys, destination_case
 ):
@@ -1902,13 +1946,18 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     mechanical, review = tmp_path / "check.json", tmp_path / "review.json"
     mechanical.write_bytes(check_module_draft.report_bytes(report))
     monkeypatch.setattr(check_module_draft, "inspect_draft", lambda *args, **kwargs: report)
-    review.write_text(json.dumps({
+    review_record = {
         "format": 1, "answerSha256": draft_proposal.answer_digest(form["answers"]),
         "checkSha256": sha256(mechanical.read_bytes()).hexdigest(),
         "drafter": {"name": "Synthetic drafter", "kind": "human", "family": ""},
         "reviewer": {"name": "Synthetic reviewer", "kind": "human", "family": ""},
         "reviewedOn": "2026-12-07", "recordedIn": "Training", "verdict": "PASS", "findings": [],
-    }), encoding="utf-8")
+    }
+    if destination_case == "model-evidence":
+        review_record["format"] = 2
+        review_record["drafter"] = {"name": "Synthetic drafter", "kind": "model", "family": "Family A",
+                                    "execution": specialist_model_execution()}
+    review.write_text(json.dumps(review_record), encoding="utf-8")
     proposal, approval, output = tmp_path / "proposal.json", tmp_path / "approval.json", tmp_path / "change.patch"
     args = ["check", str(answer), "--source", str(source), "--index", str(source / "index.json"), "--pack", str(pack),
             "--draft-folder", str(draft), "--draft-check", str(mechanical), "--draft-review", str(review), "--preview"]
@@ -1934,6 +1983,17 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     assert intake_main([*verify, "--stage-module-draft-registration", str(output)]) == 0
     assert output.read_bytes() == b"synthetic patch\n"
     approval_bytes = approval.read_bytes()
+    if destination_case == "model-evidence":
+        assert checked["designReview"] == review_record
+        assert checked["designReviewSha256"] == sha256(review.read_bytes()).hexdigest()
+        review_record["drafter"]["execution"]["output_sha256"] = "d" * 64
+        review.write_text(json.dumps(review_record), encoding="utf-8")
+        refused = tmp_path / "drifted-review.patch"
+        with pytest.raises(SystemExit) as changed:
+            intake_main([*verify, "--stage-module-draft-registration", str(refused)])
+        assert changed.value.code == 2 and not refused.exists()
+        assert "differs from the saved specialist draft" in capsys.readouterr().err
+        return
 
     def refuse_stage(path, message):
         with pytest.raises(SystemExit) as rejected:

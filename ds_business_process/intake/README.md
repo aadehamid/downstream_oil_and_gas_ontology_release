@@ -617,7 +617,8 @@ Carry it into independent review and approval before registering the module.
 ## Bind a specialist design review to its proposal
 
 Give the design reviewer the form answers, the five draft files and the
-mechanical check report. Record the review in a format 1 JSON object.
+mechanical check report. Record the review in JSON. Use format 2 to carry
+provider evidence for model-assisted work. Existing format 1 records still verify.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
@@ -628,6 +629,20 @@ string for a human. Use different people or assistants. If both are
 models, use different families. Record `reviewedOn` in YYYY-MM-DD form,
 the review location in `recordedIn`, `verdict` of `PASS` and a `findings`
 list. For each finding, record `finding` and `resolution`.
+
+In format 2, add an `execution` object to each model actor. Set `provider`
+to `anthropic`, `databricks`, `openai` or `by-hand`. Give `assistant`,
+`model`, `model_version` and `endpoint`. For `by-hand`, supply the
+assistant name and leave the endpoint empty. For a provider call, supply
+the model name and endpoint. Leave unused identity fields empty.
+
+Record `approved_by`, `approved_on` and `asked_on`. Use YYYY-MM-DD dates.
+Provider approval comes before or on the day of the call. The call comes
+before or on the day of the review. Give each skill's `path` and `sha256`
+under `skills`. Give `prompt_sha256` and `output_sha256` as hashes of the
+exact prompt and output bytes. Keep the review and proposal in the
+operator's approval records. Keep credentials, prompt text and output text
+out of both records. Human actors use the same three fields in both formats.
 
 Run the signed new-modelling form check with
 `--propose-module-draft "$proposal"` and the three review inputs
