@@ -133,7 +133,7 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
         for name in sorted(folders):
             directory = output / name
             if not directory.is_dir() or verifier.operator_directory(directory) != directory:
-                raise ValueError("Use regular training and examples directories inside the intake pack.")
+                raise ValueError("Use a regular examples directory for each training folder in the intake pack.")
         paths = {path.relative_to(output).as_posix() for path in output.rglob("*")}
         if paths != files | folders:
             raise ValueError("The intake pack inventory differs from the expected files.")
