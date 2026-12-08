@@ -4,6 +4,7 @@ from pathlib import Path
 import runpy
 
 import pytest
+from pyshacl import validate
 from rdflib import Graph, Literal
 from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, RDF, SKOS
@@ -15,6 +16,7 @@ BUILDER = runpy.run_path(str(HERE / "build_fixture.py"))
 PROJECT = BUILDER["PROJECT"]
 REVIEW = BUILDER["REVIEW"]
 AUTHORITY = runpy.run_path(str(PROJECT / "process-authority/authority_graph.py"))
+STAGE_CORE = runpy.run_path(str(PROJECT / "batches/B70-core-release-shapes/stage_core.py"))["prepare_core"]
 
 
 def test_coverage_register_fixture_matches_the_active_level_one_areas():
@@ -29,6 +31,9 @@ def test_coverage_register_fixture_matches_the_active_level_one_areas():
     fixture = BUILDER["coverage_fixture"]()
     assert isomorphic(fixture, Graph().parse(BUILDER["OUTPUT"]))
     assert fixture_defects(fixture, core, str(REVIEW)) == []
+    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
+    conforms, _, report = validate(STAGE_CORE(core) + fixture, shacl_graph=shapes, inference="none", advanced=True)
+    assert conforms, report
     records = {
         area: str(fixture.value(row, REVIEW.areaLabel, any=False))
         for row, area in fixture.subject_objects(DCTERMS.subject)
@@ -60,7 +65,7 @@ def test_q66_leaves_status_blank_when_area_evidence_is_missing():
     graph.add((area, SKOS.prefLabel, Literal("Finance", lang="en")))
     answers = list(graph.query(replay.read_text(encoding="utf-8")))
     assert answers and all(record.status == Literal("Open") for record in answers)
-    graph.remove((row, DCTERMS.references, None))
+    graph.remove((row, REVIEW.evidenceReference, None))
     (uncovered,) = graph.query(replay.read_text(encoding="utf-8"))
     assert uncovered.area == area
     assert uncovered.status is None

@@ -19,7 +19,7 @@ SELECT ?area ?label ?status ?evidence WHERE {
         dcterms:subject ?area ;
         review:areaLabel ?areaLabel ;
         review:status ?status ;
-        dcterms:references ?reference .
+        review:evidenceReference ?reference .
     FILTER(?areaLabel = STR(?label))
     FILTER(STRSTARTS(STR(?reference), STR(evidence:)))
     BIND(STRAFTER(STR(?reference), STR(evidence:)) AS ?evidence)
