@@ -284,6 +284,14 @@ If a relationship still attaches to a selected node, Neo4j refuses the
 deletion and rolls back the transaction.
 [Neo4j DELETE](https://neo4j.com/docs/cypher-manual/current/clauses/delete/)
 
+Choose the recovery procedure before resetting. If the copy database becomes
+empty, save a fresh inspection and use the [first copy procedure](#copy-the-reference-to-an-empty-neo4j-database-after-approval).
+It can reuse the existing schema. If unrelated data remains, the copy
+command refuses the database. Use a separate approved recovery procedure
+for that deployment. The projection loader for the source clears the
+database before loading. Use it only in a dedicated database under the
+approved source-load procedure.
+
 ### Copy the reference to an empty Neo4j database after approval
 
 Use a dedicated Neo4j database on the target server and keep other writers
