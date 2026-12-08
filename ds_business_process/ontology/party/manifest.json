@@ -25,7 +25,8 @@
     "DSBP-DEC-0287",
     "DSBP-DEC-0289",
     "DSBP-DEC-0312",
-    "DSBP-DEC-0317"
+    "DSBP-DEC-0317",
+    "DSBP-DEC-0319"
   ],
   "questions": {
     "19": [
@@ -55,11 +56,11 @@
     ]
   },
   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms.",
-  "triples": 1275,
+  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 records the Party context definitions and verified publisher copies in its linked evidence note.",
+  "triples": 1329,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "e162eac788e89fe59346f64097acf9c1ece7b8d9bd1c3b17037c883dce29f796",
-    "party.ttl": "d59972876b4854d6a0bcb64b1b0d575e9802e7722de00a3f8bda5895d68633dd"
+    "party.ttl": "756a7f90f88b8c42825527068a130efa3e548b0aad191351beefeb79740b75d5"
   }
 }

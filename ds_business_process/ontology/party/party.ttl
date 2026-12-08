@@ -10,6 +10,8 @@
 dsbp:Person a owl:Class ;
     rdfs:label "person"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://xmlns.com/foaf/spec/>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:seeAlso foaf:Person ;
     rdfs:subClassOf dsbp:Party ;
     owl:disjointWith dsbp:Organization ;
@@ -40,23 +42,28 @@ dsbp:addressUsage a owl:ObjectProperty ;
 dsbp:agreementType a owl:ObjectProperty ;
     rdfs:label "agreement type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range skos:Concept ;
-    skos:definition "A type of the agreement, from the agreement-type list. An agreement can have more than one."@en .
+    skos:definition "Links an agreement to a category in the agreement-type list."@en .
 
 dsbp:appliesTo a owl:ObjectProperty ;
     rdfs:label "applies to"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:SiteBrandAssignment ;
     rdfs:range dsbp:Site ;
-    skos:definition "The site the assignment brands."@en .
+    skos:definition "Links a site brand assignment to the site it covers."@en ;
+    skos:scopeNote "Identify the authorized site from the agreement."@en .
 
 dsbp:assignsBrand a owl:ObjectProperty ;
     rdfs:label "assigns brand"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:SiteBrandAssignment ;
     rdfs:range dsbp:Brand ;
-    skos:definition "The brand the assignment gives the site."@en .
+    skos:definition "Links a site brand assignment to the brand it authorizes for that site."@en ;
+    skos:scopeNote "Use separate fields for the brand and the site."@en .
 
 dsbp:atSite a owl:ObjectProperty ;
     rdfs:label "at site"@en ;
@@ -69,9 +76,11 @@ dsbp:atSite a owl:ObjectProperty ;
 dsbp:authorizesBrandAtSite a owl:ObjectProperty ;
     rdfs:label "authorizes brand at site"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 4; the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range dsbp:SiteBrandAssignment ;
-    skos:definition "A site brand assignment the agreement authorizes."@en .
+    skos:definition "Links an agreement to a site brand assignment it authorizes."@en ;
+    skos:scopeNote "Verify use rights from the applicable agreement. Site ownership and physical supply require their own evidence."@en .
 
 dsbp:classValue a owl:ObjectProperty ;
     rdfs:label "class value"@en ;
@@ -184,16 +193,18 @@ dsbp:creditTerms a owl:DatatypeProperty ;
 dsbp:exercisedWithin a owl:ObjectProperty ;
     rdfs:label "exercised within"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:PartyRole ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "The account a role is exercised within, such as the account a payer pays for."@en .
+    skos:definition "Links a party role to the account within which the role is exercised."@en .
 
 dsbp:forAccount a owl:ObjectProperty ;
     rdfs:label "for account"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:PartyTransactionAssociation ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "The account the transaction is booked to."@en .
+    skos:definition "Links a transaction association to the account that records that transaction."@en .
 
 dsbp:framedBy a owl:ObjectProperty ;
     rdfs:label "framed by"@en ;
@@ -205,16 +216,19 @@ dsbp:framedBy a owl:ObjectProperty ;
 dsbp:fromRole a owl:ObjectProperty ;
     rdfs:label "from role"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "The role the relationship starts from: the parent, the guarantor, the supplier, the role whose credit rolls up, or the contact."@en .
+    skos:definition "Links a party relationship to its originating role."@en ;
+    skos:scopeNote "Depending on the relationship, this can be the parent, guarantor, supplier, role whose credit rolls up, or contact."@en .
 
 dsbp:identifiedBy a owl:ObjectProperty ;
     rdfs:label "identified by"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:ExternalIdentifier ;
-    skos:definition "An external identifier of the party."@en .
+    skos:definition "Links a party to an identifier assigned to it outside this ontology."@en .
 
 dsbp:identifierType a owl:ObjectProperty ;
     rdfs:label "identifier type"@en ;
@@ -243,9 +257,10 @@ dsbp:legalName a owl:DatatypeProperty ;
 dsbp:locatedAt a owl:ObjectProperty ;
     rdfs:label "located at"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:Address ;
-    skos:definition "An address of the party."@en .
+    skos:definition "Links a party to an address recorded for it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
     dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
@@ -262,9 +277,10 @@ dsbp:operatingModel a owl:ObjectProperty ;
 dsbp:participatesIn a owl:ObjectProperty ;
     rdfs:label "participates in"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRole ;
     rdfs:range dsbp:PartyTransactionAssociation ;
-    skos:definition "A transaction association the role takes part in."@en .
+    skos:definition "Links a party role to the transaction association in which it participates."@en .
 
 dsbp:partyStatus a owl:DatatypeProperty ;
     rdfs:label "party status"@en ;
@@ -283,9 +299,10 @@ dsbp:partyType a owl:ObjectProperty ;
 dsbp:paymentTerms a owl:DatatypeProperty ;
     rdfs:label "payment terms"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "When and how the account pays its invoices."@en .
+    skos:definition "Records when and under what payment terms an account pays invoices."@en .
 
 dsbp:pidxProductFamily a owl:DatatypeProperty ;
     rdfs:label "PIDX product family"@en ;
@@ -298,9 +315,10 @@ dsbp:pidxProductFamily a owl:DatatypeProperty ;
 dsbp:plays a owl:ObjectProperty ;
     rdfs:label "plays"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/RolesAndCompositions.ttl> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "A role the party holds. Each role is held by exactly one party."@en .
+    skos:definition "Links a party to a role record it holds in a business context."@en .
 
 <https://w3id.org/ds-bp/ontology/product/blend-grade-gasoline> a skos:Concept,
         dsbp:Product ;
@@ -382,16 +400,18 @@ dsbp:plays a owl:ObjectProperty ;
 dsbp:reachableAt a owl:ObjectProperty ;
     rdfs:label "reachable at"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:ContactPoint ;
-    skos:definition "A contact point of the party."@en .
+    skos:definition "Links a party to a contact point recorded for it."@en .
 
 dsbp:relationshipType a owl:ObjectProperty ;
     rdfs:label "relationship type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of relationship, from the relationship-type list."@en .
+    skos:definition "Links a party relationship to its kind in the relationship-type list."@en .
 
 dsbp:roleType a owl:ObjectProperty ;
     rdfs:label "role type"@en ;
@@ -410,9 +430,10 @@ dsbp:scopedToProduct a owl:ObjectProperty ;
 dsbp:settlementDetails a owl:DatatypeProperty ;
     rdfs:label "settlement details"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "How the account settles: the method and the bank or payment details it uses."@en .
+    skos:definition "Records the method and bank or other payment details used to settle an account."@en .
 
 dsbp:siteIdentifiedBy a owl:ObjectProperty ;
     rdfs:label "site identified by"@en ;
@@ -453,9 +474,10 @@ dsbp:suppliedFrom a owl:ObjectProperty ;
 dsbp:toRole a owl:ObjectProperty ;
     rdfs:label "to role"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "The role the relationship points to."@en .
+    skos:definition "Links a party relationship to its destination role."@en .
 
 dsbp:transactionKind a owl:ObjectProperty ;
     rdfs:label "transaction kind"@en ;
@@ -474,21 +496,27 @@ dsbp:transactionReference a owl:DatatypeProperty ;
 dsbp:transactsThrough a owl:ObjectProperty ;
     rdfs:label "transacts through"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "An account the party transacts through."@en .
+    skos:definition "Links a party to an account it uses for transactions."@en .
 
 dsbp:validFrom a owl:DatatypeProperty ;
     rdfs:label "valid from"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:range xsd:date ;
-    skos:definition "The first day the record holds."@en .
+    skos:definition "Records the first day of the subject's effective period."@en .
 
 dsbp:validTo a owl:DatatypeProperty ;
     rdfs:label "valid to"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:range xsd:date ;
-    skos:definition "The last day the record holds. A record with no end date still holds."@en .
+    skos:definition "Records the last day of the subject's effective period."@en ;
+    skos:scopeNote "A record with no end date has an open interval in the available data. Confirm a current entitlement from applicable evidence."@en .
 
 dsbp:worksUnderAgreement a owl:ObjectProperty ;
     rdfs:label "works under agreement"@en ;
@@ -534,6 +562,7 @@ dsbp:worksUnderAgreement a owl:ObjectProperty ;
 dsbp:Organization a owl:Class ;
     rdfs:label "organization"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:seeAlso org:Organization ;
     rdfs:subClassOf dsbp:Party ;
     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
@@ -1164,7 +1193,9 @@ dsbp:CustomerClass a owl:Class ;
 dsbp:PartyRelationship a owl:Class ;
     rdfs:label "party relationship"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A dated, typed link from one party role to another, such as parent of, guarantor of, supplies, credit roll-up or contact for."@en .
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    skos:definition "A dated relationship record that links two party roles and states the kind and direction of their relationship."@en ;
+    skos:scopeNote "Examples include parent of, guarantor of, supplies, credit roll-up and contact for. The relationship kind determines the meaning of each endpoint."@en .
 
 dsbp:SiteBrandAssignment a owl:Class ;
     rdfs:label "site brand assignment"@en ;
@@ -1248,8 +1279,9 @@ dsbp:operating-model a skos:ConceptScheme ;
 dsbp:PartyRole a owl:Class ;
     rdfs:label "party role"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-21"@en ;
-    skos:definition "A function one party performs in a business context, held from a start date to an end date. Customer roles and other roles sit side by side on the same party. Its role type comes from a governed list; a new role type needs a governance decision."@en ;
-    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5)."@en .
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    skos:definition "A dated role record for a function that one party performs in a business context."@en ;
+    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5). Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
 
 dsbp:Site a owl:Class ;
     rdfs:label "site"@en ;
@@ -1308,6 +1340,7 @@ dsbp:site-type a skos:ConceptScheme ;
 dsbp:Party a owl:Class ;
     rdfs:label "party"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:seeAlso foaf:Agent ;
     skos:definition "A person or an organization, as one identity, whatever roles it plays. It has a legal name, a status and a period it is valid for. Each party is a person or an organization, never both."@en ;
     skos:scopeNote "Customer is not a kind of party. A party becomes a customer by holding a customer role exercised within a customer account."@en .
@@ -1463,4 +1496,29 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Title 40, volume 19, revised July 1, 2025"@en ;
     dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
     dcterms:title "40 CFR 80.1453, Product transfer document requirements for the RFS program"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://uscode.house.gov/us/usc/t15/s2801/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Title 15, §2801, online U.S. Code as read on 2026-12-08"@en ;
+    dcterms:publisher "Office of the Law Revision Counsel, U.S. House of Representatives"@en ;
+    dcterms:title "15 U.S.C. §2801, Definitions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025-08-01"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Commons Ontology Library: Parties and Situations"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.omg.org/spec/Commons/RolesAndCompositions.ttl> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023-08-01 version IRI"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Commons Ontology Library: Roles and Compositions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://xmlns.com/foaf/spec/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "0.99, Paddington Edition"@en ;
+    dcterms:issued "2014-01-14"^^xsd:date ;
+    dcterms:publisher "Dan Brickley and Libby Miller"@en ;
+    dcterms:title "FOAF Vocabulary Specification"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

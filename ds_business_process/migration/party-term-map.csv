@@ -10,12 +10,12 @@ https://w3id.org/mpc/ontology/modules/party/CustomerSystem,,excluded,"One compan
 https://w3id.org/mpc/ontology/modules/party/DataFlow,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,modified,Definition and evidence updated under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/LineOfBusiness,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
-https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
-https://w3id.org/mpc/ontology/modules/party/PartyRelationship,https://w3id.org/ds-bp/ontology/PartyRelationship,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
-https://w3id.org/mpc/ontology/modules/party/PartyRole,https://w3id.org/ds-bp/ontology/PartyRole,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.; DSBP-DEC-0319 records public evidence
+https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.; DSBP-DEC-0319 records public evidence
+https://w3id.org/mpc/ontology/modules/party/PartyRelationship,https://w3id.org/ds-bp/ontology/PartyRelationship,modified,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.; DSBP-DEC-0319 records public evidence and revised wording
+https://w3id.org/mpc/ontology/modules/party/PartyRole,https://w3id.org/ds-bp/ontology/PartyRole,modified,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/PartyTransactionAssociation,https://w3id.org/ds-bp/ontology/PartyTransactionAssociation,modified,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given. Scope extended under DSBP-DEC-0317.
-https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
+https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.; DSBP-DEC-0319 records public evidence
 https://w3id.org/mpc/ontology/modules/party/Product,https://w3id.org/ds-bp/ontology/Product,modified,"definition drops the sentence that spoke of the repository, as the research proposed, and takes EIA's petroleum products; its scope note no longer names one company's annual report or 1.2's working file"
 https://w3id.org/mpc/ontology/modules/party/Site,https://w3id.org/ds-bp/ontology/Site,modified,"definition drops the airport location and the pipeline delivery point, both held; cites the public definitions of its site types"
 https://w3id.org/mpc/ontology/modules/party/SiteBrandAssignment,https://w3id.org/ds-bp/ontology/SiteBrandAssignment,modified,The reference model records assignment dates and treats renewal and conversion separately. The statute supplies the example of distinct franchise outcomes.
@@ -37,9 +37,9 @@ https://w3id.org/mpc/ontology/modules/party/agreement-type/fleet-card-program,,e
 https://w3id.org/mpc/ontology/modules/party/agreement-type/fuel-supply,https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply,modified,"definition names the new customer classes in place of 1.2's names: a franchise for branded buyers, or an unbranded agreement"
 https://w3id.org/mpc/ontology/modules/party/agreement-type/offtake,,excluded,held: No source read at 3 companies.
 https://w3id.org/mpc/ontology/modules/party/agreement-type/throughput-storage,https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage,retained,"26 CFR 48.4081-1: a position holder ""has a contractual agreement with the terminal operator for the use of storage facilities and terminaling services""."
-https://w3id.org/mpc/ontology/modules/party/agreementType,https://w3id.org/ds-bp/ontology/agreementType,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/appliesTo,https://w3id.org/ds-bp/ontology/appliesTo,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/assignsBrand,https://w3id.org/ds-bp/ontology/assignsBrand,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/agreementType,https://w3id.org/ds-bp/ontology/agreementType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+https://w3id.org/mpc/ontology/modules/party/appliesTo,https://w3id.org/ds-bp/ontology/appliesTo,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+https://w3id.org/mpc/ontology/modules/party/assignsBrand,https://w3id.org/ds-bp/ontology/assignsBrand,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/atSite,https://w3id.org/ds-bp/ontology/atSite,modified,"definition names the retailer, the new label of the dealer role"
 https://w3id.org/mpc/ontology/modules/party/attribute-category,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
 https://w3id.org/mpc/ontology/modules/party/attribute-category/create,,excluded,Value of an excluded company code list.
@@ -321,7 +321,7 @@ https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/postal-c
 https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/region,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/attribute/sap-s4hana/enrich/tax-number,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/attributeCategory,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/authorizesBrandAtSite,https://w3id.org/ds-bp/ontology/authorizesBrandAtSite,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/authorizesBrandAtSite,https://w3id.org/ds-bp/ontology/authorizesBrandAtSite,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/carries,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/class-of-trade,,excluded,Dealer tank wagon moves to the customer-class list (EIA); multi-site throughput is one company's.
 https://w3id.org/mpc/ontology/modules/party/class-of-trade/dtw,,excluded,Value of an excluded company code list.
@@ -364,7 +364,7 @@ https://w3id.org/mpc/ontology/modules/party/dealer-class/4,,excluded,Value of an
 https://w3id.org/mpc/ontology/modules/party/dealer-class/9,,excluded,Value of an excluded company code list.
 https://w3id.org/mpc/ontology/modules/party/describes,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/evidenceInput,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/exercisedWithin,https://w3id.org/ds-bp/ontology/exercisedWithin,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/exercisedWithin,https://w3id.org/ds-bp/ontology/exercisedWithin,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/feeds,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/flow/customer-portal--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/flow/dealer-master--credit-card-summary,,excluded,One company's system landscape (DSBP-DEC-0006).
@@ -414,12 +414,12 @@ https://w3id.org/mpc/ontology/modules/party/flow/terminal-download--fuelfacs,,ex
 https://w3id.org/mpc/ontology/modules/party/flow/terminal-upload--kittyhawk,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/flow/tfr--tmis,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/flow/tmt--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
-https://w3id.org/mpc/ontology/modules/party/forAccount,https://w3id.org/ds-bp/ontology/forAccount,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/forAccount,https://w3id.org/ds-bp/ontology/forAccount,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/framedBy,https://w3id.org/ds-bp/ontology/framedBy,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/fromRole,https://w3id.org/ds-bp/ontology/fromRole,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/fromRole,https://w3id.org/ds-bp/ontology/fromRole,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/fromSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/governedBy,,excluded,"renamed: the core already declares dsbp:governedBy with another meaning, so the property is dsbp:worksUnderAgreement, a new term with the same definition and a public source (decision pack 2, TECH-Q-5)"
-https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/ontology/identifiedBy,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/ontology/identifiedBy,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/identifier-type,https://w3id.org/ds-bp/ontology/identifier-type,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,retained,Structural.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
@@ -449,7 +449,7 @@ https://w3id.org/mpc/ontology/modules/party/line-of-business/producers,,excluded
 https://w3id.org/mpc/ontology/modules/party/line-of-business/renewable-fuels,,excluded,"One company's line of business (decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/line-of-business/sdp,,excluded,"One company's line of business (decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/line-of-business/unbranded,,excluded,"One company's line of business (decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/locatedAt,https://w3id.org/ds-bp/ontology/locatedAt,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/locatedAt,https://w3id.org/ds-bp/ontology/locatedAt,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/managedUnder,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/mpcClassification,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/operating-model,https://w3id.org/ds-bp/ontology/operating-model,retained,Generic code list.
@@ -457,7 +457,7 @@ https://w3id.org/mpc/ontology/modules/party/operating-model/coco,https://w3id.or
 https://w3id.org/mpc/ontology/modules/party/operating-model/codo,https://w3id.org/ds-bp/ontology/operating-model/codo,modified,"label spelled out and definition from the OECD Competition Committee's report Competition in Road Fuel (2013), as the research proposed; the acronym stays as an alternative label (decision pack 1, decision 2: they enter with a public source)"
 https://w3id.org/mpc/ontology/modules/party/operating-model/dodo,https://w3id.org/ds-bp/ontology/operating-model/dodo,modified,"label spelled out and definition from the OECD Competition Committee's report Competition in Road Fuel (2013), as the research proposed; the acronym stays as an alternative label (decision pack 1, decision 2: they enter with a public source)"
 https://w3id.org/mpc/ontology/modules/party/operatingModel,https://w3id.org/ds-bp/ontology/operatingModel,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/participatesIn,https://w3id.org/ds-bp/ontology/participatesIn,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/participatesIn,https://w3id.org/ds-bp/ontology/participatesIn,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/party-role,https://w3id.org/ds-bp/ontology/party-role,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/party-role/bill-to,https://w3id.org/ds-bp/ontology/party-role/bill-to,relabeled,"label Invoicee, UN/EDIFACT code IV (GS1 EANCOM 3035); definition unchanged (DSBP-DEC-0059)"
 https://w3id.org/mpc/ontology/modules/party/party-role/carrier,https://w3id.org/ds-bp/ontology/party-role/carrier,retained,kept unchanged; cites the public definition of the same role
@@ -479,9 +479,9 @@ https://w3id.org/mpc/ontology/modules/party/party-type/organization,https://w3id
 https://w3id.org/mpc/ontology/modules/party/party-type/person,https://w3id.org/ds-bp/ontology/party-type/person,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/paymentTerms,https://w3id.org/ds-bp/ontology/paymentTerms,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/paymentTerms,https://w3id.org/ds-bp/ontology/paymentTerms,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/pidxProductFamily,https://w3id.org/ds-bp/ontology/pidxProductFamily,retained,"PIDX mapping kept (decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/plays,https://w3id.org/ds-bp/ontology/plays,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/plays,https://w3id.org/ds-bp/ontology/plays,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/product,https://w3id.org/ds-bp/ontology/product,modified,the code list's definition no longer names one company's annual report; its values are defined from EIA's glossary and the IRS's list of gasoline blendstocks
 https://w3id.org/mpc/ontology/modules/party/product/anode-grade-coke,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
 https://w3id.org/mpc/ontology/modules/party/product/asphalt,,excluded,"held: No public definition read yet (EIA glossary, ASTM or 3+ peers' product lists); one company's 10-K only."
@@ -510,7 +510,7 @@ https://w3id.org/mpc/ontology/modules/party/product/roofing-flux,,excluded,"held
 https://w3id.org/mpc/ontology/modules/party/product/toluene,https://w3id.org/ds-bp/ontology/product/toluene,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
 https://w3id.org/mpc/ontology/modules/party/product/ulsd,https://w3id.org/ds-bp/ontology/product/ulsd,modified,drops one company's annual report as its source and the note that named it; definition from EIA
 https://w3id.org/mpc/ontology/modules/party/product/xylene,https://w3id.org/ds-bp/ontology/product/xylene,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
-https://w3id.org/mpc/ontology/modules/party/reachableAt,https://w3id.org/ds-bp/ontology/reachableAt,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/reachableAt,https://w3id.org/ds-bp/ontology/reachableAt,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/relationship-type,https://w3id.org/ds-bp/ontology/relationship-type,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/relationship-type/contact-for,https://w3id.org/ds-bp/ontology/relationship-type/contact-for,retained,Structural.
 https://w3id.org/mpc/ontology/modules/party/relationship-type/credit-roll-up,,excluded,held: A credit practice; needs a public source naming it (CQ 23).
@@ -518,10 +518,10 @@ https://w3id.org/mpc/ontology/modules/party/relationship-type/grouped-under,,exc
 https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of,retained,FIBO Guarantor.
 https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,retained,"Commons Situation (control, ownership)."
 https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
-https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
 https://w3id.org/mpc/ontology/modules/party/shared-attribute/bp-role-group,,excluded,Value of an excluded company code list.
 https://w3id.org/mpc/ontology/modules/party/shared-attribute/business-associate-id,,excluded,Value of an excluded company code list.
@@ -642,7 +642,7 @@ https://w3id.org/mpc/ontology/modules/party/system/tmt,,excluded,Customer system
 https://w3id.org/mpc/ontology/modules/party/system/xref,,excluded,Customer system in one company's landscape; off-the-shelf products move to the system module as labelled examples (DSBP-DEC-0034).
 https://w3id.org/mpc/ontology/modules/party/systemOfRecordFor,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/systemTier,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/toRole,https://w3id.org/ds-bp/ontology/toRole,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/toRole,https://w3id.org/ds-bp/ontology/toRole,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/toSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/transaction-kind,https://w3id.org/ds-bp/ontology/transaction-kind,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/case,,excluded,"A CRM product's work item, not a commercial transaction."
@@ -654,9 +654,9 @@ https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,modified,Generic code-list value. Scope extended under DSBP-DEC-0317.
 https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/validFrom,https://w3id.org/ds-bp/ontology/validFrom,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/validTo,https://w3id.org/ds-bp/ontology/validTo,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+https://w3id.org/mpc/ontology/modules/party/validFrom,https://w3id.org/ds-bp/ontology/validFrom,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+https://w3id.org/mpc/ontology/modules/party/validTo,https://w3id.org/ds-bp/ontology/validTo,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs,,excluded,Company input or a source about one company.
 https://w3id.org/mpc/ontology/source/decision-owner-customer-inputs-2026-10-27,,excluded,Company input or a source about one company.
 https://w3id.org/mpc/ontology/source/drop-tank-points-release-2018-04-23,,excluded,Company input or a source about one company.

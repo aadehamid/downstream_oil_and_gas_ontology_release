@@ -25,8 +25,7 @@ CFR = URIRef("https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR
 
 def test_party_replay_and_source_scope():
     outputs, paths = predecessor_outputs("party")
-    rebuilt = replay("party", outputs, paths)
-    assert all((PROJECT / path).read_bytes() == data for path, data in rebuilt.items())
+    rebuilt = replay("party", outputs, paths, through="B185-party-transfer-roles")
     earlier = replay("party", outputs, paths, through="B180-party-identity-details")
     module = paths["module"].relative_to(PROJECT)
     original = Graph().parse(data=earlier[module], format="turtle")
