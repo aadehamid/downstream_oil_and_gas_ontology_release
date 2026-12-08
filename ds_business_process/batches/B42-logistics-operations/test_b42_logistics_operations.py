@@ -546,8 +546,8 @@ def test_the_skill_gap_is_logged():
         rows = [r for r in csv.DictReader(fh) if "B42" in r["what_we_did_instead"]]
     row, = rows
     assert row["id"] == "SG-67"
+    assert row["status"].startswith("Merged and verified in personal-agent-skills release pin 5b053e6.")
     assert "direct child lists" in row["status"]
-    assert "PR 162" in row["status"]
     assert "identity-taxonomy.md" in row["skill_file"]
     assert "generalization.md" in row["skill_file"]
 
