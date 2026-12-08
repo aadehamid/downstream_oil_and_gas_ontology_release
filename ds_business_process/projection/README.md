@@ -535,6 +535,26 @@ if not passed:
 
 
 
+
+### Trace the predecessor Databricks loader
+
+The [loader file ledger](../migration/databricks-loader-files.csv) traces
+the 1.2 Spark loader and its tests at `ddf6b68`. Verify the same reviewed
+selection and target throughout each operation.
+
+| 1.2 loader behavior | Current procedure and evidence |
+| --- | --- |
+| Gate Spark statements against read catalogs, system schemas and two write schemas | Scope the read-only discovery and review its findings separately. The loader validates the supplied three-part target name. It generates its own Spark statements for that table and its staging table. Use the approved principal and dedicated target. The 1.2 SQL gate, catalog allowlist and volume creation belong to the predecessor runner. [Discovery scope](#collect-deployment-metadata-and-lineage) · [First load](#first-databricks-load) |
+| Select RDF graphs from the release catalog and keep their bases | Verify the complete package index. Read the selected content, shapes and catalogs into named graphs. Keep blank node scopes separate and check the selected files as they are read. Use the selected, verified RDF-store script. [Release and loader tests](../batches/B72-release-package-inputs/test_load_fuseki.py) |
+| Stage the rows, compare the hashes, then load and read back | Stage the indexed RDF selection and compare the reconstructed graph before promoting it. On replacement, recheck the target table shape and its RDF contents after staging, before the overwrite. Keep exclusive write access through final readback. If a check fails after a write, save the report and inspect the target before retrying. [Replace and reset](#check-replace-or-reset-the-databricks-table) |
+| Retain status, the release marker and table comments | Save the current operation report and a separate content check with the verified package index and target. A retry checks a valid existing table without writing again. The loader creates the seven RDF string columns. The earlier marker table, comment updates and per-run volume files are predecessor behaviors. Keep any approved target annotations with that deployment. [Compare saved checks](#compare-the-store-check-reports) |
+| Decline loads on an unresolved discovery report | Before approving a target operation, keep the read-only discovery, reviewed comparison and any correction plan. The notebook does not rerun that workflow when asked to compare an existing table. Resolve required findings through the review before proceeding. [Review deployment findings](#record-a-review-of-the-deployment-findings) |
+
+The loader attempts to remove its own staging table after success or
+failure. If the report identifies a staging table it could not remove,
+follow the staging recovery step under [First load](#first-databricks-load).
+Keep the report and inspect the named table before cleanup.
+
 ### Trace the predecessor Databricks notebook
 
 The [notebook file ledger](../migration/databricks-notebook-files.csv) traces
