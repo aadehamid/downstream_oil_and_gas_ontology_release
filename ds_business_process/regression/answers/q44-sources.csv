@@ -3018,3 +3018,23 @@ https://w3id.org/ds-bp/ontology/notToBeConfusedWith,http://purl.org/dc/terms/sou
 https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
 https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm,"Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"
 https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf,Trafigura EMTN Base Prospectus
+https://w3id.org/ds-bp/ontology/MeasureLink,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-ssn/,Semantic Sensor Network Ontology (SSN/SOSA)
+https://w3id.org/ds-bp/ontology/ValueStreamProcess,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/ValueStreamProcess,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/alignsToProcessGroup,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/feeds,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/feeds,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/hasProcess,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/hasStage,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/informs,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/informs,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/loopsTo,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/measure,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-ssn/,Semantic Sensor Network Ontology (SSN/SOSA)
+https://w3id.org/ds-bp/ontology/measureLink,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-ssn/,Semantic Sensor Network Ontology (SSN/SOSA)
+https://w3id.org/ds-bp/ontology/outcome,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/outcome,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/realizes,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/relationship,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-ssn/,Semantic Sensor Network Ontology (SSN/SOSA)
+https://w3id.org/ds-bp/ontology/trigger,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/usesCapability,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/usesCapabilityInStream,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards

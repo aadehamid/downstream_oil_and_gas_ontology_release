@@ -31,6 +31,12 @@ CORE_OUTPUT_HASHES = {
     "--approved-out": "d69999dea7e0e9cb92ef404db72117af00d77b51fa608841765b06873706663b",
     "--term-map-out": "57185f61ebbe5af43c004afcabd940f41b40bcad567fbb11f2d7a0f4c5309f0e",
 }
+VALUE_STREAM_OUTPUT_HASHES = {
+    "value-stream-approved.txt": "8ba2457ed89cd285afb32d01056e313d03abe2000eaf3fbb73f85b32537ad657",
+    "value-stream-term-map.csv": "4e3b91d1dcf2338f7ad9c24dfe14fe25b6f0844fc0a816f8f551e6ecb25be7f5",
+    "value-stream.ttl": "7af4f507cfe6ce018003fec15e41b206729c6e797f72fd633651709f20011307",
+    "manifest.json": "d8f4c842068ce49f404b83cdcc65c5dfa4502daa128210d0a3467a49bdf093af",
+}
 PARTY_OUTPUT_HASHES = {
     "party-approved.txt": "edc637a064a806a4194f0def550137b90e0949766c616e7f2bf024ffdb130cc1",
     "party-term-map.csv": "7701ba6296212f226e53c6500c602adc2748b60f71d4794b314c52b32b0acddc",
@@ -50,9 +56,10 @@ def test_core_value_stream_and_historical_party_replay(tmp_path):
             assert rebuilt == expected.read_bytes(), key
     for module in ("party", "value-stream"):
         files = replay(module, *predecessor_outputs(module), through=BATCH)
+        hashes = PARTY_OUTPUT_HASHES if module == "party" else VALUE_STREAM_OUTPUT_HASHES
         for path, data in files.items():
-            if module == "party" and path.name in PARTY_OUTPUT_HASHES:
-                assert hashlib.sha256(data).hexdigest() == PARTY_OUTPUT_HASHES[path.name], path
+            if path.name in hashes:
+                assert hashlib.sha256(data).hexdigest() == hashes[path.name], path
             else:
                 assert (PROJECT / path).read_bytes() == data, path
 
@@ -66,13 +73,11 @@ def test_shared_records_keep_their_uris_and_dependents():
         outputs, paths = predecessor_outputs(module)
         rebuilt = replay(module, outputs, paths, through=batch)
         old[module] = Graph().parse(data=rebuilt[paths["module"].relative_to(PROJECT)], format="turtle")
-    current = {
-        "core": BUILDER["build"]()[0],
-        "value-stream": Graph().parse(PROJECT / "ontology/value-stream/value-stream.ttl"),
-    }
-    outputs, paths = predecessor_outputs("party")
-    party_replay = replay("party", outputs, paths, through=BATCH)
-    current["party"] = Graph().parse(data=party_replay[paths["module"].relative_to(PROJECT)], format="turtle")
+    current = {"core": BUILDER["build"]()[0]}
+    for module in ("party", "value-stream"):
+        outputs, paths = predecessor_outputs(module)
+        rebuilt = replay(module, outputs, paths, through=BATCH)
+        current[module] = Graph().parse(data=rebuilt[paths["module"].relative_to(PROJECT)], format="turtle")
 
     for source in SHARED:
         former_record = set(old["value-stream"].predicate_objects(source))

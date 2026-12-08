@@ -8,9 +8,11 @@
 dsbp:alignsToProcessGroup a owl:ObjectProperty ;
     rdfs:label "aligns to process group"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its alignsToProcessGroups field"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:Capability ;
     rdfs:range skos:Concept ;
-    skos:definition "A process-map process group the capability aligns to."@en .
+    skos:definition "Links a capability to a Core process group it aligns with."@en ;
+    skos:scopeNote "Establish the assignment from the Core hierarchy and the reviewed scope of the capability. The shape permits the eligible Core process levels."@en .
 
 dsbp:consumes a owl:ObjectProperty ;
     rdfs:label "consumes"@en ;
@@ -21,51 +23,67 @@ dsbp:consumes a owl:ObjectProperty ;
 dsbp:feeds a owl:ObjectProperty ;
     rdfs:label "feeds"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range dsbp:ValueStreamProcess ;
-    skos:definition "The process's results feed the other process, outside the stage order."@en .
+    skos:definition "Links a value-stream process to another that uses an output it provides."@en ;
+    skos:scopeNote "Identify the output and establish its use by the target. See the Order to Cash flow disposition under DSBP-DEC-0326."@en .
 
 dsbp:hasProcess a owl:ObjectProperty ;
     rdfs:label "has process"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:Stage ;
     rdfs:range dsbp:ValueStreamProcess ;
-    skos:definition "A value-stream process done in the stage."@en .
+    skos:definition "Links a stage to a value-stream process defined for that stage."@en ;
+    skos:scopeNote "The step belongs to its value-stream stage. Its Core references retain their taxonomy parents."@en .
 
 dsbp:hasStage a owl:ObjectProperty ;
     rdfs:label "has stage"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStream ;
     rdfs:range dsbp:Stage ;
-    skos:definition "A stage of the value stream."@en .
+    skos:definition "Links a value stream to a stage it contains."@en ;
+    skos:scopeNote "Stage membership and presentation position are separate. Record an operational handoff with its own evidence."@en .
 
 dsbp:informs a owl:ObjectProperty ;
     rdfs:label "informs"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range dsbp:ValueStreamProcess ;
-    skos:definition "The process informs the other process, outside the stage order."@en .
+    skos:definition "Links a value-stream process to another that receives information from it."@en ;
+    skos:scopeNote "Establish the information supplied to the target. The BPMN Message Flow comparison concerns different participants."@en .
 
 dsbp:loopsTo a owl:ObjectProperty ;
     rdfs:label "loops to"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range dsbp:ValueStreamProcess ;
-    skos:definition "The value stream returns from this process to the other, starting a new cycle."@en .
+    skos:definition "Links a value-stream process to another that starts a new cycle using its feedback."@en ;
+    skos:scopeNote "Require evidence of a return that starts a new cycle. The BPMN comparison describes repetition."@en .
 
 dsbp:measure a owl:ObjectProperty ;
     rdfs:label "measure"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measureId field"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
     rdfs:domain dsbp:MeasureLink ;
     rdfs:range dsbp:MeasureDefinition ;
-    skos:definition "The measure the link names."@en .
+    skos:definition "Links a measure-placement record to the measure definition it references."@en ;
+    skos:scopeNote "Keep the referenced measure definition and its identity. The comparison separates the contextual record from what it describes."@en .
 
 dsbp:measureLink a owl:ObjectProperty ;
     rdfs:label "measure link"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range dsbp:MeasureLink ;
-    skos:definition "A cited link from the value-stream process to a measure."@en .
+    skos:definition "Links a value-stream process to the record of its relationship to a measure."@en ;
+    skos:scopeNote "The local shape identifies one value-stream process for the placement record and requires its evidence."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/value-stream> a owl:Ontology ;
     dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. Generalized from the value-stream module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI."@en ;
@@ -75,9 +93,12 @@ dsbp:measureLink a owl:ObjectProperty ;
 dsbp:outcome a owl:DatatypeProperty ;
     rdfs:label "outcome"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStream ;
     rdfs:range xsd:string ;
-    skos:definition "What the value stream delivers when it ends."@en .
+    skos:definition "Records the result the value stream delivers when it ends."@en ;
+    skos:scopeNote "Describe the result delivered by the stream. A completion event identifies where the work ends."@en .
 
 dsbp:produces a owl:ObjectProperty ;
     rdfs:label "produces"@en ;
@@ -88,16 +109,20 @@ dsbp:produces a owl:ObjectProperty ;
 dsbp:realizes a owl:ObjectProperty ;
     rdfs:label "realizes"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its linkedProcessIds field"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range skos:Concept ;
-    skos:definition "A process-map process the value-stream process realizes or references. The process stays where the hierarchy puts it."@en .
+    skos:definition "Links a value-stream process to a Core process it realizes or refers to."@en ;
+    skos:scopeNote "Retain the referenced Core process's parent. The local link can record a contextual reference."@en .
 
 dsbp:relationship a owl:ObjectProperty ;
     rdfs:label "relationship"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its relationship field"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
     rdfs:domain dsbp:MeasureLink ;
     rdfs:range skos:Concept ;
-    skos:definition "How the process relates to the measure, from the measure-relationship code list."@en .
+    skos:definition "Links a measure-placement record to its relationship kind in the measure-relationship list."@en ;
+    skos:scopeNote "The local relationship list supplies the placement kind. A change to one placement leaves the other placements' relationship kinds as recorded."@en .
 
 dsbp:sequence a owl:DatatypeProperty ;
     rdfs:label "sequence"@en ;
@@ -198,23 +223,29 @@ dsbp:sequence a owl:DatatypeProperty ;
 dsbp:trigger a owl:DatatypeProperty ;
     rdfs:label "trigger"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain dsbp:ValueStream ;
     rdfs:range xsd:string ;
-    skos:definition "What starts the value stream."@en .
+    skos:definition "Records the condition or event that starts the value stream."@en ;
+    skos:scopeNote "Record the stream's stated starting event or condition as text."@en .
 
 dsbp:usesCapability a owl:ObjectProperty ;
     rdfs:label "uses capability"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its capabilityId field"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStreamProcess ;
     rdfs:range dsbp:Capability ;
-    skos:definition "The capability the value-stream process uses."@en .
+    skos:definition "Links a value-stream process to the capability it uses."@en ;
+    skos:scopeNote "Each step uses one capability under the local shape."@en .
 
 dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     rdfs:label "uses capability"@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its capabilities field"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain dsbp:ValueStream ;
     rdfs:range dsbp:Capability ;
-    skos:definition "A capability the value stream's stages use."@en .
+    skos:definition "Links a value stream to a capability used in that stream."@en ;
+    skos:scopeNote "A stream-level assignment alone supplies no evidence of use in a particular stage."@en .
 
 <https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm> a dcterms:BibliographicResource ;
     dcterms:description "§§ 1.1 and 1.3 support exchanging information and requests for processing actions on debt recovery cases."@en ;
@@ -931,7 +962,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:notation "p-otc-root-cause-action-plan"^^xsd:string ;
     skos:prefLabel "Develop Root Cause Analysis and Action Plan"@en ;
     skos:scopeNote "The placement and issue selection are model interpretations. The cited ISO Auditing Practices Group guidance covers nonconformity causing a complaint. This process ends with the corrective action plan."@en ;
-    dsbp:feeds <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies> ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000650> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
 
@@ -1281,7 +1311,9 @@ dsbp:MeasureLink a owl:Class ;
     rdfs:label "measure link"@en ;
     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for a named measure, a relationship code and a citation that supports the association."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18"@en ;
-    skos:definition "A cited link between a value-stream process and a measure of the kpi module, with the kind of relationship. Context for where the measure is used, not a KPI designation and not a certification of the process."@en .
+    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
+    skos:definition "A cited record that associates a value-stream process with a measure definition and names the kind of relationship."@en ;
+    skos:scopeNote "The record locates use of the measure in the stream. Observations, KPI roles and process certifications have separate meanings and evidence."@en .
 
 <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> a dsbp:Capability ;
     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
@@ -1737,4 +1769,7 @@ dsbp:ValueStreamProcess a owl:Class ;
     rdfs:label "value-stream process"@en ;
     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
-    skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "A unit of work defined for a stage of a value stream."@en ;
+    skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .

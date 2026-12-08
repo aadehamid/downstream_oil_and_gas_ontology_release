@@ -1158,11 +1158,5 @@
       ]
     }
   ],
-  "flows": [
-    {
-      "from": "p-otc-root-cause-action-plan",
-      "to": "p-otc-maintain-commercial-policies",
-      "kind": "feeds"
-    }
-  ]
+  "flows": []
 }

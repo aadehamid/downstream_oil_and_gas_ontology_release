@@ -55,8 +55,8 @@ def test_only_reviewed_structure_annotations_change():
             baseline.remove((term, predicate, None))
     assert isomorphic(baseline, stripped)
 
-    with (PROJECT / "migration/value-stream-term-map.csv").open(newline="") as stream:
-        current = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    map_path = b58.OUT["map"].relative_to(PROJECT)
+    current = {row["baseline_iri"]: row for row in csv.DictReader(recorded[map_path].decode("utf-8").splitlines())}
     previous = {row["baseline_iri"]: row for row in csv.DictReader(outputs["map"].splitlines())}
     assert current.keys() == previous.keys()
     for iri, row in current.items():

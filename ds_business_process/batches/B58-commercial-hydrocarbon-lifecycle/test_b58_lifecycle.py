@@ -23,6 +23,7 @@ def outputs():
 
 # The structural review updates the working module and its trace. Keep the historical replay pinned.
 B58_STRUCTURAL_REVIEW_INPUT_HASHES = {
+    "flows": "fa7de5b94217b7e7ecef0421e7a3c56fd20f14041c304a1560eba5ccbddd9a45",
     "module": "50fe0a52c154dcbd75f16f8566b66db05dfc4543194b594b89f0d8dd9606c874",
     "manifest": "16a584f1268ffb7b263106b3849380960e14eac052d14ad488ada828de8ed939",
     "map": "cada5c5314dd830237abf190484db85c0efc8e9674841d9916d85e4e5d1efb8c",

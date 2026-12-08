@@ -11,7 +11,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 BATCHES = PROJECT / "batches"
 INPUTS = {
     "organization": ("B31-organization-module", "B186-organization-evidence"),
-    "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence"),
+    "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence",
+                     "B194-value-stream-definition-evidence"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting", "B193-lane-kpi-evidence"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
