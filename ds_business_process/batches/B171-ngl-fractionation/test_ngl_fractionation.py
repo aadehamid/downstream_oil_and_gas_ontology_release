@@ -11,7 +11,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+FRACTIONATION_OUTPUTS = HISTORY["CORE_OUTPUTS"]
 
 
 def test_fractionation_is_a_midstream_separation_process():
@@ -40,7 +40,7 @@ def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
     expected_commit = "142906544bc0505990400c6ae99a8153f6a0ef4a"
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        FRACTIONATION_OUTPUTS,
         tmp_path,
         expected_commit=expected_commit,
     )
