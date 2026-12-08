@@ -459,7 +459,11 @@ Shell describes giving policy input directly to governments and regulators and i
 
 For a test case, an operator takes part in a consultation about fuel policy and then publishes a statement explaining the company's position. The consultation belongs to Government and Industry Relations. The statement belongs to Public Communications. A separate notice required by an incident rule still belongs to the applicable reporting or response process. A required securities filing follows the statutory reporting process. This test checks purpose and outcome independently of the communication channel.
 
-Perplexity confirmed the distinction and identified Marathon Petroleum and bp leads. The direct retrievals returned HTTP 403. The candidate wording and handoff still need an independent review, including which public incident updates are in scope. Participation in lobbying and assignment to a particular team remain local choices.
+Phillips 66 provides a channel for news media to request company information. This corroborates the media inquiry activity in a second operator. It does not establish the company's approval process or responsibility for incident notices. [Phillips 66 media request form, accessed December 8, 2026](https://www.phillips66.com/media-request-form/)
+
+Perplexity approved both proposed activity boundaries. It recommended preserving the distinction between an enterprise statement and required incident or securities reporting. The additional Marathon Petroleum, bp and Chevron retrievals returned HTTP 403. The evidence tested here supports the two candidate definitions. Any expansion to public incident communications needs its own evidence and a check of the response process boundary. Participation in lobbying and assignment to a particular team remain local choices.
+
+A second test uses a single message released on the company website. An investor filing follows the statutory reporting process even if the site also hosts it. A press statement about the same event belongs to Public Communications when it informs media or the public. The approved content, recipient and purpose determine which process produced each record.
 
 ## Predecessor proposal trace
 
