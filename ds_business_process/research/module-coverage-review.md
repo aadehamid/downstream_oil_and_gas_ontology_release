@@ -191,6 +191,21 @@ Test a new lubricants formulation sold through an existing dealer network. Refin
 
 Shell's Houston technology publication separately identifies “fuels and lubricants product development” and describes a business that works “from R&D through to technology licensing and technical service.” This establishes a licensing and technical service example in downstream work. It leaves open the broader scope of the inherited licensing and service development branches. APQC lists product and service development, service delivery, and customer service in separate categories. The cases below address the service design gap. Innovation planning, business-side intellectual property and product portfolio management still need evidence before the grouping definition can be rewritten. Perplexity Context read the publisher's pages in request `690c2560-ce3a-4879-ae6e-2d868d91135e`. [Shell Technology Center Houston, Powering Energy Innovation](https://www.shell.com/what-we-do/technology-and-innovation/shell-techxplorer-digest/2024-shell-techxplorer-digest--powering-energy-innovation-houst/_jcr_content/root/main/section/simple_818551276/call_to_action/links/item0.stream/1705314880705/47620c32b35b4d055c6084c6786a903699925b92/STCH%20Digest_2024%20edition2.pdf) · [APQC PCF 8.0 collection](https://www.apqc.org/resource-library/resource-collection/pcf-version-80-process-definitions-and-key-measures-collection)
 
+
+#### Proposed definition of New Product & Service Development
+
+Replace the inherited description of a step-by-step procedure. The six direct children include research collaboration, business-side licensing and lifecycle assessment. Those activities can continue after an offering enters the market. Retain the existing Level 1 label, identifier and placement under Downstream Operations. Proposed definition for delegated review.
+
+> Guide innovation for downstream products and services. Set research and development priorities, evaluate concepts, and develop and qualify new or improved offerings. Coordinate research partnerships and the business work for technology licensing and intellectual assets. Assess existing offerings and research initiatives to recommend development, change or retirement.
+
+Proposed scope note.
+
+> Includes Visioning And Implementation Planning, Concept & Feasibility Study, Product & Service Development, Manage Licensing & IP, Lifecycle Management, and R&D Collaboration. Marketing designs offers and routes to market. Legal & External Affairs handles legal work on intellectual property. The assigned operating processes run assets and deliver established products and services. Investment, licensing and lifecycle decisions stay with the assigned authorities.
+
+The Shell, Chevron Oronite, TotalEnergies and bp sources above distinguish technical development and qualification from marketing. The services, planning, licensing, lifecycle and collaboration cases below explain the other parts of the grouping. They support the activities. The hierarchy and assignment of authority follow project decisions. The proposed scope includes recommendations about changing or retiring existing offerings and research initiatives. It leaves physical-asset maintenance in the operating domains and corporate intellectual-property enforcement with Legal.
+
+Check the exact definition and scope against the six asserted children. For a new fuel formulation, technical tests and qualification belong under Product & Service Development. A dealer promotion for the same fuel belongs under Marketing. A recommendation to retire an existing offer belongs under Lifecycle Management. Test the three activities using their stated outputs.
+
 #### Develop and test a customer service
 
 Perplexity Research found five cases where downstream businesses changed how a service worked and tested the change. The strongest cases describe actual prototypes or trials. DSBP-DEC-0222 adds the practices to Conduct Product and Service Development (DSBP-P-000503) when the method suits the service change. The cases show optional methods for testing a service design. Each operator decides whether to run a trial and who will run it.
