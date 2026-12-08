@@ -38,6 +38,26 @@ The [workspace helper ledger](../../migration/workspace-rehearsal-files.csv) tra
 
 The [anchor ledger](../../migration/company-anchor-files.csv) proposes keeping the company reference introduction and both issuer fact sheets in the protected predecessor. The fact sheets describe ownership, facilities, reporting segments and the operations of their respective issuers. Use the [reference evidence policy](../../foundations/policies.md) to decide when public issuer evidence supports a reference concept. Read examples and removed scope passages in the [scope-note trace](../B23-scope-note-examples/README.md). The [Core source trace](../../registers/core-source-trace.csv) identifies the cited filings and associated process IDs. The release owner still needs to approve the exact exclusions.
 
+## KPI Store package and test helpers
+
+The earlier KPI Store package put intake, deployment and store checks under
+one entry point. The current workflow starts from the
+[indexed release](../B72-release-package-inputs/README.md). Use the
+[intake package](../../intake/README.md) for form and change work, and the
+[projection guide](../../projection/README.md) for deployment and store checks.
+
+The [test helper ledger](../../migration/kpi-test-support-files.csv) traces
+the earlier support modules to their main successors. Current tests use
+synthetic fixtures and verified package inputs. Replay the old fixtures and
+client calls at the pinned 1.2 commit.
+
+| Earlier coverage | Current tests |
+| --- | --- |
+| Intake choices, operator settings and answer files | `test_intake_catalogue_contract.py`, `test_intake_pack.py` and `test_linked_kpi.py` cover the current form and package routes. |
+| Neo4j and Fuseki transport and state | `test_check_neo4j_projection.py` verifies selected report and graph identity. `test_rehearse_fuseki.py` exercises package verification, repeat load and reset. |
+| Databricks workspace and Genie calls | `test_discover_databricks.py` and `test_discover_genie.py` cover read-only capture and interpretation with isolated substitutes. |
+| Composite schema, role mapping and questions | `test_predecessor_composite_fixtures.py` checks all four plans using the pinned schema and role fixtures. `test_run_composite_question.py` exercises current rendering, driver and output boundaries. |
+
 ## Operator guide migration
 
 Compare the root handout and update guide at the frozen predecessor with the workflows below. The working guides cover the preview and local rehearsal. Record their predecessor Markdown and HTML dispositions after the remaining workflows have a verified successor or an approved disposition.

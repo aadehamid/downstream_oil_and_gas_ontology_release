@@ -229,7 +229,9 @@ execution of these templates still needs rehearsal.
 The [synthetic integration test](../../batches/B72-release-package-inputs/test_composite_question_integration.py)
 expects a disposable Enterprise composite named `dsbp-fixture`, with
 `reference` and `governance` aliases to separate fixture databases. In an
-approved rehearsal, prepare the empty fixture databases and apply the
+approved rehearsal on a fresh disposable server, run the
+[setup script](../../batches/B72-release-package-inputs/composite-question-fixtures/setup.cypher)
+against the system database. Apply the
 [reference fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/reference.cypher)
 and [governance fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/governance.cypher)
 to their corresponding databases. Point `DSBP_COMPOSITE_TEST_LOGIN` to an
