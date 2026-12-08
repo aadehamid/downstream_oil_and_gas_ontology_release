@@ -6,6 +6,7 @@ import sys
 import pytest
 
 import compare_deployment as compare
+import review_deployment_comparison as review
 
 
 def table(name, kind="MANAGED"):
@@ -143,6 +144,10 @@ def test_comparison_refuses_forged_lineage_or_inventory_identity():
 
 def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     expected, observed = documents()
+    old = "example.views.daily_report"
+    new = "example.views.dailyreport"
+    expected["tables"].append(declaration(old))
+    observed["tables"][new] = table(new)
     declaration_path, observation_path = tmp_path / "expected.json", tmp_path / "observed.json"
     declaration_path.write_text(json.dumps(expected))
     observation_path.write_text(json.dumps(observed))
@@ -152,6 +157,14 @@ def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     assert report["observedSha256"] == sha256(observation_path.read_bytes()).hexdigest()
     assert report["expectedSha256"] == sha256(declaration_path.read_bytes()).hexdigest()
     assert report["rows"] == compare.comparison(expected, observed)["rows"]
+    comparison_bytes = result.stdout.encode()
+    decisions = review.export_decisions(comparison_bytes).encode()
+    saved = review.record_decisions(comparison_bytes, decisions)
+    unresolved = set(saved["unresolvedRequiredRows"])
+    by_kind = {row["finding"]["kind"]: row for row in saved["rows"] if row["finding"].get("table") == old}
+    assert by_kind["table"]["id"] in unresolved
+    assert by_kind["table_rename_candidate"]["finding"]["candidates"] == [new]
+    assert by_kind["table_rename_candidate"]["id"] not in unresolved
 
 
 def test_live_collector_shape_becomes_definition_only_evidence():
