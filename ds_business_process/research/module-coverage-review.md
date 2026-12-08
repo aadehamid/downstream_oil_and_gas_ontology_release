@@ -158,6 +158,59 @@ The current Transfer kind means a transfer captured in a deal, specifically an e
 
 The Party query must return the transaction reference, role code and party. Follow `plays` to the role and `participatesIn` to the transfer association. Filter the role's `roleType` to the two proposed codes. Test the existing Consignor and Consignee on a separate ticket or bill of lading. Confirm that case contributes no row to the transfer answer. Replacing Transferor with Consignor on the regulated transfer must leave the Transferee answer and remove the Transferor answer. The separate Logical Model query tests whether the transfer evidence distinguishes title, custody and the facility trigger. Preserve the predecessor transactions and role codes. DSBP-DEC-0317 records the approved role definitions, transaction scope and query controls.
 
+### Organization responsibilities and legal-entity control
+
+#### Responsibility assignments
+
+The European Commission's PM² Guide 3.1, section 4.12, documents responsibility assignments for an activity using a RASCI matrix. Its glossary describes the accountable party as answerable for completion and approving key milestones or deliverables. The one-accountable convention applies to each task or activity in the matrix. The guide also includes Support. The UK Government data ownership model uses the four RACI categories in its Appendix B matrix. W3C ORG distinguishes an abstract role from the membership of an agent holding the role. These sources support the assignment pattern. The reference uses Core processes and the existing four categories. A deployment defines the scope of its own assignments and who can sign off work. [European Commission PM² Guide 3.1, §4.12 and Appendix G glossary, 2023](https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en) · [Government Digital Service, Data ownership model, Appendix B](https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model#appendix-b-raci-matrix-for-data-owners-and-iaos) · [W3C ORG Recommendation, §§5.3.4–5.3.5](https://www.w3.org/TR/2014/REC-vocab-org-20140116/#org:Role)
+
+| Term | Proposed definition | Bibliography |
+| --- | --- | --- |
+| `ResponsibilityAssignment` | A design assignment that records one organizational role's responsibility category for one business process. | PM² §4.12 and UK data ownership model Appendix B. |
+| `assignedRole` | Links a responsibility assignment to the organizational role named in the assignment. | W3C ORG §5.3.5 and PM² §4.12. |
+| `forProcess` | Links a responsibility assignment to the Core process the assignment covers. | PM² §4.12 supports the activity axis. The Core process target is a reference design choice. |
+| `raciLevel` | Links a responsibility assignment to its category from the RACI level list. | UK data ownership model Appendix B. |
+| Accountable | The responsibility category for the role answerable for the process outcome. | UK data ownership model Appendix B and PM² §4.12. |
+
+Proposed scope for the assignment. Record the expected duties of the role. Use a separate execution record to identify who performed the work. Each assignment names one role, process and responsibility category. An accountability assignment does not establish who approved a particular outcome. Use the applicable procedure to establish formal sign-off.
+
+Add the UK matrix as a proposed source for the RACI scheme and its four values. Use PM² for the two-way communication boundary of Consulted. Retain the current Responsible, Consulted and Informed definitions and the four existing codes. The separate Support category from PM² stays outside the local list. No typical downstream assignment is proposed by this evidence review. The process and duty evidence for those existing open rows stays in the [Organization follow-up register](../batches/B31-organization-module/owed-raci.csv).
+
+#### Control records
+
+AASB 10's March 2020 compilation sets out an accounting assessment of control. Paragraph 7 requires power, exposure or rights to variable returns, and the ability to use power to affect those returns. Paragraph 20 distinguishes the dates control starts and ends. B38–B46 give examples of power with less than a majority of voting rights and describe the additional evidence needed. GLEIF RR-CDF 2.1 describes a record for two legal entities and distinguishes the relationship period from the accounting and filing periods. Its consolidation records run from child to parent. Treat these sources as evidence for distinct control and reporting contexts. The reference stores named controller and controlled-entity fields and an as-of date. [AASB 10, paragraphs 7 and 20 and Appendix B](https://standards.aasb.gov.au/aasb-10-mar-2020) · [GLEIF RR-CDF 2.1 documentation and schema](https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format) · [RR-CDF 2.1 schema, RelationshipTypeEnum and PeriodTypeEnum](https://www.gleif.org/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format/2021-03-04_rr-cdf-v2-1.xsd)
+
+Shell's 2025 audited appendix lists significant subsidiaries separately from other undertakings at December 31, 2025. It describes its rounded percentages as Group Ownership Interest across voting and non-voting shares and separately marks direct holdings. This supports recording a stated date and the meaning of a reported share. Record a share on a control record only when the source supports its use for the same entity pair, ownership basis and date. The share alone supplies insufficient evidence for a control conclusion. [Shell Annual Report and Accounts 2025, Additional Information, p. 436](https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf)
+
+| Term | Proposed definition | Bibliography |
+| --- | --- | --- |
+| `ControlRelationship` | A sourced relationship record that identifies a controlling legal entity, the legal entity it controls, and the date for which the source states that control held. The record can include a reported ownership share. | AASB 10 paragraphs 7 and 20 and GLEIF RR-CDF 2.1 relationship record. |
+| `controllingEntity` | Links a control relationship to the legal entity that the source identifies as holding control. | AASB 10 paragraph 7 and GLEIF RR-CDF 2.1 direct consolidation example, with its inverse direction recorded. |
+| `controlledEntity` | Links a control relationship to the legal entity that the source identifies as subject to control. | AASB 10 paragraph 7 and GLEIF RR-CDF 2.1 direct consolidation example. |
+| `asOf` | Records the date for which the cited source states that the control relationship held. | GLEIF RR-CDF 2.1 relationship and filing periods and the Shell appendix's stated reporting date. |
+| `ownershipShare` | Records the cited source's reported share of the controlled entity owned by the controlling entity, expressed as a fraction from zero to one. | Shell 2025 appendix for the reported measure. Fractional representation is a local normalization. |
+
+Proposed scope for the control record. Establish the applicable control basis and cite the statement about the two entities. Use the source-stated date when it describes the relationship. A document's issue date alone supplies insufficient evidence. Preserve the distinction between legal-entity control and organizational containment. A group-level share or voting percentage may describe a different basis from ownership for the selected entity pair. Leave ownership share unbound when the source supplies no suitable value. Review any proposed equivalence or formal mapping separately. [W3C ORG, OrganizationalUnit and subOrganizationOf](https://www.w3.org/TR/2014/REC-vocab-org-20140116/#org:OrganizationalUnit)
+
+#### Validation proposal
+
+Keep the existing control and assignment cardinalities. A synthetic control query retains a sourced 0.42 ownership share and leaves a later source's omitted share unbound. It returns the source and date with each observation. The current shape rejects a missing date or source, an organizational unit used in place of a legal entity, and a share above one. The RACI example returns its named accountable role. The shape rejects a missing role or process, an entity supplied as the role, and the extra RASCI Support value. These are local-model controls using synthetic records.
+
+The present assignment shape also accepts a real role type as the process, because both are SKOS concepts. Q03a omits that invalid assignment from its answer. Test the proposed additional check against a loaded Core graph before approving it. The prototype accepts the real Core process and rejects the role target. Existing stand-alone examples that declare their own process without a Core scheme statement would require the Core graph or matching fixture metadata. Review that compatibility change separately from the definition and citation decisions.
+
+```turtle parse
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/organization/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shp:Assignment sh:property [
+    sh:path ( dsbp:forProcess skos:inScheme ) ;
+    sh:hasValue <https://w3id.org/ds-bp/ontology/modules/core> ;
+    sh:message "The assignment must reference a process in the loaded Core process scheme."
+] .
+```
+
 ### Multimodal fuel movements
 
 The transport code list already includes rail, pipeline, truck and terminal transfer. The EIA describes ethanol arriving by rail and gasoline by pipeline for terminal blending, with finished gasoline leaving by truck. The report's 95% rail share applies to U.S. fuel ethanol deliveries between regions in the first half of 2022.
