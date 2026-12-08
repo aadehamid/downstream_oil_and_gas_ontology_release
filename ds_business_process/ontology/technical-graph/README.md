@@ -186,9 +186,43 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 ```
 
 The command verifies names, label scope and path continuity against the
-exact approved capture. Rerun the composite schema check before using
-the map. These steps prepare the mapping. Live query execution still
-needs its own verification.
+exact approved capture. The question runner checks the same schema
+before it reads an answer.
+
+### Run a predecessor composite question
+
+Use the indexed reference release, the reviewed capture and role map,
+and a read-only login for the approved Enterprise composite. Use
+`plan` to see the fixed query and parameters before connecting.
+Use `q1` for migration coverage, `q4` for source impact, `q6` for
+measure lineage and a governance table sample, or `q7` for dependencies
+matched by policy or classification search terms. Keep the plan and
+answer in the restricted operator directory.
+
+Supply question parameters in a JSON object. Give `system` for Q4 and
+`kpi` for Q6. Q1 accepts an optional `system` code. Q6 accepts a
+nonnegative `sample` size. Q7 accepts a list of `terms`.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/run_composite_question.py
+uv run --no-project --with neo4j==6.4.1 --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/run_composite_question.py ask q4 \
+    --release-tree "$bundle" --login "$composite_login" \
+    --schema "$approved_schema" --schema-sha256 "$approved_sha256" \
+    --mapping "$role_mapping" --mapping-sha256 "$role_mapping_sha256" --parameters "$question_parameters"
+```
+
+For `plan`, omit the release tree and login. For `ask`, the runner compares
+the observed constituent identities and schema with the approved capture
+inside the answer's read transaction. It refuses to run the question if they
+differ. JSON includes the answer columns, the reviewed file digests and the
+query parameters. Use `--format csv` to save the answer rows as a spreadsheet.
+
+The composite templates retain the predecessor's deployment conventions.
+Q1's name matches are candidates for replacement review, and Q7's search
+matches need a governance review before anyone treats them as policy
+applicability. Use the [saved-evidence queries](#ask-questions-of-reviewed-deployment-evidence)
+for explicitly reviewed replacements or governance identifiers. Live Enterprise
+execution of these templates still needs rehearsal.
 
 ## Rehearse the Technical Graph in RDF stores
 
