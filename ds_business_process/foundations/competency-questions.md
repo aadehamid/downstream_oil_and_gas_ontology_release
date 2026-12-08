@@ -102,7 +102,7 @@ Before a question is locked, every list of values a question names (fields, cate
 63. Which reference terms name a company, a brand, an internal system or a company role title? *(Must return none.)*
 64. Which 1.2 IRI became which DS_Business_Process IRI, with which status (retained, relabeled, modified, deprecated or excluded)?
 65. Which processes map to an external ontology term (IOF, APQC), and with which match?
-66. Which areas in the coverage table are complete, which are thin, and on what evidence?
+66. Which areas in the coverage table are complete, which are thin, and on what evidence? The replay uses the versioned coverage register and active Level 1 areas in Core.
 67. What must a market observation carry, and which standard or price-reporting agency methodology names each field? *(Evidence: the commodity and its specification, the location or delivery basis, the marker a differential is assessed against, the date and time the price is assessed for, the delivery period, the unit and currency, and the source with its methodology version are each named by the IOSCO PRA Principles or by three price-reporting agencies' methodologies (DSBP-DEC-0057). 1.2's status field is named by one of the three, as a corrected price, so it is left to the company layer. Locked 2026-11-29, DSBP-DEC-0057.)*
 68. Which information objects does each process produce or consume, and which standard or company names each?
 69. Which off-the-shelf products are examples of system category S, and which public page supports each?

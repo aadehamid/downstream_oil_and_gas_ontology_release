@@ -1,0 +1,107 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix review: <https://example.org/dsbp/coverage-review/> .
+
+review:DSBP-P-000001 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000001 ;
+    review:areaLabel "Commercial & Marketing" ;
+    review:evidencePath "batches/B8-planning-cycle/README.md",
+        "ontology/value-stream/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000492 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000492 ;
+    review:areaLabel "New Product & Service Development" ;
+    review:evidencePath "research/module-coverage-review.md#product-development-and-marketing" ;
+    review:status "Open" .
+
+review:DSBP-P-000678 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000678 ;
+    review:areaLabel "Environment, Health & Safety" ;
+    review:evidencePath "batches/B36-ehs-processes/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000679 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000679 ;
+    review:areaLabel "Finance" ;
+    review:evidencePath "batches/B40-finance-tax/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000680 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000680 ;
+    review:areaLabel "Human Resources" ;
+    review:evidencePath "batches/B41-hr-it-additions/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000681 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000681 ;
+    review:areaLabel "Legal & External Affairs" ;
+    review:evidencePath "batches/B37-core-c2-processes/README.md",
+        "research/module-coverage-review.md#government-relations-and-public-communications",
+        "research/module-coverage-review.md#public-incident-communications" ;
+    review:status "Open" .
+
+review:DSBP-P-000682 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000682 ;
+    review:areaLabel "Midstream & Logistics" ;
+    review:evidencePath "batches/B42-logistics-operations/README.md",
+        "batches/B87-nomination-information-flow/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000684 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000684 ;
+    review:areaLabel "Refining" ;
+    review:evidencePath "batches/B47-handoff-chain/README.md",
+        "batches/B48-refining-depth/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000686 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000686 ;
+    review:areaLabel "Procurement & Supply Chain (Goods and Services)" ;
+    review:evidencePath "batches/B43-procurement-lubricants/README.md",
+        "research/module-coverage-review.md#purchase-orders-receipt-and-supplier-invoices" ;
+    review:status "Open" .
+
+review:DSBP-P-000708 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000708 ;
+    review:areaLabel "Information Technology" ;
+    review:evidencePath "batches/B166-it-delivery-and-support/README.md",
+        "research/module-coverage-review.md#it-strategy-and-architecture" ;
+    review:status "Open" .
+
+review:DSBP-P-000709 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000709 ;
+    review:areaLabel "Business Process Excellence" ;
+    review:evidencePath "research/module-coverage-review.md#business-process-improvement" ;
+    review:status "Open" .
+
+review:DSBP-P-000710 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000710 ;
+    review:areaLabel "Strategy & Business Development" ;
+    review:evidencePath "research/module-coverage-review.md#enterprise-strategy-and-business-opportunities" ;
+    review:status "Open" .
+
+review:DSBP-P-000711 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000711 ;
+    review:areaLabel "Enterprise Risk Management" ;
+    review:evidencePath "batches/B151-enterprise-risk/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000712 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000712 ;
+    review:areaLabel "Lubricants & Specialties" ;
+    review:evidencePath "batches/B140-lubricants-manufacturing/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000713 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000713 ;
+    review:areaLabel "Petrochemicals" ;
+    review:evidencePath "batches/B129-petrochemical-production/README.md" ;
+    review:status "Open" .
+
+review:DSBP-P-000860 a review:CoverageRow ;
+    dcterms:subject proc:DSBP-P-000860 ;
+    review:areaLabel "Renewable Fuels" ;
+    review:evidencePath "research/fuel-ethanol-production-change.md" ;
+    review:status "Open" .
+
