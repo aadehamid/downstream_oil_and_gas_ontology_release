@@ -81,7 +81,7 @@ def test_system_stages_its_names_kind_definition_and_evidence(overlay):
 
 
 @pytest.mark.parametrize("namespace", [str(DS), "file:///operator/", "https://example.org/operator",
-                                        "https://example.org/operator/?", "https://u:pw@example.org/operator/"])
+                                        "https://example.org/operator/?", "https://operator@example.org/operator/"])
 def test_system_namespace_must_be_an_independent_absolute_http_namespace(namespace):
     with pytest.raises(ValueError, match="deployment namespace"):
         reference_item.deployment_namespace(namespace)

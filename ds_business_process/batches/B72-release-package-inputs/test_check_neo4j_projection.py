@@ -12,7 +12,7 @@ import neo4j_model_lifecycle as model
 
 LOGIN = b"""NEO4J_URI=neo4j+s://example.test:7687
 NEO4J_USERNAME=read_user
-NEO4J_PASSWORD=fixture-only
+NEO4J_PASSWORD=change-me
 NEO4J_DATABASE=ontology
 """
 EXPECTED = "a" * 64
@@ -98,7 +98,7 @@ def selection(tmp_path, monkeypatch):
             'class GraphDatabase:\n'
             '    @staticmethod\n'
             '    def driver(uri, *, auth, connection_timeout, max_transaction_retry_time):\n'
-            '        assert uri == "neo4j+s://example.test:7687" and auth == ("read_user", "fixture-only")\n'
+            '        assert uri == "neo4j+s://example.test:7687" and auth == ("read_user", "change-me")\n'
             '        return Driver()\n')
 
     monkeypatch.setattr(sync, "verified_inputs", verified)
@@ -137,7 +137,7 @@ def test_reads_neo4j_in_read_access_and_reports_equal_or_different_hash(selectio
     assert first["matches"] is False
     assert first["overlayPresence"] == {"logicalModel": True, "technicalGraph": True}
     assert "modelOverlay" not in first and "technicalOverlay" not in first
-    assert "fixture-only" not in json.dumps(first)
+    assert "change-me" not in json.dumps(first)
 
     report = selection[-1]
     contents = json.loads(report.read_text())
@@ -254,7 +254,7 @@ def test_cli_checks_both_overlays_in_one_read_transaction(selection, monkeypatch
     assert checked["modelOverlay"]["matches"] is True
     assert checked["technicalOverlay"]["matches"] is not drift
     assert checked["technicalOverlay"]["observed"]["marker"] == model.marker(TECHNICAL, overlay=model.TECHNICAL)
-    assert "fixture-only" not in json.dumps(checked)
+    assert "change-me" not in json.dumps(checked)
 
 
 def test_partial_technical_selection_refuses_before_reading_rehearsal(tmp_path):

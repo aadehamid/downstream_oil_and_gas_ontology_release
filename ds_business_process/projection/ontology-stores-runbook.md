@@ -248,7 +248,7 @@ current command for its own prerequisites and retain its output separately.
 
 The [local settings file ledger](../migration/kpi-store-local-settings-files.csv)
 traces the machine-level program, example and tests at `ddf6b68`. The older
-`--stores` option and `KPI_STORE_LOCAL` variable selected one TOML file.
+`--stores` option and its environment override selected one TOML file.
 Use each current command's inputs and keep the operator files and outputs
 in directories separate from the checkout and bundle.
 
