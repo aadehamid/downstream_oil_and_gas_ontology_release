@@ -61,6 +61,10 @@ def build():
     graph.set((STRATEGY, SKOS.definition, DEFINITION))
     graph.set((STRATEGY, SKOS.scopeNote, SCOPE))
     graph.set((STRATEGY, DRAFT["APQC_DECISION"], DRAFT["REVIEW_LINK"]))
+    graph.add((STRATEGY, SKOS.editorialNote, Literal(
+        "APQC element 16852 remains a genuine comparative anchor under DSBP-DEC-0306. GovS 011 supports "
+        "the revised wording, and the predecessor preserves the earlier adoption.", lang="en",
+    )))
     graph.add((STRATEGY, DCTERMS.source, PREVIOUS["PREVIOUS"]["SOURCE_TOOLS"]["ADD_SOURCE"](graph, source)))
     graph.add((address, DCTERMS.description, Literal(
         "Supports general communication planning and brand purpose in government. Sector applicability is "

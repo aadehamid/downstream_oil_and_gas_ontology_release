@@ -6804,7 +6804,8 @@ Out of scope: Digital planning/execution (DSBP-P-000522, DSBP-P-000570) | digita
         "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "Set objectives, employee audiences and key messages for internal communications that support the organization’s brand priorities."@en ;
-    skos:editorialNote "1.2's intake review of 2026-09-18, bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single blocking finding of 1.2's workbook validation script since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en ;
+    skos:editorialNote "1.2's intake review of 2026-09-18, bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single blocking finding of 1.2's workbook validation script since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en,
+        "APQC element 16852 remains a genuine comparative anchor under DSBP-DEC-0306. GovS 011 supports the revised wording, and the predecessor preserves the earlier adoption."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000484" ;
     skos:prefLabel "Define Internal Marketing Communications Strategy"@en ;
