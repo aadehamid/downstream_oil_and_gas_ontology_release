@@ -223,6 +223,19 @@ Perplexity deep research identified two recurring scanning practices and a suppo
 
 The Repsol and FUCHS cases support recording signals and passing relevant findings into innovation needs or research. Each publication describes one operator. Fuel-chemistry, regulatory, fuel-retail and competitive scanning still need direct evidence. A common review cadence, hypothesis validation and organizational responsibility also remain open. Perplexity Context opened all three originals in request `9a4a1ef2-b2cc-408d-a200-2042e9727822` and verified the Repsol and FUCHS wording again in request `bbb1f6b5-6e6a-4779-8664-070b601369df`.
 
+
+Perplexity found a third original operator account. I checked the publisher PDF on 8 December 2026. In *Pathways from bright ideas to brilliant solutions*, Akilah LeBlanc and Haibin Xu describe Shell's innovation partnership work. Printed p. 50 describes “scanning current market trends” and says “CIP also looks at policy input to gain new insights into emerging and evolving regulatory frameworks.” In “Finding the winners,” the authors describe external technology scouting and passing opportunities to Shell's innovation community and business teams. This is group-level practice at an integrated operator. The examples cover battery storage, hydrogen, renewables and nature-based solutions. [Shell TechXplorer Digest, January 2024]({url})
+
+The new evidence supports general regulatory scanning and the innovation handoff. It leaves open specific evidence for refinery fuel chemistry, fuel retail, competitive scanning, cadence, reliability scoring and which process validates a particular signal. The existing source and validation rules remain reference-model decisions. The dated research note and decision DSBP-DEC-0230 retain the earlier evidence limits.
+
+Proposed definition for delegated review, retaining the existing Level 3 process Market Sensing (DSBP-P-000495) under Visioning And Implementation Planning (DSBP-P-000493).
+
+> Maintain an ongoing scan of market, technology, regulatory and competitive signals that could affect downstream products and services. Capture relevant signals with their sources and reliability assessments to inform innovation needs identification and planning.
+
+Keep the existing scope note and the distinction between unvalidated signals and governed findings. Identify Market Needs interprets the evidence and prioritizes needs. Develop R&D Implementation Plans prepares recommendations for the assigned authorities. Attach the Shell article with its group-level limit and record the limits that the three operator sources leave open. The proposed definition retains the existing signal classes, ongoing monitoring and traceable evidence of the handoff.
+
+Proposed competency question. What does Market Sensing send to Identify Market Needs and R&D planning, and which processes distinguish a sourced signal from a validated finding? Verify the exact definition, retained parent and Level 3 placement, source citations, unchanged neighboring definitions and existing validation boundary. Use a regulation-trend signal as a case for the handoff. Regulatory interpretation follows its assigned authority.
+
 ### Commercial licensing and intellectual assets
 
 Perplexity deep research checked the inherited Manage Licensing & IP branch (DSBP-P-000505). The original operator publications support two activities already in the tree. Value Intellectual Assets (DSBP-P-000508) covers assessing licensing potential. Exploit Intellectual Assets (DSBP-P-000510) covers the commercial licensing work. The publications give examples of technology developed in house and technology licensed from a third party. They give no common organizational owner for this work.
