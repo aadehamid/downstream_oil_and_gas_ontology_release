@@ -22,6 +22,7 @@ https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale
 https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening
 https://w3id.org/ds-bp/ontology/system-capability/supervisory-control-and-data-acquisition
 https://w3id.org/ds-bp/ontology/system-capability/terminal-automation
+https://w3id.org/ds-bp/ontology/system-kind/office-tool
 https://w3id.org/ds-bp/ontology/systemCapability
 https://w3id.org/ds-bp/ontology/systemKind
 https://www.aveva.com/en/products/aveva-pi-system/
@@ -30,3 +31,4 @@ https://www.conexxus.org/ourwork/posback-office-standards
 https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446
 https://www.goodea.eu/archimate/reference/
 https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard
+https://www.legislation.gov.uk/eur/2008/213/annex/I
