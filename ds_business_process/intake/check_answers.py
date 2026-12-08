@@ -201,6 +201,17 @@ def record_file(args, destination, document, *, verify, description):
                     )
                 write_new_file(verifier, args.retain_approval, approval_bytes, "retained approval record")
                 print(f"Saved the verified approval record {decision} as {args.retain_approval.name}.")
+            if args.export_measure_link_requests is not None:
+                from ds_business_process.intake import new_measure
+
+                output = args.export_measure_link_requests
+                for root in roots:
+                    verifier.protect_output_paths([output], [*protected, destination, args.approval], root)
+                links = new_measure.link_requests(document, decision=decision,
+                                                  proposal_digest=sha256(content).hexdigest(),
+                                                  approval_digest=sha256(approval_bytes).hexdigest())
+                payload = (json.dumps(links, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+                write_new_file(verifier, output, payload, "measure link requests")
             if args.stage_source_patch is not None:
                 if proposal["kind"] == "core-process-addition":
                     from ds_business_process.intake import core_process_source as source_patch
@@ -412,6 +423,8 @@ def main(argv=None, *, prog=None):
                                help="Apply a training registration and check its preview in a new directory.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
     approval_output.add_argument("--retain-approval", type=Path, help="Save the exact verified approval bytes in a new file.")
+    approval_output.add_argument("--export-measure-link-requests", type=Path,
+                                 help="Save requested Value Stream and deployment links from the approved measure plan.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     linked_kpi.add_prerequisite_arguments(parser)
@@ -491,6 +504,11 @@ def main(argv=None, *, prog=None):
             parser.error("--retain-approval requires --approval and a saved plan")
         if args.stage_source_patch is not None:
             parser.error("Retain the verified approval in a separate command.")
+    if args.export_measure_link_requests is not None:
+        if not (args.verify_new_measure and args.approval):
+            parser.error("--export-measure-link-requests requires --verify-new-measure and --approval")
+        if args.stage_source_patch is not None:
+            parser.error("Export measure link requests in a separate command from patch staging.")
     if args.stage_source_patch is not None and args.approval is None:
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:

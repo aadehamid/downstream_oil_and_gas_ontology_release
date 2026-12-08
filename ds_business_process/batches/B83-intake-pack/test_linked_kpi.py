@@ -172,6 +172,7 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     old_cat, old, cat, data, intake = proposal_inputs
     cat.version = intake.catalogue_version = "synthetic-v1"
     cat.questions_of = lambda form: list(cat.by_id.values())
+    intake.answers["7.1"] = "@no-data-yet"
     old.update({"commit": "a" * 40, "packageIndexSha256": "b" * 64})
     data.update({"commit": "c" * 40, "packageIndexSha256": "d" * 64})
     monkeypatch.setattr(linked_kpi.checker, "check", lambda *_: checker.Report())
@@ -188,7 +189,7 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     def build(source, catalogue, selection, resolved, raw):
         assert resolved.answers["1.3"] == "blend-step"
         assert "1.3.detail" not in resolved.answers
-        return {"kind": "new-measure", "route": "minor", "name": resolved.answers["2.1"],
+        return {"kind": "new-measure", "route": "minor", "name": resolved.answers["2.1"], "sourceKey": "example",
                 "signOffStatements": {role: "Example approval." for role in ("data-owner", "domain-confirmation", "architect")}}
 
     monkeypatch.setattr(new_measure, "build", build)
@@ -236,6 +237,27 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     assert intake_main([*base, "--verify-new-measure", str(plan), "--approval", str(measure_approval),
                         "--stage-source-patch", str(patch)]) == 0
     assert patch.read_bytes() == b"example patch\n"
+
+    link_requests = tmp_path / "measure-link-requests.json"
+    with pytest.raises(SystemExit) as missing_approval:
+        intake_main([*base, "--verify-new-measure", str(plan), "--export-measure-link-requests", str(link_requests)])
+    assert missing_approval.value.code == 2 and not link_requests.exists()
+    assert intake_main([*base, "--verify-new-measure", str(plan), "--approval", str(measure_approval),
+                        "--export-measure-link-requests", str(link_requests)]) == 0
+    handed_off = json.loads(link_requests.read_bytes())
+    assert handed_off["decision"] == "DSBP-DEC-9999"
+    assert handed_off["measureSourceKey"] == document["proposal"]["sourceKey"]
+    assert handed_off["proposalSha256"] == sha256(plan.read_bytes()).hexdigest()
+    assert handed_off["approvalSha256"] == sha256(measure_approval.read_bytes()).hexdigest()
+    assert handed_off["deploymentAnswers"]["7.1"] == intake.answers["7.1"]
+    bad_approval = tmp_path / "unrelated-approval.json"
+    rejected = {**json.loads(measure_approval.read_bytes()), "proposalSha256": "0" * 64}
+    bad_approval.write_text(json.dumps(rejected), encoding="utf-8")
+    other = tmp_path / "unapproved-links.json"
+    with pytest.raises(SystemExit) as stale_approval:
+        intake_main([*base, "--verify-new-measure", str(plan), "--approval", str(bad_approval),
+                     "--export-measure-link-requests", str(other)])
+    assert stale_approval.value.code == 2 and not other.exists()
 
     suggestion = tmp_path / "suggestion.json"
     suggestion.write_text(json.dumps({

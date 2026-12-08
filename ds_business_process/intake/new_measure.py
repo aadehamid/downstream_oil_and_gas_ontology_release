@@ -219,3 +219,36 @@ def build(source, cat, selection, intake, authoring_bytes):
             **authoring,
         },
     }
+
+
+def link_requests(document, *, decision, proposal_digest, approval_digest):
+    """Extract requested links from an already verified and approved measure plan."""
+    filled = document["request"]["answers"]
+    relationships = rules.positions(filled, "6.4")
+    evidence = rules.positions(filled, "6.5")
+    steps = []
+    for position, step in enumerate(rules.positions(filled, "6.3")):
+        if not step:
+            continue
+        if step == "@not-in-list":
+            steps.append({"step": step, "detail": filled.get("6.3.detail", "")})
+        else:
+            steps.append({"step": step, "relationship": relationships[position], "evidence": evidence[position]})
+    deployment_fields = ("6.6", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10")
+    deployment = {
+        field: filled[field]
+        for key in deployment_fields
+        for field in (key, f"{key}.detail")
+        if rules.values(filled, field)
+    }
+    return {
+        "format": 1,
+        "decision": decision,
+        "proposalSha256": proposal_digest,
+        "approvalSha256": approval_digest,
+        "sourceCommit": document["selection"]["commit"],
+        "preview": document["selection"]["preview"],
+        "measureSourceKey": document["proposal"]["sourceKey"],
+        "valueStreamRequests": steps,
+        "deploymentAnswers": deployment,
+    }

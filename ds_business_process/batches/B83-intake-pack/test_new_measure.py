@@ -167,3 +167,33 @@ def test_source_graph_preserves_the_approved_population_and_distinct_processes(k
     after.remove((part, DS.componentLabel, label))
     with pytest.raises(ValueError, match="incomplete .* record"):
         compare_new_measures.recover(kpi, after)
+
+
+def test_measure_link_requests_keep_positions_and_deployment_questions_separate():
+    document = {
+        "selection": {"commit": "verified-commit", "preview": True},
+        "proposal": {"sourceKey": "example"},
+        "request": {"answers": {
+            "6.3": ["", "https://example.org/step", "@not-in-list"],
+            "6.3.detail": "The missing step needs a process request.",
+            "6.4": ["", "https://example.org/informs"],
+            "6.5": ["", "Example report, page 1."],
+            "7.1": "example.schema.view",
+            "7.1.detail": "Check the requesting deployment.",
+            "7.8": "Example report",
+            "7.9": "Example catalog record",
+            "2.2": "Unrelated definition",
+        }},
+    }
+    record = new_measure.link_requests(document, decision="TRAINING-1", proposal_digest="a" * 64,
+                                       approval_digest="b" * 64)
+    assert record["preview"]
+    assert record["valueStreamRequests"] == [
+        {"step": "https://example.org/step", "relationship": "https://example.org/informs",
+         "evidence": "Example report, page 1."},
+        {"step": "@not-in-list", "detail": "The missing step needs a process request."},
+    ]
+    assert record["deploymentAnswers"] == {
+        "7.1": "example.schema.view", "7.1.detail": "Check the requesting deployment.",
+        "7.8": "Example report", "7.9": "Example catalog record",
+    }

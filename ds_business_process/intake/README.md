@@ -181,6 +181,32 @@ population records and any notes added to nearby measures. The command
 rejects unrelated graph edits. Keep the approved plan for passages and
 sign-offs that stay outside the RDF package.
 
+### Hand off links requested with a new measure
+
+Add `--export-measure-link-requests "$links"` to the command with
+`--verify-new-measure "$plan" --approval "$approval"`. Run it separately
+from patch staging. Set `links` to a new private output file outside the
+source checkout, bundle and intake pack.
+
+The export records the checked plan and approval digests, source commit,
+measure source key and preview status. It keeps each requested Value Stream
+step with its selected relationship and evidence. It also keeps the
+requested data product, value source, consumer and other deployment
+answers. Resolve any missing step before editing the Value Stream.
+
+After the approved measure has a published identifier, give the Value
+Stream requests to that module's maintainer. Give the deployment answers
+to the deployment maintainer, who verifies the value source and consumers
+against current evidence. Use the [reviewed Technical Graph bindings](../ontology/technical-graph/README.md#add-reviewed-deployment-bindings)
+for supported Databricks metric views. Handle other deployment records
+through their owning procedure. The export records requests. Approval of
+the measure alone leaves those links pending separate review.
+
+The [change-module ledger](../migration/kpi-cross-module-intake-files.csv)
+traces the predecessor's linked module changes and specialist draft path.
+The old command edited multiple packages in one staged run. The current
+procedures preserve the requested facts and their review scope by owner.
+
 ## Plan a measure term change
 
 Use a complete term-change form. Run the same check with
