@@ -199,12 +199,13 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
     --release-tree "$bundle" --index "$index" --preview</code></pre>
-<p>After the disposable Neo4j run, set <code>load_report</code> to <code>$neo4j_work/projection/projection-report.json</code>. Compare the saved Neo4j and Fuseki checks with that selection. These checks show what the stores held before reset. The command exits 1 because the Databricks observation is omitted.</p>
+<p>After the disposable Neo4j run, set <code>load_report</code> to <code>$neo4j_work/projection/projection-report.json</code>. Compare the saved Neo4j and Fuseki checks with that selection. These checks show what the stores held before reset. This rehearsal compares the reference graph and explicitly excludes both deployment overlays. The command exits 1 because the Databricks observation is omitted.</p>
 <pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
     --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
     --neo4j-source "$neo4j_work/neo4j-source-check.json" \
-    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" --preview</code></pre>
+    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" \
+    --without-logical-model --without-technical-graph --preview</code></pre>
 <h2 id="after-approval">After approval<a class="hl" href="#after-approval" aria-label="Link to this section">#</a></h2>
 <p>Use the approved selection and the owner's recorded target identities. Run the read-only checks and resolve any discrepancy before an approved write. The owner runs the first Databricks load from the indexed notebook. <a href="README.html#check-the-neo4j-projection-without-writing">Neo4j content check</a> · <a href="README.html#check-a-dedicated-local-dataset">Fuseki content check</a> · <a href="README.html#check-replace-or-reset-the-databricks-table">Databricks content check</a> · <a href="README.html#first-databricks-load">First Databricks load</a></p>
 <p>Keep the new and previous verified selections with the load and check reports. After a load, replacement or reset, make fresh read-only observations before using the sync summary as evidence. The dedicated Fuseki replacement and reset commands compare the live dataset with the applicable verified selection before making changes. <a href="README.html#replace-a-release-in-the-dedicated-fuseki-dataset">Fuseki replacement</a> · <a href="README.html#inspect-and-clear-a-dedicated-neo4j-database-after-approval">Dedicated Neo4j inspection and reset</a> · <a href="README.html#replace-a-verified-neo4j-reference-copy-after-approval">Neo4j reference replacement</a></p>
