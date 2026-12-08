@@ -2005,3 +2005,34 @@ def test_complete_package_bibliography_validates_ownership_and_declared_dependen
     consumer.remove(description)
     owner.remove(description)
     assert d.package_bibliography(graphs, direct) == [f"consumer: no selected bibliography record for {source}."]
+
+
+def test_packaged_core_disallows_a_skipped_gate():
+    from ds_business_process.validation import dsbp_checks as checks
+
+    with pytest.raises(SystemExit) as out:
+        checks.main(["--release-tree", "/bundle", "--package-index", "/index", "--skip", "V9"])
+    assert out.value.code == 2
+
+
+def test_packaged_core_approves_only_bibliographic_stubs_of_mapped_excluded_sequences():
+    from rdflib import Graph
+    from rdflib.namespace import DCTERMS, OWL
+    from ds_business_process.validation.packaged_core import archived_stubs
+
+    source = URIRef("urn:example:archived-citation")
+    sequence = URIRef("https://example.org/sequence/approved-removal")
+    old = Graph()
+    old.add((source, RDF.type, DCTERMS.BibliographicResource))
+    old.add((source, DCTERMS.title, Literal("Example historical citation")))
+    old.add((sequence, DCTERMS.source, source))
+    rows = [{"baseline_iri": str(source), "new_iri": "", "status": "archived", "basis": "DSBP-DEC-0093"}]
+    facts = [{"baseline_iri": str(sequence), "new_iri": "", "status": "excluded"}]
+    assert archived_stubs(rows, facts, old, Graph()) == {str(source)}
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, [], old, Graph())
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, facts, old, old)
+    old.add((source, RDF.type, OWL.Class))
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, facts, old, Graph())

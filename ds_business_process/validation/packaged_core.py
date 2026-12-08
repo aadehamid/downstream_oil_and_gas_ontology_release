@@ -1,0 +1,119 @@
+"""Run the Core release checks against a verified package snapshot."""
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from rdflib import Graph, URIRef
+from rdflib.namespace import DCTERMS, RDF, SKOS
+
+PROJECT = Path(__file__).resolve().parents[1]
+ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
+
+
+def archived_stubs(rows, fact_rows, baseline, authoring):
+    """Allow only approved removals of unused title-and-type bibliography stubs."""
+    approved = set()
+    excluded_sequences = {URIRef(row["baseline_iri"]) for row in fact_rows
+                          if row["status"] == "excluded" and not row["new_iri"]
+                          and "/sequence/" in row["baseline_iri"]}
+    for row in rows:
+        if row["status"] != "archived" or row["basis"] != "DSBP-DEC-0093" or row["new_iri"]:
+            continue
+        iri = URIRef(row["baseline_iri"])
+        previous = set(baseline.predicate_objects(iri))
+        types = {o for p, o in previous if p == RDF.type}
+        citations = set(baseline.subject_predicates(iri))
+        if (types != {DCTERMS.BibliographicResource} or not all(p in {RDF.type, DCTERMS.title} for p, _ in previous)
+                or not citations or any(p != DCTERMS.source or source not in excluded_sequences for source, p in citations)
+                or (iri, None, None) in authoring or (None, None, iri) in authoring):
+            raise ValueError("An archived Core source is no longer an unused bibliography stub.")
+        approved.add(str(iri))
+    return approved
+
+
+def import_package_tools():
+    paths = [str(PROJECT / "batches" / name) for name in ("B66-release-file-map", "B72-release-package-inputs")]
+    sys.path[:0] = paths
+    try:
+        import build_files_map
+        import replay_questions
+    finally:
+        del sys.path[:len(paths)]
+    return build_files_map, replay_questions
+
+
+def clean_selection(audit, repo):
+    head = audit.baseline_git(repo, "rev-parse", "--verify", "HEAD").decode().strip()
+    status = audit.baseline_git(repo, "status", "--porcelain", "--untracked-files=all", "--",
+                                "ds_business_process", "skills", "business_architecture")
+    if status:
+        raise ValueError("Use a clean source checkout for packaged Core checks.")
+    return head
+
+
+def run(checks, release, index, *, preview):
+    audit, replay = import_package_tools()
+    repo = PROJECT.parent
+    commit = clean_selection(audit, repo)
+    verifier = audit.package_index_builder()
+    bundle = verifier.operator_directory(release)
+    index_bytes = verifier.read_operator_file(index)
+    receipt = audit.bundle_receipt(bundle)
+    with TemporaryDirectory(prefix="dsbp-packaged-core-") as temporary:
+        scratch = Path(temporary).resolve()
+        if any(scratch.is_relative_to(root) for root in (repo, bundle)):
+            raise ValueError("The validation snapshot must be outside the checkout and bundle.")
+        copy = scratch / "release"
+        shutil.copytree(bundle, copy, symlinks=True)
+        if audit.bundle_receipt(copy) != receipt:
+            raise ValueError("The package changed while preparing the validation snapshot.")
+        selected_index = scratch / "selected-index.json"
+        selected_index.write_bytes(index_bytes)
+        selection = verifier.verify_index_bytes(copy, index_bytes, allow_preview=preview)
+        if selection["commit"] != commit or set(selection["modules"]) != verifier.MODULES:
+            raise ValueError("Use a complete package selection for this source commit.")
+        audit.verify_package_artifacts(copy, selection, verifier)
+        row, = [item for item in selection["inputs"] if item["module"] == "core"]
+        candidate = Graph().parse(data=verifier.read_package_file(copy, row["path"]), format="turtle")
+        shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
+        baseline = checks.load(checks.BASELINE_CORE)
+        authoring = checks.load(checks.WORKING_CORE)
+        migration = PROJECT / "migration"
+        rows = checks.read_map(migration / "core-process-map.csv")
+        terms = checks.read_map(migration / "core-term-map.csv")
+        sources = checks.read_map(migration / "core-source-map.csv")
+        facts = checks.read_map(migration / "core-fact-map.csv")
+        approved = checks.read_approved(migration / "core-approved.txt") | archived_stubs(
+            checks.read_map(ARCHIVE_MAP), facts, baseline, authoring)
+        removals = checks.read_removals(migration / "core-removals.txt")
+
+        def v9():
+            try:
+                replay.run(copy, selected_index, preview=preview)
+            except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+                return [str(error)]
+            return []
+
+        result = checks._run({
+            "V1": checks.baseline_untouched,
+            "V2": lambda: checks.nothing_lost(baseline, rows, candidate)
+                + checks.terms_moved(baseline, terms, candidate)
+                + checks.sources_moved(baseline, sources, candidate)
+                + checks.facts_dispositioned(baseline, facts, candidate, rows),
+            "V3": lambda: checks.only_approved_changed(
+                baseline, authoring, rows, approved, frozenset({SKOS.notation})),
+            "V4": lambda: checks.structure(candidate, shapes),
+            "V5": lambda: checks.company_neutral(candidate),
+            "V6": lambda: checks.evidence(baseline, candidate, rows),
+            "V7": lambda: checks.relationships_kept(baseline, candidate, rows, removals),
+            "V8": lambda: checks.logic(candidate),
+            "V9": v9,
+        }, [])
+        if (clean_selection(audit, repo) != commit or audit.bundle_receipt(copy) != receipt
+                or selected_index.read_bytes() != index_bytes or audit.bundle_receipt(bundle) != receipt
+                or verifier.read_operator_file(index) != index_bytes):
+            raise ValueError("The source checkout or selected package changed during validation.")
+        return result

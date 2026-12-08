@@ -26,6 +26,29 @@ Three edges of V9 by manifest stay open for the release batch (review round 2 of
 2. With no manifest, or with `questions` empty, V9 falls back to every query in the folder. That fails loudly, which is safe, but a module with no questions cannot pass V9 in the shared folder.
 3. A query that no manifest lists never runs, and nothing reports it.
 
+## Check the packaged Core release
+
+From the clean source checkout that the package index names, run all nine
+checks with the assembled bundle and reviewed index. Add `--preview`
+only for a marked preview. The command uses the checked-in migration
+maps, approved list, shapes and registered competency questions.
+
+```sh usage=ds_business_process/validation/dsbp_checks.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with pyyaml==6.0.3 python -B \
+    ds_business_process/validation/dsbp_checks.py --release-tree "$bundle" --package-index "$index"
+```
+
+The package audit first verifies the files against the committed source
+and checks the Core staging transform. V3 then compares that exact
+authoring Core with the frozen predecessor and the approved changes.
+It also checks that an archived bibliography stub cited only by mapped,
+excluded sequences is absent from the authoring graph.
+
+V9 runs the full registered package replay with its controlled cases.
+An expected empty answer requires its counterexample. The other Core
+checks use the verified packaged graph or the pinned predecessor as
+specified above.
+
 ## Run them
 
 From the repository root:
