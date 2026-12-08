@@ -16,6 +16,20 @@ The annual 29 CFR §1910.119 text, paragraphs (f), (i) and (l), distinguishes go
 
 ADMS defines a semantic asset's status in a particular workflow. W3C OWL 2 §5.5 supplies the `owl:deprecated` annotation. Neither publication supplies Core's code lists. Review and publication, applicability in the concept's lifecycle, and an open hold have independent effects in this model. [ADMS, status](https://www.w3.org/TR/vocab-adms/#adms_status) · [OWL 2 Structural Specification, §5.5](https://www.w3.org/TR/owl2-syntax/#Annotation_Properties)
 
+## Publisher copy record
+
+| Copy | Retrieved UTC | SHA-256 |
+| --- | --- | --- |
+| RDF 1.1 Concepts | 2026-12-08 18:33:05 | `3838c992097f72ee8784b6c96194d9879f86f2e08f53ced5a05aa4031750c5ac` |
+| RDF 1.1 Semantics | 2026-12-08 18:33:05 | `a4bc1dc53bc66fb7d57cd4b646e2527e35dbcce74fc54d8dd59beb255a830f80` |
+| SKOS Reference | 2026-12-08 18:33:05 | `3aa00cd16ee4d86d3a19b75501bb317d0b0c134e1f4029e9f3098c4dd3669e4c` |
+| BPMN 2.0.2 | 2026-12-08 17:59:27 | `d3d9258a70bf808c11ac52becea4ce645540a8b881117535f60a56fbf13e22f2` |
+| ArchiMate reference cards | 2026-12-08 17:57:31 | `0dab858eda810c6bb67926e044951f540ec683dd5c35fbfd849ccffa0ef836df` |
+| AHRQ SIPOC guidance | 2026-12-08 18:34:50 | `b44f4491ef4ad9367c92f7e1a903470a6b371a98e14c8e8e5cf60397ebf190b5` |
+| 2025 CFR 29 §1910.119 | 2026-12-08 18:33:29 | `2faac8cb912f208e03751e801f192b80c509c3eb6ccf1dca0d7e04e8903f2721` |
+| ADMS | 2026-12-08 18:34:50 | `533d103beb36841660a349e54b0365e8bd44545560573693f838759e0d2d8adf` |
+| OWL 2 Structural Specification | 2026-12-08 18:33:05 | `2849f489758f82df474536d66ddd86bca8cf96f67500ce063faa172dc29ebf7a` |
+
 ## Proposed definitions and limits
 
 | Term | Proposed definition | Evidence and limit |
