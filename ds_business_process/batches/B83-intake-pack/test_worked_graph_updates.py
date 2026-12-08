@@ -2,6 +2,7 @@
 
 from csv import DictReader
 from pathlib import Path
+from runpy import run_path
 
 from rdflib import Graph, Literal, Namespace, RDF, URIRef
 from rdflib.collection import Collection
@@ -31,6 +32,7 @@ def question(data, name):
 def test_retire_a_role_and_reassign_its_current_responsibility():
     data, shapes = module("organization")
     core, _ = module("core")
+    assert (PROCESS, RDF.type, SKOS.Concept) in core
     data += core
     for role, label in ((EX.oldRole, "Sample planning analyst"), (EX.successor, "Sample planning lead")):
         data.add((role, RDF.type, ORG.Role))
@@ -98,6 +100,7 @@ def test_rehearse_a_new_system_kind_and_review_the_shape_change():
 def test_move_a_catalog_entry_to_a_local_portfolio_without_changing_its_id():
     data, shapes = module("data-product")
     core, _ = module("core")
+    assert (PROCESS, RDF.type, SKOS.Concept) in core
     data += core
     for product in (EX.entry, EX.independentProduct):
         data.add((product, RDF.type, DPROD.DataProduct))
@@ -111,6 +114,9 @@ def test_move_a_catalog_entry_to_a_local_portfolio_without_changing_its_id():
     assert {row.product for row in question(data, query)} == {EX.entry, EX.independentProduct}
 
     data.remove((EX.entry, RDF.type, DPROD.DataProduct))
+    data.add((EX.Portfolio, RDF.type, OWL.Class))
+    data.add((EX.portfolioDomain, RDF.type, OWL.ObjectProperty))
+    data.add((EX.portfolioDomain, RDFS.domain, EX.Portfolio))
     data.add((EX.entry, RDF.type, EX.Portfolio))
     data.remove((EX.entry, DPROD.domain, EX.operationsDomain))
     data.add((EX.entry, EX.portfolioDomain, EX.operationsDomain))
@@ -118,8 +124,13 @@ def test_move_a_catalog_entry_to_a_local_portfolio_without_changing_its_id():
     assert not conforms
     assert SH.ClassConstraintComponent in report.objects(None, SH.sourceConstraintComponent)
     data.remove((PROCESS, DS.produces, EX.entry))
+    shapes.parse(PROJECT / "intake/examples/updates/portfolio-shape.ttl")
 
     assert validate_draft_shapes(data, shapes)[0]
+    missing_domain = data - Graph().add((EX.entry, EX.portfolioDomain, EX.operationsDomain))
+    conforms, report, _ = validate_draft_shapes(missing_domain, shapes)
+    assert not conforms and EX.entry in report.objects(None, SH.focusNode)
+    assert SH.MinCountConstraintComponent in report.objects(None, SH.sourceConstraintComponent)
     assert {row.product for row in question(data, query)} == {EX.independentProduct}
     assert tuple(data.subjects(RDF.type, EX.Portfolio)) == (EX.entry,)
     assert tuple(data.objects(EX.entry, DCTERMS.title)) == (Literal("Sample operations catalogue entry"),)
@@ -129,6 +140,7 @@ def test_move_a_catalog_entry_to_a_local_portfolio_without_changing_its_id():
 def test_stage_two_roles_for_the_same_process_and_recover_the_request():
     reference, shapes = module("organization")
     core, _ = module("core")
+    assert (PROCESS, RDF.type, SKOS.Concept) in core
     reference += core
     deployment = Graph()
     deployment.add((EX.reviewRecord, RDF.type, DCTERMS.BibliographicResource))
@@ -151,11 +163,17 @@ def test_stage_two_roles_for_the_same_process_and_recover_the_request():
     assert {(row.role, row.level) for row in question(reference + after, "q03a-raci.rq") if row.process == PROCESS} == expected
     recovered = compare_process_responsibility.recover(reference, deployment, after, str(EX))
     assert set(recovered["roles"]) == {str(role) for role, _ in expected}
-    assert len(recovered["assignments"]) == 2
+    assert set(recovered["answers"]["P6"]) == {
+        f"{PROCESS},{role},{str(level).rsplit('/', 1)[-1]}" for role, level in expected
+    }
 
 
 def test_add_a_controlled_domain_list_and_check_membership():
-    data, _ = module("kpi")
+    data, kpi_shapes = module("kpi")
+    core, _ = module("core")
+    stage = PROJECT / "batches/B70-core-release-shapes/stage_core.py"
+    party, _ = module("party")
+    data += run_path(str(stage))["prepare_core"](core) + party
     domain_list = PROJECT / "intake/examples/updates/domains.csv"
     with domain_list.open(encoding="utf-8", newline="") as stream:
         rows = list(DictReader(stream))
@@ -178,18 +196,33 @@ def test_add_a_controlled_domain_list_and_check_membership():
         data.add((domain, DCTERMS.source, EX.domainReview))
 
     training = PROJECT / "intake/examples/updates"
-    shapes = Graph().parse(training / "domain-shapes.ttl")
+    shapes = kpi_shapes + Graph().parse(training / "domain-shapes.ttl")
     measure = DS["measure/DSBP-M-000003"]
     assert (measure, RDF.type, DS.MeasureDefinition) in data
+    assert validate_draft_shapes(data, shapes, advanced=True)[0]
     data.add((measure, EX.dataDomain, EX["yard-stock"]))
-    assert validate_draft_shapes(data, shapes)[0]
+    assert validate_draft_shapes(data, shapes, advanced=True)[0]
     query = (training / "domains.rq").read_text(encoding="utf-8")
     assert {(str(row.domain), str(row.label), str(row.definition)) for row in data.query(query)} == {
         (str(EX[row["id"]]), row["label"], row["definition"]) for row in rows
     }
     assert len(rows) == 2
 
-    data.set((measure, EX.dataDomain, EX.domainReview))
-    conforms, report, _ = validate_draft_shapes(data, shapes)
+    data.add((EX.otherScheme, RDF.type, SKOS.ConceptScheme))
+    data.add((EX.otherDomain, RDF.type, EX.DataDomain))
+    data.add((EX.otherDomain, RDF.type, SKOS.Concept))
+    data.add((EX.otherDomain, SKOS.inScheme, EX.otherScheme))
+    data.set((measure, EX.dataDomain, EX.otherDomain))
+    conforms, report, _ = validate_draft_shapes(data, shapes, advanced=True)
     assert not conforms
-    assert SH.HasValueConstraintComponent in report.objects(None, SH.sourceConstraintComponent)
+    link_results = set(report.subjects(SH.focusNode, measure)) & set(
+        report.subjects(SH.sourceConstraintComponent, SH.NodeConstraintComponent)
+    )
+    assert any(
+        (result, SH.resultPath, EX.dataDomain) in report
+        and any(
+            (detail, SH.sourceConstraintComponent, SH.HasValueConstraintComponent) in report
+            for detail in report.transitive_objects(result, SH.detail)
+        )
+        for result in link_results
+    )
