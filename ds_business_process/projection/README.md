@@ -557,6 +557,13 @@ Pass the Databricks SDK's `WorkspaceClient().genie` to `read_genie_spaces` from 
 
 The report marks unreadable, missing, invalid and unsupported configurations for follow-up. Review the saved SQL and its dependencies before using it as evidence for a measure proposal. Keep deployment permissions and local business meaning with the proposal. [Remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
 
+#### Review a Genie measure suggestion
+
+1. Open the saved configuration for the selected space. Pin the space ID and the snippet or example ID when available. Keep the authored SQL and its configured sources with the review.
+2. Resolve the referenced view from the SQL and the scoped inventory. If the SQL names several possible views, inspect their observed definitions and ask the deployment maintainer which view the expression uses. Leave the association open until the evidence identifies it.
+3. Compare the observed view's named metric and formula with the selected ontology measure. Check the aggregation, unit, grain and filter scope. If another view already implements the measure, check both definitions independently. Record each confirmed implementation separately.
+4. For a confirmed metric from a readable view definition, record the full asset name, metric name and reference measure IRI in a [reviewed deployment binding](../ontology/technical-graph/README.md#add-reviewed-deployment-bindings). Keep the Genie evidence and the review with the deployment. If the logic exists only in a Genie snippet, retain it as a proposal with the deployment maintainer.
+
 ### Compare intended and observed deployment metadata
 
 Keep the expected deployment in an operator-owned JSON file. List the expected `tables` by their full deployed `name`. A table can also declare its `type` and a list of `columns` with `name` and optional `data_type`. List expected direct `table_edges` as `source` and `target` table names. List any `managed_schemas` where the operator wants the report to flag unmodeled tables. Supply the JSON report from `discover(spark, schemas)` as the observations.
