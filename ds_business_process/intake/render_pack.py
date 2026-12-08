@@ -34,6 +34,8 @@ TRAINING_FILES = (
     "examples/onboarding/specialist/draft/questions.json",
     "examples/onboarding/specialist/draft/shapes.ttl",
     "examples/onboarding/specialist/draft/summary.json",
+    "examples/onboarding/suggestions/form.json",
+    "examples/onboarding/suggestions/evidence.json",
     "examples/updates/README.md",
     "examples/updates/domain-shapes.ttl",
     "examples/updates/domains.csv",

@@ -271,6 +271,13 @@ plan verification, approval retention and source staging. A change to either
 input changes the summary and requires a new plan review. An approved Core
 plan can still serve as a prerequisite for a linked KPI request.
 
+For a rehearsal, use the [fictional term-change form](examples/onboarding/suggestions/form.json)
+and its [saved suggestion record](examples/onboarding/suggestions/evidence.json).
+The audit reports an accepted label suggestion and a declined alias
+suggestion. Both answers match the choices recorded in the evidence.
+The sample already contains the training choices. It supplies no
+authorization for a reference change.
+
 ## Stage a source patch for a measure term change
 
 For a plan that changes a measure label, definition, aliases or informed-process

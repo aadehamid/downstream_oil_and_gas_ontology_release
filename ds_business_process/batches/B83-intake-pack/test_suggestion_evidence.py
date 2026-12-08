@@ -61,6 +61,21 @@ def test_cli_keeps_choice_separate_from_the_final_answer_without_echoing_private
     assert evidence_path.read_bytes() == evidence_bytes
 
 
+def test_packaged_training_request_has_one_accepted_and_one_declined_suggestion(capsys):
+    folder = render_pack.HERE / "examples/onboarding/suggestions"
+    form, evidence = folder / "form.json", folder / "evidence.json"
+
+    assert intake_main(["audit-suggestions", str(form), str(evidence)]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["suggestions"] == [
+        {"question": "T2", "accepted": True, "kept": True},
+        {"question": "T4", "accepted": False, "kept": True},
+    ]
+    accepted, declined = json.loads(evidence.read_bytes())["suggestions"]
+    assert accepted["suggested"] == accepted["answer"]
+    assert declined["suggested"] != declined["answer"]
+
+
 @pytest.mark.parametrize(("change", "message"), [
     ({"form": "kpi-intake"}, "different intake form"),
     ({"approved_on": "2026-12-08"}, "must precede or coincide"),
