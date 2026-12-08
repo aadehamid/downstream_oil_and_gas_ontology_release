@@ -6,11 +6,10 @@ import subprocess
 import sys
 
 import pytest
-from rdflib import Graph, Literal, URIRef
+from rdflib import Graph, Literal
 from rdflib.namespace import DCTERMS, SKOS
 
-from ds_business_process.validation.dsbp_checks import BASELINE_CORE, evidence, load, read_map, require_public_bibliography
-from ds_business_process.validation.packaged_core import ARCHIVE_MAP, archived_stubs
+from ds_business_process.validation.dsbp_checks import evidence, require_public_bibliography
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -72,7 +71,7 @@ def test_builder_refuses_changed_predecessor_cadence_without_writing(predecessor
     assert set(graph) == original
 
 
-RELEASE_FILES = {
+REVIEWED_FILES = {
     "--out": CORE,
     "--approved-out": PROJECT / "migration/core-approved.txt",
     "--map-out": PROJECT / "migration/core-process-map.csv",
@@ -83,27 +82,13 @@ RELEASE_FILES = {
 }
 
 
-def test_reviewed_nomination_batch_and_working_core_reproduce(tmp_path):
-    args = [part for option, path in RELEASE_FILES.items() for part in (option, str(tmp_path / path.name))]
+def test_reviewed_nomination_batch_reproduces(tmp_path):
+    args = [part for option, path in REVIEWED_FILES.items() for part in (option, str(tmp_path / path.name))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     repo = PROJECT.parent
-    for path in RELEASE_FILES.values():
+    for path in REVIEWED_FILES.values():
         expected = subprocess.check_output(
             ["git", "-C", str(repo), "show", f"{REVIEWED_BATCH}:{path.relative_to(repo).as_posix()}"]
         )
         generated = (tmp_path / path.name).read_bytes()
         assert generated == expected
-        if path != CORE:
-            assert generated == path.read_bytes()
-
-    # The current reference also applies the approved B88 archive dispositions.
-    rebuilt = load(tmp_path / CORE.name)
-    current = load(CORE)
-    baseline = load(BASELINE_CORE)
-    fact_map = read_map(RELEASE_FILES["--fact-map-out"])
-    for source in archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, current):
-        iri = URIRef(source)
-        assert set(rebuilt.predicate_objects(iri)) == set(baseline.predicate_objects(iri))
-        assert not list(rebuilt.subject_predicates(iri))
-        rebuilt.remove((iri, None, None))
-    assert (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8") == CORE.read_bytes()

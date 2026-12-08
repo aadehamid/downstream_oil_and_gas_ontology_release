@@ -11,4 +11,4 @@ The APQC Downstream Petroleum 7.2.2 workbook distinguishes 12.2 and 12.5. The lo
 
 The evidence review opened the original Shell, Phillips 66 and Valero publisher content on December 8, 2026. Firecrawl retrieved the original publisher content for TotalEnergies, Chevron and HF Sinclair. Capture IDs are recorded in [the scope review](../../research/module-coverage-review.md#government-relations-and-public-communications). The [source records](sources.csv) identify what the two definitions cite.
 
-The replay builds from the exact preceding working Core. The older released baseline stays pinned. Q90 checks the three children of Legal & External Affairs. Q08a records the four missing planned flow fields for the two additions. The sources establish the process scopes. They leave those fields open.
+The replay builds through B160. The batch test checks the complete Core outputs against the working files and applies only the previously approved archive dispositions. Q90 checks the three children of Legal & External Affairs. Q08a records the four missing planned flow fields for the two additions. The sources establish the process scopes. They leave those fields open.
