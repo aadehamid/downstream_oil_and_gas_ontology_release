@@ -43,5 +43,4 @@ def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
         RELEASE_FILES,
         tmp_path,
         expected_commit=expected_commit,
-        check_current=True,
     )

@@ -525,5 +525,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q99-ngl-fractionation"]
+  },
+  "public-incident-updates": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q100-public-incident-updates"]
   }
 }
