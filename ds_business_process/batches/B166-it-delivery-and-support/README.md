@@ -35,4 +35,4 @@ The Perplexity native app gave “APPROVE as two optional children” on 8 Decem
 | A unit changes equipment, operating conditions or physical control logic. | The assigned engineering and operating authorities apply their management-of-change rules. |
 | The business revises who owns a data definition or a process. | The assigned data governance or business process responsibilities retain the decision. |
 
-The delegated review of `60edfc6d` returned “APPROVE” for both definitions word for word and for their direct placement under Information Technology. DSBP-DEC-0296 records that decision. Q95 checks the three direct children. The batch test verifies the exact definitions and retained authorities.
+The delegated review of `60edfc6d` returned “APPROVE” for both definitions word for word and for their direct placement under Information Technology. DSBP-DEC-0296 records that decision. Q95 checks the direct children. B173 adds the fourth. The batch test verifies the exact definitions and retained authorities.

@@ -45,7 +45,7 @@ def test_public_incident_updates_preserve_the_existing_process_and_reporting():
         require_public_bibliography(graph, citation)
 
 
-def test_chain_reproduces_the_reviewed_and_current_outputs(tmp_path):
+def test_chain_reproduces_the_reviewed_batch_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
         INCIDENT_OUTPUTS,
