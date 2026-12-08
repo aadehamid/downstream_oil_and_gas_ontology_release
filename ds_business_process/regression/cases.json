@@ -292,6 +292,12 @@
       "batches/B62-technical-graph/fixtures/deployed-layers.ttl"
     ]
   },
+  "recorded-replacement-coverage": {
+    "modules": ["core", "system", "technical-graph"],
+    "queries": ["q48c-recorded-replacement-coverage"],
+    "default_graph_shapes": ["system", "technical-graph"],
+    "fixtures": ["batches/B62-technical-graph/fixtures/replacement-coverage.ttl"]
+  },
   "logical-party": {
     "modules": [],
     "queries": [
