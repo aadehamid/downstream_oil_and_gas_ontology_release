@@ -3,7 +3,7 @@
 from hashlib import sha256
 from pathlib import Path
 
-from rdflib import Graph
+from rdflib import Graph, Literal
 from rdflib.namespace import OWL, RDF, SKOS
 
 from ds_business_process.validation import kpi_kpionto as check
@@ -40,6 +40,10 @@ ref:FormulaArgument a owl:Class .
     graph.remove((check.KPI.MeasureComponent, RDF.type, OWL.Class))
     assert "MeasureComponent" in check.verify(table, graph, publisher)[0]
     graph.add((check.KPI.MeasureComponent, RDF.type, OWL.Class))
+    inactive = (check.KPI.MeasureComponent, OWL.deprecated, Literal(True))
+    graph.add(inactive)
+    assert "must be active" in check.verify(table, graph, publisher)[0]
+    graph.remove(inactive)
     graph.add((check.KPIONTO.Indicator, SKOS.relatedMatch, check.KPI.MeasureDefinition))
     assert "metadata" in check.verify(table, graph, publisher)[0]
     graph.remove((check.KPIONTO.Indicator, None, None))

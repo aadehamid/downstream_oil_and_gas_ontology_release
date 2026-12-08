@@ -1,8 +1,8 @@
 #curie_map:
 #  dsbp: https://w3id.org/ds-bp/ontology/
 #  kpionto: http://w3id.org/kpionto/
-#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/kpi-kpionto-proposal
-#mapping_set_description: Two review-stage KPI class comparisons for metadata only.
+#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/kpi-kpionto
+#mapping_set_description: Two metadata-only class associations approved in DSBP-DEC-0332.
 #object_source_version: KPIOnto 2.0.0 at 1c36644a40123447fb6469b9832865b4b4c2f7ba
 #license: https://creativecommons.org/licenses/by/4.0/
 subject_id	predicate_id	object_id	mapping_justification	comment

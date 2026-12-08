@@ -98,14 +98,15 @@ def run(checks, release, index, *, preview, kpionto_source=None):
         kpi_findings = []
         kpi_row, = [item for item in selection["inputs"] if item["module"] == "kpi"]
         kpi_mapping_path = PurePosixPath(kpi_row["path"]).with_name(verifier.MAPPING_FILE)
-        if (copy / kpi_mapping_path).is_file():
-            if kpionto_source is None:
-                kpi_findings.append("V2: supply --kpionto-source to verify the packaged KPI mapping.")
-            else:
-                kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
-                kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
-                publisher = verifier.read_operator_file(kpionto_source)
-                kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
+        if not (copy / kpi_mapping_path).is_file():
+            kpi_findings.append("V2: the packaged KPI module must carry the approved KPIOnto mapping table.")
+        elif kpionto_source is None:
+            kpi_findings.append("V2: supply --kpionto-source to verify the packaged KPI mapping.")
+        else:
+            kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
+            kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
+            publisher = verifier.read_operator_file(kpionto_source)
+            kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)

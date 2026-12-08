@@ -42,6 +42,8 @@ def verify(content: bytes, kpi: Graph, publisher_bytes: bytes) -> list[str]:
     for subject, _, target in sorted(APPROVED):
         local = KPI[subject.removeprefix("dsbp:")]
         external = KPIONTO[target.removeprefix("kpionto:")]
+        if (local, OWL.deprecated, Literal(True)) in kpi:
+            findings.append(f"V2: KPIOnto mapping subject {local} must be active.")
         for term, graph in ((local, kpi), (external, publisher)):
             if (term, RDF.type, OWL.Class) not in graph:
                 findings.append(f"V2: KPIOnto mapping endpoint {term} must resolve to an OWL class.")

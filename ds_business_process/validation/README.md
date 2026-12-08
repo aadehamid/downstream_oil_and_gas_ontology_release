@@ -35,8 +35,11 @@ maps, approved list, shapes and registered competency questions.
 
 ```sh usage=ds_business_process/validation/dsbp_checks.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with pyyaml==6.0.3 python -B \
-    ds_business_process/validation/dsbp_checks.py --release-tree "$bundle" --package-index "$index"
+    ds_business_process/validation/dsbp_checks.py --release-tree "$bundle" --package-index "$index" \
+    --kpionto-source "$kpionto_source"
 ```
+
+For `kpionto_source`, use the local path to the original KPIOnto 2.0.0 Turtle. V2 checks its SHA-256 and verifies both class endpoints. The publisher file stays outside the package. [Pinned publisher file](https://raw.githubusercontent.com/KDMG/kpionto/1c36644a40123447fb6469b9832865b4b4c2f7ba/kpionto.ttl)
 
 The package audit first verifies the files against the committed source
 and checks the Core staging transform. V3 then compares that exact
