@@ -243,3 +243,25 @@ current commands check each part when its evidence is available.
 Keep each failing check's name and diagnostic with its step. The earlier
 `--list` and `--only` options selected rows of one checker. Use each
 current command for its own prerequisites and retain its output separately.
+
+### Trace the 1.2 local settings
+
+The [local settings file ledger](../migration/kpi-store-local-settings-files.csv)
+traces the machine-level program, example and tests at `ddf6b68`. The older
+`--stores` option and `KPI_STORE_LOCAL` variable selected one TOML file.
+Use each current command's inputs and keep the operator files and outputs
+in directories separate from the checkout and bundle.
+
+| 1.2 settings | Current procedure |
+| --- | --- |
+| `[release]` and `[projection]` | Select the verified bundle and index. Supply the checked ROBOT jar, profile and an explicit output path. Record the package, tools and run result. The projection checks the protected inputs and output paths. Use absolute or operator-resolved paths to avoid depending on the old TOML file's directory. [Projection procedure](README.md#build-the-projection-from-the-verified-package-selection) · [Input and output tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) |
+| `[fuseki]` | Use the checked jar to start the disposable dataset under the rehearsal's operator directory. Specify the dedicated loopback dataset explicitly when running a store check or an approved operation. The operator manages the server's Java and persistent storage separately when the target uses them. [Fuseki procedures](README.md#rehearse-the-release-in-fuseki) · [Rehearsal tests](../batches/B72-release-package-inputs/test_rehearse_fuseki.py) |
+| `[neo4j.local]` and `[neo4j.enterprise]` | Create a separate private copy of the [Neo4j login example](neo4j-login.example) for each approved database. Use each command's named login option and the exact database name. The current reader expects four literal entries. The old `password_env` option has no field in the new login file. Use your local secret-handling procedure to prepare the private file and keep it outside the checkout, bundle and projection. Never include credentials in a URI or a run report. [Neo4j rehearsal](README.md#rehearse-the-projection-in-disposable-neo4j-databases) · [Target login and read-only check](README.md#check-the-neo4j-projection-without-writing) · [Login tests](../batches/B72-release-package-inputs/test_check_neo4j_projection.py) |
+| `[databricks]` and `[tools]` | Prepare the workstation and choose Git Bash on Windows. Set paths for the approved tool installation in that shell. If the target workflow uses the Databricks CLI, verify the selected profile. The notebook uses the owner's Spark session and explicit parameters. The earlier runner's import folder, timeout and serverless environment version belonged to that runner. Record the selected workspace runtime with the approved notebook run. [Windows setup](#prepare-a-windows-workstation) · [Sign-in and target checks](#after-approval) · [Notebook](README.md#first-databricks-load) |
+| `[ai]` and `[ai_reviewer]` | Model use is optional and belongs to the intake review. Use an authorized assistant when requesting suggestions, retain the evidence and record human decisions. Record the provider approval and approved execution. When two model actors are used for specialist design, use distinct families. Keep keys with the approved provider's configuration and outside the release and proposal records. [Suggestion evidence](../intake/README.md#check-saved-suggestion-evidence) · [Specialist design review](../intake/README.md#bind-a-specialist-design-review-to-its-proposal) |
+
+When preparing a run, check the package identity and each input supplied to
+the operation. Keep operator inputs outside the release and resolve any
+unrecognized, incomplete or conflicting values before proceeding. The
+local setup report covers the tools it records. Use the read-only store
+checks for evidence of a particular database or target table.
