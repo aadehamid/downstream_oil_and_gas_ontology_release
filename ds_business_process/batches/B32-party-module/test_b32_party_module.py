@@ -729,6 +729,11 @@ def test_party_and_site_identifier_paths(module, core, shapes):
     conforms, messages = shacl(graph, shapes)
     assert not conforms and any("ExternalIdentifier" in message for message in messages)
 
+    graph.add((EX.site_identifier, RDF.type, new("ExternalIdentifier")))
+    graph.set((EX.site_identifier, new("identifierType"), EX.unlisted_identifier_type))
+    conforms, messages = shacl(graph, shapes)
+    assert not conforms and any("identifier-type/industry-code" in message for message in messages)
+
 
 def test_governed_code_lists_use_the_exact_published_members(module, shapes):
     checked = set()
