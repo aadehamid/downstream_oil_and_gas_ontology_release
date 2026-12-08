@@ -4384,6 +4384,20 @@
             "level": 2,
             "name": "Manage Legal and Regulatory Proceedings",
             "description": "Handle the lawsuits and other legal proceedings that arise from the company's operations and to which it is a party, including proceedings by governmental authorities, and describe the material pending proceedings in the company's public reports where securities rules require it, such as Item 103 of the SEC's Regulation S-K in the United States."
+          },
+          {
+            "id": "DSBP-P-000901",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000901",
+            "level": 2,
+            "name": "Manage Government and Industry Relations",
+            "description": "Maintain relationships with government and industry representatives. Coordinate the organization's policy input directly or through industry bodies where applicable."
+          },
+          {
+            "id": "DSBP-P-000902",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000902",
+            "level": 2,
+            "name": "Manage Public Communications",
+            "description": "Prepare and issue approved enterprise statements. Respond to media inquiries about the organization and its activities."
           }
         ]
       },
@@ -4407,6 +4421,20 @@
             "level": 2,
             "name": "Manage Suppliers and Contractors",
             "description": "Qualify suppliers and contractors against the business's requirements and monitor their performance against the requirements that apply while they supply goods or perform services."
+          },
+          {
+            "id": "DSBP-P-000903",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000903",
+            "level": 2,
+            "name": "Issue and Maintain Purchase Orders",
+            "description": "Issue orders for approved goods and services requirements. Record supplier confirmations and authorized changes to order scope, quantities, price or delivery terms. Resolve or refer order exceptions and communicate relevant order status and changes to goods receipt or service confirmation."
+          },
+          {
+            "id": "DSBP-P-000904",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000904",
+            "level": 2,
+            "name": "Receive Goods and Confirm Services",
+            "description": "Record delivered goods and the results of checks required by the order. Verify and record services performed for the applicable period, milestone or scope. Record discrepancies and make receipt or service confirmation records available for invoice validation where used."
           }
         ]
       },

@@ -12177,7 +12177,7 @@ dsbp:triggeredBy a owl:ObjectProperty ;
 <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "ExxonMobil"@en ;
-    dcterms:title "Supplier Payables FAQs"@en ;
+    dcterms:title "Invoice channels and requirements"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
@@ -14533,7 +14533,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
 <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "January 2026"@en ;
     dcterms:publisher "Shell"@en ;
-    dcterms:title "USA Purchase Order General Terms and Conditions"@en ;
+    dcterms:title "General terms & conditions for the purchase of goods and services – US version"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
@@ -14565,13 +14565,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
 <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Historical supplier quick start guide"@en ;
     dcterms:publisher "Suncor"@en ;
-    dcterms:title "Suncor's Enablement of the Ariba Network"@en ;
+    dcterms:title "Goods procurement and invoicing on Ariba Business Network"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Historical supplier quick start guide"@en ;
     dcterms:publisher "Suncor"@en ;
-    dcterms:title "SAP Fieldglass Quick Start Guide"@en ;
+    dcterms:title "Manage service contracts and purchase orders in SAP Fieldglass"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.synchrony.com/phillips66> a dcterms:BibliographicResource ;

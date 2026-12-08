@@ -47,8 +47,8 @@ def test_development_scope_and_procurement_preserve_the_existing_boundaries(work
     positive, separator, excluded = development.partition("\nOut of scope:")
     assert separator and "Coordinate new lubricant formulation trials" in positive
     assert "Coordinate new lubricant formulation trials" not in excluded
-    procurement = str(working.value(PROCESSES["DSBP-P-000686"], SKOS.scopeNote, any=False))
-    assert "Supply & Trading retains the hydrocarbon supply chain" in procurement
+    procurement_notes = working.objects(PROCESSES["DSBP-P-000686"], SKOS.scopeNote)
+    assert any("Supply & Trading retains the hydrocarbon supply chain" in str(note) for note in procurement_notes)
 
 
 @pytest.mark.parametrize(("notation", "needle", "replacement"), [

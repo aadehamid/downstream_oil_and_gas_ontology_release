@@ -54,7 +54,7 @@ def test_external_affairs_preserves_the_predecessor_and_cites_both_scopes():
 
 def test_chain_reproduces_the_reviewed_external_affairs_outputs(tmp_path):
     check_core_outputs(HERE / "build_candidate.py", CORE_OUTPUTS, tmp_path,
-                       expected_commit="32f2b63b0b6827e95c0b529e3911c16a78d03943")
+                       expected_commit="f6cf68d34ff908d5de98876be541c495c478b6a2")
 
 
 def check_core_outputs(builder, outputs, tmp_path, *, expected_commit=None):
