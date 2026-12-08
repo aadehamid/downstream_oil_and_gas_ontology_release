@@ -1,6 +1,6 @@
 # Refinery measure unit links
 
-DSBP-DEC-0334 records four approved measure-definition unit links. The packaged V2 check verifies the four pairs against the pinned publisher files. Each unit link belongs to a measure definition. Its existing text unit and formula remain in the KPI record.
+DSBP-DEC-0334 records four approved measure-definition unit links. The packaged V2 check verifies the full set of approved unit links against the pinned publisher files. B205 adds three more links and their observation rules. [B205 reporting scopes](../B205-ethanol-qudt-units/README.md) Each unit link belongs to a measure definition. Its existing text unit and formula remain in the KPI record.
 
 | Measure | QUDT unit | Required source context |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Use the raw QUDT 3.5.4 sources from commit `91870e1e281e5ce048e019eb5871832f2ee6
 
 The package tests reject a missing unit, a wrong unit and an incorrect reporting basis. Supply the original publisher files as `VOCAB_QUDT-UNITS-ALL.ttl` and `SCHEMA_QUDT.ttl` in the local directory passed to `--qudt-source-dir`.
 
-Before loading prepared EIA observations for DSBP-M-000005 and DSBP-M-000006, check the source context in a file containing a JSON array of observation records.
+Before loading prepared EIA observations, check the source context in a file containing a JSON array of observation records. The fields below cover DSBP-M-000005 and DSBP-M-000006. B205 records the fields for gross distillation input and the two ethanol measures.
 
 ```sh usage=ds_business_process/batches/B203-refinery-qudt-units/check_observations.py
 python3 ds_business_process/batches/B203-refinery-qudt-units/check_observations.py "$observations"
