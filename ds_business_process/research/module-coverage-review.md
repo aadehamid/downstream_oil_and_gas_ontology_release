@@ -554,10 +554,6 @@ In a Perplexity app search on December 8, 2026, I asked it to review the two def
 
 A second test uses a single message released on the company website. An investor filing follows the statutory reporting process even if the site also hosts it. A press statement about the same event belongs to Public Communications when it informs media or the public. The approved content, recipient and purpose determine which process produced each record.
 
-## Predecessor proposal trace
-
-Use the [proposal trace](predecessor-process-proposals.md) to find the current evidence for the earlier process-map suggestions.
-
 ### Enterprise strategy and business opportunities
 
 DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling Functions and moves Develop Strategic Business Plan (DSBP-P-000144) under it. The decision also retires the predecessor's Commercial Development node. Keep that disposition. Review the gap created by the current parent's responsibility for finding and assessing opportunities and its single strategic-plan child. [Decision register](../registers/decision-register.md)
@@ -571,7 +567,7 @@ DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling
 
 I checked the passages on 7 December 2026. The issuer-authored report copies supplied the filing text where direct SEC access returned HTTP 403. Perplexity's industry review supported creating a sibling for specific opportunities. The issuers describe activities. The label, placement and scope of a reference process are modeling decisions.
 
-Perplexity supported the proposed parent and strategic-plan scopes. It asked the opportunity process to cover exit and changes in asset use explicitly, and to state who receives its recommendation. It supported the revised scope and the parent's limited coordination role after those changes. The proposal still needs the project's independent decision review.
+Perplexity supported the proposed parent and strategic-plan scopes. It asked the opportunity process to cover exit and changes in asset use explicitly, and to state who receives its recommendation. It supported the revised scope and the parent's limited coordination role after those changes. The delegated review of `01ecf358` approved the exact name, placement and scope below under DSBP-DEC-0104. The implementation is pending.
 
 #### Candidate process boundaries
 
@@ -582,3 +578,7 @@ Perplexity supported the proposed parent and strategic-plan scopes. It asked the
 Use these cases to check the boundaries. Setting a multi-year objective for lubricant growth belongs in the strategic plan. Screening a proposed partnership against that objective belongs in opportunity evaluation. Allocating annual spending for the approved work belongs in financial planning. A plan for balancing refinery production, stock and regional supply belongs in Regional Optimization. Check the scope against these cases before recording the placement.
 
 An opportunity case can compare a single proposal with keeping the current position or deferring action. For example, compare closure with redevelopment of a refinery that no longer fits the portfolio. Refer the recommendation to the assigned decision authority. The teams assigned to closure or redevelopment carry out the decision.
+
+## Predecessor proposal trace
+
+Use the [proposal trace](predecessor-process-proposals.md) to find the current evidence for the earlier process-map suggestions.
