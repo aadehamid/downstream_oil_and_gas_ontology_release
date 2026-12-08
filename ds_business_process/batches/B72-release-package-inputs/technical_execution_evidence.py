@@ -68,12 +68,31 @@ def add_time(graph, subject, predicate, value):
     graph.add((subject, predicate, Literal(timestamp.astimezone(timezone.utc), datatype=XSD.dateTime)))
 
 
-def add_source_databases(runtime, assets, reference, deployment, graph):
+def source_system(value, selection, deployment, graph):
+    system = reference_iri(value, selection.graph)
+    if (system, RDF.type, DS.System) in selection.graph:
+        return system
+    design = selection.design_graph
+    if (design is None or not str(system).startswith(str(deployment["systems/"]))
+            or (system, RDF.type, DS.System) not in design):
+        raise ValueError("A source database requires an active System in the reference or reviewed deployment design.")
+    reference_iri(value, design)
+    labels = set(design.objects(system, SKOS.prefLabel))
+    kinds = set(design.objects(system, DS.systemKind))
+    if (len(labels) != 1 or any(not isinstance(label, Literal) or label.language != "en"
+                                or not str(label).strip() for label in labels)
+            or len(kinds) != 1 or not kinds <= {DS["system-kind/application"], DS["system-kind/office-tool"]}):
+        raise ValueError("A reviewed deployment System needs one English name and a reference system kind.")
+    graph.add((system, RDF.type, DS.System))
+    graph.add((system, SKOS.prefLabel, next(iter(labels))))
+    graph.add((system, DS.systemKind, next(iter(kinds))))
+    return system
+
+
+def add_source_databases(runtime, assets, selection, deployment, graph):
     databases = index_records(runtime, "source_databases", deployment)
     for node, row in databases.values():
-        system = reference_iri(row["system"], reference)
-        if (system, RDF.type, DS.System) not in reference:
-            raise ValueError("A source database requires an active System in the selected reference.")
+        system = source_system(row["system"], selection, deployment, graph)
         graph.add((node, RDF.type, DS.SourceDatabase))
         graph.add((node, DS.standsFor, system))
         graph.add((node, DCTERMS.identifier, Literal(row["id"])))
@@ -90,11 +109,12 @@ def runtime_asset(row, assets, databases):
     return observed_asset(assets, row["asset"])
 
 
-def add_runtime(runtime, assets, plans, reference, deployment, graph):
+def add_runtime(runtime, assets, plans, selection, deployment, graph):
     if not isinstance(runtime, dict) or set(runtime) - set(FIELDS):
         raise ValueError("The reviewed runtime evidence has an unknown field.")
 
-    databases = add_source_databases(runtime, assets, reference, deployment, graph)
+    reference = selection.graph
+    databases = add_source_databases(runtime, assets, selection, deployment, graph)
     versions = index_records(runtime, "versions", deployment)
     version_assets = {}
     for node, row in versions.values():
