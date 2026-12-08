@@ -242,6 +242,33 @@ words. Run patch staging separately.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 
+## Review suggestions before signing a form
+
+Use an unsigned JSON form, its verified intake pack, and the selected
+package with its staged skill receipt. Keep the prompt, response and
+choices in the operator's restricted directory. Use only an assistant that
+the project has approved to receive the draft. Record `assistant`,
+`approved_by`, `approved_on` and `asked_on` in a local authorization JSON file.
+Use YYYY-MM-DD for both dates.
+
+Run `python -m ds_business_process.intake manual-suggestions prepare` with
+`--form`, `--authorization`, `--source`, `--index`, `--pack` and `--out`.
+Set `--out` to a new private prompt file. Use the same settings,
+deployment and preview options as the form check. This command reads the
+verified skills and saves the prompt without sending it.
+
+Give the prompt to the approved assistant and save its JSON response.
+Review each suggestion. In a separate JSON object, record `true` to
+accept or `false` to decline, keyed by question ID. Include every
+suggestion. An accepted empty list clears a free-text list answer.
+
+Run `manual-suggestions record` with the same inputs. Add `--prompt`,
+`--response` and `--choices`, and set `--out` to a new operator directory.
+The command compares the prompt against the current unsigned form and
+selection. It writes `form.json` and `evidence.json` together and keeps
+the original form. Sign the reviewed form before checking a proposal.
+Use its evidence file with the proposal for the separate approval step.
+
 ## Check saved suggestion evidence
 
 Keep the suggestion record and the filled JSON form in the operator's
