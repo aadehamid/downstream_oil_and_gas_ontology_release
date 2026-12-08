@@ -20,6 +20,7 @@
     "dcat": "http://www.w3.org/ns/dcat#",
     "org": "http://www.w3.org/ns/org#",
     "dprod": "https://www.omg.org/spec/DPROD/",
+    "qudt": "http://qudt.org/schema/qudt/",
     "sh": "http://www.w3.org/ns/shacl#"
   },
   "qualified_relations": [

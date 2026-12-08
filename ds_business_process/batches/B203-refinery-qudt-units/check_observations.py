@@ -8,6 +8,7 @@ from pathlib import Path
 
 NET_PRODUCTION = "https://www.eia.gov/dnav/pet/pet_pnp_refp2_dc_nus_mbblpd_m.htm"
 YIELD_METHOD = "https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp"
+CURRENT_YIELD_START = "2009-01"  # See the Refinery Yield entry in YIELD_METHOD.
 PRODUCT_ADJUSTMENTS = {
     "finished motor gasoline": {
         "natural gas liquids", "fuel ethanol", "oxygenates", "motor gasoline blending components",
@@ -71,7 +72,7 @@ def verify(records):
                 record.get("method_source") != YIELD_METHOD
                 or record.get("unit") != "http://qudt.org/vocab/unit/PERCENT"
                 or record.get("reported_unit") != "percent"
-                or observation_period(record) < "2009-01"
+                or observation_period(record) < CURRENT_YIELD_START
                 or expected is None
                 or not isinstance(adjustments, list)
                 or not all(isinstance(value, str) for value in adjustments)

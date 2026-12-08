@@ -89,4 +89,5 @@ def test_eia_observation_import_preserves_scale_and_product_adjustments():
     assert "reported unit" in verify([{**production, "reported_unit": "barrels per day"}])[0]
     assert "numerator adjustments" in verify([{**refinery_yield, "numerator_adjustments": []}])[0]
     assert "method" in verify([{**refinery_yield, "period": "2008-12"}])[0]
+    assert verify([{**refinery_yield, "period": "2009-01"}]) == []
     assert "without rescaling" in verify([{**refinery_yield, "value": "0.461"}])[0]

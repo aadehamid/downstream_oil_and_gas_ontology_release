@@ -343,6 +343,21 @@ def test_reference_rules_refuse_a_term_without_a_prefix_for_lpg_naming(monkeypat
     )
 
 
+def test_reference_projection_names_the_approved_qudt_predicates(monkeypatch):
+    monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
+    from check_projection_rules import Config, check_rule_3
+
+    project = REPO / "ds_business_process"
+    profile = Config(json.loads((project / "projection/reference-profile.json").read_bytes()))
+    authored = Graph().parse(project / "ontology/kpi/kpi.ttl")
+    qudt = Namespace("http://qudt.org/schema/qudt/")
+    unit_links = Graph()
+    for triple in authored.triples((None, qudt.hasUnit, None)):
+        unit_links.add(triple)
+    assert unit_links
+    assert not check_rule_3(unit_links, Graph(), profile)
+
+
 def test_projection_validation_applies_sparql_targets_to_inferred_facts(monkeypatch):
     monkeypatch.syspath_prepend(str(REPO / "skills/ontology-to-lpg/scripts"))
     from check_projection_rules import Config
