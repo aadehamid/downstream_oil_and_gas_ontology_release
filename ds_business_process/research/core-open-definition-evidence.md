@@ -1,0 +1,18 @@
+# Follow-up evidence for four Core properties
+
+Perplexity identified publisher sources for the four properties left open by the Core definition review. The passages below distinguish published practice from the way this ontology records it. Each proposal preserves the existing property and its type. This record does not apply changes to the ontology.
+
+| Property | Proposed definition | What the source supports |
+| --- | --- | --- |
+| `primaryPurpose` | Records the source author's statement of why the process exists. | Automotive SPICE requires a purpose statement for each reference-model process and lists expected outcomes separately. The reference model uses one statement and preserves source authorship. The source establishes neither an owner assignment nor a mandatory format for other sectors. |
+| `businessDomain` | Links a process or capability to the business domain that owns it, from the business-domain list. | ArchiMate distinguishes assignment of responsibility from the behavior and ability involved. Automotive SPICE gives a separate example of grouping processes by domain. Neither source defines this ontology's ownership field or endorses its particular assignments. Confirm the local ownership decision for those assignments. |
+| `planningLevel` | Links a process to the category of planning horizon it addresses, from the planning-level list. | Perplexity identified APICS CPIM v6.2, Module 1, Exhibit 1-18, and an ASCM article on integrated business planning. The ASCM response did not contain article text. Verify an original publisher copy before applying this definition. The local list supplies the categories and specifies no industry-wide durations. |
+| `holdReason` | Records the stated reason for holding a concept. | The cited NASA board plan gives conditions for deferring a change and records the vote in the minutes. It illustrates an approval hold with a reason. Free text, vocabulary coverage and the separation of reason from hold status are choices in this reference model. |
+
+## Publisher passages verified
+
+- **Automotive SPICE 4.0, §3.1, printed page 15.** “For each process a purpose statement is formulated that contains the unique functional objectives of the process when performed in a particular environment.” The next sentence associates “a list of specific outcomes” with each purpose statement. The same section says, “Processes are collected into process groups according to the domain of activities they address.” The publisher PDF SHA-256 is `d254c8f4c84c6bcc6d644f28472db1475d31b9b42ad0f93f7374c39759543819`. [VDA QMC publisher copy](https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf)
+- **ArchiMate 3.2 reference cards, PDF page 2, Assignment.** “Represents the allocation of responsibility, performance of behavior, storage, or execution.” [The Open Group publisher copy](https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf)
+- **NASA Facilities, Systems, Equipment and Utilities Configuration Control Board Plan, ENG-CCB-0001 revision 1, §4.4.** The board can “defer until further information is gathered” or “defer pending receipt of additional paperwork or documentation completion.” The plan says, “The voting results will be recorded by the Administrator in the meeting minutes.” The publisher PDF SHA-256 is `d3b1b737e0f86f1b3dd7dcbfd3695e4df99d4cd3a88b8b59fc0a12d49ef1fdfa`. [NASA publisher copy](https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294)
+
+The planning comparison remains a research lead. [ASCM Integrated Business Planning](https://www.ascm.org/ascm-insights/making-the-case-for-integrated-business-planning/)
