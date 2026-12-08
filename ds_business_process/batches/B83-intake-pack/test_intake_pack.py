@@ -1903,7 +1903,7 @@ def test_specialist_model_execution_evidence_is_checked_for_both_actors():
         ({"endpoint": "https://example.invalid/\u200b"}, "clean HTTPS endpoint"),
         ({"skills": [{"path": "../private.md", "sha256": "a" * 64}]}, "relative skill paths"),
         ({"skills": [{"path": "/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
-        ({"skills": [{"path": "~/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": "~" + "/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
         ({"skills": [{"path": path, "sha256": "a" * 64} for path in ("Guide.md", "guide.md")]}, "relative skill paths"),
         ({"approved_by": "Example\nOperator"}, "line break"),
         ({"output_sha256": model["execution"]["output_sha256"]}, "distinct outputs"),
