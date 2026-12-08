@@ -56,6 +56,7 @@ def reconcile(paths):
 def test_reconciliation_requires_each_store_on_the_same_verified_selection(reports):
     result = reconcile(reports)
     assert result["passed"]
+    assert result["overlaySelection"] == {"logicalModel": "not-selected", "technicalGraph": "not-selected"}
     assert result["sourceCommit"] == COMMIT and result["preview"] is False
     assert set(result["stores"]) == set(sync.ROLES)
     assert all(row["status"] == "current" and len(row["reportSha256"]) == 64
@@ -264,14 +265,15 @@ def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, tm
         assert status["stores"][key]["status"] == (result if key == role else "current")
 
 
-@pytest.mark.parametrize("role, field", [
-    ("neo4j-copy", "technicalOverlay"), ("databricks", "technical_dataset_sha256"),
+@pytest.mark.parametrize("role, field, kind", [
+    ("neo4j-copy", "technicalOverlay", "technical"), ("databricks", "technical_dataset_sha256", "technical"),
+    ("neo4j-copy", "modelOverlay", "model"), ("fuseki", "model_dataset_sha256", "model"),
 ])
-def test_unselected_technical_graph_does_not_pass(reports, role, field):
+def test_unselected_overlay_does_not_pass(reports, role, field, kind):
     path = reports[role]
     payload = json.loads(path.read_text())
     payload[field] = "unexpected"
     path.write_text(json.dumps(payload))
     result = reconcile(reports)
-    assert result["stores"][role]["status"] == "different-technical-selection"
+    assert result["stores"][role]["status"] == f"different-{kind}-selection"
     assert not result["passed"]

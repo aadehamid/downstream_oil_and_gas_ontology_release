@@ -49,12 +49,13 @@ def neo4j_result(report, expected, model_expected=None, technical_expected=None)
         return "different-content"
     for key, selected, kind in (("modelOverlay", model_expected, "model"),
                                 ("technicalOverlay", technical_expected, "technical")):
-        if selected is not None:
+        if selected is None:
+            if key in report:
+                return f"different-{kind}-selection"
+        else:
             status = overlay_result(report, key, selected, kind)
             if status != "current":
                 return status
-    if technical_expected is None and "technicalOverlay" in report:
-        return "different-technical-selection"
     return "current"
 
 
@@ -137,7 +138,13 @@ def reconcile(bundle, index, run, load_report, reports, *, preview=False, model_
             and observations[source][0]["databaseId"] == observations[copy][0]["databaseId"]):
         status[copy]["status"] = "same-database-as-source"
     passed = all(item["status"] == "current" for item in status.values())
-    result = {"sourceCommit": commit, "preview": preview, "stores": status, "passed": passed}
+    result = {
+        "sourceCommit": commit, "preview": preview, "stores": status, "passed": passed,
+        "overlaySelection": {
+            "logicalModel": "selected" if model_expected is not None else "not-selected",
+            "technicalGraph": "selected" if technical_expected is not None else "not-selected",
+        },
+    }
     if model_expected is not None:
         result["modelOverlay"] = model_expected
     if technical_expected is not None:
