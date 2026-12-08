@@ -488,7 +488,7 @@ if not passed:
     raise RuntimeError("The Delta dataset differs from the reviewed package.")
 ```
 
-The loader verifies the package and skills receipt before contacting Spark. It creates a staging table, checks the reconstructed RDF, and creates the Delta target only if the staging dataset matches. If the target already exists, the entry point compares its RDF without writes. If another operation creates the target during the first load, the final create fails. The loader compares the completed table with the selected package and returns its hash and the source commit. Retain this report with the package index.
+The loader verifies the package and skills receipt before contacting Spark. On retry with an existing table, it verifies the Delta format, absence of partitioning and the seven RDF string columns before comparing the rows. It creates a staging table, checks the reconstructed RDF, and creates the Delta target only if the staging dataset matches. If the target already exists, the entry point compares its RDF without writes. If another operation creates the target during the first load, the final create fails. The loader compares the completed table with the selected package and returns its hash and the source commit. Retain this report with the package index.
 
 If the staging comparison fails, the target stays as it was. If the process stops or the staging drop fails, a staging table can remain. Check the report and confirm the table belongs to this run before removing it. If the final comparison fails, preserve the report and inspect the created table. Use the following steps for content sync, replacement and reset. Store markers, discovery and interrupted-run recovery are tracked separately. [Store and deployment gaps](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
 
@@ -532,6 +532,28 @@ if not passed:
     raise RuntimeError("The Databricks table still contains rows.")
 ```
 
+
+
+### Trace the predecessor Databricks settings
+
+The [settings file ledger](../migration/databricks-settings-files.csv) traces
+the 1.2 environment settings, example and tests at `ddf6b68`. Record the
+approved environment and store target with the operator's private files.
+Use the inputs below for the operation you run.
+
+| 1.2 settings | Current procedure and evidence |
+| --- | --- |
+| `[release]` archive path and SHA-256 | Select the assembled package tree, its reviewed index and the matching source checkout. The index verifies the selected package files and the staged skills receipt supplies the verified RDF tools. Keep the reviewed index with the selection, even when transferring a copy of the tree. [Package checks](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) |
+| `[databricks]` write catalog, schemas and volume | Supply the owner's approved dedicated `catalog.schema.table` and compare that value with the target record before running the notebook. Use the current selection's validated graph names to keep reference and overlay content identifiable. When the deployment uses separate tables, record the approved table for each operation. The old archive volume and two-schema convention describe the predecessor deployment. [Notebook settings](#first-databricks-load) · [Loader tests](../batches/B72-release-package-inputs/test_load_fuseki.py) |
+| `[databricks]` read catalogs, `[names]` translations and `[skip]` patterns | List each allowed `catalog.schema` for discovery. Leave a schema out of the requested scope when it should not be read. Compare the saved inventory against full deployment table names. Record how an environment's names relate to the reference through the reviewed deployment mappings. The collector selects schemas. If a schema contains tables the operator may not read, confirm the authorized visibility for the session before collecting. Leave the schema out and record the coverage gap if the scope is unclear. [Discovery scope](#collect-deployment-metadata-and-lineage) · [Comparison](#compare-intended-and-observed-deployment-metadata) |
+| `[genie]` selected spaces and optional warehouse | Select the approved Genie space IDs for the read-only configuration capture. The current capture reads settings and authored SQL without executing that SQL. Run inventory and lineage collection through the operator's authorized Spark session. [Genie collection](#collect-genie-configuration) |
+
+The predecessor recorded a single settings-file hash. Retain the reviewed
+index, the target record and the input reports for each step. The comparison
+records the exact expected and observed JSON hashes. Keep the target record
+with the load and the read-only comparison. The notebook's qualified table
+check validates syntax. The operator verifies that the name identifies the
+approved target.
 
 ### Collect deployment metadata and lineage
 
