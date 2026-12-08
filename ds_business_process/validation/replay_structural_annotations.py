@@ -1,0 +1,73 @@
+"""Replay approved structural annotation batches without overwriting the source tree."""
+
+import argparse
+import importlib.util
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+BATCHES = PROJECT / "batches"
+INPUTS = {
+    "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
+    "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence"),
+    "system": ("B30-system-module", "B179-office-tool-evidence"),
+}
+EDITED_KEYS = ("approved", "manifest", "map", "module")
+
+
+def replay(module, outputs, paths):
+    """Apply the reviewed edit to the predecessor's four generated files."""
+    patch = BATCHES / INPUTS[module][1] / "reviewed-edits.patch"
+    files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in EDITED_KEYS}
+    with TemporaryDirectory(prefix=f"{module}-replay-") as directory:
+        staging = Path(directory)
+        for relative, data in files.items():
+            target = staging / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        subprocess.run(["git", "apply", "--whitespace=error-all", str(patch)], cwd=staging, check=True)
+        staged = {path.relative_to(staging) for path in staging.rglob("*") if path.is_file()}
+        if staged != files.keys():
+            raise ValueError("The structural patch changed the expected file list.")
+        return {relative: (staging / relative).read_bytes() for relative in files}
+
+
+def predecessor_outputs(module):
+    entry = BATCHES / INPUTS[module][0] / "build_candidate.py"
+    spec = importlib.util.spec_from_file_location(f"{module}_predecessor", entry)
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    if module == "kpi":
+        from rdflib import Graph
+
+        core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+        inputs, graph = builder.b35.build_with_graph(core)
+        return builder.build(inputs, core, graph), builder.b35.OUT
+    return builder.build(), builder.OUT
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("module", choices=INPUTS)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true", help="Compare the replay against the working files.")
+    mode.add_argument("--out-dir", type=Path, help="Write the replay beneath a new output directory.")
+    args = parser.parse_args()
+    files = replay(args.module, *predecessor_outputs(args.module))
+    if args.check:
+        for relative, data in files.items():
+            if (PROJECT / relative).read_bytes() != data:
+                parser.exit(1, f"The structural replay differs from {relative}.\n")
+        print(f"{args.module}: {len(files)} reviewed files reproduced byte for byte.")
+        return
+    args.out_dir.mkdir(parents=True)
+    for relative, data in files.items():
+        path = args.out_dir / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+
+if __name__ == "__main__":
+    main()

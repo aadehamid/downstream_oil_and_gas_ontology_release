@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -12,6 +13,8 @@ from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
+sys.path.insert(0, str(PROJECT / "validation"))
+from replay_structural_annotations import replay  # noqa: E402
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 DECISION = "DSBP-DEC-0309"
 
@@ -25,6 +28,7 @@ def test_the_review_updates_only_three_kpi_properties_and_their_evidence():
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
     input_files, module = b51.b35.build_with_graph(core)
     outputs = b51.build(input_files, core, module)
+    assert all((PROJECT / path).read_bytes() == data for path, data in replay("kpi", outputs, b51.b35.OUT).items())
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/kpi/kpi.ttl"
     actual = Graph().parse(ontology)

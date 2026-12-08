@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, URIRef
@@ -12,6 +13,8 @@ from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
+sys.path.insert(0, str(PROJECT / "validation"))
+from replay_structural_annotations import replay  # noqa: E402
 OFFICE_TOOL = URIRef("https://w3id.org/ds-bp/ontology/system-kind/office-tool")
 SOURCE = URIRef("https://www.legislation.gov.uk/eur/2008/213/annex/I")
 DECISION = "DSBP-DEC-0310"
@@ -24,6 +27,7 @@ def test_office_tool_evidence_preserves_the_system_model():
     b30 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(b30)
     outputs = b30.build()
+    assert all((PROJECT / path).read_bytes() == data for path, data in replay("system", outputs, b30.OUT).items())
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/system/system.ttl"
     actual = Graph().parse(ontology)

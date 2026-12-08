@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -12,6 +13,8 @@ from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
+sys.path.insert(0, str(PROJECT / "validation"))
+from replay_structural_annotations import replay  # noqa: E402
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SOURCE = URIRef("https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf")
 DECISION = "DSBP-DEC-0308"
@@ -25,6 +28,7 @@ spec.loader.exec_module(b58)
 
 def test_only_reviewed_structure_annotations_change():
     outputs = b58.build()
+    assert all((PROJECT / path).read_bytes() == data for path, data in replay("value-stream", outputs, b58.OUT).items())
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/value-stream/value-stream.ttl"
     actual = Graph().parse(ontology)
