@@ -6,7 +6,7 @@ The [source log](source-log.csv) lists the records with a source citation in the
 
 Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a source. The relation column separates source statements from comparisons. A source statement carries the register's status and any flag. An APQC element comparison can lack a source key because the survey register inventories those elements.
 
-828 rows. The working release cites 733 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+830 rows. The working release cites 733 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -44,7 +44,7 @@ Use [Core source trace](core-source-trace.csv) to find the Core process IDs that
 | `batches/B179-office-tool-evidence/sources.csv` | 1 |
 | `batches/B180-party-identity-details/sources.csv` | 4 |
 | `batches/B182-safety-reporting-boundaries/sources.csv` | 1 |
-| `batches/B183-finance-energy-statistics/sources.csv` | 2 |
+| `batches/B183-finance-energy-statistics/sources.csv` | 4 |
 | `batches/B184-core-relationship-bibliography/sources.csv` | 3 |
 | `batches/B185-party-transfer-roles/sources.csv` | 1 |
 | `batches/B186-organization-evidence/sources.csv` | 4 |
