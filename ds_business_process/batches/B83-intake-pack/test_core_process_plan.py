@@ -118,6 +118,22 @@ def test_reject_missing_parent(graph):
         })
 
 
+
+def test_core_proposal_accepts_level_six_and_refuses_level_seven(graph):
+    parent = DS["process/DSBP-P-000217"]
+    request = {
+        "P1": ["Review controls"], "P2": [str(parent)],
+        "P3": ["Review the documented controls."],
+    }
+    graph.set((parent, DS.taxonomyLevel, Literal(5)))
+    _, processes, _ = core_process_plan.proposed_entries(graph, request)
+    assert processes[0]["level"] == 6
+
+    graph.set((parent, DS.taxonomyLevel, Literal(6)))
+    with pytest.raises(ValueError, match="current Core parent with room for one more level"):
+        core_process_plan.proposed_entries(graph, request)
+
+
 def test_a_child_of_a_new_process_needs_a_separate_core_plan(graph):
     with pytest.raises(ValueError, match="Choose a current Core parent"):
         core_process_plan.proposed_entries(graph, {

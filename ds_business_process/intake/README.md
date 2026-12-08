@@ -286,6 +286,9 @@ The [intake test ledger](../migration/kpi-intake-test-files.csv) links each pred
 | --- | --- |
 | Route a checked request and verify approval for the exact plan | `test_term_change_plan.py` covers change severity, sign-off roles and the exact plan digest. `test_linked_kpi.py` covers linked prerequisites and the refusal to emit a patch after a failed rebuild. |
 | Represent supported changes and recover them from rebuilt RDF | `test_kgcl.py` checks supported statements against the official grammar. `test_compare_terms.py` covers round trips and refuses RDF differences outside the supported changes. `test_source_patch.py` checks source scope and the data recorded for review. |
+| Add a Core process or area and verify its scope | `test_core_process_plan.py` checks placement through level six and binds the approved prerequisite. `test_compare_core_process_map.py` checks that rebuilding preserves existing terms. `test_package_impact.py` checks affected versions and their dependencies. |
+| Activate a domain or stage local responsibilities | `test_domain_activation.py` checks that the settings edit preserves unrelated content. `test_process_responsibility.py` checks roles and assignments against live processes and registered evidence. `test_linked_kpi.py` verifies the exact activated domain and approved Core prerequisites before planning a measure. |
+| Add a deployment system or replica | `test_reference_item.py` checks names, evidence, the declared source system and exact source table. The comparison recovers the addition and refuses unrelated edits. |
 
 The previous one-command apply, grouped conflict scan and automatic commit stay with the frozen tool. The current patch procedure stops before changing the checked source. Apply the patch only through the approved change process. The check for an approved package and the authority to load it into stores are separate steps.
 
