@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import runpy
+import subprocess
 
 from rdflib import Literal
 from rdflib.namespace import DCTERMS, SKOS
@@ -31,4 +32,13 @@ def test_approved_hr_definition_preserves_other_assertions():
 
 
 def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+    expected_commit = "cd7504c466dac29ae7fcd9ee117799c23a91cde8"
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py",
+        RELEASE_FILES,
+        tmp_path,
+        expected_commit=expected_commit,
+    )
+    repo = HERE.parents[2]
+    release_paths = [path.relative_to(repo) for path in RELEASE_FILES.values()]
+    subprocess.run(["git", "-C", str(repo), "diff", "--quiet", expected_commit, "--", *release_paths], check=True)
