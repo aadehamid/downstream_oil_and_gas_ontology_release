@@ -10,10 +10,11 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 if __package__:
-    from . import core_iof, kpi_kpionto, party_fibo
+    from . import core_iof, kpi_kpionto, kpi_qudt, party_fibo
 else:
     import core_iof
     import kpi_kpionto
+    import kpi_qudt
     import party_fibo
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -95,7 +96,7 @@ def fibo_mapping_findings(bundle, selection, verifier, publisher_file):
     return findings
 
 
-def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source=None):
+def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source=None, qudt_source_dir=None):
     audit, replay = import_package_tools()
     repo = PROJECT.parent
     commit = clean_selection(audit, repo)
@@ -123,17 +124,26 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
         mapping = verifier.read_package_file(copy, mapping_path)
         kpi_findings = []
         kpi_row, = [item for item in selection["inputs"] if item["module"] == "kpi"]
+        kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
         kpi_mapping_path = PurePosixPath(kpi_row["path"]).with_name(verifier.MAPPING_FILE)
         if not (copy / kpi_mapping_path).is_file():
             kpi_findings.append("V2: the packaged KPI module must carry the approved KPIOnto mapping table.")
         elif kpionto_source is None:
             kpi_findings.append("V2: supply --kpionto-source to verify the packaged KPI mapping.")
         else:
-            kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
             kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
             publisher = verifier.read_operator_file(kpionto_source)
             kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
         fibo_findings = fibo_mapping_findings(copy, selection, verifier, fibo_caa_source)
+        if qudt_source_dir is None:
+            qudt_findings = ["V2: supply --qudt-source-dir to verify the packaged KPI unit links."]
+        else:
+            publisher = verifier.operator_directory(qudt_source_dir)
+            qudt_findings = kpi_qudt.verify(
+                kpi_graph,
+                verifier.read_operator_file(publisher / "VOCAB_QUDT-UNITS-ALL.ttl"),
+                verifier.read_operator_file(publisher / "SCHEMA_QUDT.ttl"),
+            )
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)
@@ -164,7 +174,7 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
                 + checks.sources_moved(baseline, sources, candidate)
                 + checks.facts_dispositioned(baseline, facts, candidate, rows)
                 + checks.integration_terms_moved(integration_baseline, integration_terms, integration)
-                + core_iof.verify(mapping, candidate) + kpi_findings + fibo_findings,
+                + core_iof.verify(mapping, candidate) + kpi_findings + fibo_findings + qudt_findings,
             "V3": lambda: checks.only_approved_changed(
                 baseline, authoring, rows, approved, frozenset({SKOS.notation})),
             "V4": lambda: checks.structure(candidate, shapes),

@@ -6297,3 +6297,8 @@ dsbp:Measures a skos:ConceptScheme ;
     dcterms:issued "2014-01-16"^^xsd:date ;
     dcterms:hasVersion "W3C Recommendation, non-normative section 5.2"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000002> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000005> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000006> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .

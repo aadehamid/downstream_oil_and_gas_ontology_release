@@ -1,0 +1,27 @@
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 16a2900b..ea1cd751 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6297,3 +6297,8 @@ dsbp:Measures a skos:ConceptScheme ;
+     dcterms:issued "2014-01-16"^^xsd:date ;
+     dcterms:hasVersion "W3C Recommendation, non-normative section 5.2"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000002> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000005> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000006> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index 86c9210f..4de7c5b3 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -39,7 +39,8 @@
+     "DSBP-DEC-0188",
+     "DSBP-DEC-0309",
+     "DSBP-DEC-0313",
+-    "DSBP-DEC-0325"
++    "DSBP-DEC-0325",
++    "DSBP-DEC-0334"
+   ],
+   "questions": {
+     "13": [

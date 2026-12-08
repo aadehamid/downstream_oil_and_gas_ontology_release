@@ -2,9 +2,13 @@
 
 from hashlib import sha256
 from pathlib import Path
+import runpy
 
 from rdflib import Graph, Literal
+from rdflib.compare import graph_diff, to_isomorphic
 from rdflib.namespace import OWL, RDF, RDFS
+
+from ds_business_process.validation.replay_structural_annotations import predecessor_outputs, replay
 
 from ds_business_process.validation import kpi_qudt as check
 
@@ -15,8 +19,7 @@ def test_approved_unit_overlay_preserves_reporting_units_and_fails_on_wrong_mapp
     graph = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
     units = Graph()
     schema = Graph()
-    for measure, (unit, _) in check.APPROVED.items():
-        graph.add((measure, check.QUDT.hasUnit, unit))
+    for unit, _ in check.APPROVED.values():
         units.add((unit, RDF.type, check.QUDT.Unit))
     schema.add((check.QUDT.hasUnit, RDF.type, OWL.ObjectProperty))
     schema.add((check.QUDT.hasUnit, RDFS.range, check.QUDT.Unit))
@@ -36,3 +39,50 @@ def test_approved_unit_overlay_preserves_reporting_units_and_fails_on_wrong_mapp
     graph.set((measure, check.QUDT.hasUnit, approved))
     graph.set((measure, check.DSBP.unitOfMeasure, Literal("barrels per stream day")))
     assert "must retain" in check.verify(graph, units_bytes, schema_bytes)[0]
+
+
+def test_kpi_replay_preserves_the_existing_kpi_graph_except_for_approved_units():
+    generated = predecessor_outputs("kpi")
+    previous = replay("kpi", *generated, through="B193-lane-kpi-evidence")
+    current = replay("kpi", *generated, through=Path(__file__).parent.name)
+    path = Path("ontology/kpi/kpi.ttl")
+    before = Graph().parse(data=previous[path], format="turtle")
+    after = Graph().parse(data=current[path], format="turtle")
+    _, removed, added = graph_diff(to_isomorphic(before), to_isomorphic(after))
+    assert len(removed) == 0
+    assert set(added) == {(measure, check.QUDT.hasUnit, unit) for measure, (unit, _) in check.APPROVED.items()}
+    assert all((PROJECT / name).read_bytes() == data for name, data in current.items())
+
+
+def test_eia_observation_import_preserves_scale_and_product_adjustments():
+    rules = runpy.run_path(str(Path(__file__).with_name("check_observations.py")))
+    verify = rules["verify"]
+    production = {
+        "measure": "DSBP-M-000005",
+        "source": rules["NET_PRODUCTION"],
+        "period": "2026-06",
+        "reported_unit": "thousand barrels per day",
+        "reported_value": "11451",
+        "multiplier": 1000,
+        "value": "11451000",
+        "unit": str(check.UNIT["BBL_US-PER-DAY"]),
+    }
+    refinery_yield = {
+        "measure": "DSBP-M-000006",
+        "method_source": rules["YIELD_METHOD"],
+        "period": "2026-06",
+        "product": "Finished Motor Gasoline",
+        "reported_unit": "percent",
+        "reported_value": "46.1",
+        "value": "46.1",
+        "numerator_adjustments": [
+            "natural gas liquids", "fuel ethanol", "oxygenates", "motor gasoline blending components"
+        ],
+        "unit": str(check.UNIT.PERCENT),
+    }
+    assert verify([production, refinery_yield]) == []
+    assert "times 1,000" in verify([{**production, "value": "11451"}])[0]
+    assert "reported unit" in verify([{**production, "reported_unit": "barrels per day"}])[0]
+    assert "numerator adjustments" in verify([{**refinery_yield, "numerator_adjustments": []}])[0]
+    assert "method" in verify([{**refinery_yield, "period": "2008-12"}])[0]
+    assert "without rescaling" in verify([{**refinery_yield, "value": "0.461"}])[0]

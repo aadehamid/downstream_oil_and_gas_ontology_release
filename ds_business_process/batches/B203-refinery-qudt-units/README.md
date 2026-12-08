@@ -1,6 +1,6 @@
-# Refinery unit application rehearsal
+# Refinery measure unit links
 
-The stand-in approved four measure-definition unit links under DSBP-DEC-0104. This local rehearsal verifies the approved pairs against the pinned publisher files. The working KPI graph still needs the four links and the packaged V2 check. Each unit link belongs to a measure definition. Its existing text unit and formula remain in the KPI record.
+DSBP-DEC-0334 records four approved measure-definition unit links. The packaged V2 check verifies the four pairs against the pinned publisher files. Each unit link belongs to a measure definition. Its existing text unit and formula remain in the KPI record.
 
 | Measure | QUDT unit | Required source context |
 | --- | --- | --- |
@@ -11,4 +11,14 @@ The stand-in approved four measure-definition unit links under DSBP-DEC-0104. Th
 
 Use the raw QUDT 3.5.4 sources from commit `91870e1e281e5ce048e019eb5871832f2ee69f1d`. The validator verifies SHA-256 before it reads the publisher's unit and property declarations. [QUDT units](https://raw.githubusercontent.com/qudt/qudt-public-repo/91870e1e281e5ce048e019eb5871832f2ee69f1d/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl) · [QUDT schema](https://raw.githubusercontent.com/qudt/qudt-public-repo/91870e1e281e5ce048e019eb5871832f2ee69f1d/src/main/rdf/schema/SCHEMA_QUDT.ttl)
 
-The placement tests exercise a missing unit, a wrong unit and an incorrect reporting basis. Before application, wire the guard into the assembled package check and verify how the observation import preserves unit scale and product-specific formula scope. The held throughput and processing-gain measures, and the separate three-row pilot, are outside this batch's approval. [EIA utilization and capacity](https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp) · [EIA net production](https://www.eia.gov/dnav/pet/pet_pnp_refp2_dc_nus_mbblpd_m.htm) · [EIA refinery yield](https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp)
+The package tests reject a missing unit, a wrong unit and an incorrect reporting basis. Supply the original publisher files as `VOCAB_QUDT-UNITS-ALL.ttl` and `SCHEMA_QUDT.ttl` in the local directory passed to `--qudt-source-dir`.
+
+Before loading prepared EIA observations for DSBP-M-000005 and DSBP-M-000006, check the source context in a file containing a JSON array of observation records.
+
+```sh usage=ds_business_process/batches/B203-refinery-qudt-units/check_observations.py
+python3 ds_business_process/batches/B203-refinery-qudt-units/check_observations.py "$observations"
+```
+
+For net production, include `measure`, `source`, `period` (YYYY-MM), `reported_unit`, `reported_value`, `multiplier`, `unit` and `value`. For yield from January 2009, include `measure`, `method_source`, `period`, `product` as named in the EIA table, `reported_unit`, `reported_value`, `value`, `unit` and `numerator_adjustments`. Keep the published numeric percentage when the unit is `PERCENT`. Use the original EIA links below. The check requires the current formula context and rejects incompatible use of the earlier methodology. Apply the result to the prepared file before any store operation.
+
+[Local package checks](../../validation/README.md#check-the-packaged-core-release) · [EIA utilization and capacity](https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp) · [EIA net production](https://www.eia.gov/dnav/pet/pet_pnp_refp2_dc_nus_mbblpd_m.htm) · [EIA refinery yield](https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_pct_tbldef2.asp)

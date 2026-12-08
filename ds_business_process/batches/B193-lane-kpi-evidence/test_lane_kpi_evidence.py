@@ -23,6 +23,13 @@ HISTORICAL_LANE_DIGESTS = {
     "ontology/lane/lane.ttl": "42c58be54fe86d0ec93015e98be233925aeff6aa76132d4119663ac26ed506e2",
 }
 
+HISTORICAL_KPI_DIGESTS = {
+    "migration/kpi-approved.txt": "b35604a7a224bbf1acee3b8d3165fb869eded206233f64cbf6af36d207e05475",
+    "ontology/kpi/manifest.json": "0f19fec0eada11d68ba83af15cb502ed4127ea9e7b984bcd69b2d1a2fb6f1c87",
+    "migration/kpi-term-map.csv": "3f92921b7b09ed380bfa581c37c4f5937957a1011f2e4587698a2d54da3b1d22",
+    "ontology/kpi/kpi.ttl": "14901e642df034f645e4519b27a165a30e9f9c8eb1bc1aec30bfb7f275858a82",
+}
+
 
 @pytest.mark.parametrize(("module", "term", "count"), (
     ("lane", DSBP.officeLane, 7),
@@ -39,7 +46,7 @@ def test_reviewed_annotations_replay_without_changing_relationships(module, term
         if module == "lane":
             assert sha256(content).hexdigest() == HISTORICAL_LANE_DIGESTS[relative.as_posix()], relative
         else:
-            assert (PROJECT / relative).read_bytes() == content, relative
+            assert sha256(content).hexdigest() == HISTORICAL_KPI_DIGESTS[relative.as_posix()], relative
     graph = Graph().parse(data=files[path], format="turtle")
     assert len(set(graph.subject_objects(term))) == count
     assert set(graph.subject_objects(term)) == set(original.subject_objects(term))
