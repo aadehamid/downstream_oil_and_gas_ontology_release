@@ -53,13 +53,13 @@ tariff on the same date.
 | Source and section | Observed practice and scope |
 | --- | --- |
 | [Valero Energy Partners LP, Form of Master Terminal Services Agreement](https://www.sec.gov/Archives/edgar/data/1583103/000158310313000013/exh107-formofmastertermina.htm), 2013 SEC exhibit 10.7, sections 9.01(c) and 12.01–12.02 | The customer nominates vessels that the terminal vets and approves. Vessels load within “accepted and confirmed loading windows.” Article XII provides separate custody transfer measurements and volume determinations. The historical agreement form concerns the covered petroleum terminals and services. |
-| [Lake State Railway Company, Freight Tariff LSRC 2000-C](https://www.lsrc.com/wp-content/uploads/LSRC2000C.pdf), effective January 1, 2022, sections 1.2.1, 1.2.2, 1.2.5 and 1.3.1 | The carrier receives shipping instructions and sets each location's service schedule. Its late-instruction rule explicitly covers a loaded railcar that reaches a serving yard before instructions are complete. The tariff also describes a separate advance car order. These are the carrier's general freight procedures. |
+| [Lake State Railway Company, Freight Tariff LSRC 2000-C](https://www.lsrc.com/wp-content/uploads/LSRC2000C.pdf), effective January 1, 2022, sections 1.2.1, 1.2.2, 1.2.5 and 1.3.1 | The carrier receives shipping instructions and sets each location's service schedule. The carrier may assess a late fee if a loaded railcar reaches its serving yard before instructions are complete. The tariff also describes a separate advance car order. These are the carrier's general freight procedures. |
 | [Pinsly Railroad Company, Freight Tariff PINSLY 8100](https://pinsly.com/wp-content/uploads/PINSLY-8100-PUBLIC-FREIGHT-TARIFF-ISS-10-20-2026-EFF-11-10-2026.pdf), effective November 10, 2026, subsections 1090-C and 1090-D | The carrier agrees to transport shipments with reasonable dispatch. It disclaims a guaranteed time frame. Its claim procedure lists the loading date, shipping date and bill of lading as separate evidence. The tariff concerns the named rail services across commodities. |
 
 Keep the shipper's request or instruction, the terminal or carrier schedule,
 and evidence of actual loading distinct. Apply vessel vetting and loading
-windows where terminal terms provide for them. Record capacity allocation
-where the applicable service requires it. A provisional car order, a
-shipping instruction and a loading event can have different dates. The rail
-example supports allowing a loading event to precede complete shipping
-instructions.
+windows where the terminal terms provide for them. One general freight tariff
+allows car orders up to six weeks in advance and describes incomplete
+shipping instructions for a loaded car as an exception that can incur a fee.
+The examples support retaining separate dates for the order, instructions
+and loading event.
