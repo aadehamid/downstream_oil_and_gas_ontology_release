@@ -299,6 +299,48 @@ applicable terms. A Finance invoice check uses the applicable records and
 tolerances. The goods-receipt, completed-service and Finance processes still
 need more independent operator evidence or applicable standards.
 
+#### Candidate receipt and service confirmation process
+
+**Receive Goods and Confirm Services.** Record delivered goods and the results
+of checks required by the order. Verify and record services performed for the
+applicable period, milestone or scope. Record discrepancies and make receipt
+or service confirmation records available for invoice validation where used.
+
+A supplier's order confirmation reports intended delivery or completion. It
+does not establish what arrived or what work was performed. Apply the delivery,
+inspection and acceptance rules of the relevant order or contract. Keep
+contract amendments with the assigned authority. Accounts payable applies
+its own rules for validating and paying invoices. An order can have several
+deliveries, service confirmations or discrepancies. Receipt, acceptance and
+invoice processing can occur at different times.
+
+| Original publication | What the source establishes |
+| --- | --- |
+| ExxonMobil, supplier Payables FAQs, “What documentation serves as proof of delivery?” and “What is ERS?” | In the evaluated receipt settlement channel, “An invoice is created automatically in SAP as soon as the Goods Receipt / Service Acceptance is booked.” Separately, the instructions for emailed invoices accept evidence such as service receipt confirmation by an ExxonMobil representative. The ERS example shows that receipt evidence can trigger self-billing. Its scope does not establish conventional invoice matching or a downstream-only workflow. [Payables FAQ](https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables) |
+| TotalEnergies Marketing UK Limited, General Conditions of Purchase for Goods, Works and/or Services, clauses 1.17, 6.1, 11.2 and 15.3 | Goods acceptance follows written confirmation of conformity and applicable documents. Works includes services. Acceptance or refusal of works “shall be recorded in a memorandum dated and signed by the Parties”. Clause 15.3 links payment to acceptance of supply. These are conditions of that marketing company's contracts. They give no internal matching rule. [Purchase conditions](https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default) |
+| Suncor, historical Ariba Network guide, Direct PO document types and receipt-status FAQ. Historical SAP Fieldglass guide, Service approver and Submit timesheets and fees | The first guide defines a goods receipt as evidence of materials arriving at Suncor's warehouse. Its FAQ says “the PO will need to be in received status before Accounts Payable can post the invoice”. The second names a Suncor approver for timesheets and expenses. The two guides corroborate different records for goods and services. They do not establish the current configuration or a sequence from service acceptance to matching. [Ariba Network guide](https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en) · [Fieldglass guide](https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331) |
+
+Perplexity supported testing one receipt and service confirmation process at
+Level 2. It found different links from receipt or service evidence to invoicing
+or payment. The proposed grouping preserves those differences and leaves the
+Finance process under review. The evidence does not support imposing invoice
+matching or a single form of acceptance on every purchase.
+
+On 8 December 2026, the review checked the original ExxonMobil page and
+TotalEnergies PDF. It read the two original Suncor guides through Firecrawl
+after direct requests returned HTTP 403. The Suncor capture IDs are
+`01a254e4-1607-758a-bcc7-19c62da42463` and
+`01a254e4-1602-744b-85a1-209ca0c63496`. Both publisher documents describe
+their own content as historical.
+
+APQC Downstream Petroleum 7.2.2, Combined worksheet rows 581–588, distinguishes
+ordering materials and services (4.2.4) from inbound material flow (4.4.3,
+rows 663–672) and accounts payable (9.6.1, rows 1473–1484). Its ordering
+category also includes requisitions and vendor quotations. The local order
+candidate begins at an approved requirement and keeps existing sourcing
+separate. The local receipt candidate records delivery and service evidence,
+with inbound movement planning and accounts payable outside its scope.
+
 ### Regional optimization
 
 Regional Optimization (DSBP-P-000010) groups crude and feedstock allocation, finished-product allocation, supply-planning master data and finished-goods inventory planning. The evidence distinguishes decisions about the plan from the facts and parameters used to make those decisions. Treat the regional balance as a condition the integrated plan must meet. The evidence reviewed here gives no additional process with its own decision and output.
