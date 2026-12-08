@@ -66,6 +66,6 @@ def test_chain_reproduces_current_release_outputs(tmp_path):
         HERE / "build_candidate.py",
         RELEASE_FILES,
         tmp_path,
-        expected_commit="7f97b085afb6a9a2b3c7cf497d830b085fbfe353",
+        expected_commit="d3d0ec14f113f9b2d11b9e7e6beb0a03fa3f4465",
         check_current=True,
     )
