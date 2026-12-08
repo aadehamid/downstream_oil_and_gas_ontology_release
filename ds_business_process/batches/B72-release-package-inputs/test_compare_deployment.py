@@ -88,6 +88,48 @@ def test_comparison_distinguishes_scope_observed_types_lineage_and_definition_fa
     assert all(row.get("table") != "example.sales.noise" for row in rows)
 
 
+def test_table_rename_uses_the_complete_source_set_and_preserves_ambiguity():
+    expected, observed = documents()
+    orders, items = "example.sales.orders", "example.sales.items"
+    old = "example.views.daily_report"
+    first, second, partial, wrong_type = (
+        "example.views.by_day", "example.views.report_copy",
+        "example.views.dailyreport", "example.views.revenue",
+    )
+    expected["tables"].append(declaration(old, kind="VIEW"))
+    expected["table_edges"].extend([edge(orders, old), edge(items, old)])
+    observed["tables"].update({name: table(name, "VIEW") for name in (first, second, partial)})
+    observed["tables"][wrong_type] = table(wrong_type, "METRIC_VIEW")
+    observed["table_edges"].extend(edge(source, target)
+                                  for target in (first, second, wrong_type) for source in (orders, items))
+    observed["table_edges"].append(edge(orders, partial))
+    rows = compare.comparison(expected, observed)["rows"]
+    assert {"kind": "table", "table": old, "status": "not_observed"} in rows
+    assert [row for row in rows if row["kind"] == "table_rename_candidate"] == [{
+        "kind": "table_rename_candidate", "table": old, "candidates": [first, second],
+        "status": "review_required", "evidence": "matching_declared_table_lineage",
+    }]
+
+
+@pytest.mark.parametrize("managed", [True, False])
+def test_table_rename_by_punctuation_stays_inside_managed_schemas(managed):
+    expected, observed = documents()
+    old = "example.views.revenue_daily"
+    renamed = "example.views.RevenueDaily"
+    expected["tables"].append(declaration(old))
+    if not managed:
+        expected["managed_schemas"].remove("example.views")
+    observed["tables"][renamed.lower()] = table(renamed)
+    cross_schema = "example.sales.revenuedaily"
+    observed["tables"][cross_schema] = table(cross_schema)
+    rows = compare.comparison(expected, observed)["rows"]
+    candidate_rows = [row for row in rows if row["kind"] == "table_rename_candidate"]
+    assert candidate_rows == ([{
+        "kind": "table_rename_candidate", "table": old, "candidates": [renamed],
+        "status": "review_required", "evidence": "names_differ_only_in_punctuation",
+    }] if managed else [])
+
+
 def test_comparison_refuses_forged_lineage_or_inventory_identity():
     expected, observed = documents()
     observed["table_edges"].append(edge("example.unscoped.outside", "example.views.summary"))

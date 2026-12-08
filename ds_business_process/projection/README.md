@@ -464,6 +464,15 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 
 The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
+For a missing table in a managed schema, the report lists unmodeled
+tables in that schema that have all its declared upstream sources in
+observed table lineage. If there is no lineage match, it lists names
+that match after removing punctuation and ignoring case. When the
+declaration gives a table type, candidates must have that type. The
+report keeps the missing table and any competing candidates. Confirm
+the candidate's meaning with the deployment owner before changing a
+declared name.
+
 The comparison can suggest a column name for review when a currently unmodeled column shares the full historical source set of an unobserved declared column. Review the source columns and the candidate's meaning before treating two names as the same column.
 
 To check lineage freshness, add `maximum_lineage_age_seconds` to the expected JSON and pass `--as-of` followed by the timestamp of the comparison with its time zone, for example `2026-01-01T12:00:00Z`. The report measures the time since the latest observed incoming lineage event for each expected target. It records missing or inconsistent timestamps separately. Use the result as lineage evidence. Check the source's freshness guarantee separately. [Databricks lineage timestamps](https://docs.databricks.com/aws/en/admin/system-tables/lineage)

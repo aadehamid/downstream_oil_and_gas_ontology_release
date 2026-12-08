@@ -66,6 +66,46 @@ def table_checks(name, model, expected_columns, observed, columns):
                          else "type_difference"}
 
 
+def object_name_key(name):
+    return "".join(character for character in name.rsplit(".", 1)[-1].casefold() if character.isalnum())
+
+
+def table_rename_candidates(tables, inventory, managed, expected_edges, observed_edges):
+    """Offer candidates that still need a review of the table's business meaning."""
+    declared_sources = {}
+    observed_sources = {}
+    for source, target in expected_edges:
+        declared_sources.setdefault(target, set()).add(source)
+    for source, target in observed_edges:
+        observed_sources.setdefault(target, set()).add(source)
+
+    unmodeled = {}
+    for name, actual in inventory.items():
+        schema = name.rsplit(".", 1)[0]
+        if name not in tables and schema in managed:
+            unmodeled.setdefault(schema, {})[name] = actual
+
+    for name in sorted(tables.keys() - inventory.keys()):
+        declaration = tables[name]
+        schema = name.rsplit(".", 1)[0]
+        kind = declaration.get("type")
+        possible = [candidate for candidate, actual in unmodeled.get(schema, {}).items()
+                    if not kind or actual["table_type"].casefold() == kind.casefold()]
+        required = declared_sources.get(name, set())
+        matching_sources = [candidate for candidate in possible
+                            if required and required <= observed_sources.get(candidate, set())]
+        key = object_name_key(name)
+        matching_name = [candidate for candidate in possible if key and object_name_key(candidate) == key]
+        if matching_sources:
+            evidence, candidates = "matching_declared_table_lineage", matching_sources
+        else:
+            evidence, candidates = "names_differ_only_in_punctuation", matching_name
+        if candidates:
+            yield {"kind": "table_rename_candidate", "table": declaration["name"],
+                   "candidates": sorted(spelling(inventory[candidate]) for candidate in candidates),
+                   "status": "review_required", "evidence": evidence}
+
+
 def column_rename_candidates(rows, observed, declared_columns):
     sources = {}
     for edge in observed.get("column_edges", []):
@@ -212,6 +252,7 @@ def comparison(expected, observed, *, as_of_us=None):
             if (source, target) not in expected_edges:
                 rows.append({"kind": "metric_view_source", "source": source, "target": target,
                              "status": "unmodeled", "evidence": ["metric_view_definition"]})
+    rows.extend(table_rename_candidates(tables, inventory, tracked_schemas, expected_edges, observed_edges))
     rows.extend(list(column_rename_candidates(rows, observed, declared_columns)))
     targets = {target: tables[target]["name"] for _, target in expected_edges}
     rows.extend(lineage_freshness(expected, observed, targets, as_of_us))
