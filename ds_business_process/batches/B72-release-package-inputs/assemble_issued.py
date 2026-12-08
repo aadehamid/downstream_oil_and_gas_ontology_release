@@ -87,6 +87,9 @@ def verify_preview_graphs(preview, before, staged, after):
             raise ValueError(f"{module}: the issued shapes differ from the approved preview.")
         prior_manifest = json.loads(build_index.read_package_file(preview, prior_records["manifest"]["path"]))
         issued_manifest = json.loads(build_index.read_package_file(staged, issued_records["manifest"]["path"]))
+        name = build_index.MAPPING_FILE
+        if prior_manifest["files"].get(name) != issued_manifest["files"].get(name):
+            raise ValueError(f"{module}: the issued SSSOM mapping table differs from the approved preview.")
         if prior_manifest["depends_on"].keys() != issued_manifest["depends_on"].keys():
             raise ValueError(f"{module}: the issued dependency modules differ from the approved preview.")
     prior_files = before.get("bundleFiles", {})

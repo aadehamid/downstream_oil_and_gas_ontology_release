@@ -193,6 +193,10 @@ def verify_package_artifacts(root, index, index_builder):
     commit = index["commit"]
     verify_commit(REPO, commit)
     stage_core = indexed_core_stage(REPO, commit) if any(row["module"] == "core" for row in index["inputs"]) else None
+    source_paths = set(baseline_git(
+        REPO, "--literal-pathspecs", "ls-tree", "-r", "--name-only", "-z", commit, "--",
+        "ds_business_process/ontology",
+    ).decode("utf-8").split("\0"))
 
     def source(relative):
         return committed_blob(REPO, commit, f"ds_business_process/ontology/{relative}")
@@ -226,6 +230,13 @@ def verify_package_artifacts(root, index, index_builder):
             source(f"{module}/manifest.json"))["requires"])
         if set(manifest["depends_on"]) != expected_dependencies:
             raise ValueError(f"{module}: manifest dependencies differ from the source commit.")
+        mapping = index_builder.MAPPING_FILE
+        mapping_path = f"ds_business_process/ontology/{module}/{mapping}"
+        packaged_mapping = mapping in manifest["files"]
+        if packaged_mapping != (mapping_path in source_paths) or (
+                packaged_mapping and index_builder.read_package_file(root, relative.with_name(mapping))
+                != source(f"{module}/{mapping}")):
+            raise ValueError(f"{module}: packaged SSSOM mapping table differs from the source commit.")
         actual = turtle(index_builder.read_package_file(root, relative))
         expected = turtle(source(f"{module}/{module}.ttl"))
         if module == "core":

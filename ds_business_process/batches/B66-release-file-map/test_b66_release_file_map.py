@@ -1223,11 +1223,20 @@ def indexed_core_package(tmp_path, monkeypatch):
 """,
         "core-shapes.ttl": b"# No instance constraints for this test package.\n",
         "stage_core.py": (builder.REPO / builder.CORE_STAGE).read_bytes(),
+        build_index.MAPPING_FILE: (builder.REPO / "skills/ontology/templates/mappings.sssom.tsv").read_bytes(),
     }
     for name, contents in sources.items():
         (tmp_path / name).write_bytes(contents)
     monkeypatch.setattr(builder, "verify_commit", lambda repo, commit: None)
     monkeypatch.setattr(builder, "committed_blob", lambda repo, commit, path: sources[Path(path).name])
+    original_git = builder.baseline_git
+
+    def git(repo, *args):
+        if args[:2] == ("--literal-pathspecs", "ls-tree") and "a" * 40 in args:
+            return f"ds_business_process/ontology/core/{build_index.MAPPING_FILE}\0".encode()
+        return original_git(repo, *args)
+
+    monkeypatch.setattr(builder, "baseline_git", git)
     version = "1.0.0-rc.2"
     source = "a" * 40
     release = tmp_path.resolve() / "releases"
@@ -1242,7 +1251,11 @@ def indexed_core_package(tmp_path, monkeypatch):
     }), encoding="utf-8")
     answers = build_package.read_answers(answers_path)
     assert build_package.write(answers, release) == []
-    write_reports(release / "core" / version)
+    from assemble_preview import write_mapping
+
+    folder = release / "core" / version
+    write_reports(folder)
+    write_mapping(tmp_path / "core.ttl", folder)
     catalog, findings = build_catalog.build(release, "Release catalog", "A fixture release.")
     assert findings == []
     (release / "catalog.ttl").write_text(catalog, encoding="utf-8")
@@ -1382,6 +1395,24 @@ def test_indexed_targets_rejects_a_different_committed_staging_transform(indexed
 
     monkeypatch.setattr(builder, "committed_blob", source_blob)
     with pytest.raises(ValueError, match="Core staging differs"):
+        builder.indexed_targets(root, reseal(), preview=True)
+
+
+@pytest.mark.parametrize("change", ["edit", "remove"])
+def test_indexed_targets_rejects_a_resealed_mapping_change(indexed_core_package, change):
+    root, package, reseal, _ = indexed_core_package
+    mapping = package / "mappings.sssom.tsv"
+    manifest_path = package / "manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    if change == "edit":
+        content = mapping.read_bytes().replace(b"0.95", b"0.94")
+        mapping.write_bytes(content)
+        manifest["files"][mapping.name] = hashlib.sha256(content).hexdigest()
+    else:
+        mapping.unlink()
+        del manifest["files"][mapping.name]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="packaged SSSOM mapping table differs from the source commit"):
         builder.indexed_targets(root, reseal(), preview=True)
 
 

@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+from pathlib import Path
 
 import pytest
 from rdflib import Graph, Literal, URIRef
@@ -33,14 +34,19 @@ def planned_sources(tmp_path, monkeypatch):
             apqc = URIRef("https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2")
             graph.add((apqc, RDF.type, DCTERMS.BibliographicResource))
             graph.add((apqc, DCTERMS.rights, Literal("Used with attribution per the APQC/IBM license.", lang="en")))
-        source = tmp_path / f"{module}.ttl"
+        directory = tmp_path / module
+        directory.mkdir()
+        source = directory / f"{module}.ttl"
         graph.serialize(source, format="turtle")
-        shapes = tmp_path / f"{module}-shapes.ttl"
+        shapes = directory / f"{module}-shapes.ttl"
         shapes.write_text(
             f"<https://example.org/fixture/{module}/shape> a <http://www.w3.org/ns/shacl#NodeShape> .",
             encoding="utf-8",
         )
         planned[module] = (source, shapes, set() if module == "core" else {"core"})
+    mapping = planned["party"][0].with_name(build_index.MAPPING_FILE)
+    template = Path(build_index.__file__).parents[3] / "skills/ontology/templates/mappings.sssom.tsv"
+    mapping.write_bytes(template.read_bytes())
     monkeypatch.setattr(assemble_preview, "inputs", lambda: planned)
     monkeypatch.setattr(assemble_preview, "git", lambda operation, *args: COMMIT if operation == "rev-parse" else "")
     monkeypatch.setattr(assemble_preview, "authority_bytes",
@@ -90,6 +96,12 @@ def test_approved_cut_retains_content_and_records_issued_metadata(tmp_path, prev
     assert manifest["approved_by"] == approval_for(approved_index)["approval"]
     assert manifest["issued"] == "2026-12-07"
     assert {"canonical-facts.csv", "counts.json"} <= manifest["files"].keys()
+    mapping = build_index.MAPPING_FILE
+    prior_mapping = preview / "releases/party" / CANDIDATE / mapping
+    issued_mapping = out / "releases/party" / VERSION / mapping
+    assert issued_mapping.read_bytes() == prior_mapping.read_bytes()
+    issued_manifest = json.loads(issued_mapping.with_name("manifest.json").read_bytes())
+    assert issued_manifest["files"][mapping] == sha256(prior_mapping.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="new output directory"):
         assemble_issued.assemble(preview, index, approval, out)
 
@@ -145,6 +157,29 @@ def test_cut_refuses_a_shapes_change_and_leaves_no_output(tmp_path, preview_and_
     out = tmp_path / "refused"
     with pytest.raises(ValueError, match="shapes differ from the approved preview"):
         assemble_issued.assemble(preview, index, approval, out)
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("change", ["edit", "remove"])
+def test_cut_refuses_a_mapping_table_change(tmp_path, preview_and_approval, planned_sources, change):
+    preview, index, approval = preview_and_approval
+    mapping = planned_sources["party"][0].with_name(build_index.MAPPING_FILE)
+    if change == "edit":
+        mapping.write_bytes(mapping.read_bytes().replace(b"0.95", b"0.94"))
+    else:
+        mapping.unlink()
+    out = tmp_path / "refused"
+    with pytest.raises(ValueError, match="issued SSSOM mapping table differs from the approved preview"):
+        assemble_issued.assemble(preview, index, approval, out)
+    assert not out.exists()
+
+
+def test_preview_refuses_a_malformed_mapping_table(tmp_path, planned_sources):
+    mapping = planned_sources["party"][0].with_name(build_index.MAPPING_FILE)
+    mapping.write_text("Malformed mapping table.\n", encoding="utf-8")
+    out = tmp_path / "refused"
+    with pytest.raises(ValueError, match="party: invalid SSSOM mapping table"):
+        assemble_preview.assemble(out, CANDIDATE)
     assert not out.exists()
 
 

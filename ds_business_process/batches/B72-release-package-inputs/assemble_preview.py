@@ -35,6 +35,7 @@ sys.path.insert(0, str(PROJECT / "validation"))
 sys.path.insert(0, str(REPO / "skills/ontology/scripts"))
 import build_catalog  # noqa: E402
 import build_package  # noqa: E402
+import check_sssom  # noqa: E402
 from dsbp_checks import package_bibliography  # noqa: E402
 
 CORE_SPEC = importlib.util.spec_from_file_location(
@@ -101,6 +102,22 @@ def assemble(out, version="1.0.0-rc.2", *, pins=None):
     assemble_selection(out, preview_versions(version, pins))
 
 
+def write_mapping(source, package):
+    mapping = source.parent / build_index.MAPPING_FILE
+    if not (mapping.exists() or mapping.is_symlink()):
+        return
+    content = build_index.read_regular(mapping)
+    if findings := check_sssom.check_text(content.decode("utf-8")):
+        details = "; ".join(f"{name}: {message}" for name, message in findings)
+        raise ValueError(f"{source.stem}: invalid SSSOM mapping table: {details}")
+    (package / mapping.name).write_bytes(content)
+    manifest_path = package / "manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["files"][mapping.name] = hashlib.sha256(content).hexdigest()
+    manifest["files"] = dict(sorted(manifest["files"].items()))
+    manifest_path.write_bytes(build_index.document_bytes(manifest, ensure_ascii=False))
+
+
 def assemble_selection(out, versions, *, issue=None, approval_bytes=None, verify_cut=None):
     preview = issue is None
     if not preview and (approval_bytes is None or verify_cut is None):
@@ -162,6 +179,7 @@ def assemble_selection(out, versions, *, issue=None, approval_bytes=None, verify
             if problems:
                 raise ValueError(f"{module}: " + "; ".join(problems))
             folder = releases / module / version
+            write_mapping(source, folder)
             if (not isomorphic(Graph().parse(folder / f"{module}.ttl"), Graph().parse(folder / f"{module}.jsonld"))
                     or not isomorphic(Graph().parse(shapes), Graph().parse(folder / "shapes.ttl"))):
                 raise ValueError(f"{module}: a packaged RDF or shapes graph differs on round trip.")

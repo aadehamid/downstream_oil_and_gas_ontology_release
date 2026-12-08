@@ -8,6 +8,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 
 Use the [viewer builders](../B69-offline-viewer/README.md) and [rights check](../B75-release-rights/README.md) with the resulting index. This assembly uses the packaging tools in the source checkout. The [shipped skills](../B71-skill-bundle/README.md) have their own reviewed source pin and staging step.
 
+A module can include `mappings.sssom.tsv` beside its Turtle file. Assembly validates the table and copies it into the versioned package. The package manifest records its hash. The migration audit compares its bytes with the source commit, and the issued cut checks that it matches the approved preview. The table stays separate from the RDF graph.
+
 ## Run the package questions
 
 With the preview built, run the regression from the same clean commit. The [case register](../../regression/cases.json) names the packaged module graphs and fixtures for each question. It keeps the Party provenance question in a named graph and adds deliberately broken examples for the unresolved-assignment and replacement-cycle checks.
