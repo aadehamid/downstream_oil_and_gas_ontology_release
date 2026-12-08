@@ -11463,15 +11463,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000774> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_812/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_815/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_819/instructions.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
     skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en,
+        "B183 updates energy statistics reporting under DSBP-DEC-0315."@en,
         "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en ;
-    skos:definition "File the statistical reports on refinery operations that energy agencies require of refinery operators, such as a monthly report of each product's stocks, receipts, inputs, production and shipments, by the agency's due date."@en ;
+    skos:definition "Prepare and file the statistical reports that energy agencies require of an operator. Report stocks, receipts, inputs, production, shipments or other activity for the facility, operator and period specified by the applicable program. Submit by the agency's due date."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000774" ;
     skos:prefLabel "File Energy Statistics Reports"@en ;
-    skos:scopeNote "Perform Production Accounting and Inventory Management supply the figures; this process prepares and files the reports. Environmental, health and safety reports belong to Regulatory Reporting. Energy agencies also ask pipeline operators for reports of products in transit, such as the United States' monthly product pipeline report; those join this process when their own forms are read. Act on the reporting boundary the applicable form states. A refinery may report transfers to onsite petrochemical units as shipments under EIA-810 even if they do not cross the physical boundary used by Dispatch Products from Production Sites."@en ;
+    skos:scopeNote "Use the form's reporting boundary, stock cutoff, custody rules and transit exclusions. Reconcile the figures from Perform Production Accounting, Inventory Management and the applicable operators to the operational records before filing. For U.S. EIA reporting, apply EIA-810 to in-scope refinery and non-refinery operations. A refinery may report a transfer to an onsite petrochemical unit as a shipment even if it stays inside the dispatch boundary. Apply EIA-812 to the specified product pipeline operations and EIA-815 to the specified bulk terminals and end-user storage facilities. Apply EIA-819 to the specified fuel production facilities and include annual fuels and feedstocks consumed when the form requires them. The assigned functions retain responsibility for physical measurement, adjustments and financial recognition. Regulatory Reporting covers environmental, health and safety reports."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000775> a skos:Concept ;
@@ -14426,12 +14430,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Oil and petroleum products explained"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
 
-<https://www.eia.gov/survey/form/eia_819/instructions.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Instructions (OMB No. 1905-0165 expires 2029-07-31)"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Form EIA-819 Monthly Report of Fuels from Non-Biogenic Waste and Biofuels Instructions"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
-
 <https://www.eia.gov/tools/glossary/index.php?id=L> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -15808,6 +15806,18 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Refining crude oil: inputs and outputs (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.eia.gov/survey/form/eia_812/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB 1905-0165 expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-812 Monthly Product Pipeline Report Instructions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_815/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB 1905-0165 expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-815 Monthly Bulk Terminal and Blender Report Instructions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.eia.gov/tools/glossary/?id=renewable> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -16999,6 +17009,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Refining crude oil: the refining process (Oil and petroleum products explained)"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_819/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Instructions (OMB No. 1905-0165 expires 2029-07-31)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-819 Monthly Report of Fuels from Non-Biogenic Waste and Biofuels Instructions"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
 
 <https://www.epa.gov/emissions-trading> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2026-09-21"@en ;
@@ -18844,6 +18860,9 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
         <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
         <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
         <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_812/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_815/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_819/instructions.pdf>,
         <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
         <https://www.irs.gov/forms-pubs/about-form-1120>,
         <https://www.irs.gov/forms-pubs/about-form-720>,
@@ -18869,15 +18888,16 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
         <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
     skos:changeNote "B165 records the supplier payables scope under DSBP-DEC-0295."@en,
+        "B183 updates energy statistics reporting under DSBP-DEC-0315."@en,
         "Revised by batch B40 under DSBP-DEC-0115."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
         "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain disclosure controls and procedures, and internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes; collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them; and file the statistical reports on its refinery operations that energy agencies require. Validate and record supplier invoices and credits, resolve exceptions and process supplier payments under applicable terms and controls."@en ;
+    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain disclosure controls and procedures, and internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes; collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them; and file the energy statistics reports that energy agencies require of the applicable operators. Validate and record supplier invoices and credits, resolve exceptions and process supplier payments under applicable terms and controls."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000679" ;
     skos:prefLabel "Finance"@en ;
     skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en,
-        "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting and Inventory Management supply."@en,
+        "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting, Inventory Management and the applicable operators supply."@en,
         "Process Supplier Invoices and Payments validates and processes supplier payables. Order changes, receipt and service confirmation stay with Procurement & Supply Chain (Goods and Services). Trading payables stay with Manage AR/AP & Actuals and the assigned trade settlement processes. Treasury and the assigned authorities retain bank execution."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .

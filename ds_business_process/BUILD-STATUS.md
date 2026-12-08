@@ -62,3 +62,5 @@ Core has 616 processes across 16 areas. [B176](batches/B176-internal-marketing-s
 6. Refresh this repo's copy of the ontology skill (`skills/ontology/`) from the master copy in personal-agent-skills (`skills/data/ontology/`) before the release, so the shipped copy carries SG-05 (with the generalization exception to Step 2, rule 2), 08, 09, 10, 19 and 21 to 24 (SG-25 is in the way-of-working skill, which this repo does not ship).
 7. At the release cut, remove the shared-memory files as DSBP-DEC-0051 lists. The consistency graph's 13 findings of 2026-11-28 are settled, and `dsbp_graph.py check` is now a gate in `scripts/check.sh` (`validation/README.md`). Batch B5's rename of the approved list (DSBP-DEC-0053) is recorded as a renamed path on DSBP-DEC-0050's row only, so that row's quoted review keeps the old name as it was said.
 8. The companion candidates carry the rights statement from decision pack 2, H-4. “Pre-release working copy. On release this module is licensed under CC BY 4.0.”
+
+B183 applies DSBP-DEC-0315 to the working Finance definitions and the four EIA reporting populations. [Finance reporting](batches/B183-finance-energy-statistics/README.md)

@@ -1,0 +1,5 @@
+# Energy statistics reporting boundaries
+
+DSBP-DEC-0315 retains File Energy Statistics Reports as a Level 2 Finance process. It widens the facility and operator scope using the approved EIA instructions. The reporting program sets the population, period, cutoff and due date. Operators and accounting functions supply figures under their assigned responsibilities. [Finance evidence](../../research/module-coverage-review.md#finance-settlement-and-inventory-reporting)
+
+The draft competency cases cover pipeline fill and stocks on EIA-812, separate terminal stocks on EIA-815, and the annual plant-operation fuel and feedstock data on EIA-819. Reconciliation to operating records is an accounting practice. The filing remains separate from trade settlement, payment authorization and financial recognition.

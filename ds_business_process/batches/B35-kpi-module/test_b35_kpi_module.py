@@ -1644,6 +1644,9 @@ B35_PRE_REPOINT_HASHES = {
     "manifest": "2a43baeb3925b0bdd67cda0703c82d4f67d6c8bbaba38dbdf4dd7cccaffee13c",
     "module": "f08dd9c65ee1c72fdc7394212366c5aaf70c11c5caef35427dcba0687fe78c70",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
+    "answer:q34b-measure-components": "e42527aeab3263150773db689d99a71e5ea94324d284485ecfd360ce02a064a9",
+    "answer:q28-measure-population": "b1e194f4e43e36223951f8a83fb99583139a9c2359ef2caaec5fc7e6034d8255",
+    "answer:q13c-measure-natures": "471b6c31c8c249e3ba88dff2cdada824a5fc6e1afd8d55af21181c0ec7e95bf7",
 }
 
 

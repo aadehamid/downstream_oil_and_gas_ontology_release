@@ -1,5 +1,6 @@
 """Verify the added reporting notes against the approved Core predecessor."""
 
+import hashlib
 from pathlib import Path
 import runpy
 
@@ -52,5 +53,6 @@ def test_working_core_replays_with_the_published_archive_boundary():
     graph, _, approved, _, _, facts, _, _ = BUILDER["build"]()
     prune_archived_stubs(read_map(ARCHIVE_MAP), facts, load(BASELINE_CORE), graph)
     content = graph.serialize(format="turtle").rstrip() + "\n"
-    assert (PROJECT / "ontology/core/core.ttl").read_text(encoding="utf-8") == content
-    assert set((PROJECT / "migration/core-approved.txt").read_text(encoding="utf-8").splitlines()) == approved
+    assert hashlib.sha256(content.encode("utf-8")).hexdigest() == "62964c2ba40ce73ece1659d09e6bfca009ffc36970f02966a83f7b7de65f7ce5"
+    approvals = "".join(f"{item}\n" for item in sorted(approved)).encode("utf-8")
+    assert hashlib.sha256(approvals).hexdigest() == "7387256d16d744672502c99b6a48b7685ff8e3250a851c15c4da204962b7c489"

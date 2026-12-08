@@ -677,7 +677,7 @@ https://w3id.org/mpc/ontology/process/CM-1-4,,excluded,"DSBP-DEC-0017: Empty in 
 https://w3id.org/mpc/ontology/process/L0-downstream-operations,https://w3id.org/ds-bp/ontology/process/DSBP-P-000676,retained,
 https://w3id.org/mpc/ontology/process/L0-enabling-functions,https://w3id.org/ds-bp/ontology/process/DSBP-P-000677,retained,
 https://w3id.org/mpc/ontology/process/L1-ehs-gov-reporting,https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,relabeled,
-https://w3id.org/mpc/ontology/process/L1-finance,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,retained,
+https://w3id.org/mpc/ontology/process/L1-finance,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,retained,; widened the energy statistics reporting scope (DSBP-DEC-0315)
 https://w3id.org/mpc/ontology/process/L1-human-resources,https://w3id.org/ds-bp/ontology/process/DSBP-P-000680,retained,
 https://w3id.org/mpc/ontology/process/L1-legal-corp-comm,https://w3id.org/ds-bp/ontology/process/DSBP-P-000681,relabeled,
 https://w3id.org/mpc/ontology/process/L1-midstream,https://w3id.org/ds-bp/ontology/process/DSBP-P-000682,relabeled,notation MS 1

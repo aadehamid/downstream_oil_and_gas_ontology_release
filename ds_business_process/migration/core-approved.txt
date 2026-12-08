@@ -2234,6 +2234,8 @@ https://www.eia.gov/outlooks/documentation/workshops/pdf/VDiVita%20LFMM%20White%
 https://www.eia.gov/outlooks/steo/
 https://www.eia.gov/petroleum/marketing/monthly/
 https://www.eia.gov/survey/form/eia_810/instructions.pdf
+https://www.eia.gov/survey/form/eia_812/instructions.pdf
+https://www.eia.gov/survey/form/eia_815/instructions.pdf
 https://www.eia.gov/survey/form/eia_819/instructions.pdf
 https://www.eia.gov/tools/glossary/
 https://www.eia.gov/tools/glossary/?id=renewable

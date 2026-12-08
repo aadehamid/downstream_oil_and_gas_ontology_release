@@ -18,13 +18,15 @@ review:DSBP-P-000492 a review:CoverageRow ;
 review:DSBP-P-000678 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000678 ;
     review:areaLabel "Environment, Health & Safety" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B36-ehs-processes/README.md> ;
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B181-safety-reporting/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B36-ehs-processes/README.md> ;
     review:status "Open" .
 
 review:DSBP-P-000679 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000679 ;
     review:areaLabel "Finance" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B40-finance-tax/README.md> ;
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B183-finance-energy-statistics/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B40-finance-tax/README.md> ;
     review:status "Open" .
 
 review:DSBP-P-000680 a review:CoverageRow ;
