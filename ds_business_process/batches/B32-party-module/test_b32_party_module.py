@@ -279,7 +279,7 @@ def test_party_mapping_dispositions_are_kept_out_of_the_graph(module):
     path = PARTY_DIR / "mappings.sssom.tsv"
     with path.open(encoding="utf-8") as stream:
         rows = list(csv.DictReader((line for line in stream if not line.startswith("#")), delimiter="\t"))
-    assert len(rows) == 18
+    assert len(rows) == 19
     reviewed_changes = {
         "dsbp:product/no-2-fuel-oil": ("skos:closeMatch", "skos:broadMatch"),
         "dsbp:product/toluene": ("skos:broadMatch", "skos:relatedMatch"),
@@ -294,6 +294,7 @@ def test_party_mapping_dispositions_are_kept_out_of_the_graph(module):
     }
     for subject, (_, after) in reviewed_changes.items():
         assert accepted[subject] == after
+    assert accepted["dsbp:CustomerAccount"] == "skos:relatedMatch"
     assert accepted["dsbp:product/gasoline"] == "skos:closeMatch"
     assert accepted["dsbp:product/blend-grade-gasoline"] == "skos:broadMatch"
 
@@ -306,6 +307,13 @@ def test_party_mapping_dispositions_are_kept_out_of_the_graph(module):
     for row in rows:
         subject = new(row["subject_id"].split(":", 1)[1])
         prefix, term = row["object_id"].split(":", 1)
+        if prefix == "fibo-caa":
+            # DSBP-DEC-0333 approves metadata without graph navigation.
+            assert row["subject_id"] == "dsbp:CustomerAccount" and term == "CustomerAccount"
+            assert (subject, RDFS.seeAlso, URIRef(
+                "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/" + term
+            )) not in module
+            continue
         navigation.add((subject, RDFS.seeAlso, URIRef(references[prefix] + term)))
     assert len(navigation) == 15
     assert navigation == {triple for triple in module.triples((None, RDFS.seeAlso, None))

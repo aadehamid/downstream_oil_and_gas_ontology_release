@@ -3,8 +3,9 @@
 #  foaf: http://xmlns.com/foaf/0.1/
 #  org: http://www.w3.org/ns/org#
 #  oeo: https://openenergyplatform.org/ontology/oeo/
+#  fibo-caa: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/
 #mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/party
-#mapping_set_description: Reviewed Party and product correspondences. DSBP-DEC-0287 and DSBP-DEC-0289 keep all rows as metadata. The Party graph carries navigation links.
+#mapping_set_description: Reviewed Party and product correspondences. DSBP-DEC-0287 and DSBP-DEC-0289 keep all rows as metadata. DSBP-DEC-0333 adds the FIBO association as metadata without a navigation link. The Party graph carries the earlier navigation links.
 #license: https://creativecommons.org/licenses/by/4.0/
 subject_id	predicate_id	object_id	mapping_justification	predicate_modifier	object_source_version	comment
 dsbp:Organization	skos:closeMatch	org:Organization	semapv:MappingReview		W3C Recommendation, 16 January 2014	The local class describes an organization considered as a party. ORG describes people organized into a community or structure.
@@ -25,3 +26,4 @@ dsbp:product/toluene	skos:relatedMatch	oeo:OEO_00140159	semapv:MappingReview		OE
 dsbp:product/ulsd	skos:broadMatch	oeo:OEO_00000181	semapv:MappingReview		OEO v2.14.0	The local No. 2 diesel grade has a 15 ppm sulfur limit. OEO's broader gas diesel oil class covers multiple grades and blending components.
 dsbp:product/xylene	skos:broadMatch	oeo:OEO_00140159	semapv:MappingReview	Not	OEO v2.14.0	The local code denotes a mixture and excludes separated isomers. A compound hierarchy does not establish this broader mapping.
 dsbp:product/xylene	skos:relatedMatch	oeo:OEO_00140159	semapv:MappingReview		OEO v2.14.0	The local code identifies mixed xylene and excludes separated isomers. Its blendstock scope is associated with the OEO compound class.
+dsbp:CustomerAccount	skos:relatedMatch	fibo-caa:CustomerAccount	semapv:MappingReview		FIBO FBC/20261001 at 33a92cd34285d532c158da97bb42add089f135d3	Both represent customer account records used for transaction activity. FIBO requires links to a financial product or service and a financial service provider. The local class covers commercial fuel accounts and carries credit terms, settlement details and customer classification.

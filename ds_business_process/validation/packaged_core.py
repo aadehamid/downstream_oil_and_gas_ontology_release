@@ -10,10 +10,11 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 if __package__:
-    from . import core_iof, kpi_kpionto
+    from . import core_iof, kpi_kpionto, party_fibo
 else:
     import core_iof
     import kpi_kpionto
+    import party_fibo
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
@@ -69,7 +70,7 @@ def clean_selection(audit, repo):
     return head
 
 
-def run(checks, release, index, *, preview, kpionto_source=None):
+def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source=None):
     audit, replay = import_package_tools()
     repo = PROJECT.parent
     commit = clean_selection(audit, repo)
@@ -107,6 +108,27 @@ def run(checks, release, index, *, preview, kpionto_source=None):
             kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
             publisher = verifier.read_operator_file(kpionto_source)
             kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
+        fibo_findings = []
+        party_row, = [item for item in selection["inputs"] if item["module"] == "party"]
+        party_mapping = PurePosixPath(party_row["path"]).with_name(verifier.MAPPING_FILE)
+        if not (copy / party_mapping).is_file():
+            fibo_findings.append("V2: the packaged Party module must carry the approved FIBO mapping table.")
+        elif fibo_caa_source is None:
+            fibo_findings.append("V2: supply --fibo-caa-source to verify the packaged Party mapping.")
+        else:
+            party = Graph().parse(data=verifier.read_package_file(copy, party_row["path"]), format="turtle")
+            fibo_findings.extend(party_fibo.verify(
+                verifier.read_package_file(copy, party_mapping), party, verifier.read_operator_file(fibo_caa_source)
+            ))
+            graphs = {item["path"] for item in selection["inputs"]}
+            for records in selection["packageRecords"].values():
+                graphs.update(records[kind]["path"] for kind in ("catalog", "shapes"))
+            for path in sorted(graphs):
+                graph = party if path == party_row["path"] else Graph().parse(
+                    data=verifier.read_package_file(copy, path), format="turtle"
+                )
+                if party_fibo.contains_fibo_terms(graph):
+                    fibo_findings.append(f"V2: FIBO ClientsAndAccounts terms must stay outside release RDF: {path}.")
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)
@@ -137,7 +159,7 @@ def run(checks, release, index, *, preview, kpionto_source=None):
                 + checks.sources_moved(baseline, sources, candidate)
                 + checks.facts_dispositioned(baseline, facts, candidate, rows)
                 + checks.integration_terms_moved(integration_baseline, integration_terms, integration)
-                + core_iof.verify(mapping, candidate) + kpi_findings,
+                + core_iof.verify(mapping, candidate) + kpi_findings + fibo_findings,
             "V3": lambda: checks.only_approved_changed(
                 baseline, authoring, rows, approved, frozenset({SKOS.notation})),
             "V4": lambda: checks.structure(candidate, shapes),
