@@ -4,11 +4,10 @@ import argparse
 from pathlib import Path
 import runpy
 
-from rdflib import Graph, Literal, URIRef
+from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[1]
 PREVIOUS = runpy.run_path(str(HERE.parent / "B176-internal-marketing-strategy/build_candidate.py"))
 PROCESS = PREVIOUS["PROCESS"]
 PARENT = PROCESS["DSBP-P-000678"]
@@ -51,14 +50,6 @@ def build():
     source_tools = PREVIOUS["PREVIOUS"]["PREVIOUS"]["SOURCE_TOOLS"]
     for record in source_tools["READ_SOURCES"](HERE / "sources.csv").values():
         source_tools["ADD_SOURCE"](graph, record)
-
-    # Keep the existing source identity and bibliographic values from the KPI module.
-    kpi = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
-    api_record = list(kpi.triples((API, None, None)))
-    if not api_record:
-        raise ValueError("Expected the API guide bibliography in KPI.")
-    for triple in api_record:
-        graph.add(triple)
 
     for process, (scope, references) in SCOPES.items():
         if set(graph.objects(process, SKOS.broader)) != {PARENT}:

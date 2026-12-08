@@ -13990,12 +13990,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Version 4.1, November 2022; references ANSI/API RP 754 Third Edition 2021"@en ;
-    dcterms:publisher "American Petroleum Institute"@en ;
-    dcterms:title "API Guide to Reporting Process Safety Events"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;

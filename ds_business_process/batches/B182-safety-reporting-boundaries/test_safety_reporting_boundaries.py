@@ -4,7 +4,7 @@ from pathlib import Path
 import runpy
 
 from rdflib import Graph, Literal
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 from ds_business_process.validation.dsbp_checks import BASELINE_CORE, load, read_map, require_public_bibliography
 from ds_business_process.validation.packaged_core import ARCHIVE_MAP, prune_archived_stubs
@@ -19,6 +19,11 @@ def test_reporting_roles_and_hierarchy_stay_distinct():
     after, *_ = BUILDER["build"]()
     sources = {BUILDER[name] for name in ("OSHA", "GRI", "API")}
     scopes = BUILDER["SCOPES"]
+    api = BUILDER["API"]
+    kpi = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
+    assert (api, RDF.type, DCTERMS.BibliographicResource) not in after
+    require_public_bibliography(kpi, api)
+    bibliography = after + kpi
     assert not list(before - after)
     new_statements = list(after - before)
     for term, (scope, citations) in scopes.items():
@@ -28,7 +33,7 @@ def test_reporting_roles_and_hierarchy_stay_distinct():
         assert set(after.objects(term, SKOS.definition)) == set(before.objects(term, SKOS.definition))
         for citation in citations:
             assert (term, DCTERMS.source, citation) in after
-            require_public_bibliography(after, citation)
+            require_public_bibliography(bibliography, citation)
     assert {subject for subject, _, _ in new_statements} <= scopes.keys() | sources
     assert all(predicate in {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source}
                for subject, predicate, _ in new_statements if subject in scopes)
