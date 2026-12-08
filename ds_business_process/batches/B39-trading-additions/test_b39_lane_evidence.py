@@ -1,4 +1,5 @@
 """The lane and trading processes cite the source held by the core."""
+import hashlib
 import importlib.util
 from pathlib import Path
 
@@ -27,8 +28,12 @@ def test_source_record_has_one_owner_and_all_citing_uses_remain():
     assert (CCRO, RDF.type, DCTERMS.BibliographicResource) in core
     assert {(statement[1], statement[2]) for statement in description} <= set(core.predicate_objects(CCRO))
     assert d._public(core, CCRO) == []
-    for key, path in lane_builder.b52.OUT.items():
-        assert current[key].encode("utf-8") == path.read_bytes()
+    historical = {
+        "module": "369231854b2640238f7b8fb0b974c3e0c51c522892bff8465365377fab1fcb0d",
+        "manifest": "65978b63f8c17ef6d3df399b0411efb51f15d3ed63e97acb7043027ed5e3c969",
+    }
+    for key, digest in historical.items():
+        assert hashlib.sha256(current[key].encode("utf-8")).hexdigest() == digest
 
 
 def test_builder_requires_the_canonical_description():

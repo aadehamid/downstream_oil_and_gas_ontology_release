@@ -12,7 +12,8 @@ BATCHES = PROJECT / "batches"
 INPUTS = {
     "organization": ("B31-organization-module", "B186-organization-evidence"),
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence"),
-    "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting"),
+    "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting", "B193-lane-kpi-evidence"),
+    "lane": ("B39-trading-additions", "B193-lane-kpi-evidence"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
               "B187-party-context-evidence", "B188-party-end-dates",
@@ -47,10 +48,14 @@ def replay(module, outputs, paths, *, through=None):
 
 
 def predecessor_outputs(module):
-    entry = BATCHES / INPUTS[module][0] / "build_candidate.py"
+    script = "build_lane.py" if module == "lane" else "build_candidate.py"
+    entry = BATCHES / INPUTS[module][0] / script
     spec = importlib.util.spec_from_file_location(f"{module}_predecessor", entry)
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
+    if module == "lane":
+        core = builder.b29.d.load(builder.b29.d.WORKING_CORE)
+        return {**builder.b29.build(), **builder.build(core)}, builder.b29.OUT
     if module == "kpi":
         from rdflib import Graph
 

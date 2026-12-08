@@ -9,3 +9,4 @@ https://w3id.org/ds-bp/ontology/officeLane
 https://w3id.org/mpc/ontology/modules/lane
 https://w3id.org/mpc/ontology/source/office-lanes
 https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm
+https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf

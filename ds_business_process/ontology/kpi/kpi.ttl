@@ -181,10 +181,12 @@ dsbp:measureRole a owl:ObjectProperty ;
 dsbp:notToBeConfusedWith a owl:ObjectProperty ;
     rdfs:label "not to be confused with"@en ;
     dcterms:bibliographicCitation "DSBP-DEC-0309. Local editorial link. The scope note explains how the measure definitions differ."@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range dsbp:MeasureDefinition ;
-    skos:definition "A nearby measure that people take for this one but that means something else. The skos:scopeNote says how they differ."@en .
+    skos:definition "Links a measure definition to another measure definition that a reader could mistake for it."@en ;
+    skos:scopeNote "The link points from the definition being explained to the confusable definition. A scope note states the distinguishing calculation, population or scope. This editorial link records a distinction for readers."@en .
 
 dsbp:publicFormula a owl:ObjectProperty ;
     rdfs:label "public formula"@en ;

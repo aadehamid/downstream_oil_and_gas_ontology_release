@@ -3014,3 +3014,7 @@ https://w3id.org/ds-bp/ontology/framedBy,http://purl.org/dc/terms/source,https:/
 https://w3id.org/ds-bp/ontology/siteType,http://purl.org/dc/terms/source,https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf,Competition in Road Fuel
 https://w3id.org/ds-bp/ontology/siteType,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
 https://w3id.org/ds-bp/ontology/stageProcess,http://purl.org/dc/terms/source,https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/,NASA Systems Engineering Handbook: Fundamentals of Systems Engineering
+https://w3id.org/ds-bp/ontology/notToBeConfusedWith,http://purl.org/dc/terms/source,https://www.w3.org/TR/skos-reference/,SKOS Simple Knowledge Organization System Reference
+https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
+https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm,"Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"
+https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/source,https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf,Trafigura EMTN Base Prospectus

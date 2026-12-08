@@ -1,5 +1,6 @@
 """Test the approved API work-hours distinction before changing the KPI graph."""
 
+import hashlib
 from pathlib import Path
 
 from rdflib import Graph, Namespace, URIRef
@@ -63,6 +64,12 @@ def test_working_kpi_package_replays_both_reviewed_batches():
     sys.path.insert(0, str(PROJECT / "validation"))
     from replay_structural_annotations import predecessor_outputs, replay
 
-    files = replay("kpi", *predecessor_outputs("kpi"))
+    files = replay("kpi", *predecessor_outputs("kpi"), through=Path(__file__).parent.name)
+    hashes = {
+        "kpi-approved.txt": "b35604a7a224bbf1acee3b8d3165fb869eded206233f64cbf6af36d207e05475",
+        "kpi-term-map.csv": "79de922a581d0c0a2c03872ccab478a7d81642314a6d0048d1e2ae3da5a0eb13",
+        "kpi.ttl": "a2531187d5f0ff65b93947d050b130a28913949174521b87eee677ff058a7147",
+        "manifest.json": "5a0d645c2a33d5baf909786551876e0fd1839d4288107cc6290408b279626525",
+    }
     for path, content in files.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        assert hashlib.sha256(content).hexdigest() == hashes[path.name], path

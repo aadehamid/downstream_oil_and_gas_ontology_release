@@ -13,9 +13,13 @@
 dsbp:officeLane a owl:ObjectProperty ;
     rdfs:label "office lane"@en ;
     dcterms:bibliographicCitation "1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The office lane the process map places a process in. Only the node that names a lane has one; its children do not inherit it."@en .
+    skos:definition "Links a process to the office lane assigned to it in the process map."@en ;
+    skos:scopeNote "An assignment applies to the process the map names. A child needs its own assignment. The local operations lane describes physical execution. The cited examples give different placements for operating work."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000230> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/front-office> .
 
@@ -87,3 +91,9 @@ dsbp:OfficeLanes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/lane/operations> ;
     skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
 
+<https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "27 June 2025, Operational Organisation and Procedures, page 126"@en ;
+    dcterms:issued "2025-06-27"^^xsd:date ;
+    dcterms:publisher "Trafigura"@en ;
+    dcterms:title "Trafigura EMTN Base Prospectus"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

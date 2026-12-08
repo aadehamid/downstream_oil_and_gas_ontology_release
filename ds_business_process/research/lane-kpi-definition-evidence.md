@@ -5,7 +5,7 @@ The two proposals below address the open Lane and KPI bibliography entries. They
 | Term | Proposed definition | Evidence and limit |
 | --- | --- | --- |
 | `officeLane` | Links a process to the office lane assigned to it in the process map. | Trafigura and the Committee of Chief Risk Officers describe front, middle and back office with different placements for operational work. BPMN supplies a partition comparison. This ontology uses a separate operations category for physical execution. Each assignment applies to the process where the map records it. A child needs its own assignment. |
-| `notToBeConfusedWith` | Links a measure definition to another measure definition that a reader could mistake for it. | Use the local editorial link from the definition being explained to the potentially confusable definition. State the distinguishing calculation, population or scope in a scope note. SKOS supports this documentation role. A paired measure comparison does not establish a mapping or a logical axiom. |
+| `notToBeConfusedWith` | Links a measure definition to another measure definition that a reader could mistake for it. | DSBP-DEC-0309 governs this editorial link. Use it from the definition being explained to the potentially confusable definition. State the distinguishing calculation, population or scope in a scope note. SKOS supports this documentation role. A paired measure comparison does not establish a mapping or a logical axiom. |
 
 ## Verified publisher evidence
 
@@ -21,3 +21,5 @@ Perplexity located an OECD example that distinguishes capital services from the 
 | Trafigura 2025 prospectus PDF | 2026-12-08 19:17:56 | `8d3d343519e9eadc14b67f6078dee673f949c60f388de1c6e2bba3c4143ea99e` |
 | BPMN 2.0.2 PDF | 2026-12-08 17:59:27 | `d3d9258a70bf808c11ac52becea4ce645540a8b881117535f60a56fbf13e22f2` |
 | SKOS Reference HTML | 2026-12-08 18:33:05 | `3aa00cd16ee4d86d3a19b75501bb317d0b0c134e1f4029e9f3098c4dd3669e4c` |
+
+DSBP-DEC-0325 records the delegated Lane decision on the reviewed wording and the application of both definitions. [Decision register](../registers/decision-register.md)

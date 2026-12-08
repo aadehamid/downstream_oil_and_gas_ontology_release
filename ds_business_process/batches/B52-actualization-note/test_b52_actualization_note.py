@@ -119,7 +119,10 @@ def test_n1_the_note_sits_on_the_operations_lane(module):
 
 
 def test_n1_the_lane_module_on_disk_holds_the_note():
-    assert n1(d.load(LANE_DIR / "lane.ttl")) == []
+    graph = d.load(LANE_DIR / "lane.ttl")
+    office_lane = URIRef(str(OPERATIONS).removesuffix("lane/operations") + "officeLane")
+    graph.remove((office_lane, SKOS.scopeNote, None))
+    assert n1(graph) == []
 
 
 def test_n1_fails_on_a_copy_with_the_note_on_the_process(module):

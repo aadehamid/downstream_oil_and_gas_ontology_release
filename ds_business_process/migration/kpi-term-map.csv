@@ -59,7 +59,7 @@ https://w3id.org/mpc/ontology/modules/kpi/measure/turnaround-cost-per-barrel,,ex
 https://w3id.org/mpc/ontology/modules/kpi/measure/turnaround-lost-margin,,excluded,measure; excluded. Needs a counterfactual; one academic source (decision pack 1). (DSBP-DEC-0110)
 https://w3id.org/mpc/ontology/modules/kpi/measure/unit-utilization,,excluded,measure; held: it fails the evidence rule today and returns as a new measure when sourced. No regulator or 3 refiners define a unit-level utilization; EIA defines only the crude unit. Stays a candidate. (DSBP-DEC-0110)
 https://w3id.org/mpc/ontology/modules/kpi/measureKind,,excluded,replaced by measureNature and measureRole (DSBP-DEC-0039) (DSBP-DEC-0110)
-https://w3id.org/mpc/ontology/modules/kpi/notToBeConfusedWith,https://w3id.org/ds-bp/ontology/notToBeConfusedWith,retained,Definition and range retained with local editorial rationale (DSBP-DEC-0309)
+https://w3id.org/mpc/ontology/modules/kpi/notToBeConfusedWith,https://w3id.org/ds-bp/ontology/notToBeConfusedWith,modified,DSBP-DEC-0325 records the revised editorial wording and evidence within DSBP-DEC-0309
 https://w3id.org/mpc/ontology/modules/kpi/persona/distribution-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"
 https://w3id.org/mpc/ontology/modules/kpi/persona/mid-term-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"
 https://w3id.org/mpc/ontology/modules/kpi/persona/prompt-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"

@@ -612,11 +612,23 @@ def fresh(tmp_path_factory):
     return out
 
 
+HISTORICAL_MIGRATION_HASHES = {
+    "approved": "c63b8de5c16cfc38973d4271184f114367f7e1600f9ba4ee9456ec836e2039ff",
+    "map": "d6dea6c959a3f401a6dd3b0de83ebf168b8f87327150ffe79b596756a5e12c72",
+}
+
+
 # The module and the manifest: batch B52's test compares the module and the manifest now (DSBP-DEC-0132).
 @pytest.mark.parametrize("key", sorted(set(b29.OUT) - {"module", "manifest"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b29.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    data = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in HISTORICAL_MIGRATION_HASHES:
+        import hashlib
+
+        assert hashlib.sha256(data).hexdigest() == HISTORICAL_MIGRATION_HASHES[key]
+    else:
+        assert path.read_bytes() == data
     assert b"\r" not in path.read_bytes()
 
 

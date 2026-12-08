@@ -1,0 +1,5 @@
+term,source,section,quote
+officeLane,https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf,"Printed page 126, Operational Organisation and Procedures","necessary support functions to the front office (Deals Desk, operations, chartering, contracts administration and finance)"
+officeLane,https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm,"Section II, 1.1.6 Logistics",The logistics process comprises of scheduling the movement of a physical commodity from point A to point B.
+officeLane,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Section 10.8, Lanes",Lanes are used to organize and categorize Activities within a Pool.
+notToBeConfusedWith,https://www.w3.org/TR/skos-reference/,"Section 7.1, Documentation Properties",extension points for defining more specific types of note
