@@ -545,5 +545,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q103-product-development-parent"]
+  },
+  "internal-marketing-handoff": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q104-internal-marketing-handoff"]
   }
 }

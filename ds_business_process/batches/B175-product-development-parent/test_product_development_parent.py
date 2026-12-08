@@ -11,7 +11,6 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
 
 
 def test_definition_and_scope_cover_the_six_existing_children():
@@ -61,11 +60,10 @@ def test_definition_and_scope_cover_the_six_existing_children():
         require_public_bibliography(graph, source)
 
 
-def test_chain_reproduces_current_release_outputs(tmp_path):
+def test_chain_reproduces_the_reviewed_batch_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        HISTORY["CORE_OUTPUTS"],
         tmp_path,
         expected_commit="d3d0ec14f113f9b2d11b9e7e6beb0a03fa3f4465",
-        check_current=True,
     )

@@ -6798,16 +6798,18 @@ Out of scope: Digital planning/execution (DSBP-P-000522, DSBP-P-000570) | digita
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000484> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16852> ;
+    dcterms:source <https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000478> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+    skos:changeNote "B176 clarifies internal marketing under DSBP-DEC-0306."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en ;
-    skos:definition "Developing a program to promote the objectives, values, products and services of the company to its employees by treating them as potential customers, in order to extend company client base, increase employee engagement or to foster brand advocacy."@en ;
+    skos:definition "Set objectives, employee audiences and key messages for internal communications that support the organization’s brand priorities."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-18, bundled fix. Row was approved in the earlier change pre-intake pass with an empty scope_note and has been the single blocking finding of 1.2's workbook validation script since an earlier change. Only the missing scope_note was added; the approved definition, status, and all other fields are unchanged. Boundaries asserted here are drawn from existing taxonomy siblings and the locked Legal & Corp Comm decision, not from new research. Phase 1 fields remain empty, consistent with this row staying on the PRE_INTAKE_APPROVED allowlist for the later backfill pass."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000484" ;
     skos:prefLabel "Define Internal Marketing Communications Strategy"@en ;
-    skos:scopeNote "Covers setting the strategy for communicating brand, offer, and marketing messages to the organization's own employees as an internal audience: audience and channel choice, message and tone direction, and the intended engagement or advocacy outcome. Strategy only. Excludes executing internal communications, owned by Implement Internal Communications (DSBP-P-000539), and excludes campaign-level planning, owned by Marketing Communications Planning (DSBP-P-000529). Excludes external, media, public, investor, and government communications, which the locked Legal & Corp Comm boundary places outside this branch. Excludes employee relations, terms of employment, and HR policy communication."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> ;
+    skos:scopeNote "Use this activity where employee communications need brand direction. Set audience, message and tone direction, and select channels for the intended employee audience where needed. Marketing Communications Planning plans individual campaigns. Implement Internal Communications prepares and coordinates communications under the assigned release authority. External, media, public, investor and government communications and HR communications follow their assigned processes."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:taxonomyLevel 5 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000485> a skos:Concept ;
@@ -8018,21 +8020,23 @@ Out of scope: Execution/activation (DSBP-P-000570) | release authorization (acco
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
     skos:altLabel "Prepare and Release Internal Marketing Communications"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000529> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B176 clarifies internal marketing under DSBP-DEC-0306."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Coordinate production, approval readiness, controlled release, and handoff of internal marketing communications — the campaigns and materials that promote the company's products, objectives, and marketing programs to employees — within the internal-communications boundary shared with Corporate Communications and HR."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Release-preparation child per the review narrowing; release-authority statement and internal-communications prohibition verbatim in scope note — never corporate policy, regulatory instructions, safety notices, employment terms, labor-relations, or crisis communications without the accountable owner owning the message; preferred label queued. APQC 'Implement change' is a WEAK generic match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000539" ;
     skos:prefLabel "Implement Internal Communications"@en ;
-    skos:scopeNote """Covers internal marketing communications preparation and release per the approved internal strategy (DSBP-P-000484): coordinating production of internal campaign materials (product launches, program awareness, sales enablement, employee brand engagement); confirming approval readiness and brand use (DSBP-P-000537); coordinating channels with the owners of internal communication platforms; and handing released materials to delivery. Release coordination confirms that required Legal, Compliance, Brand, Privacy, Procurement, channel/site, and delegated commercial approvals are complete. The accountable approver authorizes release; this process records readiness and coordinates the handoff. Internal marketing communications must not be used to issue corporate policy, regulatory instructions, safety notices, employment terms, labor-relations communications, or official crisis communications unless the accountable Corporate Communications, HR, Legal, EHS, or Compliance owner has approved and owns the message. Excludes corporate communications (Legal & Corporate Communications, locked rule); HR/employee-relations communications (HR); platform ownership (their owners); release authorization (accountable approvers); the internal strategy (DSBP-P-000484).
-In scope: Coordinate production of internal marketing materials per the approved strategy | confirm approval readiness and brand use | coordinate channels with platform owners | record readiness and hand off for delivery
-Out of scope: Corporate communications (locked rule) | HR communications (HR) | platform ownership (owners) | release authorization (accountable approvers) | internal strategy (DSBP-P-000484)"""@en,
-        "Manage Public Communications handles external enterprise statements and media inquiries."@en ;
+    skos:scopeNote "Manage Public Communications handles external enterprise statements and media inquiries."@en,
+        """Use the approved communications plan (DSBP-P-000536) and apply the internal marketing communications strategy (DSBP-P-000484) where it applies. Coordinate the production of internal campaign materials for product launches, program awareness, sales enablement and employee brand engagement. Confirm approval readiness and brand use (DSBP-P-000537), coordinate channels with their owners, and hand released materials to delivery. Release coordination confirms that required Legal, Compliance, Brand, Privacy, Procurement, channel/site, and delegated commercial approvals are complete. The accountable approver authorizes release; this process records readiness and coordinates the handoff. Internal marketing communications must not be used to issue corporate policy, regulatory instructions, safety notices, employment terms, labor-relations communications, or official crisis communications unless the accountable Corporate Communications, HR, Legal, EHS, or Compliance owner has approved and owns the message. Excludes corporate communications (Legal & Corporate Communications, locked rule); HR/employee-relations communications (HR); platform ownership (their owners); release authorization (accountable approvers); the internal strategy (DSBP-P-000484).
+In scope: Coordinate production of internal marketing materials under the approved communications plan and applicable brand direction | confirm approval readiness and brand use | coordinate channels with platform owners | record readiness and hand off for delivery
+Out of scope: Corporate communications (locked rule) | HR communications (HR) | platform ownership (owners) | release authorization (accountable approvers) | internal strategy (DSBP-P-000484)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
-    dsbp:keyInputFlow "Internal strategy (DSBP-P-000484)"@en,
+    dsbp:keyInputFlow "Approved communications plan (DSBP-P-000536)"@en,
+        "Internal marketing communications strategy, where applicable (DSBP-P-000484)"@en,
         "campaigns and launches"@en,
         "internal channels (platform owners)"@en ;
     dsbp:operatingMode <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> ;
@@ -12382,6 +12386,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Oil Workers Reach New Deal"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
+    skos:definition "The APQC element's text was adopted for the concept."@en ;
+    skos:inScheme dsbp:ApqcMappingDecision ;
+    skos:notation "ADOPTED" ;
+    skos:prefLabel "Adopted"@en ;
+    skos:topConceptOf dsbp:ApqcMappingDecision .
+
 <https://w3id.org/ds-bp/ontology/business-domain/it-services> a skos:Concept ;
     dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
@@ -14482,6 +14493,14 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Introduction TITAN GT1 FLEX 34 SAE 5W-30"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications> a dcterms:BibliographicResource ;
+    dcterms:description "Supports general communication planning and brand purpose in government. Sector applicability is illustrated separately by a single fuel retailer’s branded service campaign."@en ;
+    dcterms:hasVersion "Version 2.1"@en ;
+    dcterms:issued "2023-11-30"^^xsd:date ;
+    dcterms:publisher "Government Communication Service"@en ;
+    dcterms:title "Government Functional Standard - GovS 011: Communications"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.hfsinclair.com/contact-us/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
@@ -14956,13 +14975,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Shell"@en ;
     dcterms:title "Pathways from bright ideas to brilliant solutions"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
-    skos:definition "The APQC element's text was adopted for the concept."@en ;
-    skos:inScheme dsbp:ApqcMappingDecision ;
-    skos:notation "ADOPTED" ;
-    skos:prefLabel "Adopted"@en ;
-    skos:topConceptOf dsbp:ApqcMappingDecision .
 
 <https://w3id.org/ds-bp/ontology/business-domain/refining> a skos:Concept ;
     skos:definition "The refining domain."@en ;

@@ -1,6 +1,5 @@
 """Verify the definition and public citations without moving the process or rewriting its scope."""
 
-import csv
 from pathlib import Path
 import runpy
 
@@ -19,9 +18,9 @@ BUILDER = runpy.run_path(str(HERE / "build_proposal.py"))
 
 @pytest.fixture(scope="module")
 def release_inputs():
-    with (PROJECT / "migration/core-process-map.csv").open(newline="", encoding="utf-8") as stream:
-        rows = list(csv.DictReader(stream, strict=True))
-    return Graph().parse(CORE), rows
+    earlier = HERE.parent / "B175-product-development-parent/build_candidate.py"
+    graph, rows, *_ = runpy.run_path(str(earlier))["build"]()
+    return graph, rows
 
 
 def test_a_sourced_definition_preserves_the_process_boundary(release_inputs):
@@ -63,7 +62,7 @@ def test_a_sourced_definition_preserves_the_process_boundary(release_inputs):
     assert not company_neutral(staged)
 
 
-def test_open_proposal_stays_out_of_the_working_core(release_inputs):
+def test_earlier_replay_precedes_the_approved_proposal(release_inputs):
     graph, rows = release_inputs
     citations = {URIRef(row["url"]) for row in BUILDER["read_sources"]()}
     BUILDER["check_held"](graph, rows, citations)

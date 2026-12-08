@@ -1,6 +1,6 @@
 # Business process coverage
 
-Commercial & Marketing remains open for the downstream evidence decision on Define Internal Marketing Communications Strategy. The current map retains the inherited definition. [Definition proposal and evidence](../batches/B158-internal-marketing-definition/README.md)
+B176 records the accepted internal marketing definition and handoff. Commercial & Marketing remains open for the regional planning and value-stream boundary checks in the table. [Definition and evidence](../batches/B176-internal-marketing-handoff/README.md)
 
 This is the working coverage register for the 1.0 acceptance review. It lists every Level 1 area in the current [process map](../process-authority/downstream_process_map.json). The release owner has yet to approve the table. The module review records the evidence and tests for the information model alongside this process review. [Module coverage review](../research/module-coverage-review.md) · [Acceptance criteria](../GOAL.md)
 

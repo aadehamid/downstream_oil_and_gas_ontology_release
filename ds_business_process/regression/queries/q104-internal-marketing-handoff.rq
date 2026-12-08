@@ -1,0 +1,22 @@
+# Q104. What directs internal marketing materials and who authorizes their release?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?strategy ?strategyParent ?definition ?strategyScope ?delivery ?deliveryParent ?input ?deliveryScope WHERE {
+  VALUES (?strategy ?delivery) { (proc:DSBP-P-000484 proc:DSBP-P-000539) }
+  ?strategy a skos:Concept ;
+      dsbp:taxonomyLevel 5 ;
+      skos:broader ?strategyParent ;
+      skos:definition ?definition ;
+      skos:scopeNote ?strategyScope .
+  ?delivery a skos:Concept ;
+      dsbp:taxonomyLevel 5 ;
+      skos:broader ?deliveryParent ;
+      dsbp:keyInputFlow ?input ;
+      skos:scopeNote ?deliveryScope .
+  FILTER(STRSTARTS(STR(?deliveryScope), "Use the approved communications plan"))
+  FILTER NOT EXISTS { ?strategy owl:deprecated true }
+  FILTER NOT EXISTS { ?delivery owl:deprecated true }
+}
