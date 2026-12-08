@@ -1,6 +1,6 @@
 """Run the Core release checks against a verified package snapshot."""
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
+
+import core_iof
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
@@ -87,6 +89,8 @@ def run(checks, release, index, *, preview):
         audit.verify_package_artifacts(copy, selection, verifier)
         row, = [item for item in selection["inputs"] if item["module"] == "core"]
         candidate = Graph().parse(data=verifier.read_package_file(copy, row["path"]), format="turtle")
+        mapping_path = str(PurePosixPath(row["path"]).with_name(verifier.MAPPING_FILE))
+        mapping = verifier.read_package_file(copy, mapping_path)
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)
@@ -95,6 +99,10 @@ def run(checks, release, index, *, preview):
         terms = checks.read_map(migration / "core-term-map.csv")
         sources = checks.read_map(migration / "core-source-map.csv")
         facts = checks.read_map(migration / "core-fact-map.csv")
+        integration_row, = [item for item in selection["inputs"] if item["module"] == "integration"]
+        integration = Graph().parse(data=verifier.read_package_file(copy, integration_row["path"]), format="turtle")
+        integration_baseline = checks.load(checks.RELEASES / "integration/2.5.0/integration.ttl")
+        integration_terms = checks.read_map(migration / "integration-term-map.csv")
         approved = checks.read_approved(migration / "core-approved.txt") | archived_stubs(
             checks.read_map(ARCHIVE_MAP), facts, baseline, authoring)
         removals = checks.read_removals(migration / "core-removals.txt")
@@ -111,7 +119,9 @@ def run(checks, release, index, *, preview):
             "V2": lambda: checks.nothing_lost(baseline, rows, candidate)
                 + checks.terms_moved(baseline, terms, candidate)
                 + checks.sources_moved(baseline, sources, candidate)
-                + checks.facts_dispositioned(baseline, facts, candidate, rows),
+                + checks.facts_dispositioned(baseline, facts, candidate, rows)
+                + checks.integration_terms_moved(integration_baseline, integration_terms, integration)
+                + core_iof.verify(mapping, candidate),
             "V3": lambda: checks.only_approved_changed(
                 baseline, authoring, rows, approved, frozenset({SKOS.notation})),
             "V4": lambda: checks.structure(candidate, shapes),

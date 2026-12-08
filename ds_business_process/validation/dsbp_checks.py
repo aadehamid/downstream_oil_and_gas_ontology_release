@@ -680,6 +680,45 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     return fails
 
 
+def integration_terms_moved(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Graph) -> list[str]:
+    """Check the cross-namespace Integration term ledger against its published predecessor."""
+    expected = {
+        str(subject) for subject in baseline.subjects(RDF.type, None)
+        if isinstance(subject, URIRef) and (subject, RDF.type, DCTERMS.BibliographicResource) not in baseline
+    }
+    seen = {}
+    targets = set()
+    findings = []
+    for row in rows:
+        old, new, status = row["baseline_iri"], row["new_iri"], row["status"]
+        seen[old] = seen.get(old, 0) + 1
+        if any(not row.get(field, "").strip() for field in ("basis", "note", "decision")):
+            findings.append(f"V2: Integration term {old} lacks a disposition record.")
+        if status == "modified":
+            target = URIRef(new)
+            previous_types = set(baseline.objects(URIRef(old), RDF.type))
+            if not new.startswith(str(DSBP)) or not previous_types or previous_types != set(
+                candidate.objects(target, RDF.type)
+            ):
+                findings.append(f"V2: Integration successor {new!r} does not preserve the types of {old}.")
+            if target in targets:
+                findings.append(f"V2: Integration successor {new!r} is assigned more than once.")
+            targets.add(target)
+        elif status != "excluded" or new:
+            findings.append(f"V2: Integration term {old} has an invalid disposition or successor.")
+        for related in row["related_reference"].split(" | "):
+            if related.startswith(str(DSBP)) and (URIRef(related), RDF.type, None) not in candidate:
+                findings.append(f"V2: Integration comparison term {related} is missing.")
+    findings.extend(f"V2: Integration term {old} has {seen.get(old, 0)} rows, expected one."
+                    for old in sorted(expected) if seen.get(old, 0) != 1)
+    findings.extend(f"V2: Integration map contains a row for non-vocabulary IRI {old}."
+                    for old in sorted(seen.keys() - expected))
+    terms_in_candidate = {str(term) for triple in candidate for term in triple if isinstance(term, URIRef)}
+    findings.extend(f"V2: predecessor Integration term {old} remains in the candidate."
+                    for old in sorted(expected & terms_in_candidate))
+    return findings
+
+
 # V3 ---------------------------------------------------------------------------------------------------------------
 def _same_predicate(p: URIRef) -> URIRef:
     """A module term or a source record moved from the old namespace to the new one with its local path is the same
