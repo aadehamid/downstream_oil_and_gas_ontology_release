@@ -8,15 +8,17 @@ import re
 
 import pyoxigraph as ox
 from pyshacl import validate
-from rdflib import Graph, Literal, URIRef
+from rdflib import Dataset, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS
 
 from build_index import MODULE_NAMESPACE, read_operator_file
-from export_technical_discovery import deployment_base
+from export_technical_discovery import DS, deployment_base
 from load_fuseki import (
     ACTIONS, STORE_ERRORS, append_model_dataset, local_store,
     operate_overlay_graphs, release_dataset, with_named_overlay,
 )
+
+from technical_deployment_mapping import reviewed_measure, selected_kpi_graph
 
 DIGEST = re.compile(r"[a-f0-9]{64}")
 CAPTURE_KINDS = ("databricks", "genie", "mapping")
@@ -88,10 +90,18 @@ def read_technical_dataset(path, digest, reference, commit, rdfstore):
     for subject, predicate, value in graph:
         if not str(subject).startswith(str(namespace)) and predicate != namespace["profile/declaredLayer"]:
             raise ValueError("Technical assertions outside the deployment namespace must be declared layer links.")
-    # Shape targets reference facts across the selected package graphs.
-    # Only this validation view is a union; the published dataset keeps its graph names.
-    triples = (ox.Triple(quad.subject, quad.predicate, quad.object) for quad in reference)
-    combined = Graph().parse(data=ox.serialize(triples, format=ox.RdfFormat.N_TRIPLES), format="nt")
+    selected = Dataset(default_union=True).parse(
+        data=ox.serialize(reference, format=ox.RdfFormat.N_QUADS), format="nquads",
+    )
+    measures = set(graph.objects(None, DS.implements)) | set(graph.objects(None, DS.reportsMeasure))
+    if measures:
+        kpi = selected_kpi_graph(selected)
+        for measure in sorted(measures):
+            reviewed_measure(str(measure) if isinstance(measure, URIRef) else None, selected, kpi)
+
+    # SHACL spans the reference graphs. Measure eligibility uses their original scopes above.
+    combined = Graph()
+    combined.addN((*triple, combined) for triple in selected.triples((None, None, None)))
     combined += graph
     conforms, _, _ = validate(combined, shacl_graph=technical_shapes(reference, rdfstore), inference="rdfs")
     if not conforms:

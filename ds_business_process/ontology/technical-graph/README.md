@@ -81,7 +81,7 @@ Only list derivations the underlying record establishes. A run can generate seve
 
 ## Rehearse the Technical Graph in RDF stores
 
-Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. A marked preview is for rehearsal.
+Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. It checks that implemented and reported measures have active definitions in the selected KPI version graph. A marked preview is for rehearsal.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/technical_rdf_stores.py
 uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \

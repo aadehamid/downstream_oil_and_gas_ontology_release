@@ -7,13 +7,13 @@ from pathlib import Path
 import pyoxigraph as ox
 import pytest
 from rdflib import Literal, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
-from export_technical_discovery import export
+from export_technical_discovery import DS, export
 from technical_rdf_stores import MODULE_NAMESPACE, read_technical_dataset, rehearse_rows
 from test_load_fuseki import rdfstore
 from test_technical_execution_evidence import recorded
-from test_technical_deployment_mapping import approved
+from test_technical_deployment_mapping import KPI_GRAPH, MEASURE, OTHER_GRAPH, approved
 from test_export_technical_discovery import DEPLOY, observation_graph
 from technical_deployment_mapping import Reference
 
@@ -24,9 +24,7 @@ SHAPES = ox.NamedNode(f"{MODULE_NAMESPACE}technical-graph/1.0.0-rc.2/shapes")
 @pytest.fixture
 def selection(recorded, rdfstore, tmp_path):
     raw, reviewed, reference = recorded
-    context = ox.NamedNode(f"{MODULE_NAMESPACE}technical-graph/1.0.0-rc.2")
-    dataset = ox.Dataset(ox.Quad(triple.subject, triple.predicate, triple.object, context)
-                         for triple in ox.parse(reference.graph.serialize(format="nt"), format=ox.RdfFormat.N_TRIPLES))
+    dataset = ox.Dataset(ox.parse(reference.graph.serialize(format="nquads"), format=ox.RdfFormat.N_QUADS))
     for triple in ox.parse(path=TECH / "technical-graph-shapes.ttl", format=ox.RdfFormat.TURTLE):
         dataset.add(ox.Quad(triple.subject, triple.predicate, triple.object, SHAPES))
     digest = rdfstore.dataset_hash(dataset)
@@ -116,3 +114,45 @@ def test_refuses_a_fuseki_dataset_with_an_unselected_named_graph(selection, acti
     assert report["graph_counts"]["urn:unexpected:graph"] == [0, 1]
     with pytest.raises(ValueError, match="differs from the verified starting selection"):
         operate_overlay_graphs(Store(), reference, overlay, action, library, label="technical")
+
+
+@pytest.mark.parametrize("predicate", [DS.implements, DS.reportsMeasure])
+def test_saved_measure_links_use_only_the_selected_kpi_graph(selection, predicate):
+    path, _, reference, commit, rdfstore = selection
+    graph = observation_graph(path.read_bytes())
+    used = set(graph.subjects(predicate, MEASURE))
+    assert used
+    other_predicate = DS.reportsMeasure if predicate == DS.implements else DS.implements
+    for subject in graph.subjects(other_predicate, MEASURE):
+        graph.remove((subject, other_predicate, MEASURE))
+        if other_predicate == DS.implements:
+            graph.remove((subject, RDF.type, DS.MetricView))
+        else:
+            graph.remove((subject, RDF.type, DS.ReportedMeasure))
+    subject, = used
+    assert (subject, predicate, MEASURE) in graph
+
+    measure = ox.NamedNode(MEASURE)
+    assertion = ox.Quad(measure, ox.NamedNode(RDF.type), ox.NamedNode(DS.MeasureDefinition), ox.NamedNode(KPI_GRAPH))
+    assert assertion in reference
+    reference.remove(assertion)
+    reference.add(ox.Quad(assertion.subject, assertion.predicate, assertion.object, ox.NamedNode(OTHER_GRAPH)))
+    capture, = graph.subjects(DEPLOY["profile/referenceSha256"], None)
+    graph.set((capture, DEPLOY["profile/referenceSha256"], Literal(rdfstore.dataset_hash(reference))))
+    rewrite(path, graph)
+
+    with pytest.raises(ValueError, match="selected KPI package has no measure definition"):
+        checked(path, reference, commit, rdfstore)
+
+
+def test_saved_measure_links_refuse_a_deprecated_definition(selection):
+    path, _, reference, commit, rdfstore = selection
+    reference.add(ox.Quad(ox.NamedNode(MEASURE), ox.NamedNode(OWL.deprecated), ox.Literal(True),
+                          ox.NamedNode(KPI_GRAPH)))
+    graph = observation_graph(path.read_bytes())
+    capture, = graph.subjects(DEPLOY["profile/referenceSha256"], None)
+    graph.set((capture, DEPLOY["profile/referenceSha256"], Literal(rdfstore.dataset_hash(reference))))
+    rewrite(path, graph)
+
+    with pytest.raises(ValueError, match="selected reference target is deprecated"):
+        checked(path, reference, commit, rdfstore)
