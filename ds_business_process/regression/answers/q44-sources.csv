@@ -2415,6 +2415,11 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000909,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000909,http://purl.org/dc/terms/source,https://www.ferc.gov/electric-power-markets,Electric Power Markets
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000909,http://purl.org/dc/terms/source,https://www.ferc.gov/sites/default/files/2020-07/07-2019-E-4.pdf,"North American Natural Resources, Inc., 168 FERC ¶ 61,041"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000909,http://purl.org/dc/terms/source,https://www.fourleafdigital.shell.com/webapps/power_player/,Shell & The Integrated Power System
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000910,http://purl.org/dc/terms/source,https://enterpriseproducts.com/operations/natural-gas-liquids/,Natural Gas Liquids
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000910,http://purl.org/dc/terms/source,https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/transporting-and-storing-hydrocarbon-gas-liquids.php,Transporting and storing hydrocarbon gas liquids
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000910,http://purl.org/dc/terms/source,https://www.oneok.com/customers/ngl,Natural Gas Liquids
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000910,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1397516/000156459014005014/rexx-ex103_20140930315.htm,"Natural Gas Liquids Fractionation, Exchange and Marketing Agreement (Bluestone)"
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000910,http://purl.org/dc/terms/source,https://www.targaresources.com/operations/logistics-transportation-segment,Logistics & Transportation Segment
 https://w3id.org/ds-bp/ontology/produces,http://purl.org/dc/terms/source,https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl,The Data Product (DPROD) Ontology
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1,"26 CFR 48.4081-1, Taxable fuel; definitions"
 https://w3id.org/ds-bp/ontology/product,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"

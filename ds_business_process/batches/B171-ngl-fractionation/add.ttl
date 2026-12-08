@@ -1,0 +1,19 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000910 a skos:Concept ;
+    dcterms:source <https://enterpriseproducts.com/operations/natural-gas-liquids/>,
+        <https://www.oneok.com/customers/ngl>,
+        <https://www.targaresources.com/operations/logistics-transportation-segment>,
+        <https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/transporting-and-storing-hydrocarbon-gas-liquids.php>,
+        <https://www.sec.gov/Archives/edgar/data/1397516/000156459014005014/rexx-ex103_20140930315.htm> ;
+    skos:broader proc:DSBP-P-000682 ;
+    skos:changeNote "B171 adds this process under DSBP-DEC-0301."@en ;
+    skos:definition "Separate mixed natural gas liquids into product streams that meet the applicable specifications."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000910" ;
+    skos:prefLabel "Fractionate Natural Gas Liquids"@en ;
+    skos:scopeNote "Extraction from natural gas, chemical conversion of the separated products, storage and transport have separate process scopes. A fractionator can receive mixed liquids from more than one source and hand product streams to storage, transport or consuming processes. Product and delivery specifications follow the applicable agreement or standard."@en ;
+    dsbp:taxonomyLevel 2 .

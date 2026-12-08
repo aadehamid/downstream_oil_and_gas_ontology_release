@@ -1281,6 +1281,7 @@ DSBP-P-000906
 DSBP-P-000907
 DSBP-P-000908
 DSBP-P-000909
+DSBP-P-000910
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1339,6 +1340,7 @@ https://docs.transmountain.com/Tolls-and-Tariffs/Service-Standards-Issue-No.10.p
 https://doi.org/10.1007/978-3-319-42421-7_3
 https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default
 https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf
+https://enterpriseproducts.com/operations/natural-gas-liquids/
 https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept
 https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
@@ -2217,6 +2219,7 @@ https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-3
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp
 https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php
+https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/transporting-and-storing-hydrocarbon-gas-liquids.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php
 https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php
@@ -2285,6 +2288,7 @@ https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/Termsan
 https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf
 https://www.naesb.org/wgq/imp.asp
 https://www.nyelubricants.com/new-video-research-development-at-fuchs
+https://www.oneok.com/customers/ngl
 https://www.osha.gov/recordkeeping
 https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf
 https://www.pcisecuritystandards.org/standards/pci-dss/
@@ -2308,6 +2312,7 @@ https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualre
 https://www.sec.gov/Archives/edgar/data/1323468/000110465926021381/glp-20251231x10k.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm
+https://www.sec.gov/Archives/edgar/data/1397516/000156459014005014/rexx-ex103_20140930315.htm
 https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1504461/000150446126000012/ngl-20260331.htm
 https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm
@@ -2362,6 +2367,7 @@ https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-repor
 https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en
 https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331
 https://www.synchrony.com/phillips66
+https://www.targaresources.com/operations/logistics-transportation-segment
 https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf
 https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf
 https://www.uspto.gov/trademarks/basics

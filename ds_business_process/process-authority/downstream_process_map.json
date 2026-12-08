@@ -3560,6 +3560,13 @@
             "level": 2,
             "name": "Dispatch Products from Production Sites",
             "description": "Release finished products, blendstocks and other intermediates from a refinery or other production site for physical shipment to a customer or another site, including a plant or storage facility operated by the same company."
+          },
+          {
+            "id": "DSBP-P-000910",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000910",
+            "level": 2,
+            "name": "Fractionate Natural Gas Liquids",
+            "description": "Separate mixed natural gas liquids into product streams that meet the applicable specifications."
           }
         ]
       },

@@ -12100,6 +12100,21 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Use the existing trade-capture, confirmation and settlement processes for their assigned work. The market or utility retains grid operation. The assigned resource operator retains physical generation. Fuel transactions and environmental attributes retain their own identities. A power contract can include attributes when its terms specify them. Schedule, settle and pay through the applicable roles and agreements."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000910> a skos:Concept ;
+    dcterms:source <https://enterpriseproducts.com/operations/natural-gas-liquids/>,
+        <https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/transporting-and-storing-hydrocarbon-gas-liquids.php>,
+        <https://www.oneok.com/customers/ngl>,
+        <https://www.sec.gov/Archives/edgar/data/1397516/000156459014005014/rexx-ex103_20140930315.htm>,
+        <https://www.targaresources.com/operations/logistics-transportation-segment> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> ;
+    skos:changeNote "B171 adds this process under DSBP-DEC-0301."@en ;
+    skos:definition "Separate mixed natural gas liquids into product streams that meet the applicable specifications."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000910" ;
+    skos:prefLabel "Fractionate Natural Gas Liquids"@en ;
+    skos:scopeNote "Extraction from natural gas, chemical conversion of the separated products, storage and transport have separate process scopes. A fractionator can receive mixed liquids from more than one source and hand product streams to storage, transport or consuming processes. Product and delivery specifications follow the applicable agreement or standard."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12198,6 +12213,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:hasVersion "Publisher PDF on the access date"@en ;
     dcterms:publisher "TotalEnergies Marketing UK"@en ;
     dcterms:title "General Conditions of Purchase for Goods, Works and/or Services"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://enterpriseproducts.com/operations/natural-gas-liquids/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "Enterprise Products"@en ;
+    dcterms:title "Natural Gas Liquids"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept> a dcterms:BibliographicResource ;
@@ -14324,6 +14345,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Definitions, Sources and Explanatory Notes: Petroleum Refining & Processing, Refinery Net Production"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/transporting-and-storing-hydrocarbon-gas-liquids.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Transporting and storing hydrocarbon gas liquids"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.eia.gov/energyexplained/oil-and-petroleum-products/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date (no date shown)"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -14497,6 +14524,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Research & Development at FUCHS"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.oneok.com/customers/ngl> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "ONEOK"@en ;
+    dcterms:title "Natural Gas Liquids"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "effective 2009-08-18; cancelled in 2017 after it was incorporated into CPL 03-00-021, as its cover note says"@en ;
     dcterms:issued "2009-08-18"^^xsd:date ;
@@ -14549,6 +14582,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Global Partners LP"@en ;
     dcterms:title "Global Partners LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1397516/000156459014005014/rexx-ex103_20140930315.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Exhibit 10.3 agreement dated 22 August 2014"@en ;
+    dcterms:issued "2014-08-22"^^xsd:date ;
+    dcterms:publisher "Rex Energy Corporation"@en ;
+    dcterms:title "Natural Gas Liquids Fractionation, Exchange and Marketing Agreement (Bluestone)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552000-26-000009; agreement effective 2026-01-01"@en ;
@@ -14682,6 +14722,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Synchrony (issuer of Phillips 66's branded credit card)"@en ;
     dcterms:title "Phillips 66 Credit Card Rewards Program"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.targaresources.com/operations/logistics-transportation-segment> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "Targa Resources"@en ;
+    dcterms:title "Logistics & Transportation Segment"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "SD Pipeline-2021-01G, effective 2026-01-16 to 2027-01-15"@en ;
@@ -18705,26 +18751,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
-    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
-    skos:editorialNote "DSBP-DEC-0046 places crude gathering and NGL fractionation here; a later batch adds them once their evidence row is cited."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000682" ;
-    skos:prefLabel "Midstream & Logistics"@en ;
-    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization. Dispatch Products from Production Sites covers physical release from refineries and other production plants across transport modes. The mode services cover the subsequent carriage."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:priorPreferredLabel "Midstream"@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> a skos:Concept ;
     dcterms:source <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
         <https://www.irs.gov/forms-pubs/about-form-1120>,
@@ -18940,6 +18966,26 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
     dsbp:primaryPurpose "Anchor the operating side of the enterprise downstream taxonomy — a navigation root grouping Commercial & Marketing, Refining, and in-scope Midstream activities."@en ;
     dsbp:taxonomyLevel 0 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1506307/000150630726000011/kmi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "Dispatch boundary clarified by B90 under DSBP-DEC-0216."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0025; DSBP-DEC-0046)."@en ;
+    skos:definition "Transport, terminal, store and handle crude oil, intermediates and refined products between supply points, refineries, terminals and distribution locations, so that product is where it is needed, in the quantity and quality agreed."@en ;
+    skos:editorialNote "Crude gathering follows the scope boundary in DSBP-DEC-0130. B171 adds Fractionate Natural Gas Liquids under DSBP-DEC-0301."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000682" ;
+    skos:prefLabel "Midstream & Logistics"@en ;
+    skos:scopeNote "Includes pipeline, marine, rail and truck transportation; terminal and tank-farm operations, with the controls on who may lift product at a terminal; storage; and blending outside refinery process units. The asset owner, the asset operator, the service provider and the service customer are separate roles, and one party may hold several. What is bought, sold and delivered belongs to Supply & Trading, and planning volumes and timing belongs to Planning, Scheduling & Optimization. Dispatch Products from Production Sites covers physical release from refineries and other production plants across transport modes. The mode services cover the subsequent carriage."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:priorPreferredLabel "Midstream"@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682> a dcterms:BibliographicResource ;
     dcterms:identifier "20682" ;

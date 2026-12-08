@@ -11,7 +11,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+POWER_OUTPUTS = HISTORY["CORE_OUTPUTS"]
 
 
 def test_power_execution_preserves_trade_capture_and_settlement():
@@ -41,4 +41,9 @@ def test_power_execution_preserves_trade_capture_and_settlement():
 
 
 def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py",
+        POWER_OUTPUTS,
+        tmp_path,
+        expected_commit="b53ff804010d4ffa45b65cd02b16cb5397a63276",
+    )

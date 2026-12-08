@@ -520,5 +520,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q98-power-trading"]
+  },
+  "ngl-fractionation": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q99-ngl-fractionation"]
   }
 }
