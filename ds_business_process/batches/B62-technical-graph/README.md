@@ -39,8 +39,8 @@ other recorded inputs, including those without a source-system link.
 ## Find governance evidence on a reported source chain
 
 [Q46d](../../regression/queries/q46d-recorded-governance-dependencies.rq)
-finds explicit access rights and policy topics for resources reached by
-recorded version lineage. The deployment supplies a selected scheme of
+finds explicit access rights and policy topics on recorded paths to
+an identified source-system version. The deployment supplies a selected scheme of
 governance reasons and a scoped set of records. The query matches the
 scheme's identifiers. It reports the source system, the governed resource,
 the kind of evidence and the exact rights statement or attached policy.
@@ -49,8 +49,11 @@ System-level evidence names the source system reached by the report.
 Evidence for an asset requires a version of that asset on the path.
 Evidence recorded for a version requires that exact version. The
 [fixture](fixtures/governed-source-chain.ttl) distinguishes these scopes
-and excludes an unused snapshot, an untraced table, a foreign scheme and
-a policy with only a matching name. Attach an ODRL policy only to a
+and excludes an unused snapshot, an untraced table, foreign-scheme
+terms, untyped rights or topics, and a policy with only a matching name.
+The older Q7 also flagged a system from a classification on any table in
+its inventory. Use this answer for assets and versions on the recorded
+report path. Attach an ODRL policy only to a
 resource that is the target of its rules. The answer reports the link
 and the selected topic. Use the governing authority and the applicable
 policy to decide legal scope or access. [Expected answers](../../regression/answers/q46d-recorded-governance-dependencies.csv)

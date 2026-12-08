@@ -83,7 +83,8 @@ WHERE {
   }
   UNION {
     ?governed odrl:hasPolicy ?policy .
-    ?policy a/rdfs:subClassOf* odrl:Policy ; dcterms:subject ?policyClass .
+    VALUES ?policyType { odrl:Policy odrl:Set odrl:Offer odrl:Agreement }
+    ?policy a/rdfs:subClassOf* ?policyType ; dcterms:subject ?policyClass .
     ?policyClass a skos:Concept ; skos:inScheme profile:governanceReasons .
     FILTER(isIRI(?governed) && isIRI(?policy) && isIRI(?policyClass))
   }
