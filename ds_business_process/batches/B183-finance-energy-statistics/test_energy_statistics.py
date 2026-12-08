@@ -40,6 +40,7 @@ def test_reporting_retains_its_finance_placement_and_cites_the_four_programs():
     assert set(graph.objects(REPORTING, DCTERMS.source)) == FORMS
     assert FORMS <= set(graph.objects(FINANCE, DCTERMS.source))
     assert BUILDER["NEW_CLAUSE"] in graph.value(FINANCE, SKOS.definition, any=False)
+    assert any(BUILDER["NEW_INPUTS"] in note for note in graph.objects(FINANCE, SKOS.scopeNote))
     for form in FORMS:
         require_public_bibliography(graph, form)
 

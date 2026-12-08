@@ -1632,7 +1632,7 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B51 and B178 replace these working files. These hashes pin the current B35 builder output.
+# B51, B178 and B181 replace these working files. These hashes pin the current B35 builder output.
 B35_PRE_REPOINT_HASHES = {
     "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
