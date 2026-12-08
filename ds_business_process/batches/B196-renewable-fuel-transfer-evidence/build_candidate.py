@@ -3,11 +3,14 @@
 import argparse
 from pathlib import Path
 import runpy
+import sys
 
 from rdflib import Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__":
+    sys.path.insert(0, str(HERE.parents[2]))
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 PREVIOUS = runpy.run_path(str(HERE.parent / "B191-core-party-reference-evidence/build_candidate.py"))
 HELPER = runpy.run_path(str(HERE.parent / "B129-petrochemical-production/build_candidate.py"))

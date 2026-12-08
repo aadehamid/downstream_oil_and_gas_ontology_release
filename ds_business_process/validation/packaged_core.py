@@ -9,7 +9,10 @@ from tempfile import TemporaryDirectory
 from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
-import core_iof
+if __package__:
+    from . import core_iof
+else:
+    import core_iof
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
