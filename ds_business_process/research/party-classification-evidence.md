@@ -20,7 +20,7 @@ A read-only probe on candidate `0af710b9` verified all nine original assertions.
 | OECD Competition in Road Fuel | 2026-12-08 18:23:08 | `703af3a04e4022c9913d69789b99adde9ea94585b83d9ba3b38033e387967abf` |
 | EIA Petroleum Marketing Monthly glossary | 2026-12-08 18:23:07 | `cda0bcccbfeb620a3d2da8422aafcee03a9554c69f3d2db8819fad4c00fd89c8` |
 | World Fuel North American land terms | 2026-12-08 18:28:45 | `602f20bd1311ab9305d40728929f7200e41f58181b7e00d327338026a28dbb37` |
-| CHS branded refined fuels terms | 2026-12-08 18:14:24 | `1011a21b8978df520bfbc361b6993845bc9d284c00930dc5facac6940455e87b` |
+| CHS branded refined fuels terms (publisher PDF) | 2026-12-08 18:14:24 | `1011a21b8978df520bfbc361b6993845bc9d284c00930dc5facac6940455e87b` |
 
 Quoted extracts support the ownership, payment, assurance and assignment comparisons.
 

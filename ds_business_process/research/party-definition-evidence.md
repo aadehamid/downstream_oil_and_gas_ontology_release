@@ -24,7 +24,7 @@ Colonial's tariff item 5 defines a consignee by the shipper's delivery direction
 | GS1 EPCIS 2.0.0 | 2026-12-08 18:15:30 | `6c9b2b51b41cd2cf169f6723001cac56a31c574e9c79ec8d4d52d2bf505f8eaa` |
 | GS1 CBV 2.0.0 | 2026-12-08 18:15:30 | `e7003e4ef71096e91cd366775f5efb2158fc72c3229d5d513b41d7499229586e` |
 | Colonial tariff | 2026-12-08 18:15:29 | `8b0e7a4312f5f98efd20c9f266db25fe98a18fbc9650ea50ca46219d5e86f505` |
-| CHS branded terms | 2026-12-08 18:14:24 | `1011a21b8978df520bfbc361b6993845bc9d284c00930dc5facac6940455e87b` |
+| CHS branded terms (publisher PDF) | 2026-12-08 18:14:24 | `1011a21b8978df520bfbc361b6993845bc9d284c00930dc5facac6940455e87b` |
 | 15 U.S.C. §2801 | 2026-12-08 18:15:42 | `ec5d6d3a8622cdffbc0686dc8cc2021dc5f183a23129d5a0fab6c1ad4fabbe2d` |
 
 ## Definitions proposed for review
