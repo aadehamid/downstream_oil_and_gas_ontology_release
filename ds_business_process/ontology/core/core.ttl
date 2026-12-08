@@ -15815,7 +15815,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
 <https://www.eia.gov/survey/form/eia_815/instructions.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "OMB 1905-0165 expires 2029-07-31"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "Form EIA-815 Monthly Bulk Terminal and Blender Report Instructions"@en ;
+    dcterms:title "Form EIA-815 Monthly Bulk Terminal Report Instructions"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/?id=renewable> a dcterms:BibliographicResource ;

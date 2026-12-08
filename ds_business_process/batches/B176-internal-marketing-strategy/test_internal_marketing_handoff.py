@@ -45,7 +45,7 @@ def test_strategy_and_delivery_keep_their_existing_authorities():
     assert {subject for subject, _, _ in before - after} == {strategy, delivery}
 
 
-def test_chain_reproduces_current_release_outputs(tmp_path):
+def test_chain_reproduces_historical_core_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
         HISTORICAL_FILES,
