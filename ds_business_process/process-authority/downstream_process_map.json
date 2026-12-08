@@ -3107,7 +3107,7 @@
                 "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000495",
                 "level": 3,
                 "name": "Market Sensing",
-                "description": "Continuously sense the market, technology, regulatory, and competitive signals relevant to downstream product and service innovation — a standing scan that feeds needs identification and planning with early, sourced, reliability-rated signals."
+                "description": "Maintain an ongoing scan of market, technology, regulatory and competitive signals relevant to downstream product and service innovation. Capture relevant signals with their sources and reliability assessments to inform innovation needs identification and planning."
               },
               {
                 "id": "DSBP-P-000496",

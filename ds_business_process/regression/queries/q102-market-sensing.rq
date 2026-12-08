@@ -1,0 +1,18 @@
+# Q102. What does Market Sensing pass to planning, and when does a signal become a governed finding?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?definition ?output ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000495 }
+  ?process a skos:Concept ;
+      skos:broader ?parent ;
+      dsbp:taxonomyLevel 3 ;
+      skos:definition ?definition ;
+      dsbp:primaryOutputFlow ?output ;
+      skos:scopeNote ?scope .
+  ?parent a skos:Concept ; dsbp:taxonomyLevel 2 .
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?parent owl:deprecated true }
+}

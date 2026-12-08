@@ -14,8 +14,9 @@ It reads the lists that hold the sources, and the working core for what cites th
 * `../ontology/core/core.ttl` and each module after it (`../ontology/<module>/<module>.ttl`, since batch B29): every
   `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
-It writes `sources.csv` (one row per source, or per module for the standards-by-module table) and `sources.md` (the
-counts and the flagged sources), plus the Core process trace to citations and comparisons.
+It writes `sources.csv` (one row per source, or per module for the standards-by-module table), `source-log.csv`
+(the cited records), `sources.md` (the counts and flagged sources), and the Core process trace to citations
+and comparisons.
 The lists stay the place a source is added; this register is only written from them,
 and its test fails when it is stale or when the core cites a source that no list holds.
 
