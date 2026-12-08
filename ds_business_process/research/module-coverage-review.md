@@ -394,7 +394,7 @@ For a utility constraint, test whether reduced steam availability invalidates a 
 
 DSBP-DEC-0298 confirms Refinery Production Planning and Scheduling (DSBP-P-000213) as a Level 2 child of Refining. Perplexity supported feasible site schedules and recommended removing the suggested daily cadence and broad utility-coordination wording from the parent definition. The site scheduling process may account for resource constraints. The three children cover Daily Execution Planning (DSBP-P-000214), Production Scheduling (DSBP-P-000218), and Energy & Utility Management (DSBP-P-000225). Production Scheduling develops the dated sequence.
 
-Proposed definition. “Translate refinery production targets and operating constraints into feasible site schedules. Sequence production activities and reconcile scheduled production requirements with available resources, including utilities, within operating limits.”
+DSBP-DEC-0299 records the approved definition. “Translate refinery production targets and operating constraints into feasible site schedules. Sequence production activities and reconcile scheduled production requirements with available resources, including utilities, within operating limits.”
 
 The review checked the four publisher records on 8 December 2026.
 
@@ -405,7 +405,7 @@ The review checked the four publisher records on 8 December 2026.
 | Bakheet Al-Rashidi, KNPC, *Best Practices in KNPC*, JCCP symposium, January 2012, slides 9 and 10 | The “Global 4-6 months rolling plan” sets “boundaries for further optimization by individual Refineries”. The framework separates Refinery Scheduling from Refinery Operations. The horizons describe the case. [Original presentation](https://www.jccp.or.jp/cms/wp-content/uploads/2026/09/S2-2-Mr.-Bakheet-Sh_Presentation.pdf) |
 | KNPC engineers and technology partners, *Real Time Online Energy Management at KNPC Refineries*, “What-if Planning” | A study assesses how a production-side change affects the utility system. That example supports treating resource availability and operating limits as model constraints. The source describes specialist energy analysis and leaves implementation with assigned operations. [Original paper](https://www.yokogawa.com/us/library/resources/white-papers/real-time-online-energy-management-at-knpc-refineries/) |
 
-Proposed scope boundary. Compare feasible schedule options within site constraints. Regional supply and commercial portfolio targets remain with the regional and commercial planning processes. Energy & Utility Management supplies relevant constraints and analysis. Operating permits, changes to operating limits and physical control follow assigned operations and engineering authority. Use a utility constraint case, a regional demand change and a site schedule change to test the distinctions. Keep any universal cadence, organization assignment or permit authority out of the definition.
+DSBP-DEC-0299 also records the approved scope. Compare feasible schedule options within site constraints. Regional supply and commercial portfolio targets remain with the regional and commercial planning processes. Energy & Utility Management supplies relevant constraints and analysis. Operating permits, changes to operating limits and physical control follow assigned operations and engineering authority. Use a utility constraint case, a regional demand change and a site schedule change to test the distinctions. Keep any universal cadence, organization assignment or permit authority out of the definition.
 
 ### Distribution planning and scheduling
 

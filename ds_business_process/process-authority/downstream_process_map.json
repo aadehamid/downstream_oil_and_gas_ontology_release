@@ -3568,7 +3568,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000213",
             "level": 2,
             "name": "Refinery Production Planning and Scheduling",
-            "description": "Refinery scheduling covering daily execution planning, production scheduling, and energy & utility management.",
+            "description": "Translate refinery production targets and operating constraints into feasible site schedules. Sequence production activities and reconcile scheduled production requirements with available resources, including utilities, within operating limits.",
             "children": [
               {
                 "id": "DSBP-P-000214",

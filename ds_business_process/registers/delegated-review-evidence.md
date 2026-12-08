@@ -22,7 +22,7 @@ The delegated reviewer of `6a21245e` independently confirmed four exact placemen
 
 | Process | Confirmed parent | Activity evidence and limit |
 | --- | --- | --- |
-| Refinery Production Planning and Scheduling (DSBP-P-000213), Level 2 | Refining (DSBP-P-000684) | Engen, KNPC and Petrobras distinguish plan targets from executable schedules. The placement follows DSBP-DEC-0022. The proposed definition and utility boundary remain under review. |
+| Refinery Production Planning and Scheduling (DSBP-P-000213), Level 2 | Refining (DSBP-P-000684) | Engen, KNPC and Petrobras distinguish plan targets from executable schedules. The placement follows DSBP-DEC-0022. DSBP-DEC-0299 records the later definition and utility boundary decision. |
 | Marketing (DSBP-P-000399), Level 2 | Commercial & Marketing (DSBP-P-000001) | Suncor, Murphy USA, ARKO and Sunoco cover several routes to market. DSBP-DEC-0219 records the placement. DSBP-DEC-0221 moves technical development to a separate branch. |
 | New Product & Service Development (DSBP-P-000492), Level 1 | Downstream Operations (DSBP-P-000676) | Shell, Chevron Oronite, TotalEnergies and bp corroborate development activities distinct from designing a commercial offer. DSBP-DEC-0221 and its amendments provide the placement. |
 | Manage Suppliers and Contractors (DSBP-P-000823), Level 2 | Procurement & Supply Chain (Goods and Services) (DSBP-P-000686) | Valero, Shell, bp and OSHA evidence distinguishes supplier review from assigned site responsibilities. DSBP-DEC-0220 and DSBP-DEC-0224 keep those boundaries. |

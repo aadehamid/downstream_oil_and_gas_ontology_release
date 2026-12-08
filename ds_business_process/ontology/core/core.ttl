@@ -12234,6 +12234,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
 
+<https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc-list-refining-case-studies/Engen%20RPMS%20Success%20Story_Final.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "February 2008 case study"@en ;
+    dcterms:publisher "Honeywell"@en ;
+    dcterms:title "Engen Petroleum Improves Plant Production Schedules and Maximizes Profitability with Honeywell’s RPMS"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
@@ -14369,6 +14375,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "ISO 690:2021, Information and documentation: Guidelines for bibliographic references and citations to information resources"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.jccp.or.jp/cms/wp-content/uploads/2026/09/S2-2-Mr.-Bakheet-Sh_Presentation.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "30th JCCP International Symposium January 2012"@en ;
+    dcterms:publisher "Japan Cooperation Center Petroleum"@en ;
+    dcterms:title "Best Practices in KNPC"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.law.cornell.edu/uscode/text/15/2801> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;
     dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
@@ -14652,6 +14664,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "WEX Inc. (issuer of Phillips 66's business fleet card)"@en ;
     dcterms:title "Phillips 66, Conoco, 76 Business Fleet Card"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.yokogawa.com/us/library/resources/white-papers/real-time-online-energy-management-at-knpc-refineries/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2013 paper"@en ;
+    dcterms:publisher "Yokogawa"@en ;
+    dcterms:title "Real Time Online Energy Management at KNPC Refineries"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "4th edition, 2020"@en ;
@@ -15909,14 +15927,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000213> a skos:Concept ;
+    dcterms:source <https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc-list-refining-case-studies/Engen%20RPMS%20Success%20Story_Final.pdf>,
+        <https://www.jccp.or.jp/cms/wp-content/uploads/2026/09/S2-2-Mr.-Bakheet-Sh_Presentation.pdf>,
+        <https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/>,
+        <https://www.yokogawa.com/us/library/resources/white-papers/real-time-online-energy-management-at-knpc-refineries/> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
+    skos:changeNote "B169 revises the refinery scheduling definition under DSBP-DEC-0299."@en,
+        "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
-    skos:definition "Refinery scheduling covering daily execution planning, production scheduling, and energy & utility management."@en ;
+    skos:definition "Translate refinery production targets and operating constraints into feasible site schedules. Sequence production activities and reconcile scheduled production requirements with available resources, including utilities, within operating limits."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000213" ;
     skos:prefLabel "Refinery Production Planning and Scheduling"@en ;
-    skos:scopeNote "Inter-refinery transfers of intermediate products (IRT) run through existing steps, not a separate process: regional targets that include refinery transfers; the refinery transfer optimization case; physical distribution scheduling, which nominates, loads, tracks, discharges and reconciles each movement (DSBP-P-000105 to DSBP-P-000108); inventory measurement and reconciliation (DSBP-P-000117, DSBP-P-000118); actual transfer volumes and costs for backcasting; and settlement of intermediates (DSBP-P-000307). Losses and gains on each transfer are reconciled in DSBP-P-000114 (the decision of 2026-10-19). The quality of a transferred intermediate is managed as feed to the receiving refinery (DSBP-P-000360, the decision of 2026-10-19); from the coverage check of these transfers (the decision of 2026-10-18)."@en ;
+    skos:scopeNote "Compare feasible schedule options within site constraints. Production Scheduling develops the dated sequence. Regional supply and commercial portfolio targets remain with the regional and commercial planning processes. Energy & Utility Management supplies relevant constraints and analysis. Operating permits, changes to operating limits and physical control follow assigned operations and engineering authority."@en,
+        "Inter-refinery transfers of intermediate products (IRT) run through existing steps, not a separate process: regional targets that include refinery transfers; the refinery transfer optimization case; physical distribution scheduling, which nominates, loads, tracks, discharges and reconciles each movement (DSBP-P-000105 to DSBP-P-000108); inventory measurement and reconciliation (DSBP-P-000117, DSBP-P-000118); actual transfer volumes and costs for backcasting; and settlement of intermediates (DSBP-P-000307). Losses and gains on each transfer are reconciled in DSBP-P-000114 (the decision of 2026-10-19). The quality of a transferred intermediate is managed as feed to the receiving refinery (DSBP-P-000360, the decision of 2026-10-19); from the coverage check of these transfers (the decision of 2026-10-18)."@en ;
     dsbp:priorPreferredLabel "Refinery Scheduling"@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -19330,15 +19354,6 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "ISDA Master Agreements and User Guides"@en ;
     rdfs:comment "The page returned almost no text on 2026-11-28, so the listing could not be confirmed"@en .
 
-<https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Vol. 29, No. 2"@en ;
-    dcterms:issued "2012-06"^^xsd:gYearMonth ;
-    dcterms:publisher "Brazilian Society of Chemical Engineering (Brazilian Journal of Chemical Engineering)"@en ;
-    dcterms:rights "Planning-versus-scheduling separation and monthly rolling plan evidence; evidence only"@en ;
-    dcterms:title "Refinery production planning and scheduling: the refining core business"@en ;
-    rdfs:comment "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
-
 <https://doi.org/10.1007/978-3-319-42421-7_3> a dcterms:BibliographicResource ;
     dcterms:hasVersion "chapter in Optimization and Decision Support Systems for Supply Chains"@en ;
     dcterms:issued "2016-09-14"^^xsd:date ;
@@ -19354,6 +19369,15 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:rights "Planning-versus-scheduling decision separation; evidence only"@en ;
     dcterms:title "Modeling for Integrated Refinery Planning with Crude-oil Scheduling"@en ;
     rdfs:comment "No date is printed on the paper"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Vol. 29, No. 2"@en ;
+    dcterms:issued "2012-06"^^xsd:gYearMonth ;
+    dcterms:publisher "Brazilian Society of Chemical Engineering (Brazilian Journal of Chemical Engineering)"@en ;
+    dcterms:rights "Planning-versus-scheduling separation and monthly rolling plan evidence; evidence only"@en ;
+    dcterms:title "Refinery production planning and scheduling: the refining core business"@en ;
+    rdfs:comment "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;

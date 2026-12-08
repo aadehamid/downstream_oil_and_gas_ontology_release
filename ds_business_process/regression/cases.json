@@ -510,5 +510,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q96-workforce-coverage"]
+  },
+  "refinery-scheduling": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q97-refinery-scheduling"]
   }
 }

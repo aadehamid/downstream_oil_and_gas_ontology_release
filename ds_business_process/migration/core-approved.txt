@@ -1353,6 +1353,7 @@ https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.p
 https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50b5dc8f-8274-d8dc-2b50-8357eea1e617?version=1.0&t=1784637922000&download=true
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
 https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf
+https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc-list-refining-case-studies/Engen%20RPMS%20Success%20Story_Final.pdf
 https://reladyne.com/products-solutions/by-brand/
 https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/
 https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf
@@ -2263,6 +2264,7 @@ https://www.iso.org/standard/64076.html
 https://www.iso.org/standard/65694.html
 https://www.iso.org/standard/70636.html
 https://www.iso.org/standard/72642.html
+https://www.jccp.or.jp/cms/wp-content/uploads/2026/09/S2-2-Mr.-Bakheet-Sh_Presentation.pdf
 https://www.law.cornell.edu/cfr/text/17/229.101
 https://www.law.cornell.edu/cfr/text/17/229.106
 https://www.law.cornell.edu/cfr/text/17/229.303
@@ -2368,6 +2370,7 @@ https://www.w3.org/TR/skos-reference/
 https://www.w3.org/TR/swbp-n-aryRelations/
 https://www.wexinc.com/solutions/fleet-cards/select/conoco-fleet-card/
 https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf
+https://www.yokogawa.com/us/library/resources/white-papers/real-time-online-energy-management-at-knpc-refineries/
 informedBy
 it-services
 keyInputFlow
