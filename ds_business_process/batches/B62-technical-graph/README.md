@@ -121,4 +121,19 @@ The 1.2 question runner joined a company governance graph and a technical graph 
 
 For the fourth question, report the source's governance statement alongside the recorded lineage path. Join on approved identifiers and retain the date and provenance of the governance statement. Use each predicate for its stated role. PROV-O derivation relates entities, DCAT themes categorize a resource, and access rights describe who can access it or its security status. An ODRL policy linked through `odrl:hasPolicy` applies to the identified asset. Copying that link onto the report would assert that the report is also a policy target. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [DCAT 3 themes](https://www.w3.org/TR/vocab-dcat-3/#Property:resource_theme) · [DCAT 3 access rights](https://www.w3.org/TR/vocab-dcat-3/#Property:resource_access_rights) · [ODRL target policy property](https://www.w3.org/TR/odrl-model/#x2-2-3-target-policy-property)
 
-Use separate evidence for a measure's own classification, financial control scope and control execution. A missing or ambiguous mapping leaves applicability unresolved. The proposed join and its expired, absent and ambiguous mapping cases still need implementation and replay against an approved deployment model.
+Use separate evidence for a measure's own classification, financial control scope and control execution. A missing or ambiguous mapping leaves applicability unresolved. Use the saved-input check below to evaluate active mappings. The deployment governance export and live join still need verification.
+
+### Check governance against a saved Technical Graph
+
+Use a verified bundle and the reviewed Technical Graph N-Quads from the [export procedure](../../ontology/technical-graph/README.md#export-saved-table-discovery-evidence). Save the governance review as JSON in the private operator directory. Set `as_of` to the date of the question. Put each approved asset or system IRI and its governance IRI in `mappings` as `source` and `target`. In `statements`, record each `target`, `predicate`, `value` and `evidence` as full IRIs. The evidence identifies the governance record that supports the statement. Each mapping and statement starts on its `valid_from` date and ends before its optional `valid_until` date. Use YYYY-MM-DD dates.
+
+Set `bundle`, `index` and `technical` to the selected files and `governance` to the reviewed JSON. Set `technical_sha256` and `governance_sha256` to the digests recorded at review. Use `--preview` only with a marked preview index.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/report_governed_lineage.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/report_governed_lineage.py \
+    --release-tree "$bundle" --index "$index" --technical "$technical" --technical-sha256 "$technical_sha256" \
+    --governance "$governance" --governance-sha256 "$governance_sha256"
+```
+
+Each row gives one shortest recorded version path to a contributing asset. An explicitly linked source system gets its own row. The answer preserves the original governance predicate and evidence IRI. It reports whether a mapping is absent, ambiguous, or has no active statement as of the selected date. It reads local files and writes JSON to standard output. Keep the reviewed input files and resulting report together. The live governance export, schema mapping and composite-store rehearsal remain open.
