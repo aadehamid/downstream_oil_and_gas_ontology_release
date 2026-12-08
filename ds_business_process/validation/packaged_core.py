@@ -70,6 +70,31 @@ def clean_selection(audit, repo):
     return head
 
 
+def fibo_mapping_findings(bundle, selection, verifier, publisher_file):
+    """Check the packaged FIBO mapping after the index and files are verified."""
+    party_row, = [item for item in selection["inputs"] if item["module"] == "party"]
+    party_path = party_row["path"]
+    mapping_path = PurePosixPath(party_path).with_name(verifier.MAPPING_FILE)
+    if not (bundle / mapping_path).is_file():
+        return ["V2: the packaged Party module must carry the approved FIBO mapping table."]
+    if publisher_file is None:
+        return ["V2: supply --fibo-caa-source to verify the packaged Party mapping."]
+    party = Graph().parse(data=verifier.read_package_file(bundle, party_path), format="turtle")
+    findings = party_fibo.verify(
+        verifier.read_package_file(bundle, mapping_path), party, verifier.read_operator_file(publisher_file)
+    )
+    paths = {item["path"] for item in selection["inputs"]}
+    for records in selection["packageRecords"].values():
+        paths.update(records[kind]["path"] for kind in ("catalog", "shapes"))
+    for path in sorted(paths):
+        graph = party if path == party_path else Graph().parse(
+            data=verifier.read_package_file(bundle, path), format="turtle"
+        )
+        if party_fibo.contains_fibo_terms(graph):
+            findings.append(f"V2: FIBO ClientsAndAccounts terms must stay outside release RDF: {path}.")
+    return findings
+
+
 def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source=None):
     audit, replay = import_package_tools()
     repo = PROJECT.parent
@@ -108,27 +133,7 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
             kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
             publisher = verifier.read_operator_file(kpionto_source)
             kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
-        fibo_findings = []
-        party_row, = [item for item in selection["inputs"] if item["module"] == "party"]
-        party_mapping = PurePosixPath(party_row["path"]).with_name(verifier.MAPPING_FILE)
-        if not (copy / party_mapping).is_file():
-            fibo_findings.append("V2: the packaged Party module must carry the approved FIBO mapping table.")
-        elif fibo_caa_source is None:
-            fibo_findings.append("V2: supply --fibo-caa-source to verify the packaged Party mapping.")
-        else:
-            party = Graph().parse(data=verifier.read_package_file(copy, party_row["path"]), format="turtle")
-            fibo_findings.extend(party_fibo.verify(
-                verifier.read_package_file(copy, party_mapping), party, verifier.read_operator_file(fibo_caa_source)
-            ))
-            graphs = {item["path"] for item in selection["inputs"]}
-            for records in selection["packageRecords"].values():
-                graphs.update(records[kind]["path"] for kind in ("catalog", "shapes"))
-            for path in sorted(graphs):
-                graph = party if path == party_row["path"] else Graph().parse(
-                    data=verifier.read_package_file(copy, path), format="turtle"
-                )
-                if party_fibo.contains_fibo_terms(graph):
-                    fibo_findings.append(f"V2: FIBO ClientsAndAccounts terms must stay outside release RDF: {path}.")
+        fibo_findings = fibo_mapping_findings(copy, selection, verifier, fibo_caa_source)
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)

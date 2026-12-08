@@ -35,13 +35,14 @@ def verify(content, party, publisher_bytes):
         return ["V2: Party mapping CURIEs must use the approved local and FIBO namespaces."]
     rows = csv.DictReader((line for line in lines if line and not line.startswith("#")), delimiter="\t")
     keys = ("subject_id", "predicate_id", "object_id", "predicate_modifier", "object_source_version")
-    fibo_targets = (str(FIBO), str(VERSION), *(f"{prefix}:" for prefix, iri in namespaces.items()
-                    if isinstance(iri, str) and iri.startswith((str(FIBO), str(VERSION)))))
-    mappings = [
-        tuple(row.get(key) for key in keys)
-        for row in rows
-        if row.get("subject_id") == APPROVED[0] or (row.get("object_id") or "").startswith(fibo_targets)
-    ]
+    mappings = []
+    for row in rows:
+        target = row.get("object_id") or ""
+        prefix, _, suffix = target.partition(":")
+        namespace = namespaces.get(prefix)
+        expanded = namespace + suffix if isinstance(namespace, str) else target
+        if row.get("subject_id") == APPROVED[0] or expanded.startswith((str(FIBO), str(VERSION))):
+            mappings.append(tuple(row.get(key) for key in keys))
     if mappings != [APPROVED]:
         return ["V2: Party must contain the sole approved FIBO customer-account association once."]
     findings = []
