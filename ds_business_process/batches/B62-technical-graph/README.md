@@ -23,7 +23,8 @@ PROV-O supplies the entity-to-entity derivation and its qualified form. PROV Con
 [Q46c](../../regression/queries/q46c-reported-source-chain-quality.rq)
 shows the versions on recorded paths from a report's output to an
 identified source database. It joins a check only to the exact version
-it evaluated. The example shows a passing check on the snapshot the
+it evaluated, along with any recorded severity and observation time.
+The example shows a passing check on the snapshot the
 report used, an unknown result on an intermediate version, and no
 recorded check on the output. A failed check on a different snapshot of
 the same database stays outside that report's answer.
@@ -34,6 +35,28 @@ other recorded inputs, including those without a source-system link.
 [Expected answers](../../regression/answers/q46c-reported-source-chain-quality.csv)
 · [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
 · [OpenLineage quality assertion schema](https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json)
+
+## Find governance evidence on a reported source chain
+
+[Q46d](../../regression/queries/q46d-recorded-governance-dependencies.rq)
+finds explicit access rights and policy topics for resources reached by
+recorded version lineage. The deployment supplies a selected scheme of
+governance reasons and a scoped set of records. The query matches the
+scheme's identifiers. It reports the source system, the governed resource,
+the kind of evidence and the exact rights statement or attached policy.
+
+System-level evidence names the source system reached by the report.
+Evidence for an asset requires a version of that asset on the path.
+Evidence recorded for a version requires that exact version. The
+[fixture](fixtures/governed-source-chain.ttl) distinguishes these scopes
+and excludes an unused snapshot, an untraced table, a foreign scheme and
+a policy with only a matching name. Attach an ODRL policy only to a
+resource that is the target of its rules. The answer reports the link
+and the selected topic. Use the governing authority and the applicable
+policy to decide legal scope or access. [Expected answers](../../regression/answers/q46d-recorded-governance-dependencies.csv)
+· [DCMI accessRights and subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+· [W3C ODRL Policy association](https://www.w3.org/TR/odrl-model/#policy-has)
+· [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
 
 ## Trace deployment impact from a source system
 

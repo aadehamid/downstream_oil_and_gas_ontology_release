@@ -1,6 +1,8 @@
 @prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
 @prefix ex: <https://example.org/source-system-impact/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix severity: <https://w3id.org/ds-bp/ontology/check-severity/> .
 @prefix result: <https://w3id.org/ds-bp/ontology/check-result/> .
 
 ex:balanceCheck a dsbp:QualityCheck ; dsbp:checks ex:balanceTable .
@@ -11,7 +13,9 @@ ex:checkOnBalanceVersion a dsbp:CheckObservation ;
     dsbp:forVersion ex:balanceVersion ;
     dsbp:evaluates ex:balanceCheck ;
     dsbp:inRun ex:qualityRun ;
-    dsbp:checkResult result:unknown .
+    dsbp:checkResult result:unknown ;
+    dsbp:severity severity:warning ;
+    dsbp:observedAt "2026-09-17T09:00:00+00:00"^^xsd:dateTime .
 
 ex:checkOnUsedSnapshot a dsbp:CheckObservation ;
     dsbp:forVersion ex:meteringSnapshot ;

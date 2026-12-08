@@ -1,0 +1,37 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/source-system-impact/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix profile: <https://example.org/deployment-profile/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+profile:governanceReasons a skos:ConceptScheme .
+profile:restrictedAccess a skos:Concept, dcterms:RightsStatement ;
+    skos:inScheme profile:governanceReasons .
+profile:reportingControls a skos:Concept ;
+    skos:inScheme profile:governanceReasons .
+profile:otherScheme a skos:ConceptScheme .
+profile:foreignRestriction a skos:Concept, dcterms:RightsStatement ;
+    skos:inScheme profile:otherScheme ;
+    skos:prefLabel "Restricted access"@en .
+
+ex:meteringSystem dcterms:accessRights profile:restrictedAccess .
+ex:balanceTable dcterms:accessRights profile:foreignRestriction ;
+    odrl:hasPolicy ex:balancePolicy .
+ex:balancePolicy a odrl:Policy ;
+    dcterms:subject profile:reportingControls ;
+    odrl:permission [ odrl:target ex:balanceTable ; odrl:action odrl:read ] .
+
+ex:meteringSnapshot dcterms:accessRights profile:restrictedAccess .
+ex:otherSnapshot odrl:hasPolicy ex:unusedPolicy .
+ex:unusedPolicy a odrl:Policy ;
+    dcterms:subject profile:reportingControls ;
+    odrl:permission [ odrl:target ex:otherSnapshot ; odrl:action odrl:read ] .
+ex:untracedTable dcterms:accessRights profile:restrictedAccess .
+
+# A label alone supplies no selected classification.
+ex:varianceTable odrl:hasPolicy ex:labelOnly, ex:untypedPolicy .
+ex:labelOnly a odrl:Policy ;
+    dcterms:title "Restricted access policy"@en ;
+    odrl:permission [ odrl:target ex:varianceTable ; odrl:action odrl:read ] .
+ex:untypedPolicy dcterms:subject profile:reportingControls .

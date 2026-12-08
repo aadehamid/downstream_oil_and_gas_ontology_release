@@ -4,7 +4,7 @@ PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT DISTINCT ?report ?measure ?reportedVersion ?system ?sourceVersion ?asset ?version
-                ?observation ?check ?checkRun ?result WHERE {
+                ?observation ?check ?checkRun ?result ?severity ?observedAt WHERE {
   ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reportedVersion .
   ?reportedVersion prov:wasDerivedFrom* ?version .
   ?version dsbp:versionOf ?asset ;
@@ -15,6 +15,8 @@ SELECT DISTINCT ?report ?measure ?reportedVersion ?system ?sourceVersion ?asset 
     ?observation a dsbp:CheckObservation ;
         dsbp:forVersion ?version ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun .
     OPTIONAL { ?observation dsbp:checkResult ?result }
+    OPTIONAL { ?observation dsbp:severity ?severity }
+    OPTIONAL { ?observation dsbp:observedAt ?observedAt }
   }
 }
 ORDER BY ?report ?measure ?system ?sourceVersion ?asset ?version ?observation ?check
