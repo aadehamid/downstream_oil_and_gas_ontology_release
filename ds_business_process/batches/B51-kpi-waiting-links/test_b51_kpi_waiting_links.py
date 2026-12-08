@@ -552,6 +552,7 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
 
 # B178 updates these working files after the waiting-link decisions are applied.
 B51_REPLAY_INPUT_HASHES = {
+    "changelog": "d491b86758e51dea31614db21216320c086ac8669d4ada722c1bf9c6d27637ba",
     "module": "b657281c3522883c417f55a93d6a27d9f60ac028b3db484093134fc29331496b",
     "manifest": "ce4051606645f7b4dc6afd96ddf9127d262ae409f0b315ccdc81b5b218e299b7",
     "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",

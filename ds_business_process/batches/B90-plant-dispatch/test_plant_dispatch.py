@@ -65,7 +65,9 @@ def test_dispatch_placement_requires_the_logistics_parent_and_keeps_production_s
     assert comparisons.isdisjoint(evidence)
     assert all((source, RDF.type, DCTERMS.BibliographicResource) in graph for source in evidence | comparisons)
     assert "blendstocks and other intermediates" in str(graph.value(dispatch, SKOS.definition, any=False))
-    for notation in ("000106", "000682", "000774", "000797", "000799", "000801", "000860", "000865"):
+    reporting = str(graph.value(PROCESS["DSBP-P-000774"], SKOS.scopeNote, any=False))
+    assert "a transfer to an onsite petrochemical unit as a shipment even if it stays inside the dispatch boundary" in reporting
+    for notation in ("000106", "000682", "000797", "000799", "000801", "000860", "000865"):
         scope = str(graph.value(PROCESS[f"DSBP-P-{notation}"], SKOS.scopeNote, any=False))
         assert "Dispatch Products from Production Sites" in scope
     loading_scope = str(graph.value(PROCESS["DSBP-P-000106"], SKOS.scopeNote, any=False))
