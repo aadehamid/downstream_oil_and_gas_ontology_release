@@ -740,6 +740,27 @@ Use these cases to check the boundaries. Setting a multi-year objective for lubr
 
 An opportunity case can compare a single proposal with keeping the current position or deferring action. For example, compare closure with redevelopment of a refinery that no longer fits the portfolio. Refer the recommendation to the assigned decision authority. The teams assigned to closure or redevelopment carry out the decision.
 
+
+### Finance, settlement and inventory reporting
+
+A custody record describes what moved or was held. Test it first against the commercial contract, then against the applicable accounting and reporting rules. Shell's 2023 terms for ex-tank, into-tank, in-situ and free-into-pipeline deliveries base the seller's invoice on quantity certificates or equivalent documents and, where applicable, quality certificates or equivalent documents. Section 17 provides for a provisional invoice under specified conditions. The measured quantity can therefore support pricing and invoicing. The contract sets the invoicing and settlement procedure for the covered deliveries. [Shell General Terms and Conditions, sections 16.1 and 17.1](https://www.shell.com/business-customers/trading-and-supply/general-trading-terms-and-conditions/_jcr_content/root/main/section/promo_copy_919813421_1146497099/links/item0.stream/1688053868858/11e69608e9160956b2c1e6f81a0fbf3bd5c67b2b/tank-and-pipe.pdf)
+
+Where applicable, IAS 2 measures inventory at the lower of cost and net realisable value. It recognizes its carrying amount as an expense in the period of the related revenue when the inventory is sold. IFRS 15 ties revenue recognition to satisfying the performance obligation, when the customer obtains control of the promised good or service. These overviews provide accounting comparisons for entities applying those standards. Determine recognition and valuation under the applicable framework and transaction facts. A certificate, invoice or statistical cutoff alone supplies only part of that evidence. [IFRS Foundation, IAS 2](https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/) · [IFRS Foundation, IFRS 15](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/)
+
+The checked EIA instructions carry approval number 1905-0165 and expiry 31 July 2029. They distinguish beginning and ending stocks measured at specified cutoffs from receipts, shipments and other flows during the reporting period. Under EIA-810, stock reporting uses refinery custody regardless of ownership and applies the form's rules for transit, customs and intracompany shipments. EIA-815 applies a distinct population to bulk terminals and specified end-user storage. EIA-819 applies to producing facilities and also calls for annual fuel and feedstock consumption data for relevant operators. These are US survey instructions. An actual report applies the facility, operator, commodity and period defined by its own program. [EIA-810 instructions](https://www.eia.gov/survey/form/eia_810/instructions.pdf) · [EIA-815 instructions](https://www.eia.gov/survey/form/eia_815/instructions.pdf) · [EIA-819 instructions](https://www.eia.gov/survey/form/eia_819/instructions.pdf)
+
+| Case | Process boundary to test |
+| --- | --- |
+| A quantity certificate arrives for a physical commodity sale. | Settle Physical Commodity Trades uses it where applicable to determine the settled commodity value (DSBP-P-000307). The test checks pricing and invoice inputs. The contract or applicable procedure supplies the approval and payment rules. |
+| A terminal holds stock for a third party at month-end. | The statistical report uses the applicable custody and transit population. Manage Production & Inventory Accounting uses verified quantities and the applicable ownership and valuation basis to reconcile the financial inventory balance (DSBP-P-000331). |
+| A supplier submits a maintenance invoice after service acceptance. | Process Supplier Invoices and Payments uses the service confirmation where the payable procedure calls for it (DSBP-P-000906). The order and confirmation remain procurement outputs. [Reviewed supplier scenarios](../batches/B165-supplier-payables/README.md) |
+| A company prepares financial accounts or an energy survey. | Operational Accounting covers marketing customer revenue and receivables (DSBP-P-000632). File Energy Statistics Reports covers preparation and submission for the applicable statistical population (DSBP-P-000774). Distinguish the period of reported quantities from the date of financial recognition. |
+
+**Proposed definition for DSBP-P-000774.** Prepare and file required energy statistics reports for the applicable facility, operator and reporting period. Reconcile reportable stocks, flows and production or other activity to operational records under the reporting instructions and submit by the required date.
+
+The proposal retains level, identity and responsibility for statistical submission. It adds facility and operator scope beyond refinery reporting. It follows the report instructions that cover terminals and fuel plants. The parties who measure physical inventory, approve adjustments or decide financial recognition follow their assigned responsibilities. Keep this scope under review until the definition and boundaries have an approved disposition.
+
+
 ## Predecessor proposal trace
 
 Use the [proposal trace](predecessor-process-proposals.md) to find the current evidence for the earlier process-map suggestions.
