@@ -39,3 +39,14 @@ def test_public_incident_updates_preserve_the_existing_process_and_reporting():
     assert approvals - previous_approvals == set(map(str, new_citations))
     for citation in new_citations:
         require_public_bibliography(graph, citation)
+
+
+def test_chain_reproduces_the_reviewed_and_current_outputs(tmp_path):
+    history = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
+    history["check_core_outputs"](
+        HERE / "build_candidate.py",
+        history["CORE_OUTPUTS"],
+        tmp_path,
+        expected_commit="f9ddebcbeff37e31f64c14bfc87d0a60821f8315",
+        check_current=True,
+    )

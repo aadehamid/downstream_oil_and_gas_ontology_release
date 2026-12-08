@@ -1,5 +1,7 @@
 """Exercise the distinctions between planning, nominations and carrier scheduling."""
 
+import hashlib
+import json
 from pathlib import Path
 import runpy
 import subprocess
@@ -85,10 +87,9 @@ REVIEWED_FILES = {
 def test_reviewed_nomination_batch_reproduces(tmp_path):
     args = [part for option, path in REVIEWED_FILES.items() for part in (option, str(tmp_path / path.name))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    repo = PROJECT.parent
+    manifest = HERE.parent / "B161-external-affairs/core-replay-sha256.json"
+    expected = json.loads(manifest.read_text(encoding="utf-8"))[REVIEWED_BATCH]
+    assert set(expected) == {path.name for path in REVIEWED_FILES.values()}
     for path in REVIEWED_FILES.values():
-        expected = subprocess.check_output(
-            ["git", "-C", str(repo), "show", f"{REVIEWED_BATCH}:{path.relative_to(repo).as_posix()}"]
-        )
         generated = (tmp_path / path.name).read_bytes()
-        assert generated == expected
+        assert hashlib.sha256(generated).hexdigest() == expected[path.name], path.name
