@@ -576,7 +576,10 @@ def test_working_core_closes_every_approved_decision(tmp_path):
         else:
             assert target.read_bytes() == rebuilt, key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
-    assert b51.GRAIN_ANSWER.read_bytes() == output["answer:q29-grain"].encode("utf-8")
+    added_grain = "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,Facility × reporting period\n"
+    grain = b51.GRAIN_ANSWER.read_text(encoding="utf-8")
+    assert grain.count(added_grain) == 1
+    assert grain.replace(added_grain, "") == output["answer:q29-grain"]
     for name in b51.EIA_QUERIES.values():
         assert b51.GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8") == output[f"answer:{name}"]
     assert "grain-quotes.csv stays outside the package" in json.loads(output["manifest"])["quotations"]

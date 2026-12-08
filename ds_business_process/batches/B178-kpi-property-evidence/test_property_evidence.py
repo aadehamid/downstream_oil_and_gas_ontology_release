@@ -28,10 +28,11 @@ def test_the_review_updates_only_three_kpi_properties_and_their_evidence():
     core = Graph().parse(PROJECT / "ontology/core/core.ttl")
     input_files, module = b51.b35.build_with_graph(core)
     outputs = b51.build(input_files, core, module)
-    assert all((PROJECT / path).read_bytes() == data for path, data in replay("kpi", outputs, b51.b35.OUT).items())
+    reviewed = replay("kpi", outputs, b51.b35.OUT, through=HERE.name)
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/kpi/kpi.ttl"
-    actual = Graph().parse(ontology)
+    reviewed_module = reviewed[ontology.relative_to(PROJECT)]
+    actual = Graph().parse(data=reviewed_module, format="turtle")
     with (HERE / "sources.csv").open(newline="") as stream:
         sources = {URIRef(row["url"]): row["title"] for row in csv.DictReader(stream)}
     assert len(sources) == 2
@@ -60,8 +61,8 @@ def test_the_review_updates_only_three_kpi_properties_and_their_evidence():
             baseline.remove((term, predicate, None))
     assert isomorphic(baseline, stripped)
 
-    with (PROJECT / "migration/kpi-term-map.csv").open(newline="") as stream:
-        current = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    map_bytes = reviewed[Path("migration/kpi-term-map.csv")]
+    current = {row["baseline_iri"]: row for row in csv.DictReader(map_bytes.decode().splitlines())}
     previous = {row["baseline_iri"]: row for row in csv.DictReader(outputs["map"].splitlines())}
     assert current.keys() == previous.keys()
     for iri, row in current.items():
@@ -76,5 +77,5 @@ def test_the_review_updates_only_three_kpi_properties_and_their_evidence():
     manifest = json.loads(outputs["manifest"])
     manifest["decisions"].append(DECISION)
     manifest["triples"] = len(actual)
-    manifest["files"][ontology.name] = hashlib.sha256(ontology.read_bytes()).hexdigest()
-    assert json.loads(ontology.with_name("manifest.json").read_text()) == manifest
+    manifest["files"][ontology.name] = hashlib.sha256(reviewed_module).hexdigest()
+    assert json.loads(reviewed[Path("ontology/kpi/manifest.json")]) == manifest

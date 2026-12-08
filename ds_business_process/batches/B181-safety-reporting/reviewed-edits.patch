@@ -1,0 +1,169 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index 6731eb77..58a94edb 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -266,6 +266,7 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000172
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000174
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176
+ https://w3id.org/ds-bp/ontology/measureNature
+ https://w3id.org/ds-bp/ontology/measurePopulation
+ https://w3id.org/ds-bp/ontology/measureRole
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 94e6a87c..c9f747ee 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -681,7 +681,7 @@ m:DSBP-M-000019 a skos:Concept,
+         <https://www.marathonpetroleum.com/content/documents/Responsibility/Reports_Policies/2026/2025_SASB_Table_RefiningAndMarketing.pdf>,
+         <https://www.pbfenergy.com/wp-content/uploads/2026/08/2025-PBF-Energy-Sustainability-Data-Supplement.pdf>,
+         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
+-    skos:definition "Tier 1 process safety events per 200,000 work hours."@en ;
++    skos:definition "Tier 1 process safety events per 200,000 API process safety work hours."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000019" ;
+     skos:prefLabel "Tier 1 process safety event rate"@en ;
+@@ -691,22 +691,22 @@ m:DSBP-M-000019 a skos:Concept,
+     dsbp:directionOfBetter <https://w3id.org/ds-bp/ontology/direction/lower-is-better> ;
+     dsbp:hasClassification [ dsbp:classificationReason "A rate of events over work hours (API, CCPS)."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
+-        [ dsbp:classificationReason "API publishes industry Tier 1 and 2 data yearly. SASB EM-RM-540a.1 and Ipieca SHS-6 also define it, per 1,000,000 hours; canonical unit per 200,000 hours, the base converts exactly."@en ;
++        [ dsbp:classificationReason "API publishes industry Tier 1 and 2 data yearly. SASB EM-RM-540a.1 and Ipieca SHS-6 also define it, per 1,000,000 hours; canonical unit per 200,000 hours, the unit converts when the event and hours populations match."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ],
+         [ dsbp:classificationReason "Four companies report it."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
+     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000018 ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
+-        [ dsbp:componentMeasure m:DSBP-M-000022 ;
++        [ dsbp:componentMeasure m:DSBP-M-000176 ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
+     dsbp:hasComponentMeasure m:DSBP-M-000018,
+-        m:DSBP-M-000022 ;
++        m:DSBP-M-000176 ;
+     dsbp:isMeasureOf process:DSBP-P-000716 ;
+     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
+         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
+     dsbp:publicFormula [ dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
+-            dsbp:expression "Tier 1 PSE count / total work hours x 200,000 (API RP 754; CCPS)" ] ;
++            dsbp:expression "Tier 1 PSE count / API process safety work hours × 200,000" ] ;
+     dsbp:unitOfMeasure "events per 200,000 work hours" .
+ 
+ m:DSBP-M-000021 a skos:Concept,
+@@ -714,7 +714,7 @@ m:DSBP-M-000021 a skos:Concept,
+     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
+         <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
+-    skos:definition "Tier 2 process safety events per 200,000 work hours."@en ;
++    skos:definition "Tier 2 process safety events per 200,000 API process safety work hours."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000021" ;
+     skos:prefLabel "Tier 2 process safety event rate"@en ;
+@@ -726,23 +726,23 @@ m:DSBP-M-000021 a skos:Concept,
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
+         [ dsbp:classificationReason "Leads the Tier 1 rate. Ipieca asks for Tier 2 counts."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
+-        [ dsbp:classificationReason "One API definition across companies."@en ;
++        [ dsbp:classificationReason "Compare rates that use the same reporting scope and denominator."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/benchmark> ],
+-        [ dsbp:classificationReason "API RP 754 defines Tier 2 and its rate for every company and ISSB proposes adding it to SASB for comparability (proposal, not yet approved)."@en ;
++        [ dsbp:classificationReason "API RP 754 defines the rate for operations in its reporting scope. The cited ISSB exposure draft proposes a comparable disclosure."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ] ;
+     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000020 ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
+-        [ dsbp:componentMeasure m:DSBP-M-000022 ;
++        [ dsbp:componentMeasure m:DSBP-M-000176 ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
+     dsbp:hasComponentMeasure m:DSBP-M-000020,
+-        m:DSBP-M-000022 ;
++        m:DSBP-M-000176 ;
+     dsbp:isMeasureOf process:DSBP-P-000716 ;
+     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis>,
+         <https://w3id.org/ds-bp/ontology/measure-role/benchmark>,
+         <https://w3id.org/ds-bp/ontology/measure-role/typical-kpi> ;
+     dsbp:publicFormula [ dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
+-            dsbp:expression "Tier 2 PSE count / total work hours x 200,000 (API RP 754; CCPS)" ] ;
++            dsbp:expression "Tier 2 PSE count / API process safety work hours × 200,000" ] ;
+     dsbp:unitOfMeasure "events per 200,000 work hours" .
+ 
+ m:DSBP-M-000024 a skos:Concept,
+@@ -3645,6 +3645,30 @@ m:DSBP-M-000175 a skos:Concept,
+     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+     dsbp:unitOfMeasure "gallons" .
+ 
++m:DSBP-M-000176 a skos:Concept,
++        dsbp:MeasureDefinition ;
++    dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
++    skos:definition "Hours worked by employees, contractors and subcontractors at the facility during the reporting period, excluding hours associated with major construction at that facility."@en ;
++    skos:inScheme dsbp:Measures ;
++    skos:notation "DSBP-M-000176" ;
++    skos:prefLabel "API process safety work hours"@en ;
++    skos:scopeNote "Apply the reporting scope that the API guide specifies. Check applicability before using the informative pipeline and terminal or retail adaptation. Compare with occupational hours only when the populations, exclusions and periods match."@en ;
++    skos:topConceptOf dsbp:Measures ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
++    dsbp:grain "Facility × reporting period" ;
++    dsbp:hasClassification [ dsbp:classificationReason "Counts hours worked by the facility reporting population."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
++        [ dsbp:classificationReason "The denominator of the API Tier 1 and Tier 2 process safety event rates."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
++    dsbp:isMeasureOf process:DSBP-P-000716 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++    dsbp:measurePopulation [ dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> ;
++            dsbp:excludes "Hours associated with major construction at the facility."@en ;
++            dsbp:includes "Hours worked by facility employees, contractors and subcontractors in the reporting period."@en ] ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/input> ;
++    dsbp:unitOfMeasure "hours" .
++
+ <https://www.aiche.org/sites/default/files/docs/embedded-pdf/CCPS_ProcessSafety2011_2-24-web.pdf> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "Revised January 2011"@en ;
+     dcterms:publisher "Center for Chemical Process Safety (AIChE)"@en ;
+@@ -6255,7 +6279,8 @@ dsbp:Measures a skos:ConceptScheme ;
+         m:DSBP-M-000172,
+         m:DSBP-M-000173,
+         m:DSBP-M-000174,
+-        m:DSBP-M-000175 ;
++        m:DSBP-M-000175,
++        m:DSBP-M-000176 ;
+     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
+ 
+ <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index ba4c1b42..67f584d2 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -37,7 +37,8 @@
+     "DSBP-DEC-0176",
+     "DSBP-DEC-0184",
+     "DSBP-DEC-0188",
+-    "DSBP-DEC-0309"
++    "DSBP-DEC-0309",
++    "DSBP-DEC-0313"
+   ],
+   "questions": {
+     "13": [
+@@ -75,18 +76,18 @@
+     "nature_forecast": 1,
+     "nature_market": 12,
+     "nature_observation": 13,
+-    "nature_operational": 117,
++    "nature_operational": 118,
+     "nature_risk": 6,
+-    "ready": 168,
++    "ready": 169,
+     "typical_kpi": 14,
+     "waiting_links": 0
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+-  "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
+-  "triples": 6392,
++  "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
++  "triples": 6419,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "192cf623df96d906cc0ca139856784346bd4ca520ffd3f79e0f8337b70aaf764"
++    "kpi.ttl": "a2531187d5f0ff65b93947d050b130a28913949174521b87eee677ff058a7147"
+   }
+ }

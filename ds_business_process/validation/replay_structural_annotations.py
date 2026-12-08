@@ -11,16 +11,18 @@ PROJECT = Path(__file__).resolve().parents[1]
 BATCHES = PROJECT / "batches"
 INPUTS = {
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
-    "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence"),
+    "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
     "party": ("B32-party-module", "B180-party-identity-details"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 
 
-def replay(module, outputs, paths):
-    """Apply the reviewed edit to the predecessor's four generated files."""
-    patch = BATCHES / INPUTS[module][1] / "reviewed-edits.patch"
+def replay(module, outputs, paths, *, through=None):
+    """Apply the reviewed batches in order to the predecessor's four generated files."""
+    batches = INPUTS[module][1:]
+    if through is not None:
+        batches = batches[:batches.index(through) + 1]
     files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in EDITED_KEYS}
     with TemporaryDirectory(prefix=f"{module}-replay-") as directory:
         staging = Path(directory)
@@ -28,7 +30,9 @@ def replay(module, outputs, paths):
             target = staging / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        subprocess.run(["git", "apply", "--whitespace=error-all", str(patch)], cwd=staging, check=True)
+        for batch in batches:
+            patch = BATCHES / batch / "reviewed-edits.patch"
+            subprocess.run(["git", "apply", "--whitespace=error-all", str(patch)], cwd=staging, check=True)
         staged = {path.relative_to(staging) for path in staging.rglob("*") if path.is_file()}
         if staged != files.keys():
             raise ValueError("The structural patch changed the expected file list.")

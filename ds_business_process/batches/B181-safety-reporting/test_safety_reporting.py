@@ -55,3 +55,14 @@ def test_the_two_api_rates_use_the_api_denominator_and_generic_users_retain_thei
         assert denominators(graph, rate) == {GENERIC_HOURS}
         assert (rate, DSBP.hasComponentMeasure, GENERIC_HOURS) in graph
         assert (rate, DSBP.hasComponentMeasure, API_HOURS) not in graph
+
+
+def test_working_kpi_package_replays_both_reviewed_batches():
+    import sys
+
+    sys.path.insert(0, str(PROJECT / "validation"))
+    from replay_structural_annotations import predecessor_outputs, replay
+
+    files = replay("kpi", *predecessor_outputs("kpi"))
+    for path, content in files.items():
+        assert (PROJECT / path).read_bytes() == content, path
