@@ -11690,7 +11690,8 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000822" ;
     skos:prefLabel "Source and Contract Goods and Services"@en ;
-    skos:scopeNote "Includes selecting suppliers and agreeing purchase contracts with them. Buying and selling crude oil, feedstocks and refined products belongs to Supply & Trading."@en ;
+    skos:scopeNote "Includes selecting suppliers and agreeing purchase contracts with them. Buying and selling crude oil, feedstocks and refined products belongs to Supply & Trading."@en,
+        "Issue and Maintain Purchase Orders uses the approved requirement and applicable contract. Contract amendments follow the assigned authority."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000823> a skos:Concept ;
@@ -11994,6 +11995,33 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Classify work by the purpose and intended audience of the message. Implement Brand Advertising / Communications releases marketing campaign materials. Define Media Strategy plans media use for Marketing. Implement Internal Communications carries approved product and brand messaging to employees. Statutory securities filings and required incident notifications follow their filing or response processes. This scope leaves public incident updates for a separate decision."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000903> a skos:Concept ;
+    dcterms:source <https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf>,
+        <https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf>,
+        <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:definition "Issue orders for approved goods and services requirements. Record supplier confirmations and authorized changes to order scope, quantities, price or delivery terms. Resolve or refer order exceptions and communicate relevant order status and changes to goods receipt or service confirmation."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000903" ;
+    skos:prefLabel "Issue and Maintain Purchase Orders"@en ;
+    skos:scopeNote "Keep sourcing and supplier selection in Source and Contract Goods and Services. Where a requested order change requires a contract amendment, refer the amendment to its assigned authority and update the order after approval. Record physical receipt or completed service evidence with the receiving or service function. Invoice matching and payment are outside this scope."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000904> a skos:Concept ;
+    dcterms:source <https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default>,
+        <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables>,
+        <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en>,
+        <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:definition "Record delivered goods and the results of checks required by the order. Verify and record services performed for the applicable period, milestone or scope. Record discrepancies and make receipt or service confirmation records available for invoice validation where used."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000904" ;
+    skos:prefLabel "Receive Goods and Confirm Services"@en ;
+    skos:scopeNote "Apply the delivery, inspection and acceptance rules of the relevant order or contract. Keep contract amendments with the assigned authority. Accounts payable applies its own rules for validating and paying invoices. An order can have several deliveries, service confirmations or discrepancies. Receipt, acceptance and invoice processing can occur at different times."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12088,6 +12116,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF on the access date"@en ;
+    dcterms:publisher "TotalEnergies Marketing UK"@en ;
+    dcterms:title "General Conditions of Purchase for Goods, Works and/or Services"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Press release of 5 February 2020"@en ;
     dcterms:issued "2020-02-05"^^xsd:date ;
@@ -12139,6 +12173,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "ExxonMobil"@en ;
+    dcterms:title "Supplier Payables FAQs"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
@@ -13820,6 +13860,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "DSC 100"@en ;
+    dcterms:publisher "Chevron Australia Downstream Fuels"@en ;
+    dcterms:title "DSC 100 Purchase/Service Order Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
@@ -14327,6 +14373,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "2025 Sustainability Report, Engage Stakeholders section"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023 supplier guide"@en ;
+    dcterms:publisher "Marathon Petroleum"@en ;
+    dcterms:title "Create Order Confirmation"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.naesb.org/wgq/imp.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Version 4.0"@en ;
     dcterms:issued "2023-09-29"^^xsd:date ;
@@ -14478,6 +14530,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Chevron Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "January 2026"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "USA Purchase Order General Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "April 2025 edition"@en ;
     dcterms:issued "2025-04"^^xsd:gYearMonth ;
@@ -14503,6 +14561,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Suncor Energy Inc."@en ;
     dcterms:title "Suncor Energy Inc. Annual Information Form 2025"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Historical supplier quick start guide"@en ;
+    dcterms:publisher "Suncor"@en ;
+    dcterms:title "Suncor's Enablement of the Ariba Network"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Historical supplier quick start guide"@en ;
+    dcterms:publisher "Suncor"@en ;
+    dcterms:title "SAP Fieldglass Quick Start Guide"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.synchrony.com/phillips66> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -14929,24 +14999,6 @@ Out of scope: Limit and risk-code decisions (DSBP-P-000620) | exposure policy de
     dsbp:primaryPurpose "No customer quietly exceeds the risk the business decided to take."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 5 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
-    dcterms:source <https://supplierdiversity.phillips66.com/>,
-        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
-        <https://www.valero.com/about/valero-suppliers> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
-    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
-    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000686" ;
-    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
-    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. The internal-use scope covers goods and services consumed by the organization. Supply & Trading retains the hydrocarbon supply chain, including commercial transactions for crude oil, feedstocks and refined products in its assigned scope. Include supplier contracts and purchases for resale of finished lubricants and specialties here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
-    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
-    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000687> a skos:Concept ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
@@ -17434,6 +17486,25 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds. Refining covers fuels and shared refinery operations."@en,
         "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
+    dcterms:source <https://supplierdiversity.phillips66.com/>,
+        <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf>,
+        <https://www.valero.com/about/valero-suppliers> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012)."@en ;
+    skos:definition "Source, buy and manage the supply of the materials, equipment and services the business uses, such as chemicals, catalysts, maintenance materials and contracted services, and manage the suppliers that provide them, so that operations have what they need at an acceptable cost and risk."@en ;
+    skos:editorialNote "The split between buying goods and services and buying crude and products is DSBP-DEC-0012's."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000686" ;
+    skos:prefLabel "Procurement & Supply Chain (Goods and Services)"@en ;
+    skos:scopeNote "Includes supplier selection and contracting, purchasing, category management, supplier performance and risk, and materials management. The internal-use scope covers goods and services consumed by the organization. Supply & Trading retains the hydrocarbon supply chain, including commercial transactions for crude oil, feedstocks and refined products in its assigned scope. Include supplier contracts and purchases for resale of finished lubricants and specialties here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en,
+        "Issue and Maintain Purchase Orders covers order execution. Receive Goods and Confirm Services covers receipt and service confirmation under the applicable terms."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
+    dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;

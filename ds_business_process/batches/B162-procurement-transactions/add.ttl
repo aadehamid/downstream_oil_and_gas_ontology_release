@@ -9,6 +9,7 @@ proc:DSBP-P-000903 a skos:Concept ;
         <https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf>,
         <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> ;
     skos:broader proc:DSBP-P-000686 ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
     skos:definition "Issue orders for approved goods and services requirements. Record supplier confirmations and authorized changes to order scope, quantities, price or delivery terms. Resolve or refer order exceptions and communicate relevant order status and changes to goods receipt or service confirmation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000903" ;
@@ -22,6 +23,7 @@ proc:DSBP-P-000904 a skos:Concept ;
         <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en>,
         <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> ;
     skos:broader proc:DSBP-P-000686 ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
     skos:definition "Record delivered goods and the results of checks required by the order. Verify and record services performed for the applicable period, milestone or scope. Record discrepancies and make receipt or service confirmation records available for invoice validation where used."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000904" ;

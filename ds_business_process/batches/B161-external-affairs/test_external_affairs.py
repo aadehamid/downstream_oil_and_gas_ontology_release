@@ -18,7 +18,7 @@ PROJECT = HERE.parents[1]
 CORE = PROJECT / "ontology/core/core.ttl"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
-RELEASE_FILES = {
+CORE_OUTPUTS = {
     "--out": CORE,
     "--approved-out": PROJECT / "migration/core-approved.txt",
     "--map-out": PROJECT / "migration/core-process-map.csv",
@@ -52,21 +52,35 @@ def test_external_affairs_preserves_the_predecessor_and_cites_both_scopes():
     assert not evidence(predecessor, graph, [])
 
 
-def test_chain_reproduces_the_current_core_outputs(tmp_path):
-    args = [part for option, path in RELEASE_FILES.items() for part in (option, str(tmp_path / path.name))]
-    subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
-    for option, path in RELEASE_FILES.items():
+def test_chain_reproduces_the_reviewed_external_affairs_outputs(tmp_path):
+    check_core_outputs(HERE / "build_candidate.py", CORE_OUTPUTS, tmp_path,
+                       expected_commit="32f2b63b0b6827e95c0b529e3911c16a78d03943")
+
+
+def check_core_outputs(builder, outputs, tmp_path, *, expected_commit=None):
+    def read_expected(path):
+        if expected_commit is None:
+            return path.read_bytes()
+        repo = PROJECT.parent
+        return subprocess.check_output(
+            ["git", "-C", str(repo), "show", f"{expected_commit}:{path.relative_to(repo).as_posix()}"]
+        )
+
+    args = [part for option, path in outputs.items() for part in (option, str(tmp_path / path.name))]
+    subprocess.run([sys.executable, str(builder), *args], check=True)
+    for option, path in outputs.items():
         if option != "--out":
-            assert (tmp_path / path.name).read_bytes() == path.read_bytes()
+            assert (tmp_path / path.name).read_bytes() == read_expected(path)
 
     # Only the unused bibliography stubs approved by the archive decision may differ.
     rebuilt = load(tmp_path / CORE.name)
-    current = load(CORE)
+    expected_core = read_expected(outputs["--out"])
+    current = Graph().parse(data=expected_core, format="turtle")
     baseline = load(BASELINE_CORE)
-    fact_map = read_map(RELEASE_FILES["--fact-map-out"])
+    fact_map = read_map(tmp_path / outputs["--fact-map-out"].name)
     for source in archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, current):
         iri = URIRef(source)
         assert set(rebuilt.predicate_objects(iri)) == set(baseline.predicate_objects(iri))
         assert not list(rebuilt.subject_predicates(iri))
         rebuilt.remove((iri, None, None))
-    assert (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8") == CORE.read_bytes()
+    assert (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8") == expected_core
