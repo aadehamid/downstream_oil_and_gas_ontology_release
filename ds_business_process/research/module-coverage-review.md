@@ -444,6 +444,23 @@ Context request `ba736e41-f745-4085-a949-bac0aa25c269` retrieved the standards a
 
 B151 added the two enterprise processes under DSBP-DEC-0267. B153 clarified their boundaries under DSBP-DEC-0270. B157 restored the reciprocal links to site coordination, EHS and cybersecurity under DSBP-DEC-0273. [Core scope and competency question](../batches/B151-enterprise-risk/README.md)
 
+### Government relations and public communications
+
+Legal & External Affairs (DSBP-P-000681) includes government affairs and communications under DSBP-DEC-0029. The only modeled Level 2 child handles legal and regulatory proceedings (DSBP-P-000738). Two candidate processes would make the approved parent scope easier to use.
+
+| Candidate | Scope to test | Boundary |
+| --- | --- | --- |
+| Manage Government and Industry Relations | Maintain relationships with government and industry representatives. Coordinate the organization's policy input directly or through industry bodies where applicable. | Legal and Regulatory Proceedings handles formal proceedings. Legal and EHS advise when a policy question raises legal or statutory obligations. |
+| Manage Public Communications | Prepare and issue approved enterprise statements. Respond to media inquiries about the organization and its activities. | Marketing promotes products and offers. Finance handles statutory securities filings. EHS and operating processes give required incident notices under the applicable rules. |
+
+APQC's Downstream Petroleum PCF 7.2.2, worksheet 12.0, lists 12.2 Manage government and industry relationships (11011, row 7) and 12.5 Manage public relations program (11014, row 50). Its media relations and prepare and issue press release activities appear on rows 52, 54 and 55. The two candidates use purpose to distinguish work that may share an audience or channel. The workbook supports the activity boundary. DSBP-DEC-0029 supplies the local parent scope. [APQC Downstream Petroleum PCF 7.2.2](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-2)
+
+Shell describes giving policy input directly to governments and regulators and indirectly through industry associations and coalitions. Its media page separately publishes updates on the withdrawal from Russian hydrocarbons and on the sale of a retail and lubricants business. These are enterprise examples. They do not establish a common approval path or which team issues a required notice. The accessible publisher page content confirmed both examples on 2026-12-08. [Shell advocacy and political activity](https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html) · [Shell media statements, March 8 and May 25, 2022](https://www.shell.com/media-statements.html)
+
+For a test case, an operator takes part in a consultation about fuel policy and then publishes a statement explaining the company's position. The consultation belongs to Government and Industry Relations. The statement belongs to Public Communications. A separate notice required by an incident rule still belongs to the applicable reporting or response process. A required securities filing follows the statutory reporting process. This test checks purpose and outcome independently of the communication channel.
+
+Perplexity confirmed the distinction and identified Marathon Petroleum and bp leads. The direct retrievals returned HTTP 403. The candidate wording and handoff still need an independent review, including which public incident updates are in scope. Participation in lobbying and assignment to a particular team remain local choices.
+
 ## Predecessor proposal trace
 
 Use the [proposal trace](predecessor-process-proposals.md) to find the current evidence for the earlier process-map suggestions.
