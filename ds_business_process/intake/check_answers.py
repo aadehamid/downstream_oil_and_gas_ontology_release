@@ -182,6 +182,7 @@ def record_file(args, destination, document, *, verify, description):
                         [args.retain_approval], [*protected, destination, args.approval], root,
                     )
                 write_new_file(verifier, args.retain_approval, approval_bytes, "retained approval record")
+                print(f"Saved the verified approval record {decision} as {args.retain_approval.name}.")
             if args.stage_source_patch is not None:
                 if proposal["kind"] == "core-process-addition":
                     from ds_business_process.intake import core_process_source as source_patch
@@ -534,8 +535,6 @@ def main(argv=None, *, prog=None):
                 print("The registered model, shapes and module regression files match the approved registration.")
             if args.rehearse_module_registration is not None:
                 print(f"The registered preview and its competency questions passed in {args.rehearse_module_registration}.")
-            if args.retain_approval is not None:
-                print(f"Saved the verified approval record as {args.retain_approval.name}.")
             if args.stage_source_patch is not None:
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
             if args.stage_vocabulary_source is not None:

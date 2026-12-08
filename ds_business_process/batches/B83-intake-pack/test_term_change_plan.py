@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 from shutil import copyfile
+from types import SimpleNamespace
 
 import pytest
 from rdflib import Graph, Literal, URIRef
@@ -293,12 +294,17 @@ def test_retain_approval_requires_an_exact_verified_plan_and_writes_once(tmp_pat
     verify = [*args, "--verify-term-change", str(plan), "--approval", str(approval_file)]
     retained = tmp_path / "retained.json"
 
-    for protected in (form, plan, approval_file, source / "retained.json"):
+    index = source / "package-index.json"
+    pack = source.parent / "intake"
+    checkout_input = render_pack.HERE / "catalogue.toml"
+    for protected in (form, plan, approval_file, index, checkout_input,
+                      source / "retained.json", pack / "retained.json"):
         with pytest.raises(SystemExit) as refused:
             intake_main([*verify, "--retain-approval", str(protected)])
         assert refused.value.code == 2
         assert "protected input" in capsys.readouterr().err
     assert not (source / "retained.json").exists()
+    assert not (pack / "retained.json").exists()
 
     with pytest.raises(SystemExit) as combined:
         intake_main([*verify, "--retain-approval", str(retained), "--stage-source-patch", str(tmp_path / "change.patch")])
@@ -323,6 +329,58 @@ def test_retain_approval_requires_an_exact_verified_plan_and_writes_once(tmp_pat
     assert "differs from the saved term change plan" in capsys.readouterr().err
     assert not unused.exists()
     assert approval_file.read_bytes() == signed_bytes
+
+    deferred = tmp_path / "deferred.json"
+    deferred.write_text(json.dumps({**record, "outcome": "deferred"}), encoding="utf-8")
+    plan.write_bytes(plan_bytes)
+    with pytest.raises(SystemExit) as rejected:
+        intake_main([*verify[:-2], "--approval", str(deferred), "--retain-approval", str(unused)])
+    assert rejected.value.code == 2
+    assert "does not approve" in capsys.readouterr().err
+    assert not unused.exists()
+
+    with pytest.raises(SystemExit) as unsigned:
+        intake_main([*verify[:-2], "--retain-approval", str(unused)])
+    assert unsigned.value.code == 2
+    assert "--retain-approval requires --approval" in capsys.readouterr().err
+    assert not unused.exists()
+
+
+@pytest.mark.parametrize(("selector", "kind", "route", "roles", "extra"), [
+    ("--verify-term-change", "measure-term-change", "patch", {"data-owner", "architect"}, ()),
+    ("--verify-new-measure", "new-measure", "minor", {"data-owner", "architect", "domain-confirmation"},
+     ("--authoring", "facts.json")),
+    ("--verify-core-process-map", "core-process-addition", "minor", {"global-process-owner", "architect"}, ()),
+    ("--verify-new-vocabulary", "new-vocabulary", "major", approval.NEW_MODULE_ROLES,
+     ("--vocabulary-evidence", "evidence.json")),
+    ("--verify-reference-table", "new-reference-table", "major", approval.NEW_MODULE_ROLES,
+     ("--reference-table-evidence", "evidence.json")),
+    ("--verify-module-draft", "new-drafted-module", "major", approval.NEW_MODULE_ROLES,
+     ("--draft-folder", "draft", "--draft-check", "check.json", "--draft-review", "review.json")),
+])
+def test_each_approval_plan_route_reaches_the_retention_write(
+    tmp_path, monkeypatch, capsys, package, selector, kind, route, roles, extra
+):
+    from ds_business_process.intake import check_answers
+
+    _, _, _, options = package
+    document = {"selection": {"preview": True}, "proposal": {
+        "kind": kind, "route": route, "signOffStatements": {role: "Training approval." for role in roles},
+    }}
+    report = SimpleNamespace(text=lambda: "Complete request.\n", complete=True)
+    monkeypatch.setattr(check_answers, "check_request", lambda *args, **kwargs: (report, document))
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    record = approvals(plan.read_bytes(), preview=True)
+    record["signatures"] = {role: {"name": "Fictional signer", "date": "2026-12-07", "words": "Training approval."}
+                            for role in roles}
+    signed = tmp_path / "approval.json"
+    signed.write_text(json.dumps(record), encoding="utf-8")
+    retained = tmp_path / "retained.json"
+    assert intake_main(["check", str(tmp_path / "form.json"), *options, "--preview", selector, str(plan), *extra,
+                        "--approval", str(signed), "--retain-approval", str(retained)]) == 0
+    assert "Saved the verified approval record TRAINING-1" in capsys.readouterr().out
+    assert retained.read_bytes() == signed.read_bytes()
 
 
 @pytest.mark.parametrize(("source", "locator", "message"), [
