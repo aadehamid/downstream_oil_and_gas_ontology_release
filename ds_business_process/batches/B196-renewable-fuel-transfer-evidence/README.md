@@ -17,4 +17,4 @@ Q108 checks the new process and the current homes for registry recording, report
 
 The approved Core parent is Supply & Trading. Renewable Fuels is a possible alternative for later review. Keep the current placement until an approved decision changes it. Evaluate a Commercial Hydrocarbon Lifecycle realization when the Value Stream review determines how its scope applies to renewable fuels and intermediates. [Decision register](../../registers/decision-register.md)
 
-B196 takes over the byte-for-byte check of the current Core build outputs from B191. B191 checks its historical outputs against its own commit.
+B200 checks the current Core build outputs byte for byte. B196 and B191 replay their own historical outputs against their pinned commits.
