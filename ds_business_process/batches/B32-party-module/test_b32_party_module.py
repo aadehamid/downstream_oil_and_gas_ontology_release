@@ -711,6 +711,25 @@ def test_p9_the_shapes_reject_three_broken_copies(module, core, shapes):
     assert not ok and any("sales-type groupings" in m for m in messages)
 
 
+def test_party_and_site_identifier_paths(module, core, shapes):
+    examples = rdflib.Graph().parse(PARTY_DIR / "examples.ttl")
+    graph = module + core + examples
+    example = rdflib.Namespace("https://example.org/dsbp/party/")
+    assert (example["jobber-co"], new("identifiedBy"), example["jobber-co-tax"]) in graph
+    assert (example["jobber-co-tax"], new("issuer"), None) in graph
+
+    graph.add((example["station-1"], new("siteIdentifiedBy"), EX.site_identifier))
+    graph.add((EX.site_identifier, RDF.type, new("ExternalIdentifier")))
+    graph.add((EX.site_identifier, new("identifierType"), new("identifier-type/industry-code")))
+    assert (EX.site_identifier, new("issuer"), None) not in graph
+    conforms, messages = shacl(graph, shapes)
+    assert conforms, messages
+
+    graph.remove((EX.site_identifier, RDF.type, new("ExternalIdentifier")))
+    conforms, messages = shacl(graph, shapes)
+    assert not conforms and any("ExternalIdentifier" in message for message in messages)
+
+
 def test_governed_code_lists_use_the_exact_published_members(module, shapes):
     checked = set()
     for property_shape in shapes.subjects(SH.path, SKOS.inScheme):
