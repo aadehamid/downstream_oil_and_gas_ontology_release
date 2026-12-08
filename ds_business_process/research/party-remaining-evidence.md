@@ -1,0 +1,28 @@
+# Party evidence for accounts, agreements, sites and stages
+
+The bibliography inventory on `ec0cc575` lists 15 Party gaps. The [identifier, contact and transaction review](party-reference-scope.md) covers nine. This record covers the other six. The proposed definitions preserve the current declared types and established commercial boundaries.
+
+| Term | Proposed definition | Source and limit |
+| --- | --- | --- |
+| `Agreement` | A commercial arrangement that sets the terms or obligations under which parties act in their roles. | The CHS terms illustrate price, product, volume, terminal and delivery period under the applicable branded agreement or separate unbranded terms. Preserve the existing examples of brand, territory, exclusivity and assignment rights. Agreement types can overlap. |
+| `framedBy` | Links a customer account to an agreement that sets the terms under which the account operates. | Oracle's utilities service agreement supplies a product example of an account linked to contractual conditions. CHS shows applicable downstream commercial terms. Whether a particular customer account is governed by that agreement requires account-level evidence. The local model sets its own cardinality. |
+| `accountFacet` | Links a customer account to a secondary business classification used to describe the account. | Oracle illustrates a classification field on the account itself. Keep the existing local facets for brand status, contract type, product line, segment, geography and delivery tier, including mode within delivery tier. The local facets still need governed value lists before new assignments. |
+| `accountStatus` | Records the stated operating status of a customer account. | The predecessor describes active, blocked or closed states and leaves the list open. A publisher example of a status held specifically on the customer account still needs verification. Keep legal-party status, individual credit restrictions and transaction status separate. |
+| `siteType` | Links a site to its functional kind in the site-type list. | EIA's Petroleum Marketing Monthly distinguishes terminal and retail-outlet arrangements in its sales definitions. OECD's road fuel report distinguishes dealership ownership and operations separately. Those examples leave each site's category and operator facts to their own evidence. |
+| `stageProcess` | Links a Party lifecycle stage to a Core process that carries out work in that stage. | The NASA handbook illustrates one shared set of named processes applied in several lifecycle phases. It provides a pattern for reuse across stages. The Party lifecycle and Core process identities are local. This relation connects two reference concepts and does not assert a transaction execution. |
+
+## Publisher passages and coverage
+
+- **CHS Branded Refined Fuels Terms and Conditions, page 1, Branded Agreements.** The terms describe a “Branded Agreement authorizing Buyer to purchase and take delivery” of quantities at terminals identified in a confirmation. The paragraph separately discusses standard terms for an unbranded sale. The two arrangements are examples of applicable contract terms. Preserve both as operating variants where the source establishes them. [CHS publisher PDF](https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf)
+- **Oracle Customer Care and Billing 2.6.4, Defining Customer Options, Service Agreement.** “The service agreement contains the terms and conditions controlling how the bill details are created.” The next sentence describes an agreement required for every account in that application. [Oracle user guide](https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html)
+- **Oracle Fusion Cloud, Trading Community Customer Billing Account, Attributes, CustomerClassCode.** “The customer class identifier.” The next sentence gives reseller and education as examples attached to the account. The publisher provides those examples in a living SOAP reference. [Oracle service reference](https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html)
+- **EIA Petroleum Marketing Monthly glossary, Dealer tank wagon (DTW) sales and Rack sales.** The first defines delivery “to a retail outlet” and the second describes “petroleum products where title transfers at a terminal.” These are functional comparisons, including delivery to a retailer and title transfer at the terminal. [EIA glossary](https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf)
+- **NASA Systems Engineering Handbook, chapter 2, figure 2.2-1 and the accompanying discussion.** “The next major horizontal band shows the technical development processes (steps 1 through 9) in each project phase.” The discussion identifies the same process framework across project phases. [NASA handbook](https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/)
+
+The three new online publisher copies are pinned below. The original commercial publisher copies are recorded with the [Party classification and supply evidence](party-classification-evidence.md).
+
+| Original HTML copy | Retrieved UTC | SHA-256 |
+| --- | --- | --- |
+| Oracle Customer Care and Billing, Defining Customer Options | 2026-12-08 19:13:13 | `ed65f243c4a943e3310f336fabe4f8eaa5b4774b34288af4e0b6e8f956973493` |
+| Oracle Trading Community Customer Billing Account | 2026-12-08 19:13:13 | `018f603a416634374d1cecb17b080e8d41044d3cfa3915154eed4e7d0baa1390` |
+| NASA Systems Engineering Handbook chapter 2 | 2026-12-08 19:13:13 | `1393ceef67dba7eaf1060378775605a9fe1d21e798ec0545c95950f01d6c5ded` |
