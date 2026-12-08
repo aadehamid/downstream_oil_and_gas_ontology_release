@@ -17,4 +17,4 @@ Copy the staged `skills/` tree and `migration/skills-source.json` into the assem
 
 ## Source review
 
-The independent review returned READY for shared skills commit `d994c2470688e83f3a43ce3154ba943510bdc79c`. The ontology suite reported 412 passing tests. The shared repository's full check and hosted checks passed, and the merge produced the source pin `05d72554ab3e540e3075c504eefbbd3330677794`. The source receipt above records the staged files and their hashes. The pin includes the earlier child-list guidance and the canonical RDF comparison procedure added for SG-17.
+The independent review returned READY for shared skills commit `d994c2470688e83f3a43ce3154ba943510bdc79c`. The ontology suite reported 412 tests with zero failures and ten live checks skipped. The shared repository's full check and hosted checks passed, and the merge produced the source pin `05d72554ab3e540e3075c504eefbbd3330677794`. The source receipt above records the staged files and their hashes. The pin includes the earlier child-list guidance and the canonical RDF comparison procedure added for SG-17.
