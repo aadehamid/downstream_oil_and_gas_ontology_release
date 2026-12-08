@@ -117,7 +117,7 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         summary = evidence_audit.audit(
             saved_form, verifier.read_operator_file(suggestion_evidence), cat, expected_intake=original,
         )
-        if prerequisite_proof is not None and prerequisite_proof["formSha256"] != summary["formSha256"]:
+        if prerequisite_proof is not None and prerequisite_proof.get("formSha256") != summary["formSha256"]:
             raise ValueError("The intake form bytes changed during the linked prerequisite review.")
         document["suggestionEvidence"] = summary
     if plan:

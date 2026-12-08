@@ -406,6 +406,17 @@ def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, p
     plan = tmp_path / "plan.json"
     assert intake_main([*args, *bind, "--propose-term-change", str(plan)]) == 0
     plan_bytes = plan.read_bytes()
+    unbound = tmp_path / "without-suggestions.json"
+    assert intake_main([*args, "--propose-term-change", str(unbound)]) == 0
+    assert json.loads(plan_bytes)["request"] == json.loads(unbound.read_bytes())["request"]
+    alias = tmp_path / "evidence-alias.json"
+    alias.symlink_to(evidence)
+    with pytest.raises(SystemExit) as aliased:
+        intake_main([*args, *bind, "--propose-term-change", str(alias)])
+    assert aliased.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert alias.is_symlink() and evidence.read_bytes() == original
+
     summary = json.loads(plan_bytes)["suggestionEvidence"]
     assert summary["evidenceSha256"] == sha256(original).hexdigest()
     assert summary["formSha256"] == sha256(form.read_bytes()).hexdigest()
@@ -417,6 +428,9 @@ def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, p
     verify = [*args, "--verify-term-change", str(plan), "--approval", str(signed)]
     assert intake_main([*verify, *bind]) == 0
     assert "Approval record DSBP-DEC-9999 matches" in capsys.readouterr().out
+    retained = tmp_path / "retained-approval.json"
+    assert intake_main([*verify, *bind, "--retain-approval", str(retained)]) == 0
+    assert retained.read_bytes() == signed.read_bytes()
 
     with pytest.raises(SystemExit) as absent:
         intake_main(verify)

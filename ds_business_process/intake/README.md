@@ -260,7 +260,7 @@ date. List each skill path and each question once.
 Select the form and record from the same request. The predecessor format names
 the form type, and the result identifies the exact pair you supply by SHA-256.
 For each question, it reports the recorded choice and whether the form still
-contains the proposed answer. The command checks the format of the digests
+contains the answer recorded with the suggestion. The command checks the format of the digests
 stored in the evidence. Retain the input files for the answer values and
 reasons. Use the project's signed-plan approval procedure for any source change.
 
