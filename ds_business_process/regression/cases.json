@@ -473,5 +473,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q90-external-affairs"]
+  },
+  "procurement-transactions": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q91-procurement-transactions"]
   }
 }

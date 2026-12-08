@@ -1206,3 +1206,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000901,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000901,https://w3id.org/ds-bp/ontology/produces
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000902,https://w3id.org/ds-bp/ontology/consumes
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000902,https://w3id.org/ds-bp/ontology/produces
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000903,https://w3id.org/ds-bp/ontology/consumes
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000903,https://w3id.org/ds-bp/ontology/produces
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000904,https://w3id.org/ds-bp/ontology/consumes
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000904,https://w3id.org/ds-bp/ontology/produces
