@@ -266,6 +266,28 @@ unrecognized, incomplete or conflicting values before proceeding. The
 local setup report covers the tools it records. Use the read-only store
 checks for evidence of a particular database or target table.
 
+
+### Verify the repository before rehearsing the release
+
+From the checkout for the selected source commit, run
+`bash scripts/check.sh` with the release check prerequisites. Save the log
+and the command's exit status. Require exit 0 and the final
+`all checks passed` line. Check the release's separate no-skip acceptance
+requirements against their own results. Use the approved disposable
+test-store setup for checks that need a server.
+
+### Keep evidence after an interrupted notebook operation
+
+Keep the package index, operation approval and any run or query identifier.
+Ask the workspace operator to establish whether the recorded operation is
+still running, failed, or finished. Preserve the workspace status and the
+last operation report. Use the read-only check with the appropriate previous
+and proposed selections to establish the target content. If the status or
+target remains uncertain, leave the operation open and defer dependent
+writes. Repeat a write only under the approved recovery procedure.
+Automated resume, repeat-submission detection and the target-environment
+recovery rehearsal remain open. [Target recovery checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools)
+
 ### Trace the 1.2 store runner
 
 The [runner file ledger](../migration/kpi-store-runner-files.csv) traces
@@ -276,10 +298,10 @@ runbook uses a verified package and explicit operations.
 
 | 1.2 runner behavior | Current procedure |
 | --- | --- |
-| Review a blocked report, cut the release and run the checks | Retain the exact expected and observed files, comparison and review. Resolve required differences before staging a correction. For a reference correction, approve the source and build the intended package version with its dependency changes. Save the repository and package check results. [Discovery records](discovery-records.md) · [Version and dependency checks](../batches/B72-release-package-inputs/README.md#rehearse-a-version-change) |
+| Review a blocked report, cut the release and run the checks | Retain the exact expected and observed files, comparison and review. Resolve required differences before staging a correction. For a reference correction, approve the source and build the intended package version with its dependency changes. Run and save the [repository check](#verify-the-repository-before-rehearsing-the-release) and package checks. [Discovery records](discovery-records.md) · [Version and dependency checks](../batches/B72-release-package-inputs/README.md#rehearse-a-version-change) |
 | Create a reproducible ZIP without local settings, caches or secrets | Assemble the selected package from its checked source and keep its index and skills receipt. Audit the release contents and file map before distribution. Keep login files, workstation data and temporary outputs outside the package. The indexed tree supplies the checked inputs. The former all-files ZIP and the runner's local secret scan remain part of the 1.2 workflow. [Release inventory](../batches/B66-release-file-map/README.md) · [Package assembly](../batches/B72-release-package-inputs/README.md) |
 | Create a workspace volume, upload the archive and launch a serverless run | The owner supplies the approved workspace, package and dedicated target. Import and run the indexed notebook through the approved workspace procedure. Workspace provisioning and archive upload are outside the indexed notebook. Save any workspace run ID and its result with the operator evidence. [First Databricks load](README.md#first-databricks-load) |
-| Stop on blocked or failed work, retry a run and retain its reports | Keep the original input files, step, exit result and report. Stop before a dependent write when a prerequisite fails or the state is unknown. If a notebook started, check the recorded run's status and target contents before retrying. If the run status is unavailable, leave the operation open and verify the target before another write. The old runner stored its job and step IDs locally. The current procedure uses the workspace run record and store readback. [Databricks recovery](README.md#check-replace-or-reset-the-databricks-table) |
+| Stop on blocked or failed work, retry a run and retain its reports | Keep the original input files, step, exit result and report. Stop before a dependent write when a prerequisite fails or the state is unknown. Use the manual [interruption evidence steps](#keep-evidence-after-an-interrupted-notebook-operation). The old runner stored its job and step IDs locally and could resume polling. The current process still needs target-environment recovery implementation and rehearsal. [Databricks recovery](README.md#check-replace-or-reset-the-databricks-table) |
 | Run Fuseki, local Neo4j, Enterprise copy and sync in order | Use the file-only plan and disposable rehearsals first. After approval, use the dedicated store procedures for their exact selections and targets. Save an observation for each target and compare the four reports. Any omitted check remains outstanding. [Rehearsal order](#rehearse-in-order) · [Store report comparison](README.md#compare-the-store-check-reports) |
 | Run selected steps or a dry run, then give a summary | Use each documented file-only plan to check its inputs. Record which steps ran, passed, failed or were deferred, and keep their original logs. A successful plan covers its declared inputs. Read-only checks of saved reports cover their observed stores and scopes. [Projection evidence](README.md#retain-the-indexed-inference-outputs-with-the-release) · [Saved report tests](../batches/B72-release-package-inputs/test_sync_store_reports.py) |
 
