@@ -1,0 +1,158 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:apqcMappingDecision dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Links a concept to the recorded outcome of its APQC alignment review."@en ;
+    skos:scopeNote "The disposition records the review outcome. An approved correspondence uses its reviewed mapping predicate."@en .
+
+dsbp:cadence dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Links a periodically run process to the frequency specified for it in the cadence list."@en ;
+    skos:scopeNote "Leave the value absent when the source states no process frequency."@en .
+
+dsbp:conceptKind dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Links a concept to its kind in the local concept-kind list."@en ;
+    skos:scopeNote "A query for processes excludes structural anchors."@en .
+
+dsbp:factObject dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
+    skos:definition "Links a canonical fact to the process that is the object of its asserted relationship triple."@en .
+
+dsbp:factPredicate dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
+    skos:definition "Links a canonical fact to the predicate of its asserted relationship triple."@en ;
+    skos:scopeNote "The predicate comes from the local list of nine canonical relationships."@en .
+
+dsbp:factSubject dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
+    skos:definition "Links a canonical fact to the process that is the subject of its asserted relationship triple."@en ;
+    skos:scopeNote "Use a process in the Core scheme. The direct relationship and its evidence record are represented separately."@en .
+
+dsbp:governanceStatus dcterms:source <https://www.w3.org/TR/vocab-adms/> ;
+    skos:definition "Links a concept to its review or governance stage in the governance-status list."@en ;
+    skos:scopeNote "Review status, lifecycle state and a hold have separate fields. ADMS supplies a historical workflow-status comparison."@en .
+
+dsbp:governedBy dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
+    skos:definition "Links a process to another process that owns the policy, authority, controls, delegation, limits or rules under which it operates."@en ;
+    skos:scopeNote "Establish ownership of the applicable policy, authority, limits or rules from the source. The cited rule illustrates written operating procedure requirements."@en .
+
+dsbp:holdStatus dcterms:source <https://www.w3.org/TR/vocab-adms/> ;
+    skos:definition "Links a concept to its hold category in the hold-status list."@en ;
+    skos:scopeNote "The code list records whether work is held and the kind of hold. The reason is recorded separately in words."@en .
+
+dsbp:informedBy dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "Links a process to another process that supplies information it uses."@en ;
+    skos:scopeNote "Information transfer and required output dependency have distinct predicates. Two explicit links can record information that flows in both directions."@en .
+
+dsbp:keyInputFlow dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Records the governed name of an input the process consumes."@en ;
+    skos:scopeNote "The name is a literal. Model an information artifact or an explicit handoff separately when the use case requires it."@en .
+
+dsbp:lifecycleStatus dcterms:source <https://www.w3.org/TR/owl2-syntax/>,
+        <https://www.w3.org/TR/vocab-adms/> ;
+    skos:definition "Links a concept to its lifecycle state in the lifecycle-status list."@en ;
+    skos:scopeNote "Deprecated and retired concepts also carry owl:deprecated true in this model."@en .
+
+dsbp:operatingMode dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Links a process to its event-driven, periodic or continuous operating mode from the local list."@en ;
+    skos:scopeNote "BPMN supplies event and timer examples. The continuous category is a local choice."@en .
+
+dsbp:plannedChildNote dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Records a possible future child process named in the source but absent from the approved process taxonomy."@en ;
+    skos:scopeNote "The note records an authoring intention. A new process identity and parent link require a decision."@en .
+
+dsbp:plannedInput dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> ;
+    skos:definition "Records a named input that the process is designed to receive."@en ;
+    skos:scopeNote "The SIPOC input describes what the process is designed to receive."@en .
+
+dsbp:plannedOutput dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> ;
+    skos:definition "Records a named output that the process is designed to produce."@en ;
+    skos:scopeNote "The SIPOC output describes what the process is designed to produce."@en .
+
+dsbp:precedes dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Links a process that completes in full to the process that begins after that completion."@en ;
+    skos:scopeNote "The whole subject process completes before the object process begins. A taxonomy position does not establish execution order."@en .
+
+dsbp:primaryOutputFlow dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    skos:definition "Records the governed name of the process's principal output."@en ;
+    skos:scopeNote "The name is a literal. Model an information artifact when the use case requires one."@en .
+
+dsbp:priorPreferredLabel dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Records a formerly preferred label as migration history."@en ;
+    skos:scopeNote "Keep ambiguous or superseded names in this history field. Search aliases use their own approved labels."@en .
+
+dsbp:requires dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
+    skos:definition "Links a process to another process whose work, control completion or condition is necessary for it to start, proceed or reach its controlled state."@en ;
+    skos:scopeNote "A later use of related information alone does not establish a prerequisite. Section 1910.119(i) covers new facilities and facilities with a modification significant enough to require a process safety information change. Its specified checks precede introduction of highly hazardous chemicals in those cases."@en .
+
+dsbp:responsibleDomain dcterms:source <https://www.w3.org/TR/owl2-syntax/> ;
+    skos:definition "Records the responsible business domain of a process as a literal in a historical reference version."@en ;
+    skos:scopeNote "Deprecated in 2.0.0. Use businessDomain for the current classification."@en .
+
+dsbp:taxonomyLevel dcterms:source <https://www.w3.org/TR/skos-reference/> ;
+    skos:definition "Records the concept's rendered depth in the local process hierarchy, with roots at level zero."@en ;
+    skos:scopeNote "Depth is derived for presentation. Security, criticality, KPI ownership and domain assignment use their own evidence."@en .
+
+dsbp:triggeredBy dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "Links a process to the process that generates, detects, manages or records an event that initiates or materially invokes it."@en ;
+    skos:scopeNote "The subject is the invoked process. The source establishes which events, exceptions or handoffs invoke it."@en .
+
+<https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Page 1, Agreement, identifies Allocation and Supply Point Direction as terms in the applicable branded agreement."@en ;
+    dcterms:hasVersion "Published agreement as read on access date"@en ;
+    dcterms:publisher "CHS"@en ;
+    dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en ;
+    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+    dcterms:publisher "The Open Group"@en ;
+    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.w3.org/TR/owl2-syntax/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Second Edition, W3C Recommendation, §5.5"@en ;
+    dcterms:issued "2012-12-11"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax (Second Edition)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.w3.org/TR/rdf11-concepts/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation"@en ;
+    dcterms:issued "2014-02-25"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "RDF 1.1 Concepts and Abstract Syntax"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.w3.org/TR/rdf11-mt/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation, Appendix D.1"@en ;
+    dcterms:issued "2014-02-25"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "RDF 1.1 Semantics"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.w3.org/TR/vocab-adms/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Working Group Note, 1 August 2013, retired August 2023"@en ;
+    dcterms:issued "2013-08-01"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "Asset Description Metadata Schema (ADMS)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Digital Healthcare Research workflow toolkit, page as read 2026-12-08"@en ;
+    dcterms:publisher "Agency for Healthcare Research and Quality"@en ;
+    dcterms:title "Supplier, Inputs, Process, Outputs, Customer"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+    dcterms:hasVersion "2.0.2"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .

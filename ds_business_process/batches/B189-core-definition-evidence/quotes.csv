@@ -1,0 +1,33 @@
+term,source,section,quote
+apqcMappingDecision,https://www.w3.org/TR/skos-reference/,Section 10.6.1,the SKOS mapping properties are only used to link concepts in different concept schemes
+cadence,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Section 10.5.5, Timer EventDefinition",return type of the attribute timeCycle MUST conform to the ISO-8601 format for recurring time interval representations.
+conceptKind,https://www.w3.org/TR/skos-reference/,Section 1.2,The SKOS data model views a knowledge organization system as a concept scheme comprising a set of concepts.
+factObject,https://www.w3.org/TR/rdf11-concepts/,Section 3.1,An RDF triple consists of three components:
+factObject,https://www.w3.org/TR/rdf11-mt/,Appendix D.1,"A reification of a triple does not entail the triple, and is not entailed by it."
+factPredicate,https://www.w3.org/TR/rdf11-concepts/,Section 3.1,An RDF triple consists of three components:
+factPredicate,https://www.w3.org/TR/rdf11-mt/,Appendix D.1,"A reification of a triple does not entail the triple, and is not entailed by it."
+factSubject,https://www.w3.org/TR/rdf11-concepts/,Section 3.1,An RDF triple consists of three components:
+factSubject,https://www.w3.org/TR/rdf11-mt/,Appendix D.1,"A reification of a triple does not entail the triple, and is not entailed by it."
+governanceStatus,https://www.w3.org/TR/vocab-adms/,"Section 5.3.34, adms:status",The status of the Asset in the context of a particular workflow process.
+governedBy,https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf,29 CFR 1910.119(f)(1),written operating procedures that provide clear instructions
+holdStatus,https://www.w3.org/TR/vocab-adms/,"Section 5.3.34, adms:status",The status of the Asset in the context of a particular workflow process.
+informedBy,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Table 10.3, Activity attributes and model associations",DataInputAssociation defines how the DataInput of the Activity’s InputOutputSpecification will be populated.
+informedBy,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Flow",Represents transfer from one element to another.
+keyInputFlow,https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc,Step 6,IDENTIFY THE INPUTS required for the process. Record them separately.
+keyInputFlow,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Table 10.3, Activity attributes and model associations",DataInputAssociation defines how the DataInput of the Activity’s InputOutputSpecification will be populated.
+lifecycleStatus,https://www.w3.org/TR/owl2-syntax/,Section 5.5,can be used to specify that an IRI is deprecated.
+lifecycleStatus,https://www.w3.org/TR/vocab-adms/,"Section 5.3.34, adms:status",The status of the Asset in the context of a particular workflow process.
+operatingMode,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Section 10.5.5, Timer EventDefinition","If the trigger is a Timer, then a timeCycle MAY be entered."
+plannedChildNote,https://www.w3.org/TR/skos-reference/,Section 7.1,Notes are used to provide information relating to SKOS concepts.
+plannedInput,https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc,Step 6,IDENTIFY THE INPUTS required for the process. Record them separately.
+plannedOutput,https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc,Step 4,IDENTIFY THE PROCESS OUTPUTS and record them.
+precedes,https://www.omg.org/spec/BPMN/2.0.2/PDF,Section 8.4.13,A Sequence Flow is used to show the order of Flow Elements in a Process or a Choreography.
+primaryOutputFlow,https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc,Step 4,IDENTIFY THE PROCESS OUTPUTS and record them.
+primaryOutputFlow,https://www.omg.org/spec/BPMN/2.0.2/PDF,"Section 10.4.1, Data Output",A Data Output is a declaration that a particular kind of data can be produced as output of the InputOutputSpecification.
+priorPreferredLabel,https://www.w3.org/TR/skos-reference/,Section 7.1,Notes are used to provide information relating to SKOS concepts.
+requires,https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf,29 CFR 1910.119(i)(1),modified facilities when the modification is significant enough to require a change in the process safety information.
+responsibleDomain,https://www.w3.org/TR/owl2-syntax/,Section 5.5,can be used to specify that an IRI is deprecated.
+scopedToProduct,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,"Page 1, Agreement","certain Quantity of Products identified in the Confirmation at those specific Terminals, and during those specific Delivery Periods"
+taxonomyLevel,https://www.w3.org/TR/skos-reference/,Section 8.1,represents a direct or indirect hierarchical link
+triggeredBy,https://www.omg.org/spec/BPMN/2.0.2/PDF,Section 10.5,An Event is something that “happens” during the course of a Process.
+triggeredBy,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Triggering",Represents a temporal or causal relationship between elements.

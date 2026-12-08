@@ -520,7 +520,7 @@ https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://
 https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
 https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,modified,Structural property of the kept entity model.; DSBP-DEC-0321 records the definition and the CHS product clause
 https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
 https://w3id.org/mpc/ontology/modules/party/shared-attribute/bp-role-group,,excluded,Value of an excluded company code list.

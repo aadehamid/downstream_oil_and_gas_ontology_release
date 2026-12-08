@@ -28,9 +28,11 @@ dsbp:accessDate a owl:AnnotationProperty ;
 dsbp:apqcMappingDecision a owl:ObjectProperty ;
     rdfs:label "APQC mapping decision"@en ;
     dcterms:bibliographicCitation "1.2's modelling ledger, apqcDecision"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The recorded outcome of aligning the concept with the APQC Process Classification Framework, taken from the APQC mapping decision list. An audit trail, not a mapping."@en .
+    skos:definition "Links a concept to the recorded outcome of its APQC alignment review."@en ;
+    skos:scopeNote "The disposition records the review outcome. An approved correspondence uses its reviewed mapping predicate."@en .
 
 dsbp:assuredBy a owl:ObjectProperty ;
     rdfs:label "assured by"@en ;
@@ -52,16 +54,20 @@ dsbp:businessDomain a owl:ObjectProperty ;
 dsbp:cadence a owl:ObjectProperty ;
     rdfs:label "cadence"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "How often a periodic process runs, taken from the cadence list. Absent when the source states no cadence."@en .
+    skos:definition "Links a periodically run process to the frequency specified for it in the cadence list."@en ;
+    skos:scopeNote "Leave the value absent when the source states no process frequency."@en .
 
 dsbp:conceptKind a owl:ObjectProperty ;
     rdfs:label "concept kind"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q8 (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "What kind of thing the concept is, taken from the concept kind list. Consumers asking for all processes leave out structural anchors."@en .
+    skos:definition "Links a concept to its kind in the local concept-kind list."@en ;
+    skos:scopeNote "A query for processes excludes structural anchors."@en .
 
 dsbp:constrainedBy a owl:ObjectProperty ;
     rdfs:label "constrained by"@en ;
@@ -128,30 +134,40 @@ dsbp:evidenceSource a owl:ObjectProperty ;
 dsbp:factObject a owl:ObjectProperty ;
     rdfs:label "fact object"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range skos:Concept ;
-    skos:definition "The process at the other end: the object of its direct triple."@en .
+    skos:definition "Links a canonical fact to the process that is the object of its asserted relationship triple."@en .
 
 dsbp:factPredicate a owl:ObjectProperty ;
     rdfs:label "fact predicate"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range rdf:Property ;
-    skos:definition "The relationship the fact states: the predicate of its direct triple, one of the nine canonical relationship predicates."@en .
+    skos:definition "Links a canonical fact to the predicate of its asserted relationship triple."@en ;
+    skos:scopeNote "The predicate comes from the local list of nine canonical relationships."@en .
 
 dsbp:factSubject a owl:ObjectProperty ;
     rdfs:label "fact subject"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-18 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://www.w3.org/TR/rdf11-concepts/>,
+        <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range skos:Concept ;
-    skos:definition "The process the fact is about: the subject of its direct triple."@en .
+    skos:definition "Links a canonical fact to the process that is the subject of its asserted relationship triple."@en ;
+    skos:scopeNote "Use a process in the Core scheme. The direct relationship and its evidence record are represented separately."@en .
 
 dsbp:governanceStatus a owl:ObjectProperty ;
     rdfs:label "governance status"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-adms/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "How far the concept has moved through governance, taken from the governance status list. Independent of lifecycle and hold status."@en .
+    skos:definition "Links a concept to its review or governance stage in the governance-status list."@en ;
+    skos:scopeNote "Review status, lifecycle state and a hold have separate fields. ADMS supplies a historical workflow-status comparison."@en .
 
 dsbp:holdReason a owl:DatatypeProperty ;
     rdfs:label "hold reason"@en ;
@@ -163,30 +179,41 @@ dsbp:holdReason a owl:DatatypeProperty ;
 dsbp:holdStatus a owl:ObjectProperty ;
     rdfs:label "hold status"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-adms/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "Whether work on the concept is held, and why in kind, taken from the hold status list."@en .
+    skos:definition "Links a concept to its hold category in the hold-status list."@en ;
+    skos:scopeNote "The code list records whether work is held and the kind of hold. The reason is recorded separately in words."@en .
 
 dsbp:informedBy a owl:ObjectProperty ;
     rdfs:label "informed by"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 2 (approved 2026-09-26)"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject process takes information from the object process: an informational dependency, kept distinct from depending on an output. A mutual pair records two-way information flow and is not a contradiction."@en .
+    skos:definition "Links a process to another process that supplies information it uses."@en ;
+    skos:scopeNote "Information transfer and required output dependency have distinct predicates. Two explicit links can record information that flows in both directions."@en .
 
 dsbp:keyInputFlow a owl:DatatypeProperty ;
     rdfs:label "key input flow"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q5 (approved 2026-09-22)"@en ;
+    dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "The name of one key input the process consumes, as a governed flow value. Not a node."@en .
+    skos:definition "Records the governed name of an input the process consumes."@en ;
+    skos:scopeNote "The name is a literal. Model an information artifact or an explicit handoff separately when the use case requires it."@en .
 
 dsbp:lifecycleStatus a owl:ObjectProperty ;
     rdfs:label "lifecycle status"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q9 revision (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/owl2-syntax/>,
+        <https://www.w3.org/TR/vocab-adms/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "Where the concept is in its life, taken from the lifecycle status list. Deprecated and retired concepts also carry owl:deprecated true."@en .
+    skos:definition "Links a concept to its lifecycle state in the lifecycle-status list."@en ;
+    skos:scopeNote "Deprecated and retired concepts also carry owl:deprecated true in this model."@en .
 
 dsbp:linksToAncestor a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -200,29 +227,37 @@ dsbp:linksToAncestor a owl:DatatypeProperty,
 dsbp:operatingMode a owl:ObjectProperty ;
     rdfs:label "operating mode"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q6 (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "Whether the process runs on events, periodically or continuously, taken from the operating mode list."@en .
+    skos:definition "Links a process to its event-driven, periodic or continuous operating mode from the local list."@en ;
+    skos:scopeNote "BPMN supplies event and timer examples. The continuous category is a local choice."@en .
 
 dsbp:plannedChildNote a owl:AnnotationProperty ;
     rdfs:label "planned child note"@en ;
     dcterms:bibliographicCitation "1.2's modelling ledger, parkedChildren"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:range rdf:langString ;
-    skos:definition "A child process the source author plans but has not yet modeled."@en .
+    skos:definition "Records a possible future child process named in the source but absent from the approved process taxonomy."@en ;
+    skos:scopeNote "The note records an authoring intention. A new process identity and parent link require a decision."@en .
 
 dsbp:plannedInput a owl:DatatypeProperty ;
     rdfs:label "planned input"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-13 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "Something the process is designed to take in, as the process map's SIPOC inputs name it."@en .
+    skos:definition "Records a named input that the process is designed to receive."@en ;
+    skos:scopeNote "The SIPOC input describes what the process is designed to receive."@en .
 
 dsbp:plannedOutput a owl:DatatypeProperty ;
     rdfs:label "planned output"@en ;
     dcterms:bibliographicCitation "decided on 2026-10-13 by a subject matter expert reviewing the documents"@en ;
+    dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "Something the process is designed to produce, as the process map's SIPOC outputs name it."@en .
+    skos:definition "Records a named output that the process is designed to produce."@en ;
+    skos:scopeNote "The SIPOC output describes what the process is designed to produce."@en .
 
 dsbp:planningLevel a owl:ObjectProperty ;
     rdfs:label "planning level"@en ;
@@ -234,16 +269,21 @@ dsbp:planningLevel a owl:ObjectProperty ;
 dsbp:precedes a owl:ObjectProperty ;
     rdfs:label "precedes"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-12; 1.2's verb-to-predicate mapping, canonical direction table"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The whole subject process completes before the object process begins."@en .
+    skos:definition "Links a process that completes in full to the process that begins after that completion."@en ;
+    skos:scopeNote "The whole subject process completes before the object process begins. A taxonomy position does not establish execution order."@en .
 
 dsbp:primaryOutputFlow a owl:DatatypeProperty ;
     rdfs:label "primary output flow"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q5 (approved 2026-09-22)"@en ;
+    dcterms:source <https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc>,
+        <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
-    skos:definition "The name of the main thing the process produces, as a governed flow value. Not a node: information objects are minted only when a use case needs one."@en .
+    skos:definition "Records the governed name of the process's principal output."@en ;
+    skos:scopeNote "The name is a literal. Model an information artifact when the use case requires one."@en .
 
 dsbp:primaryPurpose a owl:DatatypeProperty ;
     rdfs:label "primary purpose"@en ;
@@ -255,8 +295,10 @@ dsbp:primaryPurpose a owl:DatatypeProperty ;
 dsbp:priorPreferredLabel a owl:AnnotationProperty ;
     rdfs:label "prior preferred label"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q10 (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:range rdf:langString ;
-    skos:definition "A former preferred label kept as migration history. Not a search alias: generic, ambiguous, overstating or scoped former names go here, never to skos:altLabel."@en .
+    skos:definition "Records a formerly preferred label as migration history."@en ;
+    skos:scopeNote "Keep ambiguous or superseded names in this history field. Search aliases use their own approved labels."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000005> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10252> ;
@@ -12163,17 +12205,21 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject cannot validly start, proceed or reach its controlled state without the object, its completed control or its required condition. Not inferred merely because the object later uses related information."@en .
+    skos:definition "Links a process to another process whose work, control completion or condition is necessary for it to start, proceed or reach its controlled state."@en ;
+    skos:scopeNote "A later use of related information alone does not establish a prerequisite. Section 1910.119(i) covers new facilities and facilities with a modification significant enough to require a process safety information change. Its specified checks precede introduction of highly hazardous chemicals in those cases."@en .
 
 dsbp:responsibleDomain a owl:DatatypeProperty ;
     rdfs:label "responsible domain"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, Q7 (approved 2026-09-22)"@en ;
+    dcterms:source <https://www.w3.org/TR/owl2-syntax/> ;
     rdfs:domain skos:Concept ;
     rdfs:range rdf:langString ;
     owl:deprecated true ;
-    skos:definition "Deprecated in 2.0.0: use core:businessDomain. The business domain responsible for the process, as a literal."@en .
+    skos:definition "Records the responsible business domain of a process as a literal in a historical reference version."@en ;
+    skos:scopeNote "Deprecated in 2.0.0. Use businessDomain for the current classification."@en .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10735> a dcterms:BibliographicResource ;
     dcterms:identifier "10735" ;
@@ -12223,16 +12269,21 @@ dsbp:responsibleDomain a owl:DatatypeProperty ;
 dsbp:taxonomyLevel a owl:DatatypeProperty ;
     rdfs:label "taxonomy level"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, the design deltas adopted from external review"@en ;
+    dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain skos:Concept ;
     rdfs:range xsd:integer ;
-    skos:definition "The concept's current rendered depth in the process taxonomy, 0 for the roots. Derived metadata: never a basis for security, KPI ownership, criticality or domain assignment."@en .
+    skos:definition "Records the concept's rendered depth in the local process hierarchy, with roots at level zero."@en ;
+    skos:scopeNote "Depth is derived for presentation. Security, criticality, KPI ownership and domain assignment use their own evidence."@en .
 
 dsbp:triggeredBy a owl:ObjectProperty ;
     rdfs:label "triggered by"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Triggers (2026-09-26)"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject activity is initiated or materially invoked by a defined event, exception, monitoring outcome, change, referral, detection or handoff that the object activity generates, detects, manages or records."@en .
+    skos:definition "Links a process to the process that generates, detects, manages or records an event that initiates or materially invokes it."@en ;
+    skos:scopeNote "The subject is the invoked process. The source establishes which events, exceptions or handoffs invoke it."@en .
 
 <https://wexdrive.com/tncs/exxonuniv.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "RC = 000140, dated MAY 10 2024"@en ;
@@ -12246,6 +12297,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "FLEETCOR Technologies Operating Company, LLC, which extends the credit; the card is issued by Regions Bank"@en ;
     dcterms:title "Casey's Business Mastercard Client Agreement"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Page 1, Agreement, identifies Allocation and Supply Point Direction as terms in the applicable branded agreement."@en ;
+    dcterms:hasVersion "Published agreement as read on access date"@en ;
+    dcterms:publisher "CHS"@en ;
+    dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Operator example of linking business capabilities to a downstream technology roadmap. The public conference copy carries mixed Open and Internal markings. The evidence record summarizes PDF slides 5, 6 and 9."@en ;
@@ -12486,9 +12544,11 @@ dsbp:triggeredBy a owl:ObjectProperty ;
 dsbp:governedBy a owl:ObjectProperty ;
     rdfs:label "governed by"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Governed-by (2026-09-25)"@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject process operates within a policy, authority, control framework, delegation, limit or approved rule owned by the object process."@en .
+    skos:definition "Links a process to another process that owns the policy, authority, controls, delegation, limits or rules under which it operates."@en ;
+    skos:scopeNote "Establish ownership of the applicable policy, authority, limits or rules from the source. The cited rule illustrates written operating procedure requirements."@en .
 
 <https://w3id.org/ds-bp/ontology/hold-status/decision-hold> a skos:Concept ;
     skos:definition "Waiting for a decision."@en ;
@@ -15938,6 +15998,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Supply Chain"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en ;
+    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+    dcterms:publisher "The Open Group"@en ;
+    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.osha.gov/recordkeeping> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
@@ -16131,6 +16198,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Valero Marketing and Supply Company"@en ;
     dcterms:title "General Terms and Conditions for Petroleum Product Purchases and Sales, 2014 Edition"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.w3.org/TR/owl2-syntax/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Second Edition, W3C Recommendation, §5.5"@en ;
+    dcterms:issued "2012-12-11"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax (Second Edition)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "document of 17 pages, no edition printed; the file's address is dated 2026-09"@en ;
@@ -17045,12 +17119,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "Regulations (Federal Motor Carrier Safety Regulations, 49 CFR Parts 300 to 399)"@en ;
     rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Title 29, volume 5, revised July 1, 2025"@en ;
-    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
-    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
-
 <https://www.hfsinclair.com/about-us/leadership/default.aspx> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
@@ -17142,13 +17210,26 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "Shell Indonesia Lubes plant ramps up production, now producing Marine Lubricants"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://www.w3.org/TR/skos-reference/> a dcterms:BibliographicResource ;
+<https://www.w3.org/TR/rdf11-concepts/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "W3C Recommendation"@en ;
-    dcterms:issued "2009-08-18"^^xsd:date ;
+    dcterms:issued "2014-02-25"^^xsd:date ;
     dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
-    dcterms:rights "Ontology representation guidance, not downstream process content"@en ;
-    dcterms:title "SKOS Simple Knowledge Organization System Reference"@en ;
-    dsbp:accessDate "2026-11-28"^^xsd:date .
+    dcterms:title "RDF 1.1 Concepts and Abstract Syntax"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.w3.org/TR/rdf11-mt/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation, Appendix D.1"@en ;
+    dcterms:issued "2014-02-25"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "RDF 1.1 Semantics"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.w3.org/TR/vocab-adms/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Working Group Note, 1 August 2013, retired August 2023"@en ;
+    dcterms:issued "2013-08-01"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "Asset Description Metadata Schema (ADMS)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://afdc.energy.gov/fuels/ethanol-production> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page accessed 2026-12-06, no edition stated"@en ;
@@ -17161,6 +17242,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US GAAP derivative and hedge accounting concepts relevant to treatment assessment and economic-versus-accounting P&L differences: derivative scope, hedge accounting, normal purchases and normal sales, treatment-assessment terminology. Not for internal process ownership, accounting conclusions on individual transactions, IFRS or non-US accounting, or tax treatment. Jurisdiction-specific - IFRS 9 and related standards govern elsewhere. Evidence only, not text to copy."@en ;
     dcterms:title "FASB Accounting Standards Codification"@en ;
     rdfs:comment "Cited for Topic 815, Derivatives and Hedging. The codification site refused an automated read on 2026-11-28; its text needs a subscription"@en .
+
+<https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/sipoc> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Digital Healthcare Research workflow toolkit, page as read 2026-12-08"@en ;
+    dcterms:publisher "Agency for Healthcare Research and Quality"@en ;
+    dcterms:title "Supplier, Inputs, Process, Outputs, Customer"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 dsbp:EvidenceBases a skos:ConceptScheme ;
     dcterms:source <https://www.w3.org/TR/prov-o/> ;
@@ -18327,6 +18414,12 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:title "Senate Bill X1-2: California Refinery Maintenance Guidelines, First Edition"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Title 29, volume 5, revised July 1, 2025"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
+    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.irs.gov/publications/p510> a dcterms:BibliographicResource ;
     dcterms:hasVersion "revised December 2025"@en ;
     dcterms:issued "2025-12"^^xsd:gYearMonth ;
@@ -18977,6 +19070,13 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:title "Overview of the Renewable Fuel Standard Program"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+    dcterms:hasVersion "2.0.2"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 <https://www.pcisecuritystandards.org/standards/pci-dss/> a dcterms:BibliographicResource ;
     dcterms:publisher "PCI Security Standards Council"@en ;
     dcterms:rights "PCI DSS payment-card security scope and control context for card-program processes that store, process, transmit, or can affect the security of applicable payment-card account data. Applicability is fact-dependent and must be determined by Security with relevant business, technology, processor, acquirer, Treasury, and legal owners. Closed-loop/proprietary card programs may have different scope depending on architecture and data handling. The source does not determine internal process ownership, card-program design, fraud liability, payment settlement, or legal compliance conclusions."@en ;
@@ -19183,6 +19283,14 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dcterms:publisher "Delek Logistics Partners, LP"@en ;
     dcterms:title "Delek Logistics Partners, LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.w3.org/TR/skos-reference/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation"@en ;
+    dcterms:issued "2009-08-18"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:rights "Ontology representation guidance, not downstream process content"@en ;
+    dcterms:title "SKOS Simple Knowledge Organization System Reference"@en ;
+    dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000238> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20682> ;

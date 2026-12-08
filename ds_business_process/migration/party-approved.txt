@@ -104,6 +104,7 @@ https://w3id.org/ds-bp/ontology/product/xylene
 https://w3id.org/ds-bp/ontology/reachableAt
 https://w3id.org/ds-bp/ontology/relationship-type
 https://w3id.org/ds-bp/ontology/relationshipType
+https://w3id.org/ds-bp/ontology/scopedToProduct
 https://w3id.org/ds-bp/ontology/settlementDetails
 https://w3id.org/ds-bp/ontology/site-type
 https://w3id.org/ds-bp/ontology/site-type/bulk-plant

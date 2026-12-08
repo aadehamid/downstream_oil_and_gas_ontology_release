@@ -423,9 +423,11 @@ dsbp:roleType a owl:ObjectProperty ;
 dsbp:scopedToProduct a owl:ObjectProperty ;
     rdfs:label "scoped to product"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range dsbp:Product ;
-    skos:definition "A product the agreement covers."@en .
+    skos:definition "Links an agreement to a product covered by its terms."@en ;
+    skos:scopeNote "Quantity, terminal and delivery period are separate conditions. The agreement and its confirmation identify the covered products."@en .
 
 dsbp:settlementDetails a owl:DatatypeProperty ;
     rdfs:label "settlement details"@en ;

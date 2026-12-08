@@ -1058,13 +1058,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution> .
 
-<https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Page 1, Agreement, identifies Allocation and Supply Point Direction as terms in the applicable branded agreement."@en ;
-    dcterms:hasVersion "Published agreement as read on access date"@en ;
-    dcterms:publisher "CHS"@en ;
-    dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf> a dcterms:BibliographicResource ;
     dcterms:description "The facts distinguish cancelling the invoice and making a goodwill payment in a UK consumer case."@en ;
     dcterms:hasVersion "Published decision DRN-3678060"@en ;
@@ -1341,13 +1334,6 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:issued "2002-04-30"^^xsd:date ;
     dcterms:publisher "United States Senate Committee on Governmental Affairs"@en ;
     dcterms:title "Testimony of Gary Heminger, President, Marathon Ashland Petroleum, On the Subject of Gasoline Prices"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
-<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
-    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
-    dcterms:hasVersion "2.0.2"@en ;
-    dcterms:publisher "Object Management Group"@en ;
-    dcterms:title "Business Process Model and Notation"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/> a dcterms:BibliographicResource ;
@@ -1752,11 +1738,3 @@ dsbp:ValueStreamProcess a owl:Class ;
     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
     skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
-
-
-<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
-    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
-    dcterms:publisher "The Open Group"@en ;
-    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date ;
-    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en .

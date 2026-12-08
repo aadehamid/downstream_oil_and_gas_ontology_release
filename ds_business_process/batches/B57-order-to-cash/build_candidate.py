@@ -29,6 +29,9 @@ WFS = URIRef(
 )
 
 
+# B189 moves these records to Core after the historical Value Stream batches replay.
+MOVED_TO_CORE = {"bpmn-2.0.2", "chs-branded-fuels"}
+
 REVIEW_DECISIONS = tuple(f"DSBP-DEC-{n:04d}" for n in range(137, 145))
 ORDER_TO_CASH = URIRef(str(b34.d.DSBP) + "stream/order-to-cash")
 REVIEW_CREDIT = URIRef(str(b34.d.DSBP) + "value-stream-process/otc-review-credit-limit-risk-code")
@@ -83,21 +86,26 @@ def public_sources(module: Graph, core: Graph) -> dict[str, URIRef]:
                     or address.hostname.lower() in {"w3id.org", "apqc.org", "www.apqc.org"}):
                 raise ValueError(f"{key}: public source URL expected")
             url = URIRef(row["url"])
-            if key in urls or url in urls.values() or (url, None, None) in module or (url, None, None) in core:
+            if key in urls or url in urls.values() or (url, None, None) in module:
                 raise ValueError(f"{key}: duplicate bibliographic record")
             for raw in (row["access_date"], row["issued"]):
                 if raw and date.fromisoformat(raw).isoformat() != raw:
                     raise ValueError(f"{key}: expected source dates as YYYY-MM-DD")
             urls[key] = url
-            module.add((url, RDF.type, DCTERMS.BibliographicResource))
+            record = {(RDF.type, DCTERMS.BibliographicResource)}
             for predicate, field in (
                 (DCTERMS.title, "title"), (DCTERMS.publisher, "publisher"),
                 (DCTERMS.hasVersion, "version"), (DCTERMS.description, "passages"),
             ):
-                module.add((url, predicate, Literal(row[field], lang="en")))
+                record.add((predicate, Literal(row[field], lang="en")))
             if row["issued"]:
-                module.add((url, DCTERMS.issued, Literal(row["issued"], datatype=XSD.date)))
-            module.add((url, b34.d.DSBP.accessDate, Literal(row["access_date"], datatype=XSD.date)))
+                record.add((DCTERMS.issued, Literal(row["issued"], datatype=XSD.date)))
+            record.add((b34.d.DSBP.accessDate, Literal(row["access_date"], datatype=XSD.date)))
+            existing_core_record = set(core.predicate_objects(url))
+            if existing_core_record and (key not in MOVED_TO_CORE or existing_core_record != record):
+                raise ValueError(f"{key}: duplicate bibliographic record")
+            for predicate, value in record:
+                module.add((url, predicate, value))
     return urls
 
 

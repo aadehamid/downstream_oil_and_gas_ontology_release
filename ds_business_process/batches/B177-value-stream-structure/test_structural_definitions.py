@@ -28,10 +28,11 @@ spec.loader.exec_module(b58)
 
 def test_only_reviewed_structure_annotations_change():
     outputs = b58.build()
-    assert all((PROJECT / path).read_bytes() == data for path, data in replay("value-stream", outputs, b58.OUT).items())
+    recorded = replay("value-stream", outputs, b58.OUT, through="B177-value-stream-structure")
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/value-stream/value-stream.ttl"
-    actual = Graph().parse(ontology)
+    rendered = recorded[ontology.relative_to(PROJECT)]
+    actual = Graph().parse(data=rendered, format="turtle")
     definitions = {
         DS.ValueStream: "An end-to-end arrangement of work in stages that delivers an outcome for a customer or other stakeholder. The stream references the processes that do the work.",
         DS.Stage: "A part of a value stream that groups related units of work and has a position in the stream's presentation order.",
@@ -70,5 +71,5 @@ def test_only_reviewed_structure_annotations_change():
     manifest = json.loads(outputs["manifest"])
     manifest["decisions"].append(DECISION)
     manifest["triples"] = len(actual)
-    manifest["files"][ontology.name] = hashlib.sha256(ontology.read_bytes()).hexdigest()
-    assert json.loads(ontology.with_name("manifest.json").read_text()) == manifest
+    manifest["files"][ontology.name] = hashlib.sha256(rendered).hexdigest()
+    assert json.loads(recorded[ontology.with_name("manifest.json").relative_to(PROJECT)]) == manifest

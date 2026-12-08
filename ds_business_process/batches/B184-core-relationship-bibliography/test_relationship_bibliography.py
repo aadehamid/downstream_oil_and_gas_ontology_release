@@ -1,6 +1,8 @@
 """Check scope, sources and replay for the approved Core bibliography."""
 
+import argparse
 import csv
+import hashlib
 from pathlib import Path
 import runpy
 
@@ -13,14 +15,15 @@ from ds_business_process.validation.packaged_core import ARCHIVE_MAP, prune_arch
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+WRITER = runpy.run_path(str(HERE.parent / "B42-logistics-operations/build_candidate.py"))
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 RELATIONSHIPS = {DSBP.assuredBy, DSBP.constrainedBy, DSBP.dependsOnOutputOf, DSBP.enabledBy}
 
 
 def test_core_evidence_preserves_historical_relationships():
-    after = Graph().parse(RELEASE_FILES["--out"])
+    result = BUILDER["build"]()
+    after, _, current_approved, _, _, current_facts, *_ = result
+    prune_archived_stubs(read_map(ARCHIVE_MAP), current_facts, load(BASELINE_CORE), after)
     patch = Graph().parse(HERE / "relationship-evidence.ttl")
     prior = BUILDER["PREVIOUS"]["build"]()
     historical, _, approved, _, _, facts, _, _ = prior
@@ -58,18 +61,25 @@ def test_core_evidence_preserves_historical_relationships():
                                   ("version", DCTERMS.hasVersion)):
             assert after.value(source, predicate, any=False) == Literal(row[column], lang="en")
         assert after.value(source, DSBP.accessDate, any=False) == Literal(row["access_date"], datatype=XSD.date)
-    current_approved = set(RELEASE_FILES["--approved-out"].read_text().splitlines())
     assert current_approved == approved | {str(term) for term in patch.subjects()} | {str(corrected)}
 
 
-def test_b184_reproduces_the_current_core_outputs(tmp_path):
-    graph, rows, approved, terms, sources, facts, removals, _ = BUILDER["build"]()
+HISTORICAL_OUTPUT_HASHES = {
+    "out": "4317fff07f0482a1449677ea3378758701fdc3216199a39b11d2e9813eea3e5e",
+    "approved_out": "5c2cc1ccc6d8698e8008b810f4b02911decd83a2ef8ba15bf0db30a9d86e99ec",
+    "map_out": "209eb8254b145329c53c2a7715f7f7e7a8af7e5949075320fbb9ca1c10176523",
+    "term_map_out": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+    "source_map_out": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+    "fact_map_out": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+    "removals_out": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+}
+
+
+def test_b184_reproduces_its_reviewed_core_outputs(tmp_path):
+    result = BUILDER["build"]()
+    graph, _, _, _, _, facts, *_ = result
     prune_archived_stubs(read_map(ARCHIVE_MAP), facts, load(BASELINE_CORE), graph)
-    assert RELEASE_FILES["--out"].read_text() == graph.serialize(format="turtle").rstrip() + "\n"
-    assert RELEASE_FILES["--approved-out"].read_text().splitlines() == sorted(approved)
-    for option, expected in (("--map-out", rows), ("--term-map-out", terms),
-                             ("--source-map-out", sources), ("--fact-map-out", facts)):
-        with RELEASE_FILES[option].open(newline="") as stream:
-            assert list(csv.DictReader(stream)) == expected, option
-    recorded = RELEASE_FILES["--removals-out"].read_text().splitlines()
-    assert [line for line in recorded if line and not line.startswith("#")] == list(removals)
+    paths = {key: tmp_path / key for key in HISTORICAL_OUTPUT_HASHES}
+    WRITER["write_outputs"](result, argparse.Namespace(**paths), canonical_end=True)
+    for key, path in paths.items():
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == HISTORICAL_OUTPUT_HASHES[key], key

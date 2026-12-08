@@ -11,11 +11,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 BATCHES = PROJECT / "batches"
 INPUTS = {
     "organization": ("B31-organization-module", "B186-organization-evidence"),
-    "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
+    "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
-              "B187-party-context-evidence", "B188-party-end-dates"),
+              "B187-party-context-evidence", "B188-party-end-dates",
+              "B189-core-definition-evidence"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 
@@ -34,7 +35,9 @@ def replay(module, outputs, paths, *, through=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
         for batch in batches:
-            patch = BATCHES / batch / "reviewed-edits.patch"
+            directory = BATCHES / batch
+            shared_patch = directory / f"{module}-reviewed-edits.patch"
+            patch = shared_patch if shared_patch.is_file() else directory / "reviewed-edits.patch"
             subprocess.run(["git", "apply", "--whitespace=error-all", str(patch)], cwd=staging, check=True)
         staged = {path.relative_to(staging) for path in staging.rglob("*") if path.is_file()}
         if staged != files.keys():

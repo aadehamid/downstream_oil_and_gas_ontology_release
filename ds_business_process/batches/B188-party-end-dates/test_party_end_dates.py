@@ -29,8 +29,7 @@ SAMPLES = {
 def test_each_dated_party_shape_caps_its_optional_end():
     outputs, paths = predecessor_outputs("party")
     previous = replay("party", outputs, paths, through=BUILDS_ON[0])
-    current = replay("party", outputs, paths)
-    assert all((PROJECT / path).read_bytes() == data for path, data in current.items())
+    current = replay("party", outputs, paths, through="B188-party-end-dates")
     assert previous[paths["module"].relative_to(PROJECT)] == current[paths["module"].relative_to(PROJECT)]
     shapes = Graph().parse(paths["shapes"])
     dated = {shape for shape, prop in shapes.subject_objects(SH.property)
