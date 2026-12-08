@@ -141,15 +141,21 @@ def test_build_refuses_an_existing_pack_before_staging(selection, monkeypatch):
     (render_pack.XLSX, "Expected a regular file"),
     (render_pack.HTML, "Expected a regular file"),
     ("examples", "regular examples directory"),
+    ("examples/onboarding/specialist/draft", "regular examples directory"),
 ])
 def test_pack_verification_rejects_linked_contents(selection, name, error):
     source, index, output, _ = selection
     render_pack.render(source, index, output)
     path = output / name
-    external = output.parent / f"external-{name}"
+    external = output.parent / f"external-{path.name}"
     path.rename(external)
-    before = ({item.name: item.read_bytes() for item in external.iterdir()}
-              if external.is_dir() else external.read_bytes())
+
+    def content():
+        if external.is_file():
+            return external.read_bytes()
+        return {item.relative_to(external): item.read_bytes() for item in external.rglob("*") if item.is_file()}
+
+    before = content()
     try:
         path.symlink_to(external, target_is_directory=external.is_dir())
     except OSError:
@@ -158,9 +164,7 @@ def test_pack_verification_rejects_linked_contents(selection, name, error):
         render_pack.render(source, index, output, verify=True)
     with pytest.raises(ValueError, match="new output directory"):
         render_pack.render(source, index, output)
-    after = ({item.name: item.read_bytes() for item in external.iterdir()}
-             if external.is_dir() else external.read_bytes())
-    assert after == before and path.is_symlink()
+    assert content() == before and path.is_symlink()
 
 
 @pytest.mark.parametrize("name", [b'"../../../escaped"', b'"/escaped"', b'"UpperCase"', b'""', b'1'])

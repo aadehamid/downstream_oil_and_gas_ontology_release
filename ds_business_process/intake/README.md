@@ -647,7 +647,14 @@ Carry it into independent review and approval before registering the module.
 ## Bind a specialist design review to its proposal
 
 Give the design reviewer the form answers, the five draft files and the
-mechanical check report. Record the review in a format 1 JSON object.
+mechanical check report. Record the review in JSON. Use format 2 for new proposals that
+use a model. To verify a saved format 1 proposal, use its original review
+file. Verification compares the saved proposal byte for byte. It cannot
+determine when someone created that file. Use the original approval
+records when accepting a format 1 model review. If its mechanical report
+names an earlier checker, verify with that checker in its original
+source checkout. To use the current checker for a new proposal, rerun the
+mechanical check and obtain approval on the rebuilt proposal.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
@@ -658,6 +665,31 @@ string for a human. Use different people or assistants. If both are
 models, use different families. Record `reviewedOn` in YYYY-MM-DD form,
 the review location in `recordedIn`, `verdict` of `PASS` and a `findings`
 list. For each finding, record `finding` and `resolution`.
+
+In format 2, add an `execution` object to each model actor. Set `provider`
+to `anthropic`, `databricks`, `openai` or `by-hand`. Give `assistant`,
+`model`, `model_version` and `endpoint`. For `by-hand`, supply the
+assistant name and leave the endpoint empty. Record the model and version
+if known. For a provider call, supply the model name and an HTTPS endpoint
+without credentials, query or fragment. Leave the assistant field empty.
+
+Record `approved_by`, `approved_on` and `asked_on`. Use YYYY-MM-DD dates.
+Provider approval comes before or on the day of the call. The call comes
+before or on the day of the review. When both actors are models, run the
+drafter first and use distinct models or assistants and distinct outputs.
+Give each skill's relative `path` and `sha256` under `skills`. Record
+`prompt_sha256` and `output_sha256` as operator attestations of the exact
+prompt and output bytes. The command checks the record's format, dates
+and consistency. The operator attests to the provider, identities,
+approval and file digests. The command does not contact the provider or
+read the prompt, output or skill files. The mechanical report separately
+verifies the five submitted draft files. Human actors use the same three
+fields in both formats.
+
+Keep the original review file with the operator's approval records.
+Format 2 proposals preserve the actor names, kinds and families and bind
+the full review file by SHA-256. The execution details stay in that file.
+Keep credentials and raw prompts and outputs out of the review file.
 
 Run the signed new-modelling form check with
 `--propose-module-draft "$proposal"` and the three review inputs
@@ -752,8 +784,11 @@ the selected preview's `--source` and `--index`. Use `--out "$report"`
 to save the report. Include `owlrl==7.6.2` among the uv dependencies for
 these specialist checks.
 
-Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
-to record a training review and create the proposal from the report.
+Copy the [fictional review record](examples/onboarding/specialist/review.json)
+to your operator directory and replace its zero `checkSha256` with the
+SHA-256 of the new mechanical report. Keep the sample form's answers
+unchanged for this rehearsal. Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
+to create the proposal from the report and review.
 Create a training approval with scope `rehearsal` and the proposal's
 digest. Repeat the verified specialist proposal command with the same
 draft inputs, `--preview` and `--rehearse-module-registration "$work"`.

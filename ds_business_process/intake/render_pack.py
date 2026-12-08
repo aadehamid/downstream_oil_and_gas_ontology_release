@@ -24,8 +24,25 @@ EXAMPLES = (
     "examples/sample-pricing-coordinator.process-map-request.json",
     "examples/sample-products.new-module.json",
 )
+TRAINING_FILES = (
+    "examples/onboarding/evidence.json",
+    "examples/onboarding/vocabulary.json",
+    "examples/onboarding/specialist/form.json",
+    "examples/onboarding/specialist/review.json",
+    "examples/onboarding/specialist/draft/examples.json",
+    "examples/onboarding/specialist/draft/model.ttl",
+    "examples/onboarding/specialist/draft/questions.json",
+    "examples/onboarding/specialist/draft/shapes.ttl",
+    "examples/onboarding/specialist/draft/summary.json",
+    "examples/updates/README.md",
+    "examples/updates/domain-shapes.ttl",
+    "examples/updates/domains.csv",
+    "examples/updates/domains.rq",
+    "examples/updates/portfolio-shape.ttl",
+)
 FILES = {
-    *INPUTS, *EXAMPLES, measure_examples.SPEC, HTML, XLSX, picklist_settings.FILE, guide.EXPLAINER, guide.ARCHITECT,
+    *INPUTS, *EXAMPLES, *TRAINING_FILES, measure_examples.SPEC, HTML, XLSX, picklist_settings.FILE,
+    guide.EXPLAINER, guide.ARCHITECT,
 }
 
 
@@ -72,7 +89,7 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     cat, built = load_selection(source, index, preview=preview, deployment=deployment,
                                 settings_content=settings_content)
 
-    outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES) if name != "settings.toml"}
+    outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES, *TRAINING_FILES) if name != "settings.toml"}
     outputs["settings.toml"] = settings_content
     source_form_link = b'<a href="README.md">Build the intake pack</a>. Open the form from the pack in your browser'
     if outputs[page.GUIDE].count(source_form_link) != 1:
@@ -110,12 +127,15 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     workbooks = {XLSX: workbook.build(cat, built["lists"], column)}
     for name, intake in filled.items():
         workbooks[f"examples/{name}.xlsx"] = workbook.build(cat, built["lists"], column, intake)
+    files = outputs.keys() | workbooks.keys()
+    folders = {parent.as_posix() for name in files for parent in Path(name).parents if parent != Path(".")}
     if verify:
-        examples = output / "examples"
-        if not examples.is_dir() or verifier.operator_directory(examples) != examples:
-            raise ValueError("Use a regular examples directory inside the intake pack.")
+        for name in sorted(folders):
+            directory = output / name
+            if not directory.is_dir() or verifier.operator_directory(directory) != directory:
+                raise ValueError("Use a regular examples directory for each training folder in the intake pack.")
         paths = {path.relative_to(output).as_posix() for path in output.rglob("*")}
-        if paths != outputs.keys() | workbooks.keys() | {"examples"}:
+        if paths != files | folders:
             raise ValueError("The intake pack inventory differs from the expected files.")
         for name, expected in outputs.items():
             if verifier.read_regular(output / name) != expected:
@@ -127,7 +147,8 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
     else:
         with TemporaryDirectory(prefix="intake-pack-", dir=output.parent) as folder:
             stage = Path(folder) / "intake"
-            (stage / "examples").mkdir(parents=True)
+            for name in sorted(folders):
+                (stage / name).mkdir(parents=True, exist_ok=True)
             for name, content in outputs.items():
                 (stage / name).write_bytes(content)
             for name, book in workbooks.items():
