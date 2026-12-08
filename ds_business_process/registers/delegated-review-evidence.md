@@ -1,6 +1,8 @@
 # Delegated review evidence
 
-The decision register holds the decisions. These excerpts preserve the relevant parts of the independent review reports where the reviewed snapshot came from a separate worktree. The snapshot hashes identify the inputs the reviewers examined.
+The decision register holds the decisions. These excerpts preserve the relevant review verdicts. Retrieve the two historical snapshots and full reports from the private delegated-review archive for the 1.0 acceptance review.
+
+The file `review-snapshots.bundle` has SHA-256 `edd845b01006cdc434575fc565cf27eceb662c1b170d51ef0d0772855dbe8a51`. Use a checkout that contains prerequisite commit `44dd9ad9aefad1f334542399caa4597d730885f3` to verify the bundle, then fetch its `placement-review` and `strategy-review` refs. The archive includes `placement-review.txt`, `strategy-review.txt` and a checksum list. The historical snapshot refs live in that archive. The release repository carries their integrated evidence and decision records below.
 
 ## Seven inherited placements
 
@@ -13,3 +15,16 @@ The same report returned **FIX** on the implementation. It identified the stale 
 The delegated review of snapshot `01ecf3584b4f6d6b3ccbc8158990f1f091762e0f` returned **READY** for the submitted evidence and approved the exact process scope. The reviewer wrote, “add one new Level 2 process, "Evaluate Strategic Business Opportunities", as a sibling of Develop Strategic Business Plan (DSBP-P-000144) under Strategy & Business Development (DSBP-P-000710), with the parent and strategic-plan scope notes as written in "Candidate process boundaries"”. [Decision DSBP-DEC-0294](decision-register.md) · [Reviewed scope and evidence](../research/module-coverage-review.md#enterprise-strategy-and-business-opportunities)
 
 The reviewer checked the activity distinction in original issuer material from Shell, Phillips 66 and Valero. The local hierarchy follows the delegated placement decision. The assigned authorities retain commitment approval and transaction execution. [Implementation and placement check](../batches/B164-strategic-opportunities/README.md)
+
+## Four process placements
+
+The delegated reviewer of `6a21245e` independently confirmed four exact placements under DSBP-DEC-0104. The review gave **APPROVE** in each case. DSBP-DEC-0298 records the confirmation. [Decision register](decision-register.md) · [Evidence by process](../research/peer-hierarchy-evidence.csv)
+
+| Process | Confirmed parent | Activity evidence and limit |
+| --- | --- | --- |
+| Refinery Production Planning and Scheduling (DSBP-P-000213), Level 2 | Refining (DSBP-P-000684) | Engen, KNPC and Petrobras distinguish plan targets from executable schedules. The placement follows DSBP-DEC-0022. The proposed definition and utility boundary remain under review. |
+| Marketing (DSBP-P-000399), Level 2 | Commercial & Marketing (DSBP-P-000001) | Suncor, Murphy USA, ARKO and Sunoco cover several routes to market. DSBP-DEC-0219 records the placement. DSBP-DEC-0221 moves technical development to a separate branch. |
+| New Product & Service Development (DSBP-P-000492), Level 1 | Downstream Operations (DSBP-P-000676) | Shell, Chevron Oronite, TotalEnergies and bp corroborate development activities distinct from designing a commercial offer. DSBP-DEC-0221 and its amendments provide the placement. |
+| Manage Suppliers and Contractors (DSBP-P-000823), Level 2 | Procurement & Supply Chain (Goods and Services) (DSBP-P-000686) | Valero, Shell, bp and OSHA evidence distinguishes supplier review from assigned site responsibilities. DSBP-DEC-0220 and DSBP-DEC-0224 keep those boundaries. |
+
+These are confirmations of names and hierarchy. The independent review also flagged the historical archive and build-status findings, which the corresponding records address.
