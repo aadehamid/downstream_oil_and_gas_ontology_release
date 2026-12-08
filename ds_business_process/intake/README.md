@@ -395,7 +395,7 @@ The [migration ledger](../migration/ai-intake-procedure-files.csv) traces the pr
 | Draft a module with new modelling | Use the [five specialist draft files](#check-a-specialist-module-draft). Verify namespace ownership, dependency scope, competency answers, failing shape examples, signer summary and reasoning. Keep the mechanical result with the actual draft submitted to review. |
 | Review a model-assisted draft and bind it to approval | [Bind an independent design review](#bind-a-specialist-design-review-to-its-proposal) to the form answers and mechanical report. Use distinct model families when both actors are models. Retain provider approval, model identity, skills and prompt and output digests. Obtain the three required role approvals before registration. |
 
-The [direct suggestion command](#request-suggestions-from-an-approved-provider) and [specialist drafter](#request-a-specialist-draft-from-an-approved-model) use the current provider adapter. The independent specialist review imports the reviewed files and execution records. Keep former configurations and service evidence with the protected predecessor. Live endpoint and authentication rehearsal remains open.
+The [direct suggestion command](#request-suggestions-from-an-approved-provider) and [specialist drafter](#request-a-specialist-draft-from-an-approved-model) use the current provider adapter. The [direct specialist review](#request-an-independent-specialist-review) uses the same provider adapter. Keep former configurations and service evidence with the protected predecessor. Live endpoint and authentication rehearsal remains open.
 
 ## Stage a source patch for a measure term change
 
@@ -797,6 +797,24 @@ command leaves no draft folder.
 
 Have a distinct specialist review the checked draft before collecting
 signatures. Use the next section to record the review.
+
+### Request an independent specialist review
+
+Use the checked draft directory and its original drafting prompt. Give
+the reviewer a separate provider authorization with a distinct model and
+family. Use the same form, package index and dependency list. Run
+`request-specialist-draft prepare` with `--review-draft` and
+`--drafter-prompt`, and set `--out` to a new private review prompt.
+
+The command checks the drafted files against the saved response, the form
+and package against the original prompt, and the exact saved mechanical
+result. Inspect the new prompt. Run `request` with the reviewed prompt
+and choose a new private output directory.
+
+A passing review creates `review.json`, ready for the proposal steps
+below. A hold exits with status 1 and retains the findings in
+`hold.json`. Both preserve the provider response. Record the role
+approvals separately after the independent review.
 
 ## Bind a specialist design review to its proposal
 

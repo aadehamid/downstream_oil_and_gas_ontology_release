@@ -3,6 +3,7 @@
 from datetime import date
 from hashlib import sha256
 import json
+from pathlib import Path
 
 import pytest
 
@@ -98,3 +99,63 @@ def test_rejected_draft_writes_no_receipt_or_partial_files(request_inputs, tmp_p
     with pytest.raises(SystemExit):
         main(["request-specialist-draft", "request", *args, "--prompt", str(prompt), "--out", str(output)])
     assert not output.exists()
+
+
+@pytest.mark.parametrize("verdict", ["PASS", "HOLD"])
+def test_independent_provider_review_binds_draft_and_refuses_shared_model(
+    request_inputs, tmp_path, monkeypatch, verdict,
+):
+    args, _, index, _ = request_inputs
+    prompt, draft, review_prompt, review = (tmp_path / name for name in ("prompt.txt", "draft", "review.txt", "review"))
+    contents = {name: ((EXAMPLE / "draft" / name).read_text() if name.endswith(".ttl")
+                       else json.loads((EXAMPLE / "draft" / name).read_bytes()))
+                for name in check_module_draft.FILES}
+    calls = []
+
+    def respond(provider, model, endpoint, system, user, **kwargs):
+        calls.append(model)
+        if model == "example-draft":
+            return providers.Reply(json.dumps(contents), "version", endpoint)
+        assert (system + "\n\n" + user).encode() == review_prompt.read_bytes()
+        findings = [] if verdict == "PASS" else [{"finding": "Verify the example boundary.", "resolution": "Open."}]
+        return providers.Reply(json.dumps({"verdict": verdict, "findings": findings}), "version", endpoint)
+
+    def verified(source, index_path, folder, module, requires, *, preview):
+        return {"packageIndexSha256": sha256(index.read_bytes()).hexdigest(), "commit": "a" * 40,
+                "files": {name: sha256((folder / name).read_bytes()).hexdigest() for name in check_module_draft.FILES}}
+
+    monkeypatch.setattr(providers, "ask", respond)
+    monkeypatch.setattr(check_module_draft, "inspect_draft", verified)
+    assert main(["request-specialist-draft", "prepare", *args, "--out", str(prompt)]) == 0
+    assert main(["request-specialist-draft", "request", *args, "--prompt", str(prompt), "--out", str(draft)]) == 0
+    review_authorization = tmp_path / "reviewer.json"
+    original_authorization = args[args.index("--authorization") + 1]
+    identity = json.loads(Path(original_authorization).read_bytes())
+    identity.update(name="Example reviewer", model="example-review")
+    review_authorization.write_text(json.dumps(identity), encoding="utf-8")
+    review_args = args.copy()
+    review_args[review_args.index("--authorization") + 1] = str(review_authorization)
+    review_args.extend(("--review-draft", str(draft), "--drafter-prompt", str(prompt)))
+    prepare = ["request-specialist-draft", "prepare", *review_args, "--out", str(review_prompt)]
+    with pytest.raises(SystemExit):
+        main(prepare)
+    assert calls == ["example-draft"] and not review_prompt.exists()
+    identity["family"] = "independent-family"
+    review_authorization.write_text(json.dumps(identity), encoding="utf-8")
+    model = draft / "model.ttl"
+    unchanged = model.read_bytes()
+    model.write_bytes(unchanged + b"\n")
+    with pytest.raises(SystemExit):
+        main(prepare)
+    assert calls == ["example-draft"] and not review_prompt.exists()
+    model.write_bytes(unchanged)
+    assert main(prepare) == 0
+    result = main(["request-specialist-draft", "request", *review_args, "--prompt", str(review_prompt),
+                   "--out", str(review)])
+    assert result == (0 if verdict == "PASS" else 1)
+    assert calls == ["example-draft", "example-review"]
+    assert (review / "review.json").exists() == (verdict == "PASS")
+    saved = json.loads((review / ("review.json" if verdict == "PASS" else "hold.json")).read_bytes())
+    assert saved["checkSha256"] == sha256((draft / "mechanical-check.json").read_bytes()).hexdigest()
+    assert saved["reviewer"]["execution"]["output_sha256"] == sha256((review / "response.json").read_bytes()).hexdigest()
+    assert model.read_bytes() == unchanged

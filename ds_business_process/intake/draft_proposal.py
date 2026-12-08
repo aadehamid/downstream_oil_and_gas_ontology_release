@@ -91,6 +91,15 @@ def declared_model_names(execution):
             for key in ("assistant", "model") if execution[key]}
 
 
+
+def require_distinct_models(drafter, reviewer):
+    """Refuse shared identities before running or accepting a model review."""
+    if (drafter["name"].casefold() == reviewer["name"].casefold()
+            or drafter["family"].casefold() == reviewer["family"].casefold()
+            or declared_model_names(drafter["execution"]) & declared_model_names(reviewer["execution"])):
+        raise ValueError("Use distinct model executions and families for drafting and review.")
+
+
 def answer_digest(answers):
     """Fingerprint the form answers without the signatures collected after the design review."""
     content = json.dumps(answers, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -141,8 +150,8 @@ def check_review(raw, report_sha256, answers, *, allow_legacy_models=False):
             check_execution(actor["execution"], reviewed_on)
         if len(models) == 2:
             first, second = (actor["execution"] for actor in actors)
-            if (declared_model_names(first) & declared_model_names(second)
-                    or first["output_sha256"] == second["output_sha256"]):
+            require_distinct_models(drafter, reviewer)
+            if first["output_sha256"] == second["output_sha256"]:
                 raise ValueError("Use distinct model executions and distinct outputs for drafting and review.")
             if first["asked_on"] > second["asked_on"]:
                 raise ValueError("Run the specialist review after the draft is prepared.")

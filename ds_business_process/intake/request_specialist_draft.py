@@ -1,4 +1,4 @@
-"""Prepare or request a draft for an unsigned new-modelling form."""
+"""Prepare or request a specialist draft or its independent model review."""
 
 from argparse import ArgumentParser
 from datetime import date
@@ -70,7 +70,7 @@ def execution_record(raw, skills, prompt):
             or any(not isinstance(value, str) for value in authorization.values())
             or authorization["provider"] not in providers.PROVIDERS
             or not all(draft_proposal.text(authorization[key]) for key in ("name", "family"))):
-        raise ValueError("Supply the approved provider and model identity for the specialist drafter.")
+        raise ValueError("Supply the approved provider and specialist model identity.")
     execution = {key: authorization[key] for key in ("provider", "model", "endpoint", "approved_by", "approved_on", "asked_on")}
     execution.update(assistant="", model_version="", skills=skills, prompt_sha256=sha256(prompt).hexdigest(),
                      output_sha256=sha256(b"").hexdigest())
@@ -93,6 +93,55 @@ def draft_files(raw):
         else:
             files[name] = json_bytes(content)
     return files
+
+
+
+def checked_review_inputs(args, verifier, source, context):
+    folder = verifier.operator_directory(args.review_draft)
+    read = {name: verifier.read_regular(folder / name) for name in (
+        "drafter.json", "response.json", "mechanical-check.json", *check_module_draft.FILES)}
+    drafter = suggestion_evidence.read_json(read["drafter.json"], "The specialist drafter record")
+    if (not isinstance(drafter, dict) or set(drafter) != {"name", "kind", "family", "execution"}
+            or drafter["kind"] != "model" or not draft_proposal.text(drafter["name"])
+            or not draft_proposal.text(drafter["family"])):
+        raise ValueError("Use the model drafter record from the checked request.")
+    execution = drafter["execution"]
+    draft_proposal.check_execution(execution, date.today())
+    prepared = verifier.read_operator_file(args.drafter_prompt)
+    if (sha256(prepared).hexdigest() != execution["prompt_sha256"]
+            or sha256(read["response.json"]).hexdigest() != execution["output_sha256"]):
+        raise ValueError("The saved drafting prompt or response differs from its execution record.")
+    drafted = suggestion_evidence.read_json(prepared.rpartition(b"\n\n")[2], "The drafting prompt context")
+    if not isinstance(drafted, dict) or any(drafted.get(key) != context[key]
+                                          for key in ("module", "answers", "packageIndexSha256", "requires")):
+        raise ValueError("The approved drafting prompt identifies a different form or package selection.")
+    files = draft_files(read["response.json"])
+    if any(read[name] != content for name, content in files.items()):
+        raise ValueError("The submitted draft differs from the saved provider response.")
+    checked = check_module_draft.inspect_draft(source, args.index, folder, context["module"],
+                                               context["requires"], preview=args.preview)
+    report_bytes = read["mechanical-check.json"]
+    if (check_module_draft.report_bytes(checked) != report_bytes
+            or checked["packageIndexSha256"] != context["packageIndexSha256"]):
+        raise ValueError("The draft or package no longer matches the saved mechanical check.")
+    context.update(drafter=drafter, report=checked, checkSha256=sha256(report_bytes).hexdigest(),
+                   draft={name: content.decode("utf-8") for name, content in files.items()})
+
+
+def response_review(raw, context, reviewer):
+    assessment = suggestion_evidence.read_json(raw, "The independent specialist response")
+    if (not isinstance(assessment, dict) or set(assessment) != {"verdict", "findings"}
+            or assessment["verdict"] not in ("PASS", "HOLD") or not isinstance(assessment["findings"], list)
+            or any(not isinstance(row, dict) or set(row) != {"finding", "resolution"}
+                   or not all(draft_proposal.text(value) for value in row.values()) for row in assessment["findings"])):
+        raise ValueError("Use PASS or HOLD and give the finding and resolution for each issue.")
+    record = {"format": 2, "answerSha256": draft_proposal.answer_digest(context["answers"]),
+              "checkSha256": context["checkSha256"], "drafter": context["drafter"],
+              "reviewer": reviewer, "reviewedOn": date.today().isoformat(), "recordedIn": "response.json",
+              **assessment}
+    if record["verdict"] == "PASS":
+        draft_proposal.check_review(json_bytes(record), context["checkSha256"], context["answers"])
+    return record
 
 
 def run(args):
@@ -119,11 +168,27 @@ def run(args):
         "Use English labels and definitions. Include a positive example and named negative cases for the shapes. "
         "Use local ASK or SELECT competency questions with boolean or named expected string results.\n\n"
     )
+    if args.review_draft:
+        checked_review_inputs(args, verifier, source, context)
+        task = (
+            "Independently review the proposed module against the request and selected dependencies. "
+            "Check scope, meaning, reuse, cited evidence, questions, positive and negative examples, and shapes. "
+            "Use the supplied mechanical result to inform your review. Return one JSON object with verdict "
+            "PASS or HOLD and a findings list. Each finding needs finding and resolution text. Use HOLD "
+            "if a blocking issue remains. Do not revise the draft.\n\n"
+        )
     user = task + json_bytes(context).decode("utf-8")
     prompt = (system + "\n\n" + user).encode("utf-8")
     authorization, actor = execution_record(authorization_bytes, skills, prompt)
-    protected = [args.form, args.index, args.authorization] + ([args.prompt] if args.prompt else [])
-    for root in (source, PROJECT.parent):
+    protected = [path for path in (args.form, args.index, args.authorization, args.prompt, args.drafter_prompt)
+                 if path is not None]
+    roots = [source, PROJECT.parent]
+    if args.review_draft:
+        draft_proposal.require_distinct_models(context["drafter"], actor)
+        if context["drafter"]["execution"]["asked_on"] > actor["execution"]["asked_on"]:
+            raise ValueError("Run the specialist review after the draft is prepared.")
+        roots.append(args.review_draft)
+    for root in roots:
         verifier.protect_output_paths([args.out], protected, root)
     if args.action == "prepare":
         check_answers.write_new_file(verifier, args.out, prompt, "private specialist prompt")
@@ -139,6 +204,12 @@ def run(args):
         raw = reply.text.encode("utf-8")
         actor["execution"].update(model_version=reply.model_version, output_sha256=sha256(raw).hexdigest())
         draft_proposal.check_execution(actor["execution"], date.today())
+        if args.review_draft:
+            record = response_review(raw, context, actor)
+            passed = record["verdict"] == "PASS"
+            save("response.json", raw)
+            save("review.json" if passed else "hold.json", json_bytes(record))
+            return 0 if passed else 1
         for name, content in draft_files(raw).items():
             save(name, content)
         report = check_module_draft.inspect_draft(source, args.index, args.out, module, args.requires, preview=args.preview)
@@ -155,13 +226,16 @@ def main(argv=None, *, prog=None):
     for name in ("form", "source", "index", "authorization", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--prompt", type=Path)
+    parser.add_argument("--review-draft", type=Path)
+    parser.add_argument("--drafter-prompt", type=Path)
     parser.add_argument("--requires", action="append", default=[])
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
     if (args.action == "request") != bool(args.prompt):
         parser.error("Supply the saved prompt for request only.")
+    if bool(args.review_draft) != bool(args.drafter_prompt):
+        parser.error("Supply the checked draft and its saved drafting prompt for independent review.")
     try:
-        run(args)
+        return run(args) or 0
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
-    return 0
