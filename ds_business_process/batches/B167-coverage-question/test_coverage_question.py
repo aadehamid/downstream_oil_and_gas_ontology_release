@@ -1,8 +1,12 @@
 """Check the Q66 fixture against the register and active Core hierarchy."""
 
+import csv
+from datetime import date
 import json
 from pathlib import Path
+import re
 import runpy
+from urllib.parse import urlsplit
 
 import pytest
 from rdflib import Graph, Literal
@@ -33,6 +37,50 @@ def test_coverage_register_fixture_matches_the_active_level_one_areas():
         for row, area in fixture.subject_objects(DCTERMS.subject)
     }
     assert records == expected
+
+
+
+def test_hierarchy_evidence_register_matches_the_active_level_zero_to_two_processes():
+    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    scheme = AUTHORITY["core_scheme"](core)
+    identities = {
+        term: AUTHORITY["process_identity"](core, term, scheme)
+        for term in AUTHORITY["core_processes"](core, scheme)
+        if not AUTHORITY["deprecated"](core, term)
+    }
+    parents = AUTHORITY["core_parents"](
+        core, scheme, {term: level for term, (_, level) in identities.items()},
+    )
+    expected = {
+        ident: (
+            level,
+            AUTHORITY["literal"](core, term, SKOS.prefLabel),
+            identities[parents[term]][0] if parents[term] else "",
+        )
+        for term, (ident, level) in identities.items()
+        if level <= 2
+    }
+
+    decision_file = PROJECT / "registers/decision-register.md"
+    decisions = set(re.findall(r"^\| (DSBP-DEC-\d{4}) \|", decision_file.read_text(encoding="utf-8"), re.MULTILINE))
+    register = PROJECT / "research/peer-hierarchy-evidence.csv"
+    with register.open(encoding="utf-8", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    actual = {}
+    for row in records:
+        ident = row["process_id"]
+        assert ident not in actual, f"Duplicate hierarchy evidence row for {ident}"
+        actual[ident] = (int(row["level"]), row["preferred_label"], row["parent_id"])
+
+        references = {ref.strip() for ref in row["placement_decision"].split("|")}
+        assert references <= decisions, (ident, references - decisions)
+        for url in row["primary_urls"].split(" | "):
+            address = urlsplit(url)
+            assert address.scheme == "https" and address.hostname, (ident, url)
+        date.fromisoformat(row["verified_date"])
+        assert row["supported_claim"].strip(), ident
+
+    assert actual == expected
 
 
 def test_registered_q66_replay_checks_neutrality_shapes_and_expected_answers(monkeypatch):
