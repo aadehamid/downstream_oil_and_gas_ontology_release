@@ -2,7 +2,9 @@ area,label,status,evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B8-planning-cycle/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,ontology/value-stream/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,New Product & Service Development,Open,research/module-coverage-review.md#product-development-and-marketing
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B181-safety-reporting/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B36-ehs-processes/README.md
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,Finance,Open,batches/B183-finance-energy-statistics/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,Finance,Open,batches/B40-finance-tax/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000680,Human Resources,Open,batches/B41-hr-it-additions/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000681,Legal & External Affairs,Open,batches/B37-core-c2-processes/README.md
