@@ -42,4 +42,4 @@ Limitation: BLM's rule binds Federal and Indian leases only. It is cited for wha
 
 ## Test
 
-`test_b50_lact_boundary.py` was written first and failed on the unchanged files. It checks the register row, the two scope-review rows (the Upstream row must name the lease purchase processes that stay in), BUILD-STATUS, the evidence and source lists, that API is cited by title only, and that the core is unchanged.
+`test_b50_lact_boundary.py` was written first and failed on the unchanged files. It checks the register row, the two scope-review rows (the Upstream row must name the lease purchase processes that stay in), BUILD-STATUS, the evidence and source lists, that API is cited by title only, and that B50 has no Core build script.

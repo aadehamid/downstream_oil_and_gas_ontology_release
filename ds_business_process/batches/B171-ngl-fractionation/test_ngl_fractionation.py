@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
 
 from rdflib import Literal
 from rdflib.namespace import DCTERMS, SKOS
@@ -44,7 +43,5 @@ def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
         RELEASE_FILES,
         tmp_path,
         expected_commit=expected_commit,
+        check_current=True,
     )
-    repo = HERE.parents[2]
-    release_paths = [path.relative_to(repo) for path in RELEASE_FILES.values()]
-    subprocess.run(["git", "-C", str(repo), "diff", "--quiet", expected_commit, "--", *release_paths], check=True)

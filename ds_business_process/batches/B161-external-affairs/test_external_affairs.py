@@ -1,5 +1,7 @@
 """Check the external affairs scopes and reproduce the working Core outputs."""
 
+import hashlib
+import json
 from pathlib import Path
 import runpy
 import subprocess
@@ -57,30 +59,27 @@ def test_chain_reproduces_the_reviewed_external_affairs_outputs(tmp_path):
                        expected_commit="f6cf68d34ff908d5de98876be541c495c478b6a2")
 
 
-def check_core_outputs(builder, outputs, tmp_path, *, expected_commit=None):
-    def read_expected(path):
-        if expected_commit is None:
-            return path.read_bytes()
-        repo = PROJECT.parent
-        return subprocess.check_output(
-            ["git", "-C", str(repo), "show", f"{expected_commit}:{path.relative_to(repo).as_posix()}"]
-        )
+def check_core_outputs(builder, outputs, tmp_path, *, expected_commit, check_current=False):
+    manifest = json.loads((HERE / "core-replay-sha256.json").read_text(encoding="utf-8"))
+    expected = manifest[expected_commit]
+    assert set(expected) == {path.name for path in outputs.values()}
 
     args = [part for option, path in outputs.items() for part in (option, str(tmp_path / path.name))]
     subprocess.run([sys.executable, str(builder), *args], check=True)
-    for option, path in outputs.items():
-        if option != "--out":
-            assert (tmp_path / path.name).read_bytes() == read_expected(path)
 
     # Only the unused bibliography stubs approved by the archive decision may differ.
     rebuilt = load(tmp_path / CORE.name)
-    expected_core = read_expected(outputs["--out"])
-    current = Graph().parse(data=expected_core, format="turtle")
     baseline = load(BASELINE_CORE)
     fact_map = read_map(tmp_path / outputs["--fact-map-out"].name)
-    for source in archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, current):
+    for source in archived_stubs(read_map(ARCHIVE_MAP), fact_map, baseline, load(CORE)):
         iri = URIRef(source)
         assert set(rebuilt.predicate_objects(iri)) == set(baseline.predicate_objects(iri))
         assert not list(rebuilt.subject_predicates(iri))
         rebuilt.remove((iri, None, None))
-    assert (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8") == expected_core
+    core_bytes = (rebuilt.serialize(format="turtle").rstrip() + "\n").encode("utf-8")
+
+    for option, path in outputs.items():
+        actual = core_bytes if option == "--out" else (tmp_path / path.name).read_bytes()
+        assert hashlib.sha256(actual).hexdigest() == expected[path.name], path.name
+        if check_current:
+            assert actual == path.read_bytes(), path.name
