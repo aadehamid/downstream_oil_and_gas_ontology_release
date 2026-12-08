@@ -179,3 +179,24 @@ The target runbook still needs verified Windows setup, sign-in and setup
 checks, the first approved Enterprise load, and recovery verification in the target configuration. The clean-environment replay
 and owner-environment evidence are release requirements.
 [Open store procedures](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
+
+## Trace the 1.2 store runbook
+
+The earlier runbook walked a single sandbox through setup, the first
+report, loading, sync and recovery. Use the following steps for the 1.0
+package. Keep the old runbook and its example counts with the pinned 1.2
+commit. The new counts come from the verified package and its store reports.
+
+| Earlier step | Current procedure |
+| --- | --- |
+| Set up the workstation, create settings and run the setup check | Use the preparation steps above. Keep the bundle separate from the operator workspace. Use the two [Neo4j login files](README.md#rehearse-the-projection-in-disposable-neo4j-databases) and the [indexed Databricks notebook](README.md#first-databricks-load) for their respective targets. |
+| Make the cut, run the checks, package and replace a release | [Assemble and verify the package](../batches/B72-release-package-inputs/README.md). Keep the verified current and incoming indexes. [Check a replacement bundle](../HOW-TO-UPDATE.md#check-a-replacement-bundle) before replacing the selected reference. |
+| Prepare the Databricks volume and notebook, run the report, then load | The release owner runs the [first Databricks load](README.md#first-databricks-load). Use its staging, target verification and readback steps. The [offline rehearsal](README.md#rehearse-databricks-row-encoding-offline) verifies RDF encoding. [Collect deployment metadata and lineage](README.md#collect-deployment-metadata-and-lineage) separately. |
+| Load Fuseki and the two Neo4j stores, repeat, and check sync | Use the store-specific checks and saved reports above. Rehearse first Neo4j copy and retry with two disposable databases. For the target, verify each approved database and use the [empty-target copy](README.md#copy-the-reference-to-an-empty-neo4j-database-after-approval) or verified replacement. [Compare the four observations](README.md#compare-the-store-check-reports) using fresh readbacks taken after the target writes. |
+| Recover from failure, retain reports, and empty stores | Keep the failed step and the last successful report for each store. Read the affected store before retrying. Use the [per-store reset procedures](../batches/B66-release-file-map/README.md#store-procedures-in-the-predecessor) and each target's documented replacement or prior verified package. Keep settings, reports and store data outside the next bundle. |
+
+The earlier sandbox's volume names, report expectations and execution
+locations describe that deployment. Verify workstation setup and any
+pipeline account or in-workspace execution in the intended environment.
+The local rehearsal covers the listed disposable stores and files. Target
+sign-in, target recovery and the live loads require separate evidence.
