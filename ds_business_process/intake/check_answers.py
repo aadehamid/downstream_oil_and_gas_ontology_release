@@ -63,7 +63,7 @@ def selected_inputs(data, digests):
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
                   capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None, linked_options=None):
+                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None, verify_draft=False, linked_options=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     cat, data, digests = verified_pack(source, index, pack, preview=preview, deployment=deployment, settings=settings)
     verifier = build_picklists.package_index()
@@ -142,7 +142,8 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
 
         folder, check, review = draft_inputs
         document["proposal"] = draft_proposal.build(
-            source, index, cat, data, intake, draft=folder, report=check, review=review
+            source, index, cat, data, intake, draft=folder, report=check, review=review,
+            verify=verify_draft,
         )
     return report, document
 
@@ -489,6 +490,7 @@ def main(argv=None, *, prog=None):
                                         reference_table_plan=table_plan is not None,
                                         reference_table_evidence=args.reference_table_evidence,
                                         draft_inputs=draft_inputs if draft_plan is not None else None,
+                                        verify_draft=args.verify_module_draft is not None,
                                         linked_options=args if linked else None)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"

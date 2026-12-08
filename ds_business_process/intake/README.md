@@ -617,8 +617,9 @@ Carry it into independent review and approval before registering the module.
 ## Bind a specialist design review to its proposal
 
 Give the design reviewer the form answers, the five draft files and the
-mechanical check report. Record the review in JSON. Use format 2 to carry
-provider evidence for model-assisted work. Existing format 1 records still verify.
+mechanical check report. Record the review in JSON. Use format 2 for new proposals that
+use a model. An existing format 1 proposal can still verify with its original
+review file.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
@@ -633,16 +634,24 @@ list. For each finding, record `finding` and `resolution`.
 In format 2, add an `execution` object to each model actor. Set `provider`
 to `anthropic`, `databricks`, `openai` or `by-hand`. Give `assistant`,
 `model`, `model_version` and `endpoint`. For `by-hand`, supply the
-assistant name and leave the endpoint empty. For a provider call, supply
-the model name and endpoint. Leave unused identity fields empty.
+assistant name and leave the endpoint empty. Record the model and version
+if known. For a provider call, supply the model name and an HTTPS endpoint
+without credentials, query or fragment. Leave the assistant field empty.
 
 Record `approved_by`, `approved_on` and `asked_on`. Use YYYY-MM-DD dates.
 Provider approval comes before or on the day of the call. The call comes
-before or on the day of the review. Give each skill's `path` and `sha256`
-under `skills`. Give `prompt_sha256` and `output_sha256` as hashes of the
-exact prompt and output bytes. Keep the review and proposal in the
-operator's approval records. Keep credentials, prompt text and output text
-out of both records. Human actors use the same three fields in both formats.
+before or on the day of the review. When both actors are models, run the
+drafter first and use distinct models or assistants and distinct outputs.
+Give each skill's relative `path` and `sha256` under `skills`. Record
+`prompt_sha256` and `output_sha256` as operator attestations of the exact
+prompt and output bytes. The mechanical report separately verifies the
+five submitted draft files. Human actors use the same three fields in both
+formats.
+
+Keep the original review file with the operator's approval records.
+Format 2 proposals preserve the actor names, kinds and families and bind
+the full review file by SHA-256. The execution details stay in that file.
+Keep credentials and raw prompts and outputs out of the review file.
 
 Run the signed new-modelling form check with
 `--propose-module-draft "$proposal"` and the three review inputs
