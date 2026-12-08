@@ -50,6 +50,10 @@ Draft competency case. Which relationship does each statement support?
 
 Retain existing migration dispositions and hierarchy.
 
+### Core process vocabulary and relationship boundaries
+
+The [Core definition evidence](core-definition-evidence.md) covers the remaining process vocabulary declarations. It records the distinction between a direct relationship and its evidence record, and checks source support for input, output, sequencing and governance fields.
+
 ### Exact citation and scope-note proposal
 
 Add the statements below to Core after the decision on this proposal is recorded. The dated PROV-O Recommendation is the evidence for the existing Core source record at the stable Recommendation URL. The EIA and ArchiMate passages remain examples in this review. The ArchiMate bibliography record belongs to Value Stream. The GovInfo source records the verified annual CFR edition. Use it for the cited requirements and use the IIA publication for the distinction between assigned oversight and independent assurance.
