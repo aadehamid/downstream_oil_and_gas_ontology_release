@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from pathlib import Path
+import json
 import runpy
 
 from rdflib import Graph, Literal
@@ -52,6 +53,9 @@ def test_kpi_replay_preserves_the_existing_kpi_graph_except_for_approved_units()
     assert len(removed) == 0
     assert set(added) == {(measure, check.QUDT.hasUnit, unit) for measure, (unit, _) in check.APPROVED.items()}
     assert all((PROJECT / name).read_bytes() == data for name, data in current.items())
+    manifest = json.loads(current[Path("ontology/kpi/manifest.json")])
+    assert manifest["triples"] == len(after)
+    assert manifest["files"]["kpi.ttl"] == sha256(current[path]).hexdigest()
 
 
 def test_eia_observation_import_preserves_scale_and_product_adjustments():
