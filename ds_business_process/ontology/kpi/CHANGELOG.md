@@ -4,7 +4,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 
 ## 1.0.0 (candidate, not released)
 
-- 168 measure definitions built from downstream industry evidence, each with one nature, one or more roles and a reason for each; 14 play the typical-KPI role (DSBP-DEC-0110).
+- The candidate has 169 measure definitions. Each has one nature, one or more roles and a reason for each. Fourteen have the typical-KPI role.
 - Each measure is a measure of one process of the core; 0 measures have 0 links that await re-pointing (decision pack 4, K-1).
 - 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.
 - The population profile records published inclusions and exclusions (DSBP-DEC-0151).
@@ -13,6 +13,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 - The catalogue adds reported fuel ethanol production volume and operable production capacity (DSBP-DEC-0212).
 - The catalogue adds reported fuel ethanol plant shipment volume (DSBP-DEC-0214).
 - The shipments measure counts gross plant departures within the EIA reporting population (DSBP-DEC-0216).
+- Tier 1 and Tier 2 process safety event rates use the API work-hours measure, which excludes major-construction hours at the facility (DSBP-DEC-0313).
 
 ## Waiting links (DSBP-DEC-0131)
 

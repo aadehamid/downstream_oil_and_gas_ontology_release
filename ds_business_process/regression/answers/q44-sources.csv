@@ -2881,3 +2881,8 @@ https://w3id.org/ds-bp/ontology/ContactPoint,http://purl.org/dc/terms/source,htt
 https://w3id.org/ds-bp/ontology/ContactPoint,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
 https://w3id.org/ds-bp/ontology/ExternalIdentifier,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
 https://w3id.org/ds-bp/ontology/legalName,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000715,http://purl.org/dc/terms/source,https://www.globalreporting.org/pdf.ashx?id=12565&page=1,GRI 403 Occupational Health and Safety 2018
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000715,http://purl.org/dc/terms/source,https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf,29 CFR 1904.31 Covered employees
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000716,http://purl.org/dc/terms/source,https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf,API Guide to Reporting Process Safety Events
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000729,http://purl.org/dc/terms/source,https://www.globalreporting.org/pdf.ashx?id=12565&page=1,GRI 403 Occupational Health and Safety 2018
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000729,http://purl.org/dc/terms/source,https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf,29 CFR 1904.31 Covered employees

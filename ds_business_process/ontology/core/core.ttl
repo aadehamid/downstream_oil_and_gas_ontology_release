@@ -11040,15 +11040,19 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000715> a skos:Concept ;
     dcterms:source <https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp>,
+        <https://www.globalreporting.org/pdf.ashx?id=12565&page=1>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf>,
         <https://www.osha.gov/recordkeeping> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+    skos:changeNote "B182 records reporting scope under DSBP-DEC-0314."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
         "Scope note extended by batch B36 under DSBP-DEC-0111."@en ;
     skos:definition "Prepare, check and file the environmental, health and safety reports that the law requires the company to submit to government agencies, such as greenhouse gas emissions reports and records of work-related injuries and illnesses, so that the company meets those obligations completely and on time."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000715" ;
     skos:prefLabel "Regulatory Reporting"@en ;
-    skos:scopeNote "Covers environmental, health and safety reports to regulators only. Financial and tax filings belong to Finance."@en,
+    skos:scopeNote "Check the applicable legal filing obligation and use the records from the responsible function. The occupational log and its recording employer follow the applicable recordkeeping rule. A process safety classification or sustainability disclosure does not by itself establish a regulatory filing obligation."@en,
+        "Covers environmental, health and safety reports to regulators only. Financial and tax filings belong to Finance."@en,
         "Keeping the records of work-related injuries and illnesses belongs to Manage Occupational Health and Safety, and calculating greenhouse gas emissions to Manage Air Emissions and Greenhouse Gases; this process prepares, checks and files the reports from them. The immediate notice of a discharge or release that a rule requires within hours of its discovery is given as part of the response, under Prevent and Respond to Spills and Releases. This process files the written and periodic reports, with their content supplied by the process that owns the work, pipeline accident reports among them."@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -11196,15 +11200,19 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm>,
         <https://www.ecfr.gov/current/title-29/section-1904.0>,
         <https://www.ecfr.gov/current/title-29/section-1904.4>,
+        <https://www.globalreporting.org/pdf.ashx?id=12565&page=1>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf>,
         <https://www.iso.org/standard/45001>,
         <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "B182 records reporting scope under DSBP-DEC-0314."@en ;
     skos:definition "Record work-related fatalities, injuries and illnesses as the law requires, such as under 29 CFR part 1904 in the United States, and calculate the workforce's injury and illness incidence rates from the hours worked, such as a refinery's total recordable incident rate per 200,000 working hours, or per million hours worked, so that the company can report them."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000729" ;
     skos:prefLabel "Manage Occupational Health and Safety"@en ;
-    skos:scopeNote "Covers the injury and illness records and the injury and illness rates of the workforce. Process safety (catastrophic chemical releases) belongs to Manage Process Safety. Keeping the records of work-related injuries and illnesses is part of this process; preparing and filing injury and illness reports with a regulator belongs to Regulatory Reporting. Site safety execution at terminals stays with Manage Safety (Materials, Staff, Contractor). Hours worked are recorded here only as the base of the injury and illness rates."@en ;
+    skos:scopeNote "Covers the injury and illness records and the injury and illness rates of the workforce. Process safety (catastrophic chemical releases) belongs to Manage Process Safety. Keeping the records of work-related injuries and illnesses is part of this process; preparing and filing injury and illness reports with a regulator belongs to Regulatory Reporting. Site safety execution at terminals stays with Manage Safety (Materials, Staff, Contractor). Hours worked are recorded here only as the base of the injury and illness rates."@en,
+        "Under U.S. OSHA recordkeeping rules, an employer records qualifying cases for its payroll employees and workers it supervises day to day. Employers should coordinate to record each case once. For GRI 403-9 disclosures, distinguish employees from other workers whose work or workplace the organization controls. Keep each scheme's cases, people, hours and reporting period aligned."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000730> a skos:Concept ;
@@ -13982,6 +13990,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 4.1, November 2022; references ANSI/API RP 754 Third Edition 2021"@en ;
+    dcterms:publisher "American Petroleum Institute"@en ;
+    dcterms:title "API Guide to Reporting Process Safety Events"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
@@ -15842,6 +15856,19 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "FUCHS SE"@en ;
     dcterms:title "Annual Report 2024"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.globalreporting.org/pdf.ashx?id=12565&page=1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2018 edition"@en ;
+    dcterms:publisher "Global Reporting Initiative"@en ;
+    dcterms:title "GRI 403 Occupational Health and Safety 2018"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual edition revised July 1"@en ;
+    dcterms:issued "2025-07-01"^^xsd:date ;
+    dcterms:publisher "U.S. Government Publishing Office"@en ;
+    dcterms:title "29 CFR 1904.31 Covered employees"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last reviewed or updated 2026-05-01"@en ;
@@ -19441,17 +19468,20 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000716> a skos:Concept ;
-    dcterms:source <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf>,
+    dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf>,
+        <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf>,
         <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.ecfr.gov/current/title-40/section-68.1>,
         <https://www.ecfr.gov/current/title-40/section-68.10> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "B182 records reporting scope under DSBP-DEC-0314."@en ;
     skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; manage each covered process that is subject to that standard under Program 3 of EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, unless it meets the requirements of 40 CFR 68.10(g); and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000716" ;
     skos:prefLabel "Manage Process Safety"@en ;
-    skos:scopeNote "Covers the process safety program for the processes the applicable rules cover, and its indicators. Its twelve children are the program's elements. Operating sites and asset owners still run their processes safely (see the scope note of Environment, Health & Safety); this process sets and assures the program. Occupational injury and illness belong to Manage Occupational Health and Safety; filing reports with regulators belongs to Regulatory Reporting. Manage Safety (Materials, Staff, Contractor) runs site safety at company-managed terminal and fleet sites and executes this program's controls where such a site holds a process the rules cover."@en ;
+    skos:scopeNote "Classify process safety events under the applicable scheme. Check the responsible party and process boundary before applying the API guide's informative adaptations for petroleum pipeline and terminal operations or for retail service stations."@en,
+        "Covers the process safety program for the processes the applicable rules cover, and its indicators. Its twelve children are the program's elements. Operating sites and asset owners still run their processes safely (see the scope note of Environment, Health & Safety); this process sets and assures the program. Occupational injury and illness belong to Manage Occupational Health and Safety; filing reports with regulators belongs to Regulatory Reporting. Manage Safety (Materials, Staff, Contractor) runs site safety at company-managed terminal and fleet sites and executes this program's controls where such a site holds a process the rules cover."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19521> a dcterms:BibliographicResource ;
