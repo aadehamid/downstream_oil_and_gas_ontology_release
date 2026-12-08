@@ -534,6 +534,28 @@ if not passed:
 
 
 
+
+### Trace the predecessor Databricks notebook
+
+The [notebook file ledger](../migration/databricks-notebook-files.csv) traces
+the notebook, tests and TOML compatibility helper at `ddf6b68`. Its
+two-stage bootstrap checked and unpacked a release archive. The indexed
+notebook reads an assembled selection and uses the operator's Spark
+session. The current steps separate discovery, review and target operations.
+
+| 1.2 behavior | Current procedure and evidence |
+| --- | --- |
+| Validate the TOML settings and unpack the exact hashed ZIP | Before the operation, check that the notebook's source checkout is clean and its commit matches the reviewed package index. Select the assembled package and its unmarked index. The loader verifies the selected package and the staged RDF tool before issuing a Spark request. It checks each indexed RDF file again as it reads the graph. [Indexed package checks](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) · [Store input tests](../batches/B72-release-package-inputs/test_load_fuseki.py) |
+| Set up the notebook runtime and read TOML on Python 3.10 or later | Use a fresh session with the pinned packages described above and record the workspace's Python and package versions. The current notebook takes widget inputs and an indexed package. The original TOML fallback and its tests remain at the frozen commit for the old archive workflow. Check the selected target runtime as part of its rehearsal. |
+| Discover and compare the deployment before deciding whether to load | Capture scoped inventory, lineage and any approved Genie configuration. Save the original reports. Run the comparison and resolve required decisions through the review procedure. Keep that evidence and the release owner's approval before running a target operation. The notebook's default `check` compares the current table to the package, while the separate deployment comparison checks expected objects and dependencies. [Discovery](#collect-deployment-metadata-and-lineage) · [Review](#record-a-review-of-the-deployment-findings) |
+| Load through staging, read back the content and record status | Use the approved `first-load` action for a missing table. A valid existing table is checked without writes. Use the previous verified selection for replacement. Keep the operation report and independent readback with the approved index and target record. The current operation reports the source commit, target and content result instead of writing the old marker table. [Loader tests](../batches/B72-release-package-inputs/test_load_fuseki.py) |
+| Build the Technical Graph from discovery, then load it | Export a reviewed Technical Graph separately from the retained evidence. Pass its path and digest when selecting the overlay. Use distinct approval for the overlay and verify its content and the reference content around the operation. [Technical Graph procedures](../ontology/technical-graph/README.md) · [Notebook overlay tests](../batches/B72-release-package-inputs/test_databricks_technical_overlay.py) |
+
+The local notebook fixtures passed with Python 3.10 and 3.12. The
+file-only tests and rehearsal cover selection, row encoding and the
+operation logic. The intended workspace still needs its own runtime and
+permission checks. The release owner runs the first target load after approval.
+
 ### Trace the predecessor Databricks settings
 
 The [settings file ledger](../migration/databricks-settings-files.csv) traces
