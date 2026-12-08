@@ -124,5 +124,14 @@
     "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
     "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
     "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4"
+  },
+  "7f97b085afb6a9a2b3c7cf497d830b085fbfe353": {
+    "core.ttl": "5d97c5cd2879d5eb10499d1e8c280c84c25d37282953d247bf2573027616f3dd",
+    "core-approved.txt": "6c7964f624c0b17a3187ff21f0ae3fbfb115f7333bcfd17c9343e6547101b595",
+    "core-process-map.csv": "84838e2a01123d7a4ff745b45b1fc014ec78b3e4894058fdede52fb544ee746d",
+    "core-term-map.csv": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+    "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+    "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+    "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4"
   }
 }
