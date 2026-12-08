@@ -101,8 +101,12 @@ def fixed_query(graph, deployment, name, *, system=None, measure=None):
         path = REGRESSION / "preparations/q47a-observed-technical-impact.rq"
         graph = graph.query(path.read_text().replace(EXAMPLE_PROFILE, profile)).graph
     query = (REGRESSION / "queries" / f"{name}.rq").read_text().replace(EXAMPLE_PROFILE, profile)
-    bindings = {field: URIRef(value) for field, value in (("system", system), ("measure", measure)) if value}
-    return query_rows(graph.query(query, initBindings=bindings))
+    columns, rows = query_rows(graph.query(query))
+    filters = [(columns.index(field), URIRef(value))
+               for field, value in (("system", system), ("measure", measure)) if value]
+    if filters:
+        rows = [row for row in rows if all(row[column] == value for column, value in filters)]
+    return columns, rows
 
 
 def run(args):
