@@ -21,11 +21,8 @@ RELEASE_FILES = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_ext
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 CHS = URIRef("https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf")
-SHARED = {
-    CHS,
-    URIRef("https://www.omg.org/spec/BPMN/2.0.2/PDF"),
-    URIRef("https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf"),
-}
+ARCHIMATE = URIRef("https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf")
+SHARED = {CHS, URIRef("https://www.omg.org/spec/BPMN/2.0.2/PDF"), ARCHIMATE}
 
 
 BATCH = HERE.name
@@ -67,7 +64,17 @@ def test_shared_records_keep_their_uris_and_dependents():
     current["party"] = Graph().parse(data=party_replay[paths["module"].relative_to(PROJECT)], format="turtle")
 
     for source in SHARED:
-        assert set(current["core"].predicate_objects(source)) == set(old["value-stream"].predicate_objects(source))
+        former_record = set(old["value-stream"].predicate_objects(source))
+        moved_record = set(current["core"].predicate_objects(source))
+        if source == ARCHIMATE:
+            locator, = current["core"].objects(source, DCTERMS.description)
+            assert str(locator) == (
+                "Document N221, 2022 edition. PDF page 2 covers relationships, "
+                "including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."
+            )
+            moved_record.remove((DCTERMS.description, locator))
+            former_record.remove((DCTERMS.description, old["value-stream"].value(source, DCTERMS.description)))
+        assert moved_record == former_record
         assert (source, RDF.type, DCTERMS.BibliographicResource) in current["core"]
         assert not set(current["value-stream"].predicate_objects(source))
         assert set(current["value-stream"].subjects(DCTERMS.source, source)) == set(
@@ -95,6 +102,8 @@ def test_shared_records_keep_their_uris_and_dependents():
     for source in reviewed.subjects(RDF.type, DCTERMS.BibliographicResource):
         if source not in SHARED:
             after.remove((source, None, None))
+    for graph in (before, after):
+        graph.remove((ARCHIMATE, DCTERMS.description, None))
     assert isomorphic(before, after)
 
 

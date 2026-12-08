@@ -32,7 +32,7 @@ dsbp:apqcMappingDecision a owl:ObjectProperty ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
     skos:definition "Links a concept to the recorded outcome of its APQC alignment review."@en ;
-    skos:scopeNote "The disposition records the review outcome. An approved correspondence uses its reviewed mapping predicate."@en .
+    skos:scopeNote "The disposition records the review outcome. A separately approved correspondence uses its reviewed SKOS mapping relation."@en .
 
 dsbp:assuredBy a owl:ObjectProperty ;
     rdfs:label "assured by"@en ;
@@ -15999,7 +15999,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
     dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
     dcterms:publisher "The Open Group"@en ;
     dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;

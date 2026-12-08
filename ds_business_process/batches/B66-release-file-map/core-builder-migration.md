@@ -3,7 +3,9 @@
 The 1.2 Core vocabulary file introduced 65 terms. All 65 have successors in
 the [Core term map](../../migration/core-term-map.csv) and the selected Core
 package. The test compares their types, labels, definitions, domains, ranges,
-notation and scheme memberships with the frozen 2.4.0 graph. The earlier
+notation and scheme memberships with the frozen 2.4.0 graph. It checks the 18 reviewed definition replacements in the new namespace against the B189 changes recorded in DSBP-DEC-0321. The protected package remains available at its original path and identifiers. [B189 evidence and replay](../B189-core-definition-evidence/README.md)
+
+The earlier
 provisional definition of `responsibleDomain` was already superseded in
 the protected release. The new package keeps that property's deprecation
 and the `businessDomain` property. Original citations remain at their
