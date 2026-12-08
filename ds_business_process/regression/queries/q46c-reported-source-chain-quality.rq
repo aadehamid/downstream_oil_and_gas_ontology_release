@@ -1,0 +1,20 @@
+# Q46c. Which source systems and version-specific checks are recorded on the lineage of each reported measure?
+# Prepare: q47a-observed-technical-impact.rq
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?report ?measure ?reportedVersion ?system ?sourceVersion ?asset ?version
+                ?observation ?check ?checkRun ?result WHERE {
+  ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reportedVersion .
+  ?reportedVersion prov:wasDerivedFrom* ?version .
+  ?version dsbp:versionOf ?asset ;
+           prov:wasDerivedFrom* ?sourceVersion .
+  ?sourceVersion dsbp:versionOf ?database .
+  ?database dsbp:standsFor ?system .
+  OPTIONAL {
+    ?observation a dsbp:CheckObservation ;
+        dsbp:forVersion ?version ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun .
+    OPTIONAL { ?observation dsbp:checkResult ?result }
+  }
+}
+ORDER BY ?report ?measure ?system ?sourceVersion ?asset ?version ?observation ?check

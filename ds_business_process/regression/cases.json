@@ -267,11 +267,12 @@
   },
   "source-system-deployment-impact": {
     "modules": ["core", "system", "technical-graph", "data-product", "kpi"],
-    "queries": ["q47c-source-system-deployment-impact"],
+    "queries": ["q46c-reported-source-chain-quality", "q47c-source-system-deployment-impact"],
     "default_graph_shapes": ["system", "technical-graph"],
     "fixtures": [
       "batches/B62-technical-graph/fixtures/source-system-impact.ttl",
-      "batches/B62-technical-graph/fixtures/source-system-deployment-impact.ttl"
+      "batches/B62-technical-graph/fixtures/source-system-deployment-impact.ttl",
+      "batches/B62-technical-graph/fixtures/source-chain-quality.ttl"
     ]
   },
   "deployment": {

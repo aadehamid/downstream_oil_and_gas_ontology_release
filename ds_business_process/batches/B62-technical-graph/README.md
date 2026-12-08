@@ -18,6 +18,23 @@ Q47a builds a temporary graph of eligible direct derivations before following mu
 
 PROV-O supplies the entity-to-entity derivation and its qualified form. PROV Constraints gives an inference from a fully specified derivation to usage and generation. The query requires a recorded derivation for each output. The link from a database to a system and the decision to report one hop belong to this ontology's query. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [PROV Constraints, derivations](https://www.w3.org/TR/prov-constraints/#derivations)
 
+## Check quality on the reported source chain
+
+[Q46c](../../regression/queries/q46c-reported-source-chain-quality.rq)
+shows the versions on recorded paths from a report's output to an
+identified source database. It joins a check only to the exact version
+it evaluated. The example shows a passing check on the snapshot the
+report used, an unknown result on an intermediate version, and no
+recorded check on the output. A failed check on a different snapshot of
+the same database stays outside that report's answer.
+
+A report may have several recorded routes and source systems. The query
+lists each reached version per source version. Q46b shows the checks on
+other recorded inputs, including those without a source-system link.
+[Expected answers](../../regression/answers/q46c-reported-source-chain-quality.csv)
+· [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
+· [OpenLineage quality assertion schema](https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json)
+
 ## Trace deployment impact from a source system
 
 [Q47c](../../regression/queries/q47c-source-system-deployment-impact.rq)
