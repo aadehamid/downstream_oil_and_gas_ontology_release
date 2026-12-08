@@ -134,6 +134,7 @@ def test_declined_answer_retains_its_original_shape_and_an_accepted_list_can_be_
     assert json.loads((output / "form.json").read_bytes())["answers"]["T4"] == "Old alias"
     evidence = json.loads((output / "evidence.json").read_bytes())
     assert evidence["suggestions"][1]["answer"] == "Old alias"
+    assert evidence["suggestions"][1]["current"] == "Old alias"
     changed = json.loads(response.read_bytes())
     changed["suggestions"][1]["suggested"] = []
     response.write_bytes(manual_suggestions.json_bytes(changed))
@@ -167,10 +168,16 @@ def test_manual_review_preserves_existing_destination_and_cleans_partial_pair(ex
     assert not output.exists()
 
 
-def test_prompt_omits_an_existing_hidden_choice(example):
-    prepare, _, form, prompt, _, _, _ = example
+@pytest.mark.parametrize("unavailable", ["urn:measure:hidden", ["urn:measure:selected"]])
+def test_prompt_omits_hidden_and_off_shape_choices(example, unavailable):
+    prepare, record, form, prompt, _, _, output = example
     request = json.loads(form.read_bytes())
-    request["answers"]["T1"] = "urn:measure:hidden"
+    request["answers"]["T1"] = unavailable
     form.write_bytes(manual_suggestions.json_bytes(request))
     assert main(prepare) == 0
-    assert b"urn:measure:hidden" not in prompt.read_bytes()
+    context = json.loads(prompt.read_text().split("\n\n")[-1])
+    assert "T1" not in {item["question"] for item in context["questions"]}
+    with pytest.raises(SystemExit) as refused:
+        main(record)
+    assert refused.value.code == 2
+    assert not output.exists()

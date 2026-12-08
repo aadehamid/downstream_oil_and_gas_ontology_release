@@ -67,8 +67,10 @@ def get_questions(cat, data, intake):
         elif kind == "list" and not source:
             prompt_item["current"] = ([value] if value else []) if isinstance(value, str) else value or []
         elif kind == "choice" and source in {"measures", "processes"} & LISTS[intake.form]:
+            if value is not None and not isinstance(value, str):
+                continue
             entries = visible_entries(data["lists"].get(source, []))
-            current = value if isinstance(value, str) else ""
+            current = value or ""
             if current and current not in {entry["id"] for entry in entries}:
                 continue
             prompt_item["current"] = current
@@ -148,8 +150,9 @@ def reviewed_answers(intake, questions, response_bytes, choice_bytes):
         accepted = choices[question]
         if accepted:
             updated["answers"][question] = new
-        answer = updated["answers"].get(question, expected["current"])
-        decisions.append({**item, "answer": answer, "accepted": accepted})
+        original = intake.answers.get(question, expected["current"])
+        answer = updated["answers"].get(question, original)
+        decisions.append({**item, "current": original, "answer": answer, "accepted": accepted})
     if remaining:
         raise ValueError("Record choices for exactly the suggestions returned.")
     return answers.dumps(answers.from_dict(updated)).encode("utf-8"), decisions
