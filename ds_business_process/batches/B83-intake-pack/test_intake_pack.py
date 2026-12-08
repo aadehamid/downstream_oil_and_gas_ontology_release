@@ -1895,8 +1895,9 @@ def test_specialist_model_execution_evidence_is_checked_for_both_actors():
             with pytest.raises(ValueError, match=error):
                 check_review(json.dumps({**release, actor: changed}), report, form)
     reviewer = release["reviewer"]
+    user_info = "example-user:example-password"
     for changes, error in (
-        ({"endpoint": "https://user:token@example.invalid"}, "clean HTTPS endpoint"),
+        ({"endpoint": f"https://{user_info}@example.invalid"}, "clean HTTPS endpoint"),
         ({"endpoint": "https://example.invalid/?token=test"}, "clean HTTPS endpoint"),
         ({"endpoint": "https://example.invalid/#token"}, "clean HTTPS endpoint"),
         ({"endpoint": "https://example.invalid/\u200b"}, "clean HTTPS endpoint"),
