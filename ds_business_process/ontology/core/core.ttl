@@ -1176,7 +1176,8 @@ Out of scope: Plan-versus-actual backcasting (Distribution Backcasting, DSBP-P-0
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> ;
-    skos:changeNote "Revised by batch B12 under DSBP-DEC-0083."@en,
+    skos:changeNote "B164 separates opportunity evaluation from the strategic plan under DSBP-DEC-0294."@en,
+        "Revised by batch B12 under DSBP-DEC-0083."@en,
         "Revised by batch B13 under DSBP-DEC-0084."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0026)."@en ;
@@ -1184,7 +1185,7 @@ Out of scope: Plan-versus-actual backcasting (Distribution Backcasting, DSBP-P-0
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000144" ;
     skos:prefLabel "Develop Strategic Business Plan"@en ;
-    skos:scopeNote "Covers the plan and its periodic refresh. Setting the vision and finding and closing new business opportunities sit in its parent, Strategy & Business Development."@en ;
+    skos:scopeNote "Develop and refresh the multi-year plan and take it to approval. State portfolio priorities and long-term resource needs. Use Evaluate Strategic Business Opportunities for individual opportunities and Financial Planning and Performance Management (DSBP-P-000687) for financial plans, budgets, forecasts and performance against plan."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000145> a skos:Concept ;
@@ -12022,6 +12023,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Apply the delivery, inspection and acceptance rules of the relevant order or contract. Keep contract amendments with the assigned authority. Accounts payable applies its own rules for validating and paying invoices. An order can have several deliveries, service confirmations or discrepancies. Receipt, acceptance and invoice processing can occur at different times."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000905> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html>,
+        <https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> ;
+    skos:changeNote "B164 adds this process under DSBP-DEC-0294."@en ;
+    skos:definition "Compare specific opportunities to enter or exit markets, invest, partner, acquire or divest businesses or assets, or change how assets are used. Recommend whether and how to proceed based on strategy, economics, risks and applicable requirements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000905" ;
+    skos:prefLabel "Evaluate Strategic Business Opportunities"@en ;
+    skos:scopeNote "Prepare the case for the assigned decision authority. Include relevant alternatives, such as redevelopment, idling or closure. Record the outcome of the decision and refer further diligence, commitment approval, transaction execution and delivery to the assigned processes. Feed findings back into the strategic business plan. Retail network design and Regional Optimization (DSBP-P-000010) retain their decisions."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12998,19 +13012,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:notation "DSBP-P-000708" ;
     skos:prefLabel "Information Technology"@en ;
     skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
-    dsbp:taxonomyLevel 1 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> a skos:Concept ;
-    dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0026)."@en ;
-    skos:definition "Set where and how the company will compete, plan its portfolio, and find, assess and close new business opportunities, so that the portfolio serves the company's long-term goals."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000710" ;
-    skos:prefLabel "Strategy & Business Development"@en ;
-    skos:scopeNote "Includes vision and strategy, portfolio planning, the strategic business plan (Develop Strategic Business Plan), and business development."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
@@ -14549,6 +14550,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Media statements"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Capital Markets Day announcement"@en ;
+    dcterms:issued "2025-03-25"^^xsd:date ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell accelerates strategy to deliver more value with less emissions"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "Shell"@en ;
@@ -14605,13 +14613,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Valero Energy Corporation"@en ;
     dcterms:title "Valero Environmental, Social and Governance Report"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "August 2026 (2025 data)"@en ;
-    dcterms:issued "2026-08"^^xsd:gYearMonth ;
-    dcterms:publisher "Valero Energy"@en ;
-    dcterms:title "Valero Report on Guiding Principles"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.valerofleetcards.com/?cc=H41%7CKZKQ> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -15055,6 +15056,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     skos:notation "DSBP-P-000709" ;
     skos:prefLabel "Business Process Excellence"@en ;
     skos:scopeNote "Record assigned process ownership. Define process boundaries, handoffs, controls and measures. Assess results and verify improvements with process owners. Lead or coordinate approved process transformation programs where assigned. Process owners and delivery teams implement the changes. Information Technology supplies and runs the technology that supports the processes."@en ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000710> a skos:Concept ;
+    dcterms:source <https://www.hfsinclair.com/about-us/leadership/default.aspx>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "B164 separates opportunity evaluation from the strategic plan under DSBP-DEC-0294."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0026)."@en ;
+    skos:definition "Set where and how the company will compete, plan its portfolio and guide the pursuit of business opportunities that serve its long-term goals."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000710" ;
+    skos:prefLabel "Strategy & Business Development"@en ;
+    skos:scopeNote "Includes enterprise vision and strategy, portfolio planning, the strategic business plan and opportunity evaluation. Coordinate the completion of approved opportunities where assigned. The designated authorities approve commitments and execute transactions. Track approved opportunities and coordinate handoffs at the parent level where the work is assigned."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000713> a skos:Concept ;
@@ -15765,6 +15780,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Valero Partners Lucas, LLC"@en ;
     dcterms:title "Valero Partners Lucas, LLC, Rules and Regulations Tariff Governing the Transportation of Crude Petroleum, F.E.R.C. No. 4.1.0"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.valero.com/sites/default/files/valero-documents/2026-08/2026%20GPR%20FINAL%20Digital.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026 (2025 data)"@en ;
+    dcterms:issued "2026-08"^^xsd:gYearMonth ;
+    dcterms:publisher "Valero Energy"@en ;
+    dcterms:title "Valero Report on Guiding Principles"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 <https://www.valero.com/sites/default/files/valero-documents/General%20Terms%20and%20Conditions_0.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2014 Edition"@en ;

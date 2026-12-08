@@ -10,7 +10,6 @@ from rdflib.namespace import SKOS
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
 
 
 def test_root_text_changes_leave_the_scheme_and_all_placements_intact():
@@ -31,5 +30,8 @@ def test_root_text_changes_leave_the_scheme_and_all_placements_intact():
     assert set(graph - predecessor) == expected_added
 
 
-def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+def test_chain_reproduces_reviewed_root_outputs(tmp_path):
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py", HISTORY["CORE_OUTPUTS"], tmp_path,
+        expected_commit="64e1249d5b504cf0d9cc9fea675041aaa7c86668",
+    )

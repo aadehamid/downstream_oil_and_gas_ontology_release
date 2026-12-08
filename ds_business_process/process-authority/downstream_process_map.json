@@ -4498,7 +4498,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000710",
         "level": 1,
         "name": "Strategy & Business Development",
-        "description": "Set where and how the company will compete, plan its portfolio, and find, assess and close new business opportunities, so that the portfolio serves the company's long-term goals.",
+        "description": "Set where and how the company will compete, plan its portfolio and guide the pursuit of business opportunities that serve its long-term goals.",
         "children": [
           {
             "id": "DSBP-P-000144",
@@ -4506,6 +4506,13 @@
             "level": 2,
             "name": "Develop Strategic Business Plan",
             "description": "Draw up the company's multi-year plan, with its goals and priorities, the businesses and assets it will grow, keep or leave, and the capital and resources they need, and take it to approval, so that investment and operating decisions follow one agreed direction."
+          },
+          {
+            "id": "DSBP-P-000905",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000905",
+            "level": 2,
+            "name": "Evaluate Strategic Business Opportunities",
+            "description": "Compare specific opportunities to enter or exit markets, invest, partner, acquire or divest businesses or assets, or change how assets are used. Recommend whether and how to proceed based on strategy, economics, risks and applicable requirements."
           }
         ]
       },

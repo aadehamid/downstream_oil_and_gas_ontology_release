@@ -695,6 +695,7 @@ DSBP-P-000125
 DSBP-P-000126
 DSBP-P-000127
 DSBP-P-000128
+DSBP-P-000144
 DSBP-P-000145
 DSBP-P-000146
 DSBP-P-000147
@@ -1275,6 +1276,7 @@ DSBP-P-000901
 DSBP-P-000902
 DSBP-P-000903
 DSBP-P-000904
+DSBP-P-000905
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -2335,6 +2337,7 @@ https://www.shell.com/business-customers/marine/news-and-media-releases/news-and
 https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf
 https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
 https://www.shell.com/media-statements.html
+https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html
 https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf

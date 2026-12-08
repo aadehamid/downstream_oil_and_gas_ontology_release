@@ -483,5 +483,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q92-root-definitions"]
+  },
+  "strategic-opportunities": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q93-strategic-opportunities"]
   }
 }
