@@ -53,7 +53,7 @@ def proposed_action(finding, declared, observed):
     return None
 
 
-def approved_table_renames(rows):
+def approved_table_renames(rows, declared):
     """Match two explicit review decisions before proposing a declared-name change."""
     accepted = [row for row in rows if row["decision"] == "accept"]
     missing = {row["finding"]["table"]: row["id"] for row in accepted
@@ -71,7 +71,7 @@ def approved_table_renames(rows):
             continue
         candidate = finding["candidates"][0]["name"]
         key = candidate.lower()
-        if key in used_targets or key in additions:
+        if key in declared or key in used_targets or key in additions:
             raise ValueError("Resolve competing accepted changes for the same observed table before planning.")
         used_targets.add(key)
         action = {"operation": "rename_table", "table": original, "value": candidate}
@@ -79,12 +79,39 @@ def approved_table_renames(rows):
     return renames
 
 
+def attach_renamed_edges(renames, rows, expected, observed):
+    """Associate accepted edge findings with a rename when direct lineage proves the same link."""
+    by_table = {action["table"].lower(): action for action in renames.values()}
+    observed_pairs = {(edge["source"], edge["target"]) for edge in observed["table_edges"]}
+    changed = {}
+    matching = {}
+    for edge in expected.get("table_edges", []):
+        old = (edge["source"].lower(), edge["target"].lower())
+        action = by_table.get(old[0]) or by_table.get(old[1])
+        if action is None:
+            continue
+        new = tuple(by_table[name]["value"].lower() if name in by_table else name for name in old)
+        if new in observed_pairs:
+            changed[old] = matching[new] = action
+    for row in rows:
+        finding = row["finding"]
+        if row["decision"] != "accept" or finding["kind"] != "table_edge":
+            continue
+        pair = (finding["source"].lower(), finding["target"].lower())
+        if finding["status"] == "unmodeled" and pair in matching:
+            renames[row["id"]] = matching[pair]
+        elif finding["status"] in {"evidence_unavailable", "not_observed"} and pair in changed:
+            renames[row["id"]] = changed[pair]
+
+
 def plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, review_bytes):
     """Check source evidence, then derive proposals without writing deployment records."""
     expected, observed = replay(expected_bytes, observed_bytes, comparison_bytes)
     review = verify_record(comparison_bytes, decision_bytes, review_bytes)
     declared = {table["name"].lower(): table["name"] for table in expected["tables"]}
-    renames = approved_table_renames(review["rows"])
+    renames = approved_table_renames(review["rows"], declared)
+    if renames:
+        attach_renamed_edges(renames, review["rows"], expected, observed)
     actions = {}
     follow_up = []
     environment_settings = []

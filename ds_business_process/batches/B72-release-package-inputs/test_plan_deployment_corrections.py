@@ -161,7 +161,8 @@ def rename_inputs():
 
 def test_stage_applies_one_explicit_rename_and_rewrites_both_link_endpoints():
     expected, observed, (source, old, new, target) = rename_inputs()
-    docs = documents(expected, observed, decide=lambda finding: "" if finding["status"] == "unmodeled" else "accept")
+    docs = documents(expected, observed, decide=lambda finding:
+                     "accept" if finding.get("table") == old else "")
     proposal = corrections.plan(*docs)
     rename, = proposal["actions"]
     assert rename["change"] == {"operation": "rename_table", "table": old, "value": new}
@@ -169,6 +170,20 @@ def test_stage_applies_one_explicit_rename_and_rewrites_both_link_endpoints():
     assert not proposal["unresolvedRequiredRows"]
     staged = corrections.stage(*docs, encode(proposal))
     assert staged["expected"]["tables"][0] == expected["tables"][0] | {"name": new}
+    assert staged["expected"]["table_edges"] == [{"source": source, "target": new}, {"source": new, "target": target}]
+    assert staged["appliedReviewRows"] == rename["rowIds"]
+
+
+def test_rename_accounts_for_accepted_lineage_rows_when_the_same_edge_is_observed():
+    expected, observed, (source, _, new, target) = rename_inputs()
+    docs = documents(expected, observed, decide=lambda finding:
+                     "" if finding["kind"] == "table" and finding["status"] == "unmodeled" else "accept")
+    proposal = corrections.plan(*docs)
+    rename, = proposal["actions"]
+    assert len(rename["rowIds"]) == 5
+    review_rows = {row["id"]: row["finding"]["kind"] for row in json.loads(docs[-1])["rows"]}
+    assert [review_rows[row_id] for row_id in proposal["followUpRows"]] == ["metric_view_definition"]
+    staged = corrections.stage(*docs, encode(proposal))
     assert staged["expected"]["table_edges"] == [{"source": source, "target": new}, {"source": new, "target": target}]
     assert staged["appliedReviewRows"] == rename["rowIds"]
 
@@ -190,9 +205,15 @@ def test_plan_does_not_infer_a_table_rename_from_incomplete_or_ambiguous_decisio
             return ""
         return "accept"
 
-    proposal = corrections.plan(*documents(expected, observed, decide=decision))
+    docs = documents(expected, observed, decide=decision)
+    proposal = corrections.plan(*docs)
     assert not any(entry["change"]["operation"] == "rename_table" for entry in proposal["actions"])
     assert bool(proposal["unresolvedRequiredRows"]) == (skip == "missing")
+    if skip == "ambiguous":
+        finding, = [row for row in json.loads(docs[-1])["rows"]
+                    if row["finding"]["kind"] == "table_rename_candidate"]
+        assert finding["decision"] == "accept" and len(finding["finding"]["candidates"]) == 2
+        assert finding["id"] in proposal["followUpRows"]
 
 
 def test_plan_refuses_an_accepted_rename_and_addition_for_the_same_table():
