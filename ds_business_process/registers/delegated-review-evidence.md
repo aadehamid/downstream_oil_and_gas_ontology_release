@@ -28,3 +28,18 @@ The delegated reviewer of `6a21245e` independently confirmed four exact placemen
 | Manage Suppliers and Contractors (DSBP-P-000823), Level 2 | Procurement & Supply Chain (Goods and Services) (DSBP-P-000686) | Valero, Shell, bp and OSHA evidence distinguishes supplier review from assigned site responsibilities. DSBP-DEC-0220 and DSBP-DEC-0224 keep those boundaries. |
 
 These are confirmations of names and hierarchy. The independent review also flagged the historical archive and build-status findings, which the corresponding records address.
+
+## Eight Level 2 placements
+
+The delegated review of `8b6c525f` verified each label, parent and level and returned **APPROVE** for all eight placements. Its separate implementation finding on the predecessor description count was addressed in `eebf2bd7`. The eight confirmations retain earlier group decisions. [Decision DSBP-DEC-0307](decision-register.md) · [Public evidence and decision links by process](../research/peer-hierarchy-evidence.csv)
+
+| Process | Confirmed parent | Boundary checked |
+| --- | --- | --- |
+| Pipeline Transportation Services (DSBP-P-000690) | Midstream & Logistics (DSBP-P-000682) | Pipeline carriage is distinct from shipper nominations and capacity booking. |
+| Marine Transportation Services (DSBP-P-000697) | Midstream & Logistics (DSBP-P-000682) | Vessel carriage is distinct from marine-terminal operations and shipper chartering. |
+| Storage Services (DSBP-P-000700) | Midstream & Logistics (DSBP-P-000682) | Physical storage is distinct from contracted capacity, throughput charges and ownership. |
+| Visioning And Implementation Planning (DSBP-P-000493) | New Product & Service Development (DSBP-P-000492) | Innovation priorities and plans inform later feasibility and approval. |
+| Concept & Feasibility Study (DSBP-P-000497) | New Product & Service Development (DSBP-P-000492) | Feasibility evaluates a concept and keeps approval with the assigned authority. |
+| Manage Licensing & IP (DSBP-P-000505) | New Product & Service Development (DSBP-P-000492) | The branch handles business-side licensing and stewardship. Legal retains filings, legal decisions and enforcement. |
+| Lifecycle Management (DSBP-P-000512) | New Product & Service Development (DSBP-P-000492) | The branch assesses existing offerings and recommends changes, including retirement. Approval stays with the assigned authority. |
+| R&D Collaboration (DSBP-P-000517) | New Product & Service Development (DSBP-P-000492) | Joint research is distinct from acquisition of technology or routine supplier services. |
