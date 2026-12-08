@@ -22,6 +22,24 @@ W3C Organization §5.3.4 represents an agent's organizational membership as a re
 Test one organization with two roles that start on different dates. Record an account reference for one transaction and a separate applicable agreement. Check the existing queries for party versus account and dated roles. Exercise an overlap and an expired role. DSBP-DEC-0311 records the approved limits of these comparisons. The terms and shapes retain their existing constraints.
 
 
+
+## Identity and contact definitions under review
+
+UBL 2.3 distinguishes a party identifier from a location identifier. `PartyIdentificationType/cbc:ID` means “An identifier for the party.” `LocationType/cbc:ID` means “An identifier for this location, e.g., the EAN Location Number, GLN.” The identifier datatype distinguishes a value within its scheme. The optional scheme agency name is “The name of the agency that maintains the identification scheme.” Issuing a specific identifier and maintaining its scheme can be different functions. GLEIF identifies Local Operating Units as LEI issuers and describes the registration and identity verification services they offer. This example concerns eligible entities in the LEI system. [UBL 2.3, Common Aggregate Components](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd) · [UBL 2.3, Common Core Components, IdentifierType](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd) · [GLEIF, Get an LEI](https://www.gleif.org/en/about-lei/get-an-lei-find-lei-issuing-organizations)
+
+UBL distinguishes a party's postal address from its physical location and records a location's address separately. Its contact aggregate has telephone, fax and email fields. RFC 6350 gives the delivery address, telephone and email definitions in §§6.3.1, 6.4.1 and 6.4.2. The telephone type can specify fax. These sources support what the address describes and how a party can be contacted. They leave local address usage, contact categories and validity dates to the model. UBL defines the optional Party Legal Entity registration name as “The name of the party as registered with the relevant legal authority.” That definition supports the registered-name meaning. It does not require every party, including every individual, to have a registry entry. [IETF RFC 6350, August 2011](https://www.rfc-editor.org/rfc/rfc6350.html#section-6.3.1) · [UBL 2.3, Common Aggregate Components](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd)
+
+| Local term | Proposed evidence or definition |
+| --- | --- |
+| External identifier | “An identifier assigned to a party or site by an authority, an industry body or a source system.” Its type is required. Its issuer is recorded when available. This matches the current Party-to-identifier and Site-to-identifier links. The existing definition mentions a distinct role identifier, but the reference graph has no role-to-identifier relationship. Keep the scope of standalone role identifiers open for a deployment that brings evidence of that requirement. |
+| Issuer | Keep the meaning of who assigned the identifier. Use GLEIF as a documented example. UBL's agency attribute describes who maintains a scheme. The local issuer field remains optional. |
+| Address | “A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address.” Keep the local usage and validity notes and support more than one address at a time. A site and an address can have independent identifiers. |
+| Contact point | Retain the existing definition for telephone, email and fax and its local usage and validity. Cite the communication fields and the RFC telephone and email sections. The contact aggregate in UBL can describe a person or department. The local ContactPoint describes the way to reach a party. |
+| Legal name | Retain the registered-name meaning and cite the UBL registration field for the legal-entity case. The current Party shape requires one name. Review how deployments handle people who lack a separately recorded registry name before changing that constraint. |
+
+Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of `identifiedBy` on a role would infer Party from its domain. Use the current graph and validation rules to verify these cases.
+
+
 ## Files and checks
 
 | File | Use |
