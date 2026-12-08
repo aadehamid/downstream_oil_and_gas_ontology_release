@@ -1,0 +1,13 @@
+term,source,section,quote
+ExternalIdentifier,ubl-party-aggregate-23,PartyIdentificationType / ID,An identifier for the party.
+ExternalIdentifier,ubl-party-aggregate-23,LocationType / ID,"An identifier for this location, e.g., the EAN Location Number, GLN."
+Address,ubl-party-aggregate-23,AddressType,A class to define common information related to an address.
+Address,ubl-party-aggregate-23,AddressType / ID,An identifier for this address within an agreed scheme of address identifiers.
+Address,rfc6350-party-address-contact,6.3.1 ADR,To specify the components of the delivery address for the vCard object.
+ContactPoint,ubl-party-aggregate-23,ContactType / Telephone,The primary telephone number of this contact.
+ContactPoint,ubl-party-aggregate-23,ContactType / Telefax,The primary fax number of this contact.
+ContactPoint,ubl-party-aggregate-23,ContactType / ElectronicMail,The primary email address of this contact.
+ContactPoint,rfc6350-party-address-contact,6.4.1 TEL,To specify the telephone number for telephony communication with the object the vCard represents.
+ContactPoint,rfc6350-party-address-contact,"6.4.1 TEL, type fax",Indicates a facsimile telephone number.
+ContactPoint,rfc6350-party-address-contact,6.4.2 EMAIL,To specify the electronic mail address for communication with the object the vCard represents.
+legalName,ubl-party-aggregate-23,PartyLegalEntityType / RegistrationName,The name of the party as registered with the relevant legal authority.

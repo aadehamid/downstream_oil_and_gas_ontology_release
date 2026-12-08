@@ -66,7 +66,7 @@ index c315867f581cfe96d3d69a6dcc59854bdaf844b2..c3a7fae92f755da85ce396af295e3c7f
  https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
  https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/onboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
 diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
-index 844557736e45d4f03f1ff85043292e69b1dbc229..f6d867661bc1dc1defeee726bdf50d0bf11ea2e0 100644
+index 844557736e45d4f03f1ff85043292e69b1dbc229..ee0feb765a04f173dbe0ac0947c52350b077f797 100644
 --- a/ontology/party/manifest.json
 +++ b/ontology/party/manifest.json
 @@ -23,7 +23,8 @@
@@ -81,8 +81,10 @@ index 844557736e45d4f03f1ff85043292e69b1dbc229..f6d867661bc1dc1defeee726bdf50d0b
      "19": [
 @@ -54,10 +55,10 @@
    },
-   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
-   "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
+-  "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms.",
 -  "triples": 1228,
 +  "triples": 1250,
    "approved_by": null,

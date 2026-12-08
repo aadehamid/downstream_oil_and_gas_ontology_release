@@ -156,7 +156,7 @@ In V3's terms, the approved list has 98 items: each item check V3 sees change, w
 - P-9: the shapes conform on the module, the core and valid records, use core SHACL targets only, and reject three broken copies.
 - P-10: the questions' answers are the baseline's with the named differences, and the must-be-empty queries return nothing.
 - P-11: the module passes checks V1 to V9 in module mode, and adds only the two kept taxonomy failures.
-- The README, the decision row and BUILD-STATUS state the figures, each computed from the data; the source register lists the module's sources; and the written files are what the script writes, byte for byte.
+- The README, the decision row and BUILD-STATUS state the figures, each computed from the data; the source register lists the module's sources; and the byte checks pin the historical builder output. [Batch B180](../B180-party-identity-details/README.md) checks the current files against a replay of that output with the reviewed patch.
 
 Smaller findings of the quick check of 09132fc, left as they are:
 - V3 does not compare the old module header with the new one; the new header is approved by the list. The validator's wording "compared on the new header" should say "approved by the list" at the next change to it.

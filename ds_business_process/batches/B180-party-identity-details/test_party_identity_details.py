@@ -53,3 +53,17 @@ def test_reviewed_party_annotation_replay():
         row = current[str(term)]
         assert row["status"] == ("modified" if term in DEFINITIONS else "retained")
         assert "DSBP-DEC-0312" in row["note"]
+
+
+def test_new_party_citations_have_quoted_passages():
+    batch = Path(__file__).parent
+    with (batch / "sources.csv").open(newline="") as stream:
+        urls = {row["key"]: URIRef(row["url"]) for row in csv.DictReader(stream)}
+    with (batch / "quotes.csv").open(newline="") as stream:
+        quotes = list(csv.DictReader(stream))
+    assert all(row["section"].strip() and row["quote"].strip() for row in quotes)
+
+    party = Graph().parse(PROJECT / "ontology/party/party.ttl")
+    terms = {*DEFINITIONS, DSBP.ContactPoint, DSBP.legalName}
+    cited = {(term, source) for term in terms for source in party.objects(term, DCTERMS.source)}
+    assert {(DSBP[row["term"]], urls[row["source"]]) for row in quotes} == cited

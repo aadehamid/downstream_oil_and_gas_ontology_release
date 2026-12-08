@@ -20,7 +20,8 @@ each is shown failing on a broken copy.
   a definition, as named here; the two must-be-empty questions return nothing.
 * P-11 the module passes checks V1 to V9 in module mode, and adds no failure to check_taxonomy.py.
 * The README, the decision row, BUILD-STATUS and the source register state the figures, each computed from the data.
-* The written files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050), and scripts/check.sh runs this test from batch_suite.py's list.
+* The historical builder output is pinned byte for byte (DSBP-DEC-0050). B180 checks the patched files.
+  scripts/check.sh runs this test from batch_suite.py's list.
 """
 from __future__ import annotations
 
@@ -1134,7 +1135,7 @@ def test_the_source_register_lists_the_modules_sources(module):
         set(module.subjects(DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf"))))
 
 
-# The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
+# The pinned historical builder output (DSBP-DEC-0050). B180 checks the patched files.
 
 @pytest.fixture(scope="module")
 def fresh(tmp_path_factory):
