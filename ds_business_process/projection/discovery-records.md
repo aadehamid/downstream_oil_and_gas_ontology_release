@@ -38,6 +38,24 @@ The [comparison file ledger](../migration/databricks-comparison-files.csv) trace
 | Report the age of the latest observed incoming event and allow the check to be omitted | Set the age limit and comparison time when the deployment needs the check. Compare UTC epoch microseconds. Keep missing evidence and inconsistent timestamps visible. [Freshness procedure](README.md#compare-intended-and-observed-deployment-metadata) · [Comparison tests](../batches/B72-release-package-inputs/test_compare_deployment.py) |
 | Carry rejected findings forward and propose corrections | Keep per-row status and evidence in the comparison. The reviewer records each decision. Carry a rejection into the review only when the earlier record verifies and the expected deployment and finding match. Keep unsupported corrections for follow-up. The planner stages supported changes against the approved plan. [Review tests](../batches/B72-release-package-inputs/test_review_deployment_comparison.py) · [Correction tests](../batches/B72-release-package-inputs/test_plan_deployment_corrections.py) |
 
+## Rehearse discovery in a practice workspace
+
+Generate a file-only plan for two approved practice catalogs. Set `source_catalog` and `output_catalog` to their names. Set `run_token` to a fresh identifier of 12 to 24 lowercase letters or digits. Save the output in the private operator directory.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/plan_workspace_rehearsal.py
+python -B ds_business_process/batches/B72-release-package-inputs/plan_workspace_rehearsal.py \
+    --source-catalog "$source_catalog" --output-catalog "$output_catalog" --run-token "$run_token"
+```
+
+The plan prints the exact new schemas, expected deployment and three groups of SQL statements. It opens no workspace connection. Before any approved rehearsal, verify the workspace identity, SQL warehouse and two practice catalogs. Verify that neither generated schema exists. Use an identity authorized for these schemas and save the plan with the operation approval.
+
+1. Run the `setup` statements in order on the approved warehouse. Stop on any failed statement and save its result.
+2. Collect a [scoped discovery report](README.md#collect-deployment-metadata-and-lineage) for those two schemas with metric definitions. Save the `expected` object from the plan as a separate JSON file and compare it with that report.
+3. Run the `rename` statement to replace the synthetic summary using the new column name. Collect discovery again after the catalog reports both historical column names and their source-column edges. Compare the new observations against the original expected JSON and review the rename candidate. Save both observations and comparison results.
+4. Before cleanup, inspect both schemas and confirm the objects belong to this rehearsal. Run the approved `cleanup` statements in order. If setup stopped early, verify the completed objects and review the cleanup scope first. The schema drops use `RESTRICT`. Save a fresh inventory confirming which planned objects and schemas are gone.
+
+The planner replaces the former fixed catalog names and client-shaped practice inventory with neutral synthetic tables and one metric view. File-only tests check statement scope, restrictive cleanup and the expected comparison result when historical lineage is present or absent. The first approved workspace replay still needs to establish what Databricks records and when. [Workspace helper ledger](../migration/workspace-rehearsal-files.csv) · [Create views and metric views](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view) · [Create or replace tables](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using) · [Drop schema](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-schema)
+
 ## Trace the predecessor cut and its fixtures
 
 The [cut file ledger](../migration/databricks-deployment-cut-files.csv)
