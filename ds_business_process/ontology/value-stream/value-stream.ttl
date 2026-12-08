@@ -101,10 +101,13 @@ dsbp:relationship a owl:ObjectProperty ;
 
 dsbp:sequence a owl:DatatypeProperty ;
     rdfs:label "sequence"@en ;
+    dcterms:bibliographicCitation "DSBP-DEC-0308. Reviewed presentation order for the Commercial Hydrocarbon Lifecycle and Order to Cash."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
     rdfs:domain dsbp:Stage ;
     rdfs:range xsd:integer ;
-    skos:definition "The stage's position in its value stream, from 1."@en .
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "The stage's presentation position within its value stream, starting at 1."@en ;
+    skos:scopeNote "The integer and its starting value are local presentation choices. The cited cards supply a grouping comparison. An explicit flow record and its evidence establish an operational handoff."@en .
 
 <https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle> a dsbp:ValueStream ;
     dcterms:source <https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf>,
@@ -1283,6 +1286,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
 
 dsbp:MeasureLink a owl:Class ;
     rdfs:label "measure link"@en ;
+    dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for a named measure, a relationship code and a citation that supports the association."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18"@en ;
     skos:definition "A cited link between a value-stream process and a measure of the kpi module, with the kind of relationship. Context for where the measure is used, not a KPI designation and not a certification of the process."@en .
 
@@ -1557,8 +1561,10 @@ dsbp:MeasureRelationship a skos:ConceptScheme ;
 
 dsbp:ValueStream a owl:Class ;
     rdfs:label "value stream"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     dcterms:bibliographicCitation "1.2's value-stream schema; 1.2's ontology playbook, Step 7; 1.2's decision of 2026-10-19"@en ;
-    skos:definition "An end-to-end sequence of stages that delivers an outcome, from a trigger, cutting across the process hierarchy. It references processes; it is never their parent."@en .
+    skos:definition "An end-to-end arrangement of work in stages that delivers an outcome for a customer or other stakeholder. The stream references the processes that do the work."@en ;
+    skos:scopeNote "Stakeholders include end users. The stream records triggers and groups work in presentation order across the process hierarchy. Core process references preserve their hierarchy."@en .
 
 <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> a dsbp:Capability ;
     dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
@@ -1720,8 +1726,11 @@ dsbp:ValueStream a owl:Class ;
 
 dsbp:Stage a owl:Class ;
     rdfs:label "value-stream stage"@en ;
+    dcterms:bibliographicCitation "DSBP-DEC-0308. Reviewed stage groupings for the Commercial Hydrocarbon Lifecycle and Order to Cash."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
-    skos:definition "One step of a value stream, in a fixed sequence, grouping the value-stream processes done in it."@en .
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "A part of a value stream that groups related units of work and has a position in the stream's presentation order."@en ;
+    skos:scopeNote "ArchiMate supplies a design comparison for grouping work. This model uses presentation order for navigation. An explicit flow record and its evidence establish an operational handoff."@en .
 
 <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
     dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3). § 2.3.3.3 describes the quotation exchange and § 2.3.7.1 describes invoicing and self-billing. § 2.3.7.1.3.1 describes when to use an additional invoice, credit note or debit note. § 2.3.2.1.1 distinguishes order forecasts from sales forecasting and firm demand."@en ;
@@ -1733,11 +1742,21 @@ dsbp:Stage a owl:Class ;
 
 dsbp:Capability a owl:Class ;
     rdfs:label "capability"@en ;
+    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
-    skos:definition "An enduring ability the business needs, which a value stream's stages use and which processes realize. Reusable across value streams."@en .
+    skos:definition "An enduring ability the business needs, which a value stream's stages use and which processes realize. Reusable across value streams."@en ;
+    skos:scopeNote "ArchiMate provides design evidence for the ability. The reference model defines how stages and processes use the capability."@en .
 
 dsbp:ValueStreamProcess a owl:Class ;
     rdfs:label "value-stream process"@en ;
+    dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
     skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
 
+
+<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+    dcterms:publisher "The Open Group"@en ;
+    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en .

@@ -2865,3 +2865,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,http://purl.org/dc/terms/source,https://www.fuchs.com/cz/en/company/actualities/actualities/news-entry/2435-Introduction-TITAN-GT1-FLEX-34-SAE-5W-30/,Introduction TITAN GT1 FLEX 34 SAE 5W-30
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,http://purl.org/dc/terms/source,https://www.oronite.com/china.html,Chevron Oronite in China
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000484,http://purl.org/dc/terms/source,https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications,Government Functional Standard - GovS 011: Communications
+https://w3id.org/ds-bp/ontology/Capability,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/Stage,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/ValueStream,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/sequence,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards

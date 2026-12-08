@@ -50,7 +50,8 @@
     "DSBP-DEC-0159",
     "DSBP-DEC-0160",
     "DSBP-DEC-0167",
-    "DSBP-DEC-0176"
+    "DSBP-DEC-0176",
+    "DSBP-DEC-0308"
   ],
   "questions": {
     "10": [
@@ -64,10 +65,10 @@
     "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
   },
-  "triples": 1556,
+  "triples": 1574,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "50fe0a52c154dcbd75f16f8566b66db05dfc4543194b594b89f0d8dd9606c874"
+    "value-stream.ttl": "b637dfe71cadba96db9c7688e63dff06b754fe3730aeb82ceb49835c03f1b7cb"
   }
 }

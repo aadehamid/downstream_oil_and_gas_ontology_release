@@ -155,6 +155,7 @@ https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf
 https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html
 https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
 https://www.omg.org/spec/BPMN/2.0.2/PDF
+https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf
 https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/
 https://www.phillips66lubricants.com/terms-conditions/
 https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf

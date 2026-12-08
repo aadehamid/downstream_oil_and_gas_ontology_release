@@ -31,10 +31,10 @@
       "version": "the working value-stream module"
     }
   },
-  "triples": 133,
+  "triples": 134,
   "approved_by": null,
   "files": {
-    "integration.ttl": "0e1e978dd5043713363ca13147e7eb8371a8c18801993c8c5948447b77472174",
+    "integration.ttl": "63fa8edaf83f7041034b1dfc0689ce37e3775fc2e39c6a71f096deb51adf2fe1",
     "integration-shapes.ttl": "0bab25c2d5244fadf52f8d0349a3b8203571e41e67b52f16c81314c9a0bd71da"
   },
   "recovered_from": {
