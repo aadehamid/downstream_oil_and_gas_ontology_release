@@ -19,7 +19,8 @@
   "decisions": [
     "DSBP-DEC-0106",
     "DSBP-DEC-0136",
-    "DSBP-DEC-0161"
+    "DSBP-DEC-0161",
+    "DSBP-DEC-0288"
   ],
   "questions": {
     "60": [
@@ -40,6 +41,6 @@
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
-    "organization.ttl": "7078a6fe81f03cfc5247fa954833e6e9d5822931d0f39414703de4533d79cca6"
+    "organization.ttl": "12ec47e8925edacd4676ca44492109bed826add0809ef491d5c30ffc05c03543"
   }
 }

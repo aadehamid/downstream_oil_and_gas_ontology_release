@@ -1089,7 +1089,7 @@ def test_the_module_adds_no_taxonomy_failure():
 
 def manifest_fails(m: dict) -> list[str]:
     want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
-            "decisions": [b31.DECISION, b31.REVIEW_DECISION, b31.OWNERSHIP_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+            "decisions": [b31.DECISION, b31.REVIEW_DECISION, b31.OWNERSHIP_DECISION, "DSBP-DEC-0288"], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
     fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
     if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
         fails.append("it does not name the working core")
@@ -1140,8 +1140,26 @@ def test_each_close_match_is_a_source_or_a_recorded_target(module):
 
 
 def test_the_match_check_fails_without_the_record(module):
-    assert match_target_fails(module, []) == [
-        "chief-compliance-officer: its match https://www.onetonline.org/link/summary/11-9199.02 has no record"]
+    targets = [row for row in read("match-targets.csv") if row["term"] != "refinery-operator"]
+    assert match_target_fails(module, targets) == [
+        "refinery-operator: its match "
+        "https://www.onetcenter.org/ctdl/resources/ce-634f76ad-b71c-11ef-8f5a-005056bdd76e has no record"]
+
+
+def test_occupational_mappings_identify_occupations_and_keep_their_report_trace(module):
+    path = MODULE_DIR / "mappings.sssom.tsv"
+    with path.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader((line for line in stream if not line.startswith("#")), delimiter="\t"))
+    targets = {row["term"]: row for row in read("match-targets.csv")}
+    assert len(rows) == len(targets) == 8
+    for row in rows:
+        slug = row["subject_id"].removeprefix("dsbp:role-type/")
+        record = targets[slug]
+        expected = "https://www.onetcenter.org/ctdl/resources/" + row["object_id"].removeprefix("onet:")
+        assert row["predicate_id"] == "skos:closeMatch" and record["target"] == expected
+        assert set(module.objects(role(slug), SKOS.closeMatch)) == {URIRef(expected)}
+        assert record["report"] == "https://www.onetonline.org/link/summary/" + record["code"]
+        assert record["report"] != record["target"]
 
 
 def test_the_manifest_names_the_core_and_hashes_its_files(outputs):

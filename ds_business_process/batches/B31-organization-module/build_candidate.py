@@ -602,7 +602,9 @@ def changelog() -> str:
         "types, each from a public occupational standard, a regulation or government guidance, and role families on the core's areas are "
         "added.\n"
         "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n"
-        f"- Reuse the Core bibliography for two federal regulations ({OWNERSHIP_DECISION}).\n")
+        f"- Reuse the Core bibliography for two federal regulations ({OWNERSHIP_DECISION}).\n"
+        "- Use O*NET occupation identifiers for all eight role matches and keep the reports as evidence "
+        "(DSBP-DEC-0288).\n")
 
 
 def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
@@ -618,7 +620,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.2.0",
                      "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION, OWNERSHIP_DECISION],
+        "decisions": [DECISION, REVIEW_DECISION, OWNERSHIP_DECISION, "DSBP-DEC-0288"],
         "questions": {"60": [QUERY]},
         "owed": OWED,
         "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), "

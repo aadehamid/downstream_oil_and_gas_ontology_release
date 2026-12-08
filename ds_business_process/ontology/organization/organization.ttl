@@ -106,7 +106,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/compliance-officer> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/13-1041.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1041.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-ef3200fc-b71b-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who examines, evaluates and investigates eligibility for or conformity with laws and regulations governing contract compliance of licenses and permits, and who performs other compliance and enforcement inspection and analysis activities."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/compliance-officer" ;
@@ -158,7 +158,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/19-2031.00> ;
     skos:altLabel "chemist"@en ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/19-2031.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-03482516-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who conducts qualitative and quantitative chemical analyses in laboratories for quality or process control."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/laboratory-chemist" ;
@@ -178,7 +178,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/purchasing-agent> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/13-1023.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1023.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-eeb6f89b-b71b-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who purchases machinery, equipment, tools, parts, supplies or services necessary for the operation of an establishment, or raw or semifinished materials for manufacturing, and who may negotiate contracts."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/purchasing-agent" ;
@@ -188,7 +188,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/refinery-operator> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/51-8093.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/51-8093.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-634f76ad-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who operates or controls petroleum refining or processing units, and who may control manifold and pumping systems, gauge or test oil in storage tanks, or regulate the flow of oil into pipelines."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/refinery-operator" ;
@@ -209,7 +209,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/53-7121.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/53-7121.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-70e3bada-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who loads and unloads chemicals and bulk solids into or from tank cars, trucks or ships using material moving equipment, and who may gauge or sample shipping tanks and test them for leaks."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/tank-car-truck-and-ship-loader" ;
@@ -268,54 +268,6 @@ dsbp:raciLevel a owl:ObjectProperty ;
     dcterms:title "49 CFR 195.2, Definitions (transportation of hazardous liquids by pipeline)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/11-9199.02> ;
-    skos:definition "A role held by the individual designated to serve as chief compliance officer, who reports to the board of directors or the senior officer, administers the policies and procedures that the regulations require, and prepares and signs the annual report."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/chief-compliance-officer" ;
-    skos:prefLabel "chief compliance officer"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/credit-analyst> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.onetonline.org/link/summary/13-2041.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-2041.00> ;
-    skos:definition "A role held by a person who analyzes credit data and financial statements of individuals or firms to determine the degree of risk involved in extending credit or lending money."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/credit-analyst" ;
-    skos:prefLabel "credit analyst"@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/logistics-analyst> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.onetonline.org/link/summary/13-1081.02> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1081.02> ;
-    skos:definition "A role held by a person who analyzes product delivery or supply chain processes to identify or recommend changes, and who may manage route activity including invoicing, electronic bills and shipment tracing."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/logistics-analyst" ;
-    skos:prefLabel "logistics analyst"@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/pipeline-controller> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> ;
-    skos:definition "A role held by a qualified individual who remotely monitors and controls the safety-related operations of a pipeline facility via a SCADA system from a control room, and who has operational authority and accountability for the remote operational functions of the pipeline facility."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/pipeline-controller" ;
-    skos:prefLabel "pipeline controller"@en ;
-    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\"."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "guidance to the UK Corporate Governance Code 2024"@en ;
-    dcterms:issued "2024-01-29"^^xsd:date ;
-    dcterms:publisher "Financial Reporting Council (UK)"@en ;
-    dcterms:title "Corporate Governance Code Guidance"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://www.onetonline.org/link/summary/13-1023.00> a dcterms:BibliographicResource ;
     dcterms:hasVersion "O*NET-SOC 13-1023.00, profile updated 2026"@en ;
     dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
@@ -357,6 +309,54 @@ dsbp:raciLevel a owl:ObjectProperty ;
     dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
     dcterms:title "Tank Car, Truck, and Ship Loaders (O*NET-SOC 53-7121.00)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-edd9ec0e-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by the individual designated to serve as chief compliance officer, who reports to the board of directors or the senior officer, administers the policies and procedures that the regulations require, and prepares and signs the annual report."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/chief-compliance-officer" ;
+    skos:prefLabel "chief compliance officer"@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/credit-analyst> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.onetonline.org/link/summary/13-2041.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-f293fa24-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by a person who analyzes credit data and financial statements of individuals or firms to determine the degree of risk involved in extending credit or lending money."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/credit-analyst" ;
+    skos:prefLabel "credit analyst"@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/logistics-analyst> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.onetonline.org/link/summary/13-1081.02> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-f0b4bdb7-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by a person who analyzes product delivery or supply chain processes to identify or recommend changes, and who may manage route activity including invoicing, electronic bills and shipment tracing."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/logistics-analyst" ;
+    skos:prefLabel "logistics analyst"@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/pipeline-controller> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> ;
+    skos:definition "A role held by a qualified individual who remotely monitors and controls the safety-related operations of a pipeline facility via a SCADA system from a control room, and who has operational authority and accountability for the remote operational functions of the pipeline facility."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/pipeline-controller" ;
+    skos:prefLabel "pipeline controller"@en ;
+    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\"."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "guidance to the UK Corporate Governance Code 2024"@en ;
+    dcterms:issued "2024-01-29"^^xsd:date ;
+    dcterms:publisher "Financial Reporting Council (UK)"@en ;
+    dcterms:title "Corporate Governance Code Guidance"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 dsbp:ResponsibilityAssignment a owl:Class ;
     rdfs:label "responsibility assignment"@en ;
