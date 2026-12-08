@@ -54,6 +54,7 @@ class Driver:
         return self
 
     def execute_read(self, function, aliases):
+        assert function.timeout == 120
         self.reads += 1
         return function(self.transaction, aliases)
 

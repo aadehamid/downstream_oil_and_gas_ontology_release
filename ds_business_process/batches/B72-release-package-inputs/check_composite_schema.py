@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from neo4j import GraphDatabase, READ_ACCESS
+from neo4j import GraphDatabase, READ_ACCESS, unit_of_work
 from neo4j.exceptions import DriverError, Neo4jError
 
 from build_index import operator_directory, read_operator_file
@@ -56,7 +56,7 @@ def capture(login, reference, governance, driver_factory=GraphDatabase.driver):
     with driver_factory(login["NEO4J_URI"], auth=(login["NEO4J_USERNAME"], login["NEO4J_PASSWORD"]),
                         connection_timeout=5, max_transaction_retry_time=0) as driver:
         with driver.session(database=composite, default_access_mode=READ_ACCESS) as session:
-            observed = session.execute_read(inventory, aliases)
+            observed = session.execute_read(unit_of_work(timeout=120)(inventory), aliases)
     return {"format": 1, "composite": composite, "constituents": observed}
 
 

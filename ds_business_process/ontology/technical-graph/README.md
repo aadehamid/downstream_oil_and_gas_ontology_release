@@ -150,10 +150,13 @@ For capture, replace `check` with `capture` and omit the approved schema
 and digest options. A matching check exits 0. A change in a recorded
 constituent or its visible schema exits 1. An invalid approval file,
 missing access or failed read exits 2. Each capture uses one read
-transaction and fixed, parameterized queries. The result records what
-this login can see. Check permissions with the operator and review the
-meaning of mapped roles separately. A capture reports observed patterns
-in the data. The two constituents may have independent update timing.
+transaction with a 120-second timeout and fixed, parameterized queries.
+The capture records visible node labels, property keys by node label and
+directed relationship types between labeled nodes. Review relationship
+properties, property types, unlabeled nodes, indexes and constraints
+separately if the deployment relies on them. Check permissions with the
+operator and review the meaning of mapped roles. The two constituents
+may have independent update timing.
 Live query execution and Enterprise target verification remain open.
 [Neo4j composite USE](https://neo4j.com/docs/cypher-manual/current/clauses/use/)
 · [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
