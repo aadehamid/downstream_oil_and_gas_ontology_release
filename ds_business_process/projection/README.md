@@ -342,8 +342,8 @@ metadata and saved target observations, or retain their required interface
 in the deployment. Verify this with the deployment owner. Use the separate
 deployment procedures for Logical Model and Technical Graph overlays.
 
-Under DSBP-DEC-0104, the delegated evidence review approved this placement
-on December 7, 2026. It required a trace of the old records, verified package
+DSBP-DEC-0285 records the delegated approval of this placement on
+December 7, 2026. It required a trace of the old records, verified package
 inputs, target-bound evidence, and a check of consumer readiness. DCAT 3
 section 1 leaves catalog deployment open. Section 6.5 describes a catalog
 record as a registration in a catalog. PROV-O section 1 supports exchange
