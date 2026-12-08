@@ -765,7 +765,7 @@ The approved EIA-812 instructions confirm that product pipeline operators report
 
 **Working placement and evidence.** DSBP-DEC-0315 keeps DSBP-P-000774 at Level 2 under Finance. The Finance definition and the reporting process cite the four checked EIA forms. The Finance scope note names the applicable operator inputs. The implementation assigns the filing role. B40 preserves the historical choice and evidence. [B183 application](../batches/B183-finance-energy-statistics/README.md)
 
-**Draft competency question.** For an operator with a product pipeline and a bulk terminal that holds third-party product, which form receives each stock population at month end? Include calculated pipeline fill, measured tank stock, custody without ownership and a cross-district shipment. Verify that the pipeline operator's bulk terminal stock appears only in the terminal population. Include an EIA-819 example with annual fuels and feedstocks alongside monthly figures. Confirm that the reports do not change the processes that measure stock, settle trades, authorize payments or prepare financial statements.
+**Competency question Q105.** For an operator with a product pipeline and a bulk terminal that holds third-party product, which form receives each stock population at month end? Include calculated pipeline fill, measured tank stock, custody without ownership and a cross-district shipment. Verify that the pipeline operator's bulk terminal stock appears only in the terminal population. Include an EIA-819 example with annual fuels and feedstocks alongside monthly figures. Confirm that the reports do not change the processes that measure stock, settle trades, authorize payments or prepare financial statements.
 
 
 ## Predecessor proposal trace

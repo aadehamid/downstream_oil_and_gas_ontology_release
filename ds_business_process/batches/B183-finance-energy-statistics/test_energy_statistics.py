@@ -1,10 +1,11 @@
 """Check the revised Finance responsibility against its predecessor and package inputs."""
 
 import csv
+import json
 from pathlib import Path
 import runpy
 
-from rdflib import Graph, Literal
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 from ds_business_process.validation.dsbp_checks import BASELINE_CORE, load, read_map, require_public_bibliography
@@ -56,3 +57,20 @@ def test_current_core_replays_after_archived_stubs_are_removed():
     assert [line for line in recorded_removals if line and not line.startswith("#")] == list(removals)
     trace = {row["new_iri"]: row["note"] for row in rows}
     assert BUILDER["DECISION"] in trace[str(FINANCE)]
+
+
+def test_energy_reporting_routes_and_coverage_controls(monkeypatch):
+    stage = runpy.run_path(str(PROJECT / "batches/B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    replay_script = PROJECT / "batches/B72-release-package-inputs/replay_questions.py"
+    monkeypatch.syspath_prepend(str(replay_script.parent))
+    replay = runpy.run_path(str(replay_script))
+    regression = PROJECT / "regression"
+    case = json.loads((regression / "cases.json").read_text())["energy-reporting-scope"]
+    core = stage(Graph().parse(RELEASE_FILES["--out"]))
+    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
+    assert replay["case_findings"](case, {"core": core}, regression, shapes={"core": shapes}) == []
+
+    terminal_form = URIRef("https://www.eia.gov/survey/form/eia_815/instructions.pdf")
+    core.remove((REPORTING, DCTERMS.source, terminal_form))
+    broken = replay["case_findings"](case, {"core": core}, regression, shapes={"core": shapes})
+    assert len(broken) == 1 and "1 missing, 0 not expected" in broken[0]

@@ -550,5 +550,20 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q104-internal-marketing-handoff"]
+  },
+  "energy-reporting-scope": {
+    "modules": [
+      "core"
+    ],
+    "default_graph_shapes": [
+      "core"
+    ],
+    "fixtures": [
+      "regression/fixtures/energy-reporting-cases.ttl"
+    ],
+    "local_fixture_namespace": "https://example.org/dsbp/energy-reporting/",
+    "queries": [
+      "q105-energy-reporting-scope"
+    ]
   }
 }
