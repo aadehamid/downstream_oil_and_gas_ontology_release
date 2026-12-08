@@ -69,12 +69,20 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 
 | Optional list | Fields |
 | --- | --- |
-| `versions` | `id` and discovered `asset`. |
+| `source_databases` | `id` and the active reference `system` IRI. The optional `assets` list identifies discovered members of this database inventory. |
+| `versions` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `runs` | `id`, `builder` with `workspace`, `kind` and `id`, and a `status` IRI from the reference run-status scheme. Use `ended_at` for the recorded end time with its UTC offset. Completed runs require that time. Add `outputs` with the exact version IDs the run generated. |
 | `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
-| `checks` | `id` and checked `asset`. |
+| `checks` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `observations` | `id`, `check`, `version` of that asset, evaluating `run`, and reference `result` IRI. Optional `severity` uses the reference severity scheme and `observed_at` uses a timestamp with an explicit UTC offset. |
 | `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
+
+Record a source database only when the reviewed evidence identifies the
+system whose records it holds. Inventory membership identifies which
+assets the database contains. A source snapshot gets its own runtime
+version ID. The deployment records any derivation from that snapshot
+separately. Q47c and Q46c use these system and version links to report
+recorded impact and quality. [Source-system replay](../../batches/B62-technical-graph/README.md#trace-deployment-impact-from-a-source-system)
 
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
 

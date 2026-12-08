@@ -42,11 +42,14 @@
     ],
     "46": [
       "q46a-latest-recorded-refresh",
-      "q46b-checks-on-reported-versions"
+      "q46b-checks-on-reported-versions",
+      "q46c-reported-source-chain-quality",
+      "q46d-recorded-governance-dependencies"
     ],
     "47": [
       "q47a-observed-technical-impact",
-      "q47b-direct-source-system-impact"
+      "q47b-direct-source-system-impact",
+      "q47c-source-system-deployment-impact"
     ]
   }
 }

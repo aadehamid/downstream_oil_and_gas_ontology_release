@@ -71,11 +71,14 @@ about the asset and version.
 
 The [expected answer](../../regression/answers/q47c-source-system-deployment-impact.csv)
 includes two directly affected versions and one version reached through a
-second step. The fixture leaves out a report for an unrelated version
+second step. The answer leaves out a report for an unrelated version
 of the same asset. It also excludes a purported path with conflicting
 run evidence. The result describes recorded dependencies for the selected
 deployment inputs. Use a separate operational observation to establish
-whether a source is currently late or a report has failed.
+whether a source is currently late or a report has failed. The older live
+Q4 also listed inventory tables, layer names and results from a separate
+governance graph. Those outputs remain part of the deployment-runner
+migration.
 [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
 · [DCMI isPartOf](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/isPartOf)
 · [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
