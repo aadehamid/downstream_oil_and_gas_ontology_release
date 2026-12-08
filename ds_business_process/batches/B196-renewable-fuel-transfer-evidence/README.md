@@ -16,3 +16,5 @@ The annual U.S. CFR XML confirms the exact RFS paragraphs and preserves their st
 Q108 checks the new process and the current homes for registry recording, reporting coordination, separated credit management and pathway evidence. The batch checks the exact new text, the parent enumeration, evidence records and the unchanged predecessor process placements. Q73 remains the Logical Model exercise for the transaction evidence structure. [Competency questions](../../foundations/competency-questions.md)
 
 The approved Core parent is Supply & Trading. Renewable Fuels is a possible alternative for later review. Keep the current placement until an approved decision changes it. Evaluate a Commercial Hydrocarbon Lifecycle realization when the Value Stream review determines how its scope applies to renewable fuels and intermediates. [Decision register](../../registers/decision-register.md)
+
+B196 takes over the byte-for-byte check of the current Core build outputs from B191. B191 checks its historical outputs against its own commit.

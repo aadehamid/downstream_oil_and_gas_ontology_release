@@ -44,7 +44,7 @@ B46's README, which said the answer would be applied in B29's own build, has a d
 
 `test_b52_actualization_note.py`, written before the note was added and shown failing on the base:
 
-- N-1: the note is one `skos:scopeNote` on the operations lane, also in the module on disk. Fails on a copy with the note on the process.
+- N-1 requires the exact `skos:scopeNote` on the operations lane. The replay fails if the note moves to a process. On 2026-12-08 the check of the current module was updated to allow the later scope notes on the `dsbp:officeLane` property (B193) and the `dsbp:OfficeLanes` scheme (B195). It still rejects extra notes on any other subject.
 - N-2: the module is B29's build plus that triple, and DSBP-P-000295 is still in the operations lane. Fails on a copy with the placement moved or a second triple added.
 - N-3: the note names the paper's two sections, quotes nothing, and attributes the split of the work to the owner's choice, not to the paper. Fails on a note that says the paper lists actualization among operations functions, or one that quotes. The sections are the ones B29's `quotes.csv` and `definition-terms.csv` record.
 - N-4: the manifest is B29's with the new hash, the triple count and this decision.

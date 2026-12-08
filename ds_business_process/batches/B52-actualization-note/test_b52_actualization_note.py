@@ -5,7 +5,9 @@ The owner kept DSBP-P-000295, Record Actual Quantities on Trades, in the operati
 change is a scope note on the operations lane, added by this batch's build step on top of batch B29's build, which is
 frozen. The tests:
 
-* N-1 the note is one skos:scopeNote on the operations lane, with the text below, and no other subject gains one.
+* N-1 the operations lane carries the exact skos:scopeNote in the B52 replay.
+  From 2026-12-08 the current-module check also allows the later B193 property
+  and B195 scheme scope notes.
 * N-2 the module is B29's build plus that one triple: no placement, label, definition or other note changes, and
   DSBP-P-000295 is still in the operations lane. Fails on a copy with the placement moved or a second triple added.
 * N-3 the note keeps to what the cited passages say: it names the paper's two sections, quotes nothing and attributes
