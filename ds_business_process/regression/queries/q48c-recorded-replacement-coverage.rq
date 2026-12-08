@@ -1,0 +1,30 @@
+# Q48c. How many inventoried source assets have a recorded replacement in each deployment layer?
+# Use the deployment's profile namespace and a graph scoped to its selected inventories.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX profile: <https://example.org/deployment-profile/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?system ?layer
+       (COUNT(DISTINCT ?source) AS ?inventoriedAssets)
+       (COUNT(DISTINCT ?covered) AS ?assetsWithRecordedReplacement)
+WHERE {
+  ?database a/rdfs:subClassOf* dsbp:SourceDatabase ; dsbp:standsFor ?system .
+  ?system a/rdfs:subClassOf* dsbp:System .
+  ?layer a skos:Concept ; skos:inScheme profile:layers .
+  FILTER(isIRI(?database) && isIRI(?system) && isIRI(?layer))
+  OPTIONAL {
+    ?source a/rdfs:subClassOf* dsbp:DataObject ; dcterms:isPartOf ?database .
+    FILTER(isIRI(?source))
+  }
+  # Bind a covered source only when an explicit replacement exists in this layer.
+  BIND(IF(BOUND(?source) && EXISTS {
+    ?target a/rdfs:subClassOf* dsbp:DataObject ;
+      dcterms:replaces ?source ;
+      profile:actualLayer ?layer .
+    FILTER(isIRI(?target) && !sameTerm(?source, ?target))
+  }, ?source, ?unmatched) AS ?covered)
+}
+GROUP BY ?system ?layer
+ORDER BY ?system ?layer

@@ -28,6 +28,33 @@ The measure lineage fixture includes a metric view, a source database and a chec
 
 The deployment profile uses the DCAT qualified relationship pattern with the local relationship role `implements-design`. When the design is a Data Product, the query selects that exact product. A design can also be a resource directly included in a product, a declared output dataset, or a declared output port. The output must be the exact resource recorded in the deployment's design link. The query requires both a declared production link and a process assignment at RACI Accountable. Product stewardship and observed lineage alone supply neither of those facts. If several processes or roles qualify, the query returns every distinct answer. [DCAT 3 qualified relation](https://www.w3.org/TR/vocab-dcat-3/#Property:qualified_relation) · [DCMI isPartOf](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/isPartOf/) · [OMG DPROD, declared output datasets and ports](https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl)
 
+## Recorded replacements by source system and layer
+
+[Q48c](../../regression/queries/q48c-recorded-replacement-coverage.rq) counts
+distinct source asset IRIs per system and layer. The deployment supplies
+the source inventory and one layer scheme. A source asset belongs to an
+explicitly identified source database that stands for the system. That
+inventory determines the total, including assets without replacements.
+The result includes every layer even when its count is zero. A system
+with an empty recorded inventory has a total of zero.
+
+Coverage requires a target data object in the selected layer with an
+explicit replacement link. The same source asset reached through two
+databases or replaced by two targets counts once per system and layer.
+Use matching names to propose links for review. Use separate evidence
+for data transfer, validation and cutover, and recorded version
+derivation for lineage.
+
+Perplexity confirmed the independent denominator and distinct-asset
+counting. It distinguished recorded supersession from a successful
+migration. The fixture exercises duplicate inventory and replacement
+paths, a same-name candidate, a replacement in another scheme, and
+zero counts. [Expected answers](../../regression/answers/q48c-recorded-replacement-coverage.csv)
+· [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/replaces)
+· [W3C SKOS concept schemes](https://www.w3.org/TR/skos-reference/#schemes)
+· [W3C SPARQL aggregates](https://www.w3.org/TR/sparql11-query/#aggregates)
+· [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
+
 ## Deployed architecture layers
 
 [Question 48](../../regression/queries/q48-built-as-designed.rq) displays the recorded layer pairs for each object with an explicit design link. It reads SKOS concept IRIs from the deployment's layer scheme. The result leaves a cell empty when that side has no recorded member of the scheme. An object with no design link is outside this query's scope.
