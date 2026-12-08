@@ -118,13 +118,15 @@ def test_core_and_migration_outputs_reproduce(tmp_path):
     cli = [arg for flag, path in outputs.items() for arg in (flag, str(path))]
     builder = HERE / "build_candidate.py"
     subprocess.run([sys.executable, str(builder), *cli], check=True)
-    # The B157 Core and approvals are predecessor snapshots for B160.
+    # Replay B157's Core and approvals for B160 and the migration files at 5b458062.
     b157 = {
         "--out": "2ccd0a05960fc8e025dda44f2db3e1d79b56015157157fe00e312d2bb9fc1c84",
         "--approved-out": "92590b44f660f2561ada5ab295e8cb6f4f1a55218811c9e36e4576cd4f425ad7",
+        "--map-out": "5f3b5737c61e060cb8b358d7d9a9c2bf0bad39e753b34cc22eeed92ed244ecb3",
+        "--term-map-out": "2348870649aea4c4208097ba757bc750d3729e5b7007d3daee6592a4a9aa2a91",
+        "--source-map-out": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+        "--fact-map-out": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+        "--removals-out": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
     }
     for flag, path in outputs.items():
-        if flag in b157:
-            assert sha256(path.read_bytes()).hexdigest() == b157[flag], path.name
-        else:
-            assert path.read_bytes() == LIVE_OUTPUT_PATHS[flag].read_bytes(), path.name
+        assert sha256(path.read_bytes()).hexdigest() == b157[flag], path.name

@@ -70,7 +70,7 @@ def build():
     for source in existing:
         graph.add((TERM, DCTERMS.source, source))
 
-    for predicate in (SKOS.definition, SKOS.scopeNote):
+    for predicate in (SKOS.definition, SKOS.scopeNote, SKOS.note):
         before = graph.value(LICENSING, predicate, any=False)
         if not isinstance(before, Literal) or "Legal & Corporate Communications" not in before:
             raise ValueError("Expected the former legal area name in the approved licensing boundary.")

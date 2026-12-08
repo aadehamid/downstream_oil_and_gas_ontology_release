@@ -45,7 +45,7 @@ def test_definition_and_scope_cover_the_six_existing_children():
 
     licensing = BUILDER["LICENSING"]
     removed = {(term, SKOS.definition, BUILDER["PRIOR_DEFINITION"])}
-    for predicate in (SKOS.definition, SKOS.scopeNote):
+    for predicate in (SKOS.definition, SKOS.scopeNote, SKOS.note):
         before = previous.value(licensing, predicate, any=False)
         after = graph.value(licensing, predicate, any=False)
         removed.add((licensing, predicate, before))
