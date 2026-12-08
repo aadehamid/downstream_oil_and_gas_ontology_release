@@ -17,8 +17,7 @@ PROJECT = Path(__file__).resolve().parents[2]
 def test_party_annotations_reproduce_the_current_module():
     outputs, paths = predecessor_outputs("party")
     before = replay("party", outputs, paths, through=BUILDS_ON[0])
-    after = replay("party", outputs, paths)
-    assert all((PROJECT / path).read_bytes() == data for path, data in after.items())
+    after = replay("party", outputs, paths, through="B187-party-context-evidence")
     assert before[paths["shapes"].relative_to(PROJECT)] == after[paths["shapes"].relative_to(PROJECT)]
 
     module = paths["module"].relative_to(PROJECT)

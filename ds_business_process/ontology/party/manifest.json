@@ -26,7 +26,8 @@
     "DSBP-DEC-0289",
     "DSBP-DEC-0312",
     "DSBP-DEC-0317",
-    "DSBP-DEC-0319"
+    "DSBP-DEC-0319",
+    "DSBP-DEC-0320"
   ],
   "questions": {
     "19": [
@@ -60,7 +61,7 @@
   "triples": 1329,
   "approved_by": null,
   "files": {
-    "party-shapes.ttl": "e162eac788e89fe59346f64097acf9c1ece7b8d9bd1c3b17037c883dce29f796",
+    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
     "party.ttl": "756a7f90f88b8c42825527068a130efa3e548b0aad191351beefeb79740b75d5"
   }
 }
