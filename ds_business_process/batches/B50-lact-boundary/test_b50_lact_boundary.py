@@ -4,19 +4,20 @@ first, DSBP-DEC-0011).
 * The decision register holds DSBP-DEC-0130, quoting the owner's "All as recommended" of 2026-12-02, and naming the
   LACT unit and this batch's evidence.
 * The scope review's H-10 row and its Upstream row place the boundary at the LACT unit, cite DSBP-DEC-0130, and no
-  longer say that the boundary waits for an evidence row. The H-10 row still says that NGL fractionation and power
-  trading wait for theirs, since this batch gives no evidence for them.
-* BUILD-STATUS says the boundary is set (DSBP-DEC-0130) and what still waits.
+  longer say that the boundary waits for an evidence row. The B50 snapshot still has NGL fractionation and power
+  trading awaiting evidence.
+* BUILD-STATUS says the boundary is set (DSBP-DEC-0130).
 * Every evidence row names a source of this batch's `sources.csv` or, for the API catalogue and the three 10-Ks earlier batches list,
   of the source register; the boundary rests on a tier 1 regulator row, and the
   placement of crude gathering under Midstream & Logistics on the filings of 3 or more companies, each quoted.
   API's standards are cited by link and title only: their rows carry no passage.
-* The batch changes no text of the core: it has no build script, and the core does not cite DSBP-DEC-0130.
+* B50 has no build script, and its Core snapshot does not cite DSBP-DEC-0130.
 """
 from __future__ import annotations
 
 import csv
 import re
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,6 +28,8 @@ SCOPE = DSBP / "foundations" / "scope-review.md"
 STATUS = DSBP / "BUILD-STATUS.md"
 CORE = DSBP / "ontology" / "core" / "core.ttl"
 DEC = "DSBP-DEC-0130"
+B50_COMMIT = "48c136914376543e15e3d99dad9aca90beb420e1"
+H10_ROW = "| Downstream-adjacent work from the vision (H-10)"
 
 
 def rows(name: str) -> list[dict[str, str]]:
@@ -34,10 +37,23 @@ def rows(name: str) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def table_row(path: Path, starts: str) -> str:
-    found = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith(starts)]
-    assert len(found) == 1, f"{path.name}: expected one row starting {starts!r}, found {len(found)}"
+def single_row(text: str, starts: str) -> str:
+    found = [line for line in text.splitlines() if line.startswith(starts)]
+    assert len(found) == 1, f"expected one row starting {starts!r}, found {len(found)}"
     return found[0]
+
+
+def table_row(path: Path, starts: str) -> str:
+    return single_row(path.read_text(encoding="utf-8"), starts)
+
+
+def b50_text(path: Path) -> str:
+    repo = DSBP.parent
+    return subprocess.check_output(
+        ["git", "show", f"{B50_COMMIT}:{path.relative_to(repo).as_posix()}"],
+        cwd=repo,
+        encoding="utf-8",
+    )
 
 
 def test_the_register_records_the_owners_answer():
@@ -55,10 +71,14 @@ def test_the_register_lists_the_decision_once_and_after_the_ones_before_it():
     assert ids == sorted(ids)
 
 
-def test_the_scope_reviews_h10_row_sets_the_boundary_and_keeps_what_still_waits():
-    row = table_row(SCOPE, "| Downstream-adjacent work from the vision (H-10)")
+def test_the_scope_reviews_h10_row_sets_the_boundary():
+    row = table_row(SCOPE, H10_ROW)
     assert "LACT" in row and DEC in row
     assert "where crude gathering meets the Upstream fence, need" not in row
+
+
+def test_the_b50_scope_review_leaves_later_additions_pending():
+    row = single_row(b50_text(SCOPE), H10_ROW)
     assert "NGL fractionation" in row and "power trading" in row and "still need" in row
 
 
@@ -126,4 +146,4 @@ def test_api_standards_are_cited_by_link_and_title_only():
 
 def test_the_batch_changes_no_text_of_the_core():
     assert not (HERE / "build_candidate.py").exists()
-    assert DEC not in CORE.read_text(encoding="utf-8")
+    assert DEC not in b50_text(CORE)
