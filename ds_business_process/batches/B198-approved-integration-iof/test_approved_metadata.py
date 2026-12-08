@@ -44,6 +44,10 @@ def test_core_iof_checks_approved_rows_and_typed_endpoints(validation, monkeypat
     table = (core_dir / "mappings.sssom.tsv").read_bytes()
     assert not iof.verify(table, core)
 
+    missing_row = b"".join(table.splitlines(keepends=True)[:-1])
+    finding, = iof.verify(missing_row, core)
+    assert "four approved pairs" in finding
+
     assert any("four approved pairs" in text for text in iof.verify(
         table.replace(b"iof:ReceivingProcess", b"iof:UnknownProcess"), core))
     assert any("four approved pairs" in text for text in iof.verify(
