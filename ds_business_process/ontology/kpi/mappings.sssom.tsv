@@ -1,0 +1,10 @@
+#curie_map:
+#  dsbp: https://w3id.org/ds-bp/ontology/
+#  kpionto: http://w3id.org/kpionto/
+#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/kpi-kpionto-proposal
+#mapping_set_description: Two review-stage KPI class comparisons for metadata only.
+#object_source_version: KPIOnto 2.0.0 at 1c36644a40123447fb6469b9832865b4b4c2f7ba
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	comment
+dsbp:MeasureDefinition	skos:relatedMatch	kpionto:Indicator	semapv:MappingReview	KPIOnto expresses a single formula and a single business objective as design intent. The local definition can omit a public formula. Both record unit text. The local definition also uses code lists for measure nature and roles.
+dsbp:MeasureComponent	skos:relatedMatch	kpionto:FormulaArgument	semapv:MappingReview	The local record requires a component role and either a measure reference or a text label. KPIOnto describes argument name, position and value. The value may be a constant or nested formula. The publisher uses no required component role or measure-or-label choice.

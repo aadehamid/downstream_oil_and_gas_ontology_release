@@ -10,9 +10,10 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 if __package__:
-    from . import core_iof
+    from . import core_iof, kpi_kpionto
 else:
     import core_iof
+    import kpi_kpionto
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARCHIVE_MAP = PROJECT / "batches/B88-source-tier-replay/source-identity-dispositions.csv"
@@ -68,7 +69,7 @@ def clean_selection(audit, repo):
     return head
 
 
-def run(checks, release, index, *, preview):
+def run(checks, release, index, *, preview, kpionto_source=None):
     audit, replay = import_package_tools()
     repo = PROJECT.parent
     commit = clean_selection(audit, repo)
@@ -94,6 +95,17 @@ def run(checks, release, index, *, preview):
         candidate = Graph().parse(data=verifier.read_package_file(copy, row["path"]), format="turtle")
         mapping_path = str(PurePosixPath(row["path"]).with_name(verifier.MAPPING_FILE))
         mapping = verifier.read_package_file(copy, mapping_path)
+        kpi_findings = []
+        kpi_row, = [item for item in selection["inputs"] if item["module"] == "kpi"]
+        kpi_mapping_path = PurePosixPath(kpi_row["path"]).with_name(verifier.MAPPING_FILE)
+        if (copy / kpi_mapping_path).is_file():
+            if kpionto_source is None:
+                kpi_findings.append("V2: supply --kpionto-source to verify the packaged KPI mapping.")
+            else:
+                kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
+                kpi_table = verifier.read_package_file(copy, kpi_mapping_path)
+                publisher = verifier.read_operator_file(kpionto_source)
+                kpi_findings.extend(kpi_kpionto.verify(kpi_table, kpi_graph, publisher))
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)
@@ -124,7 +136,7 @@ def run(checks, release, index, *, preview):
                 + checks.sources_moved(baseline, sources, candidate)
                 + checks.facts_dispositioned(baseline, facts, candidate, rows)
                 + checks.integration_terms_moved(integration_baseline, integration_terms, integration)
-                + core_iof.verify(mapping, candidate),
+                + core_iof.verify(mapping, candidate) + kpi_findings,
             "V3": lambda: checks.only_approved_changed(
                 baseline, authoring, rows, approved, frozenset({SKOS.notation})),
             "V4": lambda: checks.structure(candidate, shapes),

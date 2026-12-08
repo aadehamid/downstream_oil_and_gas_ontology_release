@@ -1479,6 +1479,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--map", type=Path)
     ap.add_argument("--release-tree", type=Path, help="run all nine Core checks on a verified package selection")
     ap.add_argument("--package-index", type=Path, help="the index for --release-tree")
+    ap.add_argument("--kpionto-source", type=Path, help="pinned publisher RDF for the packaged KPI mapping")
     ap.add_argument("--preview", action="store_true", help="allow an explicitly marked package preview")
     ap.add_argument("--approved", type=Path)
     ap.add_argument("--term-map", type=Path,
@@ -1512,7 +1513,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.release_tree or a.package_index:
         if not a.release_tree or not a.package_index:
             ap.error("Supply the release tree and package index together.")
-        options = {"release_tree", "package_index", "preview", "core"}
+        options = {"release_tree", "package_index", "preview", "core", "kpionto_source"}
         if a.core != WORKING_CORE or any(value for key, value in vars(a).items() if key not in options):
             ap.error("Packaged Core checks use committed inputs and run all nine gates.")
         if __package__:
@@ -1520,10 +1521,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             import packaged_core
         try:
-            return packaged_core.run(sys.modules[__name__], a.release_tree, a.package_index, preview=a.preview)
+            return packaged_core.run(sys.modules[__name__], a.release_tree, a.package_index,
+                                     preview=a.preview, kpionto_source=a.kpionto_source)
         except (OSError, ValueError, KeyError) as error:
             ap.exit(2, f"{error}\n")
-    if a.preview or not a.candidate or not a.map:
+    if a.preview or a.kpionto_source or not a.candidate or not a.map:
         ap.error("Provide --candidate and --map for working-graph checks, or use --release-tree.")
     if a.module and not a.term_map:
         ap.error("--module needs --term-map, the module's map")
