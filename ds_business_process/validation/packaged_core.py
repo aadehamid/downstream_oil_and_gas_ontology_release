@@ -102,7 +102,7 @@ def run(checks, release, index, *, preview):
         integration_row, = [item for item in selection["inputs"] if item["module"] == "integration"]
         integration = Graph().parse(data=verifier.read_package_file(copy, integration_row["path"]), format="turtle")
         integration_baseline = checks.load(checks.RELEASES / "integration/2.5.0/integration.ttl")
-        integration_terms = checks.read_map(migration / "integration-term-map.csv")
+        integration_terms = checks.read_map(migration / "integration-term-dispositions.csv")
         approved = checks.read_approved(migration / "core-approved.txt") | archived_stubs(
             checks.read_map(ARCHIVE_MAP), facts, baseline, authoring)
         removals = checks.read_removals(migration / "core-removals.txt")

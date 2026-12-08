@@ -22,7 +22,7 @@ def test_integration_ledger_checks_every_typed_predecessor_term(validation):
     _, checks = validation
     baseline = checks.load(checks.RELEASES / "integration/2.5.0/integration.ttl")
     integration = checks.load(PROJECT / "ontology/integration/integration.ttl")
-    rows = checks.read_map(PROJECT / "migration/integration-term-map.csv")
+    rows = checks.read_map(PROJECT / "migration/integration-term-dispositions.csv")
     assert Counter(row["status"] for row in rows) == {"modified": 9, "excluded": 24}
     assert not checks.integration_terms_moved(baseline, rows, integration)
     finding, = checks.integration_terms_moved(baseline, rows[1:], integration)

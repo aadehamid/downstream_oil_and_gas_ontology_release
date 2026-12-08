@@ -1,6 +1,6 @@
 # Integration term trace and Core IOF mappings
 
-The [Integration term map](../../migration/integration-term-map.csv) records nine successors and 24 exclusions. The release check compares it with the published Integration vocabulary and the selected successor graph. The bibliography remains in the [source replay](../B88-source-tier-replay/).
+The [Integration term map](../../migration/integration-term-dispositions.csv) records nine successors and 24 exclusions. The release check compares it with the published Integration vocabulary and the selected successor graph. The bibliography remains in the [source replay](../B88-source-tier-replay/).
 
 The [Core mapping table](../../ontology/core/mappings.sssom.tsv) records four reviewed associations as package metadata under DSBP-DEC-0330 in the [decision register](../../registers/decision-register.md). Validation checks each local process against packaged Core and each external class against its publisher's graph.
 
