@@ -37,7 +37,7 @@ def inputs():
     return expected, observed
 
 
-def documents(expected, observed, mutate_report=None):
+def documents(expected, observed, mutate_report=None, *, decide=None):
     wanted, found = encode(expected), encode(observed)
     report = comparison(expected, observed)
     report.update(expectedSha256=digest(wanted), observedSha256=digest(found))
@@ -47,8 +47,9 @@ def documents(expected, observed, mutate_report=None):
     rows = list(csv.DictReader(io.StringIO(export_decisions(report_bytes))))
     for row in rows:
         finding = json.loads(row["finding"])
-        row["decision"] = "environment setting" if finding["kind"] == "table_type" else "accept"
-        row["decided_by"] = "Reviewer"
+        row["decision"] = (decide(finding) if decide is not None else
+                           "environment setting" if finding["kind"] == "table_type" else "accept")
+        row["decided_by"] = "Reviewer" if row["decision"] else ""
     out = io.StringIO(newline="")
     writer = csv.DictWriter(out, fieldnames=COLUMNS)
     writer.writeheader()
@@ -141,6 +142,94 @@ def test_approved_plan_stages_the_expected_metadata_and_preserves_follow_up():
     proposal["actions"][0]["change"]["value"] = "Bad Edit"
     with pytest.raises(ValueError, match="approved plan differs"):
         corrections.stage(*docs, encode(proposal))
+
+
+def rename_inputs():
+    expected, observed = inputs()
+    source, old, new, target = ("sample.data.raw", "sample.data.orders", "sample.data.daily_orders", "sample.data.summary")
+    expected["tables"].append({"name": source})
+    expected["table_edges"] = [{"source": source, "target": old}, {"source": old, "target": target}]
+    observed["tables"][source] = {
+        "table_catalog": "sample", "table_schema": "data", "table_name": "raw", "table_type": "MANAGED",
+    }
+    observed["tables"][new] = observed["tables"].pop(old) | {"table_name": "daily_orders", "table_type": "MANAGED"}
+    observed["columns"] = {}
+    observed["table_edges"] = [{"source": source, "target": new}, {"source": new, "target": target}]
+    observed["metric_views"] = {}
+    return expected, observed, (source, old, new, target)
+
+
+def test_stage_applies_one_explicit_rename_and_rewrites_both_link_endpoints():
+    expected, observed, (source, old, new, target) = rename_inputs()
+    docs = documents(expected, observed, decide=lambda finding:
+                     "accept" if finding.get("table") == old else "")
+    proposal = corrections.plan(*docs)
+    rename, = proposal["actions"]
+    assert rename["change"] == {"operation": "rename_table", "table": old, "value": new}
+    assert len(rename["rowIds"]) == 2
+    assert not proposal["unresolvedRequiredRows"]
+    staged = corrections.stage(*docs, encode(proposal))
+    assert staged["expected"]["tables"][0] == expected["tables"][0] | {"name": new}
+    assert staged["expected"]["table_edges"] == [{"source": source, "target": new}, {"source": new, "target": target}]
+    assert staged["appliedReviewRows"] == rename["rowIds"]
+
+
+def test_rename_accounts_for_accepted_lineage_rows_when_the_same_edge_is_observed():
+    expected, observed, (source, _, new, target) = rename_inputs()
+    docs = documents(expected, observed, decide=lambda finding:
+                     "" if finding["kind"] == "table" and finding["status"] == "unmodeled" else "accept")
+    proposal = corrections.plan(*docs)
+    rename, = proposal["actions"]
+    assert len(rename["rowIds"]) == 5
+    review_rows = {row["id"]: row["finding"]["kind"] for row in json.loads(docs[-1])["rows"]}
+    assert [review_rows[row_id] for row_id in proposal["followUpRows"]] == ["metric_view_definition"]
+    staged = corrections.stage(*docs, encode(proposal))
+    assert staged["expected"]["table_edges"] == [{"source": source, "target": new}, {"source": new, "target": target}]
+    assert staged["appliedReviewRows"] == rename["rowIds"]
+
+
+@pytest.mark.parametrize("skip", ["missing", "candidate", "ambiguous"])
+def test_plan_does_not_infer_a_table_rename_from_incomplete_or_ambiguous_decisions(skip):
+    expected, observed, (source, old, new, _) = rename_inputs()
+    if skip == "ambiguous":
+        twin = "sample.data.alternate"
+        observed["tables"][twin] = observed["tables"][new] | {"table_name": "alternate"}
+        observed["table_edges"].append({"source": source, "target": twin})
+
+    def decision(finding):
+        if finding["status"] == "unmodeled":
+            return ""
+        if skip == "missing" and finding["kind"] == "table" and finding["table"] == old:
+            return ""
+        if skip == "candidate" and finding["kind"] == "table_rename_candidate":
+            return ""
+        return "accept"
+
+    docs = documents(expected, observed, decide=decision)
+    proposal = corrections.plan(*docs)
+    assert not any(entry["change"]["operation"] == "rename_table" for entry in proposal["actions"])
+    assert bool(proposal["unresolvedRequiredRows"]) == (skip == "missing")
+    if skip == "ambiguous":
+        finding, = [row for row in json.loads(docs[-1])["rows"]
+                    if row["finding"]["kind"] == "table_rename_candidate"]
+        assert finding["decision"] == "accept" and len(finding["finding"]["candidates"]) == 2
+        assert finding["id"] in proposal["followUpRows"]
+
+
+def test_plan_refuses_an_accepted_rename_and_addition_for_the_same_table():
+    expected, observed, _ = rename_inputs()
+    with pytest.raises(ValueError, match="competing accepted changes"):
+        corrections.plan(*documents(expected, observed))
+
+
+def test_plan_refuses_two_accepted_renames_with_the_same_observed_target():
+    expected, observed, (source, _, _, _) = rename_inputs()
+    second = "sample.data.other_orders"
+    expected["tables"].append({"name": second, "type": "MANAGED"})
+    expected["table_edges"].append({"source": source, "target": second})
+    docs = documents(expected, observed, decide=lambda finding: "" if finding["status"] == "unmodeled" else "accept")
+    with pytest.raises(ValueError, match="competing accepted changes"):
+        corrections.plan(*docs)
 
 
 def test_stage_refuses_unresolved_required_rows():
