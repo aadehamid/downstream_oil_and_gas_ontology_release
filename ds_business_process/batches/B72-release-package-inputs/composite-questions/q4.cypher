@@ -39,7 +39,12 @@ CALL () {
   USE graph.byName($governance_graph)
   OPTIONAL MATCH (g:{{label:system.node}})
   WHERE toLower(g.{{property:system.code}}) = toLower($system)
-  OPTIONAL MATCH (g){{path:system_to_table}}(t:{{label:table.node}})
+  OPTIONAL MATCH heldRoute = (g){{path:system_to_table}}(t:{{label:table.node}})
+  WHERE any(route IN $system_to_table_paths WHERE size(relationships(heldRoute)) = size(route)
+            AND all(i IN range(0, size(route) - 1)
+                    WHERE route[i][0] IN labels(nodes(heldRoute)[i])
+                      AND route[i][1] = type(relationships(heldRoute)[i])
+                      AND route[i][2] IN labels(nodes(heldRoute)[i + 1])))
 //#if table.derived_from
   OPTIONAL MATCH (built:{{label:table.node}})-[:{{relationship:table.derived_from}}*1..6]->(t)
 //#if table.layer

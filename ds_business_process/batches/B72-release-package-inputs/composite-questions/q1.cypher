@@ -63,7 +63,12 @@ CALL (by_name, by_link, ontology_codes) {
   USE graph.byName($governance_graph)
   MATCH (g:{{label:system.node}})
   WHERE $system = '' OR toLower(g.{{property:system.code}}) = toLower($system)
-  OPTIONAL MATCH (g){{path:system_to_table}}(t:{{label:table.node}})
+  OPTIONAL MATCH heldRoute = (g){{path:system_to_table}}(t:{{label:table.node}})
+  WHERE any(route IN $system_to_table_paths WHERE size(relationships(heldRoute)) = size(route)
+            AND all(i IN range(0, size(route) - 1)
+                    WHERE route[i][0] IN labels(nodes(heldRoute)[i])
+                      AND route[i][1] = type(relationships(heldRoute)[i])
+                      AND route[i][2] IN labels(nodes(heldRoute)[i + 1])))
   WITH DISTINCT g.{{property:system.code}} AS system, t.{{property:table.qualified_name}} AS qualified_name
   RETURN system, collect(qualified_name) AS held
 }

@@ -27,8 +27,7 @@ class Role:
     ends: tuple[str, ...] = ()    # the label roles a relationship or path may end at
 
 
-# Short forms for the three shapes of role, so the list below reads one role per entry. The candidates are in
-# order of preference: discovery scores the first one highest.
+# Short forms for the three shapes of role. Discovery proposes a name only when one candidate matches.
 def _label(name, graph, meaning, *candidates, required=True):
     return Role(name, graph, LABEL, meaning, candidates, required)
 

@@ -174,7 +174,9 @@ Run `confirm_composite_roles.py propose` with `--schema` and
 `--schema-sha256`. Save the JSON in the operator directory. Review its
 `bindings` against the source evidence. Fill every required role. For a
 path, supply the ordered list of observed triples. Each triple gives the
-start label, relationship type and end label in that order.
+start label, relationship type and end label in that order. When separate
+routes are approved, give a list of those paths. The question checks each
+candidate path against a whole approved route.
 
 Verify the reviewed map with its recorded digest.
 
@@ -223,6 +225,17 @@ matches need a governance review before anyone treats them as policy
 applicability. Use the [saved-evidence queries](#ask-questions-of-reviewed-deployment-evidence)
 for explicitly reviewed replacements or governance identifiers. Live Enterprise
 execution of these templates still needs rehearsal.
+
+The [synthetic integration test](../../batches/B72-release-package-inputs/test_composite_question_integration.py)
+expects a disposable Enterprise composite named `dsbp-fixture`, with
+`reference` and `governance` aliases to separate fixture databases. In an
+approved rehearsal, prepare the empty fixture databases and apply the
+[reference fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/reference.cypher)
+and [governance fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/governance.cypher)
+to their corresponding databases. Point `DSBP_COMPOSITE_TEST_LOGIN` to an
+operator file for a read-only login to that composite, then run the
+integration test. The test checks both governance routes and all four
+answers. It uses the prepared fixture and skips when no login is set.
 
 ## Rehearse the Technical Graph in RDF stores
 

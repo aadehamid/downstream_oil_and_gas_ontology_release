@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import composite_question_roles as R
+from confirm_composite_roles import ordered_paths
 
 TEMPLATES = Path(__file__).resolve().parent / "composite-questions"
 # Each registered predecessor question has one template.
@@ -14,6 +15,8 @@ QUESTIONS = ("q1", "q4", "q6", "q7")
 
 # The two graph names reach `USE graph.byName(...)` as parameters, so no database name is written into a query.
 GRAPH_PARAMS = {R.GOVERNANCE: "governance_graph", R.REFERENCE: "reference_graph"}
+PATH_PARAMETER = "system_to_table_paths"
+INTERNAL_PARAMS = {*GRAPH_PARAMS.values(), PATH_PARAMETER}
 
 # A role placeholder: two braces, the kind, a colon, the role's name, two braces. Group 1 is the kind, group 2 the name.
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z]+)\s*:\s*([A-Za-z0-9_.]+)\s*\}\}")
@@ -207,9 +210,9 @@ def identifier(kind, role_name, bindings):
     if value is None:
         raise RenderError(f"The question needs a reviewed binding for {role_name}.")
     if role.kind == R.PATH:
-        pieces = [f"-[:{quote(edge[1])}]->" + (f"(:{quote(edge[2])})" if index < len(value) - 1 else "")
-                  for index, edge in enumerate(value)]
-        return "".join(pieces)
+        paths = ordered_paths(value)
+        types = "|".join(quote(kind) for kind in sorted({edge[1] for path in paths for edge in path}))
+        return f"-[:{types}*1..{max(map(len, paths))}]->"
     return quote(value)
 
 
@@ -251,6 +254,8 @@ def render_text(question, text, bindings, params, graphs):
             values[name] = rule["default"]
     for graph, name in GRAPH_PARAMS.items():
         values[name] = graphs[graph]
+    if "system_to_table" in used:
+        values[PATH_PARAMETER] = ordered_paths(bindings["system_to_table"])
     # Every $name in the query's code must have a value now. A template that uses a parameter its header does
     # not declare would otherwise fail on the server with a less clear message.
     undeclared = sorted(set(re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", code_only(query))) - set(values))

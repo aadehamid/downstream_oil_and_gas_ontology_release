@@ -108,3 +108,22 @@ def test_refuses_capture_of_same_database_through_two_aliases(captured):
     captured["constituents"]["reference"]["databaseId"] = captured["constituents"]["governance"]["databaseId"]
     with pytest.raises(ValueError, match="two distinct constituent databases"):
         read_schemas(captured)
+
+
+def test_confirms_multiple_routes_but_refuses_duplicates(captured):
+    graph = captured["constituents"]["governance"]["schema"]
+    graph["labels"].append(["AlternateInventory"])
+    graph["relationships"].extend([
+        ["DataSystem", "HOSTS", "AlternateInventory"], ["AlternateInventory", "CONTAINS", "Table"],
+    ])
+    schemas = read_schemas(captured)
+    mapping = propose(schemas, "checked")
+    paths = [
+        [["DataSystem", "HOSTS", "SourceInventory"], ["SourceInventory", "CONTAINS", "Table"]],
+        [["DataSystem", "HOSTS", "AlternateInventory"], ["AlternateInventory", "CONTAINS", "Table"]],
+    ]
+    mapping["bindings"]["system_to_table"] = paths
+    verify(mapping, schemas, "checked")
+    paths.append(paths[0])
+    with pytest.raises(ValueError, match="system_to_table"):
+        verify(mapping, schemas, "checked")

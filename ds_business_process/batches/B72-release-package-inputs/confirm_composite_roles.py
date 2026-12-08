@@ -114,6 +114,14 @@ def propose(schemas, schema_digest):
     return {"format": 1, "schemaSha256": schema_digest, "bindings": bindings}
 
 
+
+def ordered_paths(value):
+    """Read a single path or a list of independently reviewed paths."""
+    if not isinstance(value, list) or not value or not isinstance(value[0], list) or not value[0]:
+        return []
+    return value if isinstance(value[0][0], list) else [value]
+
+
 def valid_path(value, edges, start, ends):
     if not isinstance(value, list) or not 1 <= len(value) <= MAX_PATH:
         return False
@@ -147,7 +155,10 @@ def verify(mapping, schemas, schema_digest):
             start, ends = bindings[role.start], label_ends(role, bindings)
             edges = graph["relationships"]
             if role.kind == PATH:
-                valid = valid_path(value, edges, start, ends)
+                paths = ordered_paths(value)
+                valid = bool(paths) and all(valid_path(path, edges, start, ends) for path in paths)
+                if valid:
+                    valid = len(paths) == len({tuple(map(tuple, path)) for path in paths})
             else:
                 valid = isinstance(value, str) and any(
                     (start, value, end) in edges for end in ends

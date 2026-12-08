@@ -14,7 +14,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 from build_index import operator_directory, read_operator_file
 from check_composite_schema import constituents, inventory, read_login
 from confirm_composite_roles import read_confirmed, read_schemas, verify
-from render_composite_question import GRAPH_PARAMS, QUESTIONS, RenderError, render
+from render_composite_question import INTERNAL_PARAMS, QUESTIONS, RenderError, render
 
 LANGUAGE_TAG = re.compile(r"@[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$")
 
@@ -94,7 +94,7 @@ def main(argv=None, *, stdout=None):
         if asking:
             login = read_login(args.login, operator_directory(args.release_tree))
             columns, rows = ask(login, approved, query, aliases)
-            answer.update(parameters={key: value for key, value in query.params.items() if key not in GRAPH_PARAMS.values()},
+            answer.update(parameters={key: value for key, value in query.params.items() if key not in INTERNAL_PARAMS},
                           askedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                           columns=columns, rows=rows)
         else:

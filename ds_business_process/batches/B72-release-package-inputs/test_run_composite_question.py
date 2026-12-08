@@ -27,7 +27,9 @@ def test_registered_templates_render_with_exact_paths_and_parameterized_values(c
     assert "{{" not in answer.query and "//#" not in answer.query
     assert "USE graph.byName($reference_graph)" in answer.query
     assert "USE graph.byName($governance_graph)" in answer.query
-    assert "(g)-[:`HOSTS`]->(:`SourceInventory`)-[:`CONTAINS`]->(t:`Table`)" in answer.query
+    assert "(g)-[:`CONTAINS`|`HOSTS`*1..2]->(t:`Table`)" in answer.query
+    assert "route[i][1] = type(relationships(heldRoute)[i])" in answer.query
+    assert answer.params["system_to_table_paths"] == [mapping["bindings"]["system_to_table"]]
     assert all(value not in answer.query for value in params.values() if isinstance(value, str))
     assert all(answer.params[key] == value for key, value in params.items())
 
@@ -144,3 +146,20 @@ def test_ask_cli_checks_inputs_before_invoking_driver(captured, tmp_path, monkey
     with pytest.raises(SystemExit):
         main(args)
     assert calls == ["q1", "q1"]
+
+
+def test_selected_routes_are_kept_as_whole_paths(captured):
+    graph = captured["constituents"]["governance"]["schema"]
+    graph["relationships"].append(["DataSystem", "PUBLISHES", "Table"])
+    schemas = read_schemas(captured)
+    mapping = propose(schemas, "checked")
+    route = mapping["bindings"]["system_to_table"]
+    direct = [["DataSystem", "PUBLISHES", "Table"]]
+    mapping["bindings"]["system_to_table"] = [route, direct]
+    verify(mapping, schemas, "checked")
+    aliases = {role: item["alias"] for role, item in captured["constituents"].items()}
+    query = render("q1", mapping, {}, aliases)
+    assert query.params["system_to_table_paths"] == [route, direct]
+    assert "size(relationships(heldRoute)) = size(route)" in query.query
+    assert "route[i][0] IN labels(nodes(heldRoute)[i])" in query.query
+    assert "route[i][2] IN labels(nodes(heldRoute)[i + 1])" in query.query

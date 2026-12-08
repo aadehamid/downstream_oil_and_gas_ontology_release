@@ -13,7 +13,12 @@
 CALL () {
   USE graph.byName($governance_graph)
   MATCH (g:{{label:system.node}})
-  OPTIONAL MATCH (g){{path:system_to_table}}(t:{{label:table.node}})
+  OPTIONAL MATCH heldRoute = (g){{path:system_to_table}}(t:{{label:table.node}})
+  WHERE any(route IN $system_to_table_paths WHERE size(relationships(heldRoute)) = size(route)
+            AND all(i IN range(0, size(route) - 1)
+                    WHERE route[i][0] IN labels(nodes(heldRoute)[i])
+                      AND route[i][1] = type(relationships(heldRoute)[i])
+                      AND route[i][2] IN labels(nodes(heldRoute)[i + 1])))
   WITH DISTINCT g, t ORDER BY t.{{property:table.qualified_name}}
   WITH g, collect(t) AS tables
 //#if policy.node policy.name policy.applies_to
