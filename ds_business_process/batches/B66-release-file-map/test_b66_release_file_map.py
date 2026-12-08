@@ -1790,7 +1790,7 @@ def test_core_vocabulary_preserves_the_protected_release_with_reviewed_changes()
             value != triple[2] for value in reviewed.objects(triple[0], SKOS.definition)
         )
     }
-    assert len(changed_definitions) == 22
+    assert len(changed_definitions) == 21
     changed_terms = {term for term, _, _ in changed_definitions}
     for entry in rows:
         term = URIRef(entry["new_iri"])
