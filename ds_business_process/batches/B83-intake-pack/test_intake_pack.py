@@ -1899,8 +1899,11 @@ def test_specialist_model_execution_evidence_is_checked_for_both_actors():
         ({"endpoint": "https://user:token@example.invalid"}, "clean HTTPS endpoint"),
         ({"endpoint": "https://example.invalid/?token=test"}, "clean HTTPS endpoint"),
         ({"endpoint": "https://example.invalid/#token"}, "clean HTTPS endpoint"),
+        ({"endpoint": "https://example.invalid/\u200b"}, "clean HTTPS endpoint"),
         ({"skills": [{"path": "../private.md", "sha256": "a" * 64}]}, "relative skill paths"),
         ({"skills": [{"path": "/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": "~/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": path, "sha256": "a" * 64} for path in ("Guide.md", "guide.md")]}, "relative skill paths"),
         ({"approved_by": "Example\nOperator"}, "line break"),
         ({"output_sha256": model["execution"]["output_sha256"]}, "distinct outputs"),
         ({"approved_on": "2026-12-06", "asked_on": "2026-12-06"}, "after the draft"),
@@ -1908,9 +1911,10 @@ def test_specialist_model_execution_evidence_is_checked_for_both_actors():
         changed = {**reviewer, "execution": {**reviewer["execution"], **changes}}
         with pytest.raises(ValueError, match=error):
             check_review(json.dumps({**release, "reviewer": changed}), report, form)
-    changed = {**model, "execution": {**model["execution"], "model": "synthetic MODEL"}}
-    with pytest.raises(ValueError, match="distinct model executions"):
-        check_review(json.dumps({**release, "drafter": changed}), report, form)
+    for identity_field in ("model", "assistant"):
+        changed = {**model, "execution": {**model["execution"], identity_field: "synthetic  ＭＯＤＥＬ"}}
+        with pytest.raises(ValueError, match="distinct model executions"):
+            check_review(json.dumps({**release, "drafter": changed}), report, form)
     for changed in (
         {**release, "format": 1},
         {**release, "drafter": {**model, "kind": "human", "family": ""}},
@@ -1996,6 +2000,10 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
             intake_main([*args, "--propose-module-draft", str(proposal)])
         assert legacy.value.code == 2 and not proposal.exists()
         assert "need a format 2 draft review" in capsys.readouterr().err
+        with pytest.raises(SystemExit) as both_flags:
+            intake_main([*args, "--propose-module-draft", str(proposal), "--verify-module-draft", str(proposal)])
+        assert both_flags.value.code == 2 and not proposal.exists()
+        assert "not allowed with argument" in capsys.readouterr().err
         build = draft_proposal.build
 
         def build_saved_proposal(*positional, **options):

@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import PurePosixPath
 import json
 import re
+from unicodedata import normalize
 from urllib.parse import urlsplit
 
 from ds_business_process.intake import approval, build_picklists, check_module_draft, module_proposal, rules
@@ -33,7 +34,7 @@ def calendar_date(value):
 
 
 def clean_endpoint(value):
-    if not text(value) or any(character.isspace() or character in "?#\\" for character in value):
+    if not text(value) or not value.isprintable() or any(character.isspace() or character in "?#\\" for character in value):
         return False
     try:
         endpoint = urlsplit(value)
@@ -47,7 +48,8 @@ def clean_skill_path(value):
     if not text(value) or not value.isprintable() or any(character in "\\:" for character in value):
         return False
     path = PurePosixPath(value)
-    return bool(path.parts) and not path.is_absolute() and ".." not in path.parts and path.as_posix() == value
+    return (bool(path.parts) and not path.is_absolute() and not path.parts[0].startswith("~")
+            and ".." not in path.parts and path.as_posix() == value)
 
 
 def check_execution(record, reviewed_on):
@@ -80,8 +82,13 @@ def check_execution(record, reviewed_on):
             not isinstance(skill, dict) or set(skill) != {"path", "sha256"} or not clean_skill_path(skill["path"])
             or not isinstance(skill["sha256"], str) or not DIGEST.fullmatch(skill["sha256"])
             for skill in skills
-    ) or len({skill["path"] for skill in skills}) != len(skills)):
+    ) or len({skill["path"].casefold() for skill in skills}) != len(skills)):
         raise ValueError("Each model needs distinct relative skill paths with SHA-256 digests.")
+
+
+def declared_model_names(execution):
+    return {" ".join(normalize("NFKC", execution[key]).casefold().split())
+            for key in ("assistant", "model") if execution[key]}
 
 
 def answer_digest(answers):
@@ -134,9 +141,8 @@ def check_review(raw, report_sha256, answers, *, allow_legacy_models=False):
             check_execution(actor["execution"], reviewed_on)
         if len(models) == 2:
             first, second = (actor["execution"] for actor in actors)
-            same_model = first["model"] and first["model"].casefold() == second["model"].casefold()
-            same_assistant = first["assistant"] and first["assistant"].casefold() == second["assistant"].casefold()
-            if same_model or same_assistant or first["output_sha256"] == second["output_sha256"]:
+            if (declared_model_names(first) & declared_model_names(second)
+                    or first["output_sha256"] == second["output_sha256"]):
                 raise ValueError("Use distinct model executions and distinct outputs for drafting and review.")
             if first["asked_on"] > second["asked_on"]:
                 raise ValueError("Run the specialist review after the draft is prepared.")

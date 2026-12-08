@@ -618,8 +618,10 @@ Carry it into independent review and approval before registering the module.
 
 Give the design reviewer the form answers, the five draft files and the
 mechanical check report. Record the review in JSON. Use format 2 for new proposals that
-use a model. An existing format 1 proposal can still verify with its original
-review file.
+use a model. To verify a saved format 1 proposal, use its original review
+file. Verification compares the saved proposal byte for byte. It cannot
+determine when someone created that file. Use the original approval
+records when accepting a format 1 model review.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
@@ -644,9 +646,12 @@ before or on the day of the review. When both actors are models, run the
 drafter first and use distinct models or assistants and distinct outputs.
 Give each skill's relative `path` and `sha256` under `skills`. Record
 `prompt_sha256` and `output_sha256` as operator attestations of the exact
-prompt and output bytes. The mechanical report separately verifies the
-five submitted draft files. Human actors use the same three fields in both
-formats.
+prompt and output bytes. The command checks the record's format, dates
+and consistency. The operator attests to the provider, identities,
+approval and file digests. The command does not contact the provider or
+read the prompt, output or skill files. The mechanical report separately
+verifies the five submitted draft files. Human actors use the same three
+fields in both formats.
 
 Keep the original review file with the operator's approval records.
 Format 2 proposals preserve the actor names, kinds and families and bind
