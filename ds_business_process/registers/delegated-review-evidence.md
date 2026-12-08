@@ -43,3 +43,7 @@ The delegated review of `8b6c525f` verified each label, parent and level and ret
 | Manage Licensing & IP (DSBP-P-000505) | New Product & Service Development (DSBP-P-000492) | The branch handles business-side licensing and stewardship. Legal retains filings, legal decisions and enforcement. |
 | Lifecycle Management (DSBP-P-000512) | New Product & Service Development (DSBP-P-000492) | The branch assesses existing offerings and recommends changes, including retirement. Approval stays with the assigned authority. |
 | R&D Collaboration (DSBP-P-000517) | New Product & Service Development (DSBP-P-000492) | Joint research is distinct from acquisition of technology or routine supplier services. |
+
+## Business Process Excellence coverage
+
+The delegated review of `4e5a3e35` returned **APPROVE** for readiness for the owner's coverage-table review under DSBP-DEC-0104. It closed the Repsol source title and scope finding and confirmed the conclusion rests on traceable evidence. The prior round ran Q87 and checked the two approved children and the specialist boundaries. The area remains open pending the owner's ruling on the coverage table. [Sources and cases](../research/module-coverage-review.md#coverage-review-for-business-process-excellence) · [Coverage register](coverage.md)
