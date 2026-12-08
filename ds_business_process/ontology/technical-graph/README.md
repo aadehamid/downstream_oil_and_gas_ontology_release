@@ -51,6 +51,7 @@ Keep approved bindings in a JSON file with the deployment. Record the discovery 
 | Optional list | Fields and required evidence |
 | --- | --- |
 | `designs` | `asset` and `design`. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port. |
+| `product_memberships` | `asset` and `product`. Use an active Data Product IRI in the reference or reviewed design. Record membership only when the evidence identifies the deployed asset as part of the product. |
 | `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric and the selected reference must contain the active measure definition. |
 | `builders` | `asset`, `workspace`, `kind` and `id`. The discovery report must include the active Job or Pipeline definition under that identity. |
 | `replacements` | `asset` and `previous`. Both assets must appear in the inventory and the replacement links must be acyclic. |
@@ -59,7 +60,7 @@ Use the full `catalog.schema.table` name for each asset. Append `--mapping "$map
 
 When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
 
-The export uses the binding file for design, measure, builder and replacement assertions. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
+The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
 
 ### Record layers, versions and runs with their evidence
 

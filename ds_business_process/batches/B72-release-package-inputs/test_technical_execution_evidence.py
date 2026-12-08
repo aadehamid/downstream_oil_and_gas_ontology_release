@@ -10,7 +10,7 @@ from rdflib.namespace import DCTERMS, OWL, PROV, RDF
 from export_technical_discovery import DS, export
 from test_export_technical_discovery import DEPLOY, SOURCE, TARGET, observation_graph
 from test_technical_deployment_mapping import (
-    DESIGN, MEASURE, SOURCE_NAME, TARGET_NAME, approved,
+    DESIGN, MEASURE, PRODUCT, SOURCE_NAME, TARGET_NAME, approved,
 )
 
 from ds_business_process.validation.dsbp_checks import question_graph
@@ -54,6 +54,7 @@ SOURCE_SNAPSHOT = DEPLOY["runtime/versions/source-snapshot"]
 def anchored(recorded):
     raw, reviewed, reference = recorded
     reference.graph.add((SOURCE_SYSTEM, RDF.type, DS.System))
+    reviewed["product_memberships"] = [{"asset": TARGET_NAME, "product": str(PRODUCT)}]
     runtime = reviewed["runtime"]
     runtime["source_databases"] = [{"id": "source", "system": str(SOURCE_SYSTEM), "assets": [SOURCE_NAME]}]
     runtime["versions"].append({"id": "source-snapshot", "database": "source"})
@@ -76,6 +77,7 @@ def test_reviewed_runtime_replays_layers_refresh_and_reported_lineage(recorded):
     combined = graph + Graph().parse(ONTOLOGY / "technical-graph.ttl")
     row, = query(combined, "q48-built-as-designed.rq")
     assert row.object == TARGET
+    assert (TARGET, DCTERMS.isPartOf, PRODUCT) not in graph
     assert row.designedLayer == DEPLOY["profile/layer/curated"]
     assert row.builtLayer == DEPLOY["profile/layer/published"]
     assert len(query(combined, "q48b-layer-differs.rq")) == 2
@@ -98,8 +100,8 @@ def test_reviewed_source_anchor_reaches_the_exact_report_and_snapshot(anchored):
     combined = graph + reference.graph
     impact_query = QUERIES / "q47c-source-system-deployment-impact.rq"
     impact, = question_graph(combined, impact_query).query(impact_query.read_text())
-    assert (impact.system, impact.sourceVersion, impact.affectedAsset, impact.measure) == (
-        SOURCE_SYSTEM, SOURCE_SNAPSHOT, TARGET, MEASURE,
+    assert (impact.system, impact.sourceVersion, impact.affectedAsset, impact.product, impact.measure) == (
+        SOURCE_SYSTEM, SOURCE_SNAPSHOT, TARGET, PRODUCT, MEASURE,
     )
     quality_query = QUERIES / "q46c-reported-source-chain-quality.rq"
     answers = list(question_graph(combined, quality_query).query(quality_query.read_text()))

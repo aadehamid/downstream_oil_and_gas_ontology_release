@@ -17,6 +17,7 @@ DS = Namespace("https://w3id.org/ds-bp/ontology/")
 DPROD = Namespace("https://www.omg.org/spec/DPROD/")
 FIELDS = {
     "designs": {"asset", "design"},
+    "product_memberships": {"asset", "product"},
     "measures": {"asset", "metric", "measure"},
     "builders": {"asset", "workspace", "kind", "id"},
     "replacements": {"asset", "previous"},
@@ -126,6 +127,17 @@ def add_designs(rows, assets, reference, deployment, graph, capture):
         asset = observed_asset(assets, row["asset"])
         design = approved_design(row["design"], reference)
         relate(graph, deployment, design, asset, "implements-design", capture, None)
+
+
+def add_product_memberships(rows, assets, reference, graph):
+    for row in rows:
+        asset = observed_asset(assets, row["asset"])
+        product = reference_iri(row["product"], reference.graph)
+        if (product, RDF.type, DPROD.DataProduct) not in reference.graph:
+            if reference.design_graph is None or (product, RDF.type, DPROD.DataProduct) not in reference.design_graph:
+                raise ValueError("A product membership requires an active Data Product in the verified selection.")
+            reference_iri(row["product"], reference.design_graph)
+        graph.add((asset, DCTERMS.isPartOf, product))
 
 
 def add_measures(rows, assets, readings, reference, deployment, graph, capture):
@@ -255,6 +267,7 @@ def apply_mapping(mapping, discovery_digest, reference, report, readings, assets
     if reference.design_digest is not None:
         graph.add((capture, deployment["profile/designSha256"], Literal(reference.design_digest)))
     add_designs(mapping.get("designs", []), assets, reference, deployment, graph, capture)
+    add_product_memberships(mapping.get("product_memberships", []), assets, reference, graph)
     add_measures(mapping.get("measures", []), assets, readings, reference.graph, deployment, graph, capture)
     if "layers" in mapping:
         add_layers(mapping["layers"], assets, reference, deployment, graph)
