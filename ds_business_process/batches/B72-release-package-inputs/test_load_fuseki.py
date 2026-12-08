@@ -447,6 +447,25 @@ def test_databricks_mutations_refuse_drift_without_touching_target(reviewed_pack
     assert spark.tables == {table: unrelated}
 
 
+
+def test_databricks_replacement_refuses_a_schema_change_during_staging(
+    reviewed_package, previous_package, spark, rdfstore,
+):
+    table = "example_catalog.reference_store.rdf_quads"
+    previous_args, previous = previous_package
+    original = rdfstore.to_rows(previous)
+    spark.tables[table] = list(original)
+
+    def add_column():
+        spark.dtypes = [*spark.dtypes, ("unrelated_note", "string")]
+
+    spark.on_staging_read = add_column
+    with pytest.raises(ValueError, match="exactly the seven RDF string columns"):
+        load_databricks_first.replace_verified(spark, *reviewed_package, table, **previous_args)
+    assert not any(sql.startswith("INSERT OVERWRITE") for sql in spark.statements)
+    assert spark.tables == {table: original}
+
+
 def test_databricks_mutations_refuse_an_extra_column_or_partition(reviewed_package, previous_package, spark, rdfstore):
     table = "example_catalog.reference_store.rdf_quads"
     previous_args, previous = previous_package

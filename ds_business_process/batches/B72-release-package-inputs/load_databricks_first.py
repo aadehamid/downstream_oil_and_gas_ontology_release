@@ -48,6 +48,7 @@ def publish_selection(spark, table, dataset, rdfstore, *, previous=None):
             # Refuse a target created between the presence check and promotion.
             spark.sql(f"CREATE TABLE {table} USING DELTA AS SELECT {columns} FROM {staging}")
         else:
+            verify_delta_shape(spark, table, rdfstore)
             actual = read_table(spark, table, rdfstore)
             same, _ = rdfstore.compare(previous, actual)
             if not same:
