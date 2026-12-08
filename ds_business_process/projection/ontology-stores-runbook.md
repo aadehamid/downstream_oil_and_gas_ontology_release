@@ -29,17 +29,23 @@ stores. [Release acceptance criteria](../GOAL.md)
 
 ### Prepare a Windows workstation
 
-Run the commands in Git Bash. The commands use Bash variables and pass
-quoted paths to Python. Use an operator folder in your user profile that
-you can write to. Store the checkout, release bundle and operator files
-in separate directories.
+The Windows procedure still needs a clean workstation rehearsal. Use Git
+Bash for the commands on this page. Keep the checkout, release bundle and
+operator files in separate directories you can write to. Keep the
+checkout's `.gitattributes` file. It preserves LF line endings for
+hash checks. Keep the original indexed package and skills receipt when
+copying a bundle.
 
 1. Install Git for Windows or extract its Portable Git archive for your
    processor. Open Git Bash from that copy. [Git for Windows](https://gitforwindows.org/)
 2. Install uv for your user or extract the Windows release archive into
    the operator folder. If you use the archive, add the directory containing
    `uv.exe` to this shell's `PATH`. Run `uv python install 3.12` and set
-   `UV_PYTHON` to `3.12` in this shell to select that interpreter.
+   `UV_PYTHON` to `3.12` in this shell to select that interpreter. The
+   rehearsal commands invoke Python through `uv run`. On a restricted
+   workstation, point `UV_PYTHON` to the full path of an approved local
+   Python executable. Stage the pinned packages in the uv cache before
+   attempting an offline run.
    [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
    · [Select a Python version](https://docs.astral.sh/uv/reference/environment/#uv_python)
 3. Install Java 21 or extract the Temurin 21 JDK archive for Windows.
@@ -47,15 +53,20 @@ in separate directories.
    its `bin` directory to this shell's `PATH`.
    [Install Temurin from an archive](https://adoptium.net/installation/archives/)
 4. Run `git --version`, `uv --version` and `java -version` from that shell.
-   Verify that Java reports version 21 or later. From the source checkout,
-   run the setup check below against the selected package before opening
-   the disposable stores. Save its report with the rehearsal log.
+   Verify that Java reports version 21 for this setup. From the source
+   checkout, run the setup check below against the selected package before
+   opening the disposable stores. Save its report with the rehearsal log.
+5. Prepare two separate Neo4j Community 2025.06.2 test servers, for example
+   two local Neo4j Desktop instances. Check each local Bolt port and
+   install the pinned plugins on the source only. The Fuseki rehearsal
+   starts and stops its own JVM using the verified jar.
+   [Neo4j setup](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+   · [Fuseki setup](README.md#rehearse-the-release-in-fuseki)
 
-If you use portable tools, keep their folders outside the checkout and
-release bundle. The disposable rehearsal uses local files and local stores.
-For the approved target Databricks load, the owner signs in to the workspace
-and runs the indexed notebook with the approved package and target table.
-[First Databricks load](README.md#first-databricks-load)
+Keep portable tools outside the checkout and release bundle. In Git Bash,
+use Windows drive paths with forward slashes when supplying file paths to
+native programs, such as `C:/ontology-work/bundle`. Save the setup report
+and command logs with the Windows rehearsal. [Open platform checks](../KNOWN-OPEN-ITEMS.md#release-checks-and-rehearsals)
 
 ### Check the local rehearsal setup
 
