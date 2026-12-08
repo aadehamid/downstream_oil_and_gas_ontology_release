@@ -123,10 +123,12 @@
       "q33b-measure-of-process",
       "q33c-waiting-links",
       "q34b-measure-components",
-      "q37a-typical-kpi-placement"
+      "q37a-typical-kpi-placement",
+      "q109-refinery-throughput-overlap"
     ],
     "empty_result_controls": {
-      "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl"
+      "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl",
+      "q109-refinery-throughput-overlap": "regression/fixtures/refinery-throughput-overlap.ttl"
     }
   },
   "process-names": {

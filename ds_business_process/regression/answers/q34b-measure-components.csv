@@ -1,7 +1,6 @@
 notation,part,role
 DSBP-M-000003,DSBP-M-000001,https://w3id.org/ds-bp/ontology/component-role/numerator
 DSBP-M-000003,DSBP-M-000002,https://w3id.org/ds-bp/ontology/component-role/denominator
-DSBP-M-000004,DSBP-M-000001,https://w3id.org/ds-bp/ontology/component-role/addend
 DSBP-M-000006,DSBP-M-000005,https://w3id.org/ds-bp/ontology/component-role/numerator
 DSBP-M-000010,DSBP-M-000004,https://w3id.org/ds-bp/ontology/component-role/denominator
 DSBP-M-000010,DSBP-M-000009,https://w3id.org/ds-bp/ontology/component-role/numerator

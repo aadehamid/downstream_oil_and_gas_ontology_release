@@ -1,7 +1,6 @@
 changed,relation,dependent,scope
 https://example.org/data-product-fixture/consumerOnly,https://w3id.org/ds-bp/ontology/consumes,https://example.org/data-product-fixture/reviewProcess,consumption
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003,definition
-https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000004,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000002,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000002,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000130,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000004,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000010,definition

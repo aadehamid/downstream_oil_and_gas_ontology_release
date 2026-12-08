@@ -1,0 +1,6 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
+
+measure:DSBP-M-000004
+    dsbp:hasComponentMeasure measure:DSBP-M-000001 ;
+    dsbp:hasComponent [ dsbp:componentMeasure measure:DSBP-M-000001 ] .

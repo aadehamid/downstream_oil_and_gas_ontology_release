@@ -14,7 +14,7 @@ INPUTS = {
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence",
                      "B194-value-stream-definition-evidence"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting",
-            "B193-lane-kpi-evidence", "B203-refinery-qudt-units"),
+            "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",

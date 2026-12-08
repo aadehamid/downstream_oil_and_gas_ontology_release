@@ -151,3 +151,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q107a. Which parties are the recorded Transferor and Transferee for a documented transfer? (DSBP-DEC-0317)
 - Q107b. Which recorded title, custody and facility facts support the document requirements in the biointermediate example? (DSBP-DEC-0317)
 - Q108. Which Core process exchanges evidence on covered renewable fuel transfers, and which distinct processes handle pathway evidence and credit recording?
+- Q109. Does refinery throughput include gross atmospheric distillation input as a component through either recorded link? (DSBP-DEC-0335)

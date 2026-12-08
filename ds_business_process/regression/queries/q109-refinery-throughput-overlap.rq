@@ -1,0 +1,13 @@
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX measure: <https://w3id.org/ds-bp/ontology/measure/>
+
+SELECT ?representation WHERE {
+  {
+    measure:DSBP-M-000004 dsbp:hasComponentMeasure measure:DSBP-M-000001 .
+    BIND("direct" AS ?representation)
+  } UNION {
+    measure:DSBP-M-000004 dsbp:hasComponent/dsbp:componentMeasure measure:DSBP-M-000001 .
+    BIND("qualified" AS ?representation)
+  }
+}
+ORDER BY ?representation
