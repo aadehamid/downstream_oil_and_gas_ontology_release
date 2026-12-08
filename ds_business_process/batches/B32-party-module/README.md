@@ -116,7 +116,9 @@ A test lists these departures and fails on any other, such as a decision that ke
 
 OEO v2.14.0 defines LPG as a mixture. EIA groups separately marketed propane and butanes with mixtures. The 2025 CFR names butane as a gasoline blendstock. The table records the rejected broader mappings for butane and consumer-grade propane. Both retain a see-also link to OEO LPG. The product definitions stay the same. [OEO v2.14.0](https://openenergyplatform.org/ontology/oeo/releases/2.14.0/oeo.owl) · [EIA LPG glossary](https://www.eia.gov/tools/glossary/index.php?id=Liquefied%20petroleum%20gases) · [EIA consumer-grade propane](https://www.eia.gov/tools/glossary/index.php?id=Propane#prop_cg) · [2025 CFR](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol18/xml/CFR-2025-title26-vol18-sec48-4081-1.xml)
 
-The table also records the ten carried product mappings. Their OEO targets are OWL classes in the publisher's graph. Review the intended use of those targets when evaluating the complete release. [Package verification](../B72-release-package-inputs/README.md)
+DSBP-DEC-0289 records the ten reviewed product correspondences in the same table. The graph publishes see-also links to the OEO classes. The OEO definition of motor gasoline includes gasoline blending components intended for finished fuel. That supports the gasoline close match and the blend-grade broader match in the table. No. 2 fuel oil maps to the broader OEO heating-oil group. Toluene and mixed xylene blendstocks record related matches to the hydrocarbon class. The table keeps the three rejected inherited predicates with their reasons. [OEO v2.14.0](https://openenergyplatform.org/ontology/oeo/releases/2.14.0/oeo.owl) · [EIA product reporting definitions](https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp)
+
+A package rehearsal found the same rows for Q11, Q11b, Q15b and Q60 after these ten link substitutions. The package check compares the copied SSSOM table with the committed source and the approved preview. [Package verification](../B72-release-package-inputs/README.md)
 
 
 ## The files map

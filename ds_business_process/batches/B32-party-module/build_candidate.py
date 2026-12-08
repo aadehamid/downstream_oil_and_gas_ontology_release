@@ -284,18 +284,29 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
         if iri in used or (iri, None, None) in g:
             raise ValueError(f"{t['term']}: its IRI is already used by the core, the lane module or this module")
         add_new_term(g, t, srcs)
-    lpg = URIRef("https://openenergyplatform.org/ontology/oeo/OEO_00320011")
+    oeo = rdflib.Namespace("https://openenergyplatform.org/ontology/oeo/")
+    lpg = oeo.OEO_00320011
     mapping_links = (
         ("Party", SKOS.closeMatch, URIRef("http://xmlns.com/foaf/0.1/Agent")),
         ("Person", SKOS.closeMatch, URIRef("http://xmlns.com/foaf/0.1/Person")),
         ("Organization", SKOS.closeMatch, URIRef("http://www.w3.org/ns/org#Organization")),
         ("product/butane", SKOS.broadMatch, lpg),
         ("product/propane", SKOS.broadMatch, lpg),
+        ("product/blend-grade-gasoline", SKOS.broadMatch, oeo.OEO_00000286),
+        ("product/gasoline", SKOS.closeMatch, oeo.OEO_00000286),
+        ("product/heavy-fuel-oil", SKOS.broadMatch, oeo.OEO_00010316),
+        ("product/jet-fuel", SKOS.closeMatch, oeo.OEO_00000245),
+        ("product/kerosene", SKOS.broadMatch, oeo.OEO_00000246),
+        ("product/no-2-fuel-oil", SKOS.closeMatch, oeo.OEO_00000211),
+        ("product/reformulated-gasoline", SKOS.broadMatch, oeo.OEO_00000286),
+        ("product/toluene", SKOS.broadMatch, oeo.OEO_00140159),
+        ("product/ulsd", SKOS.broadMatch, oeo.OEO_00000181),
+        ("product/xylene", SKOS.broadMatch, oeo.OEO_00140159),
     )
     for term, relation, target in mapping_links:
         subject = new(term)
         if (subject, relation, target) not in g:
-            raise ValueError(f"{term}: expected the prior DSBP-DEC-0287 mapping.")
+            raise ValueError(f"{term}: expected the inherited mapping to {target}.")
         g.remove((subject, relation, target))
         g.add((subject, RDFS.seeAlso, target))
     g.add((ONTOLOGY, RDF.type, OWL.Ontology))
@@ -637,7 +648,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.1.0",
                      "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287"],
+        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287", "DSBP-DEC-0289"],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
                     "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "

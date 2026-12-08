@@ -276,32 +276,41 @@ def test_p3_classes_and_properties_keep_their_axioms(module, baseline, map_rows)
 
 def test_party_mapping_dispositions_are_kept_out_of_the_graph(module):
     path = PARTY_DIR / "mappings.sssom.tsv"
-    rows = list(csv.DictReader((line for line in path.read_text().splitlines() if not line.startswith("#")),
-                               delimiter="\t"))
-    assert len(rows) == 15
-    assert {r["subject_id"] for r in rows if r["predicate_modifier"] == "Not"} == {
-        "dsbp:product/butane", "dsbp:product/propane",
+    with path.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader((line for line in stream if not line.startswith("#")), delimiter="\t"))
+    assert len(rows) == 18
+    reviewed_changes = {
+        "dsbp:product/no-2-fuel-oil": ("skos:closeMatch", "skos:broadMatch"),
+        "dsbp:product/toluene": ("skos:broadMatch", "skos:relatedMatch"),
+        "dsbp:product/xylene": ("skos:broadMatch", "skos:relatedMatch"),
     }
+    accepted = {row["subject_id"]: row["predicate_id"] for row in rows if not row["predicate_modifier"]}
+    rejected = {row["subject_id"]: row["predicate_id"] for row in rows if row["predicate_modifier"] == "Not"}
+    assert rejected == {
+        "dsbp:product/butane": "skos:broadMatch",
+        "dsbp:product/propane": "skos:broadMatch",
+        **{subject: before for subject, (before, _) in reviewed_changes.items()},
+    }
+    for subject, (_, after) in reviewed_changes.items():
+        assert accepted[subject] == after
+    assert accepted["dsbp:product/gasoline"] == "skos:closeMatch"
+    assert accepted["dsbp:product/blend-grade-gasoline"] == "skos:broadMatch"
+
     references = {
         "foaf": "http://xmlns.com/foaf/0.1/",
         "org": "http://www.w3.org/ns/org#",
         "oeo": "https://openenergyplatform.org/ontology/oeo/",
     }
-    expected = set()
-    metadata_only = {"dsbp:Party", "dsbp:Person", "dsbp:Organization"}
+    navigation = set()
     for row in rows:
         subject = new(row["subject_id"].split(":", 1)[1])
-        predicate = SKOS[row["predicate_id"].split(":", 1)[1]]
         prefix, term = row["object_id"].split(":", 1)
-        target = URIRef(references[prefix] + term)
-        triple = (subject, predicate, target)
-        if row["predicate_modifier"] == "Not" or row["subject_id"] in metadata_only:
-            assert triple not in module
-            assert (subject, RDFS.seeAlso, target) in module
-        else:
-            expected.add(triple)
-    assert expected == {triple for predicate in (SKOS.broadMatch, SKOS.closeMatch)
-                        for triple in module.triples((None, predicate, None))}
+        navigation.add((subject, RDFS.seeAlso, URIRef(references[prefix] + term)))
+    assert len(navigation) == 15
+    assert navigation == {triple for triple in module.triples((None, RDFS.seeAlso, None))
+                          if str(triple[2]).startswith(tuple(references.values()))}
+    for predicate in (SKOS.closeMatch, SKOS.exactMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch):
+        assert (None, predicate, None) not in module
 
 
 def test_p3_fails_on_a_copy_with_a_changed_range(module, baseline, map_rows):
@@ -956,7 +965,7 @@ def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs)
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
     assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"}
     assert m["decisions"] == [
-        b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287",
+        b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287", "DSBP-DEC-0289",
     ]
     assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
     assert m["baseline"] == {"module": "party", "version": "2.1.0",

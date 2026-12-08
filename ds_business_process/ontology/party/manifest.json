@@ -22,7 +22,8 @@
     "DSBP-DEC-0162",
     "DSBP-DEC-0279",
     "DSBP-DEC-0282",
-    "DSBP-DEC-0287"
+    "DSBP-DEC-0287",
+    "DSBP-DEC-0289"
   ],
   "questions": {
     "19": [
@@ -57,6 +58,6 @@
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
-    "party.ttl": "37c05903048ec299f42e218fbcc851c8ea39dc1d7594c313140bba2911afcb22"
+    "party.ttl": "edc5aa1ef42be6a6fa6e66694390a7ab876f2274d276fa82d7efae1a7a4f944b"
   }
 }
