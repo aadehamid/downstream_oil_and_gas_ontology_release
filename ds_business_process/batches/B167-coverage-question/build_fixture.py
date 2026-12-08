@@ -45,7 +45,7 @@ def coverage_fixture(register=REGISTER):
             if not path.is_relative_to(PROJECT) or not path.is_file() or (separator and not fragment):
                 raise ValueError(f"Coverage evidence must name a project file: {link}")
             relative = path.relative_to(PROJECT).as_posix()
-            graph.add((row, REVIEW.evidencePath, Literal(relative + separator + fragment)))
+            graph.add((row, DCTERMS.references, REVIEW["evidence/" + relative + separator + fragment]))
     if not seen:
         raise ValueError("The coverage register contains no area rows.")
     return graph

@@ -57,7 +57,7 @@ def test_q66_leaves_status_blank_when_area_evidence_is_missing():
     graph.add((area, SKOS.prefLabel, Literal("Finance", lang="en")))
     answers = list(graph.query(replay.read_text(encoding="utf-8")))
     assert answers and all(record.status == Literal("Open") for record in answers)
-    graph.remove((row, REVIEW.evidencePath, None))
+    graph.remove((row, DCTERMS.references, None))
     (uncovered,) = graph.query(replay.read_text(encoding="utf-8"))
     assert uncovered.area == area
     assert uncovered.status is None

@@ -1,6 +1,7 @@
 # Q66. Which areas in the coverage table are complete, which are thin, and on what evidence?
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX evidence: <https://example.org/dsbp/coverage-review/evidence/>
 PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX review: <https://example.org/dsbp/coverage-review/>
@@ -18,8 +19,10 @@ SELECT ?area ?label ?status ?evidence WHERE {
         dcterms:subject ?area ;
         review:areaLabel ?areaLabel ;
         review:status ?status ;
-        review:evidencePath ?evidence .
+        dcterms:references ?reference .
     FILTER(?areaLabel = STR(?label))
+    FILTER(STRSTARTS(STR(?reference), STR(evidence:)))
+    BIND(STRAFTER(STR(?reference), STR(evidence:)) AS ?evidence)
   }
 }
 ORDER BY ?area ?evidence
