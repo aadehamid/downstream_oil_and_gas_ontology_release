@@ -1839,7 +1839,9 @@ def test_specialist_design_review_binds_form_check_and_independent_model_family(
         "reviewedOn": "2026-12-07", "recordedIn": "Synthetic design review", "verdict": "PASS",
         "findings": [{"finding": "Provide a negative example.", "resolution": "Added the counterexample."}],
     }
-    assert check_review(json.dumps(review), report, form) == review
+    assert check_review(json.dumps(review), report, form, allow_legacy_models=True) == review
+    with pytest.raises(ValueError, match="New specialist proposals"):
+        check_review(json.dumps(review), report, form)
 
     for changes, expected in (
         ({"answerSha256": "0" * 64}, "different answers"),
@@ -1851,6 +1853,77 @@ def test_specialist_design_review_binds_form_check_and_independent_model_family(
     ):
         with pytest.raises(ValueError, match=expected):
             check_review(json.dumps({**review, **changes}), report, form)
+
+
+def specialist_model_execution():
+    return {
+        "provider": "by-hand", "assistant": "Synthetic assistant", "model": "", "model_version": "",
+        "endpoint": "", "approved_by": "Synthetic operator", "approved_on": "2026-12-06",
+        "asked_on": "2026-12-07", "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "prompt_sha256": "a" * 64, "output_sha256": "b" * 64,
+    }
+
+
+def test_specialist_model_execution_evidence_is_checked_for_both_actors():
+    from ds_business_process.intake.draft_proposal import answer_digest, check_review
+
+    form = {"N3": "new-modelling"}
+    report = "d" * 64
+    model = {"kind": "model", "name": "Drafter", "family": "Family A", "execution": specialist_model_execution()}
+    release = {
+        "format": 2, "answerSha256": answer_digest(form), "checkSha256": report,
+        "drafter": model, "reviewer": {**model, "name": "Reviewer", "family": "Family B", "execution": {
+            **specialist_model_execution(), "provider": "openai", "assistant": "", "model": "Synthetic model",
+            "endpoint": "https://example.invalid/models", "output_sha256": "e" * 64,
+        }},
+        "reviewedOn": "2026-12-07", "recordedIn": "Training", "verdict": "PASS", "findings": [],
+    }
+    assert check_review(json.dumps(release), report, form) == release
+    for actor in ("drafter", "reviewer"):
+        for replacement, error in (
+            ({"provider": []}, "execution evidence fields"),
+            ({"provider": "unknown"}, "supported provider"),
+            ({"approved_on": "2026-12-08"}, "approval and use"),
+            ({"asked_on": "20261207"}, "approval and use"),
+            ({"asked_on": "2026-12-08"}, "approval and use"),
+            ({"output_sha256": "not-a-digest"}, "digests of the prompt and output"),
+            ({"skills": model["execution"]["skills"] * 2}, "distinct relative skill paths"),
+            ({"prompt": "Private prompt text"}, "execution evidence fields"),
+        ):
+            actor_record = release[actor]
+            changed = {**actor_record, "execution": {**actor_record["execution"], **replacement}}
+            with pytest.raises(ValueError, match=error):
+                check_review(json.dumps({**release, actor: changed}), report, form)
+    reviewer = release["reviewer"]
+    for changes, error in (
+        ({"endpoint": "https://user:token@example.invalid"}, "clean HTTPS endpoint"),
+        ({"endpoint": "https://example.invalid/?token=test"}, "clean HTTPS endpoint"),
+        ({"endpoint": "https://example.invalid/#token"}, "clean HTTPS endpoint"),
+        ({"endpoint": "https://example.invalid/\u200b"}, "clean HTTPS endpoint"),
+        ({"skills": [{"path": "../private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": "/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": "~/private.md", "sha256": "a" * 64}]}, "relative skill paths"),
+        ({"skills": [{"path": path, "sha256": "a" * 64} for path in ("Guide.md", "guide.md")]}, "relative skill paths"),
+        ({"approved_by": "Example\nOperator"}, "line break"),
+        ({"output_sha256": model["execution"]["output_sha256"]}, "distinct outputs"),
+        ({"approved_on": "2026-12-06", "asked_on": "2026-12-06"}, "after the draft"),
+    ):
+        changed = {**reviewer, "execution": {**reviewer["execution"], **changes}}
+        with pytest.raises(ValueError, match=error):
+            check_review(json.dumps({**release, "reviewer": changed}), report, form)
+    for identity_field in ("model", "assistant"):
+        changed = {**model, "execution": {**model["execution"], identity_field: "synthetic  ＭＯＤＥＬ"}}
+        with pytest.raises(ValueError, match="distinct model executions"):
+            check_review(json.dumps({**release, "drafter": changed}), report, form)
+    for changed in (
+        {**release, "format": 1},
+        {**release, "drafter": {**model, "kind": "human", "family": ""}},
+    ):
+        with pytest.raises(ValueError, match="Identify each drafter and reviewer"):
+            check_review(json.dumps(changed), report, form, allow_legacy_models=True)
+    absent = {key: value for key, value in model.items() if key != "execution"}
+    with pytest.raises(ValueError, match="Identify each drafter and reviewer"):
+        check_review(json.dumps({**release, "drafter": absent}), report, form)
 
 
 def test_specialist_draft_approval_requires_all_three_module_roles():
@@ -1873,7 +1946,7 @@ def test_specialist_draft_approval_requires_all_three_module_roles():
         approval.verify(json.dumps(record), proposal, **options)
 
 
-@pytest.mark.parametrize("destination_case", ["ordinary", "hard-link", "symbolic-links"])
+@pytest.mark.parametrize("destination_case", ["ordinary", "hard-link", "symbolic-links", "model-evidence", "legacy-model"])
 def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     tmp_path, monkeypatch, capsys, destination_case
 ):
@@ -1902,17 +1975,45 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     mechanical, review = tmp_path / "check.json", tmp_path / "review.json"
     mechanical.write_bytes(check_module_draft.report_bytes(report))
     monkeypatch.setattr(check_module_draft, "inspect_draft", lambda *args, **kwargs: report)
-    review.write_text(json.dumps({
+    review_record = {
         "format": 1, "answerSha256": draft_proposal.answer_digest(form["answers"]),
         "checkSha256": sha256(mechanical.read_bytes()).hexdigest(),
         "drafter": {"name": "Synthetic drafter", "kind": "human", "family": ""},
         "reviewer": {"name": "Synthetic reviewer", "kind": "human", "family": ""},
         "reviewedOn": "2026-12-07", "recordedIn": "Training", "verdict": "PASS", "findings": [],
-    }), encoding="utf-8")
+    }
+    if destination_case == "model-evidence":
+        review_record["format"] = 2
+        review_record["drafter"] = {"name": "Synthetic drafter", "kind": "model", "family": "Family A",
+                                    "execution": specialist_model_execution()}
+        review_record["reviewer"] = {"name": "Synthetic reviewer", "kind": "model", "family": "Family B",
+                                     "execution": {**specialist_model_execution(), "assistant": "Synthetic reviewer",
+                                                   "output_sha256": "e" * 64}}
+    elif destination_case == "legacy-model":
+        review_record["drafter"] = {"name": "Synthetic drafter", "kind": "model", "family": "Family A"}
+    review.write_text(json.dumps(review_record), encoding="utf-8")
     proposal, approval, output = tmp_path / "proposal.json", tmp_path / "approval.json", tmp_path / "change.patch"
     args = ["check", str(answer), "--source", str(source), "--index", str(source / "index.json"), "--pack", str(pack),
             "--draft-folder", str(draft), "--draft-check", str(mechanical), "--draft-review", str(review), "--preview"]
-    assert intake_main([*args, "--propose-module-draft", str(proposal)]) == 0
+    if destination_case == "legacy-model":
+        with pytest.raises(SystemExit) as legacy:
+            intake_main([*args, "--propose-module-draft", str(proposal)])
+        assert legacy.value.code == 2 and not proposal.exists()
+        assert "need a format 2 draft review" in capsys.readouterr().err
+        with pytest.raises(SystemExit) as both_flags:
+            intake_main([*args, "--propose-module-draft", str(proposal), "--verify-module-draft", str(proposal)])
+        assert both_flags.value.code == 2 and not proposal.exists()
+        assert "not allowed with argument" in capsys.readouterr().err
+        build = draft_proposal.build
+
+        def build_saved_proposal(*positional, **options):
+            return build(*positional, **{**options, "verify": True})
+
+        with monkeypatch.context() as historical:
+            historical.setattr(draft_proposal, "build", build_saved_proposal)
+            assert intake_main([*args, "--propose-module-draft", str(proposal)]) == 0
+    else:
+        assert intake_main([*args, "--propose-module-draft", str(proposal)]) == 0
     checked = json.loads(proposal.read_bytes())["proposal"]
     assert checked["kind"] == "new-drafted-module" and checked["draftFiles"] == report["files"]
     assert checked["requires"] == {"core": "1.0.0"}
@@ -1934,6 +2035,20 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
     assert intake_main([*verify, "--stage-module-draft-registration", str(output)]) == 0
     assert output.read_bytes() == b"synthetic patch\n"
     approval_bytes = approval.read_bytes()
+    if destination_case == "model-evidence":
+        for key in ("drafter", "reviewer"):
+            assert checked["designReview"][key] == {
+                name: value for name, value in review_record[key].items() if name != "execution"
+            }
+        assert checked["designReviewSha256"] == sha256(review.read_bytes()).hexdigest()
+        review_record["drafter"]["execution"]["output_sha256"] = "d" * 64
+        review.write_text(json.dumps(review_record), encoding="utf-8")
+        refused = tmp_path / "drifted-review.patch"
+        with pytest.raises(SystemExit) as changed:
+            intake_main([*verify, "--stage-module-draft-registration", str(refused)])
+        assert changed.value.code == 2 and not refused.exists()
+        assert "differs from the saved specialist draft" in capsys.readouterr().err
+        return
 
     def refuse_stage(path, message):
         with pytest.raises(SystemExit) as rejected:
