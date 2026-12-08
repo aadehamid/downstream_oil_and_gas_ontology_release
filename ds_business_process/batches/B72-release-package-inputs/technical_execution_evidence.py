@@ -6,7 +6,9 @@ from urllib.parse import quote
 from rdflib import Literal
 from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SKOS, XSD
 
-from technical_deployment_mapping import BUILDER_ID, DS, observed_asset, reference_iri, string_rows
+from technical_deployment_mapping import (
+    BUILDER_ID, DS, observed_asset, reference_iri, reviewed_measure, selected_kpi_graph, string_rows,
+)
 
 
 COMPLETED = DS["run-status/completed"]
@@ -120,10 +122,12 @@ def add_runtime(runtime, assets, plans, reference, deployment, graph):
         raise ValueError("Reviewed version derivations contain a cycle.")
 
     add_checks(runtime, assets, version_assets, versions, runs, reference, deployment, graph)
-    for record, row in index_records(runtime, "reports", deployment).values():
-        measure = reference_iri(row["measure"], reference)
-        if (measure, RDF.type, DS.MeasureDefinition) not in reference:
-            raise ValueError("A reported measure requires an active measure definition.")
+    reports = index_records(runtime, "reports", deployment)
+    if not reports:
+        return
+    kpi = selected_kpi_graph(reference)
+    for record, row in reports.values():
+        measure = reviewed_measure(row["measure"], reference, kpi)
         version = required_record(versions, row["version"], "reported version")
         graph.add((record, RDF.type, DS.ReportedMeasure))
         graph.add((record, DS.reportsMeasure, measure))

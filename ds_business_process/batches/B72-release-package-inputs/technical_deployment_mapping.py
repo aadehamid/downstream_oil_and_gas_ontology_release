@@ -143,6 +143,13 @@ def selected_kpi_graph(reference):
     return reference.graph(matches[0])
 
 
+def reviewed_measure(value, reference, kpi):
+    measure = reference_iri(value, reference)
+    if (measure, RDF.type, DS.MeasureDefinition) not in kpi:
+        raise ValueError(f"The selected KPI package has no measure definition {measure}.")
+    return measure
+
+
 def add_measures(rows, assets, readings, reference, deployment, graph, capture):
     if not rows:
         return
@@ -161,9 +168,7 @@ def add_measures(rows, assets, readings, reference, deployment, graph, capture):
         if len(match) != 1 or identity in aliases:
             raise ValueError(f"Expected one reviewed definition for metric {metric} in {name}.")
         aliases.add(identity)
-        measure = reference_iri(row["measure"], reference)
-        if (measure, RDF.type, DS.MeasureDefinition) not in kpi:
-            raise ValueError(f"The selected KPI package has no measure definition {measure}.")
+        measure = reviewed_measure(row["measure"], reference, kpi)
         graph.add((asset, RDF.type, DS.MetricView))
         graph.add((asset, DS.implements, measure))
         relation = relate(graph, deployment, measure, asset, "implements-measure", capture, None,

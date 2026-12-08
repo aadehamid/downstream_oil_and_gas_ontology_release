@@ -10,7 +10,7 @@ from rdflib.namespace import PROV, RDF
 from export_technical_discovery import DS, export
 from test_export_technical_discovery import DEPLOY, TARGET, observation_graph
 from test_technical_deployment_mapping import (
-    DESIGN, MEASURE, SOURCE_NAME, TARGET_NAME, approved,
+    DESIGN, KPI_GRAPH, MEASURE, OTHER_GRAPH, SOURCE_NAME, TARGET_NAME, approved,
 )
 
 COMPLETED = DS["run-status/completed"]
@@ -107,3 +107,24 @@ def test_malformed_runtime_values_are_refused(recorded, family, field, value):
     reviewed["runtime"][family][0][field] = value
     with pytest.raises(ValueError, match="runtime builder|list of version IDs|nonempty string"):
         export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_reported_measure_requires_its_type_in_the_selected_kpi_graph(recorded):
+    raw, reviewed, reference = recorded
+    reviewed.pop("measures")
+    assertion = (MEASURE, RDF.type, DS.MeasureDefinition)
+    reference.graph.graph(KPI_GRAPH).remove(assertion)
+    reference.graph.graph(OTHER_GRAPH).add(assertion)
+    assert assertion in reference.graph
+
+    with pytest.raises(ValueError, match="selected KPI package has no measure definition"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_runtime_without_measure_records_does_not_require_a_kpi_graph(recorded):
+    raw, reviewed, reference = recorded
+    reviewed.pop("measures")
+    reviewed["runtime"].pop("reports")
+    reference.graph.remove_graph(KPI_GRAPH)
+    graph = observation_graph(export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference))
+    assert (DEPLOY["runtime/versions/output-1"], RDF.type, PROV.Entity) in graph

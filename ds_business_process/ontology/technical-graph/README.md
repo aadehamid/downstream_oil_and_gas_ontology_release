@@ -74,7 +74,7 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 | `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
 | `checks` | `id` and checked `asset`. |
 | `observations` | `id`, `check`, `version` of that asset, evaluating `run`, and reference `result` IRI. Optional `severity` uses the reference severity scheme and `observed_at` uses a timestamp with an explicit UTC offset. |
-| `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
+| `reports` | `id`, reported `version`, and the exact `measure` IRI of an active definition in the selected KPI version graph. |
 
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
 
