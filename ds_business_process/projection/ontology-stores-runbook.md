@@ -56,11 +56,14 @@ copying a bundle.
    Verify that Java reports version 21 for this setup. From the source
    checkout, run the setup check below against the selected package before
    opening the disposable stores. Save its report with the rehearsal log.
-5. Prepare two separate Neo4j Community 2025.06.2 test servers, for example
-   two local Neo4j Desktop instances. Check each local Bolt port and
-   install the pinned plugins on the source only. The Fuseki rehearsal
-   starts and stops its own JVM using the verified jar.
-   [Neo4j setup](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+5. Download the Neo4j Community 2025.06.2 Windows ZIP and extract two
+   copies. Start each copy from its own folder, in a separate terminal.
+   If you set `NEO4J_HOME`, set it to that copy's folder in that terminal.
+   Use separate local Bolt and HTTP ports. Install the pinned plugins
+   on the source copy only. The Fuseki rehearsal starts and stops its
+   own JVM using the verified jar.
+   [Neo4j Windows ZIP](https://neo4j.com/docs/operations-manual/current/installation/windows/#_install_neo4j_using_a_zip_archive)
+   · [Neo4j setup](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
    · [Fuseki setup](README.md#rehearse-the-release-in-fuseki)
 
 Keep portable tools outside the checkout and release bundle. In Git Bash,
