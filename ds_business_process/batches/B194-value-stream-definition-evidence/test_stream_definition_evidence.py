@@ -35,7 +35,13 @@ def test_value_stream_replay_withholds_only_the_reviewed_handoff():
     with (PROJECT / "migration/value-stream-flow-map.csv").open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     row, = (row for row in rows if row["decision"] == "DSBP-DEC-0326")
-    assert len(rows) == 4
+    reviewed_flows = HERE.parent / "B58-commercial-hydrocarbon-lifecycle/flow-dispositions.csv"
+    with reviewed_flows.open(newline="", encoding="utf-8") as stream:
+        earlier_rows = list(csv.DictReader(stream))
+    assert len(rows) == len(earlier_rows) + 1
+    assert {entry["subject"]: entry for entry in rows if entry["decision"] == "DSBP-DEC-0158"} == {
+        entry["subject"]: entry for entry in earlier_rows
+    }
     assert row["status"] == "withheld"
     assert tuple(URIRef(row[key]) for key in ("subject", "predicate", "object")) == EDGE
     assert tuple(row[key].rsplit("/", 1)[-1] for key in (
