@@ -135,3 +135,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q89. Which processes set enterprise risk criteria, assess exposure, coordinate site risks and manage specialist risks? (DSBP-DEC-0267, DSBP-DEC-0270 and DSBP-DEC-0273)
 - Q90. Which active processes sit directly under Legal & External Affairs? (DSBP-DEC-0290)
 - Q91. Which active processes sit directly under Procurement & Supply Chain (Goods and Services)? (DSBP-DEC-0291)
+- Q92. What do the two root groups cover, and how many active children does each have? (DSBP-DEC-0293)

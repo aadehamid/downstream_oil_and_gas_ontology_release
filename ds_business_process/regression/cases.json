@@ -478,5 +478,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q91-procurement-transactions"]
+  },
+  "root-definitions": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q92-root-definitions"]
   }
 }

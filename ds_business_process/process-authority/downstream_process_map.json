@@ -4,7 +4,7 @@
     "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000676",
     "level": 0,
     "name": "Downstream Operations",
-    "description": "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products.",
+    "description": "Navigation group for the business domains that develop, supply, move, make, market and deliver downstream products and services.",
     "children": [
       {
         "id": "DSBP-P-000001",
@@ -3920,7 +3920,7 @@
     "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000677",
     "level": 0,
     "name": "Enabling Functions",
-    "description": "The enterprise functions in scope that enable, govern, control, support, and provide shared services to the downstream operating businesses: Supply Chain Management, Finance, Shared Services, Process Excellence & IT, Human Resources, Legal & Corporate Communications, and Environment, Health & Safety.",
+    "description": "Navigation group for enterprise functions that support, govern and set direction for the downstream business.",
     "children": [
       {
         "id": "DSBP-P-000678",

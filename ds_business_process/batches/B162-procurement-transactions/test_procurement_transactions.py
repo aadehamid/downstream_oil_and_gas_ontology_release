@@ -11,7 +11,6 @@ from ds_business_process.validation.dsbp_checks import evidence, require_public_
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 PREVIOUS_TEST = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = PREVIOUS_TEST["CORE_OUTPUTS"]
 
 
 def test_procurement_additions_keep_order_maintenance_and_receipt_distinct():
@@ -39,5 +38,8 @@ def test_procurement_additions_keep_order_maintenance_and_receipt_distinct():
     assert not evidence(predecessor, graph, [])
 
 
-def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    PREVIOUS_TEST["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+def test_chain_reproduces_reviewed_procurement_outputs(tmp_path):
+    PREVIOUS_TEST["check_core_outputs"](
+        HERE / "build_candidate.py", PREVIOUS_TEST["CORE_OUTPUTS"], tmp_path,
+        expected_commit="bd382ebabb232a32cc0e153978c5d61c2b543dd6",
+    )

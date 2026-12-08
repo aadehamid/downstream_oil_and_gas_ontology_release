@@ -18736,15 +18736,16 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
-    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
+    skos:changeNote "B163 revises the scheme-root wording under DSBP-DEC-0293."@en,
+        "Revised by batch B13 under DSBP-DEC-0084."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "core 2.2.0 (2026-10-22): APQC mapping decision corrected from Review link to Rejected. Element 19948, Analyze internal operations (APQC 1.1.3.2), was the top-scoring candidate; the scheme root is not an analysis of internal operations, and its definition review linked no element (the decision of 2026-10-19, the decision of 2026-10-22)."@en ;
-    skos:definition "The operating businesses and value-chain domains in scope for the enterprise's downstream oil and gas model: Commercial & Marketing, Refining, and the Midstream transportation, terminaling, storage, and bulk-logistics activities that support downstream supply, distribution, and delivery of hydrocarbon feedstocks and refined products."@en ;
+    skos:definition "Navigation group for the business domains that develop, supply, move, make, market and deliver downstream products and services."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Midstream scope wording per review: in-scope Midstream activities support the downstream model; no categorical industry claim."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000676" ;
     skos:prefLabel "Downstream Operations"@en ;
-    skos:scopeNote "Scheme root, not a process or capability: groups the operating business domains in scope for the downstream enterprise model: Commercial & Marketing, Refining, and Midstream activities where they support downstream supply, terminaling, storage, transportation, distribution, and delivery. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Functions that enable, govern, or provide enterprise services to these operating domains are grouped under the sibling root Enabling Functions. This root does not assert that all industry Midstream activity is downstream; it defines the Midstream scope included in this enterprise taxonomy."@en ;
+    skos:scopeNote "Groups operating domains in the downstream reference. Includes Midstream & Logistics activities within the scope of that reference. The assigned processes and bodies retain authority, operational ownership and controls. Enterprise functions are grouped under Enabling Functions."@en ;
     skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
@@ -18899,16 +18900,17 @@ Out of scope: Communications strategy (DSBP-P-000478) | program execution/activa
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
-    skos:changeNote "Revised by batch B13 under DSBP-DEC-0084."@en,
+    skos:changeNote "B163 revises the scheme-root wording under DSBP-DEC-0293."@en,
+        "Revised by batch B13 under DSBP-DEC-0084."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B40 under DSBP-DEC-0115."@en ;
-    skos:definition "The enterprise functions in scope that enable, govern, control, support, and provide shared services to the downstream operating businesses: Supply Chain Management, Finance, Shared Services, Process Excellence & IT, Human Resources, Legal & Corporate Communications, and Environment, Health & Safety."@en ;
+    skos:definition "Navigation group for enterprise functions that support, govern and set direction for the downstream business."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-21. Scheme root approved per the structural-anchor review decision (definition + scope note; no horizon, domain, or relationships; no decision authority conferred by grouping). concept_type_check 'not-process' approved under the SCHEME_ROOT_APPROVED gate amendment (option A, the decision owner); primary_purpose and reference_sources populated because 1.2's approval gate, as it stood after an earlier change of 1.2, requires them on newly approved rows. Expanded preferred presentation 'Environment, Health, Safety & Government Reporting' for the L1 'EHS & Gov Reporting' is queued in the naming-pass artifact (batch 42 review); the L1 row is not edited."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000677" ;
     skos:prefLabel "Enabling Functions"@en ;
-    skos:scopeNote "Scheme root, not a process or capability: groups the enabling and governance functions in scope for the enterprise taxonomy. It carries no activities, processes, authority, ownership, controls, assets, or decision rights of its own. Authorities such as Finance, Treasury, Tax, Legal, Compliance, Security, IT, HR, EHS, and Data Governance are exercised by named processes, capabilities, governance bodies, and delegated authorities within or across these functions; grouping under this root does not itself confer authority. Operating domains are grouped under the sibling root Downstream Operations."@en ;
+    skos:scopeNote "Groups enterprise functions in the downstream reference. Strategy & Business Development sets enterprise direction within its assigned scope. The assigned processes and bodies retain authority, operational ownership and controls. Operating domains are grouped under Downstream Operations."@en ;
     skos:topConceptOf <https://w3id.org/mpc/ontology/modules/core> ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> ;
