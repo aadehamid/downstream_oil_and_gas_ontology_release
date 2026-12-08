@@ -1,6 +1,6 @@
 # Party evidence for accounts, agreements, sites and stages
 
-The bibliography inventory on `ec0cc575` lists 15 Party gaps. The [identifier, contact and transaction review](party-reference-scope.md) covers nine. This record covers the other six. The proposed definitions preserve the current declared types and established commercial boundaries.
+On `ec0cc575`, Party had 15 class and property declarations without complete public bibliography. DSBP-DEC-0323 applied evidence to nine in B191. The six remaining declarations are listed below. [B191 application](../batches/B191-core-party-reference-evidence/README.md) · [Identifier, contact and transaction evidence](party-reference-scope.md) The proposed definitions preserve the current declared types and established commercial boundaries.
 
 | Term | Proposed definition | Source and limit |
 | --- | --- | --- |
