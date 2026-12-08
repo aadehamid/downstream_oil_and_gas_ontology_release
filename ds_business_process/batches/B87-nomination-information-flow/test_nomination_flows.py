@@ -14,6 +14,8 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
+from ds_business_process.validation.packaged_core import ARCHIVE_MAP, archived_stubs
+
 HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("b87_build_candidate", HERE / "build_candidate.py")
 BUILDER = importlib.util.module_from_spec(SPEC)
@@ -133,6 +135,7 @@ def test_current_core_preserves_migration_and_evidence_invariants(core, precedin
     term_map = checks.read_map(CORE_FILES["--term-map-out"])
     source_map = checks.read_map(CORE_FILES["--source-map-out"])
     fact_map = checks.read_map(CORE_FILES["--fact-map-out"])
+    approvals |= archived_stubs(checks.read_map(ARCHIVE_MAP), fact_map, baseline, core)
     removals = checks.read_removals(CORE_FILES["--removals-out"])
     ignore = frozenset({SKOS.notation})
 

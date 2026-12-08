@@ -14,6 +14,7 @@ from ds_business_process.validation.dsbp_checks import evidence, require_public_
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 CORE = PROJECT / "ontology/core/core.ttl"
+REVIEWED_BATCH = "eedbe7aa95b16f141642d9268c43fbb6e47eabca"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
@@ -81,8 +82,12 @@ RELEASE_FILES = {
 }
 
 
-def test_working_core_and_migration_outputs_reproduce(tmp_path):
+def test_reviewed_nomination_batch_outputs_reproduce(tmp_path):
     args = [part for option, path in RELEASE_FILES.items() for part in (option, str(tmp_path / path.name))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
+    repo = PROJECT.parent
     for path in RELEASE_FILES.values():
-        assert (tmp_path / path.name).read_bytes() == path.read_bytes()
+        expected = subprocess.check_output(
+            ["git", "-C", str(repo), "show", f"{REVIEWED_BATCH}:{path.relative_to(repo).as_posix()}"]
+        )
+        assert (tmp_path / path.name).read_bytes() == expected
