@@ -91,6 +91,8 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == render_pack.FILES
     for name in render_pack.EXAMPLES:
         assert answers.read_json(output / name).catalogue_version == cat.version
+    for name in render_pack.TRAINING_FILES:
+        assert (output / name).read_bytes() == (render_pack.HERE / name).read_bytes()
     saved = json.loads((output / "pick-lists.json").read_bytes())
     assert saved["lists"]["measure-natures"] == built["lists"]["measure-natures"]
     html = (output / render_pack.HTML).read_text()
@@ -125,13 +127,18 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
                                "answers": {"4.1": "yes", classification.MEASURE_NATURE: classification.MARKET}})
     assert record.answers[classification.MEASURE_NATURE] == classification.MARKET
     render_pack.render(source, index, output, verify=True)
-    for name in (render_pack.HTML, guide.ARCHITECT, guide.EXPLAINER, *render_pack.EXAMPLES):
+    model = "examples/onboarding/specialist/draft/model.ttl"
+    for name in (render_pack.HTML, guide.ARCHITECT, guide.EXPLAINER, *render_pack.EXAMPLES, model):
         artifact = output / name
         original = artifact.read_bytes()
         artifact.write_text("stale", encoding="utf-8")
         with pytest.raises(ValueError, match=f"intake pack is stale: {name}"):
             render_pack.render(source, index, output, verify=True)
         artifact.write_bytes(original)
+    extra_directory = (output / model).parent / "extra"
+    extra_directory.mkdir()
+    with pytest.raises(ValueError, match="intake pack inventory differs"):
+        render_pack.render(source, index, output, verify=True)
 
 
 @pytest.mark.parametrize("format", ["json", "xlsx"])

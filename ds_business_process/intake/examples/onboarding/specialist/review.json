@@ -1,0 +1,60 @@
+{
+  "format": 2,
+  "answerSha256": "3e477ba999b37b621c78f9986177851a69fddc7fb64daa90884bae57ee0e2aba",
+  "checkSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "drafter": {
+    "name": "Fictional drafter",
+    "kind": "model",
+    "family": "Training family A",
+    "execution": {
+      "provider": "by-hand",
+      "assistant": "Fictional drafter",
+      "model": "",
+      "model_version": "",
+      "endpoint": "",
+      "approved_by": "Fictional training operator",
+      "approved_on": "2026-12-06",
+      "asked_on": "2026-12-07",
+      "skills": [
+        {
+          "path": "skills/ontology/SKILL.md",
+          "sha256": "76f4c10ed551e17f82fadc5177389be61c3dce49f701205928085610c571143d"
+        }
+      ],
+      "prompt_sha256": "7cc8cdc68c6b65f217bee80703c450f5352a8153e6037935b5dea36d13090e73",
+      "output_sha256": "ad781b50aac4ba405ffdd3e15452997152191951b8441a2f860584559ecc9d18"
+    }
+  },
+  "reviewer": {
+    "name": "Fictional reviewer",
+    "kind": "model",
+    "family": "Training family B",
+    "execution": {
+      "provider": "by-hand",
+      "assistant": "Fictional reviewer",
+      "model": "",
+      "model_version": "",
+      "endpoint": "",
+      "approved_by": "Fictional training operator",
+      "approved_on": "2026-12-06",
+      "asked_on": "2026-12-07",
+      "skills": [
+        {
+          "path": "skills/ontology/SKILL.md",
+          "sha256": "76f4c10ed551e17f82fadc5177389be61c3dce49f701205928085610c571143d"
+        }
+      ],
+      "prompt_sha256": "fb2c61aa72084ee58dbb592e8ca1956da5c078c4f7432ec8d8ed0ae1d5647627",
+      "output_sha256": "8d6f38195358846b4753c0851b86c25b077d7ea8725595d57ee1b5d9639a1743"
+    }
+  },
+  "reviewedOn": "2026-12-07",
+  "recordedIn": "Fictional specialist training review",
+  "verdict": "PASS",
+  "findings": [
+    {
+      "finding": "A related SKOS concept could belong to a scheme other than Core.",
+      "resolution": "The shape checks the process ID and Core scheme. The negative examples include a business domain."
+    }
+  ]
+}

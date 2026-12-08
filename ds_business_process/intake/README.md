@@ -784,8 +784,11 @@ the selected preview's `--source` and `--index`. Use `--out "$report"`
 to save the report. Include `owlrl==7.6.2` among the uv dependencies for
 these specialist checks.
 
-Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
-to record a training review and create the proposal from the report.
+Copy the [fictional review record](examples/onboarding/specialist/review.json)
+to your operator directory and replace its zero `checkSha256` with the
+SHA-256 of the new mechanical report. Keep the sample form's answers
+unchanged for this rehearsal. Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
+to create the proposal from the report and review.
 Create a training approval with scope `rehearsal` and the proposal's
 digest. Repeat the verified specialist proposal command with the same
 draft inputs, `--preview` and `--rehearse-module-registration "$work"`.
