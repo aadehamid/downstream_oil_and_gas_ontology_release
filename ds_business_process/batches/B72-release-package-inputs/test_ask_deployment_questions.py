@@ -1,13 +1,15 @@
 """Exercise the boundaries of the read-only deployment questions."""
 
 from hashlib import sha256
+import json
 
 import pyoxigraph as ox
 import pytest
 from rdflib import Graph, Literal
 from rdflib.namespace import DCTERMS, PROV, RDF, SKOS
 
-from ask_deployment_questions import DPROD, DS, ODRL, governance_evidence, selected_design
+from ask_deployment_questions import DPROD, DS, ODRL, QUESTIONS, fixed_query, governance_evidence, main, selected_design
+from replay_questions import PROJECT, REGRESSION, scoped_graph
 from test_export_technical_discovery import DEPLOY
 
 
@@ -83,3 +85,60 @@ def test_design_contributes_only_the_type_of_a_reviewed_product(tmp_path):
     path.write_text(text + "# changed\n")
     with pytest.raises(ValueError, match="differs from its reviewed SHA-256"):
         selected_design(graph, DEPLOY, name, path)
+
+
+@pytest.fixture
+def deployment_cases():
+    cases = json.loads((REGRESSION / "cases.json").read_bytes())
+    selected = {}
+    for case in cases.values():
+        names = set(QUESTIONS) & set(case["queries"])
+        if not names:
+            continue
+        modules = {name: Graph().parse(PROJECT / "ontology" / name / f"{name}.ttl")
+                   for name in case["modules"]}
+        graph = scoped_graph(case, modules)
+        selected.update((name, graph) for name in names)
+    return selected
+
+
+@pytest.mark.parametrize("name, system, count", [
+    ("q46c-reported-source-chain-quality", "source-system-impact", 3),
+    ("q46d-recorded-governance-dependencies", "source-system-impact", 3),
+    ("q47c-source-system-deployment-impact", "source-system-impact", 3),
+    ("q48c-recorded-replacement-coverage", "replacement-coverage", 3),
+])
+def test_question_system_and_measure_filters_use_actual_answers(deployment_cases, name, system, count):
+    graph = deployment_cases[name]
+    # The synthetic fixtures place their profile terms under this prefix.
+    deployment = {"profile/": "https://example.org/deployment-profile/"}
+    selected_system = f"https://example.org/{system}/meteringSystem"
+    columns, rows = fixed_query(graph, deployment, name, system=selected_system)
+    assert len(rows) == count
+    assert all(str(row[columns.index("system")]) == selected_system for row in rows)
+    _, unknown_system = fixed_query(graph, deployment, name, system="https://example.org/unknown")
+    assert not unknown_system
+
+    if "measure" in columns:
+        measure = str(DS["measure/DSBP-M-000001"])
+        _, measure_rows = fixed_query(graph, deployment, name, measure=measure)
+        assert len(measure_rows) == (1 if name.startswith("q47c") else count)
+        assert all(str(row[columns.index("measure")]) == measure for row in measure_rows)
+        _, unknown_measure = fixed_query(graph, deployment, name, measure="https://example.org/unknown")
+        assert not unknown_measure
+
+
+@pytest.mark.parametrize("style", ["json", "csv"])
+def test_main_serializes_the_selected_answer(monkeypatch, capsys, style):
+    import ask_deployment_questions as command
+
+    monkeypatch.setattr(command, "run", lambda _: {"columns": ["measure", "evidence"],
+                                                  "rows": [["urn:measure", None]]})
+    args = [QUESTIONS[0], "--release-tree", "bundle", "--index", "index.json",
+            "--technical-dataset", "graph.nq", "--technical-sha256", "digest", "--format", style]
+    assert main(args) == 0
+    out = capsys.readouterr().out
+    if style == "json":
+        assert json.loads(out)["rows"] == [["urn:measure", None]]
+    else:
+        assert out == "measure,evidence\nurn:measure,\n"
