@@ -176,6 +176,12 @@ def record_file(args, destination, document, *, verify, description):
             decision = approval.verify(approval_bytes, content,
                                        preview=document["selection"]["preview"], route=proposal["route"],
                                        signoff_roles=proposal["signOffStatements"], kind=proposal["kind"])
+            if args.retain_approval is not None:
+                for root in roots:
+                    verifier.protect_output_paths(
+                        [args.retain_approval], [*protected, destination, args.approval], root,
+                    )
+                write_new_file(verifier, args.retain_approval, approval_bytes, "retained approval record")
             if args.stage_source_patch is not None:
                 if proposal["kind"] == "core-process-addition":
                     from ds_business_process.intake import core_process_source as source_patch
@@ -367,24 +373,25 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
     parser.add_argument("--reference-table-evidence", type=Path, help="Public sources and locators for table items.")
-    module_output = parser.add_mutually_exclusive_group()
-    module_output.add_argument("--stage-reference-table-source", type=Path,
+    approval_output = parser.add_mutually_exclusive_group()
+    approval_output.add_argument("--stage-reference-table-source", type=Path,
                                    help="Build a source archive from a verified reference-table proposal.")
-    module_output.add_argument("--stage-vocabulary-source", type=Path,
+    approval_output.add_argument("--stage-vocabulary-source", type=Path,
                                    help="Build a source archive from a verified vocabulary plan.")
-    module_output.add_argument("--stage-vocabulary-registration", type=Path,
+    approval_output.add_argument("--stage-vocabulary-registration", type=Path,
                                    help="Prepare a Git patch for registering a verified vocabulary.")
-    module_output.add_argument("--stage-reference-table-registration", type=Path,
+    approval_output.add_argument("--stage-reference-table-registration", type=Path,
                                help="Prepare a Git patch for registering a verified reference table.")
-    module_output.add_argument("--stage-module-draft-registration", type=Path,
+    approval_output.add_argument("--stage-module-draft-registration", type=Path,
                                help="Prepare a Git patch for registering a reviewed specialist draft.")
-    module_output.add_argument("--verify-module-registration", type=Path,
+    approval_output.add_argument("--verify-module-registration", type=Path,
                                help="Check the installed module registration in this source checkout.")
-    module_output.add_argument("--verify-module-source", type=Path,
+    approval_output.add_argument("--verify-module-source", type=Path,
                                help="Check the registered model, shapes and module regression files.")
-    module_output.add_argument("--rehearse-module-registration", type=Path,
+    approval_output.add_argument("--rehearse-module-registration", type=Path,
                                help="Apply a training registration and check its preview in a new directory.")
     parser.add_argument("--approval", type=Path, help="Check an approval record against a saved plan.")
+    approval_output.add_argument("--retain-approval", type=Path, help="Save the exact verified approval bytes in a new file.")
     parser.add_argument("--stage-source-patch", type=Path, help="Rebuild an approved ontology plan into a Git patch.")
     parser.add_argument("--preview", action="store_true", help="Use a marked preview index.")
     linked_kpi.add_prerequisite_arguments(parser)
@@ -459,6 +466,11 @@ def main(argv=None, *, prog=None):
         parser.error("--deployment is unavailable for reference-table proposals")
     if table_plan is not None and args.stage_source_patch is not None:
         parser.error("--stage-source-patch is unavailable for reference-table proposals")
+    if args.retain_approval is not None:
+        if args.approval is None:
+            parser.error("--retain-approval requires --approval and a saved plan")
+        if args.stage_source_patch is not None:
+            parser.error("Retain the verified approval in a separate command.")
     if args.stage_source_patch is not None and args.approval is None:
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
@@ -522,6 +534,8 @@ def main(argv=None, *, prog=None):
                 print("The registered model, shapes and module regression files match the approved registration.")
             if args.rehearse_module_registration is not None:
                 print(f"The registered preview and its competency questions passed in {args.rehearse_module_registration}.")
+            if args.retain_approval is not None:
+                print(f"Saved the verified approval record as {args.retain_approval.name}.")
             if args.stage_source_patch is not None:
                 print(f"Saved the rebuilt source patch as {args.stage_source_patch.name}.")
             if args.stage_vocabulary_source is not None:

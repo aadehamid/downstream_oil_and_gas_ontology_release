@@ -233,6 +233,12 @@ The checker verifies that the plan can be regenerated and that the record
 identifies those exact bytes and includes every required role. Check the
 decision and signers through the project's approval procedure. Keep the
 approval record with the plan and restrict access as you do for the filled form.
+
+To retain a copy of the checked approval for review, add
+`--retain-approval "$retained"` to the plan verification command. Use a new
+file in the operator directory outside the checkout, bundle and intake pack.
+The command copies the verified record byte for byte, including the signed
+words. Run patch staging separately.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
 ## Stage a source patch for a measure term change

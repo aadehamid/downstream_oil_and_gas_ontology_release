@@ -275,6 +275,56 @@ def test_approval_requires_saved_plan_verification(tmp_path, capsys, package, ot
     assert "--approval requires --verify-term-change" in capsys.readouterr().err
 
 
+def test_retain_approval_requires_an_exact_verified_plan_and_writes_once(tmp_path, capsys, package):
+    _, _, source, options = package
+    form = tmp_path / "form.json"
+    form.write_text(answers.dumps(filled(T2="Updated label")), encoding="utf-8")
+    plan = tmp_path / "proposal.json"
+    args = ["check", str(form), *options]
+    assert intake_main([*args, "--propose-term-change", str(plan)]) == 0
+    plan_bytes = plan.read_bytes()
+
+    approval_file = tmp_path / "signed.json"
+    record = approvals(plan_bytes)
+    record["signatures"]["architect"]["name"] = "Éloïse O’Connor"
+    record["signatures"]["architect"]["words"] = "Approved for this exercise.\nRetain these exact words."
+    signed_bytes = (json.dumps(record, ensure_ascii=False, indent=3) + "\n").encode()
+    approval_file.write_bytes(signed_bytes)
+    verify = [*args, "--verify-term-change", str(plan), "--approval", str(approval_file)]
+    retained = tmp_path / "retained.json"
+
+    for protected in (form, plan, approval_file, source / "retained.json"):
+        with pytest.raises(SystemExit) as refused:
+            intake_main([*verify, "--retain-approval", str(protected)])
+        assert refused.value.code == 2
+        assert "protected input" in capsys.readouterr().err
+    assert not (source / "retained.json").exists()
+
+    with pytest.raises(SystemExit) as combined:
+        intake_main([*verify, "--retain-approval", str(retained), "--stage-source-patch", str(tmp_path / "change.patch")])
+    assert combined.value.code == 2
+    assert "separate command" in capsys.readouterr().err
+    assert not retained.exists()
+
+    assert intake_main([*verify, "--retain-approval", str(retained)]) == 0
+    assert "Saved the verified approval record" in capsys.readouterr().out
+    assert retained.read_bytes() == signed_bytes
+    with pytest.raises(SystemExit) as existing:
+        intake_main([*verify, "--retain-approval", str(retained)])
+    assert existing.value.code == 2
+    assert "already exists" in capsys.readouterr().err
+    assert retained.read_bytes() == signed_bytes
+
+    unused = tmp_path / "unused.json"
+    plan.write_bytes(plan_bytes + b"\n")
+    with pytest.raises(SystemExit) as changed:
+        intake_main([*verify, "--retain-approval", str(unused)])
+    assert changed.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+    assert not unused.exists()
+    assert approval_file.read_bytes() == signed_bytes
+
+
 @pytest.mark.parametrize(("source", "locator", "message"), [
     ("", "", "public source IRI"),
     (str(PUBLIC), "", "supporting locator"),
