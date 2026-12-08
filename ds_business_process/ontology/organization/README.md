@@ -2,6 +2,8 @@
 
 The Organization module defines organization role types and the terms for assigning responsibility to a Core process. A responsibility assignment names the process, the role and a RACI level: Responsible, Accountable, Consulted or Informed. A role type describes a function that an organization can use in its own design.
 
+Accountable means that a role answers for the process outcome. The applicable procedure establishes who signs off. A control record names the controlling and controlled entities, the source and the date the source describes. It includes an ownership share when the source supports that share for those entities and that date. [Organization evidence and decisions](../../batches/B186-organization-evidence/README.md)
+
 The reference graph lists the role types and their public sources. The candidate records typical process assignments as [outstanding](../../batches/B31-organization-module/owed-raci.csv). Until those assignments land, use the role type query to inspect coverage. Use a company's own assignment graph to answer who is accountable in that company. Load it with Organization and Core.
 
 ## Responsibility queries

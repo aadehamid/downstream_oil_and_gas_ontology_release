@@ -1,3 +1,5 @@
+https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en
+https://standards.aasb.gov.au/aasb-10-mar-2020
 https://w3id.org/ds-bp/ontology/ControlRelationship
 https://w3id.org/ds-bp/ontology/OrganizationalUnitType
 https://w3id.org/ds-bp/ontology/OrganizationalUnitTypes
@@ -42,6 +44,7 @@ https://w3id.org/mpc/ontology/source/downstream-process-map
 https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3
 https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2
 https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/
+https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format
 https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model
 https://www.onetonline.org/link/summary/13-1023.00
 https://www.onetonline.org/link/summary/13-1041.00
@@ -50,4 +53,5 @@ https://www.onetonline.org/link/summary/13-2041.00
 https://www.onetonline.org/link/summary/19-2031.00
 https://www.onetonline.org/link/summary/51-8093.00
 https://www.onetonline.org/link/summary/53-7121.00
+https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf
 https://www.w3.org/TR/vocab-org/
