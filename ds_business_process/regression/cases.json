@@ -565,5 +565,23 @@
     "queries": [
       "q105-energy-reporting-scope"
     ]
+  },
+  "safety-reporting-populations": {
+    "modules": [
+      "core",
+      "kpi",
+      "party"
+    ],
+    "default_graph_shapes": [
+      "core",
+      "kpi"
+    ],
+    "fixtures": [
+      "regression/fixtures/safety-reporting-populations.ttl"
+    ],
+    "local_fixture_namespace": "https://example.org/dsbp/safety-reporting/",
+    "queries": [
+      "q106-safety-reporting-populations"
+    ]
   }
 }

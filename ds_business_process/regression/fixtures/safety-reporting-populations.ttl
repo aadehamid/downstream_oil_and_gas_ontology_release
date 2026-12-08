@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/dsbp/safety-reporting/> .
+
+ex:hostEmployee ex:employment "employee" ; ex:supervisor "host" ; ex:control "host" .
+ex:temporaryWorker ex:employment "non-employee" ; ex:supervisor "host" ; ex:control "host" .
+ex:contractorWorker ex:employment "non-employee" ; ex:supervisor "contractor" ; ex:control "host" .
+ex:otherWorker ex:employment "non-employee" ; ex:supervisor "contractor" ; ex:control "other" .
+
+ex:facilityHours ex:asset "refinery" ; ex:workScope "facility-operations" ; ex:hours 140 .
+ex:majorConstructionHours ex:asset "refinery" ; ex:workScope "major-construction" ; ex:hours 35 .
+ex:terminalHours ex:asset "terminal" ; ex:workScope "facility-operations" ; ex:adoptedApiAdaptation true ; ex:hours 40 .
+ex:retailHours ex:asset "retail" ; ex:workScope "facility-operations" ; ex:hours 27 .

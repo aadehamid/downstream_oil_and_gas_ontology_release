@@ -1,0 +1,10 @@
+scheme,record,population,measure,hours
+API RP 754,https://example.org/dsbp/safety-reporting/facilityHours,applicable facility work hours,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,140
+API RP 754,https://example.org/dsbp/safety-reporting/terminalHours,applicable facility work hours,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,40
+GRI 403-9,https://example.org/dsbp/safety-reporting/contractorWorker,controlled non-employees,,
+GRI 403-9,https://example.org/dsbp/safety-reporting/hostEmployee,employees,,
+GRI 403-9,https://example.org/dsbp/safety-reporting/temporaryWorker,controlled non-employees,,
+OSHA 1904.31,https://example.org/dsbp/safety-reporting/contractorWorker,contractor log,,
+OSHA 1904.31,https://example.org/dsbp/safety-reporting/hostEmployee,host log,,
+OSHA 1904.31,https://example.org/dsbp/safety-reporting/otherWorker,contractor log,,
+OSHA 1904.31,https://example.org/dsbp/safety-reporting/temporaryWorker,host log,,

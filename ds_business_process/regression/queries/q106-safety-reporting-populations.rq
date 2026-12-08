@@ -1,0 +1,39 @@
+# Q106. Which reporting populations apply in the illustrative OSHA, GRI and API cases?
+# The fixture covers selected conditions. It does not decide recordability or scheme applicability for a real site.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX ex: <https://example.org/dsbp/safety-reporting/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX m: <https://w3id.org/ds-bp/ontology/measure/>
+
+SELECT DISTINCT ?scheme ?record ?population ?measure ?hours WHERE {
+  {
+    proc:DSBP-P-000729 dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf> .
+    ?record ex:employment ?employment ; ex:supervisor ?supervisor .
+    BIND("OSHA 1904.31" AS ?scheme)
+    BIND(IF(?employment = "employee" || ?supervisor = "host", "host log", "contractor log") AS ?population)
+  }
+  UNION
+  {
+    proc:DSBP-P-000729 dcterms:source <https://www.globalreporting.org/pdf.ashx?id=12565&page=1> .
+    ?record ex:employment ?employment ; ex:control ?control .
+    FILTER(?employment = "employee" || ?control = "host")
+    BIND("GRI 403-9" AS ?scheme)
+    BIND(IF(?employment = "employee", "employees", "controlled non-employees") AS ?population)
+  }
+  UNION
+  {
+    VALUES ?rate { m:DSBP-M-000019 m:DSBP-M-000021 }
+    ?rate dsbp:hasComponent ?component .
+    ?component dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ;
+        dsbp:componentMeasure ?measure .
+    ?measure dsbp:isMeasureOf proc:DSBP-P-000716 ;
+        dsbp:measurePopulation/dcterms:source <https://www.api.org/-/media/files/oil-and-natural-gas/refining/process%20safety/api-guide-to-report-pses-2022.pdf> .
+    ?record ex:asset ?asset ; ex:workScope "facility-operations" ; ex:hours ?hours .
+    FILTER(?asset = "refinery" || (?asset IN ("terminal", "retail") &&
+        EXISTS { ?record ex:adoptedApiAdaptation true }))
+    BIND("API RP 754" AS ?scheme)
+    BIND("applicable facility work hours" AS ?population)
+  }
+}
+ORDER BY ?scheme ?record
