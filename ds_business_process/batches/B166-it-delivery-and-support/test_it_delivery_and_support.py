@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import runpy
+import subprocess
 
 from rdflib import Namespace
 from rdflib.namespace import DCTERMS, SKOS
@@ -55,4 +56,16 @@ def test_it_delivery_and_support_preserve_the_existing_authorities():
 
 
 def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+    expected_commit = "b2c9e5292e800ed396cb6817fd0970cc676a1522"
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py",
+        RELEASE_FILES,
+        tmp_path,
+        expected_commit=expected_commit,
+    )
+    repo = HERE.parents[2]
+    for path in RELEASE_FILES.values():
+        revision = f"{expected_commit}:{path.relative_to(repo).as_posix()}"
+        assert path.read_bytes() == subprocess.check_output(
+            ["git", "-C", str(repo), "show", revision]
+        )
