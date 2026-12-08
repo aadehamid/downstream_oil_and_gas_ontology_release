@@ -567,7 +567,7 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
   --expected "$expected_deployment" --observed "$observed_deployment" > "$comparison_report"
 ```
 
-The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
+The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. If the lineage shows an expected source that a readable metric-view definition does not name, the report keeps the lineage evidence and lists the definition's sources for review. Check when the recorded lineage ran and inspect the saved definition before proposing a change. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
 For a missing table in a managed schema, the report lists unmodeled
 tables in that schema. Each candidate records the evidence that matched.

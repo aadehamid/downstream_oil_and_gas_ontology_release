@@ -89,6 +89,30 @@ def test_comparison_distinguishes_scope_observed_types_lineage_and_definition_fa
     assert all(row.get("table") != "example.sales.noise" for row in rows)
 
 
+def test_definition_difference_remains_visible_when_lineage_supports_the_edge():
+    expected, observed = documents()
+    relation = edge("example.sales.items", "example.views.summary")
+    observed["table_edges"].append(relation)
+
+    report = compare.comparison(expected, observed)
+
+    assert {"kind": "table_edge", **relation, "status": "verified",
+            "evidence": ["table_lineage"]} in report["rows"]
+    finding = {
+        "kind": "metric_view_source", **relation, "status": "review_required",
+        "evidence": ["table_lineage"], "definition_sources": ["example.sales.orders"],
+    }
+    report.update(expectedSha256=sha256(json.dumps(expected).encode()).hexdigest(),
+                  observedSha256=sha256(json.dumps(observed).encode()).hexdigest())
+    comparison_bytes = json.dumps(report).encode()
+    recorded = review.record_decisions(comparison_bytes, review.export_decisions(comparison_bytes).encode())
+    assert finding in [row["finding"] for row in recorded["rows"]]
+    assert not any(
+        row["kind"] == "metric_view_source" and row["target"] == "example.views.denied"
+        for row in report["rows"]
+    )
+
+
 def test_table_rename_uses_the_complete_source_set_and_preserves_ambiguity():
     expected, observed = documents()
     orders, items = "example.sales.orders", "example.sales.items"

@@ -228,6 +228,11 @@ def comparison(expected, observed, *, as_of_us=None):
             evidence.append("table_lineage")
         if evidence:
             rows.append(relation | {"status": "verified", "evidence": evidence})
+            if parsed.get("status") == "interpreted" and source not in sources:
+                rows.append(relation | {
+                    "kind": "metric_view_source", "status": "review_required",
+                    "evidence": evidence, "definition_sources": sources,
+                })
         else:
             covered = source in inventory and target in inventory
             has_evidence = target in incoming or parsed.get("status") == "interpreted"
