@@ -1,6 +1,6 @@
 # Workforce reporting evidence
 
-Three independent downstream operators publish year-end employee headcounts. This supports the workforce reporting activity in DSBP-P-000784, under Human Resources by DSBP-DEC-0116. The filings establish the reporting practice and population. DSBP-DEC-0297 supplies the local handoff from Human Resources to the corporate reporting process.
+Three independent downstream operators publish year-end employee headcounts. This supports the workforce reporting activity in DSBP-P-000784, under Human Resources by DSBP-DEC-0116. The filings establish the reporting practice and population. DSBP-DEC-0116 records the handoff. Human Resources supplies workforce content and Finance handles statutory filing. DSBP-DEC-0297 retains those responsibilities.
 
 | Issuer | Original evidence |
 | --- | --- |
