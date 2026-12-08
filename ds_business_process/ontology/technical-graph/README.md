@@ -162,6 +162,34 @@ Live query execution and Enterprise target verification remain open.
 · [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
 · [Neo4j read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
 
+### Confirm roles for the earlier composite questions
+
+Use the captured schema and its reviewed SHA-256. The proposal uses
+observed label names, keys and directed relationship types. If it finds
+more than one plausible name or path, it leaves that role blank. Use
+the [role definitions](../../batches/B72-release-package-inputs/composite_question_roles.py)
+to verify what each selected item represents in its constituent graph.
+
+Run `confirm_composite_roles.py propose` with `--schema` and
+`--schema-sha256`. Save the JSON in the operator directory. Review its
+`bindings` against the source evidence. Fill every required role. For a
+path, supply the ordered list of observed triples. Each triple gives the
+start label, relationship type and end label in that order.
+
+Verify the reviewed map with its recorded digest.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/confirm_composite_roles.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/confirm_composite_roles.py verify \
+    --schema "$approved_schema" --schema-sha256 "$approved_sha256" \
+    --mapping "$role_mapping" --mapping-sha256 "$role_mapping_sha256"
+```
+
+The command verifies names, label scope and path continuity against the
+exact approved capture. Rerun the composite schema check before using
+the map. These steps prepare the mapping. Live query execution still
+needs its own verification.
+
 ## Rehearse the Technical Graph in RDF stores
 
 Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. It checks that implemented and reported measures have active definitions in the selected KPI version graph. A marked preview is for rehearsal.
