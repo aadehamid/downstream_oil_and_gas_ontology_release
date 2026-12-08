@@ -35,3 +35,27 @@ The [comparison file ledger](../migration/databricks-comparison-files.csv) trace
 | Use a Genie filter title to suggest measure links and possible second sources | Retain the title and SQL, resolve the configured view and check the metric formula against the reference definition. Compare the candidate with the recorded bindings, check other configured views with no reviewed match, and keep ambiguous suggestions open. The former title score and inferred table are review cues in the frozen baseline. The current collector retains the underlying evidence and the reviewed binding records a confirmed implementation. [Genie review steps](README.md#review-a-genie-measure-suggestion) · [Genie tests](../batches/B72-release-package-inputs/test_discover_genie.py) |
 | Report the age of the latest observed incoming event and allow the check to be omitted | Set the age limit and comparison time when the deployment needs the check. Compare UTC epoch microseconds. Keep missing evidence and inconsistent timestamps visible. [Freshness procedure](README.md#compare-intended-and-observed-deployment-metadata) · [Comparison tests](../batches/B72-release-package-inputs/test_compare_deployment.py) |
 | Carry rejected findings forward and propose corrections | Keep per-row status and evidence in the comparison. The reviewer records each decision. Carry a rejection into the review only when the earlier record verifies and the expected deployment and finding match. Keep unsupported corrections for follow-up. The planner stages supported changes against the approved plan. [Review tests](../batches/B72-release-package-inputs/test_review_deployment_comparison.py) · [Correction tests](../batches/B72-release-package-inputs/test_plan_deployment_corrections.py) |
+
+## Trace the predecessor cut and its fixtures
+
+The [cut file ledger](../migration/databricks-deployment-cut-files.csv)
+traces the 1.2 cut program, tests and fixtures at `ddf6b68`. The older
+program combined deployment review, changes to the Data Product source,
+package rebuild, and a local commit and tag. Use the following procedures
+for the same kinds of work.
+
+| 1.2 cut behavior | Current procedure and evidence |
+| --- | --- |
+| Read the comparison and decision spreadsheet, preserve rejections and stop on unresolved required rows | Export the review from the exact comparison. Keep every row with its evidence. Record the reviewer and decision, verify the saved review, and carry a matching rejection from verified earlier files. The correction stage refuses unresolved required rows. [Review tests](../batches/B72-release-package-inputs/test_review_deployment_comparison.py) · [Plan and stage tests](../batches/B72-release-package-inputs/test_plan_deployment_corrections.py) |
+| Apply accepted column or table changes | Stage the correction against the exact comparison and approved plan. A column rename needs acceptance of the missing name and its single candidate, and keeps the original declared metadata. A table rename updates its declared direct links. The stage writes the replacement description as a separate result. It does not change the Spark table or the published ontology. [Correction procedure](README.md#plan-deployment-corrections) |
+| Remove old objects, record replacements, change a measure link or follow up a missing decision | Examine the original finding and recorded decision. Keep corrections the plan cannot apply in the follow-up list. Review replacement and measure bindings with the exact deployment inputs. Route reference changes through the owning module and release review. [Reviewed deployment bindings](../ontology/technical-graph/README.md#add-reviewed-deployment-bindings) · [Change procedure](../HOW-TO-UPDATE.md#classify-the-change-before-editing) |
+| Choose a version, rebuild the packages and intake pack, and record the cut | Keep the source change and exact approval together. Use the reviewed version plan and dependency pins, assemble the candidate in its own directory, and rebuild the intake pack and viewers from the verified index. Retain the comparison, decision, build results and prior package. Use the project's approval and publication process for release commits and tags. [Release version and dependency checks](../batches/B72-release-package-inputs/README.md#rehearse-a-version-change) |
+| Refuse stale inputs or partial success and recover from Git or packaging failure | Start a new candidate output with the same verified inputs after diagnosing the failure. Keep the original expected deployment and prior package selection. Verify the current target when a write may have occurred. The approved comparison and plan must replay against their exact inputs. The old cut's in-place restoration and tag retry remain part of the historical workflow. [Replacement evidence](../HOW-TO-UPDATE.md#check-a-replacement-bundle) · [Recovery](ontology-stores-runbook.md#trace-the-12-store-runner) |
+
+The original report fixture contains 28 findings. Its four accepted decisions
+cover two column spelling changes, one column rename and one proposed
+second measure source. The current tests generate review inputs for table
+and column spelling differences, unique and ambiguous renames, unmodeled
+objects and edges, and refused changes. Keep the old report and spreadsheet
+at their pinned paths for historical replay. The proposal to supersede
+these fixtures needs approval in the exact release exclusion list.
