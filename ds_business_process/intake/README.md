@@ -395,7 +395,7 @@ The [migration ledger](../migration/ai-intake-procedure-files.csv) traces the pr
 | Draft a module with new modelling | Use the [five specialist draft files](#check-a-specialist-module-draft). Verify namespace ownership, dependency scope, competency answers, failing shape examples, signer summary and reasoning. Keep the mechanical result with the actual draft submitted to review. |
 | Review a model-assisted draft and bind it to approval | [Bind an independent design review](#bind-a-specialist-design-review-to-its-proposal) to the form answers and mechanical report. Use distinct model families when both actors are models. Retain provider approval, model identity, skills and prompt and output digests. Obtain the three required role approvals before registration. |
 
-The [direct suggestion command](#request-suggestions-from-an-approved-provider) uses the current provider adapter. Keep former configurations and service evidence with the protected predecessor. The specialist draft review still imports the reviewed files and their execution records. Live endpoint and authentication rehearsal remains open.
+The [direct suggestion command](#request-suggestions-from-an-approved-provider) and [specialist drafter](#request-a-specialist-draft-from-an-approved-model) use the current provider adapter. The independent specialist review imports the reviewed files and execution records. Keep former configurations and service evidence with the protected predecessor. Live endpoint and authentication rehearsal remains open.
 
 ## Stage a source patch for a measure term change
 
@@ -769,6 +769,34 @@ The report records the exact source commit, dependency pins, file hashes,
 competency results, failed-shape examples, summary and reasoning check.
 It also records the checker hashes and tool versions.
 Carry it into independent review and approval before registering the module.
+
+### Request a specialist draft from an approved model
+
+Start with an unsigned new-modelling form. Record `name`, `family`,
+`provider`, `model`, `endpoint`, `approved_by`, `approved_on`,
+`asked_on`, `key_env` and `profile` in a private authorization JSON file.
+Use the same provider credential fields as for a
+[direct suggestion request](#request-suggestions-from-an-approved-provider).
+Set `asked_on` to the date when the draft will be requested.
+
+Run `python -m ds_business_process.intake request-specialist-draft prepare`
+with `--form`, `--source`, `--index`, `--authorization` and `--out`.
+Add `--requires` for each direct dependency and `--preview` for a marked
+index. Use a new private prompt file. This prepares the exact form answers
+and dependency vocabulary with the verified instruction files. Inspect
+the prompt before sending it.
+
+Rerun with `request`, add `--prompt` for the saved file and set `--out`
+to a new private directory. Include `--with pyshacl==0.40.2` and
+`--with owlrl==7.6.2` in the Python environment. The command compares the
+saved prompt before it calls the approved provider. A passing draft folder
+contains the five files, `mechanical-check.json`, `drafter.json` and the
+raw `response.json`. The `drafter.json` file supplies the drafter actor
+record for the independent review. If a mechanical check fails, the
+command leaves no draft folder.
+
+Have a distinct specialist review the checked draft before collecting
+signatures. Use the next section to record the review.
 
 ## Bind a specialist design review to its proposal
 

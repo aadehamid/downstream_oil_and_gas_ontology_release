@@ -9,7 +9,8 @@ COMMANDS = {"build": "render_pack", "check": "check_answers", "check-module-draf
             "compare-domain-settings": "domain_activation", "compare-reference-items": "compare_reference_items",
             "compare-new-measures": "compare_new_measures", "compare-core-process-map": "compare_core_process_map",
             "compare-process-responsibility": "compare_process_responsibility", "normalize-kgcl": "kgcl",
-            "audit-suggestions": "suggestion_evidence", "manual-suggestions": "manual_suggestions", "folders": "folders"}
+            "audit-suggestions": "suggestion_evidence", "manual-suggestions": "manual_suggestions",
+            "request-specialist-draft": "request_specialist_draft", "folders": "folders"}
 
 
 def main(argv=None):
