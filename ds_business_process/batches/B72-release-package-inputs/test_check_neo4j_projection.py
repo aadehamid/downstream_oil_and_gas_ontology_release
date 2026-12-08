@@ -152,6 +152,12 @@ def test_refuses_unverified_tls_and_credential_bearing_addresses(uri):
         sync.login_values(LOGIN.replace(b"neo4j+s://example.test:7687", uri))
 
 
+@pytest.mark.parametrize("name", [b"system", b"SYSTEM"])
+def test_refuses_the_neo4j_system_database(name):
+    with pytest.raises(ValueError, match="data database"):
+        sync.login_values(LOGIN.replace(b"NEO4J_DATABASE=ontology", b"NEO4J_DATABASE=" + name))
+
+
 def test_preview_has_no_store_connection_mode(selection, tmp_path):
     with pytest.raises(ValueError, match="file-only plan"):
         sync.check(*selection, preview=True, login_path=tmp_path / "does-not-exist")

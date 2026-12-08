@@ -268,6 +268,36 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
+### Copy the reference to an empty Neo4j database after approval
+
+Use a dedicated Neo4j database on the target server and keep other writers
+stopped through verification. Save the incoming [source check](#check-the-neo4j-projection-without-writing).
+Run the [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval)
+with the incoming package and the target login. Save its JSON as
+`target_inspection`. The empty database reports zero nodes and relationships
+and exits 1 because it does not yet hold the reference graph.
+
+Set `bundle`, `index`, `output` and `load_report` to the verified incoming
+selection. Run the file-only plan before applying the approved copy. Add
+`--preview` only when planning with a marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --first-copy --plan
+```
+
+For the approved operation, replace `--plan` with `--target-login "$target_login"
+--source-login "$source_login" --source-check "$source_check"
+--target-inspection "$target_inspection"`. The command checks the source in a
+read-only transaction and checks source node and relationship tags against
+the indexed packages. In one target transaction it verifies the saved database
+identity, schema and empty contents, copies the reference, and checks the
+result before it commits. Keep the report and a fresh target check. If the
+connection fails, check whether the target holds the exact incoming graph
+before retrying. The same inputs can confirm an exact copy without rewriting it.
+
 ### Replace a verified Neo4j reference copy after approval
 
 Keep the incoming and previous package indexes, offline projections and validated load reports. Run a [read-only check](#check-the-neo4j-projection-without-writing) on the verified incoming source and an [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval) on the target holding the previous package. Keep both results with the approved operation.
@@ -284,9 +314,51 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --previous-projection "$previous_output" --previous-load-report "$previous_load_report" --plan
 ```
 
-After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
+After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. The command checks source node and relationship tags against the indexed packages. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
 
 Keep the operation report and the fresh target check for the incoming release. A refusal returns 1, invalid inputs return 2, and an unconfirmed result returns 3. If a connection fails during the change, run the read-only target check for both releases. A confirmed incoming graph completes the change. A confirmed previous graph allows the same operation to be retried after checking the saved inspection. Use the deployment backup procedure if neither report matches.
+
+### Read module provenance and copy evidence
+
+The copy writes the reference graph to a dedicated Neo4j database. Use the
+verified package catalog for module version IRIs. Read each indexed package's
+manifest and `dcterms:requires` statements for its exact dependency pins.
+This is the field mapping from the predecessor's administrative records.
+
+| Predecessor record | Current evidence |
+| --- | --- |
+| Module identity, version and dependency pin | Use the module RDF's ontology and version IRIs, the version in the index and the exact `dcterms:requires` targets. |
+| Per-module release record | Use the individual indexed catalog for the module, version and download URL. The index pins the shapes hash. The validated load report records the overall conformance, constraints, violations and projection method. Keep the UTC start and finish in the operator log. |
+| Readiness marker | Use the selected catalog and its index digest for the dataset list and file identity. The load report retains the input fingerprint and expected graph hash. The target check records the live graph hash and node and relationship counts. Use the index for the release name and source commit, and the saved check for the target database identity. Record the check time in the operator log. |
+
+Keep the copy operation report and a fresh read-only target check beside
+the package index and load report. Together they carry the source and target
+database identities, source commit, load-report digest, observed graph hash
+and verified copy digest. Use these reports for the release and readiness
+checks that previously read an in-database release record and marker. For
+the predecessor sync check, use [the saved store comparison](#compare-the-store-check-reports).
+Retain
+the evidence before directing readers to the new copy. Repeat the read-only
+check after any write. Use the exact-retry procedure if the copy outcome is
+uncertain. The target transaction commits the graph. The subsequent read-only
+check records the observed result.
+
+Deployment consumer compatibility remains open. Before rollout, inventory
+client queries and readiness checks that use the predecessor's administrative
+nodes. Move them to the verified package metadata and saved target
+observations, or retain their required interface in the deployment. Verify
+this with the deployment owner. Use the separate deployment procedures for
+Logical Model and Technical Graph overlays. The [overlay operation tests](../batches/B72-release-package-inputs/test_operate_neo4j_models.py)
+check their verified reference binding and database scope.
+
+DSBP-DEC-0285 records the conditional delegated approval of this placement
+on December 7, 2026. It requires a trace of the old records, verified package
+inputs, target-bound evidence, and a check of consumer readiness. DCAT 3
+section 1 leaves catalog deployment open. Section 6.5 describes a catalog
+record as a registration in a catalog. PROV-O section 1 supports exchange
+of provenance across systems. Neo4j documents the database transaction
+separately from its default read isolation.
+[DCAT 3](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) · [PROV-O](https://www.w3.org/TR/prov-o/#introduction) · [Neo4j transactions](https://neo4j.com/docs/operations-manual/current/database-internals/transaction-management/) · [Neo4j concurrent access](https://neo4j.com/docs/operations-manual/current/database-internals/concurrent-data-access/)
 
 ## Rehearse the release in Fuseki
 

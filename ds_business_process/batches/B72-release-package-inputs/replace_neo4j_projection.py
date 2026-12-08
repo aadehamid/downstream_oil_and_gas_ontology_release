@@ -1,4 +1,4 @@
-"""Replace a verified Neo4j reference copy in one target transaction."""
+"""Copy a verified Neo4j reference graph in one target transaction."""
 
 from argparse import ArgumentParser
 from contextlib import ExitStack
@@ -39,6 +39,22 @@ def source_rows(tx, *, observation, name, copy, load):
     return nodes, edges
 
 
+def verify_source_tags(nodes, edges, tags, inputs, build):
+    from rdflib import Graph
+
+    packages = tags.read_packages(inputs["files"])
+    inferred = Graph().parse("inferred.nt", format="nt")
+    expected_nodes, expected_edges = tags.expected_tags(packages, inferred)
+    prefixes = dict(build.load_config(inputs["config"]).prefixes)
+    separator = inputs["separator"]
+    build.check_prefixes(prefixes, separator)
+    tagged_nodes = [{"uri": node["uri"], "tag": node["props"].get(tags.TAG)} for node in nodes]
+    tagged_edges = [{**edge, "tag": edge["props"].get(tags.TAG)} for edge in edges]
+    problems = tags.compare(tagged_nodes, tagged_edges, expected_nodes, expected_edges, prefixes, separator)
+    if any(problems.values()):
+        raise RefusedReset("The source module tags differ from the verified incoming package.")
+
+
 def copy_digest(nodes, edges, load):
     # Use reference URIs for cross-database identity and preserve module tags and
     # native property types in this comparison as well as in the Bolt rows.
@@ -51,7 +67,23 @@ def same_reference_only(observed):
             and observed["totalRelationships"] == observed["relationships"])
 
 
-def replace(tx, *, inspection, incoming, name, nodes, edges, copy, load):
+def empty_database(observed):
+    return all(type(observed.get(key)) is int and observed[key] == 0
+               for key in ("totalNodes", "totalRelationships", "nodes", "relationships"))
+
+
+def validate_empty_inspection(receipt, expected, name):
+    fields = ("sourceCommit", "loadReportSha256", "expectedGraphHash")
+    if (not isinstance(receipt, dict) or receipt.get("planned") is not False
+            or any(receipt.get(key) != expected[key] for key in fields)
+            or receipt.get("databaseName") != name
+            or not isinstance(receipt.get("databaseId"), str) or not receipt["databaseId"].strip()
+            or not all(is_digest(receipt.get(key)) for key in ("databaseContentSha256", "databaseSchemaSha256"))
+            or not empty_database(receipt)):
+        raise ValueError("Supply the saved empty target inspection for the incoming reference projection.")
+
+
+def replace(tx, *, inspection, incoming, name, nodes, edges, copy, load, first_copy=False):
     expected = incoming["expectedGraphHash"]
     before = inventory(tx, load.hash_graph, load.dump)
     if before["databaseId"] == incoming["databaseId"]:
@@ -65,11 +97,14 @@ def replace(tx, *, inspection, incoming, name, nodes, edges, copy, load):
     digest = copy_digest(nodes, edges, load)
     if before["actualGraphHash"] == expected and copy_digest(*resource_rows(tx, copy), load) == digest:
         return {"changed": False, "target": before, "copySha256": digest}
-    if (before["actualGraphHash"] != inspection["expectedGraphHash"]
-            or before["databaseContentSha256"] != inspection["databaseContentSha256"]):
-        raise RefusedReset("The target content differs from the inspected previous release.")
-
-    tx.run("MATCH (node:Resource) DETACH DELETE node").consume()
+    if first_copy:
+        if not empty_database(before) or before["databaseContentSha256"] != inspection["databaseContentSha256"]:
+            raise RefusedReset("The target is not the inspected empty database.")
+    else:
+        if (before["actualGraphHash"] != inspection["expectedGraphHash"]
+                or before["databaseContentSha256"] != inspection["databaseContentSha256"]):
+            raise RefusedReset("The target content differs from the inspected previous release.")
+        tx.run("MATCH (node:Resource) DETACH DELETE node").consume()
     for start in range(0, len(nodes), SIZE):
         tx.run(copy.WRITE_NODES, rows=nodes[start:start + SIZE]).consume()
     for start in range(0, len(edges), SIZE):
@@ -92,10 +127,12 @@ import sys
 
 sys.path.insert(0, sys.argv[1])
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
+import build
 import copy_graph
 import load_verify
+import module_tags
 from neo4j import GraphDatabase, READ_ACCESS, unit_of_work
-from replace_neo4j_projection import RefusedReset, replace, source_rows
+from replace_neo4j_projection import RefusedReset, replace, source_rows, verify_source_tags
 
 request = json.load(sys.stdin)
 try:
@@ -110,10 +147,12 @@ try:
         with session(source_login, default_access_mode=READ_ACCESS) as reader:
             nodes, edges = reader.execute_read(unit_of_work(timeout=120)(source_rows),
                 observation=source['check'], name=source_login['NEO4J_DATABASE'], copy=copy_graph, load=load_verify)
+        tag_inputs = json.loads(Path("tag-inputs.json").read_bytes())
+        verify_source_tags(nodes, edges, module_tags, tag_inputs, build)
         with session(target_login) as writer:
             report = writer.execute_write(unit_of_work(timeout=120)(replace), inspection=target['inspection'],
                 incoming=source['check'], name=target_login['NEO4J_DATABASE'], nodes=nodes, edges=edges,
-                copy=copy_graph, load=load_verify)
+                copy=copy_graph, load=load_verify, first_copy=target['firstCopy'])
 except RefusedReset as error:
     print(json.dumps({'refused': str(error)}))
     sys.exit(1)
@@ -206,8 +245,8 @@ def historical_check(paths, *, preview):
 
 
 def login_for_both(path, current, previous):
-    root, _, projection, _ = previous
-    if any(indexer.selector.path_uses_root(path, directory.resolve()) for directory in (root, projection)):
+    if previous is not None and any(indexer.selector.path_uses_root(path, previous[position].resolve())
+                                    for position in (0, 2)):
         raise ValueError("Keep both Neo4j logins outside both package trees and offline projections.")
     return read_login(path, current[0], current[2])
 
@@ -218,9 +257,16 @@ def run(current, previous, *, source_login=None, target_login=None, source_check
     live = any(value is not None for value in inputs)
     if live and (not all(inputs) or preview):
         raise ValueError("A replacement needs both logins and observations. Marked previews are file-only.")
+    if previous is None and historical_previous:
+        raise ValueError("A first copy has no previous package to verify.")
     with ExitStack() as stack:
-        scratch, incoming = checked_projection(stack.enter_context(verified_selection(*current, preview=preview)))
-        if historical_previous:
+        options = {"stage_tags": True} if live else {}
+        scratch, incoming = checked_projection(
+            stack.enter_context(verified_selection(*current, preview=preview, **options)),
+        )
+        if previous is None:
+            outgoing = None
+        elif historical_previous:
             outgoing = historical_check(previous, preview=preview)
         else:
             _, outgoing = checked_projection(stack.enter_context(verified_selection(*previous, preview=preview)))
@@ -233,13 +279,20 @@ def run(current, previous, *, source_login=None, target_login=None, source_check
         if not isinstance(source_report, dict) or neo4j_result(source_report, incoming) != "current":
             raise ValueError("Supply the successful read-only source check for the incoming projection.")
         src = login_for_both(source_login, current, previous)
-        dst = login_for_both(target_login, previous, current)
-        validate_inspection(inspected, outgoing, dst["NEO4J_DATABASE"])
+        if previous is None:
+            dst = read_login(target_login, current[0], current[2])
+            validate_empty_inspection(inspected, incoming, dst["NEO4J_DATABASE"])
+        else:
+            dst = login_for_both(target_login, previous, current)
+            validate_inspection(inspected, outgoing, dst["NEO4J_DATABASE"])
         if source_report["databaseId"] == inspected["databaseId"]:
             raise ValueError("Use observations from different source and target databases.")
         if not same_reference_only(inspected):
             raise ValueError("The target inspection must show only the previous reference projection.")
-        request = {"source": {"login": src, "check": source_report}, "target": {"login": dst, "inspection": inspected}}
+        request = {
+            "source": {"login": src, "check": source_report},
+            "target": {"login": dst, "inspection": inspected, "firstCopy": previous is None},
+        }
         result = apply(scratch, request, worker=WORKER)
         target = result.get("target")
         if (not isinstance(result.get("changed"), bool) or not isinstance(target, dict)
@@ -260,11 +313,12 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--projection", type=Path, required=True)
     parser.add_argument("--load-report", type=Path, required=True)
-    parser.add_argument("--previous-release-tree", type=Path, required=True)
-    parser.add_argument("--previous-index", type=Path, required=True)
-    parser.add_argument("--previous-projection", type=Path, required=True)
-    parser.add_argument("--previous-load-report", type=Path, required=True)
+    parser.add_argument("--previous-release-tree", type=Path)
+    parser.add_argument("--previous-index", type=Path)
+    parser.add_argument("--previous-projection", type=Path)
+    parser.add_argument("--previous-load-report", type=Path)
     parser.add_argument("--historical-previous", action="store_true")
+    parser.add_argument("--first-copy", action="store_true", help="copy into an inspected empty database")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--target-login", type=Path)
@@ -275,8 +329,12 @@ def main():
     args = parser.parse_args()
     current = args.release_tree, args.index, args.projection, args.load_report
     previous = args.previous_release_tree, args.previous_index, args.previous_projection, args.previous_load_report
+    if args.first_copy and any(path is not None for path in previous):
+        parser.error("A first copy does not take previous-release inputs.")
+    if not args.first_copy and not all(previous):
+        parser.error("Supply all previous-release inputs or select --first-copy.")
     try:
-        report = run(current, previous, source_login=args.source_login, target_login=args.target_login,
+        report = run(current, None if args.first_copy else previous, source_login=args.source_login, target_login=args.target_login,
                      source_check=args.source_check, target_inspection=args.target_inspection, historical_previous=args.historical_previous, preview=args.preview)
     except RefusedReset as error:
         parser.exit(1, f"{error}\n")
