@@ -48,19 +48,19 @@ ADMS defines a semantic asset's status in a particular workflow. W3C OWL 2 §5.5
 | `plannedOutput` | Records a named output that the process is designed to produce. | AHRQ SIPOC step 4. The literal describes design, with no assertion of an observed result. |
 | `keyInputFlow` | Records the governed name of an input the process consumes. | AHRQ SIPOC step 6 and BPMN data modeling. A literal identifies a name. Explicit handoff, dependency and data product edges have their own requirements. |
 | `primaryOutputFlow` | Records the governed name of the process's principal output. | AHRQ SIPOC step 4 and BPMN data modeling. Main-output selection and literal representation are local. |
-| `primaryPurpose` | Records the purpose for which the process was defined. | Find a published process reference requirement that names the intended purpose. The local field records a statement distinct from an output and a KPI target. |
+| `primaryPurpose` | See the follow-up proposal. | [Follow-up evidence](core-open-definition-evidence.md) |
 | `apqcMappingDecision` | Links a concept to the recorded outcome of its APQC alignment review. | SKOS mapping properties support relations between schemes. The local audit field records a decision. A separately approved correspondence uses its reviewed SKOS mapping relation. The disposition field itself records only the review outcome. |
-| `businessDomain` | Links a process or capability concept to the business domain responsible for it, from the business-domain list. | SKOS supplies classification machinery. A local ownership decision establishes the assignment. Find public evidence for the responsibility pattern before adopting a new domain claim. |
+| `businessDomain` | See the follow-up proposal. | [Follow-up evidence](core-open-definition-evidence.md) |
 | `responsibleDomain` | Records the responsible business domain of a process as a literal in a historical reference version. | This property is deprecated in 2.0.0 in favor of `businessDomain`. OWL 2 supports the deprecation annotation. The literal's meaning comes from the historical Core decision. |
 | `conceptKind` | Links a concept to its kind in the local concept-kind list. | SKOS §3.5.1 separates classification of concepts from OWL class axioms. Preserve filtering of structural anchors when asking for executable process concepts. |
 | `taxonomyLevel` | Records the concept's rendered depth in the local process hierarchy, with roots at level zero. | SKOS supports hierarchy. Numbering and the choice of path are local and derived. Security, importance and responsibility rely on their own modeled facts. |
 | `priorPreferredLabel` | Records a formerly preferred label as migration history. | SKOS distinguishes history notes from alternate lexical labels. Keep the local restriction that ambiguous or obsolete labels stay out of search aliases. |
 | `plannedChildNote` | Records a possible future child process named in the source but absent from the approved process taxonomy. | SKOS documentation and the hierarchy comparison. Use an approved concept and an explicit parent relation when adding a child. The note carries no placement decision. |
-| `planningLevel` | Links a process to its planning horizon in the planning-level list. | Check published industrial planning models for independent horizons and decision rights. The local planning hierarchy and numeric taxonomy depth serve different purposes. |
+| `planningLevel` | See the follow-up proposal. | [Follow-up evidence](core-open-definition-evidence.md) |
 | `governanceStatus` | Links a concept to its review or governance stage in the governance-status list. | ADMS supplies a workflow-status comparison. The field does not stand in for a lifecycle state or hold. |
 | `lifecycleStatus` | Links a concept to its lifecycle state in the lifecycle-status list. | ADMS supplies a lifecycle-status comparison, and OWL 2 supplies the deprecation annotation. The local rule requires the annotation on deprecated and retired concepts. |
 | `holdStatus` | Links a concept to its hold category in the hold-status list. | ADMS supplies a status comparison. Hold categories and their effect on approval are local and need separate recorded evidence. |
-| `holdReason` | Records the stated reason a concept is on hold. | The reason is independent of classification and lifecycle. Direct public support for a reason field in an ontology workflow needs verification. |
+| `holdReason` | See the follow-up proposal. | [Follow-up evidence](core-open-definition-evidence.md) |
 
 ## Validation boundary
 

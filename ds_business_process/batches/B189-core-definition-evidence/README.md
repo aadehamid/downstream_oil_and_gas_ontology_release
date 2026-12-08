@@ -1,6 +1,6 @@
 # Core definitions and shared bibliography
 
-DSBP-DEC-0321 records the 23 reviewed Core property definitions. The references support the subject, predicate and object of a qualified fact, the different process relationship meanings, the process input and output fields and the vocabulary metadata. The notes identify local choices. The Core review kept primary purpose, business domain, planning level and hold reason open. [Core definitions and publisher copies](../../research/core-definition-evidence.md)
+DSBP-DEC-0321 records the 23 reviewed Core property definitions. The references support the subject, predicate and object of a qualified fact, the different process relationship meanings, the process input and output fields and the vocabulary metadata. The notes identify local choices. The Core review kept primary purpose, business domain, planning level and hold reason open. [Core definitions and publisher copies](../../research/core-definition-evidence.md) · [Follow-up evidence for the four open terms](../../research/core-open-definition-evidence.md)
 
 BPMN, ArchiMate and the CHS branded terms have one bibliography record each in Core. Each record retains its identifier and publication metadata. The ArchiMate record corrects the page locators for the cited passages. The package already loads Core for both Value Stream and Party. Value Stream retains its existing citation links. Party uses the CHS record for the reviewed product-scope property. [Party definitions and publisher copies](../../research/party-definition-evidence.md)
 
