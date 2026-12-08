@@ -124,6 +124,51 @@ def test_sources_to_confirm_or_replace_are_flagged(rows):
                                "crosswalk only": 1})
 
 
+# Preserve the surveyed entries when the generator is rerun after an accidental deletion.
+# Additions can pass this guard. Review a removal before updating the expected keys.
+REQUIRED_SURVEY_KEYS = {
+    "module-assets-and-maintenance",
+    "module-data-products",
+    "module-finance-and-trading",
+    "module-information-objects-and-logical-model",
+    "module-leads-from-the-ontology-pipeline",
+    "module-market-data",
+    "module-measures-and-kpis",
+    "module-organization-roles-and-raci",
+    "module-processes",
+    "module-supply-chain-and-logistics",
+    "survey-apqc-financial-management-definitions",
+    "survey-apqc-pcf-downstream-petroleum",
+    "survey-bitol-open-data-product-standard",
+    "survey-em-kpi",
+    "survey-fibo",
+    "survey-foaf-vocabulary-specification",
+    "survey-gs1-epcis-2-0-and-core-business",
+    "survey-holy-hydrogen-ontology",
+    "survey-iof-core",
+    "survey-iof-maintenance",
+    "survey-iof-production-planning-the-production",
+    "survey-iof-supply-chain",
+    "survey-iso-14224-2016",
+    "survey-iso-22400-1-2014",
+    "survey-iso-22400-2-2014",
+    "survey-kpionto",
+    "survey-o-net-soc-taxonomy-and-o-net-database",
+    "survey-omg-data-product-ontology",
+    "survey-open-data-product-specification",
+    "survey-open-energy-ontology",
+    "survey-osdu-data-definitions-reference-value",
+    "survey-osdu-ontology",
+    "survey-osdu-reference-data-as-microsoft-s",
+    "survey-petroleum-abstracts-exploration",
+    "survey-posc-caesar-reference-data-libraries",
+    "survey-qudt",
+    "survey-w3c-organization-ontology",
+    "survey-w3c-owl-2-rdf-prov-o-dcat-3-owl-time",
+    "survey-w3c-skos-reference",
+}
+
+
 def test_every_list_row_is_read(rows):
     text = reg.SURVEY.read_text(encoding="utf-8")
     expected_survey_rows = 0
@@ -135,6 +180,8 @@ def test_every_list_row_is_read(rows):
         expected_survey_rows += document_rows
     listed = Counter(r["listed_in"] for r in rows)
     assert listed["foundations/survey-register.md"] == expected_survey_rows
+    actual_survey_keys = {row["key"] for row in rows if row["listed_in"] == "foundations/survey-register.md"}
+    assert REQUIRED_SURVEY_KEYS <= actual_survey_keys, REQUIRED_SURVEY_KEYS - actual_survey_keys
     for path in reg.BATCHES.glob("*/sources.csv"):
         with path.open(newline="", encoding="utf-8") as fh:
             entries = list(csv.DictReader(fh))
