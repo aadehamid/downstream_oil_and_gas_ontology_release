@@ -241,6 +241,26 @@ The command copies the verified record byte for byte, including the signed
 words. Run patch staging separately.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+
+## Check saved suggestion evidence
+
+Keep the suggestion record and the filled JSON form in the operator's
+restricted directory. Run `python -m ds_business_process.intake audit-suggestions
+"$form" "$evidence"` with the same Python environment as the intake check.
+
+The command accepts the predecessor's format 1 suggestion record. The record
+names the provider, the person who authorized its use, the approval and call
+dates, the skills and their digests, the prompt and response digests, and
+each person's recorded choice. For a call made by an operator, use
+`by-hand`, give the assistant's name and leave the endpoint empty. A provider
+call names its model and endpoint.
+
+The result identifies the exact input files by SHA-256. For each question it
+reports the recorded choice and whether the form still contains the proposed
+answer. Retain the two input files for evidence of the values and the reason
+for the suggestion. Use the project's signed-plan approval procedure for any
+source change. The command makes no provider calls and leaves both files intact.
+
 ## Stage a source patch for a measure term change
 
 For a plan that changes a measure label, definition, aliases or informed-process

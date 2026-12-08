@@ -1,0 +1,88 @@
+"""Review the suggestion choices and compare them with the form's recorded answers."""
+
+from copy import deepcopy
+from hashlib import sha256
+import json
+
+import pytest
+
+from ds_business_process.intake import answers, catalogue, render_pack, suggestion_evidence
+from ds_business_process.intake.__main__ import main as intake_main
+
+
+@pytest.fixture
+def audit_inputs():
+    cat = catalogue.load(render_pack.HERE)
+    form = answers.Intake(
+        form="term-change", catalogue_version=cat.version,
+        answers={"T2": "Private measured label", "T4": ["Different private alias"], "T3": "Same private definition"},
+        sign_offs={"data-owner": {"name": "Private signer", "date": "2026-12-07"}},
+    )
+    evidence = {
+        "format": 1, "form": form.form, "provider": "by-hand", "assistant": "Example assistant",
+        "model": "", "model_version": "", "endpoint": "", "approved_by": "Private provider approver",
+        "approved_on": "2026-12-01", "asked_on": "2026-12-07", "prompt_sha256": "a" * 64,
+        "output_sha256": "b" * 64, "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "suggestions": [
+            {"question": "T2", "current": "Old private name", "suggested": "Private measured label",
+             "answer": "Private measured label", "reason": "Temporary private note", "accepted": True},
+            {"question": "T4", "current": [], "suggested": ["Proposed private alias"],
+             "answer": ["Proposed private alias"], "reason": "Temporary private note", "accepted": True},
+            {"question": "T3", "current": "Earlier private definition", "suggested": "Same private definition",
+             "answer": "Same private definition", "reason": "Temporary private note", "accepted": False},
+        ],
+    }
+    return cat, form, evidence
+
+
+def test_cli_keeps_choice_separate_from_the_final_answer_without_echoing_private_text(tmp_path, capsys, audit_inputs):
+    _, form, evidence = audit_inputs
+    form_path = tmp_path / "intake form.json"
+    evidence_path = tmp_path / "private suggestions.json"
+    form_bytes = answers.dumps(form).encode("utf-8")
+    evidence_bytes = json.dumps(evidence).encode("utf-8")
+    form_path.write_bytes(form_bytes)
+    evidence_path.write_bytes(evidence_bytes)
+
+    assert intake_main(["audit-suggestions", str(form_path), str(evidence_path)]) == 0
+    output = capsys.readouterr().out
+    assert "private" not in output.casefold()
+    result = json.loads(output)
+    assert result["formSha256"] == sha256(form_bytes).hexdigest()
+    assert result["evidenceSha256"] == sha256(evidence_bytes).hexdigest()
+    assert result["suggestions"] == [
+        {"question": "T2", "accepted": True, "kept": True},
+        {"question": "T4", "accepted": True, "kept": False},
+        {"question": "T3", "accepted": False, "kept": True},
+    ]
+    assert form_path.read_bytes() == form_bytes
+    assert evidence_path.read_bytes() == evidence_bytes
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"form": "kpi-intake"}, "different intake form"),
+    ({"approved_on": "2026-12-08"}, "must precede or coincide"),
+    ({"asked_on": "20261207"}, "YYYY-MM-DD"),
+    ({"output_sha256": "wrong"}, "SHA-256"),
+    ({"skills": [{"path": "ontology/SKILL.md", "sha256": "wrong"}]}, "skill path"),
+    ({"endpoint": "https://example.org/endpoint"}, "empty endpoint"),
+    ({"provider": "Operator gateway"}, "model and endpoint"),
+    ({"prompt": "Private form text"}, "exactly the format 1 fields"),
+])
+def test_rejects_invalid_suggestion_evidence(audit_inputs, change, message):
+    cat, form, evidence = audit_inputs
+    with pytest.raises(ValueError, match=message):
+        suggestion_evidence.audit(answers.dumps(form).encode(), json.dumps({**evidence, **change}).encode(), cat)
+
+
+@pytest.mark.parametrize("change", ["duplicate", "unknown", "invalid-choice"])
+def test_requires_one_explicit_choice_for_each_known_question(audit_inputs, change):
+    cat, form, evidence = audit_inputs
+    duplicate = deepcopy(evidence["suggestions"][0])
+    if change == "unknown":
+        duplicate["question"] = "T999"
+    elif change == "invalid-choice":
+        duplicate["accepted"] = 1
+    evidence["suggestions"].append(duplicate)
+    with pytest.raises(ValueError, match="distinct question|Boolean choice"):
+        suggestion_evidence.audit(answers.dumps(form).encode(), json.dumps(evidence).encode(), cat)
