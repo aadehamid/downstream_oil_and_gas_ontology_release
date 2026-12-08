@@ -47,3 +47,9 @@ The delegated review of `8b6c525f` verified each label, parent and level and ret
 ## Business Process Excellence coverage
 
 The delegated review of `4e5a3e35` returned **APPROVE** for readiness for the owner's coverage-table review under DSBP-DEC-0104. It closed the Repsol source title and scope finding and confirmed the conclusion rests on traceable evidence. The prior round ran Q87 and checked the two approved children and the specialist boundaries. The area remains open pending the owner's ruling on the coverage table. [Sources and cases](../research/module-coverage-review.md#coverage-review-for-business-process-excellence) · [Coverage register](coverage.md)
+
+## Regional planning and System structure
+
+The follow-up review of `ee3e6e4f` returned **READY** for coverage review of the regional planning outputs. The evidence supports testing different outputs for network optimization, refinery planning, site scheduling and product movements. Approval authority and standalone-refinery evidence remain open. [Sources and cases](../research/module-coverage-review.md#planning-outputs-and-approval-authority)
+
+The review of `4dcde7d7` returned **READY** for the System evidence assessment at its stated limits. The NIST inventory outcome supports the context for the local system kind list. The glossary supports the software meaning of Application. ArchiMate supplies comparisons for ability and serving. Term-level citation and local design decisions are still open, including the source for Office tool. Tests confirmed one kind per deployment and that capability use stays on the linked process. [System evidence assessment](../ontology/system/README.md#structural-evidence-under-review)
