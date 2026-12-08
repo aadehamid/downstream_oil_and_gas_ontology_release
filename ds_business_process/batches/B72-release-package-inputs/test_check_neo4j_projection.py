@@ -145,6 +145,34 @@ def test_reads_neo4j_in_read_access_and_reports_equal_or_different_hash(selectio
     assert sync.check(*selection, login_path=login)["matches"] is True
 
 
+
+@pytest.mark.parametrize("location", ("bundle", "run", "checkout", "alias"))
+def test_login_paths_refuse_protected_locations_before_reading(tmp_path, monkeypatch, location):
+    bundle, run, checkout = (tmp_path / name for name in ("bundle", "run", "checkout"))
+    for directory in (bundle, run, checkout):
+        directory.mkdir()
+    fake_module = checkout / "ds_business_process/batches/B72-release-package-inputs/check_neo4j_projection.py"
+    monkeypatch.setattr(sync, "__file__", str(fake_module))
+    if location == "alias":
+        alias = tmp_path / "bundle-alias"
+        try:
+            alias.symlink_to(bundle, target_is_directory=True)
+        except OSError:
+            pytest.skip("Directory aliases are unavailable on this workstation.")
+        parent = alias
+    else:
+        parent = {"bundle": bundle, "run": run, "checkout": checkout}[location]
+    login = parent / "operator.env"
+    login.write_bytes(LOGIN)
+
+    def unexpected_read(_path):
+        pytest.fail("A login in a protected location must be refused before it is read.")
+
+    monkeypatch.setattr(sync.indexer, "read_operator_file", unexpected_read)
+    with pytest.raises(ValueError, match="outside the release, projection and source checkout"):
+        sync.read_login(login, bundle, run)
+
+
 @pytest.mark.parametrize("uri", (b"bolt://remote.test:7687", b"neo4j+ssc://example.test",
                                 b"neo4j+s://user@example.test", b"neo4j+s://example.test?database=db"))
 def test_refuses_unverified_tls_and_credential_bearing_addresses(uri):

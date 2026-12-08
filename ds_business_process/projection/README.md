@@ -470,6 +470,12 @@ To include a Technical Graph, use a notebook `%pip install` cell with the pinned
 
 When replacing a selection, use the previous technical path and digest in `previous_technical_dataset` and `previous_technical_sha256`. Set the previous model widgets too if the table held that overlay. For `reset`, set `technical_dataset` and `technical_sha256` to the graph to remove. The notebook removes that graph and verifies the exact reference and selected Logical Model rows remain. To check after that reset, clear the two technical widgets and keep the reference and model selection. Keep the digest and operation report with the package evidence.
 
+Record the workspace compute and, for serverless compute, its environment
+version from the notebook's Environment panel. In the fresh session,
+run `import sys`, `print(sys.version)` and `print(spark.version)`. Keep the results with the
+setup record. Confirm that the required package versions are installed in
+that session. Save the setup record with the operation report.
+
 You can also run the following cells directly in a notebook.
 
 Set `source_checkout` and `bundle` to their local paths in the notebook. Set `index` to the path to the reviewed package index and `target_table` to the three-part Unity Catalog table name.
