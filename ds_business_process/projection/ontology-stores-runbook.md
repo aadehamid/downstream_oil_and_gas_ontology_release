@@ -27,6 +27,52 @@ stores. [Release acceptance criteria](../GOAL.md)
    and exit status for each step. Keep login settings outside the checkout,
    bundle and evidence files.
 
+### Prepare a Windows workstation
+
+The Windows procedure still needs a clean workstation rehearsal. Use Git
+Bash for the commands on this page. Keep the checkout, release bundle and
+operator files in separate local directories you can write to. Use folders
+outside OneDrive and any other sync service, including synced Desktop and
+Documents folders. Keep the
+checkout's `.gitattributes` file. It preserves LF line endings for
+hash checks. Keep the original indexed package and skills receipt when
+copying a bundle.
+
+1. Install Git for Windows or extract its Portable Git archive for your
+   processor. Open Git Bash from that copy. [Git for Windows](https://gitforwindows.org/)
+2. Install uv for your user or extract the Windows release archive into
+   the operator folder. If you use the archive, add the directory containing
+   `uv.exe` to this shell's `PATH`. Run `uv python install 3.12` and set
+   `UV_PYTHON` to `3.12` in this shell to select that interpreter. The
+   rehearsal commands invoke Python through `uv run`. On a restricted
+   workstation, point `UV_PYTHON` to the full path of an approved local
+   Python executable. Stage the pinned packages in the uv cache before
+   attempting an offline run.
+   [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+   · [Select a Python version](https://docs.astral.sh/uv/reference/environment/#uv_python)
+3. Install Java 21 or extract the Temurin 21 JDK archive for Windows.
+   If you use the archive, set `JAVA_HOME` to the extracted JDK and add
+   its `bin` directory to this shell's `PATH`.
+   [Install Temurin from an archive](https://adoptium.net/installation/archives/)
+4. Run `git --version`, `uv --version` and `java -version` from that shell.
+   Verify that Java reports version 21 for this setup. From the source
+   checkout, run the setup check below against the selected package before
+   opening the disposable stores. Save its report with the rehearsal log.
+5. Download the Neo4j Community 2025.06.2 Windows ZIP and extract two
+   copies. Start each copy from its own folder, in a separate terminal.
+   If you set `NEO4J_HOME`, set it to that copy's folder in that terminal.
+   Use separate local Bolt and HTTP ports. Install the pinned plugins
+   on the source copy only. The Fuseki rehearsal starts and stops its
+   own JVM using the verified jar.
+   [Neo4j Windows ZIP](https://neo4j.com/docs/operations-manual/current/installation/windows/#_install_neo4j_using_a_zip_archive)
+   · [Neo4j setup](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
+   · [Fuseki setup](README.md#rehearse-the-release-in-fuseki)
+
+Keep portable tools outside the checkout and release bundle. In Git Bash,
+use Windows drive paths with forward slashes when supplying file paths to
+native programs, such as `C:/ontology-work/bundle`. Save the setup report
+and command logs with the Windows rehearsal. [Open platform checks](../KNOWN-OPEN-ITEMS.md#release-checks-and-rehearsals)
+
 ### Check the local rehearsal setup
 
 From the clean checkout set `bundle` and `index` to the assembled preview and
@@ -117,6 +163,16 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 ## After approval
 
+If the target operator uses the Databricks CLI, install it on the approved
+workstation. On Windows, use the Databricks WinGet package or an approved
+CLI binary. Check the CLI version before using the workspace profile.
+Sign in with `databricks auth login --host "$workspace_url" --profile "$profile"`.
+Set the workspace URL and profile from the approved target settings. Use a
+browser to finish sign-in. Keep the profile outside the checkout and
+bundle. Verify permissions for the specific operation before running it.
+[Install the Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install)
+· [Databricks CLI authentication](https://docs.databricks.com/aws/en/dev-tools/cli/authentication)
+
 Use the approved selection and the owner's recorded target identities.
 Run the read-only checks and resolve any discrepancy before an approved
 write. The owner runs the first Databricks load from the indexed notebook.
@@ -138,3 +194,26 @@ The target runbook still needs verified Windows setup, sign-in and setup
 checks, the first approved Enterprise load, and recovery verification in the target configuration. The clean-environment replay
 and owner-environment evidence are release requirements.
 [Open store procedures](../KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
+
+## Trace the 1.2 store runbook
+
+The earlier runbook walked a single sandbox through setup, the first
+report, loading, sync and recovery. Use the following steps for the 1.0
+package. Keep the old runbook and its example counts with the pinned 1.2
+commit. The new counts come from the verified package and its store reports.
+
+| Earlier step | Current procedure |
+| --- | --- |
+| Set up the workstation, create settings and run the setup check | Use the preparation steps above. Keep the bundle separate from the operator workspace. Keep separate [Neo4j login files](README.md#rehearse-the-projection-in-disposable-neo4j-databases) for the two disposable databases. Prepare the target identities and any Databricks workspace profile under [After approval](#after-approval). |
+| Identify what the load can write | Record the exact package and target identity before each write. The [projection guide](README.md#what-each-store-receives) lists the store contents. Use the approved scope for each store. Use verified package indexes and readback reports to identify the reference selection. Use the separate markers and procedures for [Logical Model](README.md#operate-a-logical-model-overlay-after-approval) and [Technical Graph](README.md#change-a-reviewed-technical-graph-overlay) deployments. |
+| Make the cut, run the checks, package and replace a release | [Assemble and verify the package](../batches/B72-release-package-inputs/README.md). Keep the verified current and incoming indexes. [Check a replacement bundle](../HOW-TO-UPDATE.md#check-a-replacement-bundle) before replacing the selected reference. |
+| Prepare the Databricks volume and notebook, run the report, then load | The release owner runs the [first Databricks load](README.md#first-databricks-load). Use its staging, target verification and readback steps. The [offline rehearsal](README.md#rehearse-databricks-row-encoding-offline) verifies RDF encoding. [Collect deployment metadata and lineage](README.md#collect-deployment-metadata-and-lineage) separately. |
+| Clear the discovery report and plan a correction | [Record a review of the deployment findings](README.md#record-a-review-of-the-deployment-findings). Keep every row and its original finding. Enter the decision, reviewer and note in the current form. Use the verified review to [plan deployment corrections](README.md#plan-deployment-corrections) or [plan a correction to an issued bundle](../batches/B72-release-package-inputs/README.md#plan-a-correction-to-an-issued-bundle) when the release needs a change. |
+| Load Fuseki and the two Neo4j stores, repeat, and check sync | Use the store-specific checks and saved reports above. Rehearse first Neo4j copy and retry with two disposable databases. For the target, verify each approved database and use the [empty-target copy](README.md#copy-the-reference-to-an-empty-neo4j-database-after-approval) or verified replacement. [Compare the four observations](README.md#compare-the-store-check-reports) using fresh readbacks taken after the target writes. |
+| Recover from failure, retain reports, and empty stores | Keep the failed step and the last successful report for each store. Read the affected store before retrying. Use the [per-store reset procedures](../batches/B66-release-file-map/README.md#store-procedures-in-the-predecessor) and each target's documented replacement or prior verified package. Keep the operator reports with the saved observations. [Retain the indexed inference outputs](README.md#retain-the-indexed-inference-outputs-with-the-release) as release evidence. Keep connection settings and store data outside the bundle. |
+
+The earlier sandbox's volume names, report expectations and execution
+locations describe that deployment. Verify workstation setup and any
+pipeline account or in-workspace execution in the intended environment.
+The local rehearsal covers the listed disposable stores and files. Target
+sign-in, target recovery and the live loads require separate evidence.

@@ -208,6 +208,7 @@ def all_pages():
         "regression/README.md": "Run the saved competency questions against an assembled package.",
         "validation/SHACL.md": "Check the release and its combined package shapes.",
         "projection/README.md": "Check the selected packages against the Neo4j projection design rules.",
+        "projection/ontology-stores-runbook.md": "Prepare and rehearse the indexed release on disposable stores.",
     }.items():
         scope = "DS_Business_Process projection" if source.startswith("projection/") else "DS_Business_Process validation"
         spec = single(f"ds_business_process/{source}", lead, scope=scope)

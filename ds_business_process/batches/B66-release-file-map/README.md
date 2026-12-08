@@ -57,7 +57,7 @@ The root open-items guide maps to [Known open items](../../KNOWN-OPEN-ITEMS.md#t
 
 ### Store procedures in the predecessor
 
-The [projection file ledger](../../migration/projection-files.csv) records the generalized projection guide and store tools. The [projection input ledger](../../migration/projection-inputs-files.csv) traces the predecessor driver guide to the updated projection guide. The predecessor Windows sandbox runbook still awaits a complete target rehearsal. Keep environment names and credentials with the deployment.
+The [projection file ledger](../../migration/projection-files.csv) records the generalized projection guide and store tools. The [projection input ledger](../../migration/projection-inputs-files.csv) traces the predecessor driver guide to the updated projection guide. The [store runbook ledger](../../migration/store-runbook-files.csv) traces the predecessor sandbox runbook and reading page to their current editions. The clean runbook rehearsal and target checks remain open. Keep environment names and credentials with the deployment.
 
 The predecessor Neo4j subgraph helper maps to the [shared overlay transaction](../B72-release-package-inputs/neo4j_model_lifecycle.py). It reads and changes the selected Logical Model or Technical Graph overlay and permits links to verified reference nodes. It checks database identity and reference content before and after a write. Unexpected links prevent deletion, and a missing endpoint prevents the transaction from committing. Each overlay has its own marker and content fingerprint. The new marker identifies the verified selection, so deploy it through a checked load with the new package.
 

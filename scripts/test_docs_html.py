@@ -502,7 +502,8 @@ def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path,
 def test_reference_operator_guides_are_linked_without_predecessor_navigation(tmp_path, monkeypatch, standalone):
     if standalone:
         for rel in ("README.md", "HANDOUT.md", "HOW-TO-UPDATE.md", "ontology/MODULES.md",
-                    "best-practices/README.md", "best-practices/controlled-vocabulary.md"):
+                    "best-practices/README.md", "best-practices/controlled-vocabulary.md",
+                    "KNOWN-OPEN-ITEMS.md", "projection/README.md", "projection/ontology-stores-runbook.md"):
             source = Path(b.ROOT) / "ds_business_process" / rel
             destination = tmp_path / "ds_business_process" / rel
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -511,12 +512,20 @@ def test_reference_operator_guides_are_linked_without_predecessor_navigation(tmp
     built = b.build_all()
     handout = built["ds_business_process/HANDOUT.html"]
     update = built["ds_business_process/HOW-TO-UPDATE.html"]
+    runbook = built["ds_business_process/projection/ontology-stores-runbook.html"]
+    assert '<a href="projection/ontology-stores-runbook.html">store runbook</a>' in built["ds_business_process/README.html"]
+    assert '<a href="README.html#first-databricks-load">First Databricks load</a>' in runbook
+    assert '<h3 id="first-databricks-load">' in built["ds_business_process/projection/README.html"]
+    assert '<h3 id="prepare-a-windows-workstation">' in runbook
+    assert "The Windows procedure still needs a clean workstation rehearsal." in runbook
     assert '<a href="HOW-TO-UPDATE.html">Update guide</a>' in handout
     assert '<a href="HANDOUT.html">Operator handout</a>' in update
     for page in (handout, update):
         assert '<a href="ontology/MODULES.html">Ontology guide</a>' in page
         assert "business_architecture/" not in page
         assert ">Decisions</a>" not in page
+    assert "business_architecture/" not in runbook
+    assert ">Decisions</a>" not in runbook
     for output, html in built.items():
         if output.startswith("ds_business_process/"):
             guide = re.search(r'<a href="([^"]+)">Ontology guide</a>', html)
