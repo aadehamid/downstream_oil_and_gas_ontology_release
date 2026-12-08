@@ -545,7 +545,7 @@ def test_zero_result_query_checks_the_exact_control_and_the_clean_case(tmp_path)
     question = "q14b-processes-are-not-measures"
     actual_case = json.loads((replay.REGRESSION / "cases.json").read_bytes())["kpi"]
     case = {"modules": ["core", "kpi"], "queries": [question],
-            "empty_result_controls": actual_case["empty_result_controls"]}
+            "empty_result_controls": {question: actual_case["empty_result_controls"][question]}}
     modules = {"core": Graph(), "kpi": Graph()}
 
     for folder, suffix in (("queries", ".rq"), ("answers", ".csv"), ("control-answers", ".csv")):
