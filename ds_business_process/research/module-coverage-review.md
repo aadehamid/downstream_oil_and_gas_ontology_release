@@ -132,6 +132,10 @@ Compare the work and data in each program before choosing a Core process name an
 
 The tested Logical Model export can carry the four distinct records. A reusable process should leave the required data, reporting route, and responsible actor to the applicable program and transaction. Placement and the KPI changes are open. [Logical Model example](../batches/B61-logical-model/README.md#fuel-sustainability-evidence)
 
+### Party identity, roles and agreements
+
+The [Party definition evidence](party-definition-evidence.md) records public sources and proposed wording for identity, roles, accounts, agreements and their effective dates. It includes comparisons for carrier, transfer and brand-use roles.
+
 ### Party roles in regulated fuel transfers
 
 Use the Party module's [approved structural comparisons](../ontology/party/README.md#structural-evidence-and-local-rationale) for identity, document roles and validity. The W3C Recommendation distinguishes an abstract `org:Role` from the `org:Membership` that links an agent, organization and role. It leaves the representation of the optional `org:memberDuring` interval open. The Recommendation's property table lists `org:member` as an OWL functional property. That axiom limits distinct members and supplies no requirement to assert one. The local profile requires one party per role record and sets inclusive civil dates and the meaning of a missing end date. [W3C Organization Ontology, January 16, 2014, §§5.3.4–5.3.5](https://www.w3.org/TR/2014/REC-vocab-org-20140116/#org:Membership)
