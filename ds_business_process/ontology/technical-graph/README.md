@@ -120,6 +120,20 @@ Add `--preview` for a marked preview. The command prints the planned nodes and r
 
 Neo4j reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
 
+## Trace the predecessor workspace discovery
+
+The [discovery ledger](../../migration/databricks-discovery-files.csv) traces the former workspace reader and tests. The current procedures save table inventory and Genie configuration as separate operator reports. The [workspace collection guide](../../projection/README.md#collect-deployment-metadata-and-lineage) gives the prerequisites and scoped call.
+
+| Earlier coverage | Current procedure and evidence |
+| --- | --- |
+| Inventory tables and columns, keep spelling and order, and apply catalog and skip settings | List each approved `catalog.schema` pair before collection. Supply both lineage endpoint schemas when a comparison needs both. The [collector tests](../../batches/B72-release-package-inputs/test_discover_databricks.py) cover scope, inventory, column order, lineage endpoints and Spark rows. |
+| Capture Genie sources, snippets and example SQL and handle inaccessible spaces | Run the [separate Genie capture](../../projection/README.md#collect-genie-configuration). Use its reported sources to review the inventory scope before collecting any additional schema. The [Genie tests](../../batches/B72-release-package-inputs/test_discover_genie.py) cover explicit IDs, pagination, serialized definitions and unreadable spaces. |
+| Read metric-view descriptions and keep failed descriptions visible | Select metric definitions in the scoped collector. The tests distinguish a successful response from malformed definitions, identity mismatches and read failures. Use the [metric interpretation checks](../../batches/B72-release-package-inputs/test_interpret_metric_views.py) before using the reported SQL as dependency evidence. |
+| Keep the newest observed event and current builder under the exact identifier | The collector records UTC epoch microseconds. Its tests check distinct workspace and case-sensitive builder identifiers, current names and deletions. The [comparison tests](../../batches/B72-release-package-inputs/test_compare_deployment.py) exercise time zone conversion and microsecond ordering. |
+| Identify potential replacements and renamed columns | Review the scoped comparison report and record accepted replacements and corrections. The [mapping tests](../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py) require explicit bindings against the exact saved inputs. The current operator review replaces the historical catalog and layer naming rule. |
+
+The predecessor, its original fixture and the historical report format remain at the pinned Git commit for replay. The release procedures use the current report formats and record the operator's selected scope.
+
 ## Trace the predecessor workspace graph loader
 
 The [migration ledger](../../migration/technical-graph-files.csv) records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.
