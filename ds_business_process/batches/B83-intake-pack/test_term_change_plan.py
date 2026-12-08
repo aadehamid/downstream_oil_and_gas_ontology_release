@@ -437,6 +437,49 @@ def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, p
     assert not list(source.glob("approval*"))
 
 
+@pytest.mark.parametrize(("selector", "output", "kind", "extra"), [
+    ("--verify-term-change", "--retain-approval", "measure-term-change", ()),
+    ("--verify-term-change", "--stage-source-patch", "measure-term-change", ()),
+    ("--verify-new-vocabulary", "--stage-vocabulary-source", "new-vocabulary", ("--vocabulary-evidence", "vocab.json")),
+    ("--verify-new-vocabulary", "--stage-vocabulary-registration", "new-vocabulary", ("--vocabulary-evidence", "vocab.json")),
+    ("--verify-reference-table", "--stage-reference-table-source", "new-reference-table", ("--reference-table-evidence", "table.json")),
+    ("--verify-reference-table", "--stage-reference-table-registration", "new-reference-table", ("--reference-table-evidence", "table.json")),
+    ("--verify-module-draft", "--stage-module-draft-registration", "new-drafted-module",
+     ("--draft-folder", "draft", "--draft-check", "check.json", "--draft-review", "review.json")),
+    ("--verify-module-draft", "--rehearse-module-registration", "new-drafted-module",
+     ("--draft-folder", "draft", "--draft-check", "check.json", "--draft-review", "review.json")),
+])
+def test_approval_outputs_protect_the_suggestion_evidence_path(
+    tmp_path, monkeypatch, capsys, package, selector, output, kind, extra
+):
+    from ds_business_process.intake import check_answers
+
+    _, _, _, options = package
+    major = kind != "measure-term-change"
+    roles = approval.NEW_MODULE_ROLES if major else {"data-owner", "architect"}
+    evidence = tmp_path / "suggestions.json"
+    evidence_bytes = b'{"private": "operator-provided example; the plan builder is stubbed"}'
+    evidence.write_bytes(evidence_bytes)
+    document = {
+        "selection": {"preview": True},
+        "proposal": {"kind": kind, "route": "major" if major else "patch",
+                     "signOffStatements": {role: "Approved." for role in roles}},
+        "suggestionEvidence": {"evidenceSha256": sha256(evidence_bytes).hexdigest()},
+    }
+    report = SimpleNamespace(text=lambda: "Complete request.\n", complete=True)
+    monkeypatch.setattr(check_answers, "check_request", lambda *args, **kwargs: (report, document))
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    signed = tmp_path / "approval.json"
+    signed.write_text(json.dumps(approvals(plan.read_bytes(), major=major, preview=True)), encoding="utf-8")
+    with pytest.raises(SystemExit) as refused:
+        intake_main(["check", str(tmp_path / "form.json"), *options, "--preview", selector, str(plan), *extra,
+                     "--approval", str(signed), "--suggestion-evidence", str(evidence), output, str(evidence)])
+    assert refused.value.code == 2
+    assert "Output would replace a protected input" in capsys.readouterr().err
+    assert evidence.read_bytes() == evidence_bytes
+
+
 @pytest.mark.parametrize(("source", "locator", "message"), [
     ("", "", "public source IRI"),
     (str(PUBLIC), "", "supporting locator"),

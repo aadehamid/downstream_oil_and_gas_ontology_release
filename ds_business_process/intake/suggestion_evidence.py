@@ -34,12 +34,16 @@ def read_json(raw, label):
         raise ValueError(f"{label} needs valid JSON with unique fields.") from None
 
 
+def read_form(form_bytes):
+    try:
+        return answers.from_dict(read_json(form_bytes, "The intake form"))
+    except answers.AnswersError:
+        raise ValueError("Use the intake form JSON format.") from None
+
+
 def audit(form_bytes, evidence_bytes, cat, *, expected_intake=None):
     """Validate format 1 evidence and return a summary without answer text."""
-    try:
-        intake = answers.from_dict(read_json(form_bytes, "The intake form"))
-    except answers.AnswersError:
-        raise ValueError("The input does not match the intake form format.") from None
+    intake = read_form(form_bytes)
     if intake.catalogue_version != cat.version:
         raise ValueError("The intake form uses a different catalogue version.")
     if expected_intake is not None and intake != expected_intake:

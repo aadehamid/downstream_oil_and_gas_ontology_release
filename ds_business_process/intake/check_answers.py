@@ -68,6 +68,7 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     """Check the answers and retain the exact inputs used for a proposal review."""
     cat, data, digests = verified_pack(source, index, pack, preview=preview, deployment=deployment, settings=settings)
     verifier = build_picklists.package_index()
+    saved_form = verifier.read_operator_file(file) if suggestion_evidence is not None else None
     prerequisite_proof = None
     if linked_options is not None:
         from ds_business_process.intake import linked_kpi
@@ -77,6 +78,12 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
         original, intake, prerequisite_proof = linked_kpi.review(
             file, linked_options, source, pack, settings, cat, data, digests, require_evidence=True,
         )
+    elif saved_form is not None:
+        from ds_business_process.intake import suggestion_evidence as evidence_audit
+
+        original = intake = evidence_audit.read_form(saved_form)
+        if form is not None and form != original.form:
+            raise ValueError("The JSON form differs from the requested form.")
     else:
         original = intake = answers.read(file, cat, data["lists"], form)
     if plan and intake.form != "term-change":
@@ -107,10 +114,12 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     if suggestion_evidence is not None:
         from ds_business_process.intake import suggestion_evidence as evidence_audit
 
-        document["suggestionEvidence"] = evidence_audit.audit(
-            verifier.read_operator_file(file), verifier.read_operator_file(suggestion_evidence), cat,
-            expected_intake=original,
+        summary = evidence_audit.audit(
+            saved_form, verifier.read_operator_file(suggestion_evidence), cat, expected_intake=original,
         )
+        if prerequisite_proof is not None and prerequisite_proof["formSha256"] != summary["formSha256"]:
+            raise ValueError("The intake form bytes changed during the linked prerequisite review.")
+        document["suggestionEvidence"] = summary
     if plan:
         from ds_business_process.intake import term_change
 

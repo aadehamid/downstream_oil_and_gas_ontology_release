@@ -50,6 +50,8 @@ def test_cli_keeps_choice_separate_from_the_final_answer_without_echoing_private
     result = json.loads(output)
     assert result["formSha256"] == sha256(form_bytes).hexdigest()
     assert result["evidenceSha256"] == sha256(evidence_bytes).hexdigest()
+    assert set(result) == {"format", "form", "formSha256", "evidenceSha256", "suggestions"}
+    suggestion_evidence.require_summary(result, form, catalogue.load(render_pack.HERE))
     assert result["suggestions"] == [
         {"question": "T2", "accepted": True, "kept": True},
         {"question": "T4", "accepted": True, "kept": False},
