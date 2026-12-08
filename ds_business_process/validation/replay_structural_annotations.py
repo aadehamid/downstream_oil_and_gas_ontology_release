@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 PROJECT = Path(__file__).resolve().parents[1]
 BATCHES = PROJECT / "batches"
 INPUTS = {
+    "organization": ("B31-organization-module", "B186-organization-evidence"),
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),

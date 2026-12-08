@@ -9,38 +9,47 @@
 dsbp:asOf a owl:DatatypeProperty ;
     rdfs:label "as of"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5 (cite a source and an as-of date for each fact); the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format>,
+        <https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range xsd:date ;
-    skos:definition "The date the source states the relationship held."@en .
+    skos:definition "Records the date for which the cited source states that the control relationship held."@en .
 
 dsbp:assignedRole a owl:ObjectProperty ;
     rdfs:label "assigned role"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.w3.org/TR/vocab-org/> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range org:Role ;
-    skos:definition "The role that holds the RACI level. A role is a position people hold, not a person."@en ;
+    skos:definition "Links a responsibility assignment to the organizational role named in the assignment."@en ;
     skos:scopeNote "In this ontology the role is a role type of the reference (an org:Role), or a company's own post in its company layer; it is never a person."@en .
 
 dsbp:controlledEntity a owl:ObjectProperty ;
     rdfs:label "controlled entity"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range org:FormalOrganization ;
-    skos:definition "The legal entity that is controlled."@en .
+    skos:definition "Links a control relationship to the legal entity that the source identifies as subject to control."@en .
 
 dsbp:controllingEntity a owl:ObjectProperty ;
     rdfs:label "controlling entity"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range org:FormalOrganization ;
-    skos:definition "The legal entity that holds control."@en .
+    skos:definition "Links a control relationship to the legal entity that the source identifies as holding control."@en .
 
 dsbp:forProcess a owl:ObjectProperty ;
     rdfs:label "for process"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range skos:Concept ;
-    skos:definition "The process the assignment is for: a concept of the core process scheme."@en .
+    skos:definition "Links a responsibility assignment to the Core process the assignment covers."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/organization> a owl:Ontology ;
     dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
@@ -50,16 +59,18 @@ dsbp:forProcess a owl:ObjectProperty ;
 dsbp:ownershipShare a owl:DatatypeProperty ;
     rdfs:label "ownership share"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range xsd:decimal ;
-    skos:definition "The fraction of the controlled entity the controlling entity owns, from 0 to 1, as the source states it."@en .
+    skos:definition "Records the cited source's reported share of the controlled entity owned by the controlling entity, expressed as a fraction from zero to one."@en .
 
 dsbp:raciLevel a owl:ObjectProperty ;
     rdfs:label "RACI level"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of responsibility the role has on the process, taken from the RACI level list."@en .
+    skos:definition "Links a responsibility assignment to its category from the RACI level list."@en .
 
 <https://w3id.org/ds-bp/ontology/role-family/commercial-and-marketing> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
@@ -76,13 +87,18 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:scopeNote "The role types whose work matches a process of the core's area Midstream & Logistics, each with that process: pipeline controller: Pipeline Transportation Services (DSBP-P-000690). Each match is this module's reading of the role type's definition and the process's."@en .
 
 <https://w3id.org/ds-bp/ontology/raci-level/accountable> a skos:Concept ;
-    skos:definition "Answers for the outcome of the process and signs it off."@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+    skos:definition "The responsibility category for the role answerable for the process outcome."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "A" ;
     skos:prefLabel "Accountable"@en ;
-    skos:topConceptOf dsbp:RaciLevel .
+    skos:topConceptOf dsbp:RaciLevel ;
+    skos:scopeNote "An accountability assignment does not establish who approved a particular outcome. Use the applicable procedure to establish formal sign-off."@en .
 
 <https://w3id.org/ds-bp/ontology/raci-level/consulted> a skos:Concept ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Gives input before or during the work, in two-way communication."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "C" ;
@@ -90,6 +106,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:topConceptOf dsbp:RaciLevel .
 
 <https://w3id.org/ds-bp/ontology/raci-level/informed> a skos:Concept ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Is told of progress or the result, in one-way communication."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "I" ;
@@ -97,6 +114,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:topConceptOf dsbp:RaciLevel .
 
 <https://w3id.org/ds-bp/ontology/raci-level/responsible> a skos:Concept ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Does the work of the process."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "R" ;
@@ -361,7 +379,10 @@ dsbp:raciLevel a owl:ObjectProperty ;
 dsbp:ResponsibilityAssignment a owl:Class ;
     rdfs:label "responsibility assignment"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
-    skos:definition "One role's RACI level on one process, as designed: who is responsible, accountable, consulted or informed. A node of its own, because a single property cannot bind a role, a process and a level together. Design-time responsibility, not a record of who did the work."@en .
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+    skos:definition "A design assignment that records one organizational role's responsibility category for one business process."@en ;
+    skos:scopeNote "Record the expected duties of the role. Use a separate execution record to identify who performed the work. Each assignment names one role, process and responsibility category."@en .
 
 <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> a dcterms:BibliographicResource ;
     dcterms:hasVersion "published 16 April 2026"@en ;
@@ -380,7 +401,10 @@ dsbp:ResponsibilityAssignment a owl:Class ;
 dsbp:ControlRelationship a owl:Class ;
     rdfs:label "control relationship"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decisions of 2026-10-05 and 2026-10-13"@en ;
-    skos:definition "One legal entity's control of another, with the ownership share, the date it held and its source. A node of its own because it carries a share and a date. Separate from org:subOrganizationOf, which means a unit inside one organization."@en .
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
+    skos:definition "A sourced relationship record that identifies a controlling legal entity, the legal entity it controls, and the date for which the source states that control held. The record can include a reported ownership share."@en ;
+    skos:scopeNote "Establish the applicable control basis and cite the statement about the two entities. Use the source-stated date when it describes the relationship. A document's issue date alone supplies insufficient evidence. Preserve the distinction between legal-entity control and organizational containment. A group-level share or voting percentage may describe a different basis from ownership for the selected entity pair. Leave ownership share unbound when the source supplies no suitable value."@en .
 
 dsbp:OrganizationalUnitType a owl:Class ;
     rdfs:label "organizational unit type"@en ;
@@ -400,6 +424,7 @@ dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
 dsbp:RaciLevel a skos:ConceptScheme ;
     rdfs:label "RACI levels"@en ;
     dcterms:bibliographicCitation "The four levels as 1.2's process map used them (responsible, accountable, consulted, informed). Generic support only: PMI, Roles, responsibilities, and resources (https://www.pmi.org/learning/library/best-practices-managing-people-quality-management-7012), which names the RACI chart."@en ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "The four kinds of design-time responsibility a role can have on a process."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/raci-level/accountable>,
         <https://w3id.org/ds-bp/ontology/raci-level/consulted>,
@@ -426,3 +451,29 @@ dsbp:RoleTypes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> ;
     skos:prefLabel "Role types"@en .
 
+
+<https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "3.1 (2023), §4.12 and Appendix G glossary"@en ;
+    dcterms:publisher "European Commission"@en ;
+    dcterms:title "PM² Project Management Methodology Guide 3.1"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://standards.aasb.gov.au/aasb-10-mar-2020> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "March 2020 compilation, paragraphs 7 and 20 and B38–B46"@en ;
+    dcterms:issued "2020-03-06"^^xsd:date ;
+    dcterms:publisher "Australian Accounting Standards Board"@en ;
+    dcterms:title "AASB 10 Consolidated Financial Statements"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.1, documentation and schema updated 4 March 2021"@en ;
+    dcterms:issued "2021-03-04"^^xsd:date ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "Level 2 Data: Relationship Record RR-CDF 2.1 Format"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual report, audited appendix, p. 436"@en ;
+    dcterms:publisher "Shell plc"@en ;
+    dcterms:title "Shell Annual Report and Accounts 2025, Additional Information"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -6,7 +6,16 @@ https://w3id.org/ds-bp/ontology/ResponsibilityAssignment
 https://w3id.org/ds-bp/ontology/RoleTypes
 https://w3id.org/ds-bp/ontology/asOf
 https://w3id.org/ds-bp/ontology/assignedRole
+https://w3id.org/ds-bp/ontology/controlledEntity
+https://w3id.org/ds-bp/ontology/controllingEntity
+https://w3id.org/ds-bp/ontology/forProcess
 https://w3id.org/ds-bp/ontology/modules/organization
+https://w3id.org/ds-bp/ontology/ownershipShare
+https://w3id.org/ds-bp/ontology/raci-level/accountable
+https://w3id.org/ds-bp/ontology/raci-level/consulted
+https://w3id.org/ds-bp/ontology/raci-level/informed
+https://w3id.org/ds-bp/ontology/raci-level/responsible
+https://w3id.org/ds-bp/ontology/raciLevel
 https://w3id.org/ds-bp/ontology/role-family/commercial-and-marketing
 https://w3id.org/ds-bp/ontology/role-family/midstream-and-logistics
 https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer

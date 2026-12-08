@@ -20,7 +20,8 @@
     "DSBP-DEC-0106",
     "DSBP-DEC-0136",
     "DSBP-DEC-0161",
-    "DSBP-DEC-0288"
+    "DSBP-DEC-0288",
+    "DSBP-DEC-0318"
   ],
   "questions": {
     "60": [
@@ -29,18 +30,17 @@
   },
   "owed": [
     "a skos:closeMatch from ControlRelationship to the situation of the OMG Commons Parties and Situations ontology (decision pack 1, decision 1), with a quoted public source, not opened in batch B31",
-    "a public source for the RACI pattern (ResponsibilityAssignment and its properties), such as ISA-95 or B2MML, not opened in batch B31; the pattern keeps 1.2's definitions and citations",
     "the third part of question 60, the processes with no RACI yet, which 1.2's query q04a answers once typical RACI rows land",
     "the typical RACI rows of owed-raci.csv, and the held role types",
     "the decision on asOf's range xsd:date, kept from 1.2 and outside OWL 2's datatype map: since batch B32 (DSBP-DEC-0107) check V8's reasoner reads such a range as rdfs:Literal, a weaker axiom that can miss a clash of date values, so V8 passes on the module as written; whether that reading settles the range, or the range changes, is a separate decision",
     "the CC BY 4.0 grant, which waits for the release (decision pack 2, H-4); until then the module says it is a pre-release working copy"
   ],
-  "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), a regulation or government guidance (the UK data roles), whose passages are recorded word for word; the RACI pattern and the control relationship keep 1.2's definitions",
-  "quotations": "the passages each term rests on are in batch B31's quotes.csv, which stays out of the package",
-  "triples": 369,
+  "evidence": "The role types and unit types retain their public tier 1 sources. B186 records public evidence for the RACI and control patterns and the limits of each comparison.",
+  "quotations": "B31 quotes the sources for the role and unit types. B186 records the source locators and limitations for the RACI and control patterns.",
+  "triples": 416,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
-    "organization.ttl": "12ec47e8925edacd4676ca44492109bed826add0809ef491d5c30ffc05c03543"
+    "organization.ttl": "e8f1c3f3295f8d9c31aad9cb89158147df47107cfea90dc052a7a65b91690616"
   }
 }
