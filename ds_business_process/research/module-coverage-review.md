@@ -50,6 +50,51 @@ Draft competency case. Which relationship does each statement support?
 
 Retain existing migration dispositions and hierarchy.
 
+### Exact citation and scope-note proposal
+
+Add the statements below to Core after the decision on this proposal is recorded. The dated PROV-O Recommendation is the evidence for the existing Core source record at the stable Recommendation URL. The EIA and ArchiMate passages remain examples in this review. The ArchiMate bibliography record belongs to Value Stream. The GovInfo source records the verified annual CFR edition. Use it for the cited requirements and use the IIA publication for the distinction between assigned oversight and independent assurance.
+
+```turtle
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:dependsOnOutputOf
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:scopeNote "At process-type level, identify the output that the subject consumes and the object process that produces it. Use the particular output and the activity instances to record an individual handoff. Mere sequence supplies insufficient evidence."@en .
+
+dsbp:enabledBy
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
+    skos:scopeNote "Identify the capability or input base that the object supplies and how it lets the subject perform its function. Maintenance, governance or operational necessity can establish that basis. Advice, forwarded information, ordinary sequence and hierarchy supply insufficient evidence. Paragraph (j) illustrates maintenance for covered process equipment."@en .
+
+dsbp:constrainedBy
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
+    skos:scopeNote "Identify the binding source and establish its applicability to the activity, decision or outcome. Advice, broad association, ownership, sequencing and optional considerations supply insufficient evidence. Paragraphs (a) and (k) illustrate a permit requirement for covered hot work. A permit record can separately be an output used by a process."@en .
+
+dsbp:assuredBy
+    dcterms:source
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf>,
+        <https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> ;
+    skos:scopeNote "Identify the review, testing or oversight assignment and establish independence separately where required. Operational support, supply, documentation, evidence, balancing, fulfillment, feeding and mere necessity supply insufficient evidence. Paragraph (o) illustrates a compliance audit requirement for covered processes. IIA principles 3 to 5 distinguish monitoring and challenge from independent internal audit."@en .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf>
+    a dcterms:BibliographicResource ;
+    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
+    dcterms:hasVersion "Title 29, volume 5, revised July 1, 2025"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf>
+    a dcterms:BibliographicResource ;
+    dcterms:title "The IIA’s Three Lines Model: An update of the Three Lines of Defense"@en ;
+    dcterms:publisher "The Institute of Internal Auditors"@en ;
+    dcterms:hasVersion "July 2020"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+```
+
+The application check must find four scope notes, five citation links, two source records and five additional rows in the source competency answer Q44. Check the complete bibliography for all four properties. Compare the graph against its predecessor to show the definitions, predecessor citations, migration dispositions, edge assertions, domains, ranges and mappings match. Run the existing relationship competency cases on the assembled package. Keep the earlier definition proposal open for a decision on exact wording.
+
 ## First evidence checks
 
 ### EU renewable fuel traceability
