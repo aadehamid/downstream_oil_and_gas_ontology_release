@@ -1,0 +1,5 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+ms-credit-standing,https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information,Credit management setup,Microsoft,"Dynamics 365 Finance, Account statuses, as read",,2026-12-08,2,company product documentation
+nasa-se-handbook-ch2,https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/,NASA Systems Engineering Handbook: Fundamentals of Systems Engineering,NASA,"Online chapter 2, §2.2, as read",,2026-12-08,2,agency technical guidance
+oracle-ccb-264,https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html,Defining Customer Options,Oracle,"Customer Care and Billing 2.6.4, Service Agreement",,2026-12-08,2,company product documentation
+oracle-customer-class,https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html,Trading Community Customer Billing Account,Oracle,"Fusion Cloud SOAP Web Services, CustomerClassCode, as read",,2026-12-08,2,company product documentation

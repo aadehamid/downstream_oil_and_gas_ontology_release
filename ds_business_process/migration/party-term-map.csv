@@ -1,6 +1,6 @@
 baseline_iri,new_iri,status,note
 https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,modified,Definition and evidence updated under DSBP-DEC-0312.
-https://w3id.org/mpc/ontology/modules/party/Agreement,https://w3id.org/ds-bp/ontology/Agreement,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Agreement,https://w3id.org/ds-bp/ontology/Agreement,modified,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.; DSBP-DEC-0324 records the reviewed definition and source scope
 https://w3id.org/mpc/ontology/modules/party/Brand,https://w3id.org/ds-bp/ontology/Brand,modified,"definition names the franchise, the new label of the brand-license agreement type, and the statute's sense of a trademark"
 https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/CustomerAccount,https://w3id.org/ds-bp/ontology/CustomerAccount,modified,"definition drops the company-code assignment, whose property is held; cites FIBO's Account, which it matches closely; its scope note names the buyer role, the new label of sold-to"
@@ -21,8 +21,8 @@ https://w3id.org/mpc/ontology/modules/party/Site,https://w3id.org/ds-bp/ontology
 https://w3id.org/mpc/ontology/modules/party/SiteBrandAssignment,https://w3id.org/ds-bp/ontology/SiteBrandAssignment,modified,The reference model records assignment dates and treats renewal and conversion separately. The statute supplies the example of distinct franchise outcomes.
 https://w3id.org/mpc/ontology/modules/party/SystemAttribute,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/SystemRecord,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/accountFacet,https://w3id.org/ds-bp/ontology/accountFacet,retained,"definition kept: its facets (brand status, contract type, product line, segment, geography, delivery tier) name no one company's values; its scope note no longer points into 1.2's decision record"
-https://w3id.org/mpc/ontology/modules/party/accountStatus,https://w3id.org/ds-bp/ontology/accountStatus,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/accountFacet,https://w3id.org/ds-bp/ontology/accountFacet,modified,"definition kept: its facets (brand status, contract type, product line, segment, geography, delivery tier) name no one company's values; its scope note no longer points into 1.2's decision record; DSBP-DEC-0324 records the reviewed definition and source scope"
+https://w3id.org/mpc/ontology/modules/party/accountStatus,https://w3id.org/ds-bp/ontology/accountStatus,modified,Structural property of the kept entity model.; DSBP-DEC-0324 records the reviewed definition and source scope
 https://w3id.org/mpc/ontology/modules/party/address-usage,https://w3id.org/ds-bp/ontology/address-usage,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/address-usage/billing,https://w3id.org/ds-bp/ontology/address-usage/billing,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/address-usage/mailing,https://w3id.org/ds-bp/ontology/address-usage/mailing,retained,Generic code-list value.
@@ -415,7 +415,7 @@ https://w3id.org/mpc/ontology/modules/party/flow/terminal-upload--kittyhawk,,exc
 https://w3id.org/mpc/ontology/modules/party/flow/tfr--tmis,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/flow/tmt--profisee,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/forAccount,https://w3id.org/ds-bp/ontology/forAccount,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
-https://w3id.org/mpc/ontology/modules/party/framedBy,https://w3id.org/ds-bp/ontology/framedBy,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/framedBy,https://w3id.org/ds-bp/ontology/framedBy,modified,Structural property of the kept entity model.; DSBP-DEC-0324 records the reviewed definition and source scope
 https://w3id.org/mpc/ontology/modules/party/fromRole,https://w3id.org/ds-bp/ontology/fromRole,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/fromSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/governedBy,,excluded,"renamed: the core already declares dsbp:governedBy with another meaning, so the property is dsbp:worksUnderAgreement, a new term with the same definition and a public source (decision pack 2, TECH-Q-5)"
@@ -541,7 +541,7 @@ https://w3id.org/mpc/ontology/modules/party/site-type/pipeline-delivery-point,,e
 https://w3id.org/mpc/ontology/modules/party/site-type/station,https://w3id.org/ds-bp/ontology/site-type/station,modified,definition from EIA's retail outlet and EPA's gasoline dispensing facility; drops the link to 1.2's company dealer class
 https://w3id.org/mpc/ontology/modules/party/site-type/terminal,https://w3id.org/ds-bp/ontology/site-type/terminal,retained,kept unchanged; cites the public definition of a terminal
 https://w3id.org/mpc/ontology/modules/party/siteIdentifiedBy,https://w3id.org/ds-bp/ontology/siteIdentifiedBy,modified,definition no longer names one ERP product's ship-to number
-https://w3id.org/mpc/ontology/modules/party/siteType,https://w3id.org/ds-bp/ontology/siteType,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/siteType,https://w3id.org/ds-bp/ontology/siteType,modified,Structural property of the kept entity model.; DSBP-DEC-0324 records the reviewed definition and source scope
 https://w3id.org/mpc/ontology/modules/party/sourcedConcept,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/sourcing-kind,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
 https://w3id.org/mpc/ontology/modules/party/sourcing-kind/origin,,excluded,Value of an excluded company code list.
@@ -574,7 +574,7 @@ https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-margin-ranking-sys
 https://w3id.org/mpc/ontology/modules/party/sourcing/terminal-margin-ranking-system--source--line-of-business--brand,,excluded,One company's system landscape (DSBP-DEC-0006).
 https://w3id.org/mpc/ontology/modules/party/sourcingKind,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/sourcingSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/stageProcess,https://w3id.org/ds-bp/ontology/stageProcess,retained,property kept unchanged; its 19 links are re-pointed to the processes' new IRIs in the core's process map
+https://w3id.org/mpc/ontology/modules/party/stageProcess,https://w3id.org/ds-bp/ontology/stageProcess,modified,property kept unchanged; its 19 links are re-pointed to the processes' new IRIs in the core's process map; DSBP-DEC-0324 records the reviewed definition and source scope
 https://w3id.org/mpc/ontology/modules/party/stageSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/suppliedByTerminal,https://w3id.org/ds-bp/ontology/suppliedByTerminal,modified,Structural property of the kept entity model.; DSBP-DEC-0322 records the reviewed definition and public evidence
 https://w3id.org/mpc/ontology/modules/party/suppliedFrom,https://w3id.org/ds-bp/ontology/suppliedFrom,modified,Structural property of the kept entity model.; DSBP-DEC-0322 records the reviewed definition and public evidence

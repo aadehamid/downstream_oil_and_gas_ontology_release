@@ -20,17 +20,20 @@ dsbp:Person a owl:Class ;
 dsbp:accountFacet a owl:ObjectProperty ;
     rdfs:label "account facet"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range skos:Concept ;
-    skos:definition "A secondary facet of the account: its brand status, contract type, product line, segment, geography or delivery tier. The values of these facets are not yet defined."@en ;
-    skos:scopeNote "The delivery tier also covers the delivery mode, which is not a facet of its own."@en .
+    skos:definition "Links a customer account to a secondary business classification used to describe the account."@en ;
+    skos:scopeNote "Local facets include brand status, contract type, product line, segment, geography and delivery tier. Delivery tier includes mode. The facet value lists require separate approval."@en .
 
 dsbp:accountStatus a owl:DatatypeProperty ;
     rdfs:label "account status"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "Whether the account is active, blocked or closed. The list of statuses is not yet defined."@en .
+    skos:definition "Records the stated operating status of a customer account."@en ;
+    skos:scopeNote "Active, blocked and closed are examples from the predecessor. The local list stays open. This account-level field is separate from the party's legal standing and a hold on one transaction."@en .
 
 dsbp:addressUsage a owl:ObjectProperty ;
     rdfs:label "address usage"@en ;
@@ -218,9 +221,12 @@ dsbp:forAccount a owl:ObjectProperty ;
 dsbp:framedBy a owl:ObjectProperty ;
     rdfs:label "framed by"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html>,
+        <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:Agreement ;
-    skos:definition "An agreement that frames the account."@en .
+    skos:definition "Links a customer account to an agreement that sets the terms under which the account operates."@en ;
+    skos:scopeNote "Record the account's agreement from account-level evidence. Oracle supplies a product example. CHS illustrates terms governing a downstream purchase under an applicable agreement."@en .
 
 dsbp:fromRole a owl:ObjectProperty ;
     rdfs:label "from role"@en ;
@@ -470,16 +476,21 @@ dsbp:siteIdentifiedBy a owl:ObjectProperty ;
 dsbp:siteType a owl:ObjectProperty ;
     rdfs:label "site type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of site, from the site-type list."@en .
+    skos:definition "Links a site to its functional kind in the site-type list."@en ;
+    skos:scopeNote "The site-type list describes site function. Ownership and operation use their own evidence and classification."@en .
 
 dsbp:stageProcess a owl:ObjectProperty ;
     rdfs:label "stage process"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "A process of the core process scheme that does the work of the lifecycle stage. A process can serve several stages."@en .
+    skos:definition "Links a Party lifecycle stage to a Core process that carries out work in that stage."@en ;
+    skos:scopeNote "The same Core process can carry out work in several lifecycle stages. The link describes the reference process and stage. A particular execution has its own evidence."@en .
 
 dsbp:suppliedByTerminal a owl:ObjectProperty ;
     rdfs:label "supplied by terminal"@en ;
@@ -1281,7 +1292,9 @@ dsbp:party-type a skos:ConceptScheme ;
 dsbp:Agreement a owl:Class ;
     rdfs:label "agreement"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "The commercial frame that party roles work under. It sets terms, pricing, volume, product scope, brand, territory, exclusivity and assignment rights. Its types overlap: one agreement can have several."@en .
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
+    skos:definition "A commercial arrangement that sets the terms or obligations under which parties act in their roles."@en ;
+    skos:scopeNote "An agreement can have several types. Its terms can set obligations for price, volume, product scope, territory, exclusivity, brand or assignment. The applicable terms establish purchase rights and conditions."@en .
 
 dsbp:contact-type a skos:ConceptScheme ;
     rdfs:label "contact types"@en ;
@@ -1593,4 +1606,28 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:issued "2021-03-04"^^xsd:date ;
     dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
     dcterms:title "LEI Common Data File Format Schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Fusion Cloud SOAP Web Services, CustomerClassCode, as read"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Trading Community Customer Billing Account"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Customer Care and Billing 2.6.4, Service Agreement"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Defining Customer Options"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Dynamics 365 Finance, Account statuses, as read"@en ;
+    dcterms:publisher "Microsoft"@en ;
+    dcterms:title "Credit management setup"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Online chapter 2, §2.2, as read"@en ;
+    dcterms:publisher "NASA"@en ;
+    dcterms:title "NASA Systems Engineering Handbook: Fundamentals of Systems Engineering"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

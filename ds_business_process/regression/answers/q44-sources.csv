@@ -3006,3 +3006,11 @@ https://w3id.org/ds-bp/ontology/roleType,http://purl.org/dc/terms/source,https:/
 https://w3id.org/ds-bp/ontology/transactionKind,http://purl.org/dc/terms/source,https://ref.gs1.org/standards/cbv/2.0.0/,Core Business Vocabulary Standard
 https://w3id.org/ds-bp/ontology/transactionKind,http://purl.org/dc/terms/source,https://ref.gs1.org/standards/epcis/2.0.0/,EPCIS Standard
 https://w3id.org/ds-bp/ontology/transactionReference,http://purl.org/dc/terms/source,https://ref.gs1.org/standards/epcis/2.0.0/,EPCIS Standard
+https://w3id.org/ds-bp/ontology/Agreement,http://purl.org/dc/terms/source,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,Branded Refined Fuels Terms and Conditions
+https://w3id.org/ds-bp/ontology/accountFacet,http://purl.org/dc/terms/source,https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html,Trading Community Customer Billing Account
+https://w3id.org/ds-bp/ontology/accountStatus,http://purl.org/dc/terms/source,https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information,Credit management setup
+https://w3id.org/ds-bp/ontology/framedBy,http://purl.org/dc/terms/source,https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html,Defining Customer Options
+https://w3id.org/ds-bp/ontology/framedBy,http://purl.org/dc/terms/source,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,Branded Refined Fuels Terms and Conditions
+https://w3id.org/ds-bp/ontology/siteType,http://purl.org/dc/terms/source,https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf,Competition in Road Fuel
+https://w3id.org/ds-bp/ontology/siteType,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
+https://w3id.org/ds-bp/ontology/stageProcess,http://purl.org/dc/terms/source,https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/,NASA Systems Engineering Handbook: Fundamentals of Systems Engineering

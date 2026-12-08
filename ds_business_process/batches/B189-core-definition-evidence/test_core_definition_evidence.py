@@ -17,7 +17,7 @@ from ds_business_process.validation.replay_structural_annotations import predece
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 BUILDS_ON = ("B184-core-relationship-bibliography", "B177-value-stream-structure", "B188-party-end-dates")
-RELEASE_FILES = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))["CORE_OUTPUTS"]
+HISTORICAL_CORE_FILES = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))["CORE_OUTPUTS"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 CHS = URIRef("https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf")
@@ -40,9 +40,9 @@ PARTY_OUTPUT_HASHES = {
 
 
 def test_core_value_stream_and_historical_party_replay(tmp_path):
-    paths = {key.lstrip("-").replace("-", "_"): tmp_path / expected.name for key, expected in RELEASE_FILES.items()}
+    paths = {key.lstrip("-").replace("-", "_"): tmp_path / expected.name for key, expected in HISTORICAL_CORE_FILES.items()}
     BUILDER["WRITER"]["write_outputs"](BUILDER["build"](), argparse.Namespace(**paths), canonical_end=True)
-    for key, expected in RELEASE_FILES.items():
+    for key, expected in HISTORICAL_CORE_FILES.items():
         rebuilt = paths[key.lstrip("-").replace("-", "_")].read_bytes()
         if key in CORE_OUTPUT_HASHES:
             assert hashlib.sha256(rebuilt).hexdigest() == CORE_OUTPUT_HASHES[key], key

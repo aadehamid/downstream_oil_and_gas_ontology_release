@@ -1,6 +1,9 @@
 https://cnrgfleet.com/cardlock-fueling
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
+https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
+https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
 https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
 https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
@@ -11,6 +14,7 @@ https://ref.gs1.org/standards/epcis/2.0.0/
 https://uscode.house.gov/us/usc/t15/s2801/
 https://uscode.house.gov/us/usc/t15/s2802/
 https://w3id.org/ds-bp/ontology/Address
+https://w3id.org/ds-bp/ontology/Agreement
 https://w3id.org/ds-bp/ontology/Brand
 https://w3id.org/ds-bp/ontology/ContactPoint
 https://w3id.org/ds-bp/ontology/CustomerAccount
@@ -26,6 +30,7 @@ https://w3id.org/ds-bp/ontology/Product
 https://w3id.org/ds-bp/ontology/Site
 https://w3id.org/ds-bp/ontology/SiteBrandAssignment
 https://w3id.org/ds-bp/ontology/accountFacet
+https://w3id.org/ds-bp/ontology/accountStatus
 https://w3id.org/ds-bp/ontology/addressUsage
 https://w3id.org/ds-bp/ontology/agreement-type
 https://w3id.org/ds-bp/ontology/agreement-type/brand-license
@@ -53,6 +58,7 @@ https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer
 https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing
 https://w3id.org/ds-bp/ontology/exercisedWithin
 https://w3id.org/ds-bp/ontology/forAccount
+https://w3id.org/ds-bp/ontology/framedBy
 https://w3id.org/ds-bp/ontology/fromRole
 https://w3id.org/ds-bp/ontology/identifiedBy
 https://w3id.org/ds-bp/ontology/identifier-type
@@ -126,6 +132,8 @@ https://w3id.org/ds-bp/ontology/site-type/cardlock
 https://w3id.org/ds-bp/ontology/site-type/station
 https://w3id.org/ds-bp/ontology/site-type/terminal
 https://w3id.org/ds-bp/ontology/siteIdentifiedBy
+https://w3id.org/ds-bp/ontology/siteType
+https://w3id.org/ds-bp/ontology/stageProcess
 https://w3id.org/ds-bp/ontology/suppliedByTerminal
 https://w3id.org/ds-bp/ontology/suppliedFrom
 https://w3id.org/ds-bp/ontology/toRole
@@ -147,6 +155,7 @@ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
+https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
 https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
 https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
 https://www.petrocard.com/fleet-cards/cardlock-network/
