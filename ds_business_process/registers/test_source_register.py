@@ -126,12 +126,15 @@ def test_sources_to_confirm_or_replace_are_flagged(rows):
 
 def test_every_list_row_is_read(rows):
     text = reg.SURVEY.read_text(encoding="utf-8")
+    expected_survey_rows = 0
     for heading, width in (("Survey of public ontologies and code lists", 6), ("Standards by module", 3)):
         section = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
         table = [ln for ln in section.splitlines() if ln.lstrip().startswith("|") or " | " in ln]
-        assert len(reg._table(text, heading, table[0][:12], width)) == len(table) - 2
+        document_rows = len(table) - 2
+        assert len(reg._table(text, heading, table[0][:12], width)) == document_rows
+        expected_survey_rows += document_rows
     listed = Counter(r["listed_in"] for r in rows)
-    assert listed["foundations/survey-register.md"] == 27 + 10
+    assert listed["foundations/survey-register.md"] == expected_survey_rows
     for path in reg.BATCHES.glob("*/sources.csv"):
         with path.open(newline="", encoding="utf-8") as fh:
             entries = list(csv.DictReader(fh))
