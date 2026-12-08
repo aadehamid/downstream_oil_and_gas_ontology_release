@@ -10,7 +10,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+HISTORICAL_FILES = HISTORY["CORE_OUTPUTS"]
 
 
 def test_strategy_and_delivery_keep_their_existing_authorities():
@@ -48,7 +48,7 @@ def test_strategy_and_delivery_keep_their_existing_authorities():
 def test_chain_reproduces_current_release_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        HISTORICAL_FILES,
         tmp_path,
         expected_commit="ab4a993e3fa264e335570a1dbbfb36b322daf0a5",
     )

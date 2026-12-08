@@ -1,5 +1,6 @@
 """Check the revised Finance responsibility against its predecessor and package inputs."""
 
+import csv
 from pathlib import Path
 import runpy
 
@@ -15,6 +16,15 @@ BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 FINANCE = BUILDER["FINANCE"]
 REPORTING = BUILDER["REPORTING"]
 FORMS = BUILDER["FORM_SOURCES"]
+RELEASE_FILES = {
+    "--out": PROJECT / "ontology/core/core.ttl",
+    "--approved-out": PROJECT / "migration/core-approved.txt",
+    "--map-out": PROJECT / "migration/core-process-map.csv",
+    "--term-map-out": PROJECT / "migration/core-term-map.csv",
+    "--source-map-out": PROJECT / "migration/core-source-map.csv",
+    "--fact-map-out": PROJECT / "migration/core-fact-map.csv",
+    "--removals-out": PROJECT / "migration/core-removals.txt",
+}
 
 
 def test_reporting_retains_its_finance_placement_and_cites_the_four_programs():
@@ -34,9 +44,15 @@ def test_reporting_retains_its_finance_placement_and_cites_the_four_programs():
 
 
 def test_current_core_replays_after_archived_stubs_are_removed():
-    graph, rows, approved, _, _, facts, _, _ = BUILDER["build"]()
+    graph, rows, approved, terms, sources, facts, removals, _ = BUILDER["build"]()
     prune_archived_stubs(read_map(ARCHIVE_MAP), facts, load(BASELINE_CORE), graph)
-    assert (PROJECT / "ontology/core/core.ttl").read_text() == graph.serialize(format="turtle").rstrip() + "\n"
-    assert set((PROJECT / "migration/core-approved.txt").read_text().splitlines()) == approved
+    assert RELEASE_FILES["--out"].read_text() == graph.serialize(format="turtle").rstrip() + "\n"
+    assert RELEASE_FILES["--approved-out"].read_text().splitlines() == sorted(approved)
+    for option, expected in (("--map-out", rows), ("--term-map-out", terms),
+                             ("--source-map-out", sources), ("--fact-map-out", facts)):
+        with RELEASE_FILES[option].open(newline="") as stream:
+            assert list(csv.DictReader(stream)) == expected, option
+    recorded_removals = RELEASE_FILES["--removals-out"].read_text().splitlines()
+    assert [line for line in recorded_removals if line and not line.startswith("#")] == list(removals)
     trace = {row["new_iri"]: row["note"] for row in rows}
     assert BUILDER["DECISION"] in trace[str(FINANCE)]
