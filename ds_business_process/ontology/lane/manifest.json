@@ -21,7 +21,8 @@
     "DSBP-DEC-0102",
     "DSBP-DEC-0132",
     "DSBP-DEC-0114",
-    "DSBP-DEC-0325"
+    "DSBP-DEC-0325",
+    "DSBP-DEC-0327"
   ],
   "questions": {
     "9": [
@@ -31,10 +32,10 @@
   },
   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
-  "triples": 77,
+  "triples": 87,
   "approved_by": null,
   "files": {
     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
-    "lane.ttl": "42c58be54fe86d0ec93015e98be233925aeff6aa76132d4119663ac26ed506e2"
+    "lane.ttl": "33eeec64fd44cd298f5e1a19b38b64d27ce98a62a02b2eab87d65e3e90ec5616"
   }
 }

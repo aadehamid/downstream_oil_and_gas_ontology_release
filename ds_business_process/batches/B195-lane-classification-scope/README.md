@@ -1,0 +1,7 @@
+# B195 Office Lane scope
+
+Office Lane classifies trading work by function in the reference process map. The four labels identify the categories this map uses. The approved scope allows functions to sit in different teams in different organizations. Concept overlap is a local modeling choice. A process assignment still follows the existing shape and applies only to the named process. [Decision register](../../registers/decision-register.md)
+
+Trafigura's prospectus, printed page 126, describes three office categories and places its operations function within Middle Office. FERC staff guidance, section IV.A.1, describes locating compliance personnel among traders while preserving the compliance function's independent authority. Those sources support distinct functional and organizational classifications. The CCRO note about evidence for the four-category scheme remains open. [Trafigura prospectus](https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf) · [FERC staff guidance](https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf)
+
+DSBP-DEC-0327 distinguishes the class `dsbp:OfficeLane` from the property `dsbp:officeLane`. The applying batch updates the class and concept scheme, and changes the opening sentence of the module description. The test compares exact approved wording, the four scheme members, both directions of scheme membership, and all seven process assignments. It compares the property and individual lane records across the replay. [Reviewed patch](lane-reviewed-edits.patch)
