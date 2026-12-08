@@ -260,7 +260,7 @@ verified skills and saves the prompt without sending it.
 Give the prompt to the approved assistant and save its JSON response.
 Review each suggestion. In a separate JSON object, record `true` to
 accept or `false` to decline, keyed by question ID. Include every
-suggestion.
+suggestion. An accepted empty list clears a free-text list answer.
 
 Run `manual-suggestions record` with the same inputs. Add `--prompt`,
 `--response` and `--choices`, and set `--out` to a new operator directory.

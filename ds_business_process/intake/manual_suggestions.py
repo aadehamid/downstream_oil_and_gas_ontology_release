@@ -1,11 +1,11 @@
 """Prepare a local suggestion prompt or record an operator's choices before sign-off."""
 
 from argparse import ArgumentParser
+from contextlib import ExitStack
 from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from ds_business_process.intake import (
     answers, build_picklists, check_answers, suggestion_evidence,
@@ -51,6 +51,10 @@ def instructions(source, verifier, *, preview):
     return texts, fingerprints
 
 
+def visible_entries(items):
+    return [item for item in items if not item.get("hidden") and not item["id"].startswith("@")]
+
+
 def get_questions(cat, data, intake):
     questions = {}
     for item in cat.questions_of(intake.form):
@@ -60,14 +64,15 @@ def get_questions(cat, data, intake):
         prompt_item = {"question": question, "type": kind, "asks": item["text"]}
         if kind in TEXT_TYPES:
             prompt_item["current"] = value if isinstance(value, str) else "\n".join(value or [])
-        elif kind == "list":
+        elif kind == "list" and not source:
             prompt_item["current"] = ([value] if value else []) if isinstance(value, str) else value or []
         elif kind == "choice" and source in {"measures", "processes"} & LISTS[intake.form]:
-            prompt_item["current"] = value if isinstance(value, str) else ""
-            prompt_item["choices"] = [
-                {"id": entry["id"], "label": entry["label"]} for entry in data["lists"].get(source, [])
-                if not entry.get("hidden") and not entry["id"].startswith("@")
-            ]
+            entries = visible_entries(data["lists"].get(source, []))
+            current = value if isinstance(value, str) else ""
+            if current and current not in {entry["id"] for entry in entries}:
+                continue
+            prompt_item["current"] = current
+            prompt_item["choices"] = [{"id": entry["id"], "label": entry["label"]} for entry in entries]
         else:
             continue
         questions[question] = prompt_item
@@ -75,17 +80,25 @@ def get_questions(cat, data, intake):
 
 
 def create_prompt(form_bytes, intake, data, selection, questions, skill_texts, authorization_bytes):
-    references = {
-        source: [{"id": item["id"], "label": item["label"]} for item in items if not item.get("hidden")]
-        for source, items in data["lists"].items() if source in LISTS[intake.form]
-    }
+    references = {}
+    for source in sorted(LISTS[intake.form]):
+        if source == "terms":
+            references[source] = [
+                {"id": item["id"], "names": item["names"], "definition": item["definition"]}
+                for item in visible_entries(data.get("terms", []))
+            ]
+        else:
+            references[source] = [
+                {key: item[key] for key in ("id", "label", "definition") if key in item}
+                for item in visible_entries(data["lists"].get(source, []))
+            ]
     context = {
         "form": intake.form, "formSha256": sha256(form_bytes).hexdigest(),
         "authorizationSha256": sha256(authorization_bytes).hexdigest(),
         "selection": selection, "questions": list(questions.values()), "references": references,
     }
     task = (
-        "Suggest changes only to the listed intake questions. Use the supplied definitions and choice IDs. "
+        "Suggest changes only to the listed intake questions. Use the supplied labels, definitions where present, and choice IDs. "
         "Add no unsupported facts. Return one JSON object with a suggestions array. "
         "Each suggestion must contain question, current, suggested and reason. "
         "Repeat current exactly. Return a string for text or choice and a list of strings for list. "
@@ -106,12 +119,17 @@ def reviewed_answers(intake, questions, response_bytes, choice_bytes):
     decisions = []
     remaining = set(choices)
     for item in response["suggestions"]:
-        if (not isinstance(item, dict) or set(item) != RESPONSE_FIELDS
-                or not isinstance(item["question"], str) or item["question"] not in questions
-                or item["question"] not in remaining
-                or not suggestion_evidence.nonblank(item["reason"])):
-            raise ValueError("Each suggestion needs a distinct eligible question, reason and operator choice.")
+        if not isinstance(item, dict) or set(item) != RESPONSE_FIELDS:
+            raise ValueError("Each response entry needs question, current, suggested and reason.")
         question = item["question"]
+        if not isinstance(question, str) or question not in questions:
+            raise ValueError("The response names a question outside the saved prompt.")
+        if question not in choices:
+            raise ValueError(f"Record an operator choice for {question}.")
+        if question not in remaining:
+            raise ValueError(f"The response repeats question {question}.")
+        if not suggestion_evidence.nonblank(item["reason"]):
+            raise ValueError(f"Give a reason for the suggestion on {question}.")
         remaining.remove(question)
         expected = questions[question]
         new = item["suggested"]
@@ -121,12 +139,17 @@ def reviewed_answers(intake, questions, response_bytes, choice_bytes):
             valid = suggestion_evidence.nonblank(new)
         if valid and expected["type"] == "choice":
             valid = new in {option["id"] for option in expected["choices"]}
-        if item["current"] != expected["current"] or not valid or new == expected["current"]:
-            raise ValueError("A suggestion must match the current answer and offer a valid changed answer.")
+        if item["current"] != expected["current"]:
+            raise ValueError(f"The suggestion for {question} quotes a different current answer.")
+        if not valid:
+            raise ValueError(f"The suggested answer for {question} has the wrong type or is outside the choices.")
+        if new == expected["current"]:
+            raise ValueError(f"The suggestion for {question} leaves the answer unchanged.")
         accepted = choices[question]
         if accepted:
             updated["answers"][question] = new
-        decisions.append({**item, "answer": new if accepted else expected["current"], "accepted": accepted})
+        answer = updated["answers"].get(question, expected["current"])
+        decisions.append({**item, "answer": answer, "accepted": accepted})
     if remaining:
         raise ValueError("Record choices for exactly the suggestions returned.")
     return answers.dumps(answers.from_dict(updated)).encode("utf-8"), decisions
@@ -172,14 +195,17 @@ def run(args):
     evidence_bytes = json_bytes(evidence)
     suggestion_evidence.audit(updated, evidence_bytes, cat)
     output = verifier.operator_directory(args.out.parent) / args.out.name
-    with TemporaryDirectory(prefix="suggestion-review-", dir=output.parent) as workspace:
-        stage = Path(workspace) / "review"
-        stage.mkdir(mode=0o700)
-        check_answers.write_new_file(verifier, stage / "form.json", updated, "reviewed form")
-        check_answers.write_new_file(verifier, stage / "evidence.json", evidence_bytes, "suggestion evidence")
-        if output.exists() or output.is_symlink():
-            raise ValueError("Choose a new output directory for the reviewed form and evidence.")
-        stage.rename(output)
+    try:
+        output.mkdir(mode=0o700)
+    except FileExistsError:
+        raise ValueError("Choose a new output directory for the reviewed form and evidence.") from None
+    with ExitStack() as cleanup:
+        cleanup.callback(output.rmdir)
+        for name, data in (("form.json", updated), ("evidence.json", evidence_bytes)):
+            path = output / name
+            check_answers.write_new_file(verifier, path, data, "suggestion review output")
+            cleanup.callback(path.unlink)
+        cleanup.pop_all()
 
 
 def main(argv=None, *, prog=None):
