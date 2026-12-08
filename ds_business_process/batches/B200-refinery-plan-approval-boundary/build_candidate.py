@@ -17,15 +17,15 @@ if __name__ == "__main__":
 PREVIOUS = runpy.run_path(str(HERE.parent / "B196-renewable-fuel-transfer-evidence/build_candidate.py"))
 WRITER = PREVIOUS["WRITER"]
 PHRASES = HERE / "approved-scope-clauses.csv"
-REVIEWED_SHA256 = "719062adaf48c96f96c21b70d289df5d3583b021d2fb24dfc4bfee53682787c3"
+REVIEWED_SHA256 = "9076a5188e48792d1d0bc22076777a4b9ad8dda33599b94fb818171071d4c235"
 
 
 def apply_scope(graph):
     """Match each approved old phrase exactly once on its named process."""
-    content = PHRASES.read_bytes()
-    if sha256(content).hexdigest() != REVIEWED_SHA256:
+    content = PHRASES.read_text(encoding="utf-8")
+    if sha256(content.encode("utf-8")).hexdigest() != REVIEWED_SHA256:
         raise ValueError("Refinery approval wording differs from the reviewed clauses.")
-    for row in csv.DictReader(content.decode("utf-8").splitlines()):
+    for row in csv.DictReader(content.splitlines()):
         term = URIRef(row["process_iri"])
         note = graph.value(term, SKOS.scopeNote, any=False)
         old = row["old_phrase"]
