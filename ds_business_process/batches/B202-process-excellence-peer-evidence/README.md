@@ -1,0 +1,11 @@
+# Peer evidence for Business Process Excellence
+
+The original operator publications corroborate design and improvement practices within their operating management systems. The findings support the existing reference capability and its two children. They give no common sector rule for the department that owns the capability or the person who approves a transformation.
+
+| Operator | Practice supported | Scope limit |
+| --- | --- | --- |
+| Neste | Operations Excellence Policy sections 3.1, 5 and 6.2 assign policy execution to business unit and function leaders, call for clear roles, and require leaders to verify effective implementation. | The policy establishes responsibilities for the operational excellence management system. It does not assign every business process or change to the same owner. [Policy](https://www.neste.com/files/pdf/3lKzhkyX87JPbNj3sjwyWE-2024-06-26_Operations_Excellence_Policy__Public___1_.pdf) |
+| Vopak | The 2024 Annual Report describes process blueprints, integrated KPIs and controlled waivers on p. 50. Page 139 describes an internal terminal assessment and follow-up of findings. | Process design and operating measures support the reference scope. The terminal assessment is an assurance activity and remains distinct from implementing changes. [Annual report](https://www.vopak.com/system/files/Vopak%20Annual%20Report%202024.pdf) |
+| Valero | Environmental Stewardship describes assessing control implementation and effectiveness, and a plan, execute, check and act cycle at many refineries and plants. | The cited example concerns environmental controls and operating work. Its internal and third-party audits retain their own authority. [Environmental management system](https://www.valero.com/responsibility/environmental-stewardship) |
+
+Use this evidence with ISO's process approach and the approved operating boundaries in DSBP-DEC-0263, DSBP-DEC-0264 and DSBP-DEC-0266. Q87 checks the parent scope and the two approved children. It rejects moving improvement under IT, adding an unreviewed child or omitting the approved transformation-program scope. The area remains open for the owner's coverage decision. [Detailed coverage review](../../research/module-coverage-review.md#coverage-review-for-business-process-excellence) · [Q87 replay](../../regression/queries/q87-business-process-excellence.rq)
