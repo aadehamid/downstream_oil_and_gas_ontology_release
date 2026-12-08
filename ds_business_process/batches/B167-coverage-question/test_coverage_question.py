@@ -1,15 +1,13 @@
 """Check the Q66 fixture against the register and active Core hierarchy."""
 
+import json
 from pathlib import Path
 import runpy
 
 import pytest
-from pyshacl import validate
 from rdflib import Graph, Literal
 from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, RDF, SKOS
-
-from ds_business_process.validation.dsbp_checks import fixture_defects
 
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_fixture.py"))
@@ -30,15 +28,24 @@ def test_coverage_register_fixture_matches_the_active_level_one_areas():
     }
     fixture = BUILDER["coverage_fixture"]()
     assert isomorphic(fixture, Graph().parse(BUILDER["OUTPUT"]))
-    assert fixture_defects(fixture, core, str(REVIEW)) == []
-    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
-    conforms, _, report = validate(STAGE_CORE(core) + fixture, shacl_graph=shapes, inference="none", advanced=True)
-    assert conforms, report
     records = {
         area: str(fixture.value(row, REVIEW.areaLabel, any=False))
         for row, area in fixture.subject_objects(DCTERMS.subject)
     }
     assert records == expected
+
+
+def test_registered_q66_replay_checks_neutrality_shapes_and_expected_answers(monkeypatch):
+    replay_dir = PROJECT / "batches/B72-release-package-inputs"
+    with monkeypatch.context() as context:
+        context.syspath_prepend(str(replay_dir))
+        replay = runpy.run_path(str(replay_dir / "replay_questions.py"))
+    regression = PROJECT / "regression"
+    cases = json.loads((regression / "cases.json").read_text(encoding="utf-8"))
+    core = STAGE_CORE(Graph().parse(PROJECT / "ontology/core/core.ttl"))
+    shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
+    findings = replay["case_findings"](cases["area-coverage"], {"core": core}, regression, shapes={"core": shapes})
+    assert findings == []
 
 
 @pytest.mark.parametrize(("change", "message"), [
