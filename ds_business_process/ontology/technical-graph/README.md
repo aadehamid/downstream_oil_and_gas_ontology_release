@@ -134,6 +134,18 @@ The [discovery ledger](../../migration/databricks-discovery-files.csv) traces th
 
 The predecessor, its original fixture and the historical report format remain at the pinned Git commit for replay. The release procedures use the current report formats and record the operator's selected scope.
 
+## Trace the predecessor ontology view
+
+The [ontology view ledger](../../migration/kpi-store-ontology-view-files.csv) traces the old package reader and its tests. The 1.2 reader selected the newest package folders, extracted the expected Databricks objects from the Data Product RDF, and supplied KPI labels for the Genie filter comparison.
+
+| Predecessor behavior | Current procedure and checks |
+| --- | --- |
+| Select package versions and read the release name | Use the exact index for the [selected bundle](../../HOW-TO-UPDATE.md#check-a-replacement-bundle). The [package input tests](../../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) check the index, manifest bytes, bundle identity and version rules. |
+| Read platform objects, columns and their sources | Declare expected names, columns and direct table links in the [deployment comparison inputs](../../projection/README.md#compare-intended-and-observed-deployment-metadata). The comparison requires each declared link to connect two distinct declared tables. Review column lineage in the saved observations. The [comparison tests](../../batches/B72-release-package-inputs/test_compare_deployment.py) check identity, column and lineage evidence. |
+| Read layers and measure links from Data Product, then look up measure labels by IRI suffix | Record layer assignments in the [reviewed mapping](#record-layers-versions-and-runs-with-their-evidence). In the [deployment bindings](#add-reviewed-deployment-bindings), each measure binding identifies a metric in the saved definition and the full IRI of an active measure in the selected KPI version graph. Review Genie configuration separately as recorded workspace evidence. The [binding tests](../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py) cover active measure resolution and reject a measure typed only in another reference graph. |
+
+The six original tests remain at the frozen commit for replay. Their counts of 33 objects, 40 table links and eight columns describe the 1.2 deployment fixture. Current counts come from the selected deployment inputs and observations.
+
 ## Trace the predecessor workspace graph loader
 
 The [migration ledger](../../migration/technical-graph-files.csv) records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.
