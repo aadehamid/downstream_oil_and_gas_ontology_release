@@ -51,6 +51,7 @@ Keep approved bindings in a JSON file with the deployment. Record the discovery 
 | Optional list | Fields and required evidence |
 | --- | --- |
 | `designs` | `asset` and `design`. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port. |
+| `product_memberships` | `asset` and `product`. Use an active Data Product IRI in the reference or reviewed design. Record membership only when the evidence identifies the deployed asset as part of the product. |
 | `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric and the selected reference must contain the active measure definition. |
 | `builders` | `asset`, `workspace`, `kind` and `id`. The discovery report must include the active Job or Pipeline definition under that identity. |
 | `replacements` | `asset` and `previous`. Both assets must appear in the inventory and the replacement links must be acyclic. |
@@ -59,7 +60,7 @@ Use the full `catalog.schema.table` name for each asset. Append `--mapping "$map
 
 When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
 
-The export uses the binding file for design, measure, builder and replacement assertions. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
+The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
 
 ### Record layers, versions and runs with their evidence
 
@@ -69,12 +70,20 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 
 | Optional list | Fields |
 | --- | --- |
-| `versions` | `id` and discovered `asset`. |
+| `source_databases` | `id` and the active reference `system` IRI. The optional `assets` list identifies discovered members of this database inventory. |
+| `versions` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `runs` | `id`, `builder` with `workspace`, `kind` and `id`, and a `status` IRI from the reference run-status scheme. Use `ended_at` for the recorded end time with its UTC offset. Completed runs require that time. Add `outputs` with the exact version IDs the run generated. |
 | `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
-| `checks` | `id` and checked `asset`. |
+| `checks` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `observations` | `id`, `check`, `version` of that asset, evaluating `run`, and reference `result` IRI. Optional `severity` uses the reference severity scheme and `observed_at` uses a timestamp with an explicit UTC offset. |
 | `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
+
+Record a source database only when the reviewed evidence identifies the
+system whose records it holds. Inventory membership identifies which
+assets the database contains. A source snapshot gets its own runtime
+version ID. The deployment records any derivation from that snapshot
+separately. Q47c and Q46c use these system and version links to report
+recorded impact and quality. [Source-system replay](../../batches/B62-technical-graph/README.md#trace-deployment-impact-from-a-source-system)
 
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
 

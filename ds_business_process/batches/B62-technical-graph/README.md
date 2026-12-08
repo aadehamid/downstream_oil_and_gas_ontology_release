@@ -18,6 +18,46 @@ Q47a builds a temporary graph of eligible direct derivations before following mu
 
 PROV-O supplies the entity-to-entity derivation and its qualified form. PROV Constraints gives an inference from a fully specified derivation to usage and generation. The query requires a recorded derivation for each output. The link from a database to a system and the decision to report one hop belong to this ontology's query. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [PROV Constraints, derivations](https://www.w3.org/TR/prov-constraints/#derivations)
 
+## Check quality on the reported source chain
+
+[Q46c](../../regression/queries/q46c-reported-source-chain-quality.rq)
+shows the versions on recorded paths from a report's output to an
+identified source database. It joins a check only to the exact version
+it evaluated, along with any recorded severity and observation time.
+The example shows a passing check on the snapshot the
+report used, an unknown result on an intermediate version, and no
+recorded check on the output. A failed check on a different snapshot of
+the same database stays outside that report's answer.
+
+A report may have several recorded routes and source systems. The query
+lists each reached version per source version. Q46b shows the checks on
+other recorded inputs, including those without a source-system link.
+[Expected answers](../../regression/answers/q46c-reported-source-chain-quality.csv)
+· [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
+· [OpenLineage quality assertion schema](https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json)
+
+## Find governance evidence on a reported source chain
+
+[Q46d](../../regression/queries/q46d-recorded-governance-dependencies.rq)
+finds explicit access rights and policy topics for resources reached by
+recorded version lineage. The deployment supplies a selected scheme of
+governance reasons and a scoped set of records. The query matches the
+scheme's identifiers. It reports the source system, the governed resource,
+the kind of evidence and the exact rights statement or attached policy.
+
+System-level evidence names the source system reached by the report.
+Evidence for an asset requires a version of that asset on the path.
+Evidence recorded for a version requires that exact version. The
+[fixture](fixtures/governed-source-chain.ttl) distinguishes these scopes
+and excludes an unused snapshot, an untraced table, a foreign scheme and
+a policy with only a matching name. Attach an ODRL policy only to a
+resource that is the target of its rules. The answer reports the link
+and the selected topic. Use the governing authority and the applicable
+policy to decide legal scope or access. [Expected answers](../../regression/answers/q46d-recorded-governance-dependencies.csv)
+· [DCMI accessRights and subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
+· [W3C ODRL Policy association](https://www.w3.org/TR/odrl-model/#policy-has)
+· [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
+
 ## Trace deployment impact from a source system
 
 [Q47c](../../regression/queries/q47c-source-system-deployment-impact.rq)
@@ -31,11 +71,14 @@ about the asset and version.
 
 The [expected answer](../../regression/answers/q47c-source-system-deployment-impact.csv)
 includes two directly affected versions and one version reached through a
-second step. The fixture leaves out a report for an unrelated version
+second step. The answer leaves out a report for an unrelated version
 of the same asset. It also excludes a purported path with conflicting
 run evidence. The result describes recorded dependencies for the selected
 deployment inputs. Use a separate operational observation to establish
-whether a source is currently late or a report has failed.
+whether a source is currently late or a report has failed. The older live
+Q4 also listed inventory tables, layer names and results from a separate
+governance graph. Those outputs remain part of the deployment-runner
+migration.
 [W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
 · [DCMI isPartOf](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/isPartOf)
 · [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths)

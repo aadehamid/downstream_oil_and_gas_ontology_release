@@ -11,10 +11,11 @@ from technical_deployment_mapping import BUILDER_ID, DS, observed_asset, referen
 
 COMPLETED = DS["run-status/completed"]
 FIELDS = {
-    "versions": ({"id", "asset"}, set()),
+    "source_databases": ({"id", "system"}, {"assets"}),
+    "versions": ({"id"}, {"asset", "database"}),
     "runs": ({"id", "builder", "status"}, {"ended_at", "outputs"}),
     "derivations": ({"id", "input", "output", "run"}, set()),
-    "checks": ({"id", "asset"}, set()),
+    "checks": ({"id"}, {"asset", "database"}),
     "observations": ({"id", "check", "version", "run", "result"}, {"severity", "observed_at"}),
     "reports": ({"id", "version", "measure"}, set()),
 }
@@ -35,6 +36,9 @@ def index_records(runtime, family, deployment):
             elif key == "outputs":
                 if not isinstance(value, list) or any(not isinstance(item, str) or not item.strip() for item in value):
                     raise ValueError("Recorded run outputs must be a list of version IDs.")
+            elif key == "assets":
+                if not isinstance(value, list) or any(not isinstance(item, str) or not item.strip() for item in value):
+                    raise ValueError("Recorded source database assets must be a list of inventory names.")
             elif not isinstance(value, str) or not value.strip():
                 raise ValueError(f"Runtime {family} records require a nonempty string in {key}.")
         identifier = row["id"]
@@ -64,14 +68,37 @@ def add_time(graph, subject, predicate, value):
     graph.add((subject, predicate, Literal(timestamp.astimezone(timezone.utc), datatype=XSD.dateTime)))
 
 
+def add_source_databases(runtime, assets, reference, deployment, graph):
+    databases = index_records(runtime, "source_databases", deployment)
+    for node, row in databases.values():
+        system = reference_iri(row["system"], reference)
+        if (system, RDF.type, DS.System) not in reference:
+            raise ValueError("A source database requires an active System in the selected reference.")
+        graph.add((node, RDF.type, DS.SourceDatabase))
+        graph.add((node, DS.standsFor, system))
+        graph.add((node, DCTERMS.identifier, Literal(row["id"])))
+        for name in row.get("assets", []):
+            graph.add((observed_asset(assets, name), DCTERMS.isPartOf, node))
+    return databases
+
+
+def runtime_asset(row, assets, databases):
+    if ("asset" in row) == ("database" in row):
+        raise ValueError("A runtime version or check requires exactly one inventory asset or source database.")
+    if "database" in row:
+        return required_record(databases, row["database"], "source database")
+    return observed_asset(assets, row["asset"])
+
+
 def add_runtime(runtime, assets, plans, reference, deployment, graph):
     if not isinstance(runtime, dict) or set(runtime) - set(FIELDS):
         raise ValueError("The reviewed runtime evidence has an unknown field.")
 
+    databases = add_source_databases(runtime, assets, reference, deployment, graph)
     versions = index_records(runtime, "versions", deployment)
     version_assets = {}
     for node, row in versions.values():
-        asset = observed_asset(assets, row["asset"])
+        asset = runtime_asset(row, assets, databases)
         version_assets[node] = asset
         graph.add((node, RDF.type, PROV.Entity))
         graph.add((node, DS.versionOf, asset))
@@ -119,7 +146,7 @@ def add_runtime(runtime, assets, plans, reference, deployment, graph):
     if any(output in graph.transitive_objects(source, PROV.wasDerivedFrom) for output, source in pairs):
         raise ValueError("Reviewed version derivations contain a cycle.")
 
-    add_checks(runtime, assets, version_assets, versions, runs, reference, deployment, graph)
+    add_checks(runtime, assets, databases, version_assets, versions, runs, reference, deployment, graph)
     for record, row in index_records(runtime, "reports", deployment).values():
         measure = reference_iri(row["measure"], reference)
         if (measure, RDF.type, DS.MeasureDefinition) not in reference:
@@ -130,11 +157,11 @@ def add_runtime(runtime, assets, plans, reference, deployment, graph):
         graph.add((record, DS.reportedVersion, version))
 
 
-def add_checks(runtime, assets, version_assets, versions, runs, reference, deployment, graph):
+def add_checks(runtime, assets, databases, version_assets, versions, runs, reference, deployment, graph):
     checks = index_records(runtime, "checks", deployment)
     check_assets = {}
     for node, row in checks.values():
-        asset = observed_asset(assets, row["asset"])
+        asset = runtime_asset(row, assets, databases)
         check_assets[node] = asset
         graph.add((node, RDF.type, DS.QualityCheck))
         graph.add((node, RDFS.label, Literal(row["id"])))

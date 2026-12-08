@@ -4,14 +4,17 @@ import json
 from pathlib import Path
 
 import pytest
-from rdflib import Graph
-from rdflib.namespace import PROV, RDF
+from rdflib import Graph, Literal
+from rdflib.namespace import DCTERMS, OWL, PROV, RDF
 
 from export_technical_discovery import DS, export
-from test_export_technical_discovery import DEPLOY, TARGET, observation_graph
+from test_export_technical_discovery import DEPLOY, SOURCE, TARGET, observation_graph
 from test_technical_deployment_mapping import (
-    DESIGN, MEASURE, SOURCE_NAME, TARGET_NAME, approved,
+    DESIGN, MEASURE, PRODUCT, SOURCE_NAME, TARGET_NAME, approved,
 )
+
+from ds_business_process.validation.dsbp_checks import question_graph
+
 
 COMPLETED = DS["run-status/completed"]
 PASS = DS["check-result/pass"]
@@ -42,6 +45,27 @@ def recorded(approved):
     return raw, reviewed, reference
 
 
+SOURCE_SYSTEM = DS["system/fixture"]
+DATABASE = DEPLOY["runtime/source_databases/source"]
+SOURCE_SNAPSHOT = DEPLOY["runtime/versions/source-snapshot"]
+
+
+@pytest.fixture
+def anchored(recorded):
+    raw, reviewed, reference = recorded
+    reference.graph.add((SOURCE_SYSTEM, RDF.type, DS.System))
+    reviewed["product_memberships"] = [{"asset": TARGET_NAME, "product": str(PRODUCT)}]
+    runtime = reviewed["runtime"]
+    runtime["source_databases"] = [{"id": "source", "system": str(SOURCE_SYSTEM), "assets": [SOURCE_NAME]}]
+    runtime["versions"].append({"id": "source-snapshot", "database": "source"})
+    runtime["derivations"].append({"id": "source-derivation", "input": "source-snapshot",
+                                  "output": "output-1", "run": "run-1"})
+    runtime["checks"].append({"id": "source-check", "database": "source"})
+    runtime["observations"].append({"id": "source-observation", "check": "source-check",
+                                   "run": "run-1", "version": "source-snapshot", "result": str(PASS)})
+    return raw, reviewed, reference
+
+
 def query(graph, name):
     source = (QUERIES / name).read_text().replace("https://example.org/deployment-profile/", f"{DEPLOY}profile/")
     return list(graph.query(source))
@@ -53,6 +77,7 @@ def test_reviewed_runtime_replays_layers_refresh_and_reported_lineage(recorded):
     combined = graph + Graph().parse(ONTOLOGY / "technical-graph.ttl")
     row, = query(combined, "q48-built-as-designed.rq")
     assert row.object == TARGET
+    assert (TARGET, DCTERMS.isPartOf, PRODUCT) not in graph
     assert row.designedLayer == DEPLOY["profile/layer/curated"]
     assert row.builtLayer == DEPLOY["profile/layer/published"]
     assert len(query(combined, "q48b-layer-differs.rq")) == 2
@@ -64,6 +89,51 @@ def test_reviewed_runtime_replays_layers_refresh_and_reported_lineage(recorded):
     observation_only = observation_graph(export(raw, str(DEPLOY)))
     assert not list(observation_only.subjects(RDF.type, PROV.Activity))
     assert not list(observation_only.triples((None, PROV.wasDerivedFrom, None)))
+
+
+def test_reviewed_source_anchor_reaches_the_exact_report_and_snapshot(anchored):
+    raw, reviewed, reference = anchored
+    graph = observation_graph(export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference))
+    assert (SOURCE, DCTERMS.isPartOf, DATABASE) in graph
+    assert (DATABASE, DS.standsFor, SOURCE_SYSTEM) in graph
+    assert (SOURCE_SNAPSHOT, DS.versionOf, DATABASE) in graph
+    combined = graph + reference.graph
+    impact_query = QUERIES / "q47c-source-system-deployment-impact.rq"
+    impact, = question_graph(combined, impact_query).query(impact_query.read_text())
+    assert (impact.system, impact.sourceVersion, impact.affectedAsset, impact.product, impact.measure) == (
+        SOURCE_SYSTEM, SOURCE_SNAPSHOT, TARGET, PRODUCT, MEASURE,
+    )
+    quality_query = QUERIES / "q46c-reported-source-chain-quality.rq"
+    answers = list(question_graph(combined, quality_query).query(quality_query.read_text()))
+    assert {row.version for row in answers} == {SOURCE_SNAPSHOT, DEPLOY["runtime/versions/output-1"]}
+    snapshot, = (row for row in answers if row.version == SOURCE_SNAPSHOT)
+    assert snapshot.result == PASS and snapshot.check == DEPLOY["runtime/checks/source-check"]
+
+    discovered = observation_graph(export(raw, str(DEPLOY)))
+    assert not list(discovered.triples((None, DS.standsFor, None)))
+    assert not list(discovered.subjects(RDF.type, DS.SourceDatabase))
+
+
+@pytest.mark.parametrize(("family", "index", "fields", "message"), [
+    ("source_databases", 0, {"system": str(MEASURE)}, "active System"),
+    ("source_databases", 0, {"assets": [TARGET_NAME, "outside.inventory.table"]}, "outside the inventory"),
+    ("source_databases", 0, {"assets": SOURCE_NAME}, "list of inventory names"),
+    ("versions", 2, {"database": "missing"}, "unrecorded source database"),
+    ("versions", 2, {"asset": SOURCE_NAME}, "exactly one"),
+    ("checks", 1, {"asset": TARGET_NAME}, "exactly one"),
+])
+def test_source_database_scope_comes_from_the_verified_binding(anchored, family, index, fields, message):
+    raw, reviewed, reference = anchored
+    reviewed["runtime"][family][index].update(fields)
+    with pytest.raises(ValueError, match=message):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
+def test_source_database_refuses_deprecated_system(anchored):
+    raw, reviewed, reference = anchored
+    reference.graph.add((SOURCE_SYSTEM, OWL.deprecated, Literal(True)))
+    with pytest.raises(ValueError, match="deprecated"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
 
 
 @pytest.mark.parametrize(("family", "field", "value", "message"), [
