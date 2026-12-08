@@ -18,6 +18,28 @@ Q47a builds a temporary graph of eligible direct derivations before following mu
 
 PROV-O supplies the entity-to-entity derivation and its qualified form. PROV Constraints gives an inference from a fully specified derivation to usage and generation. The query requires a recorded derivation for each output. The link from a database to a system and the decision to report one hop belong to this ontology's query. [PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [PROV Constraints, derivations](https://www.w3.org/TR/prov-constraints/#derivations)
 
+## Trace deployment impact from a source system
+
+[Q47c](../../regression/queries/q47c-source-system-deployment-impact.rq)
+follows recorded lineage from each source database version. It reuses
+Q47a's eligible direct edges and follows those edges to downstream
+versions. The answer distinguishes one recorded edge from a multi-step
+path. It lists a data product when the affected asset has an explicit
+membership link. A reported measure appears only when its report names
+the exact affected version. These fields describe separate assertions
+about the asset and version.
+
+The [expected answer](../../regression/answers/q47c-source-system-deployment-impact.csv)
+includes two directly affected versions and one version reached through a
+second step. The fixture leaves out a report for an unrelated version
+of the same asset. It also excludes a purported path with conflicting
+run evidence. The result describes recorded dependencies for the selected
+deployment inputs. Use a separate operational observation to establish
+whether a source is currently late or a report has failed.
+[W3C PROV-O derivation](https://www.w3.org/TR/prov-o/#wasDerivedFrom)
+· [DCMI isPartOf](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/isPartOf)
+· [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+
 ## Validate technical asset links
 
 The measure lineage fixture includes a metric view, a source database and a check definition. A metric view names at least one measure definition that it computes. A source database that declares a source system links to an identified System. A check definition that declares its scope links to identified data objects. These constraints enforce the local concept definitions. SHACL supplies the validation rules for the links. Observations recorded separately can describe the outcome of a check, including an unknown outcome. [Technical Graph shapes](../../ontology/technical-graph/technical-graph-shapes.ttl) · [W3C SHACL](https://www.w3.org/TR/shacl/) · [OpenLineage quality assertions](https://openlineage.io/docs/spec/facets/dataset-facets/data_quality_assertions/)

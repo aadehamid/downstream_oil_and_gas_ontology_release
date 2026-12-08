@@ -1,10 +1,14 @@
 # Build a temporary graph of eligible version derivations, report links and observations.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 CONSTRUCT {
   ?output prov:wasDerivedFrom ?input .
   ?version dsbp:versionOf ?asset .
+  ?database dsbp:standsFor ?system .
+  ?member dcterms:isPartOf ?product .
   ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
   ?observation a dsbp:CheckObservation ;
       dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun ;
@@ -55,6 +59,16 @@ WHERE {
         dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
     ?measure a/rdfs:subClassOf* dsbp:MeasureDefinition .
     FILTER(isIRI(?report) && isIRI(?measure) && isIRI(?reported))
+  }
+  UNION {
+    ?database a/rdfs:subClassOf* dsbp:SourceDatabase ; dsbp:standsFor ?system .
+    ?system a/rdfs:subClassOf* dsbp:System .
+    FILTER(isIRI(?database) && isIRI(?system))
+  }
+  UNION {
+    ?member a/rdfs:subClassOf* dsbp:DataObject ; dcterms:isPartOf ?product .
+    ?product a/rdfs:subClassOf* dprod:DataProduct .
+    FILTER(isIRI(?member) && isIRI(?product))
   }
   UNION {
     ?observation a/rdfs:subClassOf* dsbp:CheckObservation ;

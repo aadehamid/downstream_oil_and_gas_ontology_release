@@ -1,0 +1,21 @@
+# Q47c. Which asset versions, data products and reported measures have recorded lineage to a source system?
+# Prepare: q47a-observed-technical-impact.rq
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?system ?database ?sourceVersion ?affectedAsset ?affectedVersion
+                ?directDerivation ?product ?report ?measure WHERE {
+  ?database dsbp:standsFor ?system .
+  ?sourceVersion dsbp:versionOf ?database .
+  ?affectedVersion prov:wasDerivedFrom+ ?sourceVersion ;
+                   dsbp:versionOf ?affectedAsset .
+  FILTER(!sameTerm(?affectedVersion, ?sourceVersion))
+  BIND(EXISTS { ?affectedVersion prov:wasDerivedFrom ?sourceVersion } AS ?directDerivation)
+  OPTIONAL { ?affectedAsset dcterms:isPartOf ?product }
+  OPTIONAL {
+    ?report dsbp:reportedVersion ?affectedVersion ;
+            dsbp:reportsMeasure ?measure .
+  }
+}
+ORDER BY ?system ?database ?sourceVersion ?affectedAsset ?affectedVersion ?product ?report ?measure
