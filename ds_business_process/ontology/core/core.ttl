@@ -12119,6 +12119,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Extraction from natural gas, chemical conversion of the separated products, storage and transport have separate process scopes. A fractionator can receive mixed liquids from more than one source and hand product streams to storage, transport or consuming processes. Product and delivery specifications follow the applicable agreement or standard."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000911> a skos:Concept ;
+    dcterms:source <https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf>,
+        <https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf>,
+        <https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
+    skos:changeNote "B173 adds this optional process under DSBP-DEC-0303."@en ;
+    skos:definition "Translate business direction into IT strategy, technology roadmaps and target architectures. Maintain architecture guidelines and standards for solution design. Assess proposed solutions and changes for alignment. Refer decisions and exceptions to the responsible authorities."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000911" ;
+    skos:prefLabel "Set IT Strategy and Enterprise Architecture"@en ;
+    skos:scopeNote "Provide architectural direction and requirements to Deliver and Change IT Solutions. The enterprise strategy process sets business direction. Data governance, cybersecurity and physical plant authorities apply their own requirements and approvals. Each organization assigns architecture approval and exceptions under its governance arrangements."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12205,6 +12218,14 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "FLEETCOR Technologies Operating Company, LLC, which extends the credit; the card is issued by Regions Bank"@en ;
     dcterms:title "Casey's Business Mastercard Client Agreement"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Operator example of linking business capabilities to a downstream technology roadmap. The public conference copy carries mixed Open and Internal markings. The evidence record summarizes PDF slides 5, 6 and 9."@en ;
+    dcterms:hasVersion "Public AVEVA conference presentation 25 October 2023 PDF slides 5 6 and 9"@en ;
+    dcterms:issued "2023-10-25"^^xsd:date ;
+    dcterms:publisher "PETRONAS Digital"@en ;
+    dcterms:title "PETRONAS accelerates digital transformation with decision ready data"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2.0"@en ;
@@ -14004,6 +14025,14 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "BASF's steam crackers"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Design conformance and sign-off requirements for this refinery LIMS procurement under §2.1(r) and (t), printed page 52."@en ;
+    dcterms:hasVersion "CRFQ 1000238405 §2.1(r) and (t) printed page 52"@en ;
+    dcterms:issued "2015-08-20"^^xsd:date ;
+    dcterms:publisher "Bharat Petroleum Corporation Limited"@en ;
+    dcterms:title "Tender for Laboratory Information Management System at four refineries"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
@@ -14349,6 +14378,14 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "49 CFR 395.3, Maximum driving time for property-carrying vehicles"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi> a dcterms:BibliographicResource ;
+    dcterms:description "Roadmap alignment, architecture guidelines and scoped decision rights in this organization's analytics and AI governance guide, §3.3, printed page 6."@en ;
+    dcterms:hasVersion "GEE-G-051 version 4 §3.3 printed page 6"@en ;
+    dcterms:issued "2026-09-15"^^xsd:date ;
+    dcterms:publisher "Ecopetrol"@en ;
+    dcterms:title "Guía de Gobernanza para el Uso de Analítica e Inteligencia Artificial"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date; the page shows no version date"@en ;
@@ -16710,21 +16747,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
         "The line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
     dsbp:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
-    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000708" ;
-    skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
     dcterms:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
         <https://www.iso.org/standard/65694.html>,
@@ -17762,6 +17784,21 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
         "Issue and Maintain Purchase Orders covers order execution. Receive Goods and Confirm Services covers receipt and service confirmation under the applicable terms."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:priorPreferredLabel "Supply Chain Mgmt."@en ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
+    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000708" ;
+    skos:prefLabel "Information Technology"@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;

@@ -530,5 +530,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q100-public-incident-updates"]
+  },
+  "it-strategy-and-architecture": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q101-it-strategy-and-architecture"]
   }
 }

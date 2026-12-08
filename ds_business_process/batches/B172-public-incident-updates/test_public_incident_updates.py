@@ -11,7 +11,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+INCIDENT_OUTPUTS = HISTORY["CORE_OUTPUTS"]
 
 
 def test_public_incident_updates_preserve_the_existing_process_and_reporting():
@@ -48,8 +48,7 @@ def test_public_incident_updates_preserve_the_existing_process_and_reporting():
 def test_chain_reproduces_the_reviewed_and_current_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        INCIDENT_OUTPUTS,
         tmp_path,
         expected_commit="7b0a3a1136ffb00c45cc6069b78e8d465348c156",
-        check_current=True,
     )

@@ -1,0 +1,10 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf>
+    dcterms:description "Operator example of linking business capabilities to a downstream technology roadmap. The public conference copy carries mixed Open and Internal markings. The evidence record summarizes PDF slides 5, 6 and 9."@en .
+
+<https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf>
+    dcterms:description "Design conformance and sign-off requirements for this refinery LIMS procurement under §2.1(r) and (t), printed page 52."@en .
+
+<https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi>
+    dcterms:description "Roadmap alignment, architecture guidelines and scoped decision rights in this organization's analytics and AI governance guide, §3.3, printed page 6."@en .

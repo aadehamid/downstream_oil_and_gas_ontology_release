@@ -4502,6 +4502,13 @@
             "level": 2,
             "name": "Operate and Support IT Services",
             "description": "Monitor live service performance and reliability. Respond to service requests, resolve or refer service problems and restore service under the applicable support arrangements."
+          },
+          {
+            "id": "DSBP-P-000911",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000911",
+            "level": 2,
+            "name": "Set IT Strategy and Enterprise Architecture",
+            "description": "Translate business direction into IT strategy, technology roadmaps and target architectures. Maintain architecture guidelines and standards for solution design. Assess proposed solutions and changes for alignment. Refer decisions and exceptions to the responsible authorities."
           }
         ]
       },

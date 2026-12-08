@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000911 a skos:Concept ;
+    dcterms:source <https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf>,
+        <https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf>,
+        <https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi> ;
+    skos:broader proc:DSBP-P-000708 ;
+    skos:changeNote "B173 adds this optional process under DSBP-DEC-0303."@en ;
+    skos:definition "Translate business direction into IT strategy, technology roadmaps and target architectures. Maintain architecture guidelines and standards for solution design. Assess proposed solutions and changes for alignment. Refer decisions and exceptions to the responsible authorities."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000911" ;
+    skos:prefLabel "Set IT Strategy and Enterprise Architecture"@en ;
+    skos:scopeNote "Provide architectural direction and requirements to Deliver and Change IT Solutions. The enterprise strategy process sets business direction. Data governance, cybersecurity and physical plant authorities apply their own requirements and approvals. Each organization assigns architecture approval and exceptions under its governance arrangements."@en ;
+    dsbp:taxonomyLevel 2 .

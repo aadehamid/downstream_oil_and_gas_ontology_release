@@ -1,0 +1,21 @@
+# Q101. What covers technology direction and alignment, and where does delivery sit?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?label ?definition ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000911 }
+  ?process a skos:Concept ;
+      skos:inScheme mod:core ;
+      skos:broader ?parent ;
+      dsbp:taxonomyLevel 2 ;
+      skos:prefLabel ?label ;
+      skos:definition ?definition ;
+      skos:scopeNote ?scope .
+  ?parent a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 .
+  FILTER(LANG(?label) = "en" && LANG(?definition) = "en" && LANG(?scope) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?parent owl:deprecated ?flag . FILTER(?flag = true) }
+}

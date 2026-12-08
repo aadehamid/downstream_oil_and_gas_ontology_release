@@ -1282,6 +1282,7 @@ DSBP-P-000907
 DSBP-P-000908
 DSBP-P-000909
 DSBP-P-000910
+DSBP-P-000911
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1332,6 +1333,7 @@ https://asc.fasb.org/
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
+https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf
 https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf
 https://corporate.exxonmobil.com/locations/netherlands/our-operations
 https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
@@ -2126,6 +2128,7 @@ https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf
 https://www.basf.com/global/en/investors/calendar-and-publications/factbook/segments/chemicals/petrochemicals
 https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/Steamcracker
+https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
 https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4eccb4e02093d1ad9efc0d6a746/bp-annual-report-and-form-20f-2025.pdf
@@ -2217,6 +2220,7 @@ https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-174
 https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-177/subpart-B/section-177.837
 https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-180/subpart-E/section-180.407
 https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3
+https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi
 https://www.eia.gov/analysis/requests/2007/SROOG200701.pdf
 https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp
 https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php
