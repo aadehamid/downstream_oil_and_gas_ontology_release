@@ -56,7 +56,7 @@ Use [Core source trace](core-source-trace.csv) to find the Core process IDs that
 | `batches/B193-lane-kpi-evidence/sources.csv` | 1 |
 | `batches/B195-lane-classification-scope/sources.csv` | 1 |
 | `batches/B196-renewable-fuel-transfer-evidence/sources.csv` | 2 |
-| `batches/B197-coverage-handoffs/sources.csv` | 1 |
+| `batches/B197-coverage-boundaries/sources.csv` | 1 |
 | `batches/B24-relationships/sources.csv` | 4 |
 | `batches/B25-relationships-2/sources.csv` | 4 |
 | `batches/B26-relationship-vocabulary/sources.csv` | 2 |

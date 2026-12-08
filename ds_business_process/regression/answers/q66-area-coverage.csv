@@ -1,5 +1,5 @@
 area,label,status,evidence
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B197-coverage-handoffs/README.md#fuel-transfer-evidence
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B8-planning-cycle/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,ontology/value-stream/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,New Product & Service Development,Open,research/module-coverage-review.md#product-development-and-marketing
@@ -11,7 +11,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000680,Human Resources,Open,batch
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000681,Legal & External Affairs,Open,batches/B37-core-c2-processes/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000681,Legal & External Affairs,Open,research/module-coverage-review.md#government-relations-and-public-communications
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000681,Legal & External Affairs,Open,research/module-coverage-review.md#public-incident-communications
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000682,Midstream & Logistics,Open,batches/B197-coverage-handoffs/README.md#production-site-dispatch
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000682,Midstream & Logistics,Open,batches/B197-coverage-boundaries/README.md#production-site-dispatch
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000682,Midstream & Logistics,Open,batches/B42-logistics-operations/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000682,Midstream & Logistics,Open,batches/B87-nomination-information-flow/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000684,Refining,Open,batches/B47-handoff-chain/README.md
@@ -25,5 +25,5 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000710,Strategy & Business Develo
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,Enterprise Risk Management,Open,batches/B151-enterprise-risk/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,Lubricants & Specialties,Open,batches/B140-lubricants-manufacturing/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000713,Petrochemicals,Open,batches/B129-petrochemical-production/README.md
-https://w3id.org/ds-bp/ontology/process/DSBP-P-000860,Renewable Fuels,Open,batches/B197-coverage-handoffs/README.md#fuel-transfer-evidence
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000860,Renewable Fuels,Open,batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000860,Renewable Fuels,Open,research/fuel-ethanol-production-change.md

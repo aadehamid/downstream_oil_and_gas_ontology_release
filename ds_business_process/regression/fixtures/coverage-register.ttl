@@ -5,7 +5,7 @@
 review:DSBP-P-000001 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000001 ;
     review:areaLabel "Commercial & Marketing" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-handoffs/README.md#fuel-transfer-evidence>,
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B8-planning-cycle/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/ontology/value-stream/README.md> ;
     review:status "Open" .
@@ -47,7 +47,7 @@ review:DSBP-P-000681 a review:CoverageRow ;
 review:DSBP-P-000682 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000682 ;
     review:areaLabel "Midstream & Logistics" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-handoffs/README.md#production-site-dispatch>,
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-boundaries/README.md#production-site-dispatch>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B42-logistics-operations/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B87-nomination-information-flow/README.md> ;
     review:status "Open" .
@@ -106,7 +106,7 @@ review:DSBP-P-000713 a review:CoverageRow ;
 review:DSBP-P-000860 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000860 ;
     review:areaLabel "Renewable Fuels" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-handoffs/README.md#fuel-transfer-evidence>,
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence>,
         <https://example.org/dsbp/coverage-review/evidence/research/fuel-ethanol-production-change.md> ;
     review:status "Open" .
 
