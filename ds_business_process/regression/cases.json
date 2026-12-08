@@ -540,5 +540,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q102-market-sensing"]
+  },
+  "product-development-parent": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q103-product-development-parent"]
   }
 }

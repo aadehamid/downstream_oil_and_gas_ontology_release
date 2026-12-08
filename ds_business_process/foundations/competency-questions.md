@@ -146,3 +146,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q100. Which processes cover approved public recovery updates, immediate required spill notices and written regulatory follow-up? (DSBP-DEC-0302)
 - Q101. Which process sets technology direction and assesses solution alignment, and who handles delivery and exceptions? (DSBP-DEC-0303)
 - Q102. What does Market Sensing pass to innovation needs identification and planning, and when does a signal become a governed finding? (DSBP-DEC-0304)
+- Q103. What work falls under New Product & Service Development, and who retains qualification and lifecycle authority? (DSBP-DEC-0305)

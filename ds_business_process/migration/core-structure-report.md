@@ -38,7 +38,7 @@ The Core process map records a disposition for each of its process IRIs.
 | Archived Step 3 measure | Count |
 |---|---:|
 | Process concepts | 683 |
-| Triples | 14496 |
+| Triples | 17612 |
 | Direct parent links | 681 |
 | Processes with a notation | 669 |
 | Processes with a definition | 680 |

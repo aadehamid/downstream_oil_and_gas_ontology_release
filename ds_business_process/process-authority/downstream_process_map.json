@@ -3086,7 +3086,7 @@
         "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000492",
         "level": 1,
         "name": "New Product & Service Development",
-        "description": "New product & service development process details step-by-step procedure to do feasibility study for a new product and conceptualize it, defines vision based on market need and developed implementation plan, and manages R&D collaboration, licensing & IP, and lifecycle management.",
+        "description": "Guide innovation for downstream products and services. Set research and development priorities, evaluate concepts, and develop and qualify new or improved offerings. Coordinate research partnerships and the business work for technology licensing and intellectual assets. Assess existing offerings and research initiatives to recommend development, change or retirement.",
         "children": [
           {
             "id": "DSBP-P-000493",
@@ -3183,7 +3183,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000505",
             "level": 2,
             "name": "Manage Licensing & IP",
-            "description": "The capability to manage the company's intellectual assets and licensing on the business side — maintaining the intellectual-asset framework, coordinating registration, valuing assets for decisions, protecting assets operationally, exploiting them commercially, and stewarding the asset portfolio — with all IP legal work executed by Legal & Corporate Communications.",
+            "description": "The capability to manage the company's intellectual assets and licensing on the business side — maintaining the intellectual-asset framework, coordinating registration, valuing assets for decisions, protecting assets operationally, exploiting them commercially, and stewarding the asset portfolio — with all IP legal work executed by Legal & External Affairs.",
             "children": [
               {
                 "id": "DSBP-P-000506",

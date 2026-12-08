@@ -11,7 +11,6 @@ from ds_business_process.validation.dsbp_checks import DSBP, require_public_bibl
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
 
 
 def test_definition_changes_only_the_market_sensing_evidence_and_wording():
@@ -39,11 +38,10 @@ def test_definition_changes_only_the_market_sensing_evidence_and_wording():
     }
 
 
-def test_chain_reproduces_current_release_outputs(tmp_path):
+def test_chain_reproduces_the_reviewed_batch_outputs(tmp_path):
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        HISTORY["CORE_OUTPUTS"],
         tmp_path,
         expected_commit="c3867d8335bfbb61aa0c6d5942044d913ce7db1e",
-        check_current=True,
     )

@@ -12282,12 +12282,11 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Interview published 17 March 2022"@en ;
-    dcterms:issued "2022-03-17"^^xsd:date ;
+<https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Research tasks section live edition"@en ;
     dcterms:publisher "TotalEnergies Lubmarine"@en ;
-    dcterms:title "Early Focus on Lubmarine’s Revamped Range of Services"@en ;
-    dsbp:accessDate "2026-12-06"^^xsd:date .
+    dcterms:title "CRES Research Center"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -12324,13 +12323,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
     dcterms:title "F3.9 Ship Product"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
-
-<https://shell.com/what-we-do/technology-and-innovation/shell-techxplorer-digest/2024-shell-techxplorer-digest--powering-energy-innovation-houst/_jcr_content/root/main/section/list_306812369/list_item_copy_copy__1377260472/links/item0.stream/1705305777681/18788c81d359c974de5096670000afe585d9019a/STCH%20Digest_2024_Pathways%20from%20bright%20ideas%20to%20briliant%20solutions_Xu.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Group-level evidence of market and regulatory scanning, external technology scouting and an innovation handoff. This account does not establish a downstream-specific practice, cadence, validation rule or organizational responsibility."@en ;
-    dcterms:hasVersion "Shell TechXplorer Digest January 2024 printed pages 49 and 50"@en ;
-    dcterms:publisher "Shell"@en ;
-    dcterms:title "Pathways from bright ideas to brilliant solutions"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "January 2021 edition"@en ;
@@ -14483,6 +14475,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Why Circle K"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.fuchs.com/cz/en/company/actualities/actualities/news-entry/2435-Introduction-TITAN-GT1-FLEX-34-SAE-5W-30/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher bulletin dated 20 March 2019"@en ;
+    dcterms:issued "2019-03-20"^^xsd:date ;
+    dcterms:publisher "FUCHS"@en ;
+    dcterms:title "Introduction TITAN GT1 FLEX 34 SAE 5W-30"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.hfsinclair.com/contact-us/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
@@ -14585,6 +14584,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
     dcterms:publisher "ONEOK"@en ;
     dcterms:title "Natural Gas Liquids"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.oronite.com/china.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Products and Technology section live edition"@en ;
+    dcterms:publisher "Chevron Oronite"@en ;
+    dcterms:title "Chevron Oronite in China"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf> a dcterms:BibliographicResource ;
@@ -14896,6 +14901,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Trading Desk Full Stack Developer"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Interview published 17 March 2022"@en ;
+    dcterms:issued "2022-03-17"^^xsd:date ;
+    dcterms:publisher "TotalEnergies Lubmarine"@en ;
+    dcterms:title "Early Focus on Lubmarine’s Revamped Range of Services"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
 <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "ExxonMobil"@en ;
@@ -14937,6 +14949,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Chevron"@en ;
     dcterms:title "Richmond Today"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://shell.com/what-we-do/technology-and-innovation/shell-techxplorer-digest/2024-shell-techxplorer-digest--powering-energy-innovation-houst/_jcr_content/root/main/section/list_306812369/list_item_copy_copy__1377260472/links/item0.stream/1705305777681/18788c81d359c974de5096670000afe585d9019a/STCH%20Digest_2024_Pathways%20from%20bright%20ideas%20to%20briliant%20solutions_Xu.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Group-level evidence of market and regulatory scanning, external technology scouting and an innovation handoff. This account does not establish a downstream-specific practice, cadence, validation rule or organizational responsibility."@en ;
+    dcterms:hasVersion "Shell TechXplorer Digest January 2024 printed pages 49 and 50"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Pathways from bright ideas to brilliant solutions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/adopted> a skos:Concept ;
     skos:definition "The APQC element's text was adopted for the concept."@en ;
@@ -18368,11 +18387,18 @@ Out of scope: Forecast production ownership (DSBP-P-000004, DSBP-P-000128, DSBP-
     dsbp:taxonomyLevel 3 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000492> a skos:Concept ;
+    dcterms:source <https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services>,
+        <https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize>,
+        <https://shell.com/what-we-do/technology-and-innovation/shell-techxplorer-digest/2024-shell-techxplorer-digest--powering-energy-innovation-houst/_jcr_content/root/main/section/list_306812369/list_item_copy_copy__1377260472/links/item0.stream/1705305777681/18788c81d359c974de5096670000afe585d9019a/STCH%20Digest_2024_Pathways%20from%20bright%20ideas%20to%20briliant%20solutions_Xu.pdf>,
+        <https://www.fuchs.com/cz/en/company/actualities/actualities/news-entry/2435-Introduction-TITAN-GT1-FLEX-34-SAE-5W-30/>,
+        <https://www.oronite.com/china.html> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:definition "New product & service development process details step-by-step procedure to do feasibility study for a new product and conceptualize it, defines vision based on market need and developed implementation plan, and manages R&D collaboration, licensing & IP, and lifecycle management."@en ;
+    skos:changeNote "B175 updates the definition and scope under DSBP-DEC-0305."@en ;
+    skos:definition "Guide innovation for downstream products and services. Set research and development priorities, evaluate concepts, and develop and qualify new or improved offerings. Coordinate research partnerships and the business work for technology licensing and intellectual assets. Assess existing offerings and research initiatives to recommend development, change or retirement."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000492" ;
     skos:prefLabel "New Product & Service Development"@en ;
+    skos:scopeNote "Includes Visioning And Implementation Planning, Concept & Feasibility Study, Product & Service Development, Manage Licensing & IP, Lifecycle Management, and R&D Collaboration. Marketing designs offers and routes to market. Legal & External Affairs handles legal work on intellectual property. The assigned operating processes run assets and deliver established products and services. Development can prepare evidence for qualification. External approval and investment, licensing and lifecycle decisions stay with the assigned authorities."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000505> a skos:Concept ;
@@ -18383,13 +18409,13 @@ Out of scope: Forecast production ownership (DSBP-P-000004, DSBP-P-000128, DSBP-
     skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
-    skos:definition "The capability to manage the company's intellectual assets and licensing on the business side — maintaining the intellectual-asset framework, coordinating registration, valuing assets for decisions, protecting assets operationally, exploiting them commercially, and stewarding the asset portfolio — with all IP legal work executed by Legal & Corporate Communications."@en ;
+    skos:definition "The capability to manage the company's intellectual assets and licensing on the business side — maintaining the intellectual-asset framework, coordinating registration, valuing assets for decisions, protecting assets operationally, exploiting them commercially, and stewarding the asset portfolio — with all IP legal work executed by Legal & External Affairs."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: capability — six concurrent, differently cadenced control functions failing the single-lifecycle test (batches 04/07/11/12/15/21 pattern); horizon continuous. Review ownership decision: cross-functional — the operating-model note verbatim in scope note and the responsible_domain set to a cross-functional value (batch 15 free-text precedent); the taxonomy location prescribes no single owner. IP legal boundary on the batch 14 prepare/coordinate-never-execute pattern, with the review's legal-determination exclusion verbatim. APQC 'Govern and manage product/service development program' is a WEAK false-direction match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000505" ;
     skos:note "Responsible domain detail: Cross-functional (Legal & Corporate Communications / Commercial & Marketing)"@en ;
     skos:prefLabel "Manage Licensing & IP"@en ;
-    skos:scopeNote """Covers six concurrent functions: the intellectual-asset framework (DSBP-P-000506), registration coordination (DSBP-P-000507), valuation for decisions (DSBP-P-000508), operational protection (DSBP-P-000509), commercial exploitation (DSBP-P-000510), and portfolio stewardship (DSBP-P-000511). Operating-model note: This capability is cross-functional. Legal & Corporate Communications owns legal IP policy, filings, prosecution, enforcement, agreement drafting, execution, and legal advice. Commercial, Marketing, Product, R&D, and Innovation functions own business opportunity identification, commercial valuation evidence, use cases, licensing-business input, brand alignment, and portfolio recommendations within delegated authority. The taxonomy location does not prescribe a single organizational owner. Business-side asset identification, business input, commercial valuation, operational protection, exploitation opportunity identification, and portfolio stewardship are in scope. Legal work—filings, prosecution, maintenance filings, enforcement, litigation, drafting, review, and execution of IP/confidentiality/license agreements—belongs to Legal. Business recommendations and delegated commercial choices do not constitute legal determinations regarding registrability, patentability, freedom to operate, ownership, inventorship, infringement, validity, enforceability, confidentiality obligations, or territorial protection strategy. Those matters are determined by Legal and its authorized IP counsel. Intellectual assets span patents, trademarks (central to the branded-marketer and brand-licensing model, batches 21/22), trade secrets and know-how, copyrights, and data assets where classified as intellectual assets. Licensing economics operate within the pricing and commercial approval frameworks (batch 23); brand licensing aligns with Brand Strategy (DSBP-P-000433) and, where franchise arrangements are affected, the batch 22 fact-dependent PMPA statement. Excludes IP legal work of every kind (Legal, locked rule); accounting valuation and impairment (Finance lock); brand strategy (DSBP-P-000433); development of the underlying products (DSBP-P-000501); R&D portfolio management (DSBP-P-000512). When R&D Collaboration handles intellectual assets or external-party intake under the approved business framework, Manage Licensing & IP (DSBP-P-000505) maintains the business intellectual-asset handling, intake, and confidentiality framework within which R&D Collaboration (DSBP-P-000517) operates; the recipient retains its other decisions and authorities.
+    skos:scopeNote """Covers six concurrent functions: the intellectual-asset framework (DSBP-P-000506), registration coordination (DSBP-P-000507), valuation for decisions (DSBP-P-000508), operational protection (DSBP-P-000509), commercial exploitation (DSBP-P-000510), and portfolio stewardship (DSBP-P-000511). Operating-model note: This capability is cross-functional. Legal & External Affairs owns legal IP policy, filings, prosecution, enforcement, agreement drafting, execution, and legal advice. Commercial, Marketing, Product, R&D, and Innovation functions own business opportunity identification, commercial valuation evidence, use cases, licensing-business input, brand alignment, and portfolio recommendations within delegated authority. The taxonomy location does not prescribe a single organizational owner. Business-side asset identification, business input, commercial valuation, operational protection, exploitation opportunity identification, and portfolio stewardship are in scope. Legal work—filings, prosecution, maintenance filings, enforcement, litigation, drafting, review, and execution of IP/confidentiality/license agreements—belongs to Legal. Business recommendations and delegated commercial choices do not constitute legal determinations regarding registrability, patentability, freedom to operate, ownership, inventorship, infringement, validity, enforceability, confidentiality obligations, or territorial protection strategy. Those matters are determined by Legal and its authorized IP counsel. Intellectual assets span patents, trademarks (central to the branded-marketer and brand-licensing model, batches 21/22), trade secrets and know-how, copyrights, and data assets where classified as intellectual assets. Licensing economics operate within the pricing and commercial approval frameworks (batch 23); brand licensing aligns with Brand Strategy (DSBP-P-000433) and, where franchise arrangements are affected, the batch 22 fact-dependent PMPA statement. Excludes IP legal work of every kind (Legal, locked rule); accounting valuation and impairment (Finance lock); brand strategy (DSBP-P-000433); development of the underlying products (DSBP-P-000501); R&D portfolio management (DSBP-P-000512). When R&D Collaboration handles intellectual assets or external-party intake under the approved business framework, Manage Licensing & IP (DSBP-P-000505) maintains the business intellectual-asset handling, intake, and confidentiality framework within which R&D Collaboration (DSBP-P-000517) operates; the recipient retains its other decisions and authorities.
 In scope: Maintain the intellectual-asset framework | coordinate registration through Legal | value assets for business decisions | protect assets operationally | exploit assets commercially under delegated authority | steward the asset portfolio
 Out of scope: IP legal work and legal determinations (Legal, locked rule) | accounting valuation/impairment (Finance) | brand strategy (DSBP-P-000433) | product development (DSBP-P-000501) | R&D portfolio (DSBP-P-000512)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;

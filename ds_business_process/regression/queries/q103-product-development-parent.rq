@@ -1,0 +1,19 @@
+# Q103. Which areas of work does the development grouping cover and where does authority sit?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?root ?definition ?scope ?child ?childLabel WHERE {
+  VALUES ?process { proc:DSBP-P-000492 }
+  ?process a skos:Concept ;
+      skos:broader ?root ;
+      dsbp:taxonomyLevel 1 ;
+      skos:definition ?definition ;
+      skos:scopeNote ?scope .
+  ?root a skos:Concept ; dsbp:taxonomyLevel 0 .
+  ?child a skos:Concept ; skos:broader ?process ; dsbp:taxonomyLevel 2 ; skos:prefLabel ?childLabel .
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+  FILTER NOT EXISTS { ?root owl:deprecated true }
+  FILTER NOT EXISTS { ?child owl:deprecated true }
+}
