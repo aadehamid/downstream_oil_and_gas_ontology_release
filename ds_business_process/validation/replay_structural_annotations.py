@@ -55,14 +55,22 @@ def main():
     mode.add_argument("--check", action="store_true", help="Compare the replay against the working files.")
     mode.add_argument("--out-dir", type=Path, help="Write the replay beneath a new output directory.")
     args = parser.parse_args()
-    files = replay(args.module, *predecessor_outputs(args.module))
+    if args.out_dir is not None and args.out_dir.exists():
+        parser.error(f"The output directory already exists: {args.out_dir}.")
+    try:
+        files = replay(args.module, *predecessor_outputs(args.module))
+    except subprocess.CalledProcessError:
+        parser.exit(1, "The reviewed patch does not match the predecessor output.\n")
     if args.check:
         for relative, data in files.items():
             if (PROJECT / relative).read_bytes() != data:
                 parser.exit(1, f"The structural replay differs from {relative}.\n")
         print(f"{args.module}: {len(files)} reviewed files reproduced byte for byte.")
         return
-    args.out_dir.mkdir(parents=True)
+    try:
+        args.out_dir.mkdir(parents=True)
+    except FileExistsError:
+        parser.error(f"The output directory already exists: {args.out_dir}.")
     for relative, data in files.items():
         path = args.out_dir / relative
         path.parent.mkdir(parents=True, exist_ok=True)
