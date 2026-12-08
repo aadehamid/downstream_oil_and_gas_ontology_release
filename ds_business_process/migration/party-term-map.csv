@@ -1,14 +1,14 @@
 baseline_iri,new_iri,status,note
-https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,modified,Definition and evidence updated under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/Agreement,https://w3id.org/ds-bp/ontology/Agreement,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/Brand,https://w3id.org/ds-bp/ontology/Brand,modified,"definition names the franchise, the new label of the brand-license agreement type, and the statute's sense of a trademark"
-https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/CustomerAccount,https://w3id.org/ds-bp/ontology/CustomerAccount,modified,"definition drops the company-code assignment, whose property is held; cites FIBO's Account, which it matches closely; its scope note names the buyer role, the new label of sold-to"
 https://w3id.org/mpc/ontology/modules/party/CustomerClass,https://w3id.org/ds-bp/ontology/CustomerClass,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/CustomerSourcing,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/CustomerSystem,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/DataFlow,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,modified,Definition and evidence updated under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/LineOfBusiness,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
 https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
@@ -429,8 +429,8 @@ https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https
 https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
-https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Structural property of the kept entity model.
-https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Structural property of the kept entity model.
+https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
+https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/onboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).

@@ -23,7 +23,8 @@
     "DSBP-DEC-0279",
     "DSBP-DEC-0282",
     "DSBP-DEC-0287",
-    "DSBP-DEC-0289"
+    "DSBP-DEC-0289",
+    "DSBP-DEC-0312"
   ],
   "questions": {
     "19": [
@@ -54,10 +55,10 @@
   },
   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
   "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
-  "triples": 1228,
+  "triples": 1250,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
-    "party.ttl": "edc5aa1ef42be6a6fa6e66694390a7ab876f2274d276fa82d7efae1a7a4f944b"
+    "party.ttl": "2d38f4f19828eeb67df40b1854bf4af0468e8f1bc10fadf2472c9263757425a4"
   }
 }

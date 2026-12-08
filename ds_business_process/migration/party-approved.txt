@@ -1,11 +1,15 @@
 https://cnrgfleet.com/cardlock-fueling
+https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
 https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
 https://uscode.house.gov/us/usc/t15/s2802/
+https://w3id.org/ds-bp/ontology/Address
 https://w3id.org/ds-bp/ontology/Brand
+https://w3id.org/ds-bp/ontology/ContactPoint
 https://w3id.org/ds-bp/ontology/CustomerAccount
+https://w3id.org/ds-bp/ontology/ExternalIdentifier
 https://w3id.org/ds-bp/ontology/Organization
 https://w3id.org/ds-bp/ontology/Party
 https://w3id.org/ds-bp/ontology/PartyRole
@@ -32,6 +36,8 @@ https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer
 https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer
 https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing
 https://w3id.org/ds-bp/ontology/identifier-type
+https://w3id.org/ds-bp/ontology/issuer
+https://w3id.org/ds-bp/ontology/legalName
 https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding
 https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding
 https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management
@@ -96,3 +102,4 @@ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/
+https://www.rfc-editor.org/rfc/rfc6350.html

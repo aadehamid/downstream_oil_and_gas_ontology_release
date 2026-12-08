@@ -13,6 +13,7 @@ INPUTS = {
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
+    "party": ("B32-party-module", "B180-party-identity-details"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

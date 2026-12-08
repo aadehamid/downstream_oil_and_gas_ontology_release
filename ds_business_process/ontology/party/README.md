@@ -23,7 +23,7 @@ Test one organization with two roles that start on different dates. Record an ac
 
 
 
-## Identity and contact definitions under review
+## Identity and contact definitions
 
 UBL 2.3 distinguishes a party identifier from a location identifier. `PartyIdentificationType/cbc:ID` means “An identifier for the party.” `LocationType/cbc:ID` means “An identifier for this location, e.g., the EAN Location Number, GLN.” The identifier datatype distinguishes a value within its scheme. The optional scheme agency name is “The name of the agency that maintains the identification scheme.” Issuing a specific identifier and maintaining its scheme can be different functions. GLEIF identifies Local Operating Units as LEI issuers and describes the registration and identity verification services they offer. The page describes registration services for legal entities seeking an LEI. [UBL 2.3, Common Aggregate Components](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd) · [UBL 2.3, Common Core Components, IdentifierType](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd) · [GLEIF, Get an LEI](https://www.gleif.org/en/about-lei/get-an-lei-find-lei-issuing-organizations)
 
@@ -31,11 +31,11 @@ UBL distinguishes a party's postal address from its physical location and record
 
 The checked CCTS schema has SHA-256 `dd546e4809df86b6445589f69f0d6c9df162840ae386574ddfc1da7638103e15`. The GLEIF page has SHA-256 `de84d8041af361971a4cb0aac638a97aa31407b95676ebb5bdfd55c0486e34f9`. The RFC 6350 text has SHA-256 `763c63b28fb9050111ee4878ea605e9e61ba2cb9f3c316bbbba936eda0dd1980`. The UBL aggregate schema hash is recorded in the preceding review.
 
-| Local term | Proposed evidence or definition |
+| Local term | Definition and evidence scope |
 | --- | --- |
-| External identifier | “An identifier assigned to a party or site by an authority, an industry body or a source system.” Its type is required. Its issuer is recorded when available. This matches the current Party-to-identifier and Site-to-identifier links. The existing definition mentions a distinct role identifier, but the reference graph has no role-to-identifier relationship. Keep the scope of standalone role identifiers open for a deployment that brings evidence of that requirement. |
+| External identifier | “An identifier assigned to a party or site by an authority, an industry body or a source system.” Its type is required. Its issuer is recorded when available. This matches the current Party-to-identifier and Site-to-identifier links. Evidence is still owed for a standalone role identifier and its relationship to the role. |
 | Issuer | Keep the meaning of who assigned the identifier. Use GLEIF as a documented example. UBL's agency attribute describes who maintains a scheme. The local issuer field remains optional. |
-| Address | “A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address.” Keep the local usage and validity notes and support more than one address at a time. UBL models distinct IDs on LocationType and AddressType. This proposal uses that distinction as a schema comparison. |
+| Address | “A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address.” Keep the local usage and validity notes and support more than one address at a time. UBL models distinct IDs on LocationType and AddressType. This distinction gives a schema comparison for the address record. |
 | Contact point | Retain the existing definition for telephone, email and fax and its local usage and validity. Cite the communication fields and the RFC telephone and email sections. The contact aggregate in UBL can describe a person or department. The local ContactPoint describes the way to reach a party. |
 | Legal name | Retain the registered-name meaning and cite the UBL registration field for the legal-entity case. The current Party shape requires one name. Review how deployments handle people who lack a separately recorded registry name before changing that constraint. |
 

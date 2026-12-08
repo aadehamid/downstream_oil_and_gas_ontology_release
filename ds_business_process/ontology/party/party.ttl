@@ -228,14 +228,17 @@ dsbp:issuer a owl:DatatypeProperty ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
     rdfs:domain dsbp:ExternalIdentifier ;
     rdfs:range xsd:string ;
-    skos:definition "The authority, industry body or system that issued the identifier."@en .
+    skos:definition "The authority, industry body or system that issued the identifier."@en ;
+    skos:scopeNote "The issuer assigns the identifier. Maintaining its identification scheme is a separate role that the same organization may perform. The issuer is recorded when available."@en .
 
 dsbp:legalName a owl:DatatypeProperty ;
     rdfs:label "legal name"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
     rdfs:domain dsbp:Party ;
     rdfs:range xsd:string ;
-    skos:definition "The party's name as registered."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
+    skos:definition "The party's name as registered."@en ;
+    skos:scopeNote "UBL's registration-name field supports this meaning for legal entities. The Party shape requires one name. Representation of individuals who lack a recorded registry name remains an open design question."@en .
 
 dsbp:locatedAt a owl:ObjectProperty ;
     rdfs:label "located at"@en ;
@@ -1104,7 +1107,10 @@ dsbp:Organization a owl:Class ;
 dsbp:Address a owl:Class ;
     rdfs:label "address"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A physical or postal location of a party, such as its registered office, a mailing address, a billing address or an operating location. It records its type, how it is used and the period it is valid for. A party can hold several addresses at once."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+    skos:definition "A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address."@en ;
+    skos:scopeNote "Record the use and validity period of the address. A party can hold several addresses at the same time."@en .
 
 dsbp:Brand a owl:Class ;
     rdfs:label "brand"@en ;
@@ -1115,7 +1121,10 @@ dsbp:Brand a owl:Class ;
 dsbp:ContactPoint a owl:Class ;
     rdfs:label "contact point"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en ;
+    skos:scopeNote "The UBL contact fields and vCard communication properties describe the means of contact. This module records the party's contact point, its usage type and its validity period."@en .
 
 dsbp:CustomerClass a owl:Class ;
     rdfs:label "customer class"@en ;
@@ -1179,7 +1188,9 @@ dsbp:SiteBrandAssignment a owl:Class ;
 dsbp:ExternalIdentifier a owl:Class ;
     rdfs:label "external identifier"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "An identifier of a party or of one of its roles, issued by an authority, an industry body or an earlier system, such as a tax identifier, a public-company identifier, an industry code or a legacy identifier. It records its issuer and its type."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
+    skos:definition "An identifier assigned to a party or site by an authority, an industry body or a source system."@en ;
+    skos:scopeNote "Record the identifier type and, when available, the issuer. Use the Party or Site identifier link for the entity identified. Identifiers for standalone party roles need a separate design decision."@en .
 
 dsbp:PartyTransactionAssociation a owl:Class ;
     rdfs:label "party transaction association"@en ;
@@ -1412,3 +1423,16 @@ dsbp:party-role a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/party-role/terminal-operator>,
         <https://w3id.org/ds-bp/ontology/party-role/throughput-holder> .
 
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3"@en ;
+    dcterms:issued "2021-06-15"^^xsd:date ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "Universal Business Language 2.3 Common Aggregate Components"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.rfc-editor.org/rfc/rfc6350.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RFC 6350"@en ;
+    dcterms:publisher "Internet Engineering Task Force"@en ;
+    dcterms:title "vCard Format Specification"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

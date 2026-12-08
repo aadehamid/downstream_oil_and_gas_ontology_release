@@ -1,0 +1,170 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 877804341c65e3a6fb9ca9158c8f465490846cee..72afe1bb3a7aae8d1b2f4fda50d837682e996344 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -1,11 +1,15 @@
+ https://cnrgfleet.com/cardlock-fueling
++https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+ https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
+ https://uscode.house.gov/us/usc/t15/s2802/
++https://w3id.org/ds-bp/ontology/Address
+ https://w3id.org/ds-bp/ontology/Brand
++https://w3id.org/ds-bp/ontology/ContactPoint
+ https://w3id.org/ds-bp/ontology/CustomerAccount
++https://w3id.org/ds-bp/ontology/ExternalIdentifier
+ https://w3id.org/ds-bp/ontology/Organization
+ https://w3id.org/ds-bp/ontology/Party
+ https://w3id.org/ds-bp/ontology/PartyRole
+@@ -32,6 +36,8 @@ https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer
+ https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer
+ https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing
+ https://w3id.org/ds-bp/ontology/identifier-type
++https://w3id.org/ds-bp/ontology/issuer
++https://w3id.org/ds-bp/ontology/legalName
+ https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding
+ https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding
+ https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management
+@@ -96,3 +102,4 @@ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
+ https://www.petrocard.com/fleet-cards/cardlock-network/
+ https://www.quickfuel.com/
++https://www.rfc-editor.org/rfc/rfc6350.html
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index c315867f581cfe96d3d69a6dcc59854bdaf844b2..c3a7fae92f755da85ce396af295e3c7fd26da15f 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -1,14 +1,14 @@
+ baseline_iri,new_iri,status,note
+-https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
++https://w3id.org/mpc/ontology/modules/party/Address,https://w3id.org/ds-bp/ontology/Address,modified,Definition and evidence updated under DSBP-DEC-0312.
+ https://w3id.org/mpc/ontology/modules/party/Agreement,https://w3id.org/ds-bp/ontology/Agreement,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+ https://w3id.org/mpc/ontology/modules/party/Brand,https://w3id.org/ds-bp/ontology/Brand,modified,"definition names the franchise, the new label of the brand-license agreement type, and the statute's sense of a trademark"
+-https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
++https://w3id.org/mpc/ontology/modules/party/ContactPoint,https://w3id.org/ds-bp/ontology/ContactPoint,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
+ https://w3id.org/mpc/ontology/modules/party/CustomerAccount,https://w3id.org/ds-bp/ontology/CustomerAccount,modified,"definition drops the company-code assignment, whose property is held; cites FIBO's Account, which it matches closely; its scope note names the buyer role, the new label of sold-to"
+ https://w3id.org/mpc/ontology/modules/party/CustomerClass,https://w3id.org/ds-bp/ontology/CustomerClass,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+ https://w3id.org/mpc/ontology/modules/party/CustomerSourcing,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+ https://w3id.org/mpc/ontology/modules/party/CustomerSystem,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+ https://w3id.org/mpc/ontology/modules/party/DataFlow,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+-https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
++https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,modified,Definition and evidence updated under DSBP-DEC-0312.
+ https://w3id.org/mpc/ontology/modules/party/LineOfBusiness,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
+ https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
+ https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
+@@ -429,8 +429,8 @@ https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https
+ https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,retained,Structural property of the kept entity model.
+ https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+ https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+-https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Structural property of the kept entity model.
+-https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
++https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
+ https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+ https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/onboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 844557736e45d4f03f1ff85043292e69b1dbc229..f6d867661bc1dc1defeee726bdf50d0bf11ea2e0 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -23,7 +23,8 @@
+     "DSBP-DEC-0279",
+     "DSBP-DEC-0282",
+     "DSBP-DEC-0287",
+-    "DSBP-DEC-0289"
++    "DSBP-DEC-0289",
++    "DSBP-DEC-0312"
+   ],
+   "questions": {
+     "19": [
+@@ -54,10 +55,10 @@
+   },
+   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock",
+   "quotations": "the passages each term cites are in batch B32's quotes.csv, which stays out of the package: they are the sources' text, quoted for citation, not CC BY 4.0",
+-  "triples": 1228,
++  "triples": 1250,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
+-    "party.ttl": "edc5aa1ef42be6a6fa6e66694390a7ab876f2274d276fa82d7efae1a7a4f944b"
++    "party.ttl": "2d38f4f19828eeb67df40b1854bf4af0468e8f1bc10fadf2472c9263757425a4"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 6b4b4eac5e0068760bf4427d71721bb287fc1ca9..471fccb788666ea1d0cde023dd9efb7962c76b4a 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -228,14 +228,17 @@ dsbp:issuer a owl:DatatypeProperty ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+     rdfs:domain dsbp:ExternalIdentifier ;
+     rdfs:range xsd:string ;
+-    skos:definition "The authority, industry body or system that issued the identifier."@en .
++    skos:definition "The authority, industry body or system that issued the identifier."@en ;
++    skos:scopeNote "The issuer assigns the identifier. Maintaining its identification scheme is a separate role that the same organization may perform. The issuer is recorded when available."@en .
+
+ dsbp:legalName a owl:DatatypeProperty ;
+     rdfs:label "legal name"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+     rdfs:domain dsbp:Party ;
+     rdfs:range xsd:string ;
+-    skos:definition "The party's name as registered."@en .
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
++    skos:definition "The party's name as registered."@en ;
++    skos:scopeNote "UBL's registration-name field supports this meaning for legal entities. The Party shape requires one name. Representation of individuals who lack a recorded registry name remains an open design question."@en .
+
+ dsbp:locatedAt a owl:ObjectProperty ;
+     rdfs:label "located at"@en ;
+@@ -1104,7 +1107,10 @@ dsbp:Organization a owl:Class ;
+ dsbp:Address a owl:Class ;
+     rdfs:label "address"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+-    skos:definition "A physical or postal location of a party, such as its registered office, a mailing address, a billing address or an operating location. It records its type, how it is used and the period it is valid for. A party can hold several addresses at once."@en .
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
++    skos:definition "A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address."@en ;
++    skos:scopeNote "Record the use and validity period of the address. A party can hold several addresses at the same time."@en .
+
+ dsbp:Brand a owl:Class ;
+     rdfs:label "brand"@en ;
+@@ -1115,7 +1121,10 @@ dsbp:Brand a owl:Class ;
+ dsbp:ContactPoint a owl:Class ;
+     rdfs:label "contact point"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+-    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en .
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
++    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en ;
++    skos:scopeNote "The UBL contact fields and vCard communication properties describe the means of contact. This module records the party's contact point, its usage type and its validity period."@en .
+
+ dsbp:CustomerClass a owl:Class ;
+     rdfs:label "customer class"@en ;
+@@ -1179,7 +1188,9 @@ dsbp:SiteBrandAssignment a owl:Class ;
+ dsbp:ExternalIdentifier a owl:Class ;
+     rdfs:label "external identifier"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+-    skos:definition "An identifier of a party or of one of its roles, issued by an authority, an industry body or an earlier system, such as a tax identifier, a public-company identifier, an industry code or a legacy identifier. It records its issuer and its type."@en .
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
++    skos:definition "An identifier assigned to a party or site by an authority, an industry body or a source system."@en ;
++    skos:scopeNote "Record the identifier type and, when available, the issuer. Use the Party or Site identifier link for the entity identified. Identifiers for standalone party roles need a separate design decision."@en .
+
+ dsbp:PartyTransactionAssociation a owl:Class ;
+     rdfs:label "party transaction association"@en ;
+@@ -1412,3 +1423,16 @@ dsbp:party-role a skos:ConceptScheme ;
+         <https://w3id.org/ds-bp/ontology/party-role/terminal-operator>,
+         <https://w3id.org/ds-bp/ontology/party-role/throughput-holder> .
+
++
++<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "2.3"@en ;
++    dcterms:issued "2021-06-15"^^xsd:date ;
++    dcterms:publisher "OASIS"@en ;
++    dcterms:title "Universal Business Language 2.3 Common Aggregate Components"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.rfc-editor.org/rfc/rfc6350.html> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "RFC 6350"@en ;
++    dcterms:publisher "Internet Engineering Task Force"@en ;
++    dcterms:title "vCard Format Specification"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -1143,10 +1143,22 @@ def fresh(tmp_path_factory):
     return out
 
 
+HISTORICAL_OUTPUT_HASHES = {
+    "approved": "987162e201c3c6f2a5a2388325738f283c75616165971ecc24c11c0c0d26e68c",
+    "manifest": "ab3640a5be9f4be1a1e0142e56f83708e04acd72d8e732f4143a9992247abef1",
+    "map": "5f4506fd48fc238ee4a1c1787d63a3ecb55cd793ab34380109f8a5da33416121",
+    "module": "edc5aa1ef42be6a6fa6e66694390a7ab876f2274d276fa82d7efae1a7a4f944b",
+}
+
+
 @pytest.mark.parametrize("key", sorted(b32.OUT))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b32.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    rebuilt = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in HISTORICAL_OUTPUT_HASHES:
+        assert hashlib.sha256(rebuilt).hexdigest() == HISTORICAL_OUTPUT_HASHES[key]
+    else:
+        assert path.read_bytes() == rebuilt
     assert b"\r" not in path.read_bytes()
 
 
