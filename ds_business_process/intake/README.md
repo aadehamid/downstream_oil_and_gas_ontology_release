@@ -307,6 +307,18 @@ suggestion. Both answers match the choices recorded in the evidence.
 The sample already contains the training choices. It supplies no
 authorization for a reference change.
 
+## Trace the earlier AI intake workflows
+
+The [migration ledger](../migration/ai-intake-procedure-files.csv) traces the predecessor's optional AI stages to the current intake procedures. Start from the verified intake pack. An operator selects the approved assistant for a request. The proposal and approval procedures use the reviewed answers and evidence.
+
+| Earlier workflow | Current procedure |
+| --- | --- |
+| Suggest an answer before signing | [Prepare and review suggestions](#review-suggestions-before-signing-a-form). The operator keeps each choice and the original unsigned form. The [saved evidence audit](#check-saved-suggestion-evidence) checks the choice and recorded answer. Include the same evidence with the signed answers when verifying and staging the proposal. |
+| Draft a module with new modelling | Use the [five specialist draft files](#check-a-specialist-module-draft). Verify namespace ownership, dependency scope, competency answers, failing shape examples, signer summary and reasoning. Keep the mechanical result with the actual draft submitted to review. |
+| Review a model-assisted draft and bind it to approval | [Bind an independent design review](#bind-a-specialist-design-review-to-its-proposal) to the form answers and mechanical report. Use distinct model families when both actors are models. Retain provider approval, model identity, skills and prompt and output digests. Obtain the three required role approvals before registration. |
+
+The earlier transport adapters obtained credentials and sent prompts directly. Keep their configuration and live execution evidence with the protected predecessor. The current file-based path records an approved assistant and imports reviewed output. Direct provider execution and its endpoint and authentication rehearsal remain open in the migration.
+
 ## Stage a source patch for a measure term change
 
 For a plan that changes a measure label, definition, aliases or informed-process
