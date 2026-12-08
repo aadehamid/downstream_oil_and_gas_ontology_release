@@ -1,0 +1,32 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000907 a skos:Concept ;
+    dcterms:source <https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552>,
+        <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/>,
+        <https://www.iso.org/standard/70636.html>,
+        <https://www.shell.com/careers/information-technology.html> ;
+    skos:broader proc:DSBP-P-000708 ;
+    skos:changeNote "B166 adds this process under DSBP-DEC-0296."@en ;
+    skos:definition "Design, build, test and transition IT solutions and changes into supported operation under the applicable release controls."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000907" ;
+    skos:prefLabel "Deliver and Change IT Solutions"@en ;
+    skos:scopeNote "Apply the assigned deployment approval and release controls. Procurement and contracting stay with the assigned purchasing processes. The assigned engineering and operations authorities control changes to physical equipment, control logic and operating conditions. Business Process Excellence retains process design and improvement. Data governance retains policy and stewardship."@en ;
+    dsbp:taxonomyLevel 2 .
+
+proc:DSBP-P-000908 a skos:Concept ;
+    dcterms:source <https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552>,
+        <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/>,
+        <https://www.iso.org/standard/70636.html>,
+        <https://www.shell.com/careers/information-technology.html> ;
+    skos:broader proc:DSBP-P-000708 ;
+    skos:changeNote "B166 adds this process under DSBP-DEC-0296."@en ;
+    skos:definition "Monitor live service performance and reliability. Respond to service requests, resolve or refer service problems and restore service under the applicable support arrangements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000908" ;
+    skos:prefLabel "Operate and Support IT Services"@en ;
+    skos:scopeNote "Triage and resolve or refer requests under the assigned support arrangements. Refer separate access authorization to the assigned authority. Refer changes that require a release to solution delivery, including after emergency service restoration. Manage Cybersecurity Risk retains specialist investigation and response. Engineering and operations retain authority over physical plant changes."@en ;
+    dsbp:taxonomyLevel 2 .

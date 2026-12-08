@@ -4474,6 +4474,20 @@
                 "description": "Detect, contain and recover from cybersecurity incidents under an incident response plan, and report them to management, the board and the authorities that require it."
               }
             ]
+          },
+          {
+            "id": "DSBP-P-000907",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000907",
+            "level": 2,
+            "name": "Deliver and Change IT Solutions",
+            "description": "Design, build, test and transition IT solutions and changes into supported operation under the applicable release controls."
+          },
+          {
+            "id": "DSBP-P-000908",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000908",
+            "level": 2,
+            "name": "Operate and Support IT Services",
+            "description": "Monitor live service performance and reliability. Respond to service requests, resolve or refer service problems and restore service under the applicable support arrangements."
           }
         ]
       },

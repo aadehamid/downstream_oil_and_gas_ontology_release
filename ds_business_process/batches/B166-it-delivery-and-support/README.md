@@ -1,8 +1,8 @@
 # IT solution delivery and live service support
 
-Information Technology plans, builds, runs and secures the business's technology. The current branch contains Manage Cybersecurity Risk. This proposal adds two optional Level 2 children for solution delivery and live service support. The IT strategy and data governance boundaries still require their own evidence review.
+Information Technology plans, builds, runs and secures the business's technology. B166 adds two optional Level 2 children for solution delivery and live service support alongside Manage Cybersecurity Risk. The IT strategy and data governance boundaries still require their own evidence review.
 
-## Proposed definitions
+## Approved definitions
 
 | Process | Definition |
 | --- | --- |
@@ -35,4 +35,4 @@ The Perplexity native app gave “APPROVE as two optional children” on 8 Decem
 | A unit changes equipment, operating conditions or physical control logic. | The assigned engineering and operating authorities apply their management-of-change rules. |
 | The business revises who owns a data definition or a process. | The assigned data governance or business process responsibilities retain the decision. |
 
-Check whether the exact definitions and scope limits are supported before changing the graph. Validate the children, stable cybersecurity process and end-to-end release artifacts if approved.
+The delegated review of `60edfc6d` returned “APPROVE” for both definitions word for word and for their direct placement under Information Technology. DSBP-DEC-0296 records that decision. Q95 checks the three direct children. The batch test verifies the exact definitions and retained authorities.

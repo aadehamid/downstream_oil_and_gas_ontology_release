@@ -493,5 +493,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q94-finance-payables"]
+  },
+  "it-delivery-and-support": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q95-it-delivery-and-support"]
   }
 }

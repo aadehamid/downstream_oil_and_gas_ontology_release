@@ -1278,6 +1278,8 @@ DSBP-P-000903
 DSBP-P-000904
 DSBP-P-000905
 DSBP-P-000906
+DSBP-P-000907
+DSBP-P-000908
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1326,6 +1328,7 @@ https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
+https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
 https://commoncarrier.energytransfer.com/InfoPost/CommonCarriers/resources/SPLPNR/Tariffs/SPLP_FERC_195.19.0.pdf
 https://corporate.exxonmobil.com/locations/netherlands/our-operations
@@ -1339,6 +1342,7 @@ https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierl
 https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
 https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/
+https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/
 https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
@@ -2257,6 +2261,7 @@ https://www.iso.org/standard/30414
 https://www.iso.org/standard/45001
 https://www.iso.org/standard/64076.html
 https://www.iso.org/standard/65694.html
+https://www.iso.org/standard/70636.html
 https://www.iso.org/standard/72642.html
 https://www.law.cornell.edu/cfr/text/17/229.101
 https://www.law.cornell.edu/cfr/text/17/229.106
@@ -2337,6 +2342,7 @@ https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.ht
 https://www.shell.com/business-customers/chemicals/manufacturing-locations.html
 https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html
 https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf
+https://www.shell.com/careers/information-technology.html
 https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
 https://www.shell.com/media-statements.html
 https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html

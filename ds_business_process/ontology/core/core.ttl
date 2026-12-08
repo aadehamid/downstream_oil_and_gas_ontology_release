@@ -12054,6 +12054,34 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Match invoices to the order and receipt or service confirmation where the applicable procedure calls for those records. Apply the supported invoice route when a purchase reference is absent. Purchase order changes, physical receipt and service confirmation stay with the relevant procurement processes. Employee expense reimbursements remain outside this process. Trading payables remain within Manage AR/AP & Actuals (DSBP-P-000333) and the assigned trade settlement responsibilities. Treasury manages cash, liquidity and banking. Bank execution and payment approval follow assigned authorities."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000907> a skos:Concept ;
+    dcterms:source <https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552>,
+        <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/>,
+        <https://www.iso.org/standard/70636.html>,
+        <https://www.shell.com/careers/information-technology.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
+    skos:changeNote "B166 adds this process under DSBP-DEC-0296."@en ;
+    skos:definition "Design, build, test and transition IT solutions and changes into supported operation under the applicable release controls."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000907" ;
+    skos:prefLabel "Deliver and Change IT Solutions"@en ;
+    skos:scopeNote "Apply the assigned deployment approval and release controls. Procurement and contracting stay with the assigned purchasing processes. The assigned engineering and operations authorities control changes to physical equipment, control logic and operating conditions. Business Process Excellence retains process design and improvement. Data governance retains policy and stewardship."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000908> a skos:Concept ;
+    dcterms:source <https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552>,
+        <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/>,
+        <https://www.iso.org/standard/70636.html>,
+        <https://www.shell.com/careers/information-technology.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> ;
+    skos:changeNote "B166 adds this process under DSBP-DEC-0296."@en ;
+    skos:definition "Monitor live service performance and reliability. Respond to service requests, resolve or refer service problems and restore service under the applicable support arrangements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000908" ;
+    skos:prefLabel "Operate and Support IT Services"@en ;
+    skos:scopeNote "Triage and resolve or refer requests under the assigned support arrangements. Refer separate access authorization to the assigned authority. Refer changes that require a release to solution delivery, including after emergency service restoration. Manage Cybersecurity Risk retains specialist investigation and response. Engineering and operations retain authority over physical plant changes."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -13010,21 +13038,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:priorPreferredLabel "Determine Taxability"@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
-    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
-    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000708" ;
-    skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
-    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
@@ -14652,6 +14665,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "BP Global Oil Americas General Terms and Conditions for Purchases and Sales of Crude Oil, Refined Petroleum, and Related Products"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Requisition R000075338"@en ;
+    dcterms:publisher "Chevron"@en ;
+    dcterms:title "IT System Support Analyst"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "posting as read on the access date"@en ;
     dcterms:issued "2026-11-11"^^xsd:date ;
@@ -14672,6 +14691,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
     dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Posting 1424876900"@en ;
+    dcterms:publisher "ExxonMobil"@en ;
+    dcterms:title "Trading Desk Full Stack Developer"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
@@ -15613,6 +15638,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "ISO 45001:2018, Occupational health and safety management systems: Requirements with guidance for use"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www.iso.org/standard/70636.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ISO/IEC 20000-1:2018 public abstract"@en ;
+    dcterms:publisher "International Organization for Standardization"@en ;
+    dcterms:title "Information technology — Service management — Part 1: Service management system requirements"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.law.cornell.edu/cfr/text/17/229.106> a dcterms:BibliographicResource ;
     dcterms:hasVersion "current text as read on the access date"@en ;
     dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
@@ -15777,6 +15808,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Shell"@en ;
     dcterms:title "General terms & conditions for the purchase of goods and services – US version"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.shell.com/careers/information-technology.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Web page accessed 8 December 2026"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Information Technology"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5th edition"@en ;
@@ -16514,6 +16551,21 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     skos:scopeNote "The customer's side is DSBP-P-000394 Negotiate Storage / Throughput Agreements, DSBP-P-000112 Manage Third Party Storage, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en,
         "The line-up of tanks that feed or receive from refinery process units belongs to refinery operations."@en ;
     dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
+    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
+    skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000708" ;
+    skos:prefLabel "Information Technology"@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> a skos:Concept ;
     dcterms:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
