@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Ontology store runbook</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Ontology store runbook</span>
+  <span class="scope">DS_Business_Process projection</span>
+  <nav aria-label="Documents">
+    <a href="../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Ontology store runbook</h1>
+    <p class="lead">Prepare and rehearse the indexed release on disposable stores.</p>
+    <p class="from-line">Built from <code>ontology-stores-runbook.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#prepare-the-checkout-and-operator-workspace">Prepare the checkout and operator workspace</a></li>
+<li class="l3"><a href="#prepare-a-windows-workstation">Prepare a Windows workstation</a></li>
+<li class="l3"><a href="#check-the-local-rehearsal-setup">Check the local rehearsal setup</a></li>
+<li class="l2"><a href="#rehearse-in-order">Rehearse in order</a></li>
+<li class="l2"><a href="#copy-the-rehearsal-commands">Copy the rehearsal commands</a></li>
+<li class="l2"><a href="#after-approval">After approval</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Use this runbook to rehearse a release against disposable stores. Record the evidence under the same source commit and package index throughout the run. The release owner approves the release before work begins on the target stores. <a href="../GOAL.md">Release acceptance criteria</a></p>
+<h2 id="prepare-the-checkout-and-operator-workspace">Prepare the checkout and operator workspace<a class="hl" href="#prepare-the-checkout-and-operator-workspace" aria-label="Link to this section">#</a></h2>
+<ol><li>Start with a clean checkout of the source commit named in the package index. Install Git, Python 3.11 or later and uv. Use a separate directory for the assembled bundle and another for operator files and run outputs.</li><li>Assemble and verify the package. Choose the index for that assembly and keep it with the bundle. Use the preview option only with a marked preview and the candidate option where the projection command requires it for prerelease packages. <a href="../batches/B72-release-package-inputs/README.md">Assembly and validation</a></li><li>Stage and verify the skills receipt for the exact package. Use the checked-in projection profile from the same source commit. <a href="../batches/B71-skill-bundle/README.md">Skill staging</a></li><li>Obtain the pinned ROBOT jar, Java 21 or later, the pinned Fuseki jar and the Neo4j and plugin versions named in the projection guide. Install the Python dependencies listed with each command. <a href="README.html#build-the-projection-from-the-verified-package-selection">Projection prerequisites</a> · <a href="README.html#rehearse-the-release-in-fuseki">Fuseki prerequisites</a> · <a href="README.html#rehearse-the-projection-in-disposable-neo4j-databases">Neo4j prerequisites</a></li><li>Record the source commit, index hash, runtime versions, command arguments and exit status for each step. Keep login settings outside the checkout, bundle and evidence files.</li></ol>
+<h3 id="prepare-a-windows-workstation">Prepare a Windows workstation<a class="hl" href="#prepare-a-windows-workstation" aria-label="Link to this section">#</a></h3>
+<p>Run the commands in Git Bash. The commands use Bash variables and pass quoted paths to Python. Use an operator folder in your user profile that you can write to. Store the checkout, release bundle and operator files in separate directories.</p>
+<ol><li>Install Git for Windows or extract its Portable Git archive for your processor. Open Git Bash from that copy. <a href="https://gitforwindows.org/">Git for Windows</a></li><li>Install uv for your user or extract the Windows release archive into the operator folder. If you use the archive, add the directory containing <code>uv.exe</code> to this shell's <code>PATH</code>. Run <code>uv python install 3.12</code> and set <code>UV_PYTHON</code> to <code>3.12</code> in this shell to select that interpreter. <a href="https://docs.astral.sh/uv/getting-started/installation/">Install uv</a> · <a href="https://docs.astral.sh/uv/reference/environment/#uv_python">Select a Python version</a></li><li>Install Java 21 or extract the Temurin 21 JDK archive for Windows. If you use the archive, set <code>JAVA_HOME</code> to the extracted JDK and add its <code>bin</code> directory to this shell's <code>PATH</code>. <a href="https://adoptium.net/installation/archives/">Install Temurin from an archive</a></li><li>Run <code>git --version</code>, <code>uv --version</code> and <code>java -version</code> from that shell. Verify that Java reports version 21 or later. From the source checkout, run the setup check below against the selected package before opening the disposable stores. Save its report with the rehearsal log.</li></ol>
+<p>If you use portable tools, keep their folders outside the checkout and release bundle. The disposable rehearsal uses local files and local stores. For the approved target Databricks load, the owner signs in to the workspace and runs the indexed notebook with the approved package and target table. <a href="README.html#first-databricks-load">First Databricks load</a></p>
+<h3 id="check-the-local-rehearsal-setup">Check the local rehearsal setup<a class="hl" href="#check-the-local-rehearsal-setup" aria-label="Link to this section">#</a></h3>
+<p>From the clean checkout set <code>bundle</code> and <code>index</code> to the assembled preview and its index. Set <code>robot</code>, <code>fuseki_jar</code> and <code>plugins</code> to the pinned tools in the operator directory. Confirm that Java, Git and uv are on the command path. Run this command and save its JSON output with the rehearsal log.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_store_rehearsal_setup.py \
+    --release-tree "$bundle" --index "$index" --robot-jar "$robot" --fuseki-jar "$fuseki_jar" \
+    --plugins "$plugins" --preview</code></pre>
+<p>The result records the exact package index, runtime versions and tool hashes. It checks the staged tools before the rehearsal opens any store. The later rehearsal checks the server versions and database identities. The source and copy logins stay in their separate operator files.</p>
+<h2 id="rehearse-in-order">Rehearse in order<a class="hl" href="#rehearse-in-order" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Step</th><th>Procedure</th><th>Evidence to keep</th></tr></thead><tbody><tr><td>1. Build the projection</td><td>Run the file-only projection on the verified package. Keep the output in the directory where it ran. <a href="README.html#build-the-projection-from-the-verified-package-selection">Indexed build</a></td><td>A passing run and its indexed projection receipt. Keep the manifest and output files with the receipt.</td></tr><tr><td>2. Test the Neo4j load and copy</td><td>Start two distinct, empty disposable databases. Run the rehearsal with the pinned plugins and the saved walks. <a href="README.html#rehearse-the-projection-in-disposable-neo4j-databases">Neo4j rehearsal</a></td><td>The validated load report, source and copy check receipts, saved-walk reports, competency question results and empty post-reset database counts.</td></tr><tr><td>3. Test the Fuseki load and reset</td><td>Start a fresh in-memory dataset using the rehearsal command. <a href="README.html#rehearse-the-release-in-fuseki">Fuseki rehearsal</a></td><td>First-load and repeat-load results, the dataset check, the saved Core question result, reset to zero and server shutdown.</td></tr><tr><td>4. Test Databricks row encoding</td><td>Run the local rehearsal for the same package. <a href="README.html#rehearse-databricks-row-encoding-offline">Databricks offline rehearsal</a></td><td>Matching RDF hashes for the package and reconstructed Delta rows.</td></tr><tr><td>5. Compare available observations</td><td>Use the original index, offline projection and Neo4j load report. Pass the saved Neo4j source, Neo4j copy and Fuseki checks. These show the contents before reset. <a href="README.html#compare-the-store-check-reports">Content sync</a></td><td>The original observations and sync summary. Expect the three disposable stores to read <code>current</code> and Databricks to read <code>missing-observation</code>. The offline Databricks test supplies no live observation, so the summary exits 1.</td></tr></tbody></table></div>
+<p>After a failed step, keep its log and check the reported package, store and action. Use a new workspace for a restarted file-only run. Check each disposable Neo4j store's state after an interrupted write. The Fuseki rehearsal stops its own in-memory server. Start a new disposable Fuseki run after a failure.</p>
+<h2 id="copy-the-rehearsal-commands">Copy the rehearsal commands<a class="hl" href="#copy-the-rehearsal-commands" aria-label="Link to this section">#</a></h2>
+<p>Run from the source checkout. For the commands below set <code>bundle</code> to the assembled preview, <code>index</code> to its index, and <code>robot</code> and <code>fuseki_jar</code> to the pinned jars. Set <code>authority</code> to the HTTPS authority for generated identifiers. Use new operator directories for <code>output</code>, <code>neo4j_work</code> and <code>fuseki_work</code>. For the Neo4j step prepare two distinct disposable servers and their separate login files using the prerequisites above. Set <code>source_env</code> and <code>target_env</code> to those files, and <code>plugins</code> to the directory with the pinned APOC and n10s jars.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py \
+    --release-tree "$bundle" --index "$index" --profile ds_business_process/projection/reference-profile.json \
+    --skolem-authority "$authority" --robot-jar "$robot" --out "$output" --preview</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py \
+    --release-tree "$bundle" --index "$index" --run "$output" --plugins "$plugins" --work "$neo4j_work" \
+    --source-env "$source_env" --target-env "$target_env" --fuseki-jar "$fuseki_jar" --preview</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py \
+    --release-tree "$bundle" --index "$index" --jar "$fuseki_jar" --work "$fuseki_work" --preview</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/rehearse_databricks.py \
+    --release-tree "$bundle" --index "$index" --preview</code></pre>
+<p>After the disposable Neo4j run, set <code>load_report</code> to <code>$neo4j_work/projection/projection-report.json</code>. Compare the saved Neo4j and Fuseki checks with that selection. These checks show what the stores held before reset. The command exits 1 because the Databricks observation is omitted.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
+    ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --neo4j-source "$neo4j_work/neo4j-source-check.json" \
+    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" --preview</code></pre>
+<h2 id="after-approval">After approval<a class="hl" href="#after-approval" aria-label="Link to this section">#</a></h2>
+<p>Use the approved selection and the owner's recorded target identities. Run the read-only checks and resolve any discrepancy before an approved write. The owner runs the first Databricks load from the indexed notebook. <a href="README.html#check-the-neo4j-projection-without-writing">Neo4j content check</a> · <a href="README.html#check-a-dedicated-local-dataset">Fuseki content check</a> · <a href="README.html#check-replace-or-reset-the-databricks-table">Databricks content check</a> · <a href="README.html#first-databricks-load">First Databricks load</a></p>
+<p>Keep the new and previous verified selections with the load and check reports. After a load, replacement or reset, make fresh read-only observations before using the sync summary as evidence. The dedicated Fuseki replacement and reset commands compare the live dataset with the applicable verified selection before making changes. <a href="README.html#replace-a-release-in-the-dedicated-fuseki-dataset">Fuseki replacement</a> · <a href="README.html#inspect-and-clear-a-dedicated-neo4j-database-after-approval">Dedicated Neo4j inspection and reset</a> · <a href="README.html#replace-a-verified-neo4j-reference-copy-after-approval">Neo4j reference replacement</a></p>
+<p>The target runbook still needs verified Windows setup, sign-in and setup checks, the first approved Enterprise load, and recovery verification in the target configuration. The clean-environment replay and owner-environment evidence are release requirements. <a href="../KNOWN-OPEN-ITEMS.html#store-and-deployment-gaps">Open store procedures</a></p>
+      <p class="end">Generated from <code>ontology-stores-runbook.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

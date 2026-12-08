@@ -27,6 +27,36 @@ stores. [Release acceptance criteria](../GOAL.md)
    and exit status for each step. Keep login settings outside the checkout,
    bundle and evidence files.
 
+### Prepare a Windows workstation
+
+Run the commands in Git Bash. The commands use Bash variables and pass
+quoted paths to Python. Use an operator folder in your user profile that
+you can write to. Store the checkout, release bundle and operator files
+in separate directories.
+
+1. Install Git for Windows or extract its Portable Git archive for your
+   processor. Open Git Bash from that copy. [Git for Windows](https://gitforwindows.org/)
+2. Install uv for your user or extract the Windows release archive into
+   the operator folder. If you use the archive, add the directory containing
+   `uv.exe` to this shell's `PATH`. Run `uv python install 3.12` and set
+   `UV_PYTHON` to `3.12` in this shell to select that interpreter.
+   [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+   · [Select a Python version](https://docs.astral.sh/uv/reference/environment/#uv_python)
+3. Install Java 21 or extract the Temurin 21 JDK archive for Windows.
+   If you use the archive, set `JAVA_HOME` to the extracted JDK and add
+   its `bin` directory to this shell's `PATH`.
+   [Install Temurin from an archive](https://adoptium.net/installation/archives/)
+4. Run `git --version`, `uv --version` and `java -version` from that shell.
+   Verify that Java reports version 21 or later. From the source checkout,
+   run the setup check below against the selected package before opening
+   the disposable stores. Save its report with the rehearsal log.
+
+If you use portable tools, keep their folders outside the checkout and
+release bundle. The disposable rehearsal uses local files and local stores.
+For the approved target Databricks load, the owner signs in to the workspace
+and runs the indexed notebook with the approved package and target table.
+[First Databricks load](README.md#first-databricks-load)
+
 ### Check the local rehearsal setup
 
 From the clean checkout set `bundle` and `index` to the assembled preview and
