@@ -318,6 +318,39 @@ After approval on issued packages, replace `--plan` with `--target-login "$targe
 
 Keep the operation report and the fresh target check for the incoming release. A refusal returns 1, invalid inputs return 2, and an unconfirmed result returns 3. If a connection fails during the change, run the read-only target check for both releases. A confirmed incoming graph completes the change. A confirmed previous graph allows the same operation to be retried after checking the saved inspection. Use the deployment backup procedure if neither report matches.
 
+### Read module provenance and copy evidence
+
+The copy writes the reference graph to a dedicated Neo4j database. Use the
+verified package catalog for module version IRIs. Read each indexed package's
+manifest and `dcterms:requires` statements for its exact dependency pins.
+These files carry the metadata that the predecessor stored in module and
+dependency nodes.
+
+Keep the copy operation report and a fresh read-only target check beside
+the package index and load report. Together they carry the source and target
+database identities, source commit, load-report digest, observed graph hash
+and verified copy digest. Use these reports for the release and readiness
+checks that previously read an in-database release record and marker. Retain
+the evidence before directing readers to the new copy. Repeat the read-only
+check after any write. Use the exact-retry procedure if the copy outcome is
+uncertain. The target transaction commits the graph. The subsequent read-only
+check records the observed result.
+
+Before rollout, inventory any client queries and readiness checks that use
+the predecessor's administrative nodes. Move them to the verified package
+metadata and saved target observations, or retain their required interface
+in the deployment. Verify this with the deployment owner. Use the separate
+deployment procedures for Logical Model and Technical Graph overlays.
+
+Under DSBP-DEC-0104, the delegated evidence review approved this placement
+on December 7, 2026. It required a trace of the old records, verified package
+inputs, target-bound evidence, and a check of consumer readiness. DCAT 3
+section 1 leaves catalog deployment open. Section 6.5 describes a catalog
+record as a registration in a catalog. PROV-O section 1 supports exchange
+of provenance across systems. Neo4j documents the database transaction
+separately from its default read isolation.
+[DCAT 3](https://www.w3.org/TR/vocab-dcat-3/#class-catalog-record) · [PROV-O](https://www.w3.org/TR/prov-o/#description) · [Neo4j transactions](https://neo4j.com/docs/operations-manual/current/database-internals/transaction-management/) · [Neo4j concurrent access](https://neo4j.com/docs/operations-manual/current/database-internals/concurrent-data-access/)
+
 ## Rehearse the release in Fuseki
 
 Use the assembled package tree with its package index and matching staged skills receipt. Start with the Git checkout for the release, Python 3.11 or later, uv and Java 21 or later. Obtain the [Jena Fuseki 6.2.0 server jar](https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar) and keep it outside the checkout and package. The rehearsal verifies the jar's SHA-256 against the pinned value.
