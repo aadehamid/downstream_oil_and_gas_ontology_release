@@ -323,33 +323,42 @@ Keep the operation report and the fresh target check for the incoming release. A
 The copy writes the reference graph to a dedicated Neo4j database. Use the
 verified package catalog for module version IRIs. Read each indexed package's
 manifest and `dcterms:requires` statements for its exact dependency pins.
-These files carry the metadata that the predecessor stored in module and
-dependency nodes.
+This is the field mapping from the predecessor's administrative records.
+
+| Predecessor record | Current evidence |
+| --- | --- |
+| Module identity, version and dependency pin | Use the module RDF's ontology and version IRIs, the version in the index and the exact `dcterms:requires` targets. |
+| Per-module release record | Use the individual indexed catalog for the module, version and download URL. The index pins the shapes hash. The validated load report records the overall conformance, constraints, violations and projection method. Keep the UTC start and finish in the operator log. |
+| Readiness marker | Use the selected catalog and its index digest for the dataset list and file identity. The load report retains the input fingerprint and expected graph hash. The target check records the live graph hash and node and relationship counts. Use the index for the release name and source commit, and the saved check for the target database identity. Record the check time in the operator log. |
 
 Keep the copy operation report and a fresh read-only target check beside
 the package index and load report. Together they carry the source and target
 database identities, source commit, load-report digest, observed graph hash
 and verified copy digest. Use these reports for the release and readiness
-checks that previously read an in-database release record and marker. Retain
+checks that previously read an in-database release record and marker. For
+the predecessor sync check, use [the saved store comparison](#compare-the-store-check-reports).
+Retain
 the evidence before directing readers to the new copy. Repeat the read-only
 check after any write. Use the exact-retry procedure if the copy outcome is
 uncertain. The target transaction commits the graph. The subsequent read-only
 check records the observed result.
 
-Before rollout, inventory any client queries and readiness checks that use
-the predecessor's administrative nodes. Move them to the verified package
-metadata and saved target observations, or retain their required interface
-in the deployment. Verify this with the deployment owner. Use the separate
-deployment procedures for Logical Model and Technical Graph overlays.
+Deployment consumer compatibility remains open. Before rollout, inventory
+client queries and readiness checks that use the predecessor's administrative
+nodes. Move them to the verified package metadata and saved target
+observations, or retain their required interface in the deployment. Verify
+this with the deployment owner. Use the separate deployment procedures for
+Logical Model and Technical Graph overlays. The [overlay operation tests](../batches/B72-release-package-inputs/test_operate_neo4j_models.py)
+check their verified reference binding and database scope.
 
-DSBP-DEC-0285 records the delegated approval of this placement on
-December 7, 2026. It required a trace of the old records, verified package
+DSBP-DEC-0285 records the conditional delegated approval of this placement
+on December 7, 2026. It requires a trace of the old records, verified package
 inputs, target-bound evidence, and a check of consumer readiness. DCAT 3
 section 1 leaves catalog deployment open. Section 6.5 describes a catalog
 record as a registration in a catalog. PROV-O section 1 supports exchange
 of provenance across systems. Neo4j documents the database transaction
 separately from its default read isolation.
-[DCAT 3](https://www.w3.org/TR/vocab-dcat-3/#class-catalog-record) · [PROV-O](https://www.w3.org/TR/prov-o/#description) · [Neo4j transactions](https://neo4j.com/docs/operations-manual/current/database-internals/transaction-management/) · [Neo4j concurrent access](https://neo4j.com/docs/operations-manual/current/database-internals/concurrent-data-access/)
+[DCAT 3](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) · [PROV-O](https://www.w3.org/TR/prov-o/#introduction) · [Neo4j transactions](https://neo4j.com/docs/operations-manual/current/database-internals/transaction-management/) · [Neo4j concurrent access](https://neo4j.com/docs/operations-manual/current/database-internals/concurrent-data-access/)
 
 ## Rehearse the release in Fuseki
 
