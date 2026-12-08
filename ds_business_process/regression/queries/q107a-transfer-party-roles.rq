@@ -1,3 +1,4 @@
+# Q107a. Which parties are recorded as Transferor and Transferee for each documented transfer?
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX role: <https://w3id.org/ds-bp/ontology/party-role/>
 PREFIX kind: <https://w3id.org/ds-bp/ontology/transaction-kind/>

@@ -1,3 +1,4 @@
+# Q107b. Which recorded title, custody and facility facts support each document requirement in the biointermediate example?
 PREFIX ex: <https://example.org/rfs-transfer-fixture/>
 
 SELECT ?transfer ?transferor ?transferee ?fromRegistration ?toRegistration ?title ?custody ?trigger
