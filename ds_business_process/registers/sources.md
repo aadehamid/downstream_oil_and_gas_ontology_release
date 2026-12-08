@@ -4,7 +4,7 @@ The sources DS_Business_Process lists and cites, in one place. `build_source_reg
 
 Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a source. The relation column separates source statements from comparisons. A source statement carries the register's status and any flag. An APQC element comparison can lack a source key because the survey register inventories those elements.
 
-719 rows. The working release cites 644 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+720 rows. The working release cites 644 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -63,7 +63,7 @@ Use [Core source trace](core-source-trace.csv) to find the Core process IDs that
 | `batches/B94-supplier-performance/sources.csv` | 3 |
 | `batches/B97-service-development-pilots/sources.csv` | 3 |
 | `batches/B6-sources/register.csv` | 47 |
-| `foundations/survey-register.md` | 36 |
+| `foundations/survey-register.md` | 37 |
 
 ## Sources to confirm or replace
 
