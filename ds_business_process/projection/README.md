@@ -334,17 +334,21 @@ This is the field mapping from the predecessor's administrative records.
 Keep the package index, load report, copy operation report, fresh read-only
 target check and operator log together in the restricted deployment evidence
 directory outside the checkout and package. In the log, record the package
-index SHA-256 digest and the database ID from the target check. Record the
-copy's start and finish times and the time the read-only target check
-completed, all in UTC. Add the SHA-256 digests of the retained copy report
-and target check to identify the exact files for those times.
+index SHA-256 digest and the database ID from the target check. Make sure
+the target check and copy report identify the same database. Use the
+workstation's UTC clock to record when the copy command starts and exits.
+Run the read-only check after the copy exits. Record when the check command
+exits. Add the SHA-256 digests of the two reports to identify the exact files
+for those times.
 
 Use this evidence for the release and readiness checks that previously read
 an in-database release record and marker. For the predecessor sync check, use
 [the saved store comparison](#compare-the-store-check-reports) and its
 [readiness tests](../batches/B72-release-package-inputs/test_sync_store_reports.py).
-Retain the evidence before directing readers to the new copy. Repeat the read-only
-check after any write. Use the exact-retry procedure if the copy outcome is
+Retain the evidence before directing readers to the new copy. Repeat the
+read-only check after any write. Save each repeated check as a new file and
+append a log entry with its UTC completion time, digest, package index
+digest and verified target database ID. Keep the earlier check and entry. Use the exact-retry procedure if the copy outcome is
 uncertain. The target transaction commits the graph. The subsequent read-only
 check records the observed result.
 
