@@ -35,5 +35,10 @@ def test_supplier_payables_preserves_procurement_and_trading_boundaries():
         require_public_bibliography(graph, source)
 
 
-def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+def test_chain_reproduces_the_payables_core_and_migration_outputs(tmp_path):
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py",
+        RELEASE_FILES,
+        tmp_path,
+        expected_commit="dc00573c06b5fcef8aab40bd4bd7dac04d986bdb",
+    )
