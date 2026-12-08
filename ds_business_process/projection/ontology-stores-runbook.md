@@ -173,6 +173,13 @@ bundle. Verify permissions for the specific operation before running it.
 [Install the Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install)
 · [Databricks CLI authentication](https://docs.databricks.com/aws/en/dev-tools/cli/authentication)
 
+If the operator uses that CLI profile, run
+`databricks current-user me --profile "$profile" --output json`
+and confirm it identifies the intended workspace principal. A successful
+identity check gives no evidence of access to a specific catalog or table.
+Keep the identity response with private operator records. Record the
+workspace, approved target and result of the permissions check in the run evidence.
+
 Use the approved selection and the owner's recorded target identities.
 Run the read-only checks and resolve any discrepancy before an approved
 write. The owner runs the first Databricks load from the indexed notebook.
@@ -217,3 +224,22 @@ locations describe that deployment. Verify workstation setup and any
 pipeline account or in-workspace execution in the intended environment.
 The local rehearsal covers the listed disposable stores and files. Target
 sign-in, target recovery and the live loads require separate evidence.
+
+### Trace the 1.2 setup checker
+
+The [setup file ledger](../migration/kpi-store-setup-files.csv) traces the
+1.2 program and its tests at `ddf6b68`. The old command checked the
+workstation, both TOML files and named live connections in one run. The
+current commands check each part when its evidence is available.
+
+| 1.2 check | Current procedure and evidence |
+| --- | --- |
+| Check Python, libraries, Bash and uv | Follow [Windows workstation setup](#prepare-a-windows-workstation) or the local prerequisites for the operator's platform. Use the exact uv dependency pins specified for each step. Run the [local setup check](#check-the-local-rehearsal-setup) to verify the Python version, rehearsal packages and tool versions. Keep the Windows host rehearsal open until its own checks run. |
+| Validate the settings and bind them to the release archive | Verify the selected package index and skills receipt against the checkout. Keep runtime inputs outside the bundle and bind each operation to the verified package and its own target identity. [Setup verification tests](../batches/B72-release-package-inputs/test_check_store_rehearsal_setup.py) |
+| Check Java, ROBOT, Fuseki and the Neo4j plugin archives | The local setup check records Java and the pinned digest of each required archive. The setup tests exercise a changed tool archive and a mismatched checkout. |
+| Check the local and Enterprise Neo4j versions, logins and databases | At the rehearsal, check the two named disposable databases, their identity and relevant runtime versions before writing. Verify the approved Enterprise database in its own [read-only inspection](README.md#inspect-and-clear-a-dedicated-neo4j-database-after-approval) after approval. The first copy additionally requires an empty target. [Rehearsal tests](../batches/B72-release-package-inputs/test_rehearse_neo4j.py) · [First copy](README.md#copy-the-reference-to-an-empty-neo4j-database-after-approval) |
+| Check the Databricks CLI and profile | If the approved workflow uses the CLI, check the profile's identity as described in [After approval](#after-approval). The indexed notebook uses the workspace session. The offline encoding test and local setup report give no evidence of sign-in, workspace privileges or a live Databricks load. |
+
+Keep each failing check's name and diagnostic with its step. The earlier
+`--list` and `--only` options selected rows of one checker. Use each
+current command for its own prerequisites and retain its output separately.
