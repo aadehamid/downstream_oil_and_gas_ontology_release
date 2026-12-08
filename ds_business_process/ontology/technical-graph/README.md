@@ -124,6 +124,41 @@ for any separate evaluation. The command works on saved inputs. Live
 composite schema discovery, confirmation and runtime access verification
 remain part of the predecessor runner migration.
 
+## Check the schema visible through a live composite
+
+Use an operator login with read-only access to the approved Neo4j
+Enterprise composite and both named constituents. Keep that login and the
+schema reports outside the checkout and release. The login names the
+composite in `NEO4J_DATABASE`. Give each constituent by its unqualified
+alias.
+
+Read the visible labels, properties and relationship paths with
+`check_composite_schema.py capture`. Save the JSON, confirm the constituent
+database identities, and review the schema with the deployment owner.
+The approval should pin the exact file digest. Run `check` against that
+file before using the live mapping.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/check_composite_schema.py
+uv run --no-project --with neo4j==6.4.1 --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_composite_schema.py check \
+    --release-tree "$bundle" --login "$composite_login" \
+    --reference-alias "$reference_alias" --governance-alias "$governance_alias" \
+    --approved-schema "$approved_schema" --approved-sha256 "$approved_sha256"
+```
+
+For capture, replace `check` with `capture` and omit the approved schema
+and digest options. A matching check exits 0. A change in a recorded
+constituent or its visible schema exits 1. An invalid approval file,
+missing access or failed read exits 2. Each capture uses one read
+transaction and fixed, parameterized queries. The result records what
+this login can see. Check permissions with the operator and review the
+meaning of mapped roles separately. A capture reports observed patterns
+in the data. The two constituents may have independent update timing.
+Live query execution and Enterprise target verification remain open.
+[Neo4j composite USE](https://neo4j.com/docs/cypher-manual/current/clauses/use/)
+· [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
+· [Neo4j read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
+
 ## Rehearse the Technical Graph in RDF stores
 
 Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. A marked preview is for rehearsal.
