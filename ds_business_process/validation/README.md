@@ -43,7 +43,7 @@ For `kpionto_source`, use the local path to the original KPIOnto 2.0.0 Turtle. V
 
 For `fibo_caa_source`, use the local path to the original FIBO ClientsAndAccounts RDF/XML. V2 checks its SHA-256 and version IRI before verifying the Party class association. Keep the publisher file outside the package. [Pinned publisher file](https://raw.githubusercontent.com/edmcouncil/fibo/33a92cd34285d532c158da97bb42add089f135d3/FBC/ProductsAndServices/ClientsAndAccounts.rdf)
 
-For `qudt_source_dir`, supply the pinned `VOCAB_QUDT-UNITS-ALL.ttl` and `SCHEMA_QUDT.ttl` files. V2 checks both file hashes and the four exact unit links. Keep those publisher files outside the package. [Pinned inputs and observation check](../batches/B203-refinery-qudt-units/README.md)
+For `qudt_source_dir`, supply the pinned `VOCAB_QUDT-UNITS-ALL.ttl` and `SCHEMA_QUDT.ttl` files. V2 checks both file hashes and the seven approved unit links. Keep those publisher files outside the package. [Pinned inputs and observation check](../batches/B203-refinery-qudt-units/README.md) · [Distillation and ethanol reporting scopes](../batches/B205-ethanol-qudt-units/README.md)
 
 The package audit first verifies the files against the committed source
 and checks the Core staging transform. V3 then compares that exact

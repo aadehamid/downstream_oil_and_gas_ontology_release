@@ -51,7 +51,13 @@ def test_kpi_replay_preserves_the_existing_kpi_graph_except_for_approved_units()
     after = Graph().parse(data=current[path], format="turtle")
     _, removed, added = graph_diff(to_isomorphic(before), to_isomorphic(after))
     assert len(removed) == 0
-    assert set(added) == {(measure, check.QUDT.hasUnit, unit) for measure, (unit, _) in check.APPROVED.items()}
+    expected = {
+        check.MEASURE["DSBP-M-000002"]: check.UNIT["BBL_US-PER-DAY"],
+        check.MEASURE["DSBP-M-000003"]: check.UNIT.PERCENT,
+        check.MEASURE["DSBP-M-000005"]: check.UNIT["BBL_US-PER-DAY"],
+        check.MEASURE["DSBP-M-000006"]: check.UNIT.PERCENT,
+    }
+    assert set(added) == {(measure, check.QUDT.hasUnit, unit) for measure, unit in expected.items()}
     manifest = json.loads(current[Path("ontology/kpi/manifest.json")])
     assert manifest["triples"] == len(after)
     assert manifest["files"]["kpi.ttl"] == sha256(current[path]).hexdigest()

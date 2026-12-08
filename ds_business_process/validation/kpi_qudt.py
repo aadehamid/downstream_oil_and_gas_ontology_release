@@ -1,4 +1,4 @@
-"""Validate four approved refinery measure-definition unit links."""
+"""Validate the approved measure-definition unit links."""
 
 from hashlib import sha256
 
@@ -14,10 +14,13 @@ PUBLISHER_COMMIT = "91870e1e281e5ce048e019eb5871832f2ee69f1d"
 UNITS_SHA256 = "0fd10340a9ff300137f5619a99c648f84ac915a412243a5d40873999f3ddb7b4"
 SCHEMA_SHA256 = "cdea638573c5315ef80fa0eb5cd3d0a49b0bde19f5212db0e92acd9c2113adcb"
 APPROVED = {
+    MEASURE["DSBP-M-000001"]: (UNIT["BBL_US-PER-DAY"], "barrels per day"),
     MEASURE["DSBP-M-000002"]: (UNIT["BBL_US-PER-DAY"], "barrels per calendar day"),
     MEASURE["DSBP-M-000003"]: (UNIT.PERCENT, "percent"),
     MEASURE["DSBP-M-000005"]: (UNIT["BBL_US-PER-DAY"], "barrels per day"),
     MEASURE["DSBP-M-000006"]: (UNIT.PERCENT, "percent"),
+    MEASURE["DSBP-M-000173"]: (UNIT.GAL_US, "gallons"),
+    MEASURE["DSBP-M-000175"]: (UNIT.GAL_US, "gallons"),
 }
 
 

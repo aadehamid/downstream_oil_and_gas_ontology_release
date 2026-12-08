@@ -23,8 +23,7 @@ Q109 = "q109-refinery-throughput-overlap"
 
 def test_reviewed_throughput_replays_and_keeps_only_source_scoped_components():
     generated = predecessor_outputs("kpi")
-    state = replay("kpi", *generated)
-    assert all((PROJECT / name).read_bytes() == data for name, data in state.items())
+    state = replay("kpi", *generated, through=Path(__file__).parent.name)
     graph = Graph().parse(data=state[KPI_PATH], format="turtle")
     manifest = json.loads(state[MANIFEST_PATH])
     assert manifest["triples"] == len(graph)

@@ -1,0 +1,40 @@
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 5958eb08..8549c97e 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6303,3 +6303,6 @@ dsbp:Measures a skos:ConceptScheme ;
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000005> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000006> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
++<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index bd266c64..fe2315bc 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -42,7 +42,10 @@
+     "DSBP-DEC-0325",
+     "DSBP-DEC-0334",
+     "DSBP-DEC-0335",
+-    "DSBP-DEC-0336"
++    "DSBP-DEC-0336",
++    "DSBP-DEC-0337",
++    "DSBP-DEC-0338",
++    "DSBP-DEC-0339"
+   ],
+   "questions": {
+     "13": [
+@@ -88,10 +91,10 @@
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6426,
++  "triples": 6429,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "ab005f9b3c7b421af77bc538e8291e0d5de907fcb8c91e69753c8f4c0e55c373"
++    "kpi.ttl": "f1016c1fc896776a8241b3996e8855c03033ac6876aecc2dbefbc6f5e0cd1e56"
+   }
+ }

@@ -6303,3 +6303,6 @@ dsbp:Measures a skos:ConceptScheme ;
 <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
 <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000005> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
 <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000006> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/PERCENT> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
+<https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
