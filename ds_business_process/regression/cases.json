@@ -488,5 +488,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q93-strategic-opportunities"]
+  },
+  "finance-payables": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q94-finance-payables"]
   }
 }

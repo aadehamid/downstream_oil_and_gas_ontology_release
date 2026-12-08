@@ -296,8 +296,8 @@ calls for an authorized order update. A delivery discrepancy requires
 receipt evidence independently of the order confirmation. A fee for a
 completed maintenance milestone requires service evidence under the
 applicable terms. A Finance invoice check uses the applicable records and
-tolerances. The goods-receipt, completed-service and Finance processes still
-need more independent operator evidence or applicable standards.
+tolerances. B162 records the reviewed receipt and service confirmation scope. B165 records the
+[approved Finance handoff](../batches/B165-supplier-payables/README.md).
 
 #### Candidate receipt and service confirmation process
 

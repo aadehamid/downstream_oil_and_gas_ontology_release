@@ -11,7 +11,6 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
 
 
 def test_opportunity_evaluation_is_separate_from_the_plan_and_commitment_approval():
@@ -31,5 +30,8 @@ def test_opportunity_evaluation_is_separate_from_the_plan_and_commitment_approva
         require_public_bibliography(graph, source)
 
 
-def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
-    HISTORY["check_core_outputs"](HERE / "build_candidate.py", RELEASE_FILES, tmp_path)
+def test_chain_reproduces_reviewed_strategy_outputs(tmp_path):
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py", HISTORY["CORE_OUTPUTS"], tmp_path,
+        expected_commit="13cc7f1b8a35bca9fee7bcbeacc846d374d8f06e",
+    )

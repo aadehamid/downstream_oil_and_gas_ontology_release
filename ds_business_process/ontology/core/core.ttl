@@ -12001,12 +12001,14 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf>,
         <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
-    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en,
+        "B165 records the supplier payables scope under DSBP-DEC-0295."@en ;
     skos:definition "Issue orders for approved goods and services requirements. Record supplier confirmations and authorized changes to order scope, quantities, price or delivery terms. Resolve or refer order exceptions and communicate relevant order status and changes to goods receipt or service confirmation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000903" ;
     skos:prefLabel "Issue and Maintain Purchase Orders"@en ;
-    skos:scopeNote "Keep sourcing and supplier selection in Source and Contract Goods and Services. Where a requested order change requires a contract amendment, refer the amendment to its assigned authority and update the order after approval. Record physical receipt or completed service evidence with the receiving or service function. Invoice matching and payment are outside this scope."@en ;
+    skos:scopeNote "Keep sourcing and supplier selection in Source and Contract Goods and Services. Where a requested order change requires a contract amendment, refer the amendment to its assigned authority and update the order after approval. Record physical receipt or completed service evidence with the receiving or service function. Invoice matching and payment are outside this scope."@en,
+        "Order records can supply evidence to Process Supplier Invoices and Payments where the applicable procedure uses them."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000904> a skos:Concept ;
@@ -12015,12 +12017,14 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
         <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en>,
         <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> ;
-    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en,
+        "B165 records the supplier payables scope under DSBP-DEC-0295."@en ;
     skos:definition "Record delivered goods and the results of checks required by the order. Verify and record services performed for the applicable period, milestone or scope. Record discrepancies and make receipt or service confirmation records available for invoice validation where used."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000904" ;
     skos:prefLabel "Receive Goods and Confirm Services"@en ;
-    skos:scopeNote "Apply the delivery, inspection and acceptance rules of the relevant order or contract. Keep contract amendments with the assigned authority. Accounts payable applies its own rules for validating and paying invoices. An order can have several deliveries, service confirmations or discrepancies. Receipt, acceptance and invoice processing can occur at different times."@en ;
+    skos:scopeNote "Apply the delivery, inspection and acceptance rules of the relevant order or contract. Keep contract amendments with the assigned authority. Accounts payable applies its own rules for validating and paying invoices. An order can have several deliveries, service confirmations or discrepancies. Receipt, acceptance and invoice processing can occur at different times."@en,
+        "Receipt and service confirmation records can supply evidence to Process Supplier Invoices and Payments where the applicable procedure uses them."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000905> a skos:Concept ;
@@ -12034,6 +12038,20 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:notation "DSBP-P-000905" ;
     skos:prefLabel "Evaluate Strategic Business Opportunities"@en ;
     skos:scopeNote "Prepare the case for the assigned decision authority. Include relevant alternatives, such as redevelopment, idling or closure. Record the outcome of the decision and refer further diligence, commitment approval, transaction execution and delivery to the assigned processes. Feed findings back into the strategic business plan. Retail network design and Regional Optimization (DSBP-P-000010) retain their decisions."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000906> a skos:Concept ;
+    dcterms:source <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables>,
+        <https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf>,
+        <https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf>,
+        <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
+    skos:changeNote "B165 adds this process under DSBP-DEC-0295."@en ;
+    skos:definition "Validate and record supplier invoices and credits, including self-billed documents where used. Resolve or refer exceptions. Obtain required payment authorization and process amounts due under applicable terms and controls."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000906" ;
+    skos:prefLabel "Process Supplier Invoices and Payments"@en ;
+    skos:scopeNote "Match invoices to the order and receipt or service confirmation where the applicable procedure calls for those records. Apply the supported invoice route when a purchase reference is absent. Purchase order changes, physical receipt and service confirmation stay with the relevant procurement processes. Employee expense reimbursements remain outside this process. Trading payables remain within Manage AR/AP & Actuals (DSBP-P-000333) and the assigned trade settlement responsibilities. Treasury manages cash, liquidity and banking. Bank execution and payment approval follow assigned authorities."@en ;
     dsbp:taxonomyLevel 2 .
 
 dsbp:requires a owl:ObjectProperty ;
@@ -12187,12 +12205,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:rights "US sanctions-screening and compliance-program context, including SDN/consolidated-list screening and risk-based compliance expectations. Applicability, screening frequency, match handling, true/false-match adjudication, blocking/rejecting, reporting, and program design are determined by Compliance/Legal under applicable law and enterprise policy. The source does not determine commercial credit process ownership or legal conclusions."@en ;
     dcterms:title "Office of Foreign Assets Control"@en ;
     rdfs:comment "The agency's home page, which links its programs and lists. The page was read on 2026-11-28; the work itself was not."@en .
-
-<https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Publisher page on the access date"@en ;
-    dcterms:publisher "ExxonMobil"@en ;
-    dcterms:title "Invoice channels and requirements"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
@@ -13861,12 +13873,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Low Carbon Fuel Standard: Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
-<https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "DSC 100"@en ;
-    dcterms:publisher "Chevron Australia Downstream Fuels"@en ;
-    dcterms:title "DSC 100 Purchase/Service Order Terms and Conditions"@en ;
-    dsbp:accessDate "2026-12-07"^^xsd:date .
-
 <https://www.api.org/products-and-services/individual-certification-programs/certifications/api653> a dcterms:BibliographicResource ;
     dcterms:publisher "American Petroleum Institute"@en ;
     dcterms:rights "In-service aboveground storage tank inspection and integrity practice context. Applicability is tank-specific (API 650/12C-constructed tanks) and jurisdiction-dependent; the enterprise's engineering standards and governing regulations control; not for underground tanks, pipeline integrity, metering methodology, capital decision rights, or asset-management ownership; standard text is purchase access - claims based on public API materials. Evidence only, not text to copy."@en ;
@@ -14374,6 +14380,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "2025 Sustainability Report, Engage Stakeholders section"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
+<https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Form revised 18 March 2022"@en ;
+    dcterms:issued "2022-03-18"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum"@en ;
+    dcterms:title "Terms and Conditions for Goods and Services"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2023 supplier guide"@en ;
     dcterms:publisher "Marathon Petroleum"@en ;
@@ -14531,12 +14544,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Chevron Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
-<https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "January 2026"@en ;
-    dcterms:publisher "Shell"@en ;
-    dcterms:title "General terms & conditions for the purchase of goods and services – US version"@en ;
-    dsbp:accessDate "2026-12-07"^^xsd:date .
-
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "April 2025 edition"@en ;
     dcterms:issued "2025-04"^^xsd:gYearMonth ;
@@ -14665,6 +14672,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
     dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "ExxonMobil"@en ;
+    dcterms:title "Invoice channels and requirements"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2024 inventory sale"@en ;
@@ -15352,6 +15365,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Low Carbon Fuel Standard: About"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
 
+<https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "DSC 100"@en ;
+    dcterms:publisher "Chevron Australia Downstream Fuels"@en ;
+    dcterms:title "DSC 100 Purchase/Service Order Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
+
 <https://www.api.org/products-and-services/engine-oil> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "American Petroleum Institute"@en ;
@@ -15752,6 +15771,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Shell"@en ;
     dcterms:title "Manufacturing locations"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "January 2026"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "General terms & conditions for the purchase of goods and services – US version"@en ;
+    dsbp:accessDate "2026-12-07"^^xsd:date .
 
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5th edition"@en ;
@@ -18256,48 +18281,6 @@ Out of scope: The customer-request experience (DSBP-P-000625) | employment polic
     dsbp:priorPreferredLabel "EHS & Gov Reporting"@en ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
-        <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
-        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
-        <https://www.irs.gov/forms-pubs/about-form-1120>,
-        <https://www.irs.gov/forms-pubs/about-form-720>,
-        <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
-        <https://www.law.cornell.edu/cfr/text/17/229.303>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B40 under DSBP-DEC-0115."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain disclosure controls and procedures, and internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes; collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them; and file the statistical reports on its refinery operations that energy agencies require."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000679" ;
-    skos:prefLabel "Finance"@en ;
-    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en,
-        "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting and Inventory Management supply."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000688> a skos:Concept ;
     dcterms:provenance "R1 Refining reclassification (2026-09-22): new Candidate architecture node — structural placement approved; initially unpopulated; coordination-only. Review trigger: R2 evidence package / refinery maintenance and turnaround operating model."@en ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
@@ -18537,6 +18520,50 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:primaryPurpose "O2C's books close on time, reconciled, evidenced, and compliant — with every exception documented and owned."@en ;
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10922> ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
+        <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+        <https://www.irs.gov/forms-pubs/about-form-1120>,
+        <https://www.irs.gov/forms-pubs/about-form-720>,
+        <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
+        <https://www.law.cornell.edu/cfr/text/17/229.303>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000047/exhibit991-notespricingpre.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000069/mpcq32026earningsrelease.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000032/clmt-20260930xex991.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "B165 records the supplier payables scope under DSBP-DEC-0295."@en,
+        "Revised by batch B40 under DSBP-DEC-0115."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Plan and budget the company's financial results for each year, and compare its actual financial results with that plan or budget; maintain disclosure controls and procedures, and internal control over financial reporting that gives reasonable assurance that transactions are recorded as needed to prepare financial statements in accordance with generally accepted accounting principles, and file the annual and quarterly reports, as the SEC's rules require of the companies that report to it; invoice the customers of the company's marketing sales, and account for the revenue from its sales to them, for what they owe and pay, and for what it does not expect to collect, such as by reviewing past-due balances and pursuing defaulted receivables; manage the company's cash, liquidity and debt, such as by arranging credit facilities, issuing notes and refinancing debt, and borrow under its credit facilities and repay and redeem its debt; withhold employment taxes from employees' wages, and deposit and report them; report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes; collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them; and file the statistical reports on its refinery operations that energy agencies require. Validate and record supplier invoices and credits, resolve exceptions and process supplier payments under applicable terms and controls."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000679" ;
+    skos:prefLabel "Finance"@en ;
+    skos:scopeNote "Environmental, health and safety reports to regulators belong to Regulatory Reporting. Human Resources provides the employee, time, compensation and deduction inputs to payroll; Finance or a designated payroll service withholds, deposits and reports the employment taxes on the wages. Operational Accounting, part of this process, invoices the customers of the company's marketing sales and accounts for what they owe and pay. Billing the customers of the company's pipeline, terminal, storage and marine services belongs to those services' processes in Midstream & Logistics. Settling Supply & Trading's purchases, sales and trades, and accounting for that activity, belong to Settlements & Accounting, whose records the financial statements draw on. Applying the taxes on Supply & Trading's purchases, sales and trades, and recording them, belong to Manage Taxes, and settling the invoices that carry them to Settlements & Accounting. Where Operational Accounting's narrower processes name Finance as approving a policy, a method or a calendar, they mean the parts of Finance outside Operational Accounting."@en,
+        "Manage Enterprise Taxes, part of this process, files the company's own tax returns and pays its taxes; Manage Taxes and Manage Tax Compliance in Supply & Trading feed it. File Energy Statistics Reports, part of this process, files the statistical reports that energy agencies require, from the figures that Perform Production Accounting and Inventory Management supply."@en,
+        "Process Supplier Invoices and Payments validates and processes supplier payables. Order changes, receipt and service confirmation stay with Procurement & Supply Chain (Goods and Services). Trading payables stay with Manage AR/AP & Actuals and the assigned trade settlement processes. Treasury and the assigned authorities retain bank execution."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000682> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
