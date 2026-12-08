@@ -64,8 +64,10 @@ def verified_selection(bundle, index, run, report_path, *, preview, stage_tags=F
         yield scratch, manifest, report, commit, config["separator"], outputs
 
 
-def read_login(path, bundle, run):
-    protected = [bundle.resolve(), run.resolve(), Path(__file__).resolve().parents[3]]
+def read_login(path, bundle, run=None):
+    protected = [bundle.resolve(), Path(__file__).resolve().parents[3]]
+    if run is not None:
+        protected.append(run.resolve())
     if any(indexer.selector.path_uses_root(path, root) for root in protected):
         raise ValueError("Keep Neo4j login settings outside the release, projection and source checkout.")
     return login_values(indexer.read_operator_file(path))

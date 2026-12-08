@@ -1,5 +1,6 @@
 """Verify reviewed deployment assertions against the exact evidence selection."""
 
+from dataclasses import replace
 from hashlib import sha256
 import json
 
@@ -48,6 +49,34 @@ def approved():
         "replacements": [{"asset": TARGET_NAME, "previous": SOURCE_NAME}],
     }
     return raw, approved_data, selection
+
+
+def test_export_resolves_explicit_membership_in_reviewed_design(approved):
+    raw, reviewed, reference = approved
+    local_product = DEPLOY["design/local-product"]
+    design = Graph()
+    design.add((local_product, RDF.type, mapping.DPROD.DataProduct))
+    reference = replace(reference, design_graph=design)
+    reviewed["product_memberships"] = [{"asset": TARGET_NAME, "product": str(local_product)}]
+    graph = observation_graph(export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(),
+                                     reference=reference))
+    assert (TARGET, DCTERMS.isPartOf, local_product) in graph
+    assert (local_product, RDF.type, mapping.DPROD.DataProduct) not in graph
+
+
+@pytest.mark.parametrize(("asset", "product", "deprecated", "message"), [
+    (TARGET_NAME, DESIGN, False, "requires an active Data Product"),
+    ("other.restricted.table", PRODUCT, False, "outside the inventory"),
+    (TARGET_NAME, PRODUCT, True, "deprecated"),
+])
+def test_product_membership_refuses_unverified_scope(approved, asset, product, deprecated, message):
+    raw, reviewed, reference = approved
+    reviewed["product_memberships"] = [{"asset": asset, "product": str(product)}]
+    reviewed.pop("designs")
+    if deprecated:
+        reference.graph.add((product, OWL.deprecated, Literal(True)))
+    with pytest.raises(ValueError, match=message):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
 
 
 def test_export_adds_only_the_reviewed_bindings(approved):

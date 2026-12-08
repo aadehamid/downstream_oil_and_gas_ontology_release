@@ -51,6 +51,7 @@ Keep approved bindings in a JSON file with the deployment. Record the discovery 
 | Optional list | Fields and required evidence |
 | --- | --- |
 | `designs` | `asset` and `design`. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port. |
+| `product_memberships` | `asset` and `product`. Use an active Data Product IRI in the reference or reviewed design. Record membership only when the evidence identifies the deployed asset as part of the product. |
 | `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric. The selected KPI package's version graph must contain the active measure definition. |
 | `builders` | `asset`, `workspace`, `kind` and `id`. The discovery report must include the active Job or Pipeline definition under that identity. |
 | `replacements` | `asset` and `previous`. Both assets must appear in the inventory and the replacement links must be acyclic. |
@@ -59,7 +60,7 @@ Use the full `catalog.schema.table` name for each asset. Append `--mapping "$map
 
 When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
 
-The export uses the binding file for design, measure, builder and replacement assertions. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
+The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Include the verified design Turtle when the product is defined there. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
 
 ### Record layers, versions and runs with their evidence
 
@@ -69,15 +70,97 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 
 | Optional list | Fields |
 | --- | --- |
-| `versions` | `id` and discovered `asset`. |
+| `source_databases` | `id` and the active `system` IRI from the reviewed deployment design or the selected reference. The optional `assets` list identifies discovered members of this database inventory. |
+| `versions` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `runs` | `id`, `builder` with `workspace`, `kind` and `id`, and a `status` IRI from the reference run-status scheme. Use `ended_at` for the recorded end time with its UTC offset. Completed runs require that time. Add `outputs` with the exact version IDs the run generated. |
 | `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
-| `checks` | `id` and checked `asset`. |
+| `checks` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `observations` | `id`, `check`, `version` of that asset, evaluating `run`, and reference `result` IRI. Optional `severity` uses the reference severity scheme and `observed_at` uses a timestamp with an explicit UTC offset. |
 | `reports` | `id`, reported `version`, and the exact `measure` IRI of an active definition in the selected KPI version graph. |
 
+Record a source database only when the reviewed evidence identifies the
+system whose records it holds. Name a deployment system under the
+deployment namespace followed by `systems/`. Give it type `dsbp:System`,
+one English preferred label and one reference system kind. The export
+keeps these identifying facts. Inventory membership identifies which
+assets the database contains. The same reviewed asset may appear in
+more than one inventory. A source snapshot gets its own runtime
+version ID. The deployment records any derivation from that snapshot
+separately. Q47c and Q46c use these system and version links to report
+recorded impact and quality. [Source-system replay](../../batches/B62-technical-graph/README.md#trace-deployment-impact-from-a-source-system)
+
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
 
+
+## Ask questions of reviewed deployment evidence
+
+Use the verified package index and the reviewed Technical Graph export.
+Set `technical_sha256` to the digest approved for that export. Include the
+same design file when the export recorded one. The query checks its hash
+and reads the type of products named by reviewed membership links.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py \
+    q47c-source-system-deployment-impact --release-tree "$bundle" --index "$index" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256" \
+    --design "$design_turtle" --preview
+```
+
+Use `--preview` for a marked preview. Use `--system` or `--measure` with an
+exact IRI to restrict the answer. Replacement coverage accepts the system
+filter. Choose Q46c for source-chain quality or Q48c for recorded
+replacement coverage. JSON records the selected commit, input digests,
+filters, time, columns and rows. Use `--format csv` to print the rows for a
+spreadsheet.
+
+For Q46d, also supply `--governance` and `--governance-sha256` with the
+reviewed N-Quads and its expected digest. Use one named graph under the
+deployment namespace followed by `governance/`. Use the deployment's
+`profile/governanceReasons` scheme. The query reads rights statements and
+linked policy topics for systems, assets and versions in the Technical
+Graph. The original governance graph supplies the policy rules and context
+for any separate evaluation. The command works on saved inputs. Live
+composite schema discovery, confirmation and runtime access verification
+remain part of the predecessor runner migration.
+
+## Check the schema visible through a live composite
+
+Use an operator login with read-only access to the approved Neo4j
+Enterprise composite and both named constituents. Keep that login and the
+schema reports outside the checkout and release. The login names the
+composite in `NEO4J_DATABASE`. Give each constituent by its unqualified
+alias.
+
+Read the visible labels, properties and relationship paths with
+`check_composite_schema.py capture`. Save the JSON, confirm the constituent
+database identities, and review the schema with the deployment owner.
+The approval should pin the exact file digest. Run `check` against that
+file before using the live mapping.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/check_composite_schema.py
+uv run --no-project --with neo4j==6.4.1 --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_composite_schema.py check \
+    --release-tree "$bundle" --login "$composite_login" \
+    --reference-alias "$reference_alias" --governance-alias "$governance_alias" \
+    --approved-schema "$approved_schema" --approved-sha256 "$approved_sha256"
+```
+
+For capture, replace `check` with `capture` and omit the approved schema
+and digest options. A matching check exits 0. A change in a recorded
+constituent or its visible schema exits 1. An invalid approval file,
+missing access or failed read exits 2. Each capture uses one read
+transaction with a 120-second timeout and fixed, parameterized queries.
+The capture records visible node labels, property keys by node label and
+directed relationship types between labeled nodes. Review relationship
+properties, property types, unlabeled nodes, indexes and constraints
+separately if the deployment relies on them. Check permissions with the
+operator and review the meaning of mapped roles. The two constituents
+may have independent update timing.
+Live query execution and Enterprise target verification remain open.
+[Neo4j composite USE](https://neo4j.com/docs/cypher-manual/current/clauses/use/)
+· [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
+· [Neo4j read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
 
 ## Rehearse the Technical Graph in RDF stores
 

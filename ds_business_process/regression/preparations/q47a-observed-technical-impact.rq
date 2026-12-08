@@ -2,6 +2,9 @@
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dprod: <https://www.omg.org/spec/DPROD/>
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX profile: <https://example.org/deployment-profile/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 CONSTRUCT {
@@ -9,6 +12,8 @@ CONSTRUCT {
   ?version dsbp:versionOf ?asset .
   ?database dsbp:standsFor ?system .
   ?member dcterms:isPartOf ?product .
+  ?governed dcterms:accessRights ?accessClass ; odrl:hasPolicy ?policy .
+  ?policy dcterms:subject ?policyClass .
   ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
   ?observation a dsbp:CheckObservation ;
       dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun ;
@@ -69,6 +74,19 @@ WHERE {
     ?member a/rdfs:subClassOf* dsbp:DataObject ; dcterms:isPartOf ?product .
     ?product a/rdfs:subClassOf* dprod:DataProduct .
     FILTER(isIRI(?member) && isIRI(?product))
+  }
+  UNION {
+    ?governed dcterms:accessRights ?accessClass .
+    ?accessClass a skos:Concept ; a/rdfs:subClassOf* dcterms:RightsStatement ;
+                 skos:inScheme profile:governanceReasons .
+    FILTER(isIRI(?governed) && isIRI(?accessClass))
+  }
+  UNION {
+    ?governed odrl:hasPolicy ?policy .
+    VALUES ?policyType { odrl:Policy odrl:Set odrl:Offer odrl:Agreement }
+    ?policy a/rdfs:subClassOf* ?policyType ; dcterms:subject ?policyClass .
+    ?policyClass a skos:Concept ; skos:inScheme profile:governanceReasons .
+    FILTER(isIRI(?governed) && isIRI(?policy) && isIRI(?policyClass))
   }
   UNION {
     ?observation a/rdfs:subClassOf* dsbp:CheckObservation ;
