@@ -222,6 +222,10 @@ def test_approval_record_refuses_changed_identity(field, value, message):
     ("date", "2026-02-30", "date in YYYY-MM-DD"),
     ("date", "20261207", "date in YYYY-MM-DD"),
     ("words", " ", "exact approval words"),
+    ("name", "Fictional\nreviewer", "signer name contains a line break"),
+    ("name", "Fictional\u2028reviewer", "signer name contains a line break"),
+    ("name", "Fictional\u2029reviewer", "signer name contains a line break"),
+    ("name", "Fictional\x00reviewer", "signer name contains a line break"),
 ])
 def test_approval_rejects_invalid_signer_detail(key, value, message):
     plan = b'{"proposal":"example"}'
@@ -229,6 +233,15 @@ def test_approval_rejects_invalid_signer_detail(key, value, message):
     record["signatures"]["architect"][key] = value
     with pytest.raises(ValueError, match=message):
         approval.verify(json.dumps(record), plan, preview=False, route="patch", signoff_roles={"data-owner", "architect"})
+
+
+def test_form_signoff_rejects_a_line_break_and_preserves_a_valid_unicode_name():
+    names = {"sign_offs": {"architect": {"name": "Éloïse O’Connor", "date": "2026-12-07"}}}
+    approval.require_signed_form(names, ("architect",))
+    assert names["sign_offs"]["architect"]["name"] == "Éloïse O’Connor"
+    names["sign_offs"]["architect"]["name"] = "Éloïse\u2028O’Connor"
+    with pytest.raises(ValueError, match="sign-off signer name contains a line break"):
+        approval.require_signed_form(names, ("architect",))
 
 
 def test_approval_rejects_duplicate_fields():

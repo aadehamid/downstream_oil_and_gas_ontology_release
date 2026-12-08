@@ -4,6 +4,7 @@ from datetime import date
 from hashlib import sha256
 import json
 import re
+import unicodedata
 
 NEW_MODULE_ROLES = frozenset({"data-owner", "ontology-owner", "architect"})
 
@@ -13,6 +14,11 @@ def unique_fields(pairs):
     if len(values) != len(pairs):
         raise ValueError("The approval record repeats a JSON field.")
     return values
+
+
+def check_signer_name(name, label):
+    if any(unicodedata.category(character) in {"Cc", "Zl", "Zp"} for character in name):
+        raise ValueError(f"The {label} signer name contains a line break or control character.")
 
 
 def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term-change"):
@@ -68,6 +74,7 @@ def verify(raw, plan_bytes, *, preview, route, signoff_roles, kind="measure-term
         if (not isinstance(entry, dict) or set(entry) != {"name", "date", "words"}
                 or any(not isinstance(value, str) or not value.strip() for value in entry.values())):
             raise ValueError(f"The {role} approval needs a signer name, date and exact approval words.")
+        check_signer_name(entry["name"], role + " approval")
         try:
             signed = date.fromisoformat(entry["date"])
         except ValueError:
@@ -86,5 +93,7 @@ def require_signed_form(request, roles):
             valid = date.fromisoformat(signed_on).isoformat() == signed_on
         except ValueError:
             valid = False
-        if not signature.get("name", "").strip() or not valid:
+        name = signature.get("name", "")
+        if not name.strip() or not valid:
             raise ValueError(f"The {role} sign-off requires a name and a date in YYYY-MM-DD form.")
+        check_signer_name(name, role + " sign-off")
