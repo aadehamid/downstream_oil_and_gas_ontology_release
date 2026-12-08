@@ -383,6 +383,60 @@ def test_each_approval_plan_route_reaches_the_retention_write(
     assert retained.read_bytes() == signed.read_bytes()
 
 
+def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, package):
+    cat, _, source, options = package
+    form = tmp_path / "form.json"
+    request = filled(T2="Reviewed label")
+    request.catalogue_version = cat.version
+    form.write_text(answers.dumps(request), encoding="utf-8")
+    evidence = tmp_path / "operator-evidence.json"
+    data = {
+        "format": 1, "form": request.form, "provider": "by-hand", "assistant": "Private assistant",
+        "model": "", "model_version": "", "endpoint": "", "approved_by": "Private provider approver",
+        "approved_on": "2026-12-01", "asked_on": "2026-12-07", "prompt_sha256": "a" * 64,
+        "output_sha256": "b" * 64, "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "suggestions": [{"question": "T2", "current": "Earlier label", "suggested": "Reviewed label",
+                         "answer": "Reviewed label", "reason": "Private explanation", "accepted": True}],
+    }
+    evidence.write_text(json.dumps(data), encoding="utf-8")
+    original = evidence.read_bytes()
+
+    args = ["check", str(form), *options]
+    bind = ["--suggestion-evidence", str(evidence)]
+    plan = tmp_path / "plan.json"
+    assert intake_main([*args, *bind, "--propose-term-change", str(plan)]) == 0
+    plan_bytes = plan.read_bytes()
+    summary = json.loads(plan_bytes)["suggestionEvidence"]
+    assert summary["evidenceSha256"] == sha256(original).hexdigest()
+    assert summary["formSha256"] == sha256(form.read_bytes()).hexdigest()
+    assert summary["suggestions"] == [{"question": "T2", "accepted": True, "kept": True}]
+    assert b"Private" not in plan_bytes
+
+    signed = tmp_path / "approval.json"
+    signed.write_text(json.dumps(approvals(plan_bytes)), encoding="utf-8")
+    verify = [*args, "--verify-term-change", str(plan), "--approval", str(signed)]
+    assert intake_main([*verify, *bind]) == 0
+    assert "Approval record DSBP-DEC-9999 matches" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit) as absent:
+        intake_main(verify)
+    assert absent.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+
+    with pytest.raises(SystemExit) as protected:
+        intake_main([*verify, *bind, "--retain-approval", str(evidence)])
+    assert protected.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert evidence.read_bytes() == original
+
+    evidence.write_bytes(original + b"\n")
+    with pytest.raises(SystemExit) as edited:
+        intake_main([*verify, *bind])
+    assert edited.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+    assert not list(source.glob("approval*"))
+
+
 @pytest.mark.parametrize(("source", "locator", "message"), [
     ("", "", "public source IRI"),
     (str(PUBLIC), "", "supporting locator"),

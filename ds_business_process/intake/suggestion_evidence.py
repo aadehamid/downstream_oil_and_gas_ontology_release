@@ -34,7 +34,7 @@ def read_json(raw, label):
         raise ValueError(f"{label} needs valid JSON with unique fields.") from None
 
 
-def audit(form_bytes, evidence_bytes, cat):
+def audit(form_bytes, evidence_bytes, cat, *, expected_intake=None):
     """Validate format 1 evidence and return a summary without answer text."""
     try:
         intake = answers.from_dict(read_json(form_bytes, "The intake form"))
@@ -42,6 +42,8 @@ def audit(form_bytes, evidence_bytes, cat):
         raise ValueError("The input does not match the intake form format.") from None
     if intake.catalogue_version != cat.version:
         raise ValueError("The intake form uses a different catalogue version.")
+    if expected_intake is not None and intake != expected_intake:
+        raise ValueError("The intake form changed during suggestion evidence review.")
     record = read_json(evidence_bytes, "The suggestion evidence")
     if not isinstance(record, dict) or set(record) != FIELDS or type(record["format"]) is not int or record["format"] != 1:
         raise ValueError("The suggestion evidence needs exactly the format 1 fields.")
@@ -103,6 +105,24 @@ def audit(form_bytes, evidence_bytes, cat):
         "format": 1, "form": intake.form, "formSha256": sha256(form_bytes).hexdigest(),
         "evidenceSha256": sha256(evidence_bytes).hexdigest(), "suggestions": results,
     }
+
+
+def require_summary(summary, intake, cat):
+    """Check the summary carried by an already signed prerequisite plan."""
+    fields = {"format", "form", "formSha256", "evidenceSha256", "suggestions"}
+    if (not isinstance(summary, dict) or set(summary) != fields or type(summary["format"]) is not int
+            or summary["format"] != 1 or summary["form"] != intake.form
+            or not all(isinstance(summary[key], str) and DIGEST.fullmatch(summary[key])
+                       for key in ("formSha256", "evidenceSha256"))
+            or not isinstance(summary["suggestions"], list)):
+        raise ValueError("The signed plan has an invalid suggestion evidence summary.")
+    remaining = {question["id"] for question in cat.questions_of(intake.form)}
+    for item in summary["suggestions"]:
+        if (not isinstance(item, dict) or set(item) != {"question", "accepted", "kept"}
+                or not isinstance(item["question"], str) or item["question"] not in remaining
+                or type(item["accepted"]) is not bool or type(item["kept"]) is not bool):
+            raise ValueError("The signed plan has an invalid suggestion evidence summary.")
+        remaining.remove(item["question"])
 
 
 def main(argv=None, *, prog=None):

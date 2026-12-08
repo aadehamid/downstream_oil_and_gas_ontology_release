@@ -264,6 +264,13 @@ contains the proposed answer. The command checks the format of the digests
 stored in the evidence. Retain the input files for the answer values and
 reasons. Use the project's signed-plan approval procedure for any source change.
 
+To include this evidence in a proposal, add `--suggestion-evidence "$evidence"`
+when creating the plan from the JSON form. The plan carries the audit summary,
+including both digests and the choices. Pass the same evidence file during
+plan verification, approval retention and source staging. A change to either
+input changes the summary and requires a new plan review. An approved Core
+plan can still serve as a prerequisite for a linked KPI request.
+
 ## Stage a source patch for a measure term change
 
 For a plan that changes a measure label, definition, aliases or informed-process

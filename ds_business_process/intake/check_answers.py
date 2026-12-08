@@ -63,7 +63,8 @@ def selected_inputs(data, digests):
 
 def check_request(file, source, index, pack, *, form=None, preview=False, deployment=None, settings=None,
                   capture=False, plan=False, bind_deployment=False, authoring=None, core_plan=False, vocabulary_plan=False, vocabulary_evidence=None,
-                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None, linked_options=None):
+                  reference_table_plan=False, reference_table_evidence=None, draft_inputs=None, linked_options=None,
+                  suggestion_evidence=None):
     """Check the answers and retain the exact inputs used for a proposal review."""
     cat, data, digests = verified_pack(source, index, pack, preview=preview, deployment=deployment, settings=settings)
     verifier = build_picklists.package_index()
@@ -103,6 +104,13 @@ def check_request(file, source, index, pack, *, form=None, preview=False, deploy
     document = {"format": 1, "selection": selection, "request": original.as_dict()}
     if prerequisite_proof is not None:
         document["prerequisites"] = prerequisite_proof
+    if suggestion_evidence is not None:
+        from ds_business_process.intake import suggestion_evidence as evidence_audit
+
+        document["suggestionEvidence"] = evidence_audit.audit(
+            verifier.read_operator_file(file), verifier.read_operator_file(suggestion_evidence), cat,
+            expected_intake=original,
+        )
     if plan:
         from ds_business_process.intake import term_change
 
@@ -152,7 +160,7 @@ def record_file(args, destination, document, *, verify, description):
     verifier = build_picklists.package_index()
     operator_inputs = (args.settings, args.deployment, args.authoring, args.vocabulary_evidence,
                        args.reference_table_evidence, args.draft_check, args.draft_review, args.prior_index,
-                       args.prior_settings, args.domain_activation_form,
+                       args.prior_settings, args.domain_activation_form, args.suggestion_evidence,
                        *(path for pair in args.core_prerequisite for path in pair),
                        *(index for _, index, _ in args.core_intermediate))
     protected = [args.file, args.index, *(path for path in operator_inputs if path is not None)]
@@ -374,6 +382,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument("--authoring", type=Path, help="Author evidence for a new measure plan.")
     parser.add_argument("--vocabulary-evidence", type=Path, help="Public sources and locators for vocabulary definitions.")
     parser.add_argument("--reference-table-evidence", type=Path, help="Public sources and locators for table items.")
+    parser.add_argument("--suggestion-evidence", type=Path, help="Bind private suggestion evidence to the saved plan.")
     approval_output = parser.add_mutually_exclusive_group()
     approval_output.add_argument("--stage-reference-table-source", type=Path,
                                    help="Build a source archive from a verified reference-table proposal.")
@@ -476,7 +485,10 @@ def main(argv=None, *, prog=None):
         parser.error("--stage-source-patch requires --approval and a saved plan")
     try:
         plan = args.propose_term_change or args.verify_term_change
-        receipt = args.checked_request or args.verify_request or plan or new_plan or core_plan or vocabulary_plan or table_plan or draft_plan
+        proposal_path = plan or new_plan or core_plan or vocabulary_plan or table_plan or draft_plan
+        if args.suggestion_evidence is not None and (proposal_path is None or args.file.suffix.lower() != ".json"):
+            parser.error("--suggestion-evidence requires a JSON form and a proposal or plan verification option")
+        receipt = args.checked_request or args.verify_request or proposal_path
         report, request = check_request(args.file, args.source, args.index, args.pack, form=args.form,
                                         preview=args.preview, deployment=args.deployment, settings=args.settings,
                                         capture=any(value is not None for value in (receipt, args.stage_domain_settings,
@@ -489,7 +501,8 @@ def main(argv=None, *, prog=None):
                                         reference_table_plan=table_plan is not None,
                                         reference_table_evidence=args.reference_table_evidence,
                                         draft_inputs=draft_inputs if draft_plan is not None else None,
-                                        linked_options=args if linked else None)
+                                        linked_options=args if linked else None,
+                                        suggestion_evidence=args.suggestion_evidence)
         if vocabulary_plan is not None:
             description = "vocabulary proposal"
         elif table_plan is not None:
