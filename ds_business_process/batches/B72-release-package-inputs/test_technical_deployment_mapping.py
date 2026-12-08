@@ -15,6 +15,9 @@ from test_export_technical_discovery import DEPLOY, SOURCE, TARGET, discovery, o
 PRODUCT = URIRef("https://example.org/design/product")
 DESIGN = URIRef("https://example.org/design/dataset")
 MEASURE = URIRef("https://w3id.org/ds-bp/ontology/measure/test")
+KPI = URIRef("https://w3id.org/ds-bp/ontology/modules/kpi")
+KPI_GRAPH = URIRef(f"{KPI}/1.0.0-rc.2")
+OTHER_GRAPH = URIRef("https://w3id.org/ds-bp/ontology/modules/data-product/1.0.0-rc.2")
 SOURCE_NAME = "example.sales.orders"
 TARGET_NAME = "example.sales.sales_view"
 
@@ -25,11 +28,14 @@ def approved():
     inventory["builders"] = [{"workspace": "fixture", "id": "observed-id", "kind": "JOB",
                               "status": "observed", "name": "Example job", "deleted_us": None}]
     raw = json.dumps(inventory).encode()
-    reference = Graph()
+    reference = Dataset(default_union=True)
     reference.add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
     reference.add((PRODUCT, mapping.DPROD.outputDataset, DESIGN))
     reference.add((DESIGN, RDF.type, DCAT.Dataset))
-    reference.add((MEASURE, RDF.type, DS.MeasureDefinition))
+    kpi = reference.graph(KPI_GRAPH)
+    kpi.add((KPI, RDF.type, OWL.Ontology))
+    kpi.add((KPI, OWL.versionIRI, KPI_GRAPH))
+    kpi.add((MEASURE, RDF.type, DS.MeasureDefinition))
     selection = mapping.Reference("verified-commit", "reference-digest", reference, "design-digest")
     approved_data = {
         "discovery_sha256": sha256(raw).hexdigest(),
@@ -110,6 +116,18 @@ def test_design_graph_cannot_override_a_nonlocal_reference_subject(monkeypatch):
         mapping.verified_reference(None, None, preview=True, design=overlay)
 
 
+
+def test_another_reference_graph_cannot_supply_the_typed_measure(approved):
+    raw, reviewed, reference = approved
+    asserted_type = (MEASURE, RDF.type, DS.MeasureDefinition)
+    reference.graph.graph(KPI_GRAPH).remove(asserted_type)
+    reference.graph.graph(OTHER_GRAPH).add(asserted_type)
+    assert asserted_type in reference.graph
+
+    with pytest.raises(ValueError, match="selected KPI package has no measure definition"):
+        export(raw, str(DEPLOY), mapping_raw=json.dumps(reviewed).encode(), reference=reference)
+
+
 def test_deployment_design_cannot_supply_a_measure_definition(approved):
     raw, reviewed, selection = approved
     external = URIRef("https://example.org/design/external-measure")
@@ -153,7 +171,8 @@ def test_deployment_member_can_resolve_to_a_reference_product(approved):
     raw, reviewed, selection = approved
     reference_graph = Dataset(default_union=True)
     reference_graph.graph(URIRef("https://example.org/reference/graph")).add((PRODUCT, RDF.type, mapping.DPROD.DataProduct))
-    reference_graph.graph(URIRef("https://example.org/reference/measures")).add((MEASURE, RDF.type, DS.MeasureDefinition))
+    kpi = reference_graph.graph(KPI_GRAPH)
+    kpi += selection.graph.graph(KPI_GRAPH)
     local_graph = Graph()
     local_graph.add((DESIGN, DCTERMS.isPartOf, PRODUCT))
     reference = mapping.Reference(selection.commit, selection.digest, reference_graph, "design-digest", local_graph)

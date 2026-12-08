@@ -9,11 +9,13 @@ import pyoxigraph as ox
 from rdflib import Dataset, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS
 
+from build_index import MODULE_NAMESPACE
 from compare_deployment import qualified
 from load_fuseki import release_dataset
 
 
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+KPI = URIRef(f"{MODULE_NAMESPACE}kpi")
 DPROD = Namespace("https://www.omg.org/spec/DPROD/")
 FIELDS = {
     "designs": {"asset", "design"},
@@ -128,7 +130,23 @@ def add_designs(rows, assets, reference, deployment, graph, capture):
         relate(graph, deployment, design, asset, "implements-design", capture, None)
 
 
+
+def selected_kpi_graph(reference):
+    """Resolve the package header inside its own version graph."""
+    matches = [version
+               for _, _, version, context in reference.quads((KPI, OWL.versionIRI, None, None))
+               if version == context and isinstance(version, URIRef)
+               and str(version).startswith(f"{KPI}/")
+               and (KPI, RDF.type, OWL.Ontology) in reference.graph(version)]
+    if len(matches) != 1:
+        raise ValueError("Select exactly one versioned KPI graph for reviewed measure bindings.")
+    return reference.graph(matches[0])
+
+
 def add_measures(rows, assets, readings, reference, deployment, graph, capture):
+    if not rows:
+        return
+    kpi = selected_kpi_graph(reference)
     aliases = set()
     for row in rows:
         asset = observed_asset(assets, row["asset"])
@@ -144,8 +162,8 @@ def add_measures(rows, assets, readings, reference, deployment, graph, capture):
             raise ValueError(f"Expected one reviewed definition for metric {metric} in {name}.")
         aliases.add(identity)
         measure = reference_iri(row["measure"], reference)
-        if (measure, RDF.type, DS.MeasureDefinition) not in reference:
-            raise ValueError(f"The selected reference has no measure definition {measure}.")
+        if (measure, RDF.type, DS.MeasureDefinition) not in kpi:
+            raise ValueError(f"The selected KPI package has no measure definition {measure}.")
         graph.add((asset, RDF.type, DS.MetricView))
         graph.add((asset, DS.implements, measure))
         relation = relate(graph, deployment, measure, asset, "implements-measure", capture, None,

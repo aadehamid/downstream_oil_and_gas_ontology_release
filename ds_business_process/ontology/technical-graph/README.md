@@ -51,7 +51,7 @@ Keep approved bindings in a JSON file with the deployment. Record the discovery 
 | Optional list | Fields and required evidence |
 | --- | --- |
 | `designs` | `asset` and `design`. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port. |
-| `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric and the selected reference must contain the active measure definition. |
+| `measures` | `asset`, `metric` and `measure`. The saved metric-view definition must contain the named metric. The selected KPI package's version graph must contain the active measure definition. |
 | `builders` | `asset`, `workspace`, `kind` and `id`. The discovery report must include the active Job or Pipeline definition under that identity. |
 | `replacements` | `asset` and `previous`. Both assets must appear in the inventory and the replacement links must be acyclic. |
 
