@@ -18,10 +18,20 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 BUILDS_ON = ("B189-core-definition-evidence", "B190-party-classification-evidence")
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = runpy.run_path(
+CORE_OUTPUTS = runpy.run_path(
     str(HERE.parent / "B161-external-affairs/test_external_affairs.py")
 )["CORE_OUTPUTS"]
 NS = Namespace("https://w3id.org/ds-bp/ontology/")
+# B191 Core bytes before the next Core batch, at 7c84d5a3.
+CORE_HASHES = {
+    "core.ttl": "d98572071f51a4155c0ef04ae7a7598b1e64ee8b93c8035fe5ce7afee67484b2",
+    "core-approved.txt": "18629c94552777cae1fd7136debd818559033737dd84aa6507d5f47bb6286060",
+    "core-process-map.csv": "209eb8254b145329c53c2a7715f7f7e7a8af7e5949075320fbb9ca1c10176523",
+    "core-term-map.csv": "1dced8b15a7d8477927fafd2a27253fd2ea7e05033161e259b24fb4c04c3147f",
+    "core-source-map.csv": "9419f2b14258f38b1115eba52676b2c675487e73b4137f62b848d1506a598fe1",
+    "core-fact-map.csv": "525a413be1ee59c1e69c0c6bf5c23ae66ea9eaa6afed090686764ba4d781dbc3",
+    "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
+}
 PARTY_HASHES = {
     "party.ttl": "8ff1013422a18c72acc13ec4fae39ff3c9249b73feaab1cc489fc3238d6ad5e3",
     "manifest.json": "e3bfc47034b44c9bab1b8e15b19cc23fef56ee004ea933ac15002fdb9e344edc",
@@ -32,10 +42,11 @@ PARTY_HASHES = {
 
 def test_core_and_historical_party_files_replay(tmp_path):
     paths = {key.lstrip("-").replace("-", "_"): tmp_path / expected.name
-             for key, expected in RELEASE_FILES.items()}
+             for key, expected in CORE_OUTPUTS.items()}
     BUILDER["WRITER"]["write_outputs"](BUILDER["build"](), argparse.Namespace(**paths), canonical_end=True)
-    for key, expected in RELEASE_FILES.items():
-        assert paths[key.lstrip("-").replace("-", "_")].read_bytes() == expected.read_bytes(), key
+    for key, expected in CORE_OUTPUTS.items():
+        data = paths[key.lstrip("-").replace("-", "_")].read_bytes()
+        assert hashlib.sha256(data).hexdigest() == CORE_HASHES[expected.name], key
     for path, data in replay("party", *predecessor_outputs("party"), through=HERE.name).items():
         if path.name in PARTY_HASHES:
             assert hashlib.sha256(data).hexdigest() == PARTY_HASHES[path.name], path
@@ -47,7 +58,7 @@ def test_core_and_historical_party_files_replay(tmp_path):
 def test_only_reviewed_annotations_and_new_bibliography_change(module, count):
     if module == "core":
         predecessor = BUILDER["PREVIOUS"]["build"]()[0]
-        current = Graph().parse(PROJECT / "ontology/core/core.ttl")
+        current = BUILDER["build"]()[0]
     else:
         outputs, paths = predecessor_outputs("party")
         module_path = paths["module"].relative_to(PROJECT)

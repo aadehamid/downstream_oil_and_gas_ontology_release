@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
+RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
 PROC = BUILDER["PROCESS"]
 PARENT = BUILDER["PARENT"]
 PROCESS = PROC[BUILDER["IDENTIFIER"]]
@@ -83,8 +84,8 @@ def test_q108_detects_conflated_work_and_wrong_parent():
 
 
 def test_core_outputs_reproduce_the_current_files(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in HISTORY["CORE_OUTPUTS"].items()}
+    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
     args = [part for option, path in outputs.items() for part in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, built in outputs.items():
-        assert built.read_bytes() == HISTORY["CORE_OUTPUTS"][option].read_bytes(), built.name
+        assert built.read_bytes() == RELEASE_FILES[option].read_bytes(), built.name

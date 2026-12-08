@@ -4,7 +4,7 @@ The Core places production-site dispatch under Midstream & Logistics and renewab
 
 ## Production-site dispatch
 
-Perplexity found the April 2015 UK Rail Accident Investigation Branch report on the Stoke Lane derailment. Paragraph 41 on printed page 18 records that freight train 6M35 departed Humber refinery. Paragraph 16 on page 12 names DB Schenker as the operator and records that it owned the locomotive and employed the driver. Other parties owned and maintained the wagons. The example distinguishes the production-site departure from the role of the carrier. [RAIB report 02/2015](https://assets.publishing.service.gov.uk/media/5a803a77e5274a2e8ab4eee7/150402_R022015_Stoke_Lane.pdf)
+Perplexity found the April 2015 UK Rail Accident Investigation Branch report on the Stoke Lane derailment. Paragraph 41 on printed page 18 records that freight train 6M35 departed Humber refinery. Paragraph 16 on page 12 names DB Schenker as the operator and records that it owned the locomotive and employed the driver. Other parties owned and maintained the wagons. The example distinguishes the production-site departure from the role of the carrier. The publisher PDF read for this review has SHA-256 `72d0ad0f28d0bd8532861c1510f8fdfcee48565d1511e1965b1f3ee01bf492b3`. [RAIB report 02/2015](https://assets.publishing.service.gov.uk/media/5a803a77e5274a2e8ab4eee7/150402_R022015_Stoke_Lane.pdf)
 
 | Case | Expected interpretation |
 | --- | --- |
