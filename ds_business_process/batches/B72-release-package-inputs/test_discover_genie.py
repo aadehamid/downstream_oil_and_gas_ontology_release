@@ -20,9 +20,13 @@ def test_selected_spaces_report_sql_evidence_without_reading_unselected_spaces()
                 "mcp_connections": [{"name": "unneeded private metadata"}],
             },
             "instructions": {
-                "sql_snippets": {"measures": [
-                    {"id": "X", "display_name": ["Net ", "revenue"], "sql": ["SUM(", "amount)"]},
-                ]},
+                "sql_snippets": {
+                    "filters": [{"id": "F", "display_name": ["Open ", "orders"],
+                                 "sql": ["status = ", "'OPEN'"]}],
+                    "expressions": [{"id": "E", "display_name": ["Order amount"], "sql": ["amount"]}],
+                    "measures": [{"id": "X", "display_name": ["Net ", "revenue"],
+                                  "sql": ["SUM(", "amount)"]}],
+                },
                 "example_question_sqls": [{"question": ["Revenue?"], "sql": ["SELECT ", "amount"]}],
             },
         }
@@ -41,8 +45,11 @@ def test_selected_spaces_report_sql_evidence_without_reading_unselected_spaces()
                  {"kind": "table", "identifier": "example.sales.Orders"},
                  {"kind": "metric_view", "identifier": "example.sales.Revenue"},
              ],
-             "snippets": {"filters": [], "expressions": [],
-                          "measures": [{"id": "X", "title": "Net revenue", "sql": "SUM(amount)"}]},
+             "snippets": {
+                 "filters": [{"id": "F", "title": "Open orders", "sql": "status = 'OPEN'"}],
+                 "expressions": [{"id": "E", "title": "Order amount", "sql": "amount"}],
+                 "measures": [{"id": "X", "title": "Net revenue", "sql": "SUM(amount)"}],
+             },
              "examples": [{"id": None, "question": "Revenue?", "sql": "SELECT amount"}]},
         ],
     }
