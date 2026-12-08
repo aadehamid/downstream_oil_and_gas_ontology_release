@@ -232,6 +232,76 @@ def test_plan_refuses_two_accepted_renames_with_the_same_observed_target():
         corrections.plan(*docs)
 
 
+
+def column_rename_inputs():
+    expected, observed = inputs()
+    target = expected["tables"][0]["name"]
+    source = "sample.data.history"
+    observed["columns"][target].append(
+        observed["tables"][target] | {"column_name": "NetPrice", "data_type": "DECIMAL"}
+    )
+    observed["column_edges"] = [
+        {"source": source, "source_column": "UnitPrice",
+         "target": target, "target_column": column}
+        for column in ("Price", "NetPrice")
+    ]
+    expected["tables"][0]["columns"][1].update(data_type="DECIMAL", description="Reviewed column meaning")
+    return expected, observed, target
+
+
+def test_stage_preserves_a_column_definition_when_both_rename_findings_are_accepted():
+    expected, observed, table = column_rename_inputs()
+    docs = documents(expected, observed, decide=lambda finding:
+                     "accept" if finding["kind"] == "column_rename_candidate"
+                     or finding.get("column") == "Price" else "")
+    proposal = corrections.plan(*docs)
+    rename, = proposal["actions"]
+    assert rename["change"] == {"operation": "rename_column", "table": table,
+                                "column": "Price", "value": "NetPrice"}
+    assert len(rename["rowIds"]) == 2
+    assert not proposal["followUpRows"]
+    staged = corrections.stage(*docs, encode(proposal))
+    columns = staged["expected"]["tables"][0]["columns"]
+    assert columns == [expected["tables"][0]["columns"][0],
+                       expected["tables"][0]["columns"][1] | {"name": "NetPrice"}]
+    assert staged["appliedReviewRows"] == rename["rowIds"]
+    assert expected["tables"][0]["columns"][1]["name"] == "Price"
+
+
+@pytest.mark.parametrize("undecided", ("column", "column_rename_candidate"))
+def test_column_rename_needs_both_decisions(undecided):
+    expected, observed, _ = column_rename_inputs()
+    docs = documents(expected, observed, decide=lambda finding:
+                     "accept" if finding["kind"] in {"column", "column_rename_candidate"}
+                     and finding["kind"] != undecided and finding["status"] != "case_difference" else "")
+    plan = corrections.plan(*docs)
+    assert not plan["actions"]
+    assert len(plan["followUpRows"]) == 1
+
+
+
+def test_plan_leaves_an_ambiguous_column_rename_for_follow_up():
+    expected, observed, target = column_rename_inputs()
+    observed["columns"][target].append(observed["columns"][target][-1] | {"column_name": "LastPrice"})
+    observed["column_edges"].append(observed["column_edges"][-1] | {"target_column": "LastPrice"})
+    docs = documents(expected, observed, decide=lambda finding:
+                     "accept" if finding["kind"] == "column_rename_candidate"
+                     or finding.get("column") == "Price" else "")
+    plan = corrections.plan(*docs)
+    assert not plan["actions"]
+    assert len(plan["followUpRows"]) == 2
+
+
+def test_plan_refuses_two_approved_column_renames_to_the_same_target():
+    expected, observed, _ = column_rename_inputs()
+    expected["tables"][0]["columns"].append({"name": "PriorPrice"})
+    edge = observed["column_edges"][0]
+    observed["column_edges"].append(edge | {"target_column": "PriorPrice"})
+    docs = documents(expected, observed)
+    with pytest.raises(ValueError, match="same observed column"):
+        corrections.plan(*docs)
+
+
 def test_stage_refuses_unresolved_required_rows():
     expected, observed, report, _, _ = documents(*inputs())
     open_decisions = export_decisions(report).encode()

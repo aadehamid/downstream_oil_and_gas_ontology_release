@@ -79,6 +79,33 @@ def approved_table_renames(rows, declared):
     return renames
 
 
+
+def approved_column_renames(rows):
+    """Bind a missing column decision to a unique reviewed candidate in its table."""
+    accepted = [row for row in rows if row["decision"] == "accept"]
+    missing = {(row["finding"]["table"], row["finding"]["column"]): row["id"]
+               for row in accepted
+               if row["finding"]["kind"] == "column" and row["finding"]["status"] == "not_observed"}
+    renames = {}
+    used_targets = set()
+    for row in accepted:
+        finding = row["finding"]
+        if finding["kind"] != "column_rename_candidate" or len(finding["candidates"]) != 1:
+            continue
+        table, column = finding["table"], finding["expected"]
+        original = (table, column)
+        if original not in missing:
+            continue
+        candidate, = finding["candidates"]
+        target = (table.lower(), candidate.lower())
+        if target in used_targets:
+            raise ValueError("Resolve competing accepted changes for the same observed column before planning.")
+        used_targets.add(target)
+        action = {"operation": "rename_column", "table": table, "column": column, "value": candidate}
+        renames[row["id"]] = renames[missing[original]] = action
+    return renames
+
+
 def attach_renamed_edges(renames, rows, expected, observed):
     """Associate accepted edge findings with a rename when direct lineage proves the same link."""
     by_table = {action["table"].lower(): action for action in renames.values()}
@@ -112,6 +139,7 @@ def plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revie
     renames = approved_table_renames(review["rows"], declared)
     if renames:
         attach_renamed_edges(renames, review["rows"], expected, observed)
+    renames.update(approved_column_renames(review["rows"]))
     actions = {}
     follow_up = []
     environment_settings = []
@@ -179,8 +207,8 @@ def stage(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revi
                         link[end] = value
         elif operation == "set_table_type":
             tables[key]["type"] = value
-        elif operation in {"set_column_spelling", "set_column_type"}:
-            field = "name" if operation == "set_column_spelling" else "data_type"
+        elif operation in {"set_column_spelling", "set_column_type", "rename_column"}:
+            field = "data_type" if operation == "set_column_type" else "name"
             column, = [column for column in tables[key]["columns"]
                        if column["name"].lower() == change["column"].lower()]
             column[field] = value
