@@ -562,6 +562,26 @@ In a Perplexity app search on December 8, 2026, I asked it to review the two def
 
 A second test uses a single message released on the company website. An investor filing follows the statutory reporting process even if the site also hosts it. A press statement about the same event belongs to Public Communications when it informs media or the public. The approved content, recipient and purpose determine which process produced each record.
 
+### Public incident communications
+
+Perplexity recommended checking whether existing Manage Public Communications can cover company-issued incident updates. The original Suncor notice includes a dated “Update on our Commerce City Refinery's December 11 event” on 13 December 2019 and a further company update on 8 January 2020. It establishes a recurring public update for one incident. The publisher PDF was retrieved through capture `01a25517-4388-746a-bf0f-9ffd970a67be`. [Suncor community notices](https://www.suncor.com/-/media/project/suncor/files/about-us/commerce-city/public-notifications/2019-10-opacity-incident-en.pdf?la=en-ca&modified=20201209211809&hash=D26D748460D6E473F8FC040ABF33E10A7B2C08DA)
+
+Martinez Refining Company's page on the 1 February 2025 incident links to public authorities and says “MRC has established a claim hotline to address costs or expenses incurred as a result of the fire.” This establishes company publication of contact and claims information. The captured page supplies no dated company status statement about the incident response. Perplexity also pointed to a 21 September 2022 bp statement. The old URL lands on the general bp press release index, so the statement's original wording remains unverified. [Martinez incident page](https://martinezrefiningcompany.com/refinery-incident/) · [bp press releases](https://www.bp.com/en-US/press-and-publications/press-releases)
+
+The open scope question is whether the evidence supports adding company media statements and public status updates to the existing process. Statutory notifications, public emergency warnings, incident command and investor disclosures need separate authority and channel checks.
+
+### IT strategy and architecture
+
+Perplexity proposed a separate child for IT direction and architecture. The original APQC 7.2.2 Combined worksheet separates IT business strategy (row 1056), business technology and governance strategy (row 1057), portfolio strategy (row 1064) and enterprise architecture (row 1071). These activities are useful crosswalks. The plan and the operating structure remain local decisions. [Pinned APQC edition](../foundations/survey-register.md#reference-framework)
+
+| Original publisher evidence | Scope supported |
+| --- | --- |
+| bp Digital & Technology careers, Architecture | “Architects define bp’s strategic technology direction. They set standards, design future fit systems and guide technology choices”. This supports direction and standards for one integrated operator. The page gives no approval role or downstream-only assignment. [bp architecture overview](https://careers.bp.com/technology_campaign) |
+| ExxonMobil Digital Product Management Advisor - Advanced, posting 1421835100 | “Define product vision, product roadmap and desired outcomes tied to higher level business strategy”. This supports a product roadmap under a higher-level strategy. The role also delivers product solutions. Its remit alone cannot establish enterprise architecture. [ExxonMobil role](https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Digital-Product-Management-Advisor-Advanced-KA-560066/1421835100/) |
+| ISO/IEC 38500:2024, public catalogue and technical committee white paper | The committee says “management operating within the framework defined by the governing body”. Use that distinction when assigning delegated planning and architecture work. The standard's public materials give no downstream process arrangement. [ISO catalogue](https://www.iso.org/standard/81684.html) · [ISO committee white paper](https://committee.iso.org/sites/jtc1sc40/home/projects/wg-1/published-wg1/content-left-area/isoiec-sc-40-wg-1-develops-the-s/white-paper-on-the-differences-b.html) |
+
+The first three operator leads did not expose their original duties. The replacement Chevron page also reported that the vacancy no longer exists on 8 December 2026. The two verified operator examples have different scopes. Keep the proposed hierarchy change open until the evidence supports the exact scope. For a later decision, test enterprise technology direction and standards against business strategy, solution design, data stewardship and physical plant authority.
+
 ### Enterprise strategy and business opportunities
 
 DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling Functions and moves Develop Strategic Business Plan (DSBP-P-000144) under it. The decision also retires the predecessor's Commercial Development node. Keep that disposition. Review the gap created by the current parent's responsibility for finding and assessing opportunities and its single strategic-plan child. [Decision register](../registers/decision-register.md)
