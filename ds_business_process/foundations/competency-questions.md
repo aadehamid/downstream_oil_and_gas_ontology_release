@@ -139,3 +139,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q93. Which active processes sit directly under Strategy & Business Development? (DSBP-DEC-0294)
 - Q94. Which active processes sit directly under Finance? (DSBP-DEC-0295)
 - Q95. Which active processes sit directly under Information Technology? (DSBP-DEC-0296)
+- Q96. Which activities does Human Resources cover, and which processes sit directly below it? (DSBP-DEC-0297)

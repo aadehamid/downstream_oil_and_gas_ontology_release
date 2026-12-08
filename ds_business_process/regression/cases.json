@@ -505,5 +505,10 @@
     "fixtures": ["regression/fixtures/coverage-register.ttl"],
     "local_fixture_namespace": "https://example.org/dsbp/coverage-review/",
     "queries": ["q66-area-coverage"]
+  },
+  "workforce-coverage": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q96-workforce-coverage"]
   }
 }

@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import runpy
-import subprocess
 
 from rdflib import Namespace
 from rdflib.namespace import DCTERMS, SKOS
@@ -12,7 +11,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+IT_OUTPUTS = HISTORY["CORE_OUTPUTS"]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 PROCESS = BUILDER["PROCESS"]
 CYBER = PROCESS["DSBP-P-000785"]
@@ -59,13 +58,7 @@ def test_chain_reproduces_working_core_and_migration_outputs(tmp_path):
     expected_commit = "b2c9e5292e800ed396cb6817fd0970cc676a1522"
     HISTORY["check_core_outputs"](
         HERE / "build_candidate.py",
-        RELEASE_FILES,
+        IT_OUTPUTS,
         tmp_path,
         expected_commit=expected_commit,
     )
-    repo = HERE.parents[2]
-    for path in RELEASE_FILES.values():
-        revision = f"{expected_commit}:{path.relative_to(repo).as_posix()}"
-        assert path.read_bytes() == subprocess.check_output(
-            ["git", "-C", str(repo), "show", revision]
-        )

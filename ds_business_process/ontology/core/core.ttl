@@ -17902,8 +17902,9 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Attract, develop and retain the company's workforce: recruit employees, train and develop them, plan succession, set their pay and benefits, and report on the workforce as disclosure rules require."@en ;
+    skos:changeNote "B168 revises the Human Resources definition under DSBP-DEC-0297."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Recruit, develop and retain the workforce. Plan succession, set pay and benefits, manage employee and labor relations, and report workforce information under the applicable requirements."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000680" ;
     skos:prefLabel "Human Resources"@en ;
