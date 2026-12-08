@@ -1,14 +1,15 @@
 """Prepare a local suggestion prompt or record an operator's choices before sign-off."""
 
 from argparse import ArgumentParser
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
+from datetime import date
 from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
 
 from ds_business_process.intake import (
-    answers, build_picklists, catalogue, check_answers, suggestion_evidence,
+    answers, build_picklists, catalogue, check_answers, providers, suggestion_evidence,
 )
 
 
@@ -24,6 +25,7 @@ LISTS = {
     "new-module": {"terms"},
 }
 AUTH_FIELDS = {"assistant", "approved_by", "approved_on", "asked_on"}
+DIRECT_FIELDS = AUTH_FIELDS | {"provider", "model", "endpoint", "key_env", "profile"}
 RESPONSE_FIELDS = {"question", "current", "suggested", "reason"}
 
 
@@ -158,6 +160,26 @@ def reviewed_answers(intake, questions, response_bytes, choice_bytes):
     return answers.dumps(answers.from_dict(updated)).encode("utf-8"), decisions
 
 
+
+@contextmanager
+def private_outputs(verifier, destination):
+    output = verifier.operator_directory(destination.parent) / destination.name
+    try:
+        output.mkdir(mode=0o700)
+    except FileExistsError:
+        raise ValueError("Choose a new output directory for the suggestion files.") from None
+    with ExitStack() as cleanup:
+        cleanup.callback(output.rmdir)
+
+        def save(name, data):
+            path = output / name
+            check_answers.write_new_file(verifier, path, data, "private suggestion output")
+            cleanup.callback(path.unlink)
+
+        yield save
+        cleanup.pop_all()
+
+
 def run(args):
     verifier = build_picklists.package_index()
     form_bytes = verifier.read_operator_file(args.form)
@@ -165,9 +187,19 @@ def run(args):
     if any(entry.get("name", "").strip() or entry.get("date", "").strip() for entry in intake.sign_offs.values()):
         raise ValueError("Use an unsigned form. Review suggestions before collecting signatures.")
     authorization_bytes = verifier.read_operator_file(args.authorization)
-    authorization = suggestion_evidence.read_json(authorization_bytes, "The manual provider authorization")
-    if not isinstance(authorization, dict) or set(authorization) != AUTH_FIELDS:
-        raise ValueError("Supply the assistant, provider approver, approval date and suggestion date.")
+    authorization = suggestion_evidence.read_json(authorization_bytes, "The provider authorization")
+    if (not isinstance(authorization, dict) or set(authorization) not in (AUTH_FIELDS, DIRECT_FIELDS)
+            or not all(isinstance(value, str) for value in authorization.values())):
+        raise ValueError("Supply the provider authorization fields for manual or direct suggestions.")
+    direct = authorization.keys() == DIRECT_FIELDS
+    if direct:
+        if authorization["provider"] not in providers.PROVIDERS:
+            raise ValueError("Choose a supported provider for direct suggestions.")
+        providers.endpoint_url(authorization["endpoint"])
+    if args.action == "request" and not direct:
+        raise ValueError("A direct request needs a direct provider authorization.")
+    if args.action == "record" and direct != bool(args.receipt):
+        raise ValueError("Supply a provider receipt only when recording a direct request.")
     cat, data, digests = check_answers.verified_pack(
         args.source, args.index, args.pack, preview=args.preview, settings=args.settings, deployment=args.deployment,
     )
@@ -177,14 +209,15 @@ def run(args):
     texts, fingerprints = instructions(verifier.operator_directory(args.source), verifier, preview=args.preview)
     questions = get_questions(cat, data, intake)
     prompt = create_prompt(form_bytes, intake, data, selection, questions, texts, authorization_bytes)
-    evidence = {"format": 1, "form": intake.form, "provider": "by-hand", **authorization,
-                "model": "", "model_version": "", "endpoint": "", "skills": fingerprints,
-                "prompt_sha256": sha256(prompt).hexdigest(), "output_sha256": sha256(b"").hexdigest(),
-                "suggestions": []}
+    evidence = {"format": 1, "form": intake.form, "provider": authorization.get("provider", "by-hand"),
+                **{key: authorization[key] for key in AUTH_FIELDS},
+                "model": authorization.get("model", ""), "model_version": "", "endpoint": authorization.get("endpoint", ""),
+                "skills": fingerprints, "prompt_sha256": sha256(prompt).hexdigest(),
+                "output_sha256": sha256(b"").hexdigest(), "suggestions": []}
     suggestion_evidence.audit(form_bytes, json_bytes(evidence), cat)
 
     protected = [path for path in (args.form, args.authorization, args.index, args.settings, args.deployment,
-                                   args.prompt, args.response, args.choices) if path is not None]
+                                   args.prompt, args.response, args.choices, args.receipt) if path is not None]
     for root in (args.source, args.pack, PROJECT.parent):
         verifier.protect_output_paths([args.out], protected, root)
     if args.action == "prepare":
@@ -192,38 +225,53 @@ def run(args):
         return
     if verifier.read_operator_file(args.prompt) != prompt:
         raise ValueError("The saved prompt differs from the current form, authorization or package.")
+    if args.action == "request":
+        if authorization["asked_on"] != date.today().isoformat():
+            raise ValueError("The direct request date must be today's date.")
+        system = "\n\n".join(texts)
+        user = prompt[len(system.encode("utf-8")) + 2:].decode("utf-8")
+        with private_outputs(verifier, args.out) as save:
+            reply = providers.ask(evidence["provider"], evidence["model"], evidence["endpoint"], system, user,
+                                  key_env=authorization["key_env"], profile=authorization["profile"])
+            response = reply.text.encode("utf-8")
+            evidence.update(model_version=reply.model_version, output_sha256=sha256(response).hexdigest())
+            suggestion_evidence.read_json(response, "The suggestion response")
+            suggestion_evidence.audit(form_bytes, json_bytes(evidence), cat)
+            save("response.json", response)
+            save("receipt.json", json_bytes(evidence))
+        return
     response = verifier.read_operator_file(args.response)
+    if direct:
+        receipt = suggestion_evidence.read_json(verifier.read_operator_file(args.receipt), "The provider receipt")
+        suggestion_evidence.audit(form_bytes, json_bytes(receipt), cat)
+        expected = {**evidence, "model_version": receipt["model_version"], "output_sha256": sha256(response).hexdigest()}
+        if receipt != expected:
+            raise ValueError("The provider receipt differs from the checked prompt, response or authorization.")
+        evidence = receipt
     updated, decisions = reviewed_answers(intake, questions, response, verifier.read_operator_file(args.choices))
     evidence.update(output_sha256=sha256(response).hexdigest(), suggestions=decisions)
     evidence_bytes = json_bytes(evidence)
     suggestion_evidence.audit(updated, evidence_bytes, cat)
-    output = verifier.operator_directory(args.out.parent) / args.out.name
-    try:
-        output.mkdir(mode=0o700)
-    except FileExistsError:
-        raise ValueError("Choose a new output directory for the reviewed form and evidence.") from None
-    with ExitStack() as cleanup:
-        cleanup.callback(output.rmdir)
-        for name, data in (("form.json", updated), ("evidence.json", evidence_bytes)):
-            path = output / name
-            check_answers.write_new_file(verifier, path, data, "suggestion review output")
-            cleanup.callback(path.unlink)
-        cleanup.pop_all()
+    with private_outputs(verifier, args.out) as save:
+        save("form.json", updated)
+        save("evidence.json", evidence_bytes)
 
 
 def main(argv=None, *, prog=None):
     parser = ArgumentParser(prog=prog, description=__doc__)
-    parser.add_argument("action", choices=("prepare", "record"))
+    parser.add_argument("action", choices=("prepare", "request", "record"))
     for name in ("form", "authorization", "source", "index", "pack", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    for name in ("prompt", "response", "choices", "settings", "deployment"):
+    for name in ("prompt", "response", "choices", "receipt", "settings", "deployment"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args(argv)
-    review_inputs = (args.prompt, args.response, args.choices)
-    if ((args.action == "prepare" and any(review_inputs))
-            or (args.action == "record" and not all(review_inputs))):
-        parser.error("Supply --prompt, --response and --choices together for record only.")
+    if args.action == "prepare" and any((args.prompt, args.response, args.choices, args.receipt)):
+        parser.error("Prepare uses the form and authorization before any response or choices.")
+    if args.action == "request" and (not args.prompt or any((args.response, args.choices, args.receipt))):
+        parser.error("Request needs the saved --prompt and creates the response and receipt.")
+    if args.action == "record" and not all((args.prompt, args.response, args.choices)):
+        parser.error("Record needs --prompt, --response and --choices.")
     try:
         run(args)
     except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as error:

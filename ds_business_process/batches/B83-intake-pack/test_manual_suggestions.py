@@ -181,3 +181,51 @@ def test_prompt_omits_hidden_and_off_shape_choices(example, unavailable):
         main(record)
     assert refused.value.code == 2
     assert not output.exists()
+
+
+def test_direct_request_binds_saved_prompt_and_response_before_recording(example, monkeypatch):
+    from datetime import date
+
+    prepare, record, form, prompt, response, _, output = example
+    authorization = form.parent / "authorization.json"
+    config = json.loads(authorization.read_bytes())
+    config.update(provider="openai", model="example", endpoint="https://model.example.org/v1",
+                  key_env="TEST_TOKEN", profile="", asked_on=date.today().isoformat())
+    authorization.write_bytes(manual_suggestions.json_bytes(config))
+    assert main(prepare) == 0
+    request_output = output.with_name("provider-output")
+    request = ["manual-suggestions", "request", *prepare[2:-2], "--prompt", str(prompt), "--out", str(request_output)]
+    calls = []
+
+    def call(provider, model, endpoint, system, user, **auth):
+        calls.append(provider)
+        assert model == "example" and endpoint == config["endpoint"]
+        assert (system + "\n\n" + user).encode() == prompt.read_bytes()
+        assert auth == {"key_env": "TEST_TOKEN", "profile": ""}
+        return manual_suggestions.providers.Reply(response.read_text(), "example-v2", endpoint)
+
+    monkeypatch.setattr(manual_suggestions.providers, "ask", call)
+    prepared = prompt.read_bytes()
+    prompt.write_bytes(prepared + b"\n")
+    with pytest.raises(SystemExit):
+        main(request)
+    assert not calls and not request_output.exists()
+    prompt.write_bytes(prepared)
+    assert main(request) == 0
+    with pytest.raises(SystemExit):
+        main(request)
+    assert calls == ["openai"]
+    saved = request_output / "response.json"
+    receipt = request_output / "receipt.json"
+    record[record.index("--response") + 1] = str(saved)
+    record.extend(("--receipt", str(receipt)))
+    original = saved.read_bytes()
+    saved.write_bytes(original + b"\n")
+    with pytest.raises(SystemExit):
+        main(record)
+    assert not output.exists()
+    saved.write_bytes(original)
+    assert main(record) == 0
+    evidence = json.loads((output / "evidence.json").read_bytes())
+    assert evidence["provider"] == "openai" and evidence["model_version"] == "example-v2"
+    assert evidence["output_sha256"] == sha256(original).hexdigest()

@@ -323,6 +323,30 @@ selection. It writes `form.json` and `evidence.json` together and keeps
 the original form. Sign the reviewed form before checking a proposal.
 Use its evidence file with the proposal for the separate approval step.
 
+### Request suggestions from an approved provider
+
+Use the same prepare and record procedure for a direct call. Add
+`provider`, `model`, `endpoint`, `key_env` and `profile` to the local
+authorization JSON. Select `anthropic`, `openai` or `databricks`. Set
+`endpoint` to the approved HTTPS address and set `asked_on` to today's
+date. Set `key_env` to the environment variable name that contains the
+credential and leave `profile` empty. For a named Databricks profile,
+leave `key_env` empty. The workspace and serving endpoint in that
+profile must match the approved address.
+
+Prepare the prompt and inspect it before sending. Replace `prepare` with
+`request`, add `--prompt "$prompt"`, and set `--out` to a new private
+directory. The command checks that the current form, reference selection and
+authorization produce the saved prompt. It sends one request and writes
+`response.json` and `receipt.json` into that directory. The receipt records
+the requested model, the version it reports and the prompt and response
+digests. It contains no credential.
+
+Make the same explicit choices as in the manual procedure. Run
+`manual-suggestions record` with the saved response and add
+`--receipt "$receipt"`. The command checks that the receipt and response
+match the verified prompt before it writes the reviewed form.
+
 ## Check saved suggestion evidence
 
 Keep the suggestion record and the filled JSON form in the operator's
@@ -371,7 +395,7 @@ The [migration ledger](../migration/ai-intake-procedure-files.csv) traces the pr
 | Draft a module with new modelling | Use the [five specialist draft files](#check-a-specialist-module-draft). Verify namespace ownership, dependency scope, competency answers, failing shape examples, signer summary and reasoning. Keep the mechanical result with the actual draft submitted to review. |
 | Review a model-assisted draft and bind it to approval | [Bind an independent design review](#bind-a-specialist-design-review-to-its-proposal) to the form answers and mechanical report. Use distinct model families when both actors are models. Retain provider approval, model identity, skills and prompt and output digests. Obtain the three required role approvals before registration. |
 
-The earlier transport adapters obtained credentials and sent prompts directly. Keep their configuration and live execution evidence with the protected predecessor. The current file-based path records an approved assistant and imports reviewed output. Direct provider execution and its endpoint and authentication rehearsal remain open in the migration.
+The [direct suggestion command](#request-suggestions-from-an-approved-provider) uses the current provider adapter. Keep former configurations and service evidence with the protected predecessor. The specialist draft review still imports the reviewed files and their execution records. Live endpoint and authentication rehearsal remains open.
 
 ## Stage a source patch for a measure term change
 
