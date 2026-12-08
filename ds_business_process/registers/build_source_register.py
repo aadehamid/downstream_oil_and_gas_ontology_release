@@ -51,6 +51,7 @@ FEEDSTOCK_CORRECTED_KEYS = {
 }
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
+OUT_LOG = HERE / "source-log.csv"
 OUT_MD = HERE / "sources.md"
 OUT_TRACE = HERE / "core-source-trace.csv"
 
@@ -257,12 +258,15 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
-def render(rows: list[dict]) -> tuple[str, str]:
+def render_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
-    w.writeheader()
-    w.writerows(rows)
+    writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
 
+
+def render(rows: list[dict]) -> tuple[str, str]:
     by_list = Counter(r["listed_in"] for r in rows)
     cited = [r for r in rows if r["cited_by"] != "0"]
     flagged = [r for r in rows if r["flag"]]
@@ -276,6 +280,8 @@ def render(rows: list[dict]) -> tuple[str, str]:
           "and `sources.csv` from the lists below and the working release, the core and the modules after it; edit "
           "those lists, never this page. Its test fails when the register is stale, or when the working release "
           "cites a source that no list holds.", "",
+          "The [source log](source-log.csv) lists the records with a source citation in the working release. "
+          "Each record keeps its aliases, bibliographic fields, status and any verification flag.", "",
           "Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a "
           "source. The relation column separates source statements from comparisons. A source statement carries "
           "the register's status and any flag. An APQC element comparison can lack a source key because the "
@@ -295,7 +301,7 @@ def render(rows: list[dict]) -> tuple[str, str]:
            "| Key | Title | Status | Citations | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]
-    return buf.getvalue(), "\n".join(md)
+    return render_csv(rows), "\n".join(md)
 
 
 def render_core_trace(core: rdflib.Graph, rows: list[dict]) -> str:
@@ -333,6 +339,8 @@ def main() -> int:
     csv_text, md_text = render(rows)
     core_trace = render_core_trace(rdflib.Graph().parse(CORE), rows)
     OUT_CSV.write_text(csv_text, encoding="utf-8", newline="")
+    cited = [row for row in rows if int(row["cited_by"])]
+    OUT_LOG.write_text(render_csv(cited), encoding="utf-8", newline="")
     OUT_MD.write_text(md_text, encoding="utf-8", newline="")
     OUT_TRACE.write_text(core_trace, encoding="utf-8", newline="")
     return 0

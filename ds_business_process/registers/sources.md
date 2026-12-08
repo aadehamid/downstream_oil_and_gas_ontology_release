@@ -2,6 +2,8 @@
 
 The sources DS_Business_Process lists and cites, in one place. `build_source_register.py` writes this page and `sources.csv` from the lists below and the working release, the core and the modules after it; edit those lists, never this page. Its test fails when the register is stale, or when the working release cites a source that no list holds.
 
+The [source log](source-log.csv) lists the records with a source citation in the working release. Each record keeps its aliases, bibliographic fields, status and any verification flag.
+
 Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a source. The relation column separates source statements from comparisons. A source statement carries the register's status and any flag. An APQC element comparison can lack a source key because the survey register inventories those elements.
 
 761 rows. The working release cites 685 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.

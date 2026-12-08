@@ -46,6 +46,11 @@ def test_files_are_what_the_script_writes(rows):
     assert reg.OUT_CSV.read_text(encoding="utf-8") == csv_text, "sources.csv is stale: run build_source_register.py"
     assert reg.OUT_MD.read_text(encoding="utf-8") == md_text, "sources.md is stale: run build_source_register.py"
 
+    with reg.OUT_LOG.open(newline="", encoding="utf-8") as handle:
+        actual = list(csv.DictReader(handle))
+    assert actual == [row for row in rows if row["cited_by"] != "0"]
+
+
 
 def test_historical_source_lookup_uses_the_mapped_addresses(tmp_path, monkeypatch):
     source_map = tmp_path / "source-map.csv"
