@@ -1,0 +1,16 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000912 a skos:Concept ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml>,
+        <https://energy.ec.europa.eu/topics/renewable-energy/bioenergy/biofuels/union-database-liquid-and-gaseous-renewable-and-recycled-carbon-fuels_en> ;
+    skos:broader proc:DSBP-P-000229 ;
+    skos:changeNote "B196 adds this process under DSBP-DEC-0328."@en ;
+    skos:definition "Prepare, exchange and record the evidence that the applicable program requires for a covered transfer of renewable fuel or renewable fuel intermediates."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000912" ;
+    skos:prefLabel "Record and Exchange Renewable Fuel Transfer Evidence"@en ;
+    skos:scopeNote "Apply the scope to covered transfers of ownership or custody. Use the applicable program to identify the responsible parties, required fields, supporting declarations and reporting route. A fuel transfer document may include credit information or establish a change in reporting responsibility. The transfer of a separated credit on its own belongs to environmental credit management. The production branch supplies pathway and feedstock records. Movement processes supply the applicable physical shipment and measurement records. The new process uses those inputs when assembling or recording transfer evidence. Keep registry transaction recording in Perform RINs/REC Actualization (DSBP-P-000303) and reporting coordination in Manage RINs Reporting (DSBP-P-000345). Periodic filings and attestations stay with Regulatory Reporting. Movement processes handle physical delivery of documents during loading. This process covers the transfer document and its supporting declarations."@en ;
+    dsbp:taxonomyLevel 3 .

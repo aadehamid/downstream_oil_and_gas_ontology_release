@@ -1453,6 +1453,13 @@
                 "level": 3,
                 "name": "Trade Electric Power",
                 "description": "Buy and sell electric energy through bilateral transactions or organized markets under the applicable rules. Coordinate trade commitments with the assigned scheduling and settlement functions."
+              },
+              {
+                "id": "DSBP-P-000912",
+                "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000912",
+                "level": 3,
+                "name": "Record and Exchange Renewable Fuel Transfer Evidence",
+                "description": "Prepare, exchange and record the evidence that the applicable program requires for a covered transfer of renewable fuel or renewable fuel intermediates."
               }
             ]
           },

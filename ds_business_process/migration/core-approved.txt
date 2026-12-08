@@ -1283,6 +1283,7 @@ DSBP-P-000908
 DSBP-P-000909
 DSBP-P-000910
 DSBP-P-000911
+DSBP-P-000912
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1344,6 +1345,7 @@ https://doi.org/10.1007/978-3-319-42421-7_3
 https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default
 https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf
 https://enbridge.mediaroom.com/index.php?s=2429&item=122512
+https://energy.ec.europa.eu/topics/renewable-energy/bioenergy/biofuels/union-database-liquid-and-gaseous-renewable-and-recycled-carbon-fuels_en
 https://enterpriseproducts.com/operations/natural-gas-liquids/
 https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierless-store-concept
 https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf
@@ -2304,6 +2306,7 @@ https://www.globalreporting.org/pdf.ashx?id=12565&page=1
 https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml
 https://www.hfsinclair.com/about-us/leadership/default.aspx
 https://www.hfsinclair.com/contact-us/
 https://www.iea.org/reports/oil-market-report

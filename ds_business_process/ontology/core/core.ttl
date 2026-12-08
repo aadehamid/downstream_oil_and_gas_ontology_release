@@ -12211,6 +12211,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Provide architectural direction and requirements to Deliver and Change IT Solutions. The enterprise strategy process sets business direction. Data governance, cybersecurity and physical plant authorities apply their own requirements and approvals. Each organization assigns architecture approval and exceptions under its governance arrangements."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000912> a skos:Concept ;
+    dcterms:source <https://energy.ec.europa.eu/topics/renewable-energy/bioenergy/biofuels/union-database-liquid-and-gaseous-renewable-and-recycled-carbon-fuels_en>,
+        <https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf>,
+        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> ;
+    skos:changeNote "B196 adds this process under DSBP-DEC-0328."@en ;
+    skos:definition "Prepare, exchange and record the evidence that the applicable program requires for a covered transfer of renewable fuel or renewable fuel intermediates."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000912" ;
+    skos:prefLabel "Record and Exchange Renewable Fuel Transfer Evidence"@en ;
+    skos:scopeNote "Apply the scope to covered transfers of ownership or custody. Use the applicable program to identify the responsible parties, required fields, supporting declarations and reporting route. A fuel transfer document may include credit information or establish a change in reporting responsibility. The transfer of a separated credit on its own belongs to environmental credit management. The production branch supplies pathway and feedstock records. Movement processes supply the applicable physical shipment and measurement records. The new process uses those inputs when assembling or recording transfer evidence. Keep registry transaction recording in Perform RINs/REC Actualization (DSBP-P-000303) and reporting coordination in Manage RINs Reporting (DSBP-P-000345). Periodic filings and attestations stay with Regulatory Reporting. Movement processes handle physical delivery of documents during loading. This process covers the transfer document and its supporting declarations."@en ;
+    dsbp:taxonomyLevel 3 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12340,6 +12353,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:issued "2017-02-18"^^xsd:date ;
     dcterms:publisher "Enbridge"@en ;
     dcterms:title "Enbridge Responds to Suspected Third-Party Line Strike"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://energy.ec.europa.eu/topics/renewable-energy/bioenergy/biofuels/union-database-liquid-and-gaseous-renewable-and-recycled-carbon-fuels_en> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Union database contents and access profiles, web guidance captured December 8, 2026"@en ;
+    dcterms:publisher "European Commission"@en ;
+    dcterms:title "Union Database for liquid and gaseous renewable and recycled carbon fuels"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://enterpriseproducts.com/operations/natural-gas-liquids/> a dcterms:BibliographicResource ;
@@ -14591,6 +14610,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Government Communication Service"@en ;
     dcterms:title "Government Functional Standard - GovS 011: Communications"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 1, 2025 annual edition, paragraphs (a) and (f), official XML"@en ;
+    dcterms:issued "2025-07-01"^^xsd:date ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
+    dcterms:title "40 CFR 80.1453, Product transfer document requirements for the RFS program"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.hfsinclair.com/contact-us/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
@@ -18408,13 +18434,6 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 20962"@en .
 
-<https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "unofficial text of the 2025 amendments, as approved by the Office of Administrative Law, August 2025"@en ;
-    dcterms:issued "2025-08"^^xsd:gYearMonth ;
-    dcterms:publisher "California Air Resources Board"@en ;
-    dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
-    dsbp:accessDate "2026-11-30"^^xsd:date .
-
 <https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2013"@en ;
     dcterms:publisher "BIMCO"@en ;
@@ -18790,6 +18809,13 @@ Since 2026-12-02, the owner's approval of that date, which added Manage Equipmen
     dcterms:identifier "14095" ;
     dcterms:isPartOf <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2> ;
     dcterms:title "APQC Downstream Petroleum PCF v7.2.2, element 14095"@en .
+
+<https://ww2.arb.ca.gov/sites/default/files/2025-08/2025_lcfs_fro_oal-approved_unofficial_08112025.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "unofficial text of the 2025 amendments, as approved by the Office of Administrative Law, August 2025"@en ;
+    dcterms:issued "2025-08"^^xsd:gYearMonth ;
+    dcterms:publisher "California Air Resources Board"@en ;
+    dcterms:title "17 CCR 95491.1, Recordkeeping and Auditing, in the Low Carbon Fuel Standard regulation (unofficial text with the 2025 amendments)"@en ;
+    dsbp:accessDate "2026-11-30"^^xsd:date .
 
 <https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "final rule of 2020-11-25, 85 FR 75503"@en ;
@@ -19393,24 +19419,6 @@ dsbp:HoldStatus a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/hold-status/no-hold>,
         <https://w3id.org/ds-bp/ontology/hold-status/ownership-hold> .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
-    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
-        "Revised by batch B9 under DSBP-DEC-0079."@en ;
-    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000229" ;
-    skos:prefLabel "Supply & Trading"@en ;
-    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services). Supplier contracts and purchases for resale of finished lubricants and specialties belong here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
-    dsbp:priorPreferredLabel "Supply And Trading"@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000529> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10102> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
@@ -19521,6 +19529,25 @@ Out of scope: Plan-period inventory targets in the regional plan (Plan Finished 
     dsbp:primaryPurpose "Ensure the network's stock positions are governed by policy, measured accurately, reconciled, and managed across ownership and storage arrangements."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000229> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
+    skos:changeNote "B196 updates the child enumeration under DSBP-DEC-0328."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0012; DSBP-DEC-0020)."@en,
+        "Revised by batch B9 under DSBP-DEC-0079."@en ;
+    skos:definition "Buy, sell, exchange and trade crude oil, feedstocks and refined products, so that the refineries have the crude and feedstocks they run and the products they make reach buyers."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000229" ;
+    skos:prefLabel "Supply & Trading"@en ;
+    skos:scopeNote "Includes crude and feedstock supply, refined product supply, the operational demand picture for refined products, trading, confirmations and risk management, actualization of physical deliveries, settlement and accounting of trades, trading compliance, the exchange and recording of covered renewable fuel transfer evidence, and the commercial management of product distribution, which are its children in this taxonomy. It decides what is bought, sold and delivered where. Planning volumes and timing, with the published demand forecast, belongs to Planning, Scheduling & Optimization, and moving and storing product belongs to Midstream & Logistics. Buying the materials and services the business uses belongs to Procurement & Supply Chain (Goods and Services). Supplier contracts and purchases for resale of finished lubricants and specialties belong here only where explicitly assigned by the organization. Their marketing and commercial distribution remain within Market and Distribute Lubricants and Specialties."@en ;
+    dsbp:priorPreferredLabel "Supply And Trading"@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000250> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/14095> ;

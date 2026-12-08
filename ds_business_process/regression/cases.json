@@ -379,6 +379,10 @@
       "batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl"
     ]
   },
+  "fuel-transfer-process": {
+    "modules": ["core"],
+    "queries": ["q108-renewable-fuel-transfer-process"]
+  },
   "market-observation-terms": {
     "modules": ["market-data"],
     "default_graph_shapes": ["market-data"],
