@@ -6671,7 +6671,8 @@ Out of scope: Enterprise KPI approval, publication, and governance (KPI Store wo
     skos:prefLabel "Define Media Strategy"@en ;
     skos:scopeNote """Covers media strategy: setting media channel roles and mix principles across broadcast, print, out-of-home, and digital media in their strategic roles; setting media investment principles and measurement expectations; and maintaining the strategy from performance evidence. Owned media, earned media, paid media, retail media, and partner/channel media roles may be defined here, while paid-media procurement/buying and partner placement execution follow Procurement/Marketing Execution controls. Strategy only: media planning and buying are planning/execution (DSBP-P-000528, DSBP-P-000570); media vendor and agency selection follows procurement processes. Excludes media planning and buying (DSBP-P-000528, DSBP-P-000570); vendor/agency selection (procurement); digital channel operations (execution). Integrated Marketing Planning (Advertising) (DSBP-P-000528) builds the integrated plan from the media strategy defined by Define Media Strategy (DSBP-P-000479).
 In scope: Set media channel roles across owned, earned, paid, retail, and partner media | set mix and investment principles | set measurement expectations | maintain the strategy from evidence
-Out of scope: Media planning/buying (DSBP-P-000528, DSBP-P-000570) | vendor/agency selection (procurement) | channel operations (execution)"""@en ;
+Out of scope: Media planning/buying (DSBP-P-000528, DSBP-P-000570) | vendor/agency selection (procurement) | channel operations (execution)"""@en,
+        "Manage Public Communications prepares approved enterprise statements and responds to media inquiries."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -7800,7 +7801,8 @@ Out of scope: Strategy (DSBP-P-000478) | mix and plan decisions (DSBP-P-000533, 
     skos:prefLabel "Implement Brand Advertising / Communications"@en ;
     skos:scopeNote """Covers brand-deliverable preparation and release coordination: coordinating production of brand campaign materials from campaign packages (DSBP-P-000534), consistent with the brand strategy (DSBP-P-000433) and standards (via DSBP-P-000537); confirming approval readiness across the control gates, including environmental and brand claims per the batch 24 fuel-claim discipline; coordinating placement scheduling through the media-buying and procurement controls; and handing released deliverables to execution (DSBP-P-000570). Release coordination confirms that required Legal, Compliance, Brand, Privacy, Procurement, channel/site, and delegated commercial approvals are complete. The accountable approver authorizes release; this process records readiness and coordinates the handoff. Excludes in-channel execution (DSBP-P-000570); release authorization (accountable approvers); claim approval (Legal, Compliance); media buying commitments (Procurement); brand strategy and standards (DSBP-P-000433, DSBP-P-000590).
 In scope: Coordinate production of brand deliverables | confirm approval readiness including claims and brand gates | coordinate placement scheduling through buying controls | record readiness and hand off to execution
-Out of scope: Execution (DSBP-P-000570) | release authorization (accountable approvers) | claim approval (Legal, Compliance) | buying commitments (Procurement) | brand strategy/standards (DSBP-P-000433, DSBP-P-000590)"""@en ;
+Out of scope: Execution (DSBP-P-000570) | release authorization (accountable approvers) | claim approval (Legal, Compliance) | buying commitments (Procurement) | brand strategy/standards (DSBP-P-000433, DSBP-P-000590)"""@en,
+        "Manage Public Communications handles enterprise statements and media inquiries about the organization."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -8021,7 +8023,8 @@ Out of scope: Execution/activation (DSBP-P-000570) | release authorization (acco
     skos:prefLabel "Implement Internal Communications"@en ;
     skos:scopeNote """Covers internal marketing communications preparation and release per the approved internal strategy (DSBP-P-000484): coordinating production of internal campaign materials (product launches, program awareness, sales enablement, employee brand engagement); confirming approval readiness and brand use (DSBP-P-000537); coordinating channels with the owners of internal communication platforms; and handing released materials to delivery. Release coordination confirms that required Legal, Compliance, Brand, Privacy, Procurement, channel/site, and delegated commercial approvals are complete. The accountable approver authorizes release; this process records readiness and coordinates the handoff. Internal marketing communications must not be used to issue corporate policy, regulatory instructions, safety notices, employment terms, labor-relations communications, or official crisis communications unless the accountable Corporate Communications, HR, Legal, EHS, or Compliance owner has approved and owns the message. Excludes corporate communications (Legal & Corporate Communications, locked rule); HR/employee-relations communications (HR); platform ownership (their owners); release authorization (accountable approvers); the internal strategy (DSBP-P-000484).
 In scope: Coordinate production of internal marketing materials per the approved strategy | confirm approval readiness and brand use | coordinate channels with platform owners | record readiness and hand off for delivery
-Out of scope: Corporate communications (locked rule) | HR communications (HR) | platform ownership (owners) | release authorization (accountable approvers) | internal strategy (DSBP-P-000484)"""@en ;
+Out of scope: Corporate communications (locked rule) | HR communications (HR) | platform ownership (owners) | release authorization (accountable approvers) | internal strategy (DSBP-P-000484)"""@en,
+        "Manage Public Communications handles external enterprise statements and media inquiries."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/marketing> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -11325,7 +11328,8 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000738" ;
     skos:prefLabel "Manage Legal and Regulatory Proceedings"@en ;
-    skos:scopeNote "Covers formal legal proceedings once a matter becomes a lawsuit, a claim before a court or agency, or a government investigation. Commercial disputes handled in the business, such as confirmation, actualization, settlement and receivables disputes and delay compensation claims, stay in their processes until they become legal proceedings, as their scope notes say. The advice to Environment, Health & Safety on enforcement exposure and litigation holds that Legal & External Affairs' scope note names is given here."@en ;
+    skos:scopeNote "Covers formal legal proceedings once a matter becomes a lawsuit, a claim before a court or agency, or a government investigation. Commercial disputes handled in the business, such as confirmation, actualization, settlement and receivables disputes and delay compensation claims, stay in their processes until they become legal proceedings, as their scope notes say. The advice to Environment, Health & Safety on enforcement exposure and litigation holds that Legal & External Affairs' scope note names is given here."@en,
+        "Manage Government and Industry Relations handles policy consultation and ongoing relationships with government and industry representatives."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000760> a skos:Concept ;
@@ -11963,6 +11967,33 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Identify and assess significant or emerging risks at enterprise level, including risks that arise across sites or domains. Consider how risks interact. Aggregate relevant site and specialist assessments as inputs and evaluate enterprise exposure against the criteria set by Set Enterprise Risk Governance and Criteria. Coordinate Site Business Risk Management coordinates local assessment and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance is outside this process."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000901> a skos:Concept ;
+    dcterms:source <https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member>,
+        <https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf>,
+        <https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> ;
+    skos:changeNote "B161 adds this process under DSBP-DEC-0290."@en ;
+    skos:definition "Maintain relationships with government and industry representatives. Coordinate the organization's policy input directly or through industry bodies where applicable."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000901" ;
+    skos:prefLabel "Manage Government and Industry Relations"@en ;
+    skos:scopeNote "Covers relationship work and policy consultation. The organization decides whether to participate in advocacy under applicable rules. Manage Legal and Regulatory Proceedings handles formal proceedings and government investigations. Statutory submissions remain with the filing processes."@en ;
+    dsbp:taxonomyLevel 2 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000902> a skos:Concept ;
+    dcterms:source <https://www.hfsinclair.com/contact-us/>,
+        <https://www.phillips66.com/media-request-form/>,
+        <https://www.shell.com/media-statements.html>,
+        <https://www.valero.com/contact-us> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> ;
+    skos:changeNote "B161 adds this process under DSBP-DEC-0290."@en ;
+    skos:definition "Prepare and issue approved enterprise statements. Respond to media inquiries about the organization and its activities."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000902" ;
+    skos:prefLabel "Manage Public Communications"@en ;
+    skos:scopeNote "Classify work by the purpose and intended audience of the message. Implement Brand Advertising / Communications releases marketing campaign materials. Define Media Strategy plans media use for Marketing. Implement Internal Communications carries approved product and brand messaging to employees. Statutory securities filings and required incident notifications follow their filing or response processes. This scope leaves public incident updates for a separate decision."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12153,6 +12184,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "ASTM International"@en ;
     dcterms:title "ASTM D4814-25, Standard Specification for Automotive Spark-Ignition Engine Fuel (abstract and scope)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page and 2025 association review references"@en ;
+    dcterms:publisher "TotalEnergies"@en ;
+    dcterms:title "Professional Associations the Company Is Member Of"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "page as read on the access date"@en ;
@@ -12907,23 +12944,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:priorPreferredLabel "Determine Taxability"@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 4 .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18948> ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0029)."@en ;
-    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments and its communications, so that the business acts within the law and speaks with one voice."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000681" ;
-    skos:prefLabel "Legal & External Affairs"@en ;
-    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure, disclosure, litigation holds, regulator strategy and approved internal and external communications when an incident raises them."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
-    dsbp:priorPreferredLabel "Legal & Corp Comm"@en ;
-    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
     dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
@@ -13874,6 +13894,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Franchising"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023 report BH 0323-2663502"@en ;
+    dcterms:publisher "Chevron Corporation"@en ;
+    dcterms:title "Lobbying and Trade Associations"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.chevron.com/worldwide/netherlands> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -14238,6 +14264,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Why Circle K"@en ;
     dsbp:accessDate "2026-12-03"^^xsd:date .
 
+<https://www.hfsinclair.com/contact-us/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "HF Sinclair Corporation"@en ;
+    dcterms:title "Contact Us"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
     dcterms:hasVersion "December 2025 revision"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
@@ -14317,6 +14349,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Occupational Safety and Health Administration"@en ;
     dcterms:title "OSHA Instruction CPL 03-00-010, Petroleum Refinery Process Safety Management National Emphasis Program"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.phillips66.com/media-request-form/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Media Request Form"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "news release"@en ;
@@ -14447,6 +14485,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Shell Lubricant Solutions Supplier Quality Manual"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.shell.com/media-statements.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Statements of March 8 and May 25, 2022"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Media statements"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Advocacy and political activity"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FY2025 Annual Information Form"@en ;
     dcterms:issued "2026-02-25"^^xsd:date ;
@@ -14466,6 +14516,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Transportation Security Administration"@en ;
     dcterms:title "Security Directive Pipeline-2021-01G: Enhancing Pipeline Cybersecurity, with transmittal memo"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.valero.com/contact-us> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page on the access date"@en ;
+    dcterms:publisher "Valero"@en ;
+    dcterms:title "Contact Us"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.valero.com/node/35> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -16321,6 +16377,23 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dsbp:primaryPurpose "One integrated, evidence-layer view of how the service operation actually performs."@en ;
     dsbp:responsibleDomain "Commercial & Marketing"@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000681> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/18948> ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
+    skos:changeNote "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0029)."@en ;
+    skos:definition "Give the business legal advice and representation, keep its corporate governance and records as corporate secretary, and manage its relations with governments and its communications, so that the business acts within the law and speaks with one voice."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000681" ;
+    skos:prefLabel "Legal & External Affairs"@en ;
+    skos:scopeNote "Includes legal advice, corporate governance and the corporate secretary, government affairs, and communications. It advises Environment, Health & Safety on legal privilege, enforcement exposure, disclosure, litigation holds, regulator strategy and approved internal and external communications when an incident raises them."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:priorPreferredLabel "Legal & Corp Comm"@en ;
+    dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000700> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-18 (fuels logistics); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;

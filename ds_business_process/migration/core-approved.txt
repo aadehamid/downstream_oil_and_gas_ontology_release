@@ -1271,6 +1271,8 @@ DSBP-P-000895
 DSBP-P-000896
 DSBP-P-000897
 DSBP-P-000898
+DSBP-P-000901
+DSBP-P-000902
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1352,6 +1354,7 @@ https://store.astm.org/d0975-25.html
 https://store.astm.org/d1655-25.html
 https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
+https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
 https://usw.org/news/oil-workers-reach-new-deal/
@@ -2117,6 +2120,7 @@ https://www.ccro.org/model-risk-in-energy
 https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-services/Transportation-fuels/General-terms-and-conditions.pdf
 https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm
 https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
+https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf
 https://www.chevron.com/-/media/chevron/operations/documents/supply-and-trading-us-domestic-crude-supplement.pdf
 https://www.chevron.com/-/media/shared-media/documents/OEMS_Overview.pdf
 https://www.chevron.com/worldwide/netherlands
@@ -2228,6 +2232,7 @@ https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/pr
 https://www.ftc.gov/business-guidance/advertising-marketing
 https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf
 https://www.hfsinclair.com/about-us/leadership/default.aspx
+https://www.hfsinclair.com/contact-us/
 https://www.iea.org/reports/oil-market-report
 https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes
 https://www.irs.gov/credits-deductions/clean-fuel-production-credit
@@ -2258,6 +2263,7 @@ https://www.nyelubricants.com/new-video-research-development-at-fuchs
 https://www.osha.gov/recordkeeping
 https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.pdf
 https://www.pcisecuritystandards.org/standards/pci-dss/
+https://www.phillips66.com/media-request-form/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
@@ -2321,6 +2327,8 @@ https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.ht
 https://www.shell.com/business-customers/chemicals/manufacturing-locations.html
 https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html
 https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
+https://www.shell.com/media-statements.html
+https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf
 https://www.suncor.com/-/media/project/suncor/files/investor-centre/annual-report-2025/2025-aif-en.pdf
 https://www.synchrony.com/phillips66
@@ -2328,6 +2336,7 @@ https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-
 https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf
 https://www.uspto.gov/trademarks/basics
 https://www.valero.com/about/valero-suppliers
+https://www.valero.com/contact-us
 https://www.valero.com/node/35
 https://www.valero.com/sites/default/files/valero-documents/2024-09/2024%20ESG%20Report%200823%20FINAL%20pages.pdf
 https://www.valero.com/sites/default/files/valero-documents/2026-01/Valero%20Partners%20Lucas%20LLC%20FERC%20No.%204.1.0%20Rules%20%26%20Regulations.pdf

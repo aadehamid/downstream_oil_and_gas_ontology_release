@@ -468,5 +468,10 @@
     "modules": ["core"],
     "default_graph_shapes": ["core"],
     "queries": ["q89-enterprise-risk-governance", "q89b-risk-specialist-boundaries"]
+  },
+  "external-affairs": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q90-external-affairs"]
   }
 }

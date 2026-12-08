@@ -446,7 +446,7 @@ B151 added the two enterprise processes under DSBP-DEC-0267. B153 clarified thei
 
 ### Government relations and public communications
 
-Legal & External Affairs (DSBP-P-000681) includes government affairs and communications under DSBP-DEC-0029. The only modeled Level 2 child handles legal and regulatory proceedings (DSBP-P-000738). Two candidate processes would make the approved parent scope easier to use.
+Legal & External Affairs (DSBP-P-000681) includes government affairs and communications under DSBP-DEC-0029. The only modeled Level 2 child handles legal and regulatory proceedings (DSBP-P-000738). DSBP-DEC-0290 adopts the two processes proposed in this review and retains their scope limits. [Implementation](../batches/B161-external-affairs/README.md)
 
 | Candidate | Scope to test | Boundary |
 | --- | --- | --- |
@@ -461,7 +461,7 @@ For a test case, an operator takes part in a consultation about fuel policy and 
 
 Phillips 66 invites readers to use its media form “to inquire about Phillips 66, media relations and news updates.” This corroborates the media inquiry activity in a second operator. It does not establish the company's approval process or responsibility for incident notices. [Phillips 66 media request form, accessed December 8, 2026](https://www.phillips66.com/media-request-form/)
 
-In a Perplexity app search on December 8, 2026, I asked it to review the two definitions in the table as optional children of Legal & External Affairs. It agreed with keeping enterprise statements distinct from required incident or securities reporting and noted that the exclusions are local design choices. The publisher records and the pinned workbook supply the evidence. The additional Marathon Petroleum, bp and Chevron retrievals returned HTTP 403. The evidence tested here supports the two candidate definitions. Any expansion to public incident communications needs its own evidence and a check of the response process boundary. Participation in lobbying and assignment to a particular team remain local choices.
+In a Perplexity app search on December 8, 2026, I asked it to review the two definitions in the table as optional children of Legal & External Affairs. It agreed with keeping enterprise statements distinct from required incident or securities reporting and noted that the exclusions are local design choices. The publisher records and the pinned workbook supply the evidence. Direct retrievals for Marathon Petroleum and bp returned HTTP 403. Firecrawl retrieved original publisher content for TotalEnergies, Chevron and HF Sinclair on December 8, 2026. The capture IDs are `01a254da-e81e-77a3-a3ee-f7a7b95744b5`, `01a254db-3f01-744a-b1eb-592f8619e9dc` and `01a254da-e9c7-7134-a795-448665a2ab6d`, respectively. The Valero media inquiry page opened directly. The evidence tested here supports the two candidate definitions. Any expansion to public incident communications needs its own evidence and a check of the response process boundary. Participation in lobbying and assignment to a particular team remain local choices.
 
 A second test uses a single message released on the company website. An investor filing follows the statutory reporting process even if the site also hosts it. A press statement about the same event belongs to Public Communications when it informs media or the public. The approved content, recipient and purpose determine which process produced each record.
 

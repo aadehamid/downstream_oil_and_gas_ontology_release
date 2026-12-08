@@ -1,0 +1,31 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000901 a skos:Concept ;
+    skos:prefLabel "Manage Government and Industry Relations"@en ;
+    skos:notation "DSBP-P-000901" ;
+    skos:definition "Maintain relationships with government and industry representatives. Coordinate the organization's policy input directly or through industry bodies where applicable."@en ;
+    skos:scopeNote "Covers relationship work and policy consultation. The organization decides whether to participate in advocacy under applicable rules. Manage Legal and Regulatory Proceedings handles formal proceedings and government investigations. Statutory submissions remain with the filing processes."@en ;
+    skos:broader proc:DSBP-P-000681 ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:changeNote "B161 adds this process under DSBP-DEC-0290."@en ;
+    dsbp:taxonomyLevel 2 ;
+    dcterms:source <https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html>,
+        <https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member>,
+        <https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf> .
+
+proc:DSBP-P-000902 a skos:Concept ;
+    skos:prefLabel "Manage Public Communications"@en ;
+    skos:notation "DSBP-P-000902" ;
+    skos:definition "Prepare and issue approved enterprise statements. Respond to media inquiries about the organization and its activities."@en ;
+    skos:scopeNote "Classify work by the purpose and intended audience of the message. Implement Brand Advertising / Communications releases marketing campaign materials. Define Media Strategy plans media use for Marketing. Implement Internal Communications carries approved product and brand messaging to employees. Statutory securities filings and required incident notifications follow their filing or response processes. This scope leaves public incident updates for a separate decision."@en ;
+    skos:broader proc:DSBP-P-000681 ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:changeNote "B161 adds this process under DSBP-DEC-0290."@en ;
+    dsbp:taxonomyLevel 2 ;
+    dcterms:source <https://www.shell.com/media-statements.html>,
+        <https://www.phillips66.com/media-request-form/>,
+        <https://www.valero.com/contact-us>,
+        <https://www.hfsinclair.com/contact-us/> .
