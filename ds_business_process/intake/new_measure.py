@@ -231,9 +231,10 @@ def link_requests(document, *, decision, proposal_digest, approval_digest):
         if not step:
             continue
         if step == "@not-in-list":
-            steps.append({"step": step, "detail": filled.get("6.3.detail", "")})
+            steps.append({"position": position + 1, "step": step, "detail": filled.get("6.3.detail", "")})
         else:
-            steps.append({"step": step, "relationship": relationships[position], "evidence": evidence[position]})
+            steps.append({"position": position + 1, "step": step,
+                          "relationship": relationships[position], "evidence": evidence[position]})
     deployment_fields = ("6.6", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10")
     deployment = {
         field: filled[field]

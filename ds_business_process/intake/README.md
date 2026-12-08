@@ -190,9 +190,11 @@ source checkout, bundle and intake pack.
 
 The export records the checked plan and approval digests, source commit,
 measure source key and preview status. It keeps each requested Value Stream
-step with its selected relationship and evidence. It also keeps the
-requested data product, value source, consumer and other deployment
-answers. Resolve any missing step before editing the Value Stream.
+step with its selected relationship and evidence. The `position` field gives
+the slot in the signed form, counting from one even when earlier slots are
+blank. The export also keeps the requested data product, value source,
+consumer and other deployment answers. Resolve any missing step before
+editing the Value Stream.
 
 After the approved measure has a published identifier, give the Value
 Stream requests to that module's maintainer. Give the deployment answers
@@ -289,6 +291,8 @@ The [intake test ledger](../migration/kpi-intake-test-files.csv) links each pred
 | Add a Core process or area and verify its scope | `test_core_process_plan.py` checks placement through level six and binds the approved prerequisite. `test_compare_core_process_map.py` checks that rebuilding preserves existing terms. `test_package_impact.py` checks affected versions and their dependencies. |
 | Activate a domain or stage local responsibilities | `test_domain_activation.py` checks that the settings edit preserves unrelated content. `test_process_responsibility.py` checks roles and assignments against live processes and registered evidence. `test_linked_kpi.py` verifies the exact activated domain and approved Core prerequisites before planning a measure. |
 | Add a deployment system or replica | `test_reference_item.py` checks names, evidence, the declared source system and exact source table. The comparison recovers the addition and refuses unrelated edits. |
+| Add a measure and hand off related requests | `test_new_measure.py` checks the authoring facts, exact approval, and Value Stream and deployment export. `test_linked_kpi.py` checks prerequisites and the staging route after a signed plan. Replay the former suite for automatic multi-package changes and rollback. |
+| Register a module | `test_intake_pack.py` covers vocabulary, reference-table and specialist routes. It checks evidence, exact approval and registration against the selected package versions. |
 
 The previous one-command apply, grouped conflict scan and automatic commit stay with the frozen tool. The current patch procedure stops before changing the checked source. Apply the patch only through the approved change process. The check for an approved package and the authority to load it into stores are separate steps.
 

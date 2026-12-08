@@ -189,9 +189,9 @@ def test_measure_link_requests_keep_positions_and_deployment_questions_separate(
                                        approval_digest="b" * 64)
     assert record["preview"]
     assert record["valueStreamRequests"] == [
-        {"step": "https://example.org/step", "relationship": "https://example.org/informs",
+        {"position": 2, "step": "https://example.org/step", "relationship": "https://example.org/informs",
          "evidence": "Example report, page 1."},
-        {"step": "@not-in-list", "detail": "The missing step needs a process request."},
+        {"position": 3, "step": "@not-in-list", "detail": "The missing step needs a process request."},
     ]
     assert record["deploymentAnswers"] == {
         "7.1": "example.schema.view", "7.1.detail": "Check the requesting deployment.",
