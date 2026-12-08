@@ -1,0 +1,24 @@
+#curie_map:
+#  dsbp: https://w3id.org/ds-bp/ontology/
+#  foaf: http://xmlns.com/foaf/0.1/
+#  org: http://www.w3.org/ns/org#
+#  oeo: https://openenergyplatform.org/ontology/oeo/
+#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/party
+#mapping_set_description: Party and product correspondences reviewed or carried from the candidate graph. This table does not add RDF assertions.
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	predicate_modifier	object_source_version	comment
+dsbp:Organization	skos:closeMatch	org:Organization	semapv:MappingReview		W3C Recommendation, 16 January 2014	The local class describes an organization considered as a party. ORG describes people organized into a community or structure.
+dsbp:Party	skos:closeMatch	foaf:Agent	semapv:MappingReview		FOAF 0.99, 14 January 2014	FOAF Agent includes software and artifacts. Party covers a person or organization as one identity.
+dsbp:Person	skos:closeMatch	foaf:Person	semapv:MappingReview		FOAF 0.99, 14 January 2014	The local class describes a natural person considered as a party. FOAF supplies the general person class.
+dsbp:product/blend-grade-gasoline	skos:broadMatch	oeo:OEO_00000286	semapv:UnspecifiedMatching		OEO v2.14.0	The local term is for a blendstock that will become finished gasoline. OEO motor gasoline includes blending components.
+dsbp:product/butane	skos:broadMatch	oeo:OEO_00320011	semapv:MappingReview	Not	OEO v2.14.0	Butane as a gasoline blendstock is not necessarily an LPG mixture. The OEO target is a mixture. EIA groups separately marketed butanes and mixtures.
+dsbp:product/gasoline	skos:closeMatch	oeo:OEO_00000286	semapv:UnspecifiedMatching		OEO v2.14.0	Both group finished motor gasoline and blending components. OEO describes fuel for land-based spark ignition engines and gives a distillation range.
+dsbp:product/heavy-fuel-oil	skos:broadMatch	oeo:OEO_00010316	semapv:UnspecifiedMatching		OEO v2.14.0	Residual fuel oil is one petroleum product. The OEO class covers mineral oil products more broadly.
+dsbp:product/jet-fuel	skos:closeMatch	oeo:OEO_00000245	semapv:UnspecifiedMatching		OEO v2.14.0	The local product is kerosene-type aviation turbine fuel. The OEO definition describes such fuel and specifies distillation characteristics.
+dsbp:product/kerosene	skos:broadMatch	oeo:OEO_00000246	semapv:UnspecifiedMatching		OEO v2.14.0	The local code list keeps jet fuel separate. The OEO kerosene class covers kerosene-type jet fuel.
+dsbp:product/no-2-fuel-oil	skos:closeMatch	oeo:OEO_00000211	semapv:UnspecifiedMatching		OEO v2.14.0	The local code is No. 2 fuel oil. The OEO heating-oil class describes a wider gas diesel oil group.
+dsbp:product/propane	skos:broadMatch	oeo:OEO_00320011	semapv:MappingReview	Not	OEO v2.14.0	Consumer-grade propane includes commercial grades. The evidence does not establish that all instances belong to OEO's LPG mixture class.
+dsbp:product/reformulated-gasoline	skos:broadMatch	oeo:OEO_00000286	semapv:UnspecifiedMatching		OEO v2.14.0	The local term identifies a regulated gasoline grade. The OEO class covers motor gasoline generally.
+dsbp:product/toluene	skos:broadMatch	oeo:OEO_00140159	semapv:UnspecifiedMatching		OEO v2.14.0	The local term is a petroleum product. The OEO class covers hydrocarbons generally.
+dsbp:product/ulsd	skos:broadMatch	oeo:OEO_00000181	semapv:UnspecifiedMatching		OEO v2.14.0	The local diesel grade uses a sulfur limit. The OEO gas diesel oil class is wider and includes blending components.
+dsbp:product/xylene	skos:broadMatch	oeo:OEO_00140159	semapv:UnspecifiedMatching		OEO v2.14.0	The local term is a petroleum product. The OEO class covers hydrocarbons generally.

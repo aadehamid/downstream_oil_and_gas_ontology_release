@@ -10,9 +10,9 @@
 dsbp:Person a owl:Class ;
     rdfs:label "person"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    rdfs:seeAlso foaf:Person ;
     rdfs:subClassOf dsbp:Party ;
     owl:disjointWith dsbp:Organization ;
-    skos:closeMatch foaf:Person ;
     skos:definition "A party that is a natural person."@en .
 
 dsbp:accountFacet a owl:ObjectProperty ;
@@ -531,8 +531,8 @@ dsbp:worksUnderAgreement a owl:ObjectProperty ;
 dsbp:Organization a owl:Class ;
     rdfs:label "organization"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    rdfs:seeAlso org:Organization ;
     rdfs:subClassOf dsbp:Party ;
-    skos:closeMatch org:Organization ;
     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
 
 <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
@@ -929,7 +929,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/butane> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
     skos:definition "Butane, one of the gasoline blendstocks that the federal excise tax regulations on taxable fuel list."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "butane" ;
@@ -950,7 +950,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/propane> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
     skos:definition "Consumer-grade propane: a normally gaseous paraffinic compound (C3H8), including all products covered by the Natural Gas Policy Act specifications for commercial use, HD-5 propane and ASTM Specification D 1835."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "propane" ;
@@ -1295,7 +1295,7 @@ dsbp:site-type a skos:ConceptScheme ;
 dsbp:Party a owl:Class ;
     rdfs:label "party"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
-    skos:closeMatch foaf:Agent ;
+    rdfs:seeAlso foaf:Agent ;
     skos:definition "A person or an organization, as one identity, whatever roles it plays. It has a legal name, a status and a period it is valid for. Each party is a person or an organization, never both."@en ;
     skos:scopeNote "Customer is not a kind of party. A party becomes a customer by holding a customer role exercised within a customer account."@en .
 

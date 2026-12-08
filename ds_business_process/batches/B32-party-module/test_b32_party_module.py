@@ -208,7 +208,7 @@ def test_p2_the_map_has_one_row_per_item_with_its_decided_status(map_rows, basel
 DEPARTURES = {
     ("retained", "modified"): {"Brand", "CustomerAccount", "Site", "SiteBrandAssignment", "agreement-type/fuel-supply", "atSite", "classValue",
                                "coversBrand", "customer-class", "customer-class/commercial-industrial-end-user",
-                               "party-role/supplier"},
+                               "party-role/supplier", "Party", "Person", "Organization"},
     ("modified", "retained"): {"accountFacet", "creditTerms", "stageProcess"},
     ("retained", "excluded"): {"correspondsTo", "governedBy"},
     ("relabeled", "modified"): {"operating-model/coco", "operating-model/codo", "operating-model/dodo"},
@@ -272,6 +272,36 @@ def test_p3_classes_and_properties_keep_their_axioms(module, baseline, map_rows)
     assert p3(module, baseline, map_rows) == []
     assert (new("governedBy"), None, None) not in module
     assert module.value(new("worksUnderAgreement"), SKOS.definition).startswith("An agreement the role works under")
+
+
+def test_party_mapping_dispositions_are_kept_out_of_the_graph(module):
+    path = PARTY_DIR / "mappings.sssom.tsv"
+    rows = list(csv.DictReader((line for line in path.read_text().splitlines() if not line.startswith("#")),
+                               delimiter="\t"))
+    assert len(rows) == 15
+    assert {r["subject_id"] for r in rows if r["predicate_modifier"] == "Not"} == {
+        "dsbp:product/butane", "dsbp:product/propane",
+    }
+    references = {
+        "foaf": "http://xmlns.com/foaf/0.1/",
+        "org": "http://www.w3.org/ns/org#",
+        "oeo": "https://openenergyplatform.org/ontology/oeo/",
+    }
+    expected = set()
+    metadata_only = {"dsbp:Party", "dsbp:Person", "dsbp:Organization"}
+    for row in rows:
+        subject = new(row["subject_id"].split(":", 1)[1])
+        predicate = SKOS[row["predicate_id"].split(":", 1)[1]]
+        prefix, term = row["object_id"].split(":", 1)
+        target = URIRef(references[prefix] + term)
+        triple = (subject, predicate, target)
+        if row["predicate_modifier"] == "Not" or row["subject_id"] in metadata_only:
+            assert triple not in module
+            assert (subject, RDFS.seeAlso, target) in module
+        else:
+            expected.add(triple)
+    assert expected == {triple for predicate in (SKOS.broadMatch, SKOS.closeMatch)
+                        for triple in module.triples((None, predicate, None))}
 
 
 def test_p3_fails_on_a_copy_with_a_changed_range(module, baseline, map_rows):
@@ -926,7 +956,7 @@ def test_the_manifest_names_the_core_the_questions_and_hashes_its_files(outputs)
     assert m["requires"]["core"]["path"] == "ds_business_process/ontology/core/core.ttl"
     assert set(m["files"]) == {"party.ttl", "party-shapes.ttl"}
     assert m["decisions"] == [
-        b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282",
+        b32.DECISION, b32.REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287",
     ]
     assert m["questions"] == b32.QUESTIONS and m["ontology_iri_status"].startswith("provisional")
     assert m["baseline"] == {"module": "party", "version": "2.1.0",
@@ -1028,7 +1058,7 @@ def test_the_decision_row_holds_the_figures(counts):
     assert cells[2].endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
         cells[2].endswith(" Decided (delegated under DSBP-DEC-0040).")
     assert figures(r"`migration/party-term-map.csv` has N rows: N retained, N relabeled, N modified and N excluded",
-                   row("DSBP-DEC-0136")) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"]]
+                   row("DSBP-DEC-0287")) == [c["rows"], c["retained"], c["relabeled"], c["modified"], c["excluded"]]
     assert figures(r"adds N new terms", cells[2]) == [c["new"]]
     assert figures(r"`migration/party-files.csv` holds the module's N rows", cells[2]) == [c["files"]]
     assert "decided by stand-in" in cells[3] and "decision pack 2" in cells[3]

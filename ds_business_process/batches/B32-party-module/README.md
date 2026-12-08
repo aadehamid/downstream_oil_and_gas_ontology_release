@@ -9,13 +9,13 @@ Status: applied as a candidate, DSBP-DEC-0107 (Decided (delegated under DSBP-DEC
 - **The wave-1 research** read each of the module's items against public sources and gave each a status. `research-dispositions.csv` is its hand-back, copied with its rows unchanged (line endings made LF).
 - **The stand-in's decision pack 2** answered the owner-level questions the research raised (the stand-in arrangement the owner set on 2026-12-01, DSBP-DEC-0104): the vendor role merges into supplier (ORG-S-4); the throughput holder becomes the shipper, and a terminal's storage account holder stays the position holder (ORG-S-5); the 14 products with a public definition stay in this module, with no product module (ORG-S-6); a contract-employer role waits for the core's process-safety processes (ORG-S-7); and the module's `governedBy` is renamed `worksUnderAgreement` (TECH-Q-5).
 - **Decision pack 1, decision 2** sets what the party module keeps; decision pack 7, PTY-S-1, holds the system stages, below; decision pack 8, Part 8, keeps excluded terms off the approved list (all three under DSBP-DEC-0104).
-- **This batch** applies those statuses and decisions term by term. `decisions.csv` holds 64 decisions: each label, definition, scope note and source this batch writes. `new-terms.csv` holds the 12 new terms.
+- **This batch** applies those statuses and decisions term by term. `decisions.csv` holds 67 decisions: each label, definition, scope note and source this batch writes. `new-terms.csv` holds the 12 new terms.
 
 ## What changes
 
 The baseline is 1.2's release `business_architecture/ontology/releases/party/2.1.0/`, which check V1 guards: its 658 terms and 21 source records. They move to `https://w3id.org/ds-bp/ontology/` with their local paths, the module segment dropped, as batch B20 moved the core's terms (DSBP-DEC-0091). The 19 links from the business lifecycle stages to processes move to the new IRIs the core's process map gives their processes.
 
-In all, the map has 679 rows: 104 retained, 3 relabeled, 42 modified and 530 excluded, of which 31 are held. Most of the excluded rows are one company's own systems, fields and system codes, which leave the reference ontology (DSBP-DEC-0006). A held row is excluded for now and says what would bring it back; each note starts "held: ".
+In all, the map has 679 rows: 101 retained, 3 relabeled, 45 modified and 530 excluded, of which 31 are held. Most of the excluded rows are one company's own systems, fields and system codes, which leave the reference ontology (DSBP-DEC-0006). A held row is excluded for now and says what would bring it back; each note starts "held: ".
 
 The module records its pre-release status in `dcterms:rights`. CC BY 4.0 applies on release (DSBP-DEC-0009, decision pack 2, H-4). It takes the title "Downstream Oil and Gas Business Process Ontology: Party", and names 1.2's working files in words where 1.2 cited them by file name.
 
@@ -106,13 +106,24 @@ The batch follows the research's status for every item but these:
 - **Modified to retained (3).** `accountFacet`, `creditTerms` and `stageProcess` keep their definitions; only their notes and links change.
 - **Relabeled to modified (3).** COCO, CODO and DODO take the OECD's spelled-out labels, as the research proposed, and the OECD's definitions too.
 
+The later mapping decision also records Party, Person and Organization as modified. Their class definitions stay the same and the external links change.
+
 A test lists these departures and fails on any other, such as a decision that keeps a held item.
+
+## External mappings
+
+[DSBP-DEC-0287](../../registers/decision-register.md) keeps the Party, Person and Organization correspondences in the [Party SSSOM table](../../ontology/party/mappings.sssom.tsv). The graph uses `rdfs:seeAlso` for navigation. The SKOS mapping predicates would infer that both endpoints are concepts. FOAF Agent also covers software and artifacts. FOAF Person supplies the general person class. ORG Organization describes people organized into a community or structure. [SKOS mapping properties](https://www.w3.org/TR/skos-reference/#mapping) · [FOAF 0.99](https://xmlns.com/foaf/spec/) · [W3C ORG](https://www.w3.org/TR/vocab-org/#org:Organization)
+
+OEO v2.14.0 defines LPG as a mixture. EIA groups separately marketed propane and butanes with mixtures. The 2025 CFR names butane as a gasoline blendstock. The table records the rejected broader mappings for butane and consumer-grade propane. Both retain a see-also link to OEO LPG. The product definitions stay the same. [OEO v2.14.0](https://github.com/OpenEnergyPlatform/ontology/releases/tag/v2.14.0) · [EIA LPG glossary](https://www.eia.gov/tools/glossary/index.php?id=Liquefied%20petroleum%20gases) · [EIA consumer-grade propane](https://www.eia.gov/tools/glossary/index.php?id=Propane#prop_cg) · [2025 CFR](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol18/xml/CFR-2025-title26-vol18-sec48-4081-1.xml)
+
+The table also records the ten carried product mappings. Their OEO targets are OWL classes in the publisher's graph. Review the intended use of those targets when evaluating the complete release. [Package verification](../B72-release-package-inputs/README.md)
+
 
 ## The files map
 
 `migration/party-files.csv` holds the module's 48 rows: 20 migrate-generalized, 19 superseded and 9 exclude, in the columns of the full files map's draft (wave 1). 24 of them name what this batch built. The batch also verifies the synthetic Party examples and question 24a. The examples conform to the Party shapes and the query returns the recorded roles for an example trader. The batch test loads the examples separately from the reference graph. The module guide is available in Markdown and HTML. The change log, catalog record and JSON-LD await the first release. Question 26 resolves a unique recorded role of the requested type on an order. The test covers orders with no role and orders with two buyers. The 9 excluded files are one company's customer systems and question 20b. 7 rows are 1.2's release history (the module's change log and release 2.0.0), excluded by the owner's card of 2026-12-02, "Exclude, note the predecessor" (HC-3); the module's change log will name its 1.2 predecessor and the migration map.
 
-In V3's terms, the approved list has 95 items: each item check V3 sees change, with its reason in the batch test (new, decided, cited anew, re-pointed or rewritten). It names no term or source record the map excludes. Listed under the new namespace, those would read as reference terms, and among them were flows named after commercial systems, a property named after one company and `feeds`. Check V3 in module mode approves each one the module removes by its excluded row in the map instead, and a test fails if one comes back. Check V2 fails an excluded term whose new IRI is in the module, even carried over whole, which V3 cannot see, and an excluded row with no note saying why (Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)). Nor does it name 1.2's ontology header, whose removal V3 also approves by the map, so it holds no 1.2 IRI (the stack check, minor 2). Party's `feeds` stays excluded, and `party.ttl` declares none (NM-1, settled by decision pack 2, TECH-Q-5 (decision pack 8)).
+In V3's terms, the approved list has 98 items: each item check V3 sees change, with its reason in the batch test (new, decided, cited anew, re-pointed or rewritten). It names no term or source record the map excludes. Listed under the new namespace, those would read as reference terms, and among them were flows named after commercial systems, a property named after one company and `feeds`. Check V3 in module mode approves each one the module removes by its excluded row in the map instead, and a test fails if one comes back. Check V2 fails an excluded term whose new IRI is in the module, even carried over whole, which V3 cannot see, and an excluded row with no note saying why (Part 8 check, decided by stand-in under DSBP-DEC-0104 (decision pack 8)). Nor does it name 1.2's ontology header, whose removal V3 also approves by the map, so it holds no 1.2 IRI (the stack check, minor 2). Party's `feeds` stays excluded, and `party.ttl` declares none (NM-1, settled by decision pack 2, TECH-Q-5 (decision pack 8)).
 
 ## Owed
 

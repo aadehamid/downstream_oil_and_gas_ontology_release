@@ -6,7 +6,10 @@ https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contract
 https://uscode.house.gov/us/usc/t15/s2802/
 https://w3id.org/ds-bp/ontology/Brand
 https://w3id.org/ds-bp/ontology/CustomerAccount
+https://w3id.org/ds-bp/ontology/Organization
+https://w3id.org/ds-bp/ontology/Party
 https://w3id.org/ds-bp/ontology/PartyRole
+https://w3id.org/ds-bp/ontology/Person
 https://w3id.org/ds-bp/ontology/Product
 https://w3id.org/ds-bp/ontology/Site
 https://w3id.org/ds-bp/ontology/SiteBrandAssignment

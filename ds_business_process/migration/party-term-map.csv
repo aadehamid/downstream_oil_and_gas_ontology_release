@@ -10,12 +10,12 @@ https://w3id.org/mpc/ontology/modules/party/CustomerSystem,,excluded,"One compan
 https://w3id.org/mpc/ontology/modules/party/DataFlow,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
 https://w3id.org/mpc/ontology/modules/party/ExternalIdentifier,https://w3id.org/ds-bp/ontology/ExternalIdentifier,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/LineOfBusiness,,excluded,"One company's system landscape or business lines (DSBP-DEC-0006; decision pack 1, decision 2)."
-https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
-https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/ontology/Organization,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
+https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
 https://w3id.org/mpc/ontology/modules/party/PartyRelationship,https://w3id.org/ds-bp/ontology/PartyRelationship,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/PartyRole,https://w3id.org/ds-bp/ontology/PartyRole,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/PartyTransactionAssociation,https://w3id.org/ds-bp/ontology/PartyTransactionAssociation,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
-https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
 https://w3id.org/mpc/ontology/modules/party/Product,https://w3id.org/ds-bp/ontology/Product,modified,"definition drops the sentence that spoke of the repository, as the research proposed, and takes EIA's petroleum products; its scope note no longer names one company's annual report or 1.2's working file"
 https://w3id.org/mpc/ontology/modules/party/Site,https://w3id.org/ds-bp/ontology/Site,modified,"definition drops the airport location and the pipeline delivery point, both held; cites the public definitions of its site types"
 https://w3id.org/mpc/ontology/modules/party/SiteBrandAssignment,https://w3id.org/ds-bp/ontology/SiteBrandAssignment,modified,The reference model records assignment dates and treats renewal and conversion separately. The statute supplies the example of distinct franchise outcomes.
