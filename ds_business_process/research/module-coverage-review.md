@@ -144,6 +144,15 @@ Chevron's Operational Excellence Management System sets improvement objectives, 
 
 Perplexity Deep Research proposed two candidate processes. [APQC's downstream framework](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-2) provides a classification comparison. Two operator job pages yielded a missing page and a title without duties. The candidate relies on the ISO process approach, with Chevron and Shell as examples of use in narrower operating contexts.
 
+
+#### Coverage review for Business Process Excellence
+
+Perplexity's follow-up found no additional activity that warrants a third child. Existing evidence supports governing process design and coordinating improvement. Keep the two approved children. Process owners and delivery teams implement changes. Finance controls, process safety management of change, IT delivery and specialist approvals follow their assigned processes.
+
+Two additional originals checked on 8 December 2026 clarify the applicability. API's release announcement for Spec Q1 tenth edition extends the scope to organizations that “provide products for use in the petroleum and natural gas industry.” Its product quality management scope does not prescribe enterprise process ownership. Repsol Lubricants describes quality management for production and marketing and says ISO 9001 “helps to detect and solve errors in these processes.” It corroborates identification and correction of process problems in one downstream business. It gives no basis for a sector-wide process excellence function. [API, Spec Q1 tenth edition, 18 September 2023](https://www.api.org/news-policy-and-issues/news/2023/09/18/api-releases-10th-edition-of-api-spec-q1) · [Repsol Lubricants, Integrated Management System, 18 February 2025](https://lubricants.repsol.com/en/news/sistema-gestion-lae-compromiso-de-calidad-medio-ambiente-y-seguridad/)
+
+Submit the area for coverage review using the approved decisions, the Q87 answer and the boundary cases below. Keep the scope limited to the reference process area. An operator can use the same methods without creating a separate department.
+
 | Candidate | Scope to test |
 | --- | --- |
 | Govern and Design Business Processes | Define or maintain process ownership, boundaries and handoffs. Specify and update activities, process controls and measures. |
