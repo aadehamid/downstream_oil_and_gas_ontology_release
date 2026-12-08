@@ -286,9 +286,11 @@ date. List each skill path and each question once.
 
 Select the form and record from the same request. The predecessor format names
 the form type, and the result identifies the exact pair you supply by SHA-256.
-For each question, it reports the recorded choice and whether the form still
-contains the answer recorded with the suggestion. The command checks the format of the digests
-stored in the evidence. Retain the input files for the answer values and
+For each question, it checks whether the answer in the evidence matches the
+recorded choice. An accepted suggestion records the suggested answer.
+A declined suggestion can record the original answer or the proposed answer
+in the predecessor format. The audit reports whether the form contains that
+recorded answer. It also checks the format of the stored digests. Retain the input files for the answer values and
 reasons. Use the project's signed-plan approval procedure for any source change.
 
 To include this evidence in a proposal, add `--suggestion-evidence "$evidence"`

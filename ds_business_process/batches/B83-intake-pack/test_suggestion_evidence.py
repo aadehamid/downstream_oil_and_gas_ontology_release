@@ -133,3 +133,16 @@ def test_cli_rejects_invalid_forms_without_printing_private_content(tmp_path, ca
     assert read.out == ""
     assert "private" not in read.err.casefold()
     assert "Traceback" not in read.err
+
+
+@pytest.mark.parametrize(("record_index", "answer"), [
+    (0, "An unrelated label"),
+    (2, "An unrelated definition"),
+])
+def test_audit_rejects_an_answer_unsupported_by_the_recorded_choice(audit_inputs, record_index, answer):
+    cat, form, evidence = audit_inputs
+    item = evidence["suggestions"][record_index]
+    item["answer"] = answer
+    form.answers[item["question"]] = answer
+    with pytest.raises(ValueError, match="does not support the recorded answer"):
+        suggestion_evidence.audit(answers.dumps(form).encode(), json.dumps(evidence).encode(), cat)

@@ -101,6 +101,12 @@ def audit(form_bytes, evidence_bytes, cat, *, expected_intake=None):
         if question not in allowed or question in seen:
             raise ValueError("Each suggestion must name a distinct question on this form.")
         seen.add(question)
+        permitted = [item["suggested"]]
+        if not item["accepted"]:
+            # The predecessor saved the proposed answer even when the reviewer declined it.
+            permitted.append(item["current"])
+        if item["answer"] not in permitted:
+            raise ValueError("The suggestion choice does not support the recorded answer.")
         default = [] if isinstance(item["answer"], list) else ""
         kept = intake.answers.get(question, default) == item["answer"]
         results.append({"question": question, "accepted": item["accepted"], "kept": kept})
