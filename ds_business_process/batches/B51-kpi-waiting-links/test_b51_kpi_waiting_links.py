@@ -551,11 +551,15 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
 
 
 # B178 updates these working files after the waiting-link decisions are applied.
-B51_PROPERTY_REVIEW_INPUT_HASHES = {
+B51_REPLAY_INPUT_HASHES = {
     "module": "b657281c3522883c417f55a93d6a27d9f60ac028b3db484093134fc29331496b",
     "manifest": "ce4051606645f7b4dc6afd96ddf9127d262ae409f0b315ccdc81b5b218e299b7",
     "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",
     "approved": "90f07fb50cc4005163d87f46190f0c138c6ba579861734143cdfe42d6cc1cc9c",
+    "answer:q13c-measure-natures": "471b6c31c8c249e3ba88dff2cdada824a5fc6e1afd8d55af21181c0ec7e95bf7",
+    "answer:q28-measure-population": "b1e194f4e43e36223951f8a83fb99583139a9c2359ef2caaec5fc7e6034d8255",
+    "answer:q33b-measure-of-process": "5f0654d8142cce85918e475ee22c8d9c2f440b54e8e21ea6f0b18304ff44ab8d",
+    "answer:q34b-measure-components": "e42527aeab3263150773db689d99a71e5ea94324d284485ecfd360ce02a064a9",
 }
 
 
@@ -571,15 +575,13 @@ def test_working_core_closes_every_approved_decision(tmp_path):
     assert Counter(row["outcome"] for row in report) == {"re-pointed": 85, "already re-pointed": 1, "declined": 4}
     for key, target in b35.OUT.items():
         rebuilt = output[key].encode("utf-8")
-        if key in B51_PROPERTY_REVIEW_INPUT_HASHES:
-            assert hashlib.sha256(rebuilt).hexdigest() == B51_PROPERTY_REVIEW_INPUT_HASHES[key], key
+        if key in B51_REPLAY_INPUT_HASHES:
+            assert hashlib.sha256(rebuilt).hexdigest() == B51_REPLAY_INPUT_HASHES[key], key
         else:
             assert target.read_bytes() == rebuilt, key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
-    added_grain = "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,Facility × reporting period\n"
-    grain = b51.GRAIN_ANSWER.read_text(encoding="utf-8")
-    assert grain.count(added_grain) == 1
-    assert grain.replace(added_grain, "") == output["answer:q29-grain"]
+    expected_grain = "92daa41fc2540300029fe54193dfc31235579e47ddcbbbbd46c45a54342be249"
+    assert hashlib.sha256(output["answer:q29-grain"].encode("utf-8")).hexdigest() == expected_grain
     for name in b51.EIA_QUERIES.values():
         assert b51.GRAIN_ANSWER.with_name(f"{name}.csv").read_text(encoding="utf-8") == output[f"answer:{name}"]
     assert "grain-quotes.csv stays outside the package" in json.loads(output["manifest"])["quotations"]
