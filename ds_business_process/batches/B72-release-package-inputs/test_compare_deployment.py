@@ -6,6 +6,7 @@ import sys
 import pytest
 
 import compare_deployment as compare
+import review_deployment_comparison as review
 
 
 def table(name, kind="MANAGED"):
@@ -88,6 +89,53 @@ def test_comparison_distinguishes_scope_observed_types_lineage_and_definition_fa
     assert all(row.get("table") != "example.sales.noise" for row in rows)
 
 
+def test_table_rename_uses_the_complete_source_set_and_preserves_ambiguity():
+    expected, observed = documents()
+    orders, items = "example.sales.orders", "example.sales.items"
+    old = "example.views.daily_report"
+    first, second, partial, wrong_type = (
+        "example.views.by_day", "example.views.report_copy",
+        "example.views.dailyreport", "example.views.revenue",
+    )
+    expected["tables"].append(declaration(old, kind="VIEW"))
+    expected["table_edges"].extend([edge(orders, old), edge(items, old)])
+    observed["tables"].update({name: table(name, "VIEW") for name in (first, second)})
+    observed["tables"][partial] = table(partial, None)
+    observed["tables"][wrong_type] = table(wrong_type, "METRIC_VIEW")
+    observed["table_edges"].extend(edge(source, target)
+                                  for target in (first, second, wrong_type) for source in (orders, items))
+    observed["table_edges"].append(edge(orders, partial))
+    rows = compare.comparison(expected, observed)["rows"]
+    assert {"kind": "table", "table": old, "status": "not_observed"} in rows
+    assert [row for row in rows if row["kind"] == "table_rename_candidate"] == [{
+        "kind": "table_rename_candidate", "table": old, "status": "review_required",
+        "candidates": [
+            {"name": first, "evidence": ["matching_declared_table_lineage"]},
+            {"name": partial, "evidence": ["names_differ_only_in_punctuation"]},
+            {"name": second, "evidence": ["matching_declared_table_lineage"]},
+        ],
+    }]
+
+
+@pytest.mark.parametrize("managed", [True, False])
+def test_table_rename_by_punctuation_stays_inside_managed_schemas(managed):
+    expected, observed = documents()
+    old = "example.views.revenue_daily"
+    renamed = "example.views.RevenueDaily"
+    expected["tables"].append(declaration(old))
+    if not managed:
+        expected["managed_schemas"].remove("example.views")
+    observed["tables"][renamed.lower()] = table(renamed)
+    cross_schema = "example.sales.revenuedaily"
+    observed["tables"][cross_schema] = table(cross_schema)
+    rows = compare.comparison(expected, observed)["rows"]
+    candidate_rows = [row for row in rows if row["kind"] == "table_rename_candidate"]
+    assert candidate_rows == ([{
+        "kind": "table_rename_candidate", "table": old, "status": "review_required",
+        "candidates": [{"name": renamed, "evidence": ["names_differ_only_in_punctuation"]}],
+    }] if managed else [])
+
+
 def test_comparison_refuses_forged_lineage_or_inventory_identity():
     expected, observed = documents()
     observed["table_edges"].append(edge("example.unscoped.outside", "example.views.summary"))
@@ -101,6 +149,13 @@ def test_comparison_refuses_forged_lineage_or_inventory_identity():
 
 def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     expected, observed = documents()
+    old = "example.views.daily_report"
+    new = "example.views.dailyreport"
+    source = "example.sales.orders"
+    expected["tables"].append(declaration(old))
+    expected["table_edges"].append(edge(source, old))
+    observed["tables"][new] = table(new)
+    observed["table_edges"].append(edge(source, new))
     declaration_path, observation_path = tmp_path / "expected.json", tmp_path / "observed.json"
     declaration_path.write_text(json.dumps(expected))
     observation_path.write_text(json.dumps(observed))
@@ -110,6 +165,16 @@ def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     assert report["observedSha256"] == sha256(observation_path.read_bytes()).hexdigest()
     assert report["expectedSha256"] == sha256(declaration_path.read_bytes()).hexdigest()
     assert report["rows"] == compare.comparison(expected, observed)["rows"]
+    comparison_bytes = result.stdout.encode()
+    decisions = review.export_decisions(comparison_bytes).encode()
+    saved = review.record_decisions(comparison_bytes, decisions)
+    unresolved = set(saved["unresolvedRequiredRows"])
+    by_kind = {row["finding"]["kind"]: row for row in saved["rows"] if row["finding"].get("table") == old}
+    assert by_kind["table"]["id"] in unresolved
+    assert by_kind["table_rename_candidate"]["finding"]["candidates"] == [
+        {"name": new, "evidence": ["matching_declared_table_lineage", "names_differ_only_in_punctuation"]},
+    ]
+    assert by_kind["table_rename_candidate"]["id"] not in unresolved
 
 
 def test_live_collector_shape_becomes_definition_only_evidence():
