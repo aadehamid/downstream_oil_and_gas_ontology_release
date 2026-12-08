@@ -443,3 +443,7 @@ Perplexity confirmed that allocation and identified HM Treasury's Orange Book as
 Context request `ba736e41-f745-4085-a949-bac0aa25c269` retrieved the standards and proxy passages. Request `117f4bf2-bd75-46a5-969d-2154d0342569` checked the original SEC filing dates. Evidence for the operator-specific escalation routes remains with each deployment.
 
 B151 added the two enterprise processes under DSBP-DEC-0267. B153 clarified their boundaries under DSBP-DEC-0270. B157 restored the reciprocal links to site coordination, EHS and cybersecurity under DSBP-DEC-0273. [Core scope and competency question](../batches/B151-enterprise-risk/README.md)
+
+## Predecessor proposal trace
+
+Use the [proposal trace](predecessor-process-proposals.md) to find the current evidence for the earlier process-map suggestions.
