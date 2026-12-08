@@ -1426,9 +1426,10 @@ def test_specialist_model_can_link_to_core_skos_concepts(draft_example):
 def test_tracked_specialist_onboarding_draft_against_staged_core():
     from runpy import run_path
 
-    from rdflib import Graph
+    from rdflib import Graph, URIRef
+    from rdflib.namespace import SH
 
-    from ds_business_process.intake.check_module_draft import FILES, review_draft
+    from ds_business_process.intake.check_module_draft import FILES, review_draft, turtle, validate_draft_shapes
 
     project = render_pack.HERE.parent
     draft = render_pack.HERE / "examples/onboarding/specialist/draft"
@@ -1436,10 +1437,39 @@ def test_tracked_specialist_onboarding_draft_against_staged_core():
     core = project / "ontology/core"
     reference = run_path(str(stage))["prepare_core"](Graph().parse(core / "core.ttl"))
     shapes = Graph().parse(core / "core-shapes.ttl")
-    report = review_draft({name: (draft / name).read_bytes() for name in FILES}, "sample-area", reference, shapes)
+    files = {name: (draft / name).read_bytes() for name in FILES}
+    report = review_draft(files, "sample-area", reference, shapes)
 
     assert report["questions"] == ["Q1"]
     assert report["failingExamples"] == ["missing-process", "not-a-concept", "wrong-scheme"]
+
+    examples = json.loads(files["examples.json"])
+    positive = turtle(examples["pass"], "passing example")
+    data = reference + turtle(files["model.ttl"], "draft model") + positive
+    draft_shapes = turtle(files["shapes.ttl"], "draft shapes")
+    expected_constraints = {
+        "missing-process": SH.MinCountConstraintComponent,
+        "not-a-concept": SH.ClassConstraintComponent,
+        "wrong-scheme": SH.HasValueConstraintComponent,
+    }
+    for case in examples["fail"]:
+        changed = data - turtle(case["remove"], case["id"]) + turtle(case["add"], case["id"])
+        conforms, validation, _ = validate_draft_shapes(changed, draft_shapes)
+        assert not conforms
+        assert expected_constraints[case["id"]] in validation.objects(None, SH.sourceConstraintComponent)
+
+    # The identifier matches the process pattern but is absent from Core.
+    covers_process = URIRef("https://w3id.org/ds-bp/ontology/modules/sample-area/coversProcess")
+    area = URIRef("https://example.org/ds-bp/draft/sample-area/planning-desk")
+    missing_process = URIRef("https://w3id.org/ds-bp/ontology/process/DSBP-P-999999")
+    assert (missing_process, None, None) not in reference
+    data.set((area, covers_process, missing_process))
+    conforms, validation, _ = validate_draft_shapes(data, draft_shapes)
+    assert not conforms
+    violations = set(validation.objects(None, SH.sourceConstraintComponent))
+    assert SH.ClassConstraintComponent in violations
+    assert SH.HasValueConstraintComponent in violations
+    assert SH.PatternConstraintComponent not in violations
 
 
 def test_module_draft_checks_answers_and_each_negative_shape(draft_example):
@@ -1851,7 +1881,7 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     cat = classification.apply(catalogue.load(render_pack.HERE))
     data = {
         "release": cat.release, "commit": "a" * 40, "packageIndexSha256": "b" * 64, "preview": True,
-        "versions": {"kpi": "1.0.0"}, "lists": {name: [] for name in cat.ontology_lists},
+        "versions": {"core": "1.0.0"}, "lists": {name: [] for name in cat.ontology_lists},
     }
     monkeypatch.setattr(render_pack.build_picklists, "build", lambda *args, **kwargs: data)
     pack, source, draft = tmp_path / "pack", tmp_path / "bundle", tmp_path / "draft"
@@ -1864,7 +1894,7 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     form = json.loads(example.read_bytes())
     answer = tmp_path / "answer.json"
     answer.write_text(json.dumps(form), encoding="utf-8")
-    report = {"module": "sample-area", "commit": "a" * 40, "packageIndexSha256": "b" * 64, "requires": {"kpi": "1.0.0"},
+    report = {"module": "sample-area", "commit": "a" * 40, "packageIndexSha256": "b" * 64, "requires": {"core": "1.0.0"},
               "files": {name: "c" * 64 for name in check_module_draft.FILES}}
     mechanical, review = tmp_path / "check.json", tmp_path / "review.json"
     mechanical.write_bytes(check_module_draft.report_bytes(report))
@@ -1882,6 +1912,7 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     assert intake_main([*args, "--propose-module-draft", str(proposal)]) == 0
     checked = json.loads(proposal.read_bytes())["proposal"]
     assert checked["kind"] == "new-drafted-module" and checked["draftFiles"] == report["files"]
+    assert checked["requires"] == {"core": "1.0.0"}
     approval.write_text(json.dumps({
         "format": 2, "scope": "rehearsal", "outcome": "approved", "decision": "TRAINING-1",
         "proposalSha256": sha256(proposal.read_bytes()).hexdigest(),
