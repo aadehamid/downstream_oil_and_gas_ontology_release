@@ -310,3 +310,16 @@ reviewed package versions, the operation approval, observed store identity,
 and before-and-after evidence together. Verify the failed operation and
 its effects before resuming dependent steps. Use the approved store
 replacement or recovery procedure for rollback.
+
+### Trace the 1.2 local Neo4j loader
+
+The [Neo4j loader ledger](../migration/kpi-store-neo4j-loader-files.csv) records the old loader and its tests at `ddf6b68`. The old command selected the newest packages, ran the reference load and model steps, then wrote one store marker after checking the graph and release records.
+
+| 1.2 loader behavior | Current procedure |
+| --- | --- |
+| Select inputs and prepare the projection | [Build from the verified index](README.md#build-the-projection-from-the-verified-package-selection). Keep the completion receipt, source records and reversible RDF. The [projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py) check the selected source and retained output. |
+| Protect the local database and verify a load | [Rehearse on two disposable databases](README.md#rehearse-the-projection-in-disposable-neo4j-databases). The rehearsal checks the ports, database identities, empty state and pinned runtime versions before loading. It keeps the verified load and model review reports and checks exact graph hashes and the Core hierarchy answer before reset. Temporary driver credentials stay outside the bundle. The [rehearsal tests](../batches/B72-release-package-inputs/test_rehearse_neo4j.py) cover these input and report checks. |
+| Use the store marker and reports to decide whether to load again | Use the [read-only reference check](README.md#check-the-neo4j-projection-without-writing) and retain its graph hash and load report. After approval, [copy to an empty database](README.md#copy-the-reference-to-an-empty-neo4j-database-after-approval) or [replace a verified copy](README.md#replace-a-verified-neo4j-reference-copy-after-approval). Both operations require an independently checked source graph. They can confirm an exact retry without rewriting. The [replacement tests](../batches/B72-release-package-inputs/test_replace_neo4j_projection.py) cover target drift, source tags and repeat operations. |
+| Load Logical Model and Technical Graph records and recover after failure | Use the [approved model overlay procedures](README.md#operate-a-logical-model-overlay-after-approval) for the Logical Model and the [reviewed Technical Graph procedure](../ontology/technical-graph/README.md#change-a-reviewed-technical-graph-overlay) for the Technical Graph. Keep their evidence with the reference check. If a target write is interrupted, use the recovery steps for the copy or replacement above. Verify the dedicated database and save its inspection before any separately approved reset. |
+
+Keep the 1.2 force flag and store marker with the frozen workflow. The disposable rehearsal resets its source and target. Record how the approved target operation will obtain a verified source graph before attempting its first copy. The first approved target load and recovery rehearsal remain open.
