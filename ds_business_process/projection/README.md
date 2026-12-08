@@ -465,13 +465,12 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
 For a missing table in a managed schema, the report lists unmodeled
-tables in that schema that have all its declared upstream sources in
-observed table lineage. If there is no lineage match, it lists names
-that match after removing punctuation and ignoring case. When the
-declaration gives a table type, candidates must have that type. The
-report keeps the missing table and any competing candidates. Confirm
-the candidate's meaning with the deployment owner before changing a
-declared name.
+tables in that schema. Each candidate records the evidence that matched.
+A lineage match includes all declared upstream sources in the observed
+table lineage. A name match ignores punctuation and case. When both
+table types are known, they must agree. The report keeps the missing
+table and any competing candidates. Confirm the candidate's meaning
+with the deployment owner before changing a declared name.
 
 The comparison can suggest a column name for review when a currently unmodeled column shares the full historical source set of an unobserved declared column. Review the source columns and the candidate's meaning before treating two names as the same column.
 

@@ -99,7 +99,8 @@ def test_table_rename_uses_the_complete_source_set_and_preserves_ambiguity():
     )
     expected["tables"].append(declaration(old, kind="VIEW"))
     expected["table_edges"].extend([edge(orders, old), edge(items, old)])
-    observed["tables"].update({name: table(name, "VIEW") for name in (first, second, partial)})
+    observed["tables"].update({name: table(name, "VIEW") for name in (first, second)})
+    observed["tables"][partial] = table(partial, None)
     observed["tables"][wrong_type] = table(wrong_type, "METRIC_VIEW")
     observed["table_edges"].extend(edge(source, target)
                                   for target in (first, second, wrong_type) for source in (orders, items))
@@ -107,8 +108,12 @@ def test_table_rename_uses_the_complete_source_set_and_preserves_ambiguity():
     rows = compare.comparison(expected, observed)["rows"]
     assert {"kind": "table", "table": old, "status": "not_observed"} in rows
     assert [row for row in rows if row["kind"] == "table_rename_candidate"] == [{
-        "kind": "table_rename_candidate", "table": old, "candidates": [first, second],
-        "status": "review_required", "evidence": "matching_declared_table_lineage",
+        "kind": "table_rename_candidate", "table": old, "status": "review_required",
+        "candidates": [
+            {"name": first, "evidence": ["matching_declared_table_lineage"]},
+            {"name": partial, "evidence": ["names_differ_only_in_punctuation"]},
+            {"name": second, "evidence": ["matching_declared_table_lineage"]},
+        ],
     }]
 
 
@@ -126,8 +131,8 @@ def test_table_rename_by_punctuation_stays_inside_managed_schemas(managed):
     rows = compare.comparison(expected, observed)["rows"]
     candidate_rows = [row for row in rows if row["kind"] == "table_rename_candidate"]
     assert candidate_rows == ([{
-        "kind": "table_rename_candidate", "table": old, "candidates": [renamed],
-        "status": "review_required", "evidence": "names_differ_only_in_punctuation",
+        "kind": "table_rename_candidate", "table": old, "status": "review_required",
+        "candidates": [{"name": renamed, "evidence": ["names_differ_only_in_punctuation"]}],
     }] if managed else [])
 
 
@@ -146,8 +151,11 @@ def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     expected, observed = documents()
     old = "example.views.daily_report"
     new = "example.views.dailyreport"
+    source = "example.sales.orders"
     expected["tables"].append(declaration(old))
+    expected["table_edges"].append(edge(source, old))
     observed["tables"][new] = table(new)
+    observed["table_edges"].append(edge(source, new))
     declaration_path, observation_path = tmp_path / "expected.json", tmp_path / "observed.json"
     declaration_path.write_text(json.dumps(expected))
     observation_path.write_text(json.dumps(observed))
@@ -163,7 +171,9 @@ def test_cli_binds_metadata_inputs_to_the_comparison_output(tmp_path):
     unresolved = set(saved["unresolvedRequiredRows"])
     by_kind = {row["finding"]["kind"]: row for row in saved["rows"] if row["finding"].get("table") == old}
     assert by_kind["table"]["id"] in unresolved
-    assert by_kind["table_rename_candidate"]["finding"]["candidates"] == [new]
+    assert by_kind["table_rename_candidate"]["finding"]["candidates"] == [
+        {"name": new, "evidence": ["matching_declared_table_lineage", "names_differ_only_in_punctuation"]},
+    ]
     assert by_kind["table_rename_candidate"]["id"] not in unresolved
 
 

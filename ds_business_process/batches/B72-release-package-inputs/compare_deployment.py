@@ -89,21 +89,23 @@ def table_rename_candidates(tables, inventory, managed, expected_edges, observed
         declaration = tables[name]
         schema = name.rsplit(".", 1)[0]
         kind = declaration.get("type")
-        possible = [candidate for candidate, actual in unmodeled.get(schema, {}).items()
-                    if not kind or actual["table_type"].casefold() == kind.casefold()]
         required = declared_sources.get(name, set())
-        matching_sources = [candidate for candidate in possible
-                            if required and required <= observed_sources.get(candidate, set())]
         key = object_name_key(name)
-        matching_name = [candidate for candidate in possible if key and object_name_key(candidate) == key]
-        if matching_sources:
-            evidence, candidates = "matching_declared_table_lineage", matching_sources
-        else:
-            evidence, candidates = "names_differ_only_in_punctuation", matching_name
+        candidates = []
+        for candidate, actual in sorted(unmodeled.get(schema, {}).items()):
+            actual_kind = actual.get("table_type")
+            if kind and actual_kind and actual_kind.casefold() != kind.casefold():
+                continue
+            evidence = []
+            if required and required <= observed_sources.get(candidate, set()):
+                evidence.append("matching_declared_table_lineage")
+            if key and object_name_key(candidate) == key:
+                evidence.append("names_differ_only_in_punctuation")
+            if evidence:
+                candidates.append({"name": spelling(actual), "evidence": evidence})
         if candidates:
             yield {"kind": "table_rename_candidate", "table": declaration["name"],
-                   "candidates": sorted(spelling(inventory[candidate]) for candidate in candidates),
-                   "status": "review_required", "evidence": evidence}
+                   "candidates": candidates, "status": "review_required"}
 
 
 def column_rename_candidates(rows, observed, declared_columns):
