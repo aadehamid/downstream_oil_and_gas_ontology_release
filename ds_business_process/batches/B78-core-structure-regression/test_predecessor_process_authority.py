@@ -874,8 +874,12 @@ def test_field_inventory_tracks_descriptions_lane_codes_and_retirement(predecess
                 assert active_id == str(DS["process/DSBP-P-000399"]), pointer
                 assert label == "reference_definition" and mapped["status"] == "modified", pointer
                 assert "DSBP-DEC-0219" in mapped["note"], pointer
+            if archived_id.endswith("/CM-1-3-4"):
+                assert active_id == str(DS["process/DSBP-P-000492"]), pointer
+                assert label == "reference_definition", pointer
+                assert "DSBP-DEC-0305" in mapped["note"], pointer
             counts[label] += 1
     assert counts == {
         "retired_flag": 1, "office_lane": 7, "company_description": 153, "excluded_group_description": 1,
-        "retained_description": 10, "reference_definition": 43,
+        "retained_description": 9, "reference_definition": 44,
     }

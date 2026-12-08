@@ -544,7 +544,12 @@ def test_build_status_records_the_batch(counts):
 def test_the_skill_gap_is_logged():
     with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(encoding="utf-8", newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if "B42" in r["what_we_did_instead"]]
-    assert len(rows) == 1 and rows[0]["status"] == "open"
+    row, = rows
+    assert row["id"] == "SG-67"
+    assert "direct child lists" in row["status"]
+    assert "PR 162" in row["status"]
+    assert "identity-taxonomy.md" in row["skill_file"]
+    assert "generalization.md" in row["skill_file"]
 
 
 def test_the_historical_core_snapshot_is_reproduced(tmp_path):
