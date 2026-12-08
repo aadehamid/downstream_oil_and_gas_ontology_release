@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+CORE_OUTPUTS = HISTORY["CORE_OUTPUTS"]
 PROC = BUILDER["PROCESS"]
 PARENT = BUILDER["PARENT"]
 PROCESS = PROC[BUILDER["IDENTIFIER"]]
@@ -83,9 +83,12 @@ def test_q108_detects_conflated_work_and_wrong_parent():
     assert results(missing_exchange) == [row for row in expected if row["id"] != "DSBP-P-000912"]
 
 
-def test_core_outputs_reproduce_the_current_files(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_core_outputs_reproduce_b196_history(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in CORE_OUTPUTS.items()}
     args = [part for option, path in outputs.items() for part in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, built in outputs.items():
-        assert built.read_bytes() == RELEASE_FILES[option].read_bytes(), built.name
+        expected_path = CORE_OUTPUTS[option].relative_to(PROJECT.parent)
+        expected = subprocess.check_output(["git", "--no-replace-objects", "show", f"4707cec42ebbd30ee46e585ed54b2eb6818a492a:{expected_path}"],
+                                           cwd=PROJECT.parent)
+        assert built.read_bytes() == expected, built.name
