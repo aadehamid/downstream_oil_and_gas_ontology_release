@@ -8,6 +8,8 @@ from rdflib import Graph, Literal
 from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
+from ds_business_process.validation.dsbp_checks import fixture_defects
+
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_fixture.py"))
 PROJECT = BUILDER["PROJECT"]
@@ -26,6 +28,7 @@ def test_coverage_register_fixture_matches_the_active_level_one_areas():
     }
     fixture = BUILDER["coverage_fixture"]()
     assert isomorphic(fixture, Graph().parse(BUILDER["OUTPUT"]))
+    assert fixture_defects(fixture, core, str(REVIEW)) == []
     records = {
         area: str(fixture.value(row, REVIEW.areaLabel, any=False))
         for row, area in fixture.subject_objects(DCTERMS.subject)
