@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from ds_business_process.intake import (
-    answers, build_picklists, check_answers, suggestion_evidence,
+    answers, build_picklists, catalogue, check_answers, suggestion_evidence,
 )
 
 
@@ -226,6 +226,6 @@ def main(argv=None, *, prog=None):
         parser.error("Supply --prompt, --response and --choices together for record only.")
     try:
         run(args)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, answers.AnswersError, catalogue.CatalogueError) as error:
         parser.exit(2, f"{error}\n")
     return 0
