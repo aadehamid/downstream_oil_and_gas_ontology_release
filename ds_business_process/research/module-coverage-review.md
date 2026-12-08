@@ -93,7 +93,16 @@ dsbp:assuredBy
     dsbp:accessDate "2026-12-08"^^xsd:date .
 ```
 
-The application check must find four scope notes, five citation links, two source records and five additional rows in the source competency answer Q44. Check the complete bibliography for all four properties. Compare the graph against its predecessor to show the definitions, predecessor citations, migration dispositions, edge assertions, domains, ranges and mappings match. Run the existing relationship competency cases on the assembled package. Keep the earlier definition proposal open for a decision on exact wording.
+Both new source PDFs were retrieved successfully and read on December 8, 2026. The retrieved bytes match the copies used in the review.
+
+| Source | Capture time (UTC) | PDF SHA-256 |
+| --- | --- | --- |
+| 29 CFR 1910.119, 2025 annual edition, paragraphs (a), (j), (k) and (o) | 2026-12-08 17:13:52 | `2faac8cb912f208e03751e801f192b80c509c3eb6ccf1dca0d7e04e8903f2721` |
+| IIA Three Lines Model, July 2020, principles 3–5 | 2026-12-08 17:13:52 | `135fe998e17dc31e9e8c2ae3ffcd51485d277119d90cc868e63269ae4989d402` |
+
+The volume's title page states that the Office of the Federal Register, National Archives and Records Administration, publishes the edition. The official edition notice on the second page identifies the Government Publishing Office's role in the edition and its distribution. Use the title-page publisher for both sections from this volume. In the applying batch, correct the existing §1904.31 publisher field in Core and the source registers to the same value. Preserve the section's title, locator and citation scope. [Title 29, volume 5, title page and official edition notice](https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5.pdf)
+
+The application check must find four scope notes, five citation links and two source records. Update Q44 with five citation rows and Q44b with two source rows. Both Q44b rows have empty tier and rank because this change adds no Integration tier assignments. Check Q44a and Q44c for parity. Name the four changed properties and affected bibliography records in the applying batch's V3 approval inputs. Check the complete bibliography for all four properties. Compare the graph against its predecessor to show the definitions, predecessor citations, migration dispositions, edge assertions, domains, ranges and mappings match. Run the existing relationship competency cases on the assembled package. Keep the earlier definition proposal open for a decision on exact wording.
 
 ## First evidence checks
 
@@ -129,7 +138,7 @@ Use the Party module's [approved structural comparisons](../ontology/party/READM
 
 Perplexity identified the RFS product transfer rule as a downstream example. The 2025 annual CFR text identifies the transferor and transferee using names, addresses and registration numbers. Paragraph (a) covers specified ownership transfers and includes exceptions. Paragraph (f)(1) covers biointermediate transfers of title or custody and asks for volume, transfer date and location among the required document details. Paragraph (f)(2) adds requirements for a transfer of title or a transfer to a renewable fuel production facility. A custody transfer to such a facility can therefore meet both triggers for document content without establishing a change of title. [40 CFR 80.1453(a) and (f), July 1, 2025 edition](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf)
 
-Test the Party transaction association and the Logical Model together. Use three biointermediate transfers. Model custody-only delivery to a terminal, custody-only delivery to a renewable fuel production facility, and transfer of title at a third site. In each case find the transferor, transferee, registration references and transfer record. Report the applicable paragraph (f)(1) and (f)(2) reasons separately. A holding role or a registration number alone supplies insufficient evidence for title transfer, a commercial sale or the period for which a Party role is valid. Check whether the current association can represent those answers before proposing any role code or property. Apply the case only within the specified RFS scope.
+Test the Party transaction association and the Logical Model together. Use three biointermediate transfers. Model custody-only delivery to a terminal, custody-only delivery to a renewable fuel production facility, and transfer of title at a third site. In each case find the transferor, transferee, registration references and transfer record. Report the applicable paragraph (f)(1) and (f)(2) reasons separately. A holding role or a registration number alone supplies insufficient evidence for title transfer, a commercial sale or the period for which a Party role is valid. The current Party shape accepts Transfer as a transaction kind. Its closed list has 21 role types and omits Transferor and Transferee. Buyer and Seller assert a sale. Consignor describes a carrier contract and Consignee describes delivery. Check the Logical Model's ability to distinguish the requested roles before proposing additions to the Party code list. Apply the case only within the specified RFS scope.
 
 ### Multimodal fuel movements
 
