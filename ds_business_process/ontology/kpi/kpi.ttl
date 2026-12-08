@@ -98,11 +98,13 @@ dsbp:expression a owl:DatatypeProperty ;
 
 dsbp:grain a owl:DatatypeProperty ;
     rdfs:label "grain"@en ;
-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
+    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/>,
+        <https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range xsd:string ;
-    skos:definition "The time and dimension the measure is stated at, for example daily by refinery."@en .
+    skos:definition "A text description of the level of detail at which the measure applies, including the time interval and dimensions when stated."@en ;
+    skos:scopeNote "The description records intended detail, such as daily by refinery. Whether an observation exists depends on the data. The cited sources discuss fact rows and observation dimensions."@en .
 
 dsbp:hasClassification a owl:ObjectProperty ;
     rdfs:label "has classification"@en ;
@@ -138,12 +140,12 @@ dsbp:includes a owl:DatatypeProperty ;
 
 dsbp:informsProcess a owl:ObjectProperty ;
     rdfs:label "informs process"@en ;
-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
+    dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range skos:Concept ;
     skos:definition "A process the measure informs. The link is context for where the measure is used, not a certification that the process owns or computes it."@en ;
-    skos:scopeNote "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the measure."@en .
+    skos:scopeNote "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the measure. SEC guidance at 85 FR 10570 concerns how management reports its use of metrics in MD&A. The target process and its relationship to the measure are local modeling choices."@en .
 
 dsbp:isMeasureOf a owl:ObjectProperty ;
     rdfs:label "is measure of"@en ;
@@ -178,7 +180,7 @@ dsbp:measureRole a owl:ObjectProperty ;
 
 dsbp:notToBeConfusedWith a owl:ObjectProperty ;
     rdfs:label "not to be confused with"@en ;
-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
+    dcterms:bibliographicCitation "DSBP-DEC-0309. Local editorial link. The scope note explains how the measure definitions differ."@en ;
     rdfs:domain dsbp:MeasureDefinition ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
     rdfs:range dsbp:MeasureDefinition ;
@@ -6255,3 +6257,16 @@ dsbp:Measures a skos:ConceptScheme ;
         m:DSBP-M-000174,
         m:DSBP-M-000175 ;
     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
+
+<https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
+    dcterms:title "Grain"@en ;
+    dcterms:publisher "Kimball Group"@en ;
+    dcterms:hasVersion "Undated publisher web page"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/> a dcterms:BibliographicResource ;
+    dcterms:title "The RDF Data Cube Vocabulary"@en ;
+    dcterms:publisher "World Wide Web Consortium"@en ;
+    dcterms:issued "2014-01-16"^^xsd:date ;
+    dcterms:hasVersion "W3C Recommendation, non-normative section 5.2"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

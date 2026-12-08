@@ -373,6 +373,7 @@ https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/indust
 https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf
 https://www.irs.gov/businesses/small-businesses-self-employed/excise-summary-terminal-activity-reporting-system-exstars
 https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/
+https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
 https://www.law.cornell.edu/cfr/text/17/229.305
 https://www.marathonpetroleum.com/content/documents/Responsibility/Reports_Policies/2026/2025_SASB_Table_RefiningAndMarketing.pdf
 https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Advance_Envr_Stewardship.pdf
@@ -428,5 +429,6 @@ https://www.sec.gov/Archives/edgar/data/821483/000082148321000018/parr-20201231.
 https://www.sec.gov/Archives/edgar/data/821483/000162828026011234/a20251231991earningsreleas.htm
 https://www.sec.gov/Archives/edgar/data/88121/000008812125000017/R20.htm
 https://www.solomoninsight.com/blog/turnaround-maintenance-insights
+https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/
 https://www.w3.org/TR/vocab-dqv/
 https://www.w3.org/TR/vocab-ssn/

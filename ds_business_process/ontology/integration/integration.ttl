@@ -172,5 +172,3 @@ kind:context a skos:Concept ;
 # Review priority for the Mont Belvieu sources (DSBP-DEC-0196).
 <https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> dsbp:evidenceTier tier:sector-sources .
 <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> dsbp:evidenceTier tier:sector-sources .
-
-<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> dsbp:evidenceTier tier:standards .

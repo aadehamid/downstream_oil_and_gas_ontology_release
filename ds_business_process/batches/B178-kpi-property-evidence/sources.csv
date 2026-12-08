@@ -1,0 +1,3 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+kpi-kimball-grain,https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/,Grain,Kimball Group,Undated publisher web page,,2026-12-08,4,practitioner source for design comparison
+kpi-rdf-data-cube,https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/,The RDF Data Cube Vocabulary,World Wide Web Consortium,"W3C Recommendation, non-normative section 5.2",2014-01-16,2026-12-08,1,official standard design comparison
