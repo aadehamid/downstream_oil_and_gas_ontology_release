@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/ds-bp/training/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?domain ?label ?definition WHERE {
+  ?domain skos:inScheme ex:DataDomains ; skos:prefLabel ?label ; skos:definition ?definition .
+}

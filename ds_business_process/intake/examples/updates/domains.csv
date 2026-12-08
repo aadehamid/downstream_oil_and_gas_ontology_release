@@ -1,0 +1,3 @@
+id,label,definition
+yard-stock,Yard stock,A training data domain for stock recorded in a sample yard.
+dock-schedule,Dock schedule,A training data domain for planned arrivals at a sample dock.
