@@ -66,7 +66,9 @@ Q47a's eligible direct edges and follows those edges to downstream
 versions. The answer distinguishes one recorded edge from a multi-step
 path. It lists a data product when the affected asset has an explicit
 membership link. A reported measure appears only when its report names
-the exact affected version. These fields describe separate assertions
+the exact affected downstream version. Q46c also checks the source
+snapshot itself, including a report that names that snapshot directly.
+These fields describe separate assertions
 about the asset and version.
 
 The [expected answer](../../regression/answers/q47c-source-system-deployment-impact.csv)

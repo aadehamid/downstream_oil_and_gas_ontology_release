@@ -278,4 +278,4 @@ def apply_mapping(mapping, discovery_digest, reference, report, readings, assets
         if "runtime" in mapping:
             from technical_execution_evidence import add_runtime
 
-            add_runtime(mapping["runtime"], assets, plans, reference.graph, deployment, graph)
+            add_runtime(mapping["runtime"], assets, plans, reference, deployment, graph)

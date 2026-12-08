@@ -60,7 +60,7 @@ Use the full `catalog.schema.table` name for each asset. Append `--mapping "$map
 
 When the design belongs to a deployment, supply its reviewed Turtle and digest with `--design-graph "$design_graph" --design-sha256 "$design_sha256"`. Put that same digest in the mapping's `design_sha256` field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. [Design and accountability queries](../../batches/B62-technical-graph/README.md#deployed-object-accountability)
 
-The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
+The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Include the verified design Turtle when the product is defined there. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's `profile:` prefix to the deployment namespace followed by `profile/`.
 
 ### Record layers, versions and runs with their evidence
 
@@ -70,7 +70,7 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 
 | Optional list | Fields |
 | --- | --- |
-| `source_databases` | `id` and the active reference `system` IRI. The optional `assets` list identifies discovered members of this database inventory. |
+| `source_databases` | `id` and the active `system` IRI from the reviewed deployment design or the selected reference. The optional `assets` list identifies discovered members of this database inventory. |
 | `versions` | `id` and either a discovered `asset` or a recorded `database` ID. |
 | `runs` | `id`, `builder` with `workspace`, `kind` and `id`, and a `status` IRI from the reference run-status scheme. Use `ended_at` for the recorded end time with its UTC offset. Completed runs require that time. Add `outputs` with the exact version IDs the run generated. |
 | `derivations` | `id`, exact `input` and `output` version IDs, and the `run` that generated the output. |
@@ -79,8 +79,12 @@ Add a `runtime` object when reviewed records identify exact versions, runs or ch
 | `reports` | `id`, reported `version`, and the exact reference `measure` IRI. |
 
 Record a source database only when the reviewed evidence identifies the
-system whose records it holds. Inventory membership identifies which
-assets the database contains. A source snapshot gets its own runtime
+system whose records it holds. Name a deployment system under the
+deployment namespace followed by `systems/`. Give it type `dsbp:System`,
+one English preferred label and one reference system kind. The export
+keeps these identifying facts. Inventory membership identifies which
+assets the database contains. The same reviewed asset may appear in
+more than one inventory. A source snapshot gets its own runtime
 version ID. The deployment records any derivation from that snapshot
 separately. Q47c and Q46c use these system and version links to report
 recorded impact and quality. [Source-system replay](../../batches/B62-technical-graph/README.md#trace-deployment-impact-from-a-source-system)
