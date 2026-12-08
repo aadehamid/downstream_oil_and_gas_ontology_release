@@ -65,6 +65,13 @@ The [overlay checks](../B72-release-package-inputs/test_neo4j_model_lifecycle.py
 
 The predecessor's separate store-emptying command maps to the [dedicated Neo4j inspection and reset](../../projection/README.md#inspect-and-clear-a-dedicated-neo4j-database-after-approval) and [dedicated Fuseki check and reset](../../projection/README.md#check-a-dedicated-local-dataset). Inspect each store before applying its approved reset. Neo4j clears the exact inspected dedicated database in one data transaction and keeps its schema. Fuseki drops the verified package's named graphs from its dedicated dataset. The two commands record outcomes separately, so verify each store before moving on to the next. Databricks keeps its own [indexed notebook procedure](../../projection/README.md#check-replace-or-reset-the-databricks-table).
 
+The predecessor also retained data outside the selected Neo4j store content.
+For that operation, use the [reference-only reset](../../projection/README.md#reset-only-the-verified-neo4j-reference-graph).
+It keeps unrelated nodes, relationships and database schema and refuses links
+across the boundary. Handle each reviewed deployment overlay through its own
+operation. The disposable regression exercised the reference boundary and
+confirmed a second reset made no change.
+
 The [Neo4j reset tests](../B72-release-package-inputs/test_reset_neo4j_projection.py) cover read-only inspection, drift and identity refusal, confirmed empty results and readback. The [Fuseki loader tests](../B72-release-package-inputs/test_load_fuseki.py) cover separate query and update endpoints, refusal of unexpected graphs and verification of an empty dataset. The current commands report each unverified outcome and keep the connection settings out of their reports.
 
 | Predecessor procedure | Current procedure and remaining verification |
