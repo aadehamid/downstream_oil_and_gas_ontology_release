@@ -1146,6 +1146,7 @@ def fresh(tmp_path_factory):
 
 
 HISTORICAL_OUTPUT_HASHES = {
+    "answer:q21a-roles-are-dated": "d672e3e0a33f1458a6773e33c13d69df0d1b07a15215ebbd8f4f63b906688195",
     "shapes": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
     "answer:q20-roles-one-party": "3d75e0cf070a1378a5b91b4e7d64199cea5fba28928d23e50dbcb920b0e461fe",
     "approved": "987162e201c3c6f2a5a2388325738f283c75616165971ecc24c11c0c0d26e68c",
