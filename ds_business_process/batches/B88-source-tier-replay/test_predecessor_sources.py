@@ -113,8 +113,12 @@ def test_supplemental_dispositions_follow_the_exact_source_identity_and_decision
             for row in csv.DictReader(stream)
         )
 
+    current_core = Graph().parse(PROJECT / "ontology/core/core.ttl", format="turtle")
     for source, count in (("urn:epm:comment:6115309253", 11), ("urn:epm:comment:6116668059", 6)):
         row = rows.pop(source)
+        source_iri = URIRef(source)
+        assert not any(current_core.triples((source_iri, None, None)))
+        assert not any(current_core.triples((None, None, source_iri)))
         facts = [fact for fact in dispositions if source in fact["sources"].split()]
         assert row["basis"] == "DSBP-DEC-0093" and row["status"] == "archived" and not row["new_iri"]
         assert source not in cited
