@@ -53,11 +53,38 @@ def proposed_action(finding, declared, observed):
     return None
 
 
+def approved_table_renames(rows):
+    """Match two explicit review decisions before proposing a declared-name change."""
+    accepted = [row for row in rows if row["decision"] == "accept"]
+    missing = {row["finding"]["table"]: row["id"] for row in accepted
+               if row["finding"]["kind"] == "table" and row["finding"]["status"] == "not_observed"}
+    additions = {row["finding"]["table"].lower() for row in accepted
+                 if row["finding"]["kind"] == "table" and row["finding"]["status"] == "unmodeled"}
+    renames = {}
+    used_targets = set()
+    for row in accepted:
+        finding = row["finding"]
+        if finding["kind"] != "table_rename_candidate" or len(finding["candidates"]) != 1:
+            continue
+        original = finding["table"]
+        if original not in missing:
+            continue
+        candidate = finding["candidates"][0]["name"]
+        key = candidate.lower()
+        if key in used_targets or key in additions:
+            raise ValueError("Resolve competing accepted changes for the same observed table before planning.")
+        used_targets.add(key)
+        action = {"operation": "rename_table", "table": original, "value": candidate}
+        renames[row["id"]] = renames[missing[original]] = action
+    return renames
+
+
 def plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, review_bytes):
     """Check source evidence, then derive proposals without writing deployment records."""
     expected, observed = replay(expected_bytes, observed_bytes, comparison_bytes)
     review = verify_record(comparison_bytes, decision_bytes, review_bytes)
     declared = {table["name"].lower(): table["name"] for table in expected["tables"]}
+    renames = approved_table_renames(review["rows"])
     actions = {}
     follow_up = []
     environment_settings = []
@@ -66,7 +93,7 @@ def plan(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revie
             environment_settings.append(row["id"])
         if row["decision"] != "accept":
             continue
-        action = proposed_action(row["finding"], declared, observed)
+        action = renames.get(row["id"]) or proposed_action(row["finding"], declared, observed)
         if action is None:
             follow_up.append(row["id"])
         else:
@@ -99,7 +126,9 @@ def stage(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revi
     expected = json.loads(expected_bytes)
     tables = {table["name"].lower(): table for table in expected["tables"]}
     links = expected.get("table_edges", [])
-    for entry in proposal["actions"]:
+    # Use the original names for other accepted corrections before changing table identity.
+    ordered = sorted(proposal["actions"], key=lambda entry: entry["change"]["operation"] == "rename_table")
+    for entry in ordered:
         change = entry["change"]
         operation = change["operation"]
         if operation == "add_table_edge":
@@ -113,8 +142,10 @@ def stage(expected_bytes, observed_bytes, comparison_bytes, decision_bytes, revi
             new_table = {"name": change["table"], "type": value}
             tables[key] = new_table
             expected["tables"].append(new_table)
-        elif operation == "set_table_spelling":
-            tables[key]["name"] = value
+        elif operation in {"set_table_spelling", "rename_table"}:
+            table = tables.pop(key)
+            table["name"] = value
+            tables[value.lower()] = table
             for link in links:
                 for end in ("source", "target"):
                     if link[end].lower() == key:
