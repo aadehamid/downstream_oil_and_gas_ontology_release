@@ -252,6 +252,53 @@ OSHA's original text sets the bounds of the contractor controls. Perplexity Cont
 - Paragraph (h)(2)(v) states, “The employer shall periodically evaluate the performance of contract employers in fulfilling their obligations as specified in paragraph (h)(3) of this section.” [Periodic evaluation](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119#1910.119(h)(2)(v))
 - Paragraph (h)(2)(vi) states, “The employer shall maintain a contract employee injury and illness log related to the contractor's work in process areas.” [Contract employee log](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119#1910.119(h)(2)(vi))
 
+
+### Purchase orders, receipt and supplier invoices
+
+Procurement & Supply Chain (Goods and Services) currently has Source and Contract Goods and Services (DSBP-P-000822) and Manage Suppliers and Contractors (DSBP-P-000823). The sourcing process selects suppliers and agrees contracts. The supplier management process qualifies and monitors suppliers. The current branch has no child for issuing and maintaining individual purchase orders. DSBP-DEC-0012 places hydrocarbon procurement in its separate commercial scope. [Procurement decision](../registers/decision-register.md)
+
+| Primary source | Activity and limit |
+| --- | --- |
+| Shell, USA Purchase Order General Terms and Conditions, January 2026. The definitions call a purchase order “a written order issued from us to you.” Clauses 23.2 and 24.3 provide for a variation order when Shell agrees to a change. Clause 26.1 calls for requesting confirmation of acceptance after delivery of goods or completion of services. Clause 26.2 lists ways the contract treats acceptance as having occurred. [Shell terms](https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf) | Issuing and changing an order are distinct from confirming completion. Contract acceptance and the internal receipt record can occur under different rules. The document identifies the parties and gives no internal role or system assignment. |
+| Chevron Australia Downstream Fuels, DSC 100 Purchase/Service Order Terms and Conditions, preamble and §§2 and 12. The terms take effect when the company issues the order or the supplier starts performance earlier. Section 12 requires a mutual written agreement for modifications. Section 2 requires invoice detail supporting the charges and provides for payment of undisputed invoices. [Chevron terms](https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf) | Order issuance and agreed modifications have different evidence from supplier invoicing and payment. The terms give no three-way matching rule or universal receipt procedure. |
+| Marathon Petroleum, Create Order Confirmation, steps 5–7. Service confirmations use estimated completion dates and materials confirmations use estimated delivery dates. For pricing or description updates, the supplier contacts the “Buyer via email to update the PO and send a change through to the Ariba Network.” Create Invoice, steps 1–4, starts from the applicable PO. [Order confirmation](https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf) · [Create invoice](https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Invoice_Ariba_Network_05-8-23.pdf) · [Supplier FAQ](https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Frequently_Asked_Questions_5-8-23.pdf) | The guidance supports a separate transaction for each order, supplier confirmation and buyer-issued changes for the covered supplier channel. The confirmation concerns the order. It gives no evidence that goods have been received or that completed services have been accepted. The FAQ limits the channel to notified suppliers and lists separate treatment for hydrocarbons and other exclusions. |
+| Oracle Fusion Cloud Procurement 26D, Match Approval Level Options, Three-Way and Four-Way. Three-way matches the order, receipt and invoice within tolerance. Four-way also checks quantities accepted through inspection. [Oracle Procurement documentation](https://docs.oracle.com/en/cloud/saas/procurement/26d/oapro/match-approval-level-options.html) | This is a published example of configurable Payables controls. It helps distinguish receipt, inspection acceptance and invoice validation. It gives no evidence of a particular refiner's software, control settings or team ownership. |
+
+The three operator originals were checked on 7 December 2026. Perplexity
+helped identify the transaction boundaries. Its BP and Suncor leads need an
+independent read of the originals. The Suncor lead describes historical
+supplier guidance. Keep its date and channel with the evidence if used.
+
+#### Candidate order process
+
+**Issue and Maintain Purchase Orders.** Issue orders for approved goods and
+services requirements. Record supplier confirmations and authorized changes
+to order scope, quantities, price or delivery terms. Resolve or refer order
+exceptions and communicate relevant order status and changes to goods
+receipt or service confirmation.
+
+Keep sourcing and supplier selection in Source and Contract Goods and
+Services. Where a requested order change requires a contract amendment,
+refer the amendment to its assigned authority and update the order after
+approval. Record physical receipt or completed service evidence with the
+receiving or service function. Confirm the separate Finance scope for
+invoice matching and payment before proposing its placement.
+
+Perplexity supported one order process and flagged wording that could
+make closure of all order exceptions a condition for receipt. The revised
+scope lets receiving and service functions use the applicable order
+status and controls. Marathon's partial confirmation and backorder steps
+support keeping order status at the applicable line or quantity. They
+give no universal rule for accepting partial deliveries.
+
+Use these cases to test the boundary. A supplier's proposed price change
+calls for an authorized order update. A delivery discrepancy requires
+receipt evidence independently of the order confirmation. A fee for a
+completed maintenance milestone requires service evidence under the
+applicable terms. A Finance invoice check uses the applicable records and
+tolerances. The goods-receipt, completed-service and Finance processes still
+need more independent operator evidence or applicable standards.
+
 ### Regional optimization
 
 Regional Optimization (DSBP-P-000010) groups crude and feedstock allocation, finished-product allocation, supply-planning master data and finished-goods inventory planning. The evidence distinguishes decisions about the plan from the facts and parameters used to make those decisions. Treat the regional balance as a condition the integrated plan must meet. The evidence reviewed here gives no additional process with its own decision and output.
