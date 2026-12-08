@@ -116,6 +116,7 @@ def load_first(spark, bundle, index, table, *, model_dataset=None, model_sha256=
     dataset, commit, rdfstore = selection(bundle, index, table, model_dataset=model_dataset, model_sha256=model_sha256,
                                           technical_dataset=technical_dataset, technical_sha256=technical_sha256)
     if spark.catalog.tableExists(table):
+        verify_delta_shape(spark, table, rdfstore)
         passed, report = rdfstore.compare(dataset, read_table(spark, table, rdfstore))
         report.update(published=False, action="check-existing")
     else:

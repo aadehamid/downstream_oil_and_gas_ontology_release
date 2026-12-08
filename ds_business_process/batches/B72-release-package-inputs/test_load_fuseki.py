@@ -301,13 +301,43 @@ def test_databricks_first_load_uses_staging_and_rechecks_existing(reviewed_packa
     spark.statements.clear()
     passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
     assert passed and not report["published"] and report["action"] == "check-existing"
-    assert len(spark.statements) == 1 and spark.statements[0].startswith("SELECT ")
+    assert len(spark.statements) == 2
+    assert spark.statements[0] == f"DESCRIBE DETAIL {table}"
+    assert spark.statements[1].startswith("SELECT ")
 
     spark.tables[table].pop()
     spark.statements.clear()
     passed, report = load_databricks_first.load_first(spark, *reviewed_package, table)
     assert not passed and not report["published"]
-    assert len(spark.statements) == 1 and spark.statements[0].startswith("SELECT ")
+    assert len(spark.statements) == 2
+    assert spark.statements[0] == f"DESCRIBE DETAIL {table}"
+    assert spark.statements[1].startswith("SELECT ")
+
+
+
+@pytest.mark.parametrize(("problem", "message"), [
+    ("format", "unpartitioned Delta table"),
+    ("partition", "unpartitioned Delta table"),
+    ("extra_column", "exactly the seven RDF string columns"),
+])
+def test_databricks_first_load_refuses_existing_rows_in_an_incompatible_table(
+    reviewed_package, spark, rdfstore, problem, message,
+):
+    table = "example_catalog.reference_store.rdf_quads"
+    dataset, _, _ = loader.release_dataset(*reviewed_package)
+    rows = rdfstore.to_rows(dataset)
+    spark.tables[table] = rows
+    if problem == "format":
+        spark.detail = {"format": "parquet", "partitionColumns": []}
+    elif problem == "partition":
+        spark.detail = {"format": "delta", "partitionColumns": ["graph"]}
+    else:
+        spark.dtypes = [*spark.dtypes, ("extra", "string")]
+
+    with pytest.raises(ValueError, match=message):
+        load_databricks_first.load_first(spark, *reviewed_package, table)
+    assert spark.tables == {table: rows}
+    assert spark.statements == [f"DESCRIBE DETAIL {table}"]
 
 
 def test_databricks_first_load_leaves_a_concurrently_created_target_alone(reviewed_package, spark):
