@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from hashlib import file_digest, sha256
+from importlib.metadata import PackageNotFoundError, version
 import json
 from pathlib import Path
 import re
@@ -9,11 +10,25 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-import build_index
-import rehearse_fuseki
-import rehearse_neo4j
-import retain_projection_outputs
-import run_indexed_projection
+PYTHON_PACKAGES = {
+    "rdflib": "7.6.0",
+    "pyshacl": "0.40.2",
+    "pyoxigraph": "0.5.13",
+    "neo4j": "6.4.1",
+}
+
+
+def python_package_versions():
+    versions = {}
+    for name, expected in PYTHON_PACKAGES.items():
+        try:
+            actual = version(name)
+        except PackageNotFoundError:
+            raise ValueError(f"Install {name}=={expected} for the store rehearsals.") from None
+        if actual != expected:
+            raise ValueError(f"Use {name}=={expected} for the store rehearsals. Found {actual}.")
+        versions[name] = actual
+    return versions
 
 
 def jar_digest(path):
@@ -33,6 +48,14 @@ def verify_setup(bundle, index_path, robot, fuseki, plugins, *, preview):
     """Bind the setup to selected package bytes and the pinned local drivers."""
     if sys.version_info < (3, 11):
         raise ValueError("Use Python 3.11 or later.")
+    packages = python_package_versions()
+
+    import build_index
+    import rehearse_fuseki
+    import rehearse_neo4j
+    import retain_projection_outputs
+    import run_indexed_projection
+
     bundle = build_index.operator_directory(bundle)
     index_bytes = build_index.read_operator_file(index_path)
     skill = retain_projection_outputs.verify_selection(bundle, index_bytes, preview=preview)
@@ -64,6 +87,7 @@ def verify_setup(bundle, index_path, robot, fuseki, plugins, *, preview):
         "format": 1, "phase": phase,
         "sourceCommit": index["commit"], "indexSha256": sha256(index_bytes).hexdigest(),
         "versions": versions,
+        "pythonPackages": packages,
         "artifacts": {"robot": robot_hash, "fuseki": rehearse_fuseki.JAR_SHA256, **plugin_hashes},
     }
 

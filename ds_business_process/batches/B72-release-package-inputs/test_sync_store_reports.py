@@ -29,7 +29,8 @@ def reports(tmp_path, monkeypatch):
     rdf = {"expected_hash": RDF_HASH, "actual_hash": RDF_HASH, "hashes_equal": True,
            "expected_quads": 2, "actual_quads": 2, "graph_counts": {"urn:graph": [2, 2]}}
     neo = {"sourceCommit": COMMIT, "loadReportSha256": REPORT_HASH, "expectedGraphHash": GRAPH_HASH,
-           "actualGraphHash": GRAPH_HASH, "planned": False, "matches": True, "nodes": 2, "relationships": 1}
+           "actualGraphHash": GRAPH_HASH, "planned": False, "matches": True, "nodes": 2, "relationships": 1,
+           "overlayPresence": {"logicalModel": False, "technicalGraph": False}}
     values = {"neo4j-source": dict(neo, databaseId="source-db"),
               "neo4j-copy": dict(neo, databaseId="copy-db"),
               "fuseki": dict(rdf, commit=COMMIT, action="check", preview=False),
@@ -50,12 +51,14 @@ def reports(tmp_path, monkeypatch):
 
 
 def reconcile(paths):
-    return sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), paths)
+    return sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), paths,
+                          without_logical_model=True, without_technical_graph=True)
 
 
 def test_reconciliation_requires_each_store_on_the_same_verified_selection(reports):
     result = reconcile(reports)
     assert result["passed"]
+    assert result["overlaySelection"] == {"logicalModel": "excluded", "technicalGraph": "excluded"}
     assert result["sourceCommit"] == COMMIT and result["preview"] is False
     assert set(result["stores"]) == set(sync.ROLES)
     assert all(row["status"] == "current" and len(row["reportSha256"]) == 64
@@ -85,6 +88,22 @@ def test_matching_counts_or_success_flags_do_not_mask_store_drift(reports, role,
     result = reconcile(reports)
     assert not result["passed"]
     assert result["stores"][role]["status"] == reason
+
+
+@pytest.mark.parametrize(("presence", "reason"), [
+    (None, "missing-model-presence-observation"),
+    ({"logicalModel": False}, "missing-technical-presence-observation"),
+    ({"logicalModel": True, "technicalGraph": False}, "unexpected-model-content"),
+    ({"logicalModel": False, "technicalGraph": True}, "unexpected-technical-content"),
+])
+def test_refuses_excluded_overlay_content_or_unobserved_presence(reports, presence, reason):
+    path = reports["neo4j-copy"]
+    payload = json.loads(path.read_text())
+    payload["overlayPresence"] = presence
+    path.write_text(json.dumps(payload))
+    result = reconcile(reports)
+    assert not result["passed"]
+    assert result["stores"]["neo4j-copy"]["status"] == reason
 
 
 def test_requires_all_four_store_receipts(reports):
@@ -120,6 +139,37 @@ def test_cli_omitted_report_exits_with_an_unpassed_summary(reports, monkeypatch,
     assert not result["passed"]
     assert result["stores"]["neo4j-copy"]["status"] == "missing-observation"
     assert result["stores"]["databricks"]["status"] == "current"
+
+
+def test_cli_needs_each_overlay_selected_or_excluded_even_when_all_stores_are_current(
+        reports, monkeypatch, capsys):
+    command = ["sync_store_reports.py", "--release-tree", "bundle", "--index", "index",
+               "--projection", "run", "--load-report", "load"]
+    for role, path in reports.items():
+        command.extend(("--" + role, str(path)))
+    monkeypatch.setattr(sys, "argv", command)
+    assert sync.main() == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["overlaySelection"] == {"logicalModel": "not-selected", "technicalGraph": "not-selected"}
+    assert all(row["status"] == "current" for row in result["stores"].values())
+
+    monkeypatch.setattr(sys, "argv", [*command, "--without-logical-model"])
+    assert sync.main() == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["overlaySelection"] == {"logicalModel": "excluded", "technicalGraph": "not-selected"}
+
+    monkeypatch.setattr(sys, "argv", [*command, "--without-logical-model", "--without-technical-graph"])
+    assert sync.main() == 0
+    assert json.loads(capsys.readouterr().out)["passed"]
+
+
+@pytest.mark.parametrize(("name", "prefix"), [
+    ("without_logical_model", "model"), ("without_technical_graph", "technical"),
+])
+def test_reconciliation_refuses_to_select_and_exclude_the_same_overlay(reports, name, prefix):
+    options = {name: True, f"{prefix}_dataset": Path("overlay.nq"), f"{prefix}_sha256": "f" * 64}
+    with pytest.raises(ValueError, match="Select or exclude"):
+        sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports, **options)
 
 
 def test_cli_unreadable_supplied_report_exits_as_an_input_error(reports, monkeypatch, capsys):
@@ -167,7 +217,7 @@ def test_overlays_require_the_model_digest_and_observed_content(reports, monkeyp
                 data.update(change)
         path.write_text(json.dumps(data))
     result = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
-                            model_dataset=Path("model.nq"), model_sha256=digest)
+                            model_dataset=Path("model.nq"), model_sha256=digest, without_technical_graph=True)
     assert result["modelOverlay"] == expected
     assert result["passed"] is (role is None)
     if role is not None:
@@ -258,20 +308,22 @@ def test_reconcile_reviewed_technical_graphs(reports, selection, monkeypatch, tm
             reports[key] = tmp_path / f"{key}-technical-check.json"
         save_technical_store_checks(tmp_path, technical_reports, expected, model_expected, check_digests)
     status = sync.reconcile(Path("bundle"), Path("index"), Path("run"), Path("load"), reports,
-                            technical_dataset=path, technical_sha256=digest, **model_options)
+                            technical_dataset=path, technical_sha256=digest,
+                            without_logical_model=not model_options, **model_options)
     assert status["technicalOverlay"] == expected and status["passed"] is (role is None)
     for key in reports:
         assert status["stores"][key]["status"] == (result if key == role else "current")
 
 
-@pytest.mark.parametrize("role, field", [
-    ("neo4j-copy", "technicalOverlay"), ("databricks", "technical_dataset_sha256"),
+@pytest.mark.parametrize("role, field, kind", [
+    ("neo4j-copy", "technicalOverlay", "technical"), ("databricks", "technical_dataset_sha256", "technical"),
+    ("neo4j-copy", "modelOverlay", "model"), ("fuseki", "model_dataset_sha256", "model"),
 ])
-def test_unselected_technical_graph_does_not_pass(reports, role, field):
+def test_unselected_overlay_does_not_pass(reports, role, field, kind):
     path = reports[role]
     payload = json.loads(path.read_text())
     payload[field] = "unexpected"
     path.write_text(json.dumps(payload))
     result = reconcile(reports)
-    assert result["stores"][role]["status"] == "different-technical-selection"
+    assert result["stores"][role]["status"] == f"different-{kind}-selection"
     assert not result["passed"]

@@ -10,7 +10,8 @@ from rdflib.compare import isomorphic
 from rdflib.namespace import DCTERMS, OWL, RDF
 
 from ds_business_process.intake import (
-    answers, approval, build_picklists, check_answers, checker, core_process_plan, core_process_source, source_patch,
+    answers, approval, build_picklists, check_answers, checker, core_process_plan, core_process_source,
+    source_patch, suggestion_evidence,
 )
 
 RELEASE_FIELDS = {OWL.priorVersion, OWL.versionIRI, OWL.versionInfo, DCTERMS.issued, DCTERMS.modified}
@@ -36,12 +37,15 @@ def release_independent(graph):
 def prove(prior_source, prior_cat, prior_data, prior_digests, source, data, plan_raw, approval_raw, links, *, subset=False):
     selection = check_answers.selected_inputs(prior_data, prior_digests)
     plan = json.loads(plan_raw, object_pairs_hook=approval.unique_fields)
-    if (not isinstance(plan, dict) or set(plan) != {"format", "selection", "request", "proposal"}
+    fields = {"format", "selection", "request", "proposal"}
+    if (not isinstance(plan, dict) or set(plan) - {"suggestionEvidence"} != fields
             or type(plan["format"]) is not int or plan["format"] != 1 or plan["selection"] != selection):
         raise ValueError("The Core plan must identify the verified prior selection.")
     request = answers.from_dict(plan["request"])
     if request.form != "process-map-request":
         raise ValueError("The Core evidence needs a process-map request.")
+    if "suggestionEvidence" in plan:
+        suggestion_evidence.require_summary(plan["suggestionEvidence"], request, prior_cat)
     report = checker.check(prior_cat, prior_data, request)
     if not report.complete:
         raise ValueError("The Core request is incomplete. " + " ".join(report.blocking))

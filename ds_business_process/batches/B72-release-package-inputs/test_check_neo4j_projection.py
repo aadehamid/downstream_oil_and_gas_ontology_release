@@ -71,6 +71,8 @@ def selection(tmp_path, monkeypatch):
             '        if query == "CALL db.info() YIELD id RETURN id":\n'
             '            return Result()\n'
             '        from types import SimpleNamespace\n'
+            '        if "MATCH (:LogicalModel|LogicalModelMarker)" in query:\n'
+            '            return SimpleNamespace(single=lambda strict: {"logicalModel": True, "technicalGraph": True})\n'
             '        from neo4j_model_lifecycle import READ_NODES, READ_EDGES, READ_MARKERS, TECHNICAL\n'
             f'        plans = {{READ_NODES: {MODEL["nodes"]!r}, READ_EDGES: [], '
             f'READ_MARKERS: [{{"labels": ["LogicalModelMarker"], "props": {model.marker(MODEL)!r}, "linked": 0}}]}}\n'
@@ -133,6 +135,8 @@ def test_reads_neo4j_in_read_access_and_reports_equal_or_different_hash(selectio
     assert first["databaseId"] == "database-one"
     assert first["actualGraphHash"] == "b" * 64
     assert first["matches"] is False
+    assert first["overlayPresence"] == {"logicalModel": True, "technicalGraph": True}
+    assert "modelOverlay" not in first and "technicalOverlay" not in first
     assert "fixture-only" not in json.dumps(first)
 
     report = selection[-1]
@@ -146,6 +150,12 @@ def test_reads_neo4j_in_read_access_and_reports_equal_or_different_hash(selectio
 def test_refuses_unverified_tls_and_credential_bearing_addresses(uri):
     with pytest.raises(ValueError, match="verified TLS"):
         sync.login_values(LOGIN.replace(b"neo4j+s://example.test:7687", uri))
+
+
+@pytest.mark.parametrize("name", [b"system", b"SYSTEM"])
+def test_refuses_the_neo4j_system_database(name):
+    with pytest.raises(ValueError, match="data database"):
+        sync.login_values(LOGIN.replace(b"NEO4J_DATABASE=ontology", b"NEO4J_DATABASE=" + name))
 
 
 def test_preview_has_no_store_connection_mode(selection, tmp_path):

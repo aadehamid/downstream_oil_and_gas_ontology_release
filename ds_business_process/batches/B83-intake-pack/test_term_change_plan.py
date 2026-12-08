@@ -383,6 +383,117 @@ def test_each_approval_plan_route_reaches_the_retention_write(
     assert retained.read_bytes() == signed.read_bytes()
 
 
+def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, package):
+    cat, _, source, options = package
+    form = tmp_path / "form.json"
+    request = filled(T2="Reviewed label")
+    request.catalogue_version = cat.version
+    form.write_text(answers.dumps(request), encoding="utf-8")
+    evidence = tmp_path / "operator-evidence.json"
+    data = {
+        "format": 1, "form": request.form, "provider": "by-hand", "assistant": "Private assistant",
+        "model": "", "model_version": "", "endpoint": "", "approved_by": "Private provider approver",
+        "approved_on": "2026-12-01", "asked_on": "2026-12-07", "prompt_sha256": "a" * 64,
+        "output_sha256": "b" * 64, "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "suggestions": [{"question": "T2", "current": "Earlier label", "suggested": "Reviewed label",
+                         "answer": "Reviewed label", "reason": "Private explanation", "accepted": True}],
+    }
+    evidence.write_text(json.dumps(data), encoding="utf-8")
+    original = evidence.read_bytes()
+
+    args = ["check", str(form), *options]
+    bind = ["--suggestion-evidence", str(evidence)]
+    plan = tmp_path / "plan.json"
+    assert intake_main([*args, *bind, "--propose-term-change", str(plan)]) == 0
+    plan_bytes = plan.read_bytes()
+    unbound = tmp_path / "without-suggestions.json"
+    assert intake_main([*args, "--propose-term-change", str(unbound)]) == 0
+    assert json.loads(plan_bytes)["request"] == json.loads(unbound.read_bytes())["request"]
+    alias = tmp_path / "evidence-alias.json"
+    alias.symlink_to(evidence)
+    with pytest.raises(SystemExit) as aliased:
+        intake_main([*args, *bind, "--propose-term-change", str(alias)])
+    assert aliased.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert alias.is_symlink() and evidence.read_bytes() == original
+
+    summary = json.loads(plan_bytes)["suggestionEvidence"]
+    assert summary["evidenceSha256"] == sha256(original).hexdigest()
+    assert summary["formSha256"] == sha256(form.read_bytes()).hexdigest()
+    assert summary["suggestions"] == [{"question": "T2", "accepted": True, "kept": True}]
+    assert b"Private" not in plan_bytes
+
+    signed = tmp_path / "approval.json"
+    signed.write_text(json.dumps(approvals(plan_bytes)), encoding="utf-8")
+    verify = [*args, "--verify-term-change", str(plan), "--approval", str(signed)]
+    assert intake_main([*verify, *bind]) == 0
+    assert "Approval record DSBP-DEC-9999 matches" in capsys.readouterr().out
+    retained = tmp_path / "retained-approval.json"
+    assert intake_main([*verify, *bind, "--retain-approval", str(retained)]) == 0
+    assert retained.read_bytes() == signed.read_bytes()
+
+    with pytest.raises(SystemExit) as absent:
+        intake_main(verify)
+    assert absent.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+
+    with pytest.raises(SystemExit) as protected:
+        intake_main([*verify, *bind, "--retain-approval", str(evidence)])
+    assert protected.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert evidence.read_bytes() == original
+
+    evidence.write_bytes(original + b"\n")
+    with pytest.raises(SystemExit) as edited:
+        intake_main([*verify, *bind])
+    assert edited.value.code == 2
+    assert "differs from the saved term change plan" in capsys.readouterr().err
+    assert not list(source.glob("approval*"))
+
+
+@pytest.mark.parametrize(("selector", "output", "kind", "extra"), [
+    ("--verify-term-change", "--retain-approval", "measure-term-change", ()),
+    ("--verify-term-change", "--stage-source-patch", "measure-term-change", ()),
+    ("--verify-new-vocabulary", "--stage-vocabulary-source", "new-vocabulary", ("--vocabulary-evidence", "vocab.json")),
+    ("--verify-new-vocabulary", "--stage-vocabulary-registration", "new-vocabulary", ("--vocabulary-evidence", "vocab.json")),
+    ("--verify-reference-table", "--stage-reference-table-source", "new-reference-table", ("--reference-table-evidence", "table.json")),
+    ("--verify-reference-table", "--stage-reference-table-registration", "new-reference-table", ("--reference-table-evidence", "table.json")),
+    ("--verify-module-draft", "--stage-module-draft-registration", "new-drafted-module",
+     ("--draft-folder", "draft", "--draft-check", "check.json", "--draft-review", "review.json")),
+    ("--verify-module-draft", "--rehearse-module-registration", "new-drafted-module",
+     ("--draft-folder", "draft", "--draft-check", "check.json", "--draft-review", "review.json")),
+])
+def test_approval_outputs_protect_the_suggestion_evidence_path(
+    tmp_path, monkeypatch, capsys, package, selector, output, kind, extra
+):
+    from ds_business_process.intake import check_answers
+
+    _, _, _, options = package
+    major = kind != "measure-term-change"
+    roles = approval.NEW_MODULE_ROLES if major else {"data-owner", "architect"}
+    evidence = tmp_path / "suggestions.json"
+    evidence_bytes = b'{"private": "operator-provided example; the plan builder is stubbed"}'
+    evidence.write_bytes(evidence_bytes)
+    document = {
+        "selection": {"preview": True},
+        "proposal": {"kind": kind, "route": "major" if major else "patch",
+                     "signOffStatements": {role: "Approved." for role in roles}},
+        "suggestionEvidence": {"evidenceSha256": sha256(evidence_bytes).hexdigest()},
+    }
+    report = SimpleNamespace(text=lambda: "Complete request.\n", complete=True)
+    monkeypatch.setattr(check_answers, "check_request", lambda *args, **kwargs: (report, document))
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    signed = tmp_path / "approval.json"
+    signed.write_text(json.dumps(approvals(plan.read_bytes(), major=major, preview=True)), encoding="utf-8")
+    with pytest.raises(SystemExit) as refused:
+        intake_main(["check", str(tmp_path / "form.json"), *options, "--preview", selector, str(plan), *extra,
+                     "--approval", str(signed), "--suggestion-evidence", str(evidence), output, str(evidence)])
+    assert refused.value.code == 2
+    assert "Output would replace a protected input" in capsys.readouterr().err
+    assert evidence.read_bytes() == evidence_bytes
+
+
 @pytest.mark.parametrize(("source", "locator", "message"), [
     ("", "", "public source IRI"),
     (str(PUBLIC), "", "supporting locator"),

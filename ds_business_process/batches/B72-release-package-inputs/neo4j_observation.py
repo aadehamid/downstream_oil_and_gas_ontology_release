@@ -52,18 +52,22 @@ def observe(tx):
     if not isinstance(identity, str) or not identity:
         raise ValueError('missing database identity')
     observed = {key: observe_overlay(tx, overlay=scopes[key]) for key in overlays}
-    return graph, identity, observed
+    presence = tx.run('''
+        RETURN EXISTS { MATCH (:LogicalModel|LogicalModelMarker) } AS logicalModel,
+               EXISTS { MATCH (:Tech|TechGraphMarker) } AS technicalGraph
+    ''').single(strict=True)
+    return graph, identity, observed, dict(presence)
 
 try:
     with GraphDatabase.driver(login['NEO4J_URI'],
                               auth=(login['NEO4J_USERNAME'], login['NEO4J_PASSWORD']),
                               connection_timeout=5, max_transaction_retry_time=0) as driver:
         with driver.session(database=login['NEO4J_DATABASE'], default_access_mode=READ_ACCESS) as session:
-            (actual, nodes, relationships, _), database_id, observed = session.execute_read(observe)
+            (actual, nodes, relationships, _), database_id, observed, presence = session.execute_read(observe)
 except Exception:
     sys.exit(3)
 report.update(actualGraphHash=actual, nodes=nodes, relationships=relationships,
-              databaseId=database_id, matches=actual == expected)
+              databaseId=database_id, matches=actual == expected, overlayPresence=presence)
 for key, content in observed.items():
     report[key].update(observed=content, matches=matches_expectation(content, overlays[key]))
 print(json.dumps(report))

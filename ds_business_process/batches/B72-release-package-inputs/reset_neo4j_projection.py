@@ -26,7 +26,7 @@ def fields_hash(values):
     return sha256(json.dumps(values, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def inventory(tx, hash_graph, dump):
+def inventory(tx, hash_graph, dump, *, reference_only=False):
     identity = tx.run("CALL db.info() YIELD id, name RETURN id, name").single(strict=True)
     reference_hash, reference_nodes, reference_edges, _ = hash_graph(tx)
     nodes, edges = dump(tx)
@@ -35,7 +35,7 @@ def inventory(tx, hash_graph, dump):
                             RETURN name, type, entityType, labelsOrTypes, properties, propertyType ORDER BY name""").data()
     indexes = tx.run("""SHOW INDEXES YIELD name, type, entityType, labelsOrTypes, properties, owningConstraint, options
                         RETURN name, type, entityType, labelsOrTypes, properties, owningConstraint, options ORDER BY name""").data()
-    return {
+    result = {
         "databaseId": identity["id"], "databaseName": identity["name"],
         "actualGraphHash": reference_hash, "nodes": reference_nodes, "relationships": reference_edges,
         "totalNodes": len(nodes), "totalRelationships": len(edges),
@@ -43,10 +43,19 @@ def inventory(tx, hash_graph, dump):
         "databaseContentSha256": fields_hash([nodes, edges]),
         "databaseSchemaSha256": fields_hash([constraints, indexes]),
     }
+    if reference_only:
+        reference = {node["id"] for node in nodes if "Resource" in node["labels"]}
+        other_nodes = [node for node in nodes if node["id"] not in reference]
+        other_edges = [edge for edge in edges if edge["s"] not in reference and edge["o"] not in reference]
+        boundary = sum((edge["s"] in reference) != (edge["o"] in reference) for edge in edges)
+        result.update(referenceOnly=True, nonReferenceContentSha256=fields_hash([other_nodes, other_edges]),
+                      referenceBoundaryRelationships=boundary)
+    return result
 
 
-def transact(tx, *, action, name, expected_hash, previous, hash_graph, dump):
-    before = inventory(tx, hash_graph, dump)
+def transact(tx, *, action, name, expected_hash, previous, hash_graph, dump, reference_only=False):
+    scope = {"reference_only": True} if reference_only else {}
+    before = inventory(tx, hash_graph, dump, **scope)
     if before["databaseName"] != name or not before["databaseId"]:
         raise RefusedReset("The connection does not identify the configured Neo4j database.")
     if action == "inspect":
@@ -55,17 +64,42 @@ def transact(tx, *, action, name, expected_hash, previous, hash_graph, dump):
     identity = ("databaseName", "databaseId", "databaseSchemaSha256")
     if any(before[key] != previous[key] for key in identity):
         raise RefusedReset("The database identity or schema differs from the saved inspection.")
-    if not before["totalNodes"] and not before["totalRelationships"]:
+    if reference_only:
+        if before["referenceBoundaryRelationships"]:
+            raise RefusedReset("A relationship crosses the reference boundary. Review the deployment overlay before resetting.")
+        if before["nonReferenceContentSha256"] != previous["nonReferenceContentSha256"]:
+            raise RefusedReset("The content outside the reference differs from the saved inspection.")
+        if not before["nodes"] and not before["relationships"]:
+            return {"changed": False, "after": before}
+    elif not before["totalNodes"] and not before["totalRelationships"]:
         return {"changed": False, "after": before}
+
     if (before["actualGraphHash"] != expected_hash
             or before["databaseContentSha256"] != previous["databaseContentSha256"]):
         raise RefusedReset("The database content differs from the saved inspection.")
-    tx.run("MATCH (node) DETACH DELETE node").consume()
-    after = inventory(tx, hash_graph, dump)
-    if (after["totalNodes"] or after["totalRelationships"]
-            or any(after[key] != before[key] for key in identity)):
-        raise RefusedReset("The reset did not leave the selected database empty with its original schema.")
+    if reference_only:
+        tx.run("MATCH (:Resource)-[edge]->(:Resource) DELETE edge").consume()
+        # Plain DELETE refuses any relationship that still connects a reference node.
+        tx.run("MATCH (node:Resource) DELETE node").consume()
+    else:
+        tx.run("MATCH (node) DETACH DELETE node").consume()
+    after = inventory(tx, hash_graph, dump, **scope)
+    if any(after[key] != before[key] for key in identity) or not reset_verified(after, before, reference_only):
+        raise RefusedReset("The reset did not preserve the selected data boundaries and original schema.")
     return {"changed": True, "after": after}
+
+
+def reset_verified(after, before, reference_only):
+    if any(type(after.get(key)) is not int or after[key] != 0 for key in ("nodes", "relationships")):
+        return False
+    if reference_only:
+        return (after.get("referenceOnly") is True
+                and after.get("nonReferenceContentSha256") == before["nonReferenceContentSha256"]
+                and type(after.get("referenceBoundaryRelationships")) is int
+                and after["referenceBoundaryRelationships"] == 0
+                and all(type(after.get(total)) is int and after[total] == before[total] - before[count]
+                        for total, count in (("totalNodes", "nodes"), ("totalRelationships", "relationships"))))
+    return all(type(after.get(key)) is int and after[key] == 0 for key in ("totalNodes", "totalRelationships"))
 
 
 WORKER = """
@@ -92,7 +126,7 @@ try:
             execute = session.execute_read if action == 'inspect' else session.execute_write
             result = execute(unit_of_work(timeout=120)(transact), action=action, name=login['NEO4J_DATABASE'],
                              expected_hash=request['expected_hash'], previous=request['previous'],
-                             hash_graph=hash_graph, dump=dump)
+                             hash_graph=hash_graph, dump=dump, reference_only=request.get('reference_only', False))
 except RefusedReset as error:
     print(json.dumps({'refused': str(error)}))
     sys.exit(1)
@@ -120,7 +154,7 @@ def is_digest(value):
     return isinstance(value, str) and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
 
 
-def validate_inspection(receipt, expected, name):
+def validate_inspection(receipt, expected, name, *, reference_only=False):
     if (not isinstance(receipt, dict) or neo4j_result(receipt, expected) != "current"
             or receipt.get("databaseName") != name
             or not isinstance(receipt.get("databaseId"), str) or not receipt["databaseId"].strip()
@@ -128,9 +162,15 @@ def validate_inspection(receipt, expected, name):
             or any(type(receipt.get(total)) is not int or receipt[total] < receipt[reference]
                    for total, reference in (("totalNodes", "nodes"), ("totalRelationships", "relationships")))):
         raise ValueError("Use the saved inspection of this database and verified reference projection.")
+    if (receipt.get("referenceOnly", False) is not reference_only
+            or reference_only and (type(receipt.get("referenceBoundaryRelationships")) is not int
+                                   or receipt["referenceBoundaryRelationships"] != 0
+                                   or not is_digest(receipt.get("nonReferenceContentSha256")))):
+        raise ValueError("Use an inspection of the selected reset scope with no reference boundary relationships.")
 
 
-def run(bundle, index, projection, load_report, *, action, login_path=None, inspection=None, preview=False):
+def run(bundle, index, projection, load_report, *, action, login_path=None, inspection=None, preview=False,
+        reference_only=False):
     if action not in {"inspect", "reset"}:
         raise ValueError("Select inspect or reset.")
     if (action == "reset") != (inspection is not None) or (action == "reset" and login_path is None):
@@ -141,21 +181,22 @@ def run(bundle, index, projection, load_report, *, action, login_path=None, insp
         scratch, manifest, report, commit, separator, _ = verified
         expected = observe(scratch, manifest, report, commit=commit, separator=separator, login=None)
         if login_path is None:
-            return expected
+            return {**expected, "referenceOnly": True} if reference_only else expected
         login = read_login(login_path, bundle, projection)
         previous = None
         if inspection is not None:
             previous = json.loads(indexer.read_operator_file(inspection))
-            validate_inspection(previous, expected, login["NEO4J_DATABASE"])
+            validate_inspection(previous, expected, login["NEO4J_DATABASE"], reference_only=reference_only)
         result = apply(scratch, {"action": action, "expected_hash": expected["expectedGraphHash"],
-                                 "login": login, "previous": previous})
+                                 "login": login, "previous": previous, "reference_only": reference_only})
         if action == "inspect":
-            return {**expected, **result, "planned": False,
-                    "matches": result["actualGraphHash"] == expected["expectedGraphHash"]}
+            matches = result["actualGraphHash"] == expected["expectedGraphHash"]
+            if reference_only:
+                matches = matches and result["referenceBoundaryRelationships"] == 0
+            return {**expected, **result, "planned": False, "matches": matches}
         after = result.get("after")
         if (not isinstance(result.get("changed"), bool) or not isinstance(after, dict)
-                or any(type(after.get(key)) is not int or after[key] != 0
-                       for key in ("totalNodes", "totalRelationships", "nodes", "relationships"))
+                or not reset_verified(after, previous, reference_only)
                 or any(after.get(key) != previous[key]
                        for key in ("databaseId", "databaseName", "databaseSchemaSha256"))):
             raise UnconfirmedReset("Neo4j did not confirm empty contents. Check the database before retrying.")
@@ -173,11 +214,13 @@ def main():
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--login", type=Path)
     parser.add_argument("--inspection", type=Path)
+    parser.add_argument("--reference-only", action="store_true")
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
     try:
         result = run(args.release_tree, args.index, args.projection, args.load_report,
-                     action=args.action, login_path=args.login, inspection=args.inspection, preview=args.preview)
+                     action=args.action, login_path=args.login, inspection=args.inspection, preview=args.preview,
+                     reference_only=args.reference_only)
     except RefusedReset as error:
         parser.exit(1, f"{error}\n")
     except UnconfirmedReset as error:

@@ -17,7 +17,8 @@ STATES = {
 }
 KINDS = {
     "schema", "table", "table_type", "column", "columns", "column_type", "table_edge",
-    "metric_view_definition", "metric_view_source", "column_rename_candidate", "lineage_freshness",
+    "metric_view_definition", "metric_view_source", "table_rename_candidate", "column_rename_candidate",
+    "lineage_freshness",
 }
 REQUIRED_DIFFERENCES = {"table", "column", "table_edge"}
 COLUMNS = ("id", "comparison_sha256", "row_sha256", "status", "finding", "decision", "decided_by", "note")

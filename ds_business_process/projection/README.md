@@ -268,6 +268,52 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
+### Reset only the verified Neo4j reference graph
+
+To keep unrelated data in the named database, add `--reference-only` to both
+the inspection and the approved reset. The inspection records the complete
+database fingerprint and any relationship between reference content and
+other nodes. Use only the saved inspection for the same scope and database.
+
+The reset refuses connections between reference content and other nodes.
+Remove approved deployment overlays through their own procedures before
+making a fresh inspection. Keep other writers stopped through the reset.
+The transaction deletes the selected reference's internal relationships
+and its nodes, verifies the remaining content, and retains the schema.
+If a relationship still attaches to a selected node, Neo4j refuses the
+deletion and rolls back the transaction.
+[Neo4j DELETE](https://neo4j.com/docs/cypher-manual/current/clauses/delete/)
+
+### Copy the reference to an empty Neo4j database after approval
+
+Use a dedicated Neo4j database on the target server and keep other writers
+stopped through verification. Save the incoming [source check](#check-the-neo4j-projection-without-writing).
+Run the [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval)
+with the incoming package and the target login. Save its JSON as
+`target_inspection`. The empty database reports zero nodes and relationships
+and exits 1 because it does not yet hold the reference graph.
+
+Set `bundle`, `index`, `output` and `load_report` to the verified incoming
+selection. Run the file-only plan before applying the approved copy. Add
+`--preview` only when planning with a marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --first-copy --plan
+```
+
+For the approved operation, replace `--plan` with `--target-login "$target_login"
+--source-login "$source_login" --source-check "$source_check"
+--target-inspection "$target_inspection"`. The command checks the source in a
+read-only transaction and checks source node and relationship tags against
+the indexed packages. In one target transaction it verifies the saved database
+identity, schema and empty contents, copies the reference, and checks the
+result before it commits. Keep the report and a fresh target check. If the
+connection fails, check whether the target holds the exact incoming graph
+before retrying. The same inputs can confirm an exact copy without rewriting it.
+
 ### Replace a verified Neo4j reference copy after approval
 
 Keep the incoming and previous package indexes, offline projections and validated load reports. Run a [read-only check](#check-the-neo4j-projection-without-writing) on the verified incoming source and an [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval) on the target holding the previous package. Keep both results with the approved operation.
@@ -284,9 +330,60 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --previous-projection "$previous_output" --previous-load-report "$previous_load_report" --plan
 ```
 
-After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
+After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. The command checks source node and relationship tags against the indexed packages. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
 
 Keep the operation report and the fresh target check for the incoming release. A refusal returns 1, invalid inputs return 2, and an unconfirmed result returns 3. If a connection fails during the change, run the read-only target check for both releases. A confirmed incoming graph completes the change. A confirmed previous graph allows the same operation to be retried after checking the saved inspection. Use the deployment backup procedure if neither report matches.
+
+### Read module provenance and copy evidence
+
+The copy writes the reference graph to a dedicated Neo4j database. Use the
+verified package catalog for module version IRIs. Read each indexed package's
+manifest and `dcterms:requires` statements for its exact dependency pins.
+This is the field mapping from the predecessor's administrative records.
+
+| Predecessor record | Current evidence |
+| --- | --- |
+| Module identity, version and dependency pin | Use the module RDF's ontology and version IRIs, the version in the index and the exact `dcterms:requires` targets. |
+| Per-module release record | Use the individual indexed catalog for the module, version and download URL. The index pins the shapes hash. The validated load report records the overall conformance, constraints, violations and projection method. Use the copy's UTC start and finish from the operator log. |
+| Readiness marker | Use the selected catalog for the dataset list and the catalog file hash pinned in the index for file identity. The load report retains the input fingerprint and expected graph hash. The target check records the live graph hash and node and relationship counts. Use the index for the release name and source commit, and the saved check for the target database identity. Record the check time in the operator log. |
+
+Keep the package index, load report, copy operation report, fresh read-only
+target check and operator log together in the restricted deployment evidence
+directory outside the checkout and package. In the log, record the package
+index SHA-256 digest and the database ID from the target check. Make sure
+the target check and copy report identify the same database. Use the
+workstation's UTC clock to record when the copy command starts and exits.
+Run the read-only check after the copy exits. Record when the check command
+exits. Add the SHA-256 digests of the two reports to identify the exact files
+for those times.
+
+Use this evidence for the release and readiness checks that previously read
+an in-database release record and marker. For the predecessor sync check, use
+[the saved store comparison](#compare-the-store-check-reports) and its
+[readiness tests](../batches/B72-release-package-inputs/test_sync_store_reports.py).
+Retain the evidence before directing readers to the new copy. Repeat the
+read-only check after any write. Save each repeated check as a new file and
+append a log entry with its UTC completion time, digest, package index
+digest and verified target database ID. Keep the earlier check and entry. Use the exact-retry procedure if the copy outcome is
+uncertain. The target transaction commits the graph. The subsequent read-only
+check records the observed result.
+
+Deployment consumer compatibility remains open. Before rollout, inventory
+client queries and readiness checks that use the predecessor's administrative
+nodes. Move them to the verified package metadata and saved target
+observations, or retain their required interface in the deployment. Verify
+this with the deployment owner. Use the separate deployment procedures for
+Logical Model and Technical Graph overlays. The [overlay operation tests](../batches/B72-release-package-inputs/test_operate_neo4j_models.py)
+check their verified reference binding and database scope.
+
+DSBP-DEC-0285 and its [evidence record](../research/neo4j-copy-provenance.md) record the conditional delegated approval
+on December 7, 2026. It requires a trace of the old records, verified package
+inputs, target-bound evidence, and a check of consumer readiness. DCAT 3
+section 1 leaves catalog deployment open. Section 6.5 describes a catalog
+record as a registration in a catalog. PROV-O section 1 supports exchange
+of provenance across systems. Neo4j documents the database transaction
+separately from its default read isolation.
+[DCAT 3](https://www.w3.org/TR/vocab-dcat-3/#Class:Catalog_Record) · [PROV-O](https://www.w3.org/TR/prov-o/#introduction) · [Neo4j transactions](https://neo4j.com/docs/operations-manual/current/database-internals/transaction-management/) · [Neo4j concurrent access](https://neo4j.com/docs/operations-manual/current/database-internals/concurrent-data-access/)
 
 ## Rehearse the release in Fuseki
 
@@ -464,6 +561,14 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
 
 The report records the SHA-256 hash of each input. It distinguishes case and type differences, objects outside the requested scope, records the session did not observe and relationships with unavailable evidence. A direct edge can be supported by table lineage, the metric-view definition or both. A table absent from the inventory may be outside the session's permissions. Review unmodeled rows with the deployment owner before proposing a change. Use the [remaining deployment checks](../KNOWN-OPEN-ITEMS.md#checks-for-the-target-deployment-tools) for review and correction.
 
+For a missing table in a managed schema, the report lists unmodeled
+tables in that schema. Each candidate records the evidence that matched.
+A lineage match includes all declared upstream sources in the observed
+table lineage. A name match ignores punctuation and case. When both
+table types are known, they must agree. The report keeps the missing
+table and any competing candidates. Confirm the candidate's meaning
+with the deployment owner before changing a declared name.
+
 The comparison can suggest a column name for review when a currently unmodeled column shares the full historical source set of an unobserved declared column. Review the source columns and the candidate's meaning before treating two names as the same column.
 
 To check lineage freshness, add `maximum_lineage_age_seconds` to the expected JSON and pass `--as-of` followed by the timestamp of the comparison with its time zone, for example `2026-01-01T12:00:00Z`. The report measures the time since the latest observed incoming lineage event for each expected target. It records missing or inconsistent timestamps separately. Use the result as lineage evidence. Check the source's freshness guarantee separately. [Databricks lineage timestamps](https://docs.databricks.com/aws/en/admin/system-tables/lineage)
@@ -506,7 +611,9 @@ uv run --no-project --with pyyaml==6.0.3 --with sqlglot==30.31.0 python \
   > "$correction_plan"
 ```
 
-Review the planned name and type changes, new table entries and direct relationships. The plan records environment settings and accepted findings that need further evidence as separate rows. An unobserved object or column stays visible for follow-up. Before any approved change, check the plan against the deployment owner's decision and follow the [update guide](../HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment).
+Review the planned name and type changes, new table entries and direct relationships. To propose a table rename, accept both the missing-table finding and its rename finding. The rename finding must have exactly one candidate. Competing candidates stay open for follow-up. If two accepted renames target the same table, or the review also accepts adding that table, resolve the conflict before planning.
+
+Staging an approved rename preserves the declared table's metadata and columns. It updates both ends of affected declared links. The plan records environment settings and accepted findings that need further evidence as separate rows. Before any approved change, check the plan against the deployment owner's decision and follow the [update guide](../HOW-TO-UPDATE.md#keep-deployment-changes-with-the-deployment).
 
 After the deployment owner has approved the exact plan, repeat the command with `--approved-plan "$approved_plan"` and save the staged JSON separately. This stage checks the plan against its original evidence and applies its supported edits to a copy of the expected deployment. The output includes the revised `expected` object, the SHA-256 of its sorted-key JSON serialization, and any review rows that still need follow-up. Keep the stage and the approval together for review before changing the deployment. [Discovery record guide](discovery-records.md)
 
@@ -527,6 +634,16 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 When the checks include a Logical Model overlay, add `--model-dataset "$model_dataset" --model-sha256 "$model_sha256"` to the comparison. Use the same reviewed dataset and digest in every store check. The Neo4j reports must include the observed overlay content and marker. The Fuseki and Databricks reports must include the overlay digest and the combined RDF graph hash.
 
 When the checks include a Technical Graph, supply the same `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"` to the comparison and to each store check. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv options. The comparison verifies the saved Neo4j observations against the projected overlay and the saved RDF checks against the combined dataset, including any selected Logical Model.
+
+Choose the scope for both deployment overlays. To compare only the reference
+graph, add `--without-logical-model --without-technical-graph`. To compare
+one overlay, select its dataset and explicitly exclude the other. A missing
+choice is reported as `not-selected` and the comparison exits 1. An explicit
+exclusion is reported as `excluded`. A report that includes an overlay
+outside the selected scope fails the comparison. Neo4j checks also report
+whether either overlay's nodes or markers were present, even for a
+reference-only check. Rerun Neo4j checks that predate this field before
+comparing a scope that excludes an overlay.
 
 If a store check cannot produce a report, omit its report argument. The
 summary identifies that store as missing an observation and still records

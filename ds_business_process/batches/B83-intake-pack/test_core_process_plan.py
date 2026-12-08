@@ -138,7 +138,7 @@ def test_keep_roles_without_optional_purposes():
 
 
 @pytest.mark.parametrize("problem", [
-    "none", "subset", "selection", "scope", "graph", "choice", "duplicate", "duplicate-approved",
+    "none", "subset", "selection", "scope", "graph", "choice", "duplicate", "duplicate-approved", "audit", "invalid-audit",
 ])
 def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, monkeypatch, problem):
     from ds_business_process.intake import core_process_source as core
@@ -181,7 +181,13 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
     selection = check_answers.selected_inputs(before, {})
     if problem == "selection":
         selection["commit"] = "d" * 40
-    plan = json.dumps({"format": 1, "selection": selection, "request": request.as_dict(), "proposal": proposal}).encode()
+    record = {"format": 1, "selection": selection, "request": request.as_dict(), "proposal": proposal}
+    if problem in {"audit", "invalid-audit"}:
+        record["suggestionEvidence"] = {
+            "format": 1, "form": request.form, "formSha256": "d" * 64, "evidenceSha256": "e" * 64,
+            "suggestions": [{"question": "P3", "accepted": True, "kept": True if problem == "audit" else "invalid"}],
+        }
+    plan = json.dumps(record).encode()
     approval = json.dumps({
         "format": 2, "outcome": "approved", "scope": "reference" if problem == "scope" else "rehearsal",
         "proposalSha256": sha256(plan).hexdigest(), "decision": "TRAINING-7",
@@ -191,7 +197,7 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
     if problem in {"duplicate", "duplicate-approved"}:
         links.insert(0, {"question": "1.3", "selected": str(parent if problem == "duplicate" else process)})
     arguments = ("before", cat, before, {}, "after", after, plan, approval, links)
-    if problem == "none":
+    if problem in {"none", "audit"}:
         proof = linked_core.prove(*arguments)
         assert proof["choices"] == {"1.3": str(process)}
         assert proof["proposalSha256"] == sha256(plan).hexdigest()
@@ -204,6 +210,7 @@ def test_linked_core_replays_only_the_selected_approved_change(graph, tmp_path, 
     else:
         error = {"selection": "verified prior selection", "scope": "rehearsal scope",
                  "graph": "differs from the approved addition", "choice": "must introduce each linked",
-                 "duplicate": "must introduce each linked", "duplicate-approved": "must introduce each linked"}[problem]
+                 "duplicate": "must introduce each linked", "duplicate-approved": "must introduce each linked",
+                 "invalid-audit": "invalid suggestion evidence summary"}[problem]
         with pytest.raises(ValueError, match=error):
             linked_core.prove(*arguments)

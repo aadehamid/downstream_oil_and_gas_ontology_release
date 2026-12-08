@@ -12,7 +12,7 @@ import build_index as indexer
 from neo4j_model_lifecycle import TECHNICAL, expectation
 from neo4j_observation import observe
 from project_logical_model import plan
-from rehearse_neo4j import checked_file, snapshot_skill, verified_inputs
+from rehearse_neo4j import checked_file, snapshot_inputs, snapshot_skill, verified_inputs
 
 MANIFEST = "projection/projection-manifest.json"
 LOGIN_KEYS = {"NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "NEO4J_DATABASE"}
@@ -30,6 +30,9 @@ def login_values(raw):
     if set(values) != LOGIN_KEYS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", values["NEO4J_DATABASE"]):
         raise ValueError("Name the Neo4j database and provide all four login keys.")
 
+    if values["NEO4J_DATABASE"].lower() == "system":
+        raise ValueError("Choose a Neo4j data database.")
+
     try:
         address = urlsplit(values["NEO4J_URI"])
         port = address.port
@@ -44,14 +47,20 @@ def login_values(raw):
 
 
 @contextmanager
-def verified_selection(bundle, index, run, report_path, *, preview):
+def verified_selection(bundle, index, run, report_path, *, preview, stage_tags=False):
     bundle, run = map(indexer.operator_directory, (bundle, run))
-    commit, config, outputs, skill, _ = verified_inputs(bundle, index, run, preview=preview)
+    commit, config, outputs, skill, records = verified_inputs(bundle, index, run, preview=preview)
     manifest = checked_file(run, MANIFEST, outputs[MANIFEST])
     report = indexer.read_operator_file(report_path)
     with TemporaryDirectory(prefix="verified-neo4j-check-") as folder:
         scratch = Path(folder)
         snapshot_skill(bundle, scratch, skill, preview=preview)
+        if stage_tags:
+            snapshot_inputs(run, scratch, config, records)
+            inferred = "projection/inferred.nt"
+            inputs = {"files": config["files"], "config": config["projection_config"], "separator": config["separator"]}
+            (scratch / "tag-inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
+            (scratch / "inferred.nt").write_bytes(checked_file(run, inferred, outputs[inferred]))
         yield scratch, manifest, report, commit, config["separator"], outputs
 
 

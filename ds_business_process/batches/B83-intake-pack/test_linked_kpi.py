@@ -170,6 +170,8 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     from ds_business_process.intake import new_measure, source_patch
 
     old_cat, old, cat, data, intake = proposal_inputs
+    cat.version = intake.catalogue_version = "synthetic-v1"
+    cat.questions_of = lambda form: list(cat.by_id.values())
     old.update({"commit": "a" * 40, "packageIndexSha256": "b" * 64})
     data.update({"commit": "c" * 40, "packageIndexSha256": "d" * 64})
     monkeypatch.setattr(linked_kpi.checker, "check", lambda *_: checker.Report())
@@ -235,10 +237,43 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
                         "--stage-source-patch", str(patch)]) == 0
     assert patch.read_bytes() == b"example patch\n"
 
+    suggestion = tmp_path / "suggestion.json"
+    suggestion.write_text(json.dumps({
+        "format": 1, "form": intake.form, "provider": "by-hand", "assistant": "Example",
+        "model": "", "model_version": "", "endpoint": "", "approved_by": "Example",
+        "approved_on": "2026-12-06", "asked_on": "2026-12-07", "prompt_sha256": "a" * 64,
+        "output_sha256": "b" * 64, "skills": [{"path": "ontology/SKILL.md", "sha256": "c" * 64}],
+        "suggestions": [{"question": "1.3", "current": "", "suggested": "@not-in-list",
+                         "answer": "@not-in-list", "reason": "Link to a new process.", "accepted": True}],
+    }), encoding="utf-8")
+    bound = tmp_path / "with-suggestions.json"
+    binding = ["--suggestion-evidence", str(suggestion)]
+    assert intake_main([*base, *binding, "--propose-new-measure", str(bound)]) == 0
+    bound_plan = json.loads(bound.read_bytes())
+    evidence = bound_plan.pop("suggestionEvidence")
+    assert bound_plan == document
+    assert evidence["formSha256"] == bound_plan["prerequisites"]["formSha256"]
+    assert evidence["suggestions"] == [{"question": "1.3", "accepted": True, "kept": True}]
+    assert intake_main([*base, *binding, "--verify-new-measure", str(bound)]) == 0
+
     with pytest.raises(SystemExit) as repeated:
         intake_main([*base, "--domain-activation-form", str(activation), "--verify-new-measure", str(plan)])
     assert repeated.value.code == 2
     assert "Pass --domain-activation-form once" in capsys.readouterr().err
+
+    real_review = linked_kpi.review
+
+    def review_after_form_changed(file, *args, **kwargs):
+        file.write_bytes(raw + b"\n")
+        return real_review(file, *args, **kwargs)
+
+    monkeypatch.setattr(linked_kpi, "review", review_after_form_changed)
+    with pytest.raises(SystemExit) as changed:
+        intake_main([*base, *binding, "--verify-new-measure", str(bound)])
+    assert changed.value.code == 2
+    assert "form bytes changed during the linked prerequisite review" in capsys.readouterr().err
+    monkeypatch.setattr(linked_kpi, "review", real_review)
+    form.write_bytes(raw)
 
     old["preview"] = True
     with pytest.raises(SystemExit) as preview:

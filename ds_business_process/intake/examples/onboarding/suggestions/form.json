@@ -1,0 +1,41 @@
+{
+  "answers": {
+    "T1": "https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032",
+    "T2": "Crack Spreads Pricing",
+    "T4": [
+      "Crack spread"
+    ],
+    "T5": [
+      "Crack Spreads Pricing"
+    ],
+    "T6": [
+      "https://w3id.org/ds-bp/ontology/process/DSBP-P-000002"
+    ],
+    "T7": [
+      "https://w3id.org/ds-bp/ontology/process/DSBP-P-000262"
+    ],
+    "T8": "no"
+  },
+  "catalogue_version": "dsbp-1.0",
+  "comment": "Fictional exercise. Review the saved suggestions before preparing a rehearsal plan.",
+  "consulted": {},
+  "example_of": "",
+  "form": "term-change",
+  "format": 1,
+  "kpi_name": "",
+  "request": {},
+  "sign_offs": {
+    "architect": {
+      "date": "2026-12-07",
+      "name": "Fictional reviewer"
+    },
+    "data-owner": {
+      "date": "2026-12-07",
+      "name": "Fictional reviewer"
+    },
+    "ontology-owner": {
+      "date": "2026-12-07",
+      "name": "Fictional reviewer"
+    }
+  }
+}

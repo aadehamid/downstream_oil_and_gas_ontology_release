@@ -241,6 +241,70 @@ The command copies the verified record byte for byte, including the signed
 words. Run patch staging separately.
 [Decision and change procedure](../HOW-TO-UPDATE.md#change-the-owning-graph)
 
+
+## Review suggestions before signing a form
+
+Use an unsigned JSON form, its verified intake pack, and the selected
+package with its staged skill receipt. Keep the prompt, response and
+choices in the operator's restricted directory. Use only an assistant that
+the project has approved to receive the draft. Record `assistant`,
+`approved_by`, `approved_on` and `asked_on` in a local authorization JSON file.
+Use YYYY-MM-DD for both dates.
+
+Run `python -m ds_business_process.intake manual-suggestions prepare` with
+`--form`, `--authorization`, `--source`, `--index`, `--pack` and `--out`.
+Set `--out` to a new private prompt file. Use the same settings,
+deployment and preview options as the form check. This command reads the
+verified skills and saves the prompt without sending it.
+
+Give the prompt to the approved assistant and save its JSON response.
+Review each suggestion. In a separate JSON object, record `true` to
+accept or `false` to decline, keyed by question ID. Include every
+suggestion. An accepted empty list clears a free-text list answer.
+
+Run `manual-suggestions record` with the same inputs. Add `--prompt`,
+`--response` and `--choices`, and set `--out` to a new operator directory.
+The command compares the prompt against the current unsigned form and
+selection. It writes `form.json` and `evidence.json` together and keeps
+the original form. Sign the reviewed form before checking a proposal.
+Use its evidence file with the proposal for the separate approval step.
+
+## Check saved suggestion evidence
+
+Keep the suggestion record and the filled JSON form in the operator's
+restricted directory. Run `python -m ds_business_process.intake audit-suggestions
+"$form" "$evidence"` with the same Python environment as the intake check.
+
+The command accepts the predecessor's format 1 suggestion record. The record
+names the provider, the person who authorized its use, the approval and call
+dates, the skills and their digests, the prompt and response digests, and
+each person's recorded choice. The format recognizes `anthropic`, `by-hand`,
+`databricks` and `openai`. For an operator-mediated call, use `by-hand`, give
+the assistant's name and leave the endpoint empty. A provider call names its
+model and endpoint. The approval date must be on or before the suggestion
+date. List each skill path and each question once.
+
+Select the form and record from the same request. The predecessor format names
+the form type, and the result identifies the exact pair you supply by SHA-256.
+For each question, it reports the recorded choice and whether the form still
+contains the answer recorded with the suggestion. The command checks the format of the digests
+stored in the evidence. Retain the input files for the answer values and
+reasons. Use the project's signed-plan approval procedure for any source change.
+
+To include this evidence in a proposal, add `--suggestion-evidence "$evidence"`
+when creating the plan from the JSON form. The plan carries the audit summary,
+including both digests and the choices. Pass the same evidence file during
+plan verification, approval retention and source staging. A change to either
+input changes the summary and requires a new plan review. An approved Core
+plan can still serve as a prerequisite for a linked KPI request.
+
+For a rehearsal, use the [fictional term-change form](examples/onboarding/suggestions/form.json)
+and its [saved suggestion record](examples/onboarding/suggestions/evidence.json).
+The audit reports an accepted label suggestion and a declined alias
+suggestion. Both answers match the choices recorded in the evidence.
+The sample already contains the training choices. It supplies no
+authorization for a reference change.
+
 ## Stage a source patch for a measure term change
 
 For a plan that changes a measure label, definition, aliases or informed-process
@@ -617,7 +681,14 @@ Carry it into independent review and approval before registering the module.
 ## Bind a specialist design review to its proposal
 
 Give the design reviewer the form answers, the five draft files and the
-mechanical check report. Record the review in a format 1 JSON object.
+mechanical check report. Record the review in JSON. Use format 2 for new proposals that
+use a model. To verify a saved format 1 proposal, use its original review
+file. Verification compares the saved proposal byte for byte. It cannot
+determine when someone created that file. Use the original approval
+records when accepting a format 1 model review. If its mechanical report
+names an earlier checker, verify with that checker in its original
+source checkout. To use the current checker for a new proposal, rerun the
+mechanical check and obtain approval on the rebuilt proposal.
 Use `answerSha256` for the SHA-256 of the form's answer map serialized as
 UTF-8 JSON with sorted keys, compact separators and literal Unicode. Use
 `checkSha256` for the exact mechanical report file's SHA-256.
@@ -628,6 +699,31 @@ string for a human. Use different people or assistants. If both are
 models, use different families. Record `reviewedOn` in YYYY-MM-DD form,
 the review location in `recordedIn`, `verdict` of `PASS` and a `findings`
 list. For each finding, record `finding` and `resolution`.
+
+In format 2, add an `execution` object to each model actor. Set `provider`
+to `anthropic`, `databricks`, `openai` or `by-hand`. Give `assistant`,
+`model`, `model_version` and `endpoint`. For `by-hand`, supply the
+assistant name and leave the endpoint empty. Record the model and version
+if known. For a provider call, supply the model name and an HTTPS endpoint
+without credentials, query or fragment. Leave the assistant field empty.
+
+Record `approved_by`, `approved_on` and `asked_on`. Use YYYY-MM-DD dates.
+Provider approval comes before or on the day of the call. The call comes
+before or on the day of the review. When both actors are models, run the
+drafter first and use distinct models or assistants and distinct outputs.
+Give each skill's relative `path` and `sha256` under `skills`. Record
+`prompt_sha256` and `output_sha256` as operator attestations of the exact
+prompt and output bytes. The command checks the record's format, dates
+and consistency. The operator attests to the provider, identities,
+approval and file digests. The command does not contact the provider or
+read the prompt, output or skill files. The mechanical report separately
+verifies the five submitted draft files. Human actors use the same three
+fields in both formats.
+
+Keep the original review file with the operator's approval records.
+Format 2 proposals preserve the actor names, kinds and families and bind
+the full review file by SHA-256. The execution details stay in that file.
+Keep credentials and raw prompts and outputs out of the review file.
 
 Run the signed new-modelling form check with
 `--propose-module-draft "$proposal"` and the three review inputs
@@ -722,8 +818,11 @@ the selected preview's `--source` and `--index`. Use `--out "$report"`
 to save the report. Include `owlrl==7.6.2` among the uv dependencies for
 these specialist checks.
 
-Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
-to record a training review and create the proposal from the report.
+Copy the [fictional review record](examples/onboarding/specialist/review.json)
+to your operator directory and replace its zero `checkSha256` with the
+SHA-256 of the new mechanical report. Keep the sample form's answers
+unchanged for this rehearsal. Follow the [specialist review procedure](#bind-a-specialist-design-review-to-its-proposal)
+to create the proposal from the report and review.
 Create a training approval with scope `rehearsal` and the proposal's
 digest. Repeat the verified specialist proposal command with the same
 draft inputs, `--preview` and `--rehearse-module-registration "$work"`.
