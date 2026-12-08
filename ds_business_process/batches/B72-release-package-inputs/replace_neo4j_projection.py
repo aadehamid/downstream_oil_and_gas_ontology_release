@@ -39,6 +39,22 @@ def source_rows(tx, *, observation, name, copy, load):
     return nodes, edges
 
 
+def verify_source_tags(nodes, edges, tags, inputs, build):
+    from rdflib import Graph
+
+    packages = tags.read_packages(inputs["files"])
+    inferred = Graph().parse("inferred.nt", format="nt")
+    expected_nodes, expected_edges = tags.expected_tags(packages, inferred)
+    prefixes = dict(build.load_config(inputs["config"]).prefixes)
+    separator = inputs["separator"]
+    build.check_prefixes(prefixes, separator)
+    tagged_nodes = [{"uri": node["uri"], "tag": node["props"].get(tags.TAG)} for node in nodes]
+    tagged_edges = [{**edge, "tag": edge["props"].get(tags.TAG)} for edge in edges]
+    problems = tags.compare(tagged_nodes, tagged_edges, expected_nodes, expected_edges, prefixes, separator)
+    if any(problems.values()):
+        raise RefusedReset("The source module tags differ from the verified incoming package.")
+
+
 def copy_digest(nodes, edges, load):
     # Use reference URIs for cross-database identity and preserve module tags and
     # native property types in this comparison as well as in the Bolt rows.
@@ -111,10 +127,12 @@ import sys
 
 sys.path.insert(0, sys.argv[1])
 sys.path.insert(0, str(Path.cwd() / 'skills/ontology-to-lpg/scripts'))
+import build
 import copy_graph
 import load_verify
+import module_tags
 from neo4j import GraphDatabase, READ_ACCESS, unit_of_work
-from replace_neo4j_projection import RefusedReset, replace, source_rows
+from replace_neo4j_projection import RefusedReset, replace, source_rows, verify_source_tags
 
 request = json.load(sys.stdin)
 try:
@@ -129,6 +147,8 @@ try:
         with session(source_login, default_access_mode=READ_ACCESS) as reader:
             nodes, edges = reader.execute_read(unit_of_work(timeout=120)(source_rows),
                 observation=source['check'], name=source_login['NEO4J_DATABASE'], copy=copy_graph, load=load_verify)
+        tag_inputs = json.loads(Path("tag-inputs.json").read_bytes())
+        verify_source_tags(nodes, edges, module_tags, tag_inputs, build)
         with session(target_login) as writer:
             report = writer.execute_write(unit_of_work(timeout=120)(replace), inspection=target['inspection'],
                 incoming=source['check'], name=target_login['NEO4J_DATABASE'], nodes=nodes, edges=edges,
@@ -240,7 +260,10 @@ def run(current, previous, *, source_login=None, target_login=None, source_check
     if previous is None and historical_previous:
         raise ValueError("A first copy has no previous package to verify.")
     with ExitStack() as stack:
-        scratch, incoming = checked_projection(stack.enter_context(verified_selection(*current, preview=preview)))
+        options = {"stage_tags": True} if live else {}
+        scratch, incoming = checked_projection(
+            stack.enter_context(verified_selection(*current, preview=preview, **options)),
+        )
         if previous is None:
             outgoing = None
         elif historical_previous:

@@ -150,6 +150,38 @@ def test_source_check_verifies_the_database_identity_and_extracted_rows(selected
     assert graph.calls == []
 
 
+@pytest.mark.parametrize(("node_tag", "edge_tag"), [
+    ("urn:version:other", "urn:version:expected"),
+    ("urn:version:expected", None),
+    ("urn:version:expected", "urn:version:expected"),
+])
+def test_source_tag_validation_checks_both_nodes_and_edges(tmp_path, monkeypatch, node_tag, edge_tag):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "inferred.nt").write_text("")
+    expected = "urn:version:expected"
+    nodes = [{"uri": "urn:example", "props": {"graph": node_tag}}]
+    edges = [{"s": "urn:example", "t": "example_link", "o": "urn:example", "props": {"graph": edge_tag}}]
+
+    def compare(observed_nodes, observed_edges, expected_nodes, expected_edges, prefixes, separator):
+        assert expected_nodes == {"urn:example": expected}
+        assert expected_edges == {("urn:example", "urn:example:link", "urn:example"): expected}
+        assert prefixes == {"example": "urn:example:"} and separator == "_"
+        return {"wrong_tag": [item for item in observed_nodes + observed_edges if item["tag"] != expected]}
+
+    tags = SimpleNamespace(TAG="graph", read_packages=lambda files: files, compare=compare,
+                           expected_tags=lambda files, inferred: (
+                               {"urn:example": expected}, {("urn:example", "urn:example:link", "urn:example"): expected},
+                           ))
+    build = SimpleNamespace(load_config=lambda path: SimpleNamespace(prefixes={"example": "urn:example:"}),
+                            check_prefixes=lambda prefixes, separator: None)
+    inputs = {"files": ["selected.ttl"], "config": "projection-config.json", "separator": "_"}
+    if node_tag == edge_tag == expected:
+        replacement.verify_source_tags(nodes, edges, tags, inputs, build)
+    else:
+        with pytest.raises(replacement.RefusedReset, match="source module tags differ"):
+            replacement.verify_source_tags(nodes, edges, tags, inputs, build)
+
+
 def test_file_plan_verifies_both_packages_before_any_live_inputs(monkeypatch, tmp_path):
     selected = []
 

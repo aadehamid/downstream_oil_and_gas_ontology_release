@@ -291,7 +291,8 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 For the approved operation, replace `--plan` with `--target-login "$target_login"
 --source-login "$source_login" --source-check "$source_check"
 --target-inspection "$target_inspection"`. The command checks the source in a
-read-only transaction. In one target transaction it verifies the saved database
+read-only transaction and checks source node and relationship tags against
+the indexed packages. In one target transaction it verifies the saved database
 identity, schema and empty contents, copies the reference, and checks the
 result before it commits. Keep the report and a fresh target check. If the
 connection fails, check whether the target holds the exact incoming graph
@@ -313,7 +314,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
     --previous-projection "$previous_output" --previous-load-report "$previous_load_report" --plan
 ```
 
-After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
+After approval on issued packages, replace `--plan` with `--target-login "$target_login" --source-login "$source_login" --source-check "$source_check" --target-inspection "$target_inspection"`. Use the private logins and the two saved observations. The source is read in a read-only transaction. The command checks source node and relationship tags against the indexed packages. A single target transaction checks the prior content and database identity, replaces the reference graph, and compares the observed result with the incoming graph and its stored properties before committing. It keeps the target schema. Repeating a verified replacement makes no change.
 
 Keep the operation report and the fresh target check for the incoming release. A refusal returns 1, invalid inputs return 2, and an unconfirmed result returns 3. If a connection fails during the change, run the read-only target check for both releases. A confirmed incoming graph completes the change. A confirmed previous graph allows the same operation to be retried after checking the saved inspection. Use the deployment backup procedure if neither report matches.
 
