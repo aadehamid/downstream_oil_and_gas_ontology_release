@@ -268,6 +268,35 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
+### Copy the reference to an empty Neo4j database after approval
+
+Use a dedicated Neo4j database on the target server and keep other writers
+stopped through verification. Save the incoming [source check](#check-the-neo4j-projection-without-writing).
+Run the [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval)
+with the incoming package and the target login. Save its JSON as
+`target_inspection`. The empty database reports zero nodes and relationships
+and exits 1 because it does not yet hold the reference graph.
+
+Set `bundle`, `index`, `output` and `load_report` to the verified incoming
+selection. Run the file-only plan before applying the approved copy. Add
+`--preview` only when planning with a marked preview.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py
+uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
+    ds_business_process/batches/B72-release-package-inputs/replace_neo4j_projection.py \
+    --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
+    --first-copy --plan
+```
+
+For the approved operation, replace `--plan` with `--target-login "$target_login"
+--source-login "$source_login" --source-check "$source_check"
+--target-inspection "$target_inspection"`. The command checks the source in a
+read-only transaction. In one target transaction it verifies the saved database
+identity, schema and empty contents, copies the reference, and checks the
+result before it commits. Keep the report and a fresh target check. If the
+connection fails, check whether the target holds the exact incoming graph
+before retrying. The same inputs can confirm an exact copy without rewriting it.
+
 ### Replace a verified Neo4j reference copy after approval
 
 Keep the incoming and previous package indexes, offline projections and validated load reports. Run a [read-only check](#check-the-neo4j-projection-without-writing) on the verified incoming source and an [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval) on the target holding the previous package. Keep both results with the approved operation.

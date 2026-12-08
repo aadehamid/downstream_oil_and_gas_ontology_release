@@ -23,10 +23,11 @@ class Graph:
         self.calls = []
 
     def inventory(self):
+        size = int(self.content != "empty")
         return {"databaseId": self.database["id"], "databaseName": self.database["name"],
-                "actualGraphHash": self.content, "nodes": 1, "relationships": 1,
+                "actualGraphHash": self.content, "nodes": size, "relationships": size,
                 "databaseContentSha256": self.content, "databaseSchemaSha256": self.schema,
-                "totalNodes": 1 + self.extra, "totalRelationships": 1}
+                "totalNodes": size + self.extra, "totalRelationships": size}
 
     def run(self, query, **kwargs):
         if query.startswith("CALL db.info()"):
@@ -90,6 +91,42 @@ def test_replacement_refuses_unknown_target_before_any_write(selected, drift, me
     with pytest.raises(replacement.RefusedReset, match=message):
         replacement.replace(graph, **options)
     assert graph.calls == []
+
+
+def test_first_copy_requires_empty_content_and_can_confirm_an_exact_retry(selected):
+    graph, options = selected
+    graph.content = "empty"
+    options.update(first_copy=True, inspection=graph.inventory())
+    assert replacement.replace(graph, **options)["changed"]
+    assert graph.calls == ["write-nodes", "write-edges"]
+    assert not replacement.replace(graph, **options)["changed"]
+    assert graph.calls == ["write-nodes", "write-edges"]
+
+
+@pytest.mark.parametrize("content", ["previous", "unrelated"])
+def test_first_copy_refuses_a_target_populated_after_inspection(selected, content):
+    graph, options = selected
+    graph.content = "empty"
+    options.update(first_copy=True, inspection=graph.inventory())
+    graph.content = content
+    with pytest.raises(replacement.RefusedReset, match="not the inspected empty database"):
+        replacement.replace(graph, **options)
+    assert graph.calls == []
+
+
+@pytest.mark.parametrize(("key", "value"), [
+    ("planned", True), ("databaseId", ""), ("databaseName", "other"),
+    ("nodes", False), ("totalNodes", 1), ("totalRelationships", 1),
+    ("loadReportSha256", "other"), ("databaseSchemaSha256", "not-a-digest"),
+])
+def test_first_copy_checks_the_empty_inspection(key, value):
+    selected = {"sourceCommit": "a" * 40, "loadReportSha256": "b" * 64, "expectedGraphHash": "c" * 64}
+    observed = {**selected, "planned": False, "databaseId": "target", "databaseName": "projection",
+                "nodes": 0, "relationships": 0, "totalNodes": 0, "totalRelationships": 0,
+                "databaseContentSha256": "d" * 64, "databaseSchemaSha256": "e" * 64}
+    replacement.validate_empty_inspection(observed, selected, "projection")
+    with pytest.raises(ValueError, match="empty target inspection"):
+        replacement.validate_empty_inspection({**observed, key: value}, selected, "projection")
 
 
 def test_overwriting_only_a_module_tag_fails_the_exact_copy_comparison(selected):
