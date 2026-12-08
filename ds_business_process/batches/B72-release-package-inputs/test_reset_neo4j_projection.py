@@ -34,13 +34,38 @@ class Transaction:
         return SimpleNamespace(consume=lambda: None)
 
 
-def apply(tx, *, action, previous=None):
+class ReferenceTransaction(Transaction):
+    def __init__(self):
+        super().__init__()
+        self.nodes.extend((
+            {"id": "2", "labels": ["Resource"], "props": {"uri": "urn:second"}},
+            {"id": "3", "labels": ["Deployment"], "props": {"uri": "urn:other"}},
+        ))
+        self.edges = [{"s": "0", "o": "2", "t": "LINK", "props": {}},
+                      {"s": "1", "o": "3", "t": "LOCAL", "props": {"keep": True}}]
+
+    def run(self, query):
+        if query == "MATCH (:Resource)-[edge]->(:Resource) DELETE edge":
+            self.edges = [edge for edge in self.edges if not ({edge["s"], edge["o"]} <= {"0", "2"})]
+        elif query == "MATCH (node:Resource) DELETE node":
+            assert all(not ({"0", "2"} & {edge["s"], edge["o"]}) for edge in self.edges)
+            self.nodes = [node for node in self.nodes if "Resource" not in node["labels"]]
+        else:
+            assert "DELETE" not in query
+            return super().run(query)
+        self.writes += 1
+        return SimpleNamespace(consume=lambda: None)
+
+
+def apply(tx, *, action, previous=None, reference_only=False):
     def hash_graph(transaction):
-        nodes = sum("Resource" in node["labels"] for node in transaction.nodes)
-        return ("reference" if nodes else "empty"), nodes, 0, 0
+        reference = {node["id"] for node in transaction.nodes if "Resource" in node["labels"]}
+        edges = sum({edge["s"], edge["o"]} <= reference for edge in transaction.edges)
+        return ("reference" if reference else "empty"), len(reference), edges, 0
 
     return reset.transact(tx, action=action, name="projection", expected_hash="reference", previous=previous,
-                          hash_graph=hash_graph, dump=lambda graph: (graph.nodes, graph.edges))
+                          hash_graph=hash_graph, dump=lambda graph: (graph.nodes, graph.edges),
+                          reference_only=reference_only)
 
 
 def test_inspect_and_verified_reset_preserve_schema_and_confirm_empty_result():
@@ -79,6 +104,37 @@ def test_refuses_drift_before_any_write(drift, message):
     assert tx.writes == 0
 
 
+def test_reference_reset_keeps_other_nodes_relationships_and_schema():
+    tx = ReferenceTransaction()
+    inspection = apply(tx, action="inspect", reference_only=True)
+    expected_nodes, expected_edges = [tx.nodes[1], tx.nodes[3]], [tx.edges[1]]
+    result = apply(tx, action="reset", previous=inspection, reference_only=True)
+    assert result["changed"] is True and tx.writes == 2
+    assert tx.nodes == expected_nodes and tx.edges == expected_edges
+    assert result["after"]["databaseSchemaSha256"] == inspection["databaseSchemaSha256"]
+    assert not apply(tx, action="reset", previous=inspection, reference_only=True)["changed"]
+    assert tx.writes == 2
+
+
+@pytest.mark.parametrize("direction", [("0", "1"), ("1", "0")])
+def test_reference_reset_refuses_a_link_across_the_boundary(direction):
+    tx = ReferenceTransaction()
+    inspection = apply(tx, action="inspect", reference_only=True)
+    tx.edges.append({"s": direction[0], "o": direction[1], "t": "CROSS", "props": {}})
+    with pytest.raises(reset.RefusedReset, match="crosses the reference boundary"):
+        apply(tx, action="reset", previous=inspection, reference_only=True)
+    assert tx.writes == 0
+
+
+def test_reference_reset_refuses_changed_unrelated_content():
+    tx = ReferenceTransaction()
+    inspection = apply(tx, action="inspect", reference_only=True)
+    tx.nodes[1]["props"]["uri"] = "urn:drift"
+    with pytest.raises(reset.RefusedReset, match="content outside the reference differs"):
+        apply(tx, action="reset", previous=inspection, reference_only=True)
+    assert tx.writes == 0
+
+
 def test_inspection_rejects_different_reference_or_database():
     expected = {"sourceCommit": "commit", "loadReportSha256": "load", "expectedGraphHash": "hash"}
     valid = {**expected, "actualGraphHash": "hash", "planned": False, "matches": True, "databaseId": "db",
@@ -90,6 +146,13 @@ def test_inspection_rejects_different_reference_or_database():
                    {"databaseContentSha256": "unknown"}, {"totalNodes": 0}, {"matches": False}):
         with pytest.raises(ValueError, match="saved inspection"):
             reset.validate_inspection({**valid, **change}, expected, "projection")
+    scoped = {**valid, "referenceOnly": True, "referenceBoundaryRelationships": 0,
+              "nonReferenceContentSha256": "c" * 64}
+    reset.validate_inspection(scoped, expected, "projection", reference_only=True)
+    with pytest.raises(ValueError, match="selected reset scope"):
+        reset.validate_inspection(scoped, expected, "projection")
+    with pytest.raises(ValueError, match="selected reset scope"):
+        reset.validate_inspection(valid, expected, "projection", reference_only=True)
     del valid["databaseId"]
     with pytest.raises(ValueError, match="saved inspection"):
         reset.validate_inspection(valid, expected, "projection")

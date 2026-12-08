@@ -268,6 +268,22 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 For a file-only check, keep `inspect`, replace the login option with `--plan` and add `--preview` for a marked preview. For an approved reset, change `inspect` to `reset` and add `--inspection "$inspection"` using the exact saved inspection. The server checks the database identity, full contents and schema in the same transaction that clears the database. The result records zero nodes and relationships and the preserved schema fingerprint. Repeating the same reset returns an empty result when the database identity and schema still match. After a connection failure, inspect the named database before retrying or reloading.
 
+### Reset only the verified Neo4j reference graph
+
+To keep unrelated data in the named database, add `--reference-only` to both
+the inspection and the approved reset. The inspection records the complete
+database fingerprint and any relationship between reference content and
+other nodes. Use only the saved inspection for the same scope and database.
+
+The reset refuses connections between reference content and other nodes.
+Remove approved deployment overlays through their own procedures before
+making a fresh inspection. Keep other writers stopped through the reset.
+The transaction deletes the selected reference's internal relationships
+and its nodes, verifies the remaining content, and retains the schema.
+If a relationship still attaches to a selected node, Neo4j refuses the
+deletion and rolls back the transaction.
+[Neo4j DELETE](https://neo4j.com/docs/cypher-manual/current/clauses/delete/)
+
 ### Replace a verified Neo4j reference copy after approval
 
 Keep the incoming and previous package indexes, offline projections and validated load reports. Run a [read-only check](#check-the-neo4j-projection-without-writing) on the verified incoming source and an [inspection](#inspect-and-clear-a-dedicated-neo4j-database-after-approval) on the target holding the previous package. Keep both results with the approved operation.
