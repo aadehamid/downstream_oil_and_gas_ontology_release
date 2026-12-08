@@ -9,7 +9,7 @@ DSBP-DEC-0292 confirms the names and placements of both roots. Its reviewer foun
 
 Downstream Operations includes Midstream & Logistics activities within the scope of the downstream reference. Enabling Functions includes the enterprise direction set through Strategy & Business Development. Each root groups its children for navigation. Authority, operational ownership and controls belong to the assigned processes and bodies.
 
-The Perplexity app returned APPROVE for both exact definitions on 8 December 2026. It checked whether the terms describe every current child and confirmed that "set direction" describes work beneath Enabling Functions. APQC supplies a comparison for the activities. The local tree supplies the names and membership. See the [root evidence rows](../../research/peer-hierarchy-evidence.csv) and the [survey register](../../foundations/survey-register.md).
+The delegated reviewer of `5a2b4ce5` approved both exact definitions and both scope limits under DSBP-DEC-0104. The review also asked for a durable record of the Perplexity comparison. The [prompt and verdict excerpts](evidence.md) record that check. APQC supplies a comparison for the activities. The local tree supplies the names and membership. See the [root evidence rows](../../research/peer-hierarchy-evidence.csv) and the [survey register](../../foundations/survey-register.md).
 
 ## Expected results
 
