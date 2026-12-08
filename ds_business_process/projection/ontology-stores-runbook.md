@@ -102,14 +102,17 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 python -B \
 After the disposable Neo4j run, set `load_report` to
 `$neo4j_work/projection/projection-report.json`. Compare the saved Neo4j and Fuseki
 checks with that selection. These checks show what the stores held before
-reset. The command exits 1 because the Databricks observation is omitted.
+reset. This rehearsal compares the reference graph and explicitly excludes
+both deployment overlays. The command exits 1 because the Databricks
+observation is omitted.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
     ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py \
     --release-tree "$bundle" --index "$index" --projection "$output" --load-report "$load_report" \
     --neo4j-source "$neo4j_work/neo4j-source-check.json" \
-    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" --preview
+    --neo4j-copy "$neo4j_work/neo4j-copy-check.json" --fuseki "$fuseki_work/check.json" \
+    --without-logical-model --without-technical-graph --preview
 ```
 
 ## After approval

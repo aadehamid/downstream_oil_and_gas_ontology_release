@@ -538,6 +538,16 @@ When the checks include a Logical Model overlay, add `--model-dataset "$model_da
 
 When the checks include a Technical Graph, supply the same `--technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"` to the comparison and to each store check. Add `--with sqlglot==30.31.0 --with pyyaml==6.0.3` to the uv options. The comparison verifies the saved Neo4j observations against the projected overlay and the saved RDF checks against the combined dataset, including any selected Logical Model.
 
+Choose the scope for both deployment overlays. To compare only the reference
+graph, add `--without-logical-model --without-technical-graph`. To compare
+one overlay, select its dataset and explicitly exclude the other. A missing
+choice is reported as `not-selected` and the comparison exits 1. An explicit
+exclusion is reported as `excluded`. A report that includes an overlay
+outside the selected scope fails the comparison. Neo4j checks also report
+whether either overlay's nodes or markers were present, even for a
+reference-only check. Rerun Neo4j checks that predate this field before
+comparing a scope that excludes an overlay.
+
 If a store check cannot produce a report, omit its report argument. The
 summary identifies that store as missing an observation and still records
 the results for the other stores. Keep the failed check's exit status with
