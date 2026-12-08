@@ -4,308 +4,308 @@
     {
       "path": "skills/clear-writing/README.md",
       "origin_path": "skills/writing/clear-writing/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "427a858d1c0c68d1702e6e03f13daa760e53a7faf640b669da4fbeeed1548259"
     },
     {
       "path": "skills/clear-writing/SKILL.md",
       "origin_path": "skills/writing/clear-writing/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "66e66373a1d41ce0ca6da92691028a82b05883ba2bc870302b3eddbf9985fc20"
     },
     {
       "path": "skills/clear-writing/SOURCES.md",
       "origin_path": "skills/writing/clear-writing/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "ebb97adea3ea9e58523b9bc9aecde9d2cdb4b7ba7a730a113c14bb82ff8417ef"
     },
     {
       "path": "skills/clear-writing/calibration.md",
       "origin_path": "skills/writing/clear-writing/calibration.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "31d62ad6c59dcb056554b209d12d406dc9bd207a0bd51d4388af281565a5afea"
     },
     {
       "path": "skills/clear-writing/evals/evals.json",
       "origin_path": "skills/writing/clear-writing/evals/evals.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a015d8195e8748fad2af4de5db9f3791633fd6cdcaa58e46fd84fe01df2ba239"
     },
     {
       "path": "skills/clear-writing/evals/grade.py",
       "origin_path": "skills/writing/clear-writing/evals/grade.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "169f9fb4c1c1a37fe378d8c40ad62515f222c82374a78d4b8eacfc6b118f25b2"
     },
     {
       "path": "skills/clear-writing/evals/inputs/linkedin_draft.md",
       "origin_path": "skills/writing/clear-writing/evals/inputs/linkedin_draft.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7a3519ba15ef3d001a00e275c6de44a7a929dbdb1923d230905adca4faa4ea5a"
     },
     {
       "path": "skills/clear-writing/evals/inputs/repitch_context.md",
       "origin_path": "skills/writing/clear-writing/evals/inputs/repitch_context.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "471c90f233d3eba10b1789500c061b5610db09bd068ebd7beaed277a66f44cc8"
     },
     {
       "path": "skills/clear-writing/evals/inputs/runbook_note.md",
       "origin_path": "skills/writing/clear-writing/evals/inputs/runbook_note.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "dae6e864411699c6fe4dc0a145c10cddeb24bd27f16affd4fa835dd9e22e6459"
     },
     {
       "path": "skills/clear-writing/evals/trigger-eval.json",
       "origin_path": "skills/writing/clear-writing/evals/trigger-eval.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a934d317b41224e2751028f2cfbd149172784ce7e752b46542099637d73a18da"
     },
     {
       "path": "skills/clear-writing/references/ai-tells.md",
       "origin_path": "skills/writing/clear-writing/references/ai-tells.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "1bae14d2774b707a4a655cdfcb6ab2f9a601d7a4ebd13180a192a29ab42e8c0f"
     },
     {
       "path": "skills/clear-writing/references/calibrate.md",
       "origin_path": "skills/writing/clear-writing/references/calibrate.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c3513865c9bc628118a31754da4b70c4fd0b0b9a3150cd784bee7f3cf5f2b74b"
     },
     {
       "path": "skills/clear-writing/references/ste-rules.md",
       "origin_path": "skills/writing/clear-writing/references/ste-rules.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "853dbed573cc08e0b1a6affab6f8be78075edc3376d788e23b6d7dff0eb8cbd2"
     },
     {
       "path": "skills/clear-writing/scripts/sample_transcripts.py",
       "origin_path": "skills/writing/clear-writing/scripts/sample_transcripts.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6016cd23b7f11965b4729f74e170a0115be4ad66300d811cbaefe218558f6d1f"
     },
     {
       "path": "skills/ontology-change/README.md",
       "origin_path": "skills/data/ontology-change/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "62c60422f5d5854e1adafa46067b63838def66c5a2f9749bcf2e8d492b2a44e8"
     },
     {
       "path": "skills/ontology-change/SKILL.md",
       "origin_path": "skills/data/ontology-change/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "41e003ebd1f9de407eaa2042d63de8e3216e3773f0394562bf52b6c8a01d873e"
     },
     {
       "path": "skills/ontology-change/SOURCES.md",
       "origin_path": "skills/data/ontology-change/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "729e9ee571affcc78215a956a356a56deb5bb975eaca8d8a83b815137ac0031a"
     },
     {
       "path": "skills/ontology-to-lpg/README.md",
       "origin_path": "skills/data/ontology-to-lpg/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a72edd974d45dbb83e656cac63c9b1111b98c90dea74615529f2487b46b2ae1b"
     },
     {
       "path": "skills/ontology-to-lpg/SKILL.md",
       "origin_path": "skills/data/ontology-to-lpg/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "0797c78ee39d5ecabf945d1ba1c80082b356659f042a965879793b5580df542d"
     },
     {
       "path": "skills/ontology-to-lpg/SOURCES.md",
       "origin_path": "skills/data/ontology-to-lpg/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "242f2c138ceceaf6b242228b433f0d8da7f002fa790718706c5e7f309b5cfb38"
     },
     {
       "path": "skills/ontology-to-lpg/queries/module-map.cypher",
       "origin_path": "skills/data/ontology-to-lpg/queries/module-map.cypher",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3cc4a3c46c41608fb8b04e88f2e0c371f249d13fb4b9fe3c1457e8a0c3ce06cc"
     },
     {
       "path": "skills/ontology-to-lpg/queries/module-map.rq",
       "origin_path": "skills/data/ontology-to-lpg/queries/module-map.rq",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8efaeb5f9f1e8b9da8e4a19dd3d7dd8288a61919a482f3f0a79f211dbbbc2647"
     },
     {
       "path": "skills/ontology-to-lpg/queries/walk-2-hops.rq",
       "origin_path": "skills/data/ontology-to-lpg/queries/walk-2-hops.rq",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8a6f6e031c4c80b686edd98a5ec6e68a64e01a7a2709ebe547cce23c47c820f0"
     },
     {
       "path": "skills/ontology-to-lpg/queries/walk-visual.cypher",
       "origin_path": "skills/data/ontology-to-lpg/queries/walk-visual.cypher",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "fec7a1e9580750643fd8afcf49549859714fd09feaac07f8b6294dd47b00aa0a"
     },
     {
       "path": "skills/ontology-to-lpg/queries/walk.cypher",
       "origin_path": "skills/data/ontology-to-lpg/queries/walk.cypher",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "161e6a31c83f1e0b33210aef0a87f45eb2012c15e630df6bac98bcea92288501"
     },
     {
       "path": "skills/ontology-to-lpg/references/add-ons.md",
       "origin_path": "skills/data/ontology-to-lpg/references/add-ons.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f8c28119ad32e5b89055c9cd7cd2f52ce630dd7d278240e524e6510b213e8c2a"
     },
     {
       "path": "skills/ontology-to-lpg/references/design-rules.md",
       "origin_path": "skills/data/ontology-to-lpg/references/design-rules.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "78a174de37032b2de14f665a3cdb436b06c81cf1bf6a62c18ea235814ed92a97"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/data-flow.eraser",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/data-flow.eraser",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "eba919a7d0db5fb6ad2c0758fd8c417d45d8835d0d91ce9c4aa5ab32e40e95d4"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/data-flow.excalidraw",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/data-flow.excalidraw",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "eba33cabfdb5ca7cd5051f694054be1ba2cc37eba22dfe1d95e9fb0a8c9ca521"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/data-flow.png",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/data-flow.png",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "cbfa36be7682fef2dadc6ee5b3178db93d82e02b0825303a9c3e3f0606bcd805"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/make_data_flow.py",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/make_data_flow.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "800697a787f717b31d2fa6e8cddb518eadbb01fedcb73c6731e4309309a81526"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/make_validation_path.py",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/make_validation_path.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "14c8d456a5561b8da229a41405df5c3e380a63393d93af1d505e94ac577762c9"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/validation-path.eraser",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/validation-path.eraser",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f5fbbcf473c64023d33bddf08ea60542cfb95f941165cb270264b17e2f6cc49b"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/validation-path.excalidraw",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/validation-path.excalidraw",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "1bc8bed94b881cf3b6188ac6af077101464dd8a8c461dd343e55f15dacd796cc"
     },
     {
       "path": "skills/ontology-to-lpg/references/diagrams/validation-path.png",
       "origin_path": "skills/data/ontology-to-lpg/references/diagrams/validation-path.png",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c71a51b25e001ca9c7ef1b54b62afc13147988461c406dd3c8b16617aa1d7a5c"
     },
     {
       "path": "skills/ontology-to-lpg/references/inputs.md",
       "origin_path": "skills/data/ontology-to-lpg/references/inputs.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "baaad614f72c263a46a6e5a0017983bef66c836e52fa2d07608d58088bfe64ca"
     },
     {
       "path": "skills/ontology-to-lpg/references/learning-path.md",
       "origin_path": "skills/data/ontology-to-lpg/references/learning-path.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7483e06fc960818f825dc090e19405915a5823e80916a4303034953d5f255660"
     },
     {
       "path": "skills/ontology-to-lpg/references/multi-store.md",
       "origin_path": "skills/data/ontology-to-lpg/references/multi-store.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "14d41ab3db17b9702f1df27e41522154d8b5782ccdad0bfb64c685809a3812d8"
+      "sha256": "e713bdfd3006269cde4429fc33005ae8b7aab492a4fe06dec1ae70442aff52e2"
     },
     {
       "path": "skills/ontology-to-lpg/references/ontology-to-neo4j-playbook.html",
       "origin_path": "skills/data/ontology-to-lpg/references/ontology-to-neo4j-playbook.html",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "4de8e4dcb88a7f7a3a5de3deff59f9e7f08d03f4220e46a884ff77f5c634d9b9"
+      "sha256": "fc74f5b269b7b02bbd411d7946ee61ee7c6b71ad7007215f6fe49bd256458ea6"
     },
     {
       "path": "skills/ontology-to-lpg/references/pipeline.md",
       "origin_path": "skills/data/ontology-to-lpg/references/pipeline.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "cf24fae071805770312eb70196981b7a5e804aef31c495b5dee63693eeac4e1a"
     },
     {
       "path": "skills/ontology-to-lpg/references/run-config.md",
       "origin_path": "skills/data/ontology-to-lpg/references/run-config.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a61944ff6f1ab41ddbada2f4f1e4a0b8e821ded2979ea753c78ee3331d7498db"
     },
     {
       "path": "skills/ontology-to-lpg/references/running.md",
       "origin_path": "skills/data/ontology-to-lpg/references/running.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "fb2b89a292a1964a25807fa06ea9fdc61b1cd05e8113cd358976f3d7ab9090f5"
     },
     {
       "path": "skills/ontology-to-lpg/references/versions.md",
       "origin_path": "skills/data/ontology-to-lpg/references/versions.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "dd26707be395dcf5530b00f20bffab171c9b5719aca255f4a198c05c98a0e262"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/build.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/build.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "696061871a9b8305c00434510add9d4d225afe95ff88abbf06c235ece08cd40c"
     },
@@ -319,840 +319,840 @@
     {
       "path": "skills/ontology-to-lpg/scripts/check_projection_rules.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/check_projection_rules.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "231378796d7fb6b78fab0716c15d7d90b7c96b6fc64822ce23ab272cd1c2e115"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/copy_graph.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/copy_graph.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c5aa2d14a55ebfb33a23b39846adf11a9a504c9197a58f47a4e737c8e96632d2"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/explore.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/explore.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "4853905ae9d7ae3ffd620a6192c91555a9cbe93eaab6d6ffc91305260a6f84c9"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/in_graph_shapes.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/in_graph_shapes.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "323f865e650317f858c6ea01362225ea2814284a8ece6520c8149d9afee61444"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/load_verify.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/load_verify.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3d9b8d84e76fdc51954b5cc4e704df4989cb39645eb5d183eb856fad30f8742a"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/model_review.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/model_review.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "b930e419134fd96a78d2f1b6802c89413847a701ab2af4bbdabca4faee11f559"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/module_tags.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/module_tags.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "eb9719bae72015dceb46343ea364cc0f0ffa96d2cf6adcac8e36aeda024ed8ab"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/package_selection.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/package_selection.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "4366b364a4823445afcc6c0d47d3b010b6776ec4abc52a24cbdbc44b8039ad0d"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/release_record.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/release_record.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c10161a6d8305aa3b6f53f00e1aca7aa083631b6e857cb8dee3accba8d7f53c0"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/run_projection.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/run_projection.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "18498a28bec170e88d34e6a81f9e93fbdd191cedec97c5d8a0c4a5faea7e211f"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/shell.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/shell.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "18fc99a06d406db008d355c9fe5c368b34f6ffbbd2a446443f229b69d00115ce"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_engine_gate.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_engine_gate.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6359ff49a4511d725e8b3a97deea6bfd12e54b86c47a1f6ea79dbb9f66857b9a"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_explore.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_explore.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "9897c5dffc2b14e28fd42b9f1d750fd50af7e298c67c54c3115f5169d9dbb207"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_modeling.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_modeling.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "65f5450674df8a498a7c4c9c2b0136dd466775b66346fe32f2ff8153c649ca18"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_projection.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_projection.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "adc37feae0433e54a411b9650bada81afc602506dd61c80ba4a2e881529db0c3"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_release_record.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_release_record.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "2bd224161e87e3255d469398608629c68e55cb865b108b4e8ecd1af1c172b31f"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/test_run_projection.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/test_run_projection.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a3f821ea589041527d96ddea34b36b8650aa3bdf852fe00b674e787076563701"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/triplestore.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/triplestore.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "9b0ebb85912e2eae58daad5b554ae535d1cca87ef7dd3606a2d3a47b8daccd38"
     },
     {
       "path": "skills/ontology-to-lpg/scripts/validate_data.py",
       "origin_path": "skills/data/ontology-to-lpg/scripts/validate_data.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c0334cfd50e8795dff7891302d6313bc5d5e348e5b511e757aeda0876752ff74"
     },
     {
       "path": "skills/ontology-to-lpg/templates/library-module.ttl",
       "origin_path": "skills/data/ontology-to-lpg/templates/library-module.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "2dc8769045c389b8f91d413bf0895c01ce34a6744cda44674d906d0ff81deb9f"
     },
     {
       "path": "skills/ontology-to-lpg/templates/library-shapes.ttl",
       "origin_path": "skills/data/ontology-to-lpg/templates/library-shapes.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3a3334101db99d9cc2c140b7f62e759ac2e32f8884f36e299b6da0ba47e09f56"
     },
     {
       "path": "skills/ontology-to-lpg/templates/projection-config.json",
       "origin_path": "skills/data/ontology-to-lpg/templates/projection-config.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c1b7ea931efaf6b5e1cf813ad7bb129f4d9c10531d2cc3ee7e9f46134c8f8fde"
     },
     {
       "path": "skills/ontology-to-lpg/templates/projection-report.json",
       "origin_path": "skills/data/ontology-to-lpg/templates/projection-report.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7e6f8bfa549b572165f5cd6cca682ded687986f2a5d39ef12a89c044c6f55046"
     },
     {
       "path": "skills/ontology-to-lpg/templates/run-config.json",
       "origin_path": "skills/data/ontology-to-lpg/templates/run-config.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "ef889f86c2ad695aa3ca72fdb3389f66ac52d64bf8f246756c4bd866cdcaf815"
     },
     {
       "path": "skills/ontology-visualization/README.md",
       "origin_path": "skills/data/ontology-visualization/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "eea9f8294606942cc8ac9b425eb449096637990d2cddcb812b24b724c771144f"
     },
     {
       "path": "skills/ontology-visualization/SKILL.md",
       "origin_path": "skills/data/ontology-visualization/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "cddec8a54de535452737662bbe25ab1e497f911e14df20b54282c6f0156b9f14"
     },
     {
       "path": "skills/ontology-visualization/SOURCES.md",
       "origin_path": "skills/data/ontology-visualization/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "b97500f25918fd601d5386a93bb936f7e465d8c24f8326bfb5a7edb2bdfe568a"
     },
     {
       "path": "skills/ontology-visualization/agents/openai.yaml",
       "origin_path": "skills/data/ontology-visualization/agents/openai.yaml",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "67d3882a745b7911f2a9a735ad568c232950734ed7c61180630cdff7e7c3661b"
     },
     {
       "path": "skills/ontology-visualization/assets/visualization-brief.md",
       "origin_path": "skills/data/ontology-visualization/assets/visualization-brief.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8033f025b3a6f069fb804acad9e6b578ef276abd83ac995fc04006e4a0278381"
     },
     {
       "path": "skills/ontology-visualization/evals/README.md",
       "origin_path": "skills/data/ontology-visualization/evals/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "e1b999eda57cf610610985a5dda4a0cbed6dcd772eccc6753644f57e76c7428c"
     },
     {
       "path": "skills/ontology-visualization/evals/evidence-2026-11-07.json",
       "origin_path": "skills/data/ontology-visualization/evals/evidence-2026-11-07.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "747b049b3f0879cf108db9b1fc4ee82faff37858b5bdeee10dc684f2feaee7cf"
     },
     {
       "path": "skills/ontology-visualization/evals/evidence-2026-11-08.json",
       "origin_path": "skills/data/ontology-visualization/evals/evidence-2026-11-08.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3b97c3d22101907526ebea8e083d2bb4a609fc54913468b11a631c6cc8cceec1"
     },
     {
       "path": "skills/ontology-visualization/evals/fixtures/v1/catalog.ttl",
       "origin_path": "skills/data/ontology-visualization/evals/fixtures/v1/catalog.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "b6ba2385f1965e8262b4f3421a95baab678dd3ebb80162b2352c6a00fc8402ec"
     },
     {
       "path": "skills/ontology-visualization/evals/fixtures/v1/lending.ttl",
       "origin_path": "skills/data/ontology-visualization/evals/fixtures/v1/lending.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7b321919fb38c2f98e9efbe6ac41bafd3b793e1548be7d18036de5101ac93302"
     },
     {
       "path": "skills/ontology-visualization/evals/fixtures/v1/workflow.ttl",
       "origin_path": "skills/data/ontology-visualization/evals/fixtures/v1/workflow.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "ebffc1d3e31d59530d4d4a4b68666432f9dc236c0c33f04aa0f8752c962af6d0"
     },
     {
       "path": "skills/ontology-visualization/evals/results-2026-11-07.md",
       "origin_path": "skills/data/ontology-visualization/evals/results-2026-11-07.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3ec5b8da7e0aef1af7545db7c6fdf81ebbceb673b86548b568cbf0e185776f47"
     },
     {
       "path": "skills/ontology-visualization/evals/results-2026-11-08.md",
       "origin_path": "skills/data/ontology-visualization/evals/results-2026-11-08.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6567c9644257a1f0f9b8082d53025e6b0e2525c6cee3e2982cbcd7e39a2d7a3b"
     },
     {
       "path": "skills/ontology-visualization/references/playbook.md",
       "origin_path": "skills/data/ontology-visualization/references/playbook.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "61e4f1aa43a37b8e9f4dad9ea02839ba1dd208794ad305ca8041b894f255ad18"
     },
     {
       "path": "skills/ontology/README.md",
       "origin_path": "skills/data/ontology/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "62f7e7c873bbd74f68237cc6e66e0187e8f9b9c2751c781dcac09909a87b1c2a"
     },
     {
       "path": "skills/ontology/SKILL.md",
       "origin_path": "skills/data/ontology/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8b651522b9c3dcaeb73fa7569a7bde3c4ebf0ffb6cd07c13abadb5e6864a2d69"
     },
     {
       "path": "skills/ontology/SOURCES.md",
       "origin_path": "skills/data/ontology/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "234be598b55e0832092922aa0352ea1b24c101bd1b04ab0ce2dd6320027b5088"
+      "sha256": "198358e3c0125bc7813f7e14708ab703a9e0d6bf8442f5b534e020e84cee170e"
     },
     {
       "path": "skills/ontology/references/domain-model.md",
       "origin_path": "skills/data/ontology/references/domain-model.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "552f8647aaa2a1a7754468e59359dfa5f264bcec2f6fd8b590dac56f10622062"
     },
     {
       "path": "skills/ontology/references/external-ontologies.md",
       "origin_path": "skills/data/ontology/references/external-ontologies.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "344fac1cfe5b385aa2c168a9a9cbcb390878a61cebea69d8cd57889445165915"
+      "sha256": "ddecb4e62a75d2b9eb9b670752cfc10015d40827a9298311f2061a7f808ff068"
     },
     {
       "path": "skills/ontology/references/foundations.md",
       "origin_path": "skills/data/ontology/references/foundations.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8d546191219e8bffbc158a2b9d2b5f295496f2aac95dbc1bebf9f60993b34d01"
     },
     {
       "path": "skills/ontology/references/generalization.md",
       "origin_path": "skills/data/ontology/references/generalization.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3381b6cea81499054159653858b7deab33ede15150611ee7a562834683993068"
     },
     {
       "path": "skills/ontology/references/governance.md",
       "origin_path": "skills/data/ontology/references/governance.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "b118123c80394cb6e0688286d55a90e8de8d8e9205132308ce8acf2bebed47c2"
+      "sha256": "43dc451bc3f06908bb7b95d3bd2628ccd0c7b81fcbd4ddfbc501f9d249c7ed1f"
     },
     {
       "path": "skills/ontology/references/identity-taxonomy.md",
       "origin_path": "skills/data/ontology/references/identity-taxonomy.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "5cfc983d1b742d48202a412c9cc53e86d90527831f5edd57452a23ce3695e16b"
     },
     {
       "path": "skills/ontology/references/industry-reference.md",
       "origin_path": "skills/data/ontology/references/industry-reference.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6d9e8803b91d88e27eb4e783b4844bc3d3667694e56e369beefc9ad9942b8e7f"
     },
     {
       "path": "skills/ontology/references/integration.md",
       "origin_path": "skills/data/ontology/references/integration.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "87f320cf37594d5a7b987f8c725f0a7f89b6e0c79fca19e9f658f2fcb4ba045e"
     },
     {
       "path": "skills/ontology/references/logical-model.md",
       "origin_path": "skills/data/ontology/references/logical-model.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "fee8f24b0fc51537548f1a39521766dce019daad3db4a7482a04a78870d00b91"
     },
     {
       "path": "skills/ontology/references/lpg-projection.md",
       "origin_path": "skills/data/ontology/references/lpg-projection.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "fbb29c3cec5f8068b6807310fa43dad816cf59c59a3c4076833689197bd563ab"
     },
     {
       "path": "skills/ontology/references/new-module.md",
       "origin_path": "skills/data/ontology/references/new-module.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7aa571b4c5c0bb7d5fb779450a7302f513c6e7c07b5d002df34a0879ae5d04b7"
     },
     {
       "path": "skills/ontology/references/ontology-build-playbook.html",
       "origin_path": "skills/data/ontology/references/ontology-build-playbook.html",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f8c1e7a40235e098abfc6ffaf30af6a43608264970c8a404936d1584428c5a8e"
     },
     {
       "path": "skills/ontology/references/organization.md",
       "origin_path": "skills/data/ontology/references/organization.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "634ab1aeaef0bd05cae466929fd7eaf524af8c95ac9ed9adc5fa5c987220361b"
     },
     {
       "path": "skills/ontology/references/packaging-walkthrough.md",
       "origin_path": "skills/data/ontology/references/packaging-walkthrough.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "2b71bbfd4cb64d6e8943dfdaf0f474d2156bea1b6bff79e55ead3d14e5a410a5"
     },
     {
       "path": "skills/ontology/references/playbook.md",
       "origin_path": "skills/data/ontology/references/playbook.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f91c4ba22090cb61ce0ca8ebe7e9cc9040e563df65fb4c39f2635ad2d0a0a7cf"
     },
     {
       "path": "skills/ontology/references/promotion.md",
       "origin_path": "skills/data/ontology/references/promotion.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "30f71cb6d725dcb58dab224f55fee17ff15f0f4a52e232da64b3305c63288a89"
     },
     {
       "path": "skills/ontology/references/provenance.md",
       "origin_path": "skills/data/ontology/references/provenance.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7cc3c9fe6debb642feca0612e060f21843c8d99bfac0831ad9f122c711c69101"
     },
     {
       "path": "skills/ontology/references/quality.md",
       "origin_path": "skills/data/ontology/references/quality.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "b84c798a73948957ebb5adb13c67fa7fcb9c1db4187d8be25777737a9ac73a2c"
     },
     {
       "path": "skills/ontology/references/regression.md",
       "origin_path": "skills/data/ontology/references/regression.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "0a48faebabb8ec80e3c542ef7fd66d727364b0d930adac7bfb099a6b264cdd4d"
     },
     {
       "path": "skills/ontology/references/release.md",
       "origin_path": "skills/data/ontology/references/release.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "25e5070a8fd51a2e9f8178460e6407ca35deaaa4affdfa7f85a3404d6a275065"
+      "sha256": "99f707847290a7747340dec84b06666a8497ba0f49b74225564c12bbfa86e28f"
     },
     {
       "path": "skills/ontology/references/shacl.md",
       "origin_path": "skills/data/ontology/references/shacl.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "1fdf40f645fcb15ae93fe2c908f8925eef591022850217434f8d307a496aa143"
     },
     {
       "path": "skills/ontology/references/stages.md",
       "origin_path": "skills/data/ontology/references/stages.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "b31074da29cbd047646aa468ae78ded1839654ff3c045b60c8bb9493e679ab88"
     },
     {
       "path": "skills/ontology/scripts/build_catalog.py",
       "origin_path": "skills/data/ontology/scripts/build_catalog.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3fafe6bcf5b5ad2689476bb1294bb679d0cb38031bad6b11463651ebb5751161"
     },
     {
       "path": "skills/ontology/scripts/build_docs.py",
       "origin_path": "skills/data/ontology/scripts/build_docs.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6b2578bd50a7185bbbcf265ac5f171a62aa3add9a52144c6caa843b2be010272"
     },
     {
       "path": "skills/ontology/scripts/build_package.py",
       "origin_path": "skills/data/ontology/scripts/build_package.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f62a70108c1365ea6117fff5a0715c4e2abe4f60508caa143357962be6fa29b0"
     },
     {
       "path": "skills/ontology/scripts/build_tabular.py",
       "origin_path": "skills/data/ontology/scripts/build_tabular.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "04bdb49d1758cfda0b79bf6e793a1b0d125ae6df514c1d59dfa0e2f5c9a6b7ac"
     },
     {
       "path": "skills/ontology/scripts/check_candidates.py",
       "origin_path": "skills/data/ontology/scripts/check_candidates.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "52719702c8c97f8e48e9e847d0daf3f3b3786f9df61a3d75df4b6d1df7e3a220"
     },
     {
       "path": "skills/ontology/scripts/check_cardinality.py",
       "origin_path": "skills/data/ontology/scripts/check_cardinality.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "63bfc231f1f25bffc15c73b32366e215c0879a3e3d55513715461c7c1f6928ae"
     },
     {
       "path": "skills/ontology/scripts/check_changelogs.py",
       "origin_path": "skills/data/ontology/scripts/check_changelogs.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c3748ed87830ba98e27af9fc32c8a8b77f26059526e2cb9014eb972d3ff492b0"
     },
     {
       "path": "skills/ontology/scripts/check_code_lists.py",
       "origin_path": "skills/data/ontology/scripts/check_code_lists.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "240dbb34c631ac9ea59b5c1eaeb50b5b5b45e7c3ef4bd9dec7797ffce8bd500b"
     },
     {
       "path": "skills/ontology/scripts/check_docs.py",
       "origin_path": "skills/data/ontology/scripts/check_docs.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "41530ada89b334f21c030aaa7950582e1a513b7ebe0aa5b835e9e5f442081d59"
     },
     {
       "path": "skills/ontology/scripts/check_packages.py",
       "origin_path": "skills/data/ontology/scripts/check_packages.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "84e872bc4053c3370a76fe0bcded0e5f22bec34a29df592197138f29c244dd1e"
     },
     {
       "path": "skills/ontology/scripts/check_requirements.py",
       "origin_path": "skills/data/ontology/scripts/check_requirements.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f56994c332208589d885dc429597efbdc98c39a13e296d08e8fa7832efca9336"
     },
     {
       "path": "skills/ontology/scripts/check_shapes.py",
       "origin_path": "skills/data/ontology/scripts/check_shapes.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "45cbad2d8c53a2bb53f045f8f9122419423f1b01b4cba7e2ff86328be83af032"
     },
     {
       "path": "skills/ontology/scripts/check_sssom.py",
       "origin_path": "skills/data/ontology/scripts/check_sssom.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "9de91ceb07e9edc0b71a9c86cfe1a72acf4dd970dce5a34f5cf141bbcb8d78b9"
+      "sha256": "e409706a484d0301f4516a3cb1f0cb67179a87e2bc11b9ff9de960379cfe90a9"
     },
     {
       "path": "skills/ontology/scripts/check_taxonomy.py",
       "origin_path": "skills/data/ontology/scripts/check_taxonomy.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "ccb5670cc3f8e8d752f3e89587ed8fe4223c8a9e285374d13cfebe5acb8827db"
     },
     {
       "path": "skills/ontology/scripts/run_regression.py",
       "origin_path": "skills/data/ontology/scripts/run_regression.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f5ca98a4beabd35355ad830ac9a2f3152c2e5882a6f0d6aed0cf0538db1a9be3"
     },
     {
       "path": "skills/ontology/scripts/test_build_catalog.py",
       "origin_path": "skills/data/ontology/scripts/test_build_catalog.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "bc6bacdff5a68d837f108411be2ab07c0f5f4de224d85e5a918e9a257b12bd62"
     },
     {
       "path": "skills/ontology/scripts/test_build_package.py",
       "origin_path": "skills/data/ontology/scripts/test_build_package.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "bcc8343f32042a9747abf18c3241cbe97e63c2ee8ce492eff578c6d6e568099a"
     },
     {
       "path": "skills/ontology/scripts/test_candidates.py",
       "origin_path": "skills/data/ontology/scripts/test_candidates.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "75cac7a7b69bf4872d744b793fcd01f623d463fe13d52efaba07f2bc08465a6f"
     },
     {
       "path": "skills/ontology/scripts/test_changelogs.py",
       "origin_path": "skills/data/ontology/scripts/test_changelogs.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "579126f249fc55f7dd88efa46d54e8a8e2337d9244ad5a4d9c33982c6efe86de"
     },
     {
       "path": "skills/ontology/scripts/test_checks.py",
       "origin_path": "skills/data/ontology/scripts/test_checks.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "948d667f645559f7d94015074fd9d29ff24d27011bc1ea323858f8b9f68d4b75"
     },
     {
       "path": "skills/ontology/scripts/test_docs.py",
       "origin_path": "skills/data/ontology/scripts/test_docs.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c52a322c213c100c6988bcffb4dea680eff304415e44d32e2d82b34c8df1a8c5"
     },
     {
       "path": "skills/ontology/scripts/test_sssom.py",
       "origin_path": "skills/data/ontology/scripts/test_sssom.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "da09fb4deaedda7ec49f7ae27969c9cd0f57d3d6a95b322adcb920c8b6bf132b"
     },
     {
       "path": "skills/ontology/scripts/test_tabular.py",
       "origin_path": "skills/data/ontology/scripts/test_tabular.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "eb3fc57947ef235adda2601e1fb6fe6d2305ab5f6343039b109fb682221cbd73"
     },
     {
       "path": "skills/ontology/scripts/test_validation.py",
       "origin_path": "skills/data/ontology/scripts/test_validation.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "246eef6566c10b5333f177b32f06c0122419cc0b19ee0f2178e8840acd9b1435"
     },
     {
       "path": "skills/ontology/templates/answers-file.md",
       "origin_path": "skills/data/ontology/templates/answers-file.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "92b1b3e60be54323fa6daa1564d83a2a1dd22721763138e657c6b3e0ebe013eb"
     },
     {
       "path": "skills/ontology/templates/check.sh",
       "origin_path": "skills/data/ontology/templates/check.sh",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100755",
       "sha256": "a21686cc6bca5bd1296339aeb8de957a96ecefcdc8742f94e9f4b8db6325f780"
     },
     {
       "path": "skills/ontology/templates/competency-questions.md",
       "origin_path": "skills/data/ontology/templates/competency-questions.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "08fb4f578ee8a540e994560185e26cb46f9886855e31dee254a93e9b68b33784"
     },
     {
       "path": "skills/ontology/templates/decision-package.md",
       "origin_path": "skills/data/ontology/templates/decision-package.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "4695087b0f834208eb9b41df5e2465346c1f12f2239ce68d197e6c2edccde11f"
     },
     {
       "path": "skills/ontology/templates/decision-record.md",
       "origin_path": "skills/data/ontology/templates/decision-record.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "f814f2a817f191bbcdc11db4de391bccea7d43d2a3d9ac9076e00eef5cf6120c"
+      "sha256": "4ebd0877ae3c3c9ca9300295deb26dfe5c0ac2119e03beefb7b647b61715578d"
     },
     {
       "path": "skills/ontology/templates/definition-review.md",
       "origin_path": "skills/data/ontology/templates/definition-review.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "39d27efe634616bc479c270e0e5597f5d7b36d15cae9fd28245ae88f0b3c4206"
     },
     {
       "path": "skills/ontology/templates/identity-table.md",
       "origin_path": "skills/data/ontology/templates/identity-table.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "31243fca18a3c5c540dbd2e56b78a8b19d1256fd9499e698255369cc80124fbb"
     },
     {
       "path": "skills/ontology/templates/intake/candidates.yaml",
       "origin_path": "skills/data/ontology/templates/intake/candidates.yaml",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "6332182cf88634fd8747403e0f0d9041261ec10197e91ddb51916dad16c44310"
     },
     {
       "path": "skills/ontology/templates/intake/lending-policy-excerpt.txt",
       "origin_path": "skills/data/ontology/templates/intake/lending-policy-excerpt.txt",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "cdb7f763bca516cc611dd824683ebc671a03ab7b8c7481ea8429712240319bbe"
     },
     {
       "path": "skills/ontology/templates/intake/ontogpt-result.yaml",
       "origin_path": "skills/data/ontology/templates/intake/ontogpt-result.yaml",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "14442d94855dca26cf4a95c1ee6c7d90d1c987cb02a1d134a7d6a47d9800de7f"
     },
     {
       "path": "skills/ontology/templates/mappings.sssom.tsv",
       "origin_path": "skills/data/ontology/templates/mappings.sssom.tsv",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "4fa180aa50b30769f729c2096174f3e88397290c339993cdc4dbeff8d52b03e3"
     },
     {
       "path": "skills/ontology/templates/ontology-skeleton.ttl",
       "origin_path": "skills/data/ontology/templates/ontology-skeleton.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "68bc25c57a501b512a62be4fd6e347465cf713b3b32d071e10443e4a01b086f6"
     },
     {
       "path": "skills/ontology/templates/package-answers.yaml",
       "origin_path": "skills/data/ontology/templates/package-answers.yaml",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "c9bb52543885a5499a80ee158a8c4fca26af69d4f6034291215124dd532c45a5"
     },
     {
       "path": "skills/ontology/templates/parked-list.md",
       "origin_path": "skills/data/ontology/templates/parked-list.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "f8829d6c2077eb08e0ce0459ea252a04bd16d88ba2f3682b8f90dcd3fa5e81dd"
     },
     {
       "path": "skills/ontology/templates/policies.md",
       "origin_path": "skills/data/ontology/templates/policies.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3ec75c305eb102c812c48a83cfb90d026588f79da53d03cb7e8ebb1d73802804"
     },
     {
       "path": "skills/ontology/templates/regression-expected.csv",
       "origin_path": "skills/data/ontology/templates/regression-expected.csv",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "bc7e760c8d39d91d742c8f2a24c7ed645fddf2d888c8f808870bf6fb9150c81b"
     },
     {
       "path": "skills/ontology/templates/release-checklist.md",
       "origin_path": "skills/data/ontology/templates/release-checklist.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
-      "sha256": "d40604d91b0512ef91c19b3c25d43e2a1c47e081d4c5f2aca6181277fa7bf4f8"
+      "sha256": "a318afdec5ad654ecd43e28ea5fb9a14840a6a8bb9f623e596d3e402eb4dbd7c"
     },
     {
       "path": "skills/ontology/templates/requirements.yaml",
       "origin_path": "skills/data/ontology/templates/requirements.yaml",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "af870aa26cb438d0cbe5c90e8798f611bbde17e491b3b22a409b9dceca5a285e"
     },
     {
       "path": "skills/ontology/templates/scope-review.md",
       "origin_path": "skills/data/ontology/templates/scope-review.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "0daf6d96144b29f107da50bd8500f48dde8b2a47182391f4c9a98c782a048fde"
     },
     {
       "path": "skills/ontology/templates/shapes-skeleton.ttl",
       "origin_path": "skills/data/ontology/templates/shapes-skeleton.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "474af34765b242477a8e0adf7a373f5522c9cfb1fa88a33748c190560e4abcb7"
     },
     {
       "path": "skills/ontology/templates/survey-register.md",
       "origin_path": "skills/data/ontology/templates/survey-register.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "04b82068a73585792e263b608e2a2e6d1b17e2eedfa45286421f2ce95ecec584"
     },
     {
       "path": "skills/ontology/templates/tabular/loan-states.csv",
       "origin_path": "skills/data/ontology/templates/tabular/loan-states.csv",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "08004d9884b9d2bfc6883978a445b1072655cb4ca49d7526ce8b4504c77e5a00"
     },
     {
       "path": "skills/ontology/templates/tabular/loan-states.maplib.py",
       "origin_path": "skills/data/ontology/templates/tabular/loan-states.maplib.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "fcd6982c207edc93542a7b74a8a5e3c6a9d14059202e679c7180d251fa587db1"
     },
     {
       "path": "skills/ontology/templates/tabular/loan-states.nt",
       "origin_path": "skills/data/ontology/templates/tabular/loan-states.nt",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "3032655d97f40c64f8662c49c6e1fae3d7ca74109b8ccd8c70b78c67511a7874"
     },
     {
       "path": "skills/ontology/templates/tabular/loan-states.rml.ttl",
       "origin_path": "skills/data/ontology/templates/tabular/loan-states.rml.ttl",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "e8ec22e8c7eccada09ecfc6d06d09665bed5a5da311667f32405455cc80fdfd8"
     },
     {
       "path": "skills/rdf-store/README.md",
       "origin_path": "skills/data/rdf-store/README.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "5e5716312fc138513d723ec66d97befdaa0759c19b17b69eaa598625a056d8c4"
     },
     {
       "path": "skills/rdf-store/SKILL.md",
       "origin_path": "skills/data/rdf-store/SKILL.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "a7082ca6c6ffbf63194c9eab12b575e5969dd5b7cf54b5b841c503610d4384a8"
     },
     {
       "path": "skills/rdf-store/SOURCES.md",
       "origin_path": "skills/data/rdf-store/SOURCES.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "8b5e22e2eed9126fb270cedf2bf0324178492cd7245dc21a35e0778e67383570"
     },
     {
       "path": "skills/rdf-store/references/no-loss.md",
       "origin_path": "skills/data/rdf-store/references/no-loss.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "269dcb300fbeadcd8199f32d86e00aa9fa373369a98d69bc5410a16ec84bba7a"
     },
     {
       "path": "skills/rdf-store/references/stores.md",
       "origin_path": "skills/data/rdf-store/references/stores.md",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "85ebc65defaec64b6e364c92b915cc3fbb1418c51d7a03e4f438ef60bba83aa2"
     },
     {
       "path": "skills/rdf-store/scripts/rdfstore.py",
       "origin_path": "skills/data/rdf-store/scripts/rdfstore.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100755",
       "sha256": "1a6741c104ecba276c7eff82afb156b98b4b919eda3335a47352c071f3e34a13"
     },
     {
       "path": "skills/rdf-store/scripts/test_rdf_store.py",
       "origin_path": "skills/data/rdf-store/scripts/test_rdf_store.py",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "9e2c233e81d098e6d149f6dbfc181443a47d106c1ea93131662e6f18cca074fb"
     },
     {
       "path": "skills/rdf-store/scripts/testdata/rdfc10-cases.json",
       "origin_path": "skills/data/rdf-store/scripts/testdata/rdfc10-cases.json",
-      "source_commit": "90aee198911fa726fc962837c9131cc4cd06f526",
+      "source_commit": "a4b0e96f7e5e5ff443de8cdb6da0595a0ea8c072",
       "mode": "100644",
       "sha256": "7dd4631cca03ef068c5de53a19c34360582981860da1c45a22208288d43d6916"
     },
