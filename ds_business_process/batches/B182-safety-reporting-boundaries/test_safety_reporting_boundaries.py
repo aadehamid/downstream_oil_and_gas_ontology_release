@@ -23,7 +23,9 @@ def test_reporting_roles_and_hierarchy_stay_distinct():
     kpi = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
     assert (api, RDF.type, DCTERMS.BibliographicResource) not in after
     require_public_bibliography(kpi, api)
-    bibliography = after + kpi
+    assert (BUILDER["PROCESS_SAFETY"], DCTERMS.source, api) not in after
+    citation, = after.objects(BUILDER["PROCESS_SAFETY"], DCTERMS.bibliographicCitation)
+    assert str(api) in citation and "Appendices E–F" in citation
     assert not list(before - after)
     new_statements = list(after - before)
     for term, (scope, citations) in scopes.items():
@@ -33,9 +35,9 @@ def test_reporting_roles_and_hierarchy_stay_distinct():
         assert set(after.objects(term, SKOS.definition)) == set(before.objects(term, SKOS.definition))
         for citation in citations:
             assert (term, DCTERMS.source, citation) in after
-            require_public_bibliography(bibliography, citation)
+            require_public_bibliography(after, citation)
     assert {subject for subject, _, _ in new_statements} <= scopes.keys() | sources
-    assert all(predicate in {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source}
+    assert all(predicate in {SKOS.scopeNote, SKOS.changeNote, DCTERMS.source, DCTERMS.bibliographicCitation}
                for subject, predicate, _ in new_statements if subject in scopes)
 
 

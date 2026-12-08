@@ -34,7 +34,7 @@ SCOPES = {
         "Classify process safety events under the applicable scheme. Check the responsible party and "
         "process boundary before applying the API guide's informative adaptations for petroleum pipeline "
         "and terminal operations or for retail service stations.",
-        (API,),
+        (),
     ),
     REPORTING: (
         "Check the applicable legal filing obligation and use the records from the responsible function. "
@@ -62,7 +62,11 @@ def build():
             if mapping["new_iri"] == str(process):
                 mapping["note"] += f"; recorded safety reporting scope ({DECISION})"
 
-    return graph, rows, approved | {str(OSHA), str(GRI), str(API)}, terms, sources, facts, removals, table
+    graph.add((PROCESS_SAFETY, DCTERMS.bibliographicCitation, Literal(
+        f"API Guide to Reporting Process Safety Events, v4.1, §§1.3 and 3.3 and Appendices E–F, {API}",
+        lang="en",
+    )))
+    return graph, rows, approved | {str(OSHA), str(GRI)}, terms, sources, facts, removals, table
 
 
 if __name__ == "__main__":
