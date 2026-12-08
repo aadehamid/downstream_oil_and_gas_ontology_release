@@ -50,6 +50,14 @@ FEEDSTOCK_CORRECTED_KEYS = {
     "par-pacific-2021-refining": "par-pacific-2021-refining",
     "vertex-equilon-2022-crude-supply": "vertex-shell-2022-crude-feedstock-supply",
 }
+SOURCE_CORRECTIONS = (
+    (FEEDSTOCK_ORIGINAL, FEEDSTOCK_CORRECTION, FEEDSTOCK_CORRECTED_KEYS),
+    (
+        "batches/B182-safety-reporting-boundaries/sources.csv",
+        "batches/B184-core-relationship-bibliography/sources.csv",
+        {"osha-1904-31-2025": "osha-1904-31-2025-publisher-corrected"},
+    ),
+)
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
 OUT_LOG = HERE / "source-log.csv"
@@ -96,13 +104,14 @@ def _batch_rows() -> list[dict]:
     by_location = {(row["listed_in"], row["key"]): row for row in rows}
     if len(by_location) != len(rows):
         raise ValueError("A batch source file contains a repeated key.")
-    for old_key, new_key in FEEDSTOCK_CORRECTED_KEYS.items():
-        original = by_location.get((FEEDSTOCK_ORIGINAL, old_key))
-        correction = by_location.get((FEEDSTOCK_CORRECTION, new_key))
-        if original is None or correction is None or original["address"] != correction["address"]:
-            raise ValueError(f"Feedstock correction {new_key} must match the original source address in B91.")
-        correction["note"] = f"Corrects {old_key} in {FEEDSTOCK_ORIGINAL}."
-        rows.remove(original)
+    for original_path, correction_path, corrected_keys in SOURCE_CORRECTIONS:
+        for old_key, new_key in corrected_keys.items():
+            original = by_location.get((original_path, old_key))
+            correction = by_location.get((correction_path, new_key))
+            if original is None or correction is None or original["address"] != correction["address"]:
+                raise ValueError(f"Source correction {new_key} must match the original source address in {original_path}.")
+            correction["note"] = f"Corrects {old_key} in {original_path}."
+            rows.remove(original)
     return rows
 
 

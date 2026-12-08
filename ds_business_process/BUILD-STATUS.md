@@ -64,3 +64,5 @@ Core has 616 processes across 16 areas. [B176](batches/B176-internal-marketing-s
 8. The companion candidates carry the rights statement from decision pack 2, H-4. “Pre-release working copy. On release this module is licensed under CC BY 4.0.”
 
 B183 applies DSBP-DEC-0315 to the working Finance definitions and the four EIA reporting populations. [Finance reporting](batches/B183-finance-energy-statistics/README.md)
+
+B184 records public citations and scope for four Core process relationships under DSBP-DEC-0316. It checks the current Core replay. [Core bibliography](batches/B184-core-relationship-bibliography/README.md)

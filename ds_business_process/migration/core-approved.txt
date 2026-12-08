@@ -1384,7 +1384,11 @@ https://w3id.org/ds-bp/ontology/EvidenceBases
 https://w3id.org/ds-bp/ontology/ScopeUnits
 https://w3id.org/ds-bp/ontology/ScopedSequence
 https://w3id.org/ds-bp/ontology/accessDate
+https://w3id.org/ds-bp/ontology/assuredBy
+https://w3id.org/ds-bp/ontology/constrainedBy
+https://w3id.org/ds-bp/ontology/dependsOnOutputOf
 https://w3id.org/ds-bp/ontology/earlierProcess
+https://w3id.org/ds-bp/ontology/enabledBy
 https://w3id.org/ds-bp/ontology/evidence-basis/reference-model-assumption
 https://w3id.org/ds-bp/ontology/evidence-basis/regulator-or-standard
 https://w3id.org/ds-bp/ontology/evidence-basis/source-confirmed
@@ -2268,6 +2272,7 @@ https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_
 https://www.globalreporting.org/pdf.ashx?id=12565&page=1
 https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf
+https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf
 https://www.hfsinclair.com/about-us/leadership/default.aspx
 https://www.hfsinclair.com/contact-us/
 https://www.iea.org/reports/oil-market-report
@@ -2384,6 +2389,7 @@ https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/
 https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331
 https://www.synchrony.com/phillips66
 https://www.targaresources.com/operations/logistics-transportation-segment
+https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf
 https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf
 https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf
 https://www.uspto.gov/trademarks/basics

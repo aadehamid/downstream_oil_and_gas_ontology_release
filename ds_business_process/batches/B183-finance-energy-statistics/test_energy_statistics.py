@@ -1,6 +1,5 @@
 """Check the revised Finance responsibility against its predecessor and package inputs."""
 
-import csv
 import json
 from pathlib import Path
 import runpy
@@ -8,8 +7,7 @@ import runpy
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
-from ds_business_process.validation.dsbp_checks import BASELINE_CORE, load, read_map, require_public_bibliography
-from ds_business_process.validation.packaged_core import ARCHIVE_MAP, prune_archived_stubs
+from ds_business_process.validation.dsbp_checks import require_public_bibliography
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -17,7 +15,8 @@ BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 FINANCE = BUILDER["FINANCE"]
 REPORTING = BUILDER["REPORTING"]
 FORMS = BUILDER["FORM_SOURCES"]
-RELEASE_FILES = {
+HISTORY = runpy.run_path(str(HERE.parent / "B161-external-affairs/test_external_affairs.py"))
+HISTORICAL_FILES = {
     "--out": PROJECT / "ontology/core/core.ttl",
     "--approved-out": PROJECT / "migration/core-approved.txt",
     "--map-out": PROJECT / "migration/core-process-map.csv",
@@ -45,19 +44,11 @@ def test_reporting_retains_its_finance_placement_and_cites_the_four_programs():
         require_public_bibliography(graph, form)
 
 
-def test_current_core_replays_after_archived_stubs_are_removed():
-    graph, rows, approved, terms, sources, facts, removals, _ = BUILDER["build"]()
-    prune_archived_stubs(read_map(ARCHIVE_MAP), facts, load(BASELINE_CORE), graph)
-    assert RELEASE_FILES["--out"].read_text() == graph.serialize(format="turtle").rstrip() + "\n"
-    assert RELEASE_FILES["--approved-out"].read_text().splitlines() == sorted(approved)
-    for option, expected in (("--map-out", rows), ("--term-map-out", terms),
-                             ("--source-map-out", sources), ("--fact-map-out", facts)):
-        with RELEASE_FILES[option].open(newline="") as stream:
-            assert list(csv.DictReader(stream)) == expected, option
-    recorded_removals = RELEASE_FILES["--removals-out"].read_text().splitlines()
-    assert [line for line in recorded_removals if line and not line.startswith("#")] == list(removals)
-    trace = {row["new_iri"]: row["note"] for row in rows}
-    assert BUILDER["DECISION"] in trace[str(FINANCE)]
+def test_b183_reproduces_its_reviewed_core_outputs(tmp_path):
+    HISTORY["check_core_outputs"](
+        HERE / "build_candidate.py", HISTORICAL_FILES, tmp_path,
+        expected_commit="0a0aea73ed200b8ce526a629afd0b2a321ae6921",
+    )
 
 
 def test_energy_reporting_routes_and_coverage_controls(monkeypatch):
@@ -67,7 +58,7 @@ def test_energy_reporting_routes_and_coverage_controls(monkeypatch):
     replay = runpy.run_path(str(replay_script))
     regression = PROJECT / "regression"
     case = json.loads((regression / "cases.json").read_text())["energy-reporting-scope"]
-    core = stage(Graph().parse(RELEASE_FILES["--out"]))
+    core = stage(Graph().parse(HISTORICAL_FILES["--out"]))
     shapes = Graph().parse(PROJECT / "ontology/core/core-shapes.ttl")
     assert replay["case_findings"](case, {"core": core}, regression, shapes={"core": shapes}) == []
 

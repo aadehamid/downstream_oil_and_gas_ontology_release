@@ -143,8 +143,9 @@ def test_every_list_row_is_read(rows):
             assert canonical["address"] == shared["url"] and canonical["version"] == shared["version"]
             assert canonical["access_date"] == shared["access_date"]
             entries.remove(shared)
-        if location == reg.FEEDSTOCK_ORIGINAL:
-            entries = [entry for entry in entries if entry["key"] not in reg.FEEDSTOCK_CORRECTED_KEYS]
+        for original_path, _, corrected_keys in reg.SOURCE_CORRECTIONS:
+            if location == original_path:
+                entries = [entry for entry in entries if entry["key"] not in corrected_keys]
         assert listed[location] == len(entries)
     with reg.B6.open(newline="", encoding="utf-8") as fh:
         assert listed["batches/B6-sources/register.csv"] == len(list(csv.DictReader(fh)))
@@ -176,7 +177,7 @@ def test_feedstock_correction_cannot_take_over_a_different_source(tmp_path, monk
     content = path.read_text(encoding="utf-8")
     path.write_text(content.replace("/ex10-12.htm", "/ex10-13.htm"), encoding="utf-8")
     monkeypatch.setattr(reg, "BATCHES", batches)
-    with pytest.raises(ValueError, match="must match the original source address in B91"):
+    with pytest.raises(ValueError, match="must match the original source address in batches/B91-"):
         reg._batch_rows()
 
 

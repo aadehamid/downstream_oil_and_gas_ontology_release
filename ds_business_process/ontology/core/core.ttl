@@ -35,9 +35,12 @@ dsbp:apqcMappingDecision a owl:ObjectProperty ;
 dsbp:assuredBy a owl:ObjectProperty ;
     rdfs:label "assured by"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, assured-by definition (2026-09-26)"@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf>,
+        <https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The object, an assurance activity, performs a defined governance, compliance, quality, review, control-testing or equivalent oversight role over the subject. Not operational support, supply, documentation, evidence, balancing, fulfillment, feeding or mere necessity."@en .
+    skos:definition "The object, an assurance activity, performs a defined governance, compliance, quality, review, control-testing or equivalent oversight role over the subject. Not operational support, supply, documentation, evidence, balancing, fulfillment, feeding or mere necessity."@en ;
+    skos:scopeNote "Identify the review, testing or oversight assignment and establish independence separately where required. Operational support, supply, documentation, evidence, balancing, fulfillment, feeding and mere necessity supply insufficient evidence. Paragraph (o) illustrates a compliance audit requirement for covered processes. IIA principles 3 to 5 distinguish monitoring and challenge from independent internal audit."@en .
 
 dsbp:businessDomain a owl:ObjectProperty ;
     rdfs:label "business domain"@en ;
@@ -63,23 +66,29 @@ dsbp:conceptKind a owl:ObjectProperty ;
 dsbp:constrainedBy a owl:ObjectProperty ;
     rdfs:label "constrained by"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, constrained-by definition (2026-09-26)"@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject activity, decision or outcome is bounded by the object, its binding constraint source. Advice, broad association, ownership, sequencing and optional considerations are excluded."@en .
+    skos:definition "The subject activity, decision or outcome is bounded by the object, its binding constraint source. Advice, broad association, ownership, sequencing and optional considerations are excluded."@en ;
+    skos:scopeNote "Identify the binding source and establish its applicability to the activity, decision or outcome. Advice, broad association, ownership, sequencing and optional considerations supply insufficient evidence. Paragraphs (a) and (k) illustrate a permit requirement for covered hot work. A permit record can separately be an output used by a process."@en .
 
 dsbp:dependsOnOutputOf a owl:ObjectProperty ;
     rdfs:label "depends on output of"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 1 (approved 2026-09-26)"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The subject process consumes an output of the object process. A process is not an input; its output is. Stored from consumer to producer."@en .
+    skos:definition "The subject process consumes an output of the object process. A process is not an input; its output is. Stored from consumer to producer."@en ;
+    skos:scopeNote "At process-type level, identify the output that the subject consumes and the object process that produces it. Use the particular output and the activity instances to record an individual handoff. Mere sequence supplies insufficient evidence."@en .
 
 dsbp:enabledBy a owl:ObjectProperty ;
     rdfs:label "enabled by"@en ;
     dcterms:bibliographicCitation "1.2's verb-to-predicate mapping, Answer 3 and Enablement definition (approved 2026-09-26)"@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The object process supplies a maintained, governed or operationally necessary capability or input base that makes the subject process able to perform its stated function. Advice, information passed along, ordinary sequence and the parent-child hierarchy are not enablement."@en .
+    skos:definition "The object process supplies a maintained, governed or operationally necessary capability or input base that makes the subject process able to perform its stated function. Advice, information passed along, ordinary sequence and the parent-child hierarchy are not enablement."@en ;
+    skos:scopeNote "Identify the capability or input base that the object supplies and how it lets the subject perform its function. Maintenance, governance or operational necessity can establish that basis. Advice, forwarded information, ordinary sequence and hierarchy supply insufficient evidence. Paragraph (j) illustrates maintenance for covered process equipment."@en .
 
 dsbp:evidenceBasis a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -14831,6 +14840,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Logistics & Transportation Segment"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 2020"@en ;
+    dcterms:publisher "The Institute of Internal Auditors"@en ;
+    dcterms:title "The IIA’s Three Lines Model: An update of the Three Lines of Defense"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "SD Pipeline-2021-01G, effective 2026-01-16 to 2027-01-15"@en ;
     dcterms:issued "2026-01-09"^^xsd:date ;
@@ -15870,7 +15885,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
 <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 annual edition revised July 1"@en ;
     dcterms:issued "2025-07-01"^^xsd:date ;
-    dcterms:publisher "U.S. Government Publishing Office"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
     dcterms:title "29 CFR 1904.31 Covered employees"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
@@ -17029,6 +17044,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US motor-carrier and hazardous-materials transport-safety compliance context for fleet management. FMCSA and PHMSA are distinct agencies and legal regimes; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; does not determine internal fleet ownership or process design; non-US regimes differ. Evidence only, not text to copy."@en ;
     dcterms:title "Regulations (Federal Motor Carrier Safety Regulations, 49 CFR Parts 300 to 399)"@en ;
     rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Title 29, volume 5, revised July 1, 2025"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
+    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.hfsinclair.com/about-us/leadership/default.aspx> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -18321,13 +18342,6 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:title "Sunoco LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
 
-<https://www.w3.org/TR/prov-o/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "W3C Recommendation"@en ;
-    dcterms:issued "2013-04-30"^^xsd:date ;
-    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
-    dcterms:title "PROV-O: The PROV Ontology"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 dsbp:ConceptKind a skos:ConceptScheme ;
     rdfs:label "Concept kind"@en ;
     skos:definition "What kind of thing a process-taxonomy concept is (Q8)."@en ;
@@ -18668,6 +18682,13 @@ Since 2026-12-02, the owner's approval of that date, which added Manage Equipmen
     dcterms:publisher "Kinder Morgan, Inc."@en ;
     dcterms:title "Kinder Morgan, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.w3.org/TR/prov-o/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation"@en ;
+    dcterms:issued "2013-04-30"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "PROV-O: The PROV Ontology"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
 
 dsbp:CanonicalFact a owl:Class ;
     rdfs:label "canonical fact"@en ;
