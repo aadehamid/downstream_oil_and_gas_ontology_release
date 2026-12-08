@@ -1873,7 +1873,7 @@ def test_specialist_draft_approval_requires_all_three_module_roles():
         approval.verify(json.dumps(record), proposal, **options)
 
 
-def test_specialist_proposal_and_registration_use_the_normal_approval_command(tmp_path, monkeypatch):
+def test_specialist_proposal_and_registration_use_the_normal_approval_command(tmp_path, monkeypatch, capsys):
     from hashlib import sha256
 
     from ds_business_process.intake import check_module_draft, draft_proposal, module_registration, picklist_settings
@@ -1930,6 +1930,51 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(tm
     verify = [*args, "--verify-module-draft", str(proposal), "--approval", str(approval)]
     assert intake_main([*verify, "--stage-module-draft-registration", str(output)]) == 0
     assert output.read_bytes() == b"synthetic patch\n"
+    approval_bytes = approval.read_bytes()
+
+    def refuse_stage(path, message):
+        with pytest.raises(SystemExit) as rejected:
+            intake_main([*verify, "--stage-module-draft-registration", str(path)])
+        assert rejected.value.code == 2
+        assert message in capsys.readouterr().err
+
+    protected_message = "Output would replace a protected input"
+    refuse_stage(tmp_path / "pack" / ".." / "bundle" / "patch", protected_message)
+    refuse_stage(output, "module registration patch already exists")
+
+    hardlink = tmp_path / "patch-hardlink"
+    try:
+        os.link(approval, hardlink)
+    except OSError:
+        pass  # The filesystem may lack support for hard links.
+    else:
+        refuse_stage(hardlink, protected_message)
+        assert hardlink.samefile(approval)
+
+    symlink = tmp_path / "patch-link"
+    try:
+        symlink.symlink_to(approval)
+    except OSError:
+        pass  # Creating symbolic links can require privileges on Windows.
+    else:
+        refuse_stage(symlink, protected_message)
+        assert symlink.is_symlink()
+
+        checkout_alias = tmp_path / "bundle-link"
+        checkout_alias.symlink_to(source, target_is_directory=True)
+        refuse_stage(checkout_alias / "patch", protected_message)
+
+        operator = tmp_path / "operator"
+        operator.mkdir()
+        alias = tmp_path / "operator-link"
+        alias.symlink_to(operator, target_is_directory=True)
+        assert intake_main([*verify, "--stage-module-draft-registration", str(alias / "patch")]) == 0
+        assert (operator / "patch").read_bytes() == b"synthetic patch\n"
+
+    assert approval.read_bytes() == approval_bytes
+    assert not (source / "patch").exists()
+    assert output.read_bytes() == b"synthetic patch\n"
+
     changed = json.loads(approval.read_bytes())
     changed["signatures"].pop("ontology-owner")
     approval.write_text(json.dumps(changed), encoding="utf-8")
