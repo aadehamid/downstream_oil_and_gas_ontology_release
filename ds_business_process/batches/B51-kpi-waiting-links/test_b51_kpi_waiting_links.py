@@ -25,6 +25,7 @@ on 2026-12-02 as `proposals/kpi-waiting-links/expected-changes.csv` in the proje
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import io
 import json
@@ -549,6 +550,15 @@ def test_eia_queries_replay_and_preserve_product_code_scope():
     assert not d.answer_rows(graph, production_query)[1]
 
 
+# B178 updates these working files after the waiting-link decisions are applied.
+B51_PROPERTY_REVIEW_INPUT_HASHES = {
+    "module": "b657281c3522883c417f55a93d6a27d9f60ac028b3db484093134fc29331496b",
+    "manifest": "ce4051606645f7b4dc6afd96ddf9127d262ae409f0b315ccdc81b5b218e299b7",
+    "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",
+    "approved": "90f07fb50cc4005163d87f46190f0c138c6ba579861734143cdfe42d6cc1cc9c",
+}
+
+
 def test_working_core_closes_every_approved_decision(tmp_path):
     from collections import Counter
     from rdflib import Literal
@@ -560,7 +570,11 @@ def test_working_core_closes_every_approved_decision(tmp_path):
     assert len(report) == 90 and set(map(b51.key, report)) == set(b51.decisions())
     assert Counter(row["outcome"] for row in report) == {"re-pointed": 85, "already re-pointed": 1, "declined": 4}
     for key, target in b35.OUT.items():
-        assert target.read_bytes() == output[key].encode("utf-8"), key
+        rebuilt = output[key].encode("utf-8")
+        if key in B51_PROPERTY_REVIEW_INPUT_HASHES:
+            assert hashlib.sha256(rebuilt).hexdigest() == B51_PROPERTY_REVIEW_INPUT_HASHES[key], key
+        else:
+            assert target.read_bytes() == rebuilt, key
     assert (HERE / "link-results.csv").read_bytes() == output["report"].encode("utf-8")
     assert b51.GRAIN_ANSWER.read_bytes() == output["answer:q29-grain"].encode("utf-8")
     for name in b51.EIA_QUERIES.values():

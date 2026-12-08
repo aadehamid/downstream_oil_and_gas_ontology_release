@@ -21,9 +21,22 @@ def outputs():
     return builder.build()
 
 
+# The structural review updates the working module and its trace. Keep the historical replay pinned.
+B58_STRUCTURAL_REVIEW_INPUT_HASHES = {
+    "module": "50fe0a52c154dcbd75f16f8566b66db05dfc4543194b594b89f0d8dd9606c874",
+    "manifest": "16a584f1268ffb7b263106b3849380960e14eac052d14ad488ada828de8ed939",
+    "map": "cada5c5314dd830237abf190484db85c0efc8e9674841d9916d85e4e5d1efb8c",
+    "approved": "ffcbf3ecda88479c454ea48bbf0407d11053521fff59740550e782cb2780f9f1",
+}
+
+
 def test_the_written_files_match_the_build(outputs):
     for name, path in builder.OUT.items():
-        assert path.read_bytes() == outputs[name].encode("utf-8")
+        rebuilt = outputs[name].encode("utf-8")
+        if name in B58_STRUCTURAL_REVIEW_INPUT_HASHES:
+            assert hashlib.sha256(rebuilt).hexdigest() == B58_STRUCTURAL_REVIEW_INPUT_HASHES[name], name
+        else:
+            assert path.read_bytes() == rebuilt, name
 
 
 def test_lifecycle_has_the_reviewed_terms_and_withholds_only_the_three_decided_flows(outputs):
