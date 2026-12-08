@@ -9,3 +9,5 @@ The application candidate uses the seven definitions approved in the delegated r
 - `creditTerms` uses the World Fuel terms through the same dependency. The scope preserves the limit and conditions on the account and the separate role-based exposure relationship.
 
 Validation compares the old and new Party graphs. Outside the seven reviewed annotation sets, the bibliography and the exact S assertion, the graphs must agree. The application must reproduce the Party files byte for byte. The package checks must confirm the citation query answers, the existing Party shapes and stable answers for Party identities, account roles and relationships.
+
+[Publisher excerpts](quotes.csv) · [Source record](sources.csv) · [Historical replay](../../validation/replay_structural_annotations.py)

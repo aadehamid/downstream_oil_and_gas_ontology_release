@@ -93,9 +93,11 @@ dsbp:classValue a owl:ObjectProperty ;
 dsbp:classifiedAs a owl:ObjectProperty ;
     rdfs:label "classified as"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:CustomerClass ;
-    skos:definition "A dated class assignment of the account."@en .
+    skos:definition "Links a customer account to a record of its classification for a stated period."@en ;
+    skos:scopeNote "Use EIA's distinctions to support applicable local classifications. The class assignment is an account record. Verify purchase purpose from the individual transaction."@en .
 
 dsbp:contactType a owl:ObjectProperty ;
     rdfs:label "contact type"@en ;
@@ -115,9 +117,11 @@ dsbp:coversBrand a owl:ObjectProperty ;
 dsbp:creditTerms a owl:DatatypeProperty ;
     rdfs:label "credit terms"@en ;
     dcterms:bibliographicCitation "competency question 23; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "The credit the company extends on the account: its limit and its conditions. Credit sits on the account; a credit roll-up relationship counts one role's exposure under another's."@en .
+    skos:definition "Records the limit and conditions under which credit is extended on an account."@en ;
+    skos:scopeNote "World Fuel §11 illustrates assurance and delivery restrictions. A stated limit needs its own account-level evidence. The separate relationship can allocate credit exposure across roles."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/branded-jobber> a skos:Concept ;
     dcterms:source <https://www.law.cornell.edu/uscode/text/15/2801> ;
@@ -270,9 +274,11 @@ dsbp:locatedAt a owl:ObjectProperty ;
 dsbp:operatingModel a owl:ObjectProperty ;
     rdfs:label "operating model"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range skos:Concept ;
-    skos:definition "Who owns and who operates the site: COCO, CODO or DODO, from the operating-model list."@en .
+    skos:definition "Links a site to a category that states who owns and who operates it."@en ;
+    skos:scopeNote "Use the published OECD categories for the current list. A site code does not identify the owner or operator. Use separately dated role records for the parties."@en .
 
 dsbp:participatesIn a owl:ObjectProperty ;
     rdfs:label "participates in"@en ;
@@ -307,10 +313,11 @@ dsbp:paymentTerms a owl:DatatypeProperty ;
 dsbp:pidxProductFamily a owl:DatatypeProperty ;
     rdfs:label "PIDX product family"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-19; the decision of 2026-10-23"@en ;
+    dcterms:source <https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx> ;
     rdfs:domain dsbp:Product ;
     rdfs:range xsd:string ;
-    skos:definition "The one-letter family of PIDX's downstream product codes that the product's PIDX codes belong to. A plain identifier: PIDX publishes no IRIs, and a PIDX code names one company's traded grade, so the product is not mapped to PIDX codes."@en ;
-    skos:scopeNote "Source: PIDX Downstream Product Codes, document 04-101-15-45-2010, from https://pidx.org/standards/ (retrieved 2026-10-23). Its Families sheet is dated 2015-09-29, and PIDX's notice of 2024-07-31 changed family S, so the letters are to be confirmed with PIDX. © PIDX, Inc. 2023. Use of this copyrighted material is subject to the PIDX End User License Agreement available at www.pidx.org/license."@en .
+    skos:definition "Records a one-letter identifier for a related first-level category in the published PIDX Downstream Product Families table."@en ;
+    skos:scopeNote "The assertion records a PIDX first-level category relevant to a local petroleum product or grade. It carries a plain identifier. It does not assert an RDF mapping to a full PIDX product code or treat prefixes as grade identifiers. Check the full active code and product description before matching a grade. Source: PIDX Downstream Product Codes, document 04-101-15-45-2010, from https://pidx.org/standards/ (retrieved 2026-12-08). Its Families sheet is dated 2015-09-29. © PIDX, Inc. 2023. Use of this copyrighted material is subject to the PIDX End User License Agreement available at www.pidx.org/license."@en .
 
 dsbp:plays a owl:ObjectProperty ;
     rdfs:label "plays"@en ;
@@ -394,8 +401,7 @@ dsbp:plays a owl:ObjectProperty ;
     skos:inScheme dsbp:product ;
     skos:notation "ulsd" ;
     skos:prefLabel "Ultra-low-sulfur diesel"@en ;
-    dsbp:pidxProductFamily "S",
-        "V" .
+    dsbp:pidxProductFamily "V" .
 
 dsbp:reachableAt a owl:ObjectProperty ;
     rdfs:label "reachable at"@en ;
@@ -462,16 +468,20 @@ dsbp:stageProcess a owl:ObjectProperty ;
 dsbp:suppliedByTerminal a owl:ObjectProperty ;
     rdfs:label "supplied by terminal"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range dsbp:Site ;
-    skos:definition "A terminal that supplies the site."@en .
+    skos:definition "Links a site to a terminal that physically supplies it."@en ;
+    skos:scopeNote "The cited terms distinguish the actual terminals supplying the product from the agreement under which a buyer purchases. Establish the physical supply link from movement or supply evidence."@en .
 
 dsbp:suppliedFrom a owl:ObjectProperty ;
     rdfs:label "supplied from"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:Site ;
-    skos:definition "A site the account is supplied from, such as a refinery or a terminal."@en .
+    skos:definition "Links a customer account to a physical site that supplies the account."@en ;
+    skos:scopeNote "Product, terminal and delivery period depend on the confirmation and applicable branded agreement. Source the site from the actual agreement, delivery or movement evidence."@en .
 
 dsbp:toRole a owl:ObjectProperty ;
     rdfs:label "to role"@en ;
@@ -1161,8 +1171,9 @@ dsbp:ContactPoint a owl:Class ;
 dsbp:CustomerClass a owl:Class ;
     rdfs:label "customer class"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-18, What follows, item 5; the decision of 2026-10-21"@en ;
-    skos:definition "The assignment of a class from the customer-class list to a customer account, from a start date to an end date. A class describes how the customer buys: its role, its channel and its supply pattern."@en ;
-    skos:scopeNote "The class values are concepts of the customer-class scheme; this class is the dated assignment of one of them to one account."@en .
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    skos:definition "A dated classification of an account according to how the customer buys."@en ;
+    skos:scopeNote "The class values are concepts of the customer-class scheme. The assignment records one value for one account, with a start date and an optional end date. The EIA glossary distinguishes purpose, delivery channel and volume for its reporting categories."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/sales-to-end-users> a skos:Concept ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
@@ -1523,4 +1534,11 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:issued "2014-01-14"^^xsd:date ;
     dcterms:publisher "Dan Brickley and Libby Miller"@en ;
     dcterms:title "FOAF Vocabulary Specification"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx> a dcterms:BibliographicResource ;
+    dcterms:description "Families sheet, first-level categories. Rows 32 and 35 distinguish stock oils reserved from PIDX use and No. 2 ultra-low-sulfur diesel."@en ;
+    dcterms:hasVersion "Document 04-101-15-45-2010, Active sheet V, Families sheet 2015-09-29"@en ;
+    dcterms:publisher "PIDX, Inc."@en ;
+    dcterms:title "PIDX Downstream Product Codes"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -2981,3 +2981,10 @@ https://w3id.org/ds-bp/ontology/scopedToProduct,http://purl.org/dc/terms/source,
 https://w3id.org/ds-bp/ontology/taxonomyLevel,http://purl.org/dc/terms/source,https://www.w3.org/TR/skos-reference/,SKOS Simple Knowledge Organization System Reference
 https://w3id.org/ds-bp/ontology/triggeredBy,http://purl.org/dc/terms/source,https://www.omg.org/spec/BPMN/2.0.2/PDF,Business Process Model and Notation
 https://w3id.org/ds-bp/ontology/triggeredBy,http://purl.org/dc/terms/source,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,ArchiMate 3.2 Specification Reference Cards
+https://w3id.org/ds-bp/ontology/CustomerClass,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
+https://w3id.org/ds-bp/ontology/classifiedAs,http://purl.org/dc/terms/source,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,"Petroleum Marketing Monthly, Glossary"
+https://w3id.org/ds-bp/ontology/creditTerms,http://purl.org/dc/terms/source,https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf,Refined Products General Terms and Conditions (North America)
+https://w3id.org/ds-bp/ontology/operatingModel,http://purl.org/dc/terms/source,https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf,Competition in Road Fuel
+https://w3id.org/ds-bp/ontology/pidxProductFamily,http://purl.org/dc/terms/source,https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx,PIDX Downstream Product Codes
+https://w3id.org/ds-bp/ontology/suppliedByTerminal,http://purl.org/dc/terms/source,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,Branded Refined Fuels Terms and Conditions
+https://w3id.org/ds-bp/ontology/suppliedFrom,http://purl.org/dc/terms/source,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,Branded Refined Fuels Terms and Conditions

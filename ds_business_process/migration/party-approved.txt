@@ -1,6 +1,7 @@
 https://cnrgfleet.com/cardlock-fueling
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
 https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
+https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
@@ -10,6 +11,7 @@ https://w3id.org/ds-bp/ontology/Address
 https://w3id.org/ds-bp/ontology/Brand
 https://w3id.org/ds-bp/ontology/ContactPoint
 https://w3id.org/ds-bp/ontology/CustomerAccount
+https://w3id.org/ds-bp/ontology/CustomerClass
 https://w3id.org/ds-bp/ontology/ExternalIdentifier
 https://w3id.org/ds-bp/ontology/Organization
 https://w3id.org/ds-bp/ontology/Party
@@ -30,7 +32,9 @@ https://w3id.org/ds-bp/ontology/assignsBrand
 https://w3id.org/ds-bp/ontology/atSite
 https://w3id.org/ds-bp/ontology/authorizesBrandAtSite
 https://w3id.org/ds-bp/ontology/classValue
+https://w3id.org/ds-bp/ontology/classifiedAs
 https://w3id.org/ds-bp/ontology/coversBrand
+https://w3id.org/ds-bp/ontology/creditTerms
 https://w3id.org/ds-bp/ontology/customer-class
 https://w3id.org/ds-bp/ontology/customer-class/branded-jobber
 https://w3id.org/ds-bp/ontology/customer-class/commercial-industrial-end-user
@@ -60,6 +64,7 @@ https://w3id.org/ds-bp/ontology/modules/party
 https://w3id.org/ds-bp/ontology/operating-model/coco
 https://w3id.org/ds-bp/ontology/operating-model/codo
 https://w3id.org/ds-bp/ontology/operating-model/dodo
+https://w3id.org/ds-bp/ontology/operatingModel
 https://w3id.org/ds-bp/ontology/participatesIn
 https://w3id.org/ds-bp/ontology/party-role
 https://w3id.org/ds-bp/ontology/party-role/bill-to
@@ -112,6 +117,8 @@ https://w3id.org/ds-bp/ontology/site-type/cardlock
 https://w3id.org/ds-bp/ontology/site-type/station
 https://w3id.org/ds-bp/ontology/site-type/terminal
 https://w3id.org/ds-bp/ontology/siteIdentifiedBy
+https://w3id.org/ds-bp/ontology/suppliedByTerminal
+https://w3id.org/ds-bp/ontology/suppliedFrom
 https://w3id.org/ds-bp/ontology/toRole
 https://w3id.org/ds-bp/ontology/transaction-kind
 https://w3id.org/ds-bp/ontology/transaction-kind/transfer

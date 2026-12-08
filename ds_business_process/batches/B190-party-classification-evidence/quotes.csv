@@ -1,0 +1,10 @@
+term,source,section,quote
+CustomerClass,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,Sales for resale,Sales of refined petroleum products to purchasers who are other-than-ultimate consumers
+classifiedAs,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,Sales for resale,Sales of refined petroleum products to purchasers who are other-than-ultimate consumers
+creditTerms,https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf,"Section 11, Financial Responsibility","may require Buyer to post an irrevocable standby letter of credit or other security reasonably required by WFS, and WFS may suspend all further deliveries of Products until such security is received"
+operatingModel,https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf,"Printed page 16, footnote 13","owned and run by the oil company; Company Owned Dealer Operated (CODO), owned by the oil company, but run by a third party (dealer or agent)"
+pidxProductFamily,https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx,Families cell B32,STOCK OILS
+pidxProductFamily,https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx,Families cell B35,ULTRA LOW SULFUR DIESEL #2
+pidxProductFamily,https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx,Families cell C32,not for PIDX USE
+suppliedByTerminal,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,"Page 1, Agreement","certain Quantity of Products identified in the Confirmation at those specific Terminals, and during those specific Delivery Periods"
+suppliedFrom,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,"Page 1, Agreement","certain Quantity of Products identified in the Confirmation at those specific Terminals, and during those specific Delivery Periods"

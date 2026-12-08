@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 from pathlib import Path
 import runpy
 
@@ -27,14 +28,27 @@ SHARED = {
 }
 
 
-def test_current_core_and_shared_modules_replay(tmp_path):
+BATCH = HERE.name
+PARTY_OUTPUT_HASHES = {
+    "party-approved.txt": "edc637a064a806a4194f0def550137b90e0949766c616e7f2bf024ffdb130cc1",
+    "party-term-map.csv": "7701ba6296212f226e53c6500c602adc2748b60f71d4794b314c52b32b0acddc",
+    "manifest.json": "56cd399da950fbe7ea30cfa19ab53a18aecc0bd9f7d40f4dfa6fb826e5b0bc5b",
+    "party.ttl": "f5c31b2850c1b96911ddc29f78d100492499b262821de953613279eb2a4817f5",
+}
+
+
+def test_core_value_stream_and_historical_party_replay(tmp_path):
     paths = {key.lstrip("-").replace("-", "_"): tmp_path / expected.name for key, expected in RELEASE_FILES.items()}
     BUILDER["WRITER"]["write_outputs"](BUILDER["build"](), argparse.Namespace(**paths), canonical_end=True)
     for key, expected in RELEASE_FILES.items():
         assert paths[key.lstrip("-").replace("-", "_")].read_bytes() == expected.read_bytes(), key
     for module in ("party", "value-stream"):
-        files = replay(module, *predecessor_outputs(module))
-        assert all((PROJECT / path).read_bytes() == data for path, data in files.items())
+        files = replay(module, *predecessor_outputs(module), through=BATCH)
+        for path, data in files.items():
+            if module == "party" and path.name in PARTY_OUTPUT_HASHES:
+                assert hashlib.sha256(data).hexdigest() == PARTY_OUTPUT_HASHES[path.name], path
+            else:
+                assert (PROJECT / path).read_bytes() == data, path
 
 
 def test_shared_records_keep_their_uris_and_dependents():
@@ -47,7 +61,10 @@ def test_shared_records_keep_their_uris_and_dependents():
         rebuilt = replay(module, outputs, paths, through=batch)
         old[module] = Graph().parse(data=rebuilt[paths["module"].relative_to(PROJECT)], format="turtle")
     current = {module: Graph().parse(PROJECT / "ontology" / module / f"{module}.ttl")
-               for module in old}
+               for module in ("core", "value-stream")}
+    outputs, paths = predecessor_outputs("party")
+    party_replay = replay("party", outputs, paths, through=BATCH)
+    current["party"] = Graph().parse(data=party_replay[paths["module"].relative_to(PROJECT)], format="turtle")
 
     for source in SHARED:
         assert set(current["core"].predicate_objects(source)) == set(old["value-stream"].predicate_objects(source))
