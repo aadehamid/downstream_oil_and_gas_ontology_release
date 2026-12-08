@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+scripts/epm_facts.py,migrate-generalized,generalized,ds_business_process/validation/README.md,"Trace the release reporting tasks to the verified index, reference coverage, consistency checks and receipts. Keep the historical workbook commands with the predecessor.",GOAL.md criteria 5 and 10; predecessor commands inspected against ddf6b68,,,,
+scripts/test_epm_facts.py,migrate-generalized,generalized,ds_business_process/validation/README.md,"Trace current reports to package and link checks with tests for scoped counts. The frozen suite still verifies predecessor wording, workbook and package cases.",GOAL.md criteria 5 and 10; predecessor tests inspected against ddf6b68,,,,

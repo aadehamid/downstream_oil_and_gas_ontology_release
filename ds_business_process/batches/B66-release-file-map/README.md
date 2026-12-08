@@ -32,13 +32,7 @@ An RML mapping in the verified skill bundle can name a sibling source file from 
 
 The [identity and taxonomy checks](../B78-core-structure-regression/README.md#historical-builders-and-file-dispositions) verify both Step 2 snapshots, the old reports' counts and the current process dispositions. The ledger records eight proposed supersessions for the snapshots, reports, builders and two frozen taxonomy copies. The original files remain available at the protected predecessor. The exact exclusions await owner approval.
 
-Five support files remain pending. The workspace helper and its test need a rehearsal with neutral configuration. The published figures test and the two facts files need verified successors for their predecessor functions. The [viewer support ledger](../../migration/viewer-support-files.csv) records the proposed exclusion of the helper that allowed a private source title substitution in the predecessor cut comparison.
-
-- `scripts/rehearsal_workspace.py`
-- `scripts/test_rehearsal_workspace.py`
-- `scripts/test_published_figures.py`
-- `scripts/epm_facts.py`
-- `scripts/test_epm_facts.py`
+The workspace helper and its test still need a rehearsal with neutral configuration. The [published figures ledger](../../migration/published-figure-test-files.csv) traces the figures test to the checks for both viewers. The [facts utility ledger](../../migration/reference-facts-files.csv) traces the remaining reporting functions to the [verified reference reports](../../validation/README.md#report-facts-from-a-verified-reference). The [viewer support ledger](../../migration/viewer-support-files.csv) records the proposed exclusion of the predecessor's private title substitution helper.
 
 ## Operator guide migration
 

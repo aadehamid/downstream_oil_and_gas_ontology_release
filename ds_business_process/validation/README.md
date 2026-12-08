@@ -86,3 +86,24 @@ V1 to V9 test the ontology. `dsbp_graph.py` tests the documents around it (DSBP-
 Its commands: `check` prints the findings and exits 1 when there are any; `summary` counts nodes and links; `impact ID` lists what is linked to a decision, question, change or file within three hops, so run it before you change what the ID names; `query 'CYPHER'` runs read-only Cypher; `export` prints the graph as Cypher. `check`, `summary` and `export` need only Python. `impact` and `query` need `relate`.
 
 `scripts/check.sh` runs its tests, then runs `check` as a gate: any finding fails the script. On 2026-11-28 `check` first found 13: 8 links between decisions stated on one side only, and 5 citations of files in `research/`, which is not in the repository. The 7 rows those 8 links point to now name them back, and the 3 cited research files are listed in `OUTSIDE_FILES`, since they stay outside the public repository on purpose. Batch B5 renamed the approved list to `migration/core-approved.txt` (DSBP-DEC-0053), and DSBP-DEC-0050's quoted review still names the old file, since a quote is not edited. `RENAMED_FILES` maps the old path to the new one, the decision that renamed it and the one decision row that may still cite it. On that row, and while the new file exists, the old path is recorded as a renamed path, linked to the new file and to the renaming decision. Cited anywhere else, or once the new file is gone, it is a finding.
+
+## Report facts from a verified reference
+
+Use the selected package index and bundle to count processes with published responsibility, system capability, data product, office lane, value stream or measure links. Set `bundle` and `index` to that selection. Add `--preview` for a marked preview or `--branch` followed by a full Core process IRI for a branch. The report reads the questions from the commit named in the index and writes the JSON to standard output.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/report_reference_coverage.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/report_reference_coverage.py \
+    --release-tree "$bundle" --index "$index"
+```
+
+Each category counts a process once. The report includes active Core processes and omits structural anchors from the count. A branch includes its active descendants. Each link uses the corresponding competency question, including a realized process where the data product question permits it. A link on a parent gives no coverage to its children. A missing link describes the selected reference and must be interpreted against the module's scope. The measure category includes measures with a primary process link. [KPI coverage procedure](../ontology/kpi/README.md)
+
+The [facts utility ledger](../migration/reference-facts-files.csv) traces the earlier script and its tests at `ddf6b68`.
+
+| Earlier reporting task | Current evidence |
+| --- | --- |
+| Count or locate a source row, fact, review hold, sequence or taxonomy move | Use the [consistency graph](#the-consistency-graph-do-the-documents-agree) to check the current registers and links. Use [V2 and the migration audit](#release-checks) for baseline process and file dispositions. Historical workbook rows, issue sections and review holds remain in the frozen build. |
+| Check decisions, quotations, citations and sensitive names | Use the [decision register](../registers/decision-register.md) for recorded wording, the consistency graph for missing and reciprocal decision references, V5 for registered terms, and V6 and the [Core source trace](../registers/core-source-trace.csv) for source metadata. Review each quoted passage against its cited source. The predecessor commands still serve the earlier documents in the protected source tree. |
+| Report package versions, dependencies, projection and viewer counts | Read the [verified package index](../batches/B72-release-package-inputs/README.md), the [projection and load receipts](../projection/README.md#build-the-projection-from-the-verified-package-selection), and the [viewer checks](../batches/B69-offline-viewer/README.md). Keep those records with the exact selection. |
+| Count process coverage | Use the command above and the indexed competency questions. Keep the older stage names and release-folder version selection for historical replay. |
