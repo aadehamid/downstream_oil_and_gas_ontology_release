@@ -66,3 +66,5 @@ Core has 616 processes across 16 areas. [B176](batches/B176-internal-marketing-s
 B183 applies DSBP-DEC-0315 to the working Finance definitions and the four EIA reporting populations. [Finance reporting](batches/B183-finance-energy-statistics/README.md)
 
 B184 records public citations and scope for four Core process relationships under DSBP-DEC-0316. It checks the current Core replay. [Core bibliography](batches/B184-core-relationship-bibliography/README.md)
+
+B185 applies DSBP-DEC-0317 to the Party transfer roles and transaction scope. Its queries distinguish a documented transfer from a separate consignment. [Party transfer roles](batches/B185-party-transfer-roles/README.md)

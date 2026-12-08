@@ -583,5 +583,18 @@
     "queries": [
       "q106-safety-reporting-populations"
     ]
+  },
+  "transfer-party-roles": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/party/",
+    "queries": ["q107a-transfer-party-roles"],
+    "fixtures": ["batches/B185-party-transfer-roles/party-transfer-fixture.ttl"]
+  },
+  "transfer-evidence": {
+    "modules": ["logical-model"],
+    "default_graph_shapes": ["logical-model"],
+    "queries": ["q107b-transfer-evidence"],
+    "fixtures": ["batches/B185-party-transfer-roles/logical-transfer-fixture.ttl"]
   }
 }

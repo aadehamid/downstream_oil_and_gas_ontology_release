@@ -1,0 +1,27 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/dsbp/party/> .
+@prefix role: <https://w3id.org/ds-bp/ontology/party-role/> .
+@prefix ptype: <https://w3id.org/ds-bp/ontology/party-type/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/transaction-kind/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:terminal a dsbp:Organization ; dsbp:partyType ptype:organization ;
+    dsbp:legalName "Example Terminal Operator" ; dsbp:plays ex:terminalTransferRole, ex:terminalCarrierContractRole .
+ex:renewableProducer a dsbp:Organization ; dsbp:partyType ptype:organization ;
+    dsbp:legalName "Example Renewable Fuel Producer" ; dsbp:plays ex:plantTransferRole, ex:plantDeliveryRole .
+
+ex:plantDelivery a dsbp:PartyTransactionAssociation ;
+    dsbp:transactionKind kind:transfer ;
+    dsbp:transactionReference "EX-TRANSFER-PLANT" .
+
+ex:terminalTransferRole a dsbp:PartyRole ; dsbp:roleType role:transferor ;
+    dsbp:validFrom "2025-07-10"^^xsd:date ; dsbp:participatesIn ex:plantDelivery .
+ex:plantTransferRole a dsbp:PartyRole ; dsbp:roleType role:transferee ;
+    dsbp:validFrom "2025-07-10"^^xsd:date ; dsbp:participatesIn ex:plantDelivery .
+
+ex:terminalCarrierContractRole a dsbp:PartyRole ; dsbp:roleType role:consignor ;
+    dsbp:validFrom "2025-07-11"^^xsd:date ; dsbp:participatesIn ex:otherConsignment .
+ex:plantDeliveryRole a dsbp:PartyRole ; dsbp:roleType role:consignee ;
+    dsbp:validFrom "2025-07-11"^^xsd:date ; dsbp:participatesIn ex:otherConsignment .
+ex:otherConsignment a dsbp:PartyTransactionAssociation ;
+    dsbp:transactionKind kind:ticket-bol ; dsbp:transactionReference "EX-CONSIGNMENT" .

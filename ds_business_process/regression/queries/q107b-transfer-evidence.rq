@@ -1,0 +1,21 @@
+PREFIX ex: <https://example.org/rfs-transfer-fixture/>
+
+SELECT ?transfer ?transferor ?transferee ?fromRegistration ?toRegistration ?title ?custody ?trigger
+WHERE {
+  ?transfer a ex:BiointermediateTransfer ;
+            ex:fromParty ?transferor ;
+            ex:toParty ?transferee .
+  OPTIONAL { ?transfer ex:titlePassed ?title }
+  OPTIONAL { ?transfer ex:custodyPassed ?custody }
+  OPTIONAL { ?transfer ex:deliveredToRenewableFacility ?facility }
+  ?transferor ex:registration ?fromRegistration .
+  ?transferee ex:registration ?toRegistration .
+  FILTER(COALESCE(?title, false) || COALESCE(?custody, false))
+  VALUES ?trigger { "f1-transfer" "f2-title" "f2-facility" }
+  FILTER(
+    ?trigger = "f1-transfer"
+    || (?trigger = "f2-title" && COALESCE(?title, false))
+    || (?trigger = "f2-facility" && COALESCE(?facility, false))
+  )
+}
+ORDER BY ?transfer ?trigger

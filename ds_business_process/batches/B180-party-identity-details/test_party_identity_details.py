@@ -1,6 +1,7 @@
 """Verify the reviewed Party definition changes against the historical builder."""
 
 import csv
+import io
 import sys
 from pathlib import Path
 
@@ -23,11 +24,9 @@ DEFINITIONS = {
 
 def test_reviewed_party_annotation_replay():
     outputs, paths = predecessor_outputs("party")
-    rebuilt = replay("party", outputs, paths)
-    assert all((PROJECT / path).read_bytes() == data for path, data in rebuilt.items())
-
+    rebuilt = replay("party", outputs, paths, through="B180-party-identity-details")
     baseline = Graph().parse(data=outputs["module"], format="turtle")
-    actual = Graph().parse(paths["module"])
+    actual = Graph().parse(data=rebuilt[paths["module"].relative_to(PROJECT)], format="turtle")
     terms = {*DEFINITIONS, DSBP.ContactPoint, DSBP.issuer, DSBP.legalName}
     for term, definition in DEFINITIONS.items():
         assert str(actual.value(term, SKOS.definition, any=False)) == definition
@@ -47,8 +46,8 @@ def test_reviewed_party_annotation_replay():
         actual.remove((source, None, None))
     assert isomorphic(actual, baseline)
 
-    with paths["map"].open(newline="") as stream:
-        current = {r["new_iri"]: r for r in csv.DictReader(stream) if r["new_iri"]}
+    stream = io.StringIO(rebuilt[paths["map"].relative_to(PROJECT)].decode("utf-8"))
+    current = {r["new_iri"]: r for r in csv.DictReader(stream) if r["new_iri"]}
     for term in terms:
         row = current[str(term)]
         assert row["status"] == ("modified" if term in DEFINITIONS else "retained")

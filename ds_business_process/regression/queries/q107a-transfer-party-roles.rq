@@ -1,0 +1,15 @@
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX role: <https://w3id.org/ds-bp/ontology/party-role/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/transaction-kind/>
+
+SELECT ?reference ?direction ?party ?role WHERE {
+  ?association a dsbp:PartyTransactionAssociation ;
+               dsbp:transactionKind kind:transfer ;
+               dsbp:transactionReference ?reference .
+  ?party dsbp:plays ?role .
+  ?role a dsbp:PartyRole ;
+        dsbp:participatesIn ?association ;
+        dsbp:roleType ?direction .
+  VALUES ?direction { role:transferor role:transferee }
+}
+ORDER BY ?reference ?direction ?party

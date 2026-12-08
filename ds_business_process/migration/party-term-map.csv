@@ -14,7 +14,7 @@ https://w3id.org/mpc/ontology/modules/party/Organization,https://w3id.org/ds-bp/
 https://w3id.org/mpc/ontology/modules/party/Party,https://w3id.org/ds-bp/ontology/Party,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
 https://w3id.org/mpc/ontology/modules/party/PartyRelationship,https://w3id.org/ds-bp/ontology/PartyRelationship,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
 https://w3id.org/mpc/ontology/modules/party/PartyRole,https://w3id.org/ds-bp/ontology/PartyRole,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
-https://w3id.org/mpc/ontology/modules/party/PartyTransactionAssociation,https://w3id.org/ds-bp/ontology/PartyTransactionAssociation,retained,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given.
+https://w3id.org/mpc/ontology/modules/party/PartyTransactionAssociation,https://w3id.org/ds-bp/ontology/PartyTransactionAssociation,modified,Generic entity model; maps to OMG Commons / FIBO / ORG / IOF where given. Scope extended under DSBP-DEC-0317.
 https://w3id.org/mpc/ontology/modules/party/Person,https://w3id.org/ds-bp/ontology/Person,modified,DSBP-DEC-0287 records the class correspondence in SSSOM and keeps a navigational link in the graph.
 https://w3id.org/mpc/ontology/modules/party/Product,https://w3id.org/ds-bp/ontology/Product,modified,"definition drops the sentence that spoke of the repository, as the research proposed, and takes EIA's petroleum products; its scope note no longer names one company's annual report or 1.2's working file"
 https://w3id.org/mpc/ontology/modules/party/Site,https://w3id.org/ds-bp/ontology/Site,modified,"definition drops the airport location and the pipeline delivery point, both held; cites the public definitions of its site types"
@@ -651,7 +651,7 @@ https://w3id.org/mpc/ontology/modules/party/transaction-kind/order,https://w3id.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3id.org/ds-bp/ontology/transaction-kind/payment,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.org/ds-bp/ontology/transaction-kind/trade,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,modified,Generic code-list value. Scope extended under DSBP-DEC-0317.
 https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,retained,Structural property of the kept entity model.
 https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,retained,Structural property of the kept entity model.

@@ -20,3 +20,5 @@ https://w3id.org/ds-bp/ontology/party-role/supplier,Supplier
 https://w3id.org/ds-bp/ontology/party-role/surety,Guarantor
 https://w3id.org/ds-bp/ontology/party-role/terminal-operator,Terminal Operator
 https://w3id.org/ds-bp/ontology/party-role/throughput-holder,Shipper
+https://w3id.org/ds-bp/ontology/party-role/transferee,Transferee
+https://w3id.org/ds-bp/ontology/party-role/transferor,Transferor

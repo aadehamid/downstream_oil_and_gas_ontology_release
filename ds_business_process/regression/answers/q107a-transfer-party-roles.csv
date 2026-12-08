@@ -1,0 +1,3 @@
+reference,direction,party,role
+EX-TRANSFER-PLANT,https://w3id.org/ds-bp/ontology/party-role/transferee,https://example.org/dsbp/party/renewableProducer,https://example.org/dsbp/party/plantTransferRole
+EX-TRANSFER-PLANT,https://w3id.org/ds-bp/ontology/party-role/transferor,https://example.org/dsbp/party/terminal,https://example.org/dsbp/party/terminalTransferRole

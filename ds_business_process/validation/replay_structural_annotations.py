@@ -13,17 +13,18 @@ INPUTS = {
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
-    "party": ("B32-party-module", "B180-party-identity-details"),
+    "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 
 
 def replay(module, outputs, paths, *, through=None):
-    """Apply the reviewed batches in order to the predecessor's four generated files."""
+    """Apply the reviewed batches in order to the predecessor's generated files."""
     batches = INPUTS[module][1:]
     if through is not None:
         batches = batches[:batches.index(through) + 1]
-    files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in EDITED_KEYS}
+    edited_keys = (*EDITED_KEYS, "shapes") if module == "party" else EDITED_KEYS
+    files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in edited_keys}
     with TemporaryDirectory(prefix=f"{module}-replay-") as directory:
         staging = Path(directory)
         for relative, data in files.items():

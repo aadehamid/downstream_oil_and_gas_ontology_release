@@ -148,3 +148,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q102. What does Market Sensing pass to innovation needs identification and planning, and when does a signal become a governed finding? (DSBP-DEC-0304)
 - Q103. What work falls under New Product & Service Development, and who retains qualification and lifecycle authority? (DSBP-DEC-0305)
 - Q104. What directs internal marketing materials, and who authorizes their release? (DSBP-DEC-0306)
+- Q107a. Which parties are the recorded Transferor and Transferee for a documented transfer? (DSBP-DEC-0317)
+- Q107b. Which recorded title, custody and facility facts support the document requirements in the biointermediate example? (DSBP-DEC-0317)

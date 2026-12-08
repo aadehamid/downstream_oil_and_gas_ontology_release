@@ -1,0 +1,6 @@
+transfer,transferor,transferee,fromRegistration,toRegistration,title,custody,trigger
+https://example.org/rfs-transfer-fixture/plantDelivery,https://example.org/rfs-transfer-fixture/terminal,https://example.org/rfs-transfer-fixture/renewableProducer,EX-200,EX-300,false,true,f1-transfer
+https://example.org/rfs-transfer-fixture/plantDelivery,https://example.org/rfs-transfer-fixture/terminal,https://example.org/rfs-transfer-fixture/renewableProducer,EX-200,EX-300,false,true,f2-facility
+https://example.org/rfs-transfer-fixture/terminalDelivery,https://example.org/rfs-transfer-fixture/producer,https://example.org/rfs-transfer-fixture/terminal,EX-100,EX-200,false,true,f1-transfer
+https://example.org/rfs-transfer-fixture/titleOnly,https://example.org/rfs-transfer-fixture/producer,https://example.org/rfs-transfer-fixture/tradeCounterparty,EX-100,EX-400,true,false,f1-transfer
+https://example.org/rfs-transfer-fixture/titleOnly,https://example.org/rfs-transfer-fixture/producer,https://example.org/rfs-transfer-fixture/tradeCounterparty,EX-100,EX-400,true,false,f2-title

@@ -20,7 +20,7 @@ each is shown failing on a broken copy.
   a definition, as named here; the two must-be-empty questions return nothing.
 * P-11 the module passes checks V1 to V9 in module mode, and adds no failure to check_taxonomy.py.
 * The README, the decision row, BUILD-STATUS and the source register state the figures, each computed from the data.
-* The historical builder output is pinned byte for byte (DSBP-DEC-0050). B180 checks the patched files.
+* The historical builder output is pinned byte for byte (DSBP-DEC-0050). Later batches check the patched files.
   scripts/check.sh runs this test from batch_suite.py's list.
 """
 from __future__ import annotations
@@ -1135,7 +1135,7 @@ def test_the_source_register_lists_the_modules_sources(module):
         set(module.subjects(DCTERMS.source, URIRef("https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf"))))
 
 
-# The pinned historical builder output (DSBP-DEC-0050). B180 checks the patched files.
+# The pinned historical builder output (DSBP-DEC-0050). Later batches check the patched files.
 
 @pytest.fixture(scope="module")
 def fresh(tmp_path_factory):
@@ -1145,6 +1145,8 @@ def fresh(tmp_path_factory):
 
 
 HISTORICAL_OUTPUT_HASHES = {
+    "shapes": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
+    "answer:q20-roles-one-party": "3d75e0cf070a1378a5b91b4e7d64199cea5fba28928d23e50dbcb920b0e461fe",
     "approved": "987162e201c3c6f2a5a2388325738f283c75616165971ecc24c11c0c0d26e68c",
     "manifest": "ab3640a5be9f4be1a1e0142e56f83708e04acd72d8e732f4143a9992247abef1",
     "map": "5f4506fd48fc238ee4a1c1787d63a3ecb55cd793ab34380109f8a5da33416121",
