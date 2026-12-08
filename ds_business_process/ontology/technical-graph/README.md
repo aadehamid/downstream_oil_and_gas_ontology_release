@@ -92,6 +92,38 @@ recorded impact and quality. [Source-system replay](../../batches/B62-technical-
 Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. [PROV-O derivation and generation](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [Technical Graph replay examples](../../batches/B62-technical-graph/README.md)
 
 
+## Ask questions of reviewed deployment evidence
+
+Use the verified package index and the reviewed Technical Graph export.
+Set `technical_sha256` to the digest approved for that export. Include the
+same design file when the export recorded one. The query checks its hash
+and reads the type of products named by reviewed membership links.
+
+```sh usage=ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py
+uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py \
+    q47c-source-system-deployment-impact --release-tree "$bundle" --index "$index" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256" \
+    --design "$design_turtle" --preview
+```
+
+Use `--preview` for a marked preview. Use `--system` or `--measure` with an
+exact IRI to restrict the answer. Replacement coverage accepts the system
+filter. Choose Q46c for source-chain quality or Q48c for recorded
+replacement coverage. JSON records the selected commit, input digests,
+filters, time, columns and rows. Use `--format csv` to print the rows for a
+spreadsheet.
+
+For Q46d, also supply `--governance` and `--governance-sha256` with the
+reviewed N-Quads and its expected digest. Use one named graph under the
+deployment namespace followed by `governance/`. Use the deployment's
+`profile/governanceReasons` scheme. The query reads rights statements and
+linked policy topics for systems, assets and versions in the Technical
+Graph. The original governance graph supplies the policy rules and context
+for any separate evaluation. The command works on saved inputs. Live
+composite schema discovery, confirmation and runtime access verification
+remain part of the predecessor runner migration.
+
 ## Rehearse the Technical Graph in RDF stores
 
 Use the export with a reviewed mapping. Set `technical_dataset` to its N-Quads file and `technical_sha256` to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. A marked preview is for rehearsal.
