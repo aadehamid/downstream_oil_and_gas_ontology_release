@@ -862,8 +862,9 @@ def test_p10_the_must_be_empty_questions_fail_on_broken_copies(module, core, out
     assert list((bad + core).query(outputs["negative:q24b-no-customer-class"]))
 
 
-def test_p10_v9_passes_and_fails_on_a_copy_without_the_buyer(module, core):
-    queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
+def test_p10_v9_passes_and_fails_on_a_copy_without_the_buyer(module, core, fresh):
+    queries = fresh / "regression/queries"
+    answers = fresh / "regression/answers"
     assert d.competency_questions(module + core, queries, answers, list(b32.QUERIES)) == []
     bad = copy(module)
     bad.remove((new("party-role/sold-to"), None, None))
