@@ -12,7 +12,8 @@ BATCHES = PROJECT / "batches"
 INPUTS = {
     "organization": ("B31-organization-module", "B186-organization-evidence"),
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence",
-                     "B194-value-stream-definition-evidence", "B225-party-role-definitions", "B241-value-stream-measure-placements"),
+                     "B194-value-stream-definition-evidence", "B225-party-role-definitions",
+                     "B241-value-stream-measure-placements", "B244-measure-relationship-vocabulary"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting",
             "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup",
             "B205-ethanol-qudt-units", "B209-effluent-measures",

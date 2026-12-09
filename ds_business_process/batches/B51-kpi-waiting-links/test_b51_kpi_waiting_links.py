@@ -75,7 +75,7 @@ def rows_of(text: str) -> list[dict]:
 
 def historical_file(commit, path):
     try:
-        return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=REPO, stderr=subprocess.DEVNULL)
+        return subprocess.check_output(["git", "--no-replace-objects", "show", f"{commit}:{path}"], cwd=REPO, stderr=subprocess.DEVNULL)
     except (subprocess.CalledProcessError, FileNotFoundError):
         pytest.skip(f"Local Git history does not include {commit}:{path}")
 
@@ -205,7 +205,7 @@ def test_w2_new_processes_carry_the_names_waited_for(targets, landing):
 
 def test_w2_fixture_is_the_core_at_b047fd9(targets):
     try:
-        text = subprocess.check_output(["git", "show", f"{fixture_maker.COMMIT}:{fixture_maker.CORE}"], cwd=REPO,
+        text = subprocess.check_output(["git", "--no-replace-objects", "show", f"{fixture_maker.COMMIT}:{fixture_maker.CORE}"], cwd=REPO,
                                        stderr=subprocess.DEVNULL)
     except (subprocess.CalledProcessError, FileNotFoundError):
         pytest.skip("commit b047fd9 is not in this clone")

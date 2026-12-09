@@ -29,7 +29,7 @@ def test_tax_identifier_replay_preserves_membership_and_shape():
     after = replay("party", *inputs, through=HERE.name)
     for path, content in after.items():
         historical = subprocess.check_output(
-            ["git", "show", f"22a8023b:ds_business_process/{path.as_posix()}"], cwd=PROJECT
+            ["git", "--no-replace-objects", "show", f"22a8023b:ds_business_process/{path.as_posix()}"], cwd=PROJECT
         )
         assert historical == content, path
 

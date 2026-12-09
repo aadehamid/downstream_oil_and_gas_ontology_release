@@ -244,6 +244,13 @@
     "default_graph_shapes": ["value-stream"],
     "queries": ["q116-value-stream-measure-links"]
   },
+  "value-stream-contextual-measure-use": {
+    "modules": ["core", "kpi", "value-stream"],
+    "default_graph_shapes": ["value-stream"],
+    "local_fixture_namespace": "https://example.org/dsbp/measure-uses/",
+    "fixtures": ["batches/B244-measure-relationship-vocabulary/cases.ttl"],
+    "queries": ["q119-value-stream-contextual-measure-use"]
+  },
   "reference-placement": {
     "modules": [
       "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",

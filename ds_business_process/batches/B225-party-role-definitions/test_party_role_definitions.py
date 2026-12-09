@@ -29,7 +29,7 @@ def test_replay_preserves_role_identity_and_adds_only_reviewed_evidence():
     current = replay("party", *predecessor, through=HERE.name)
     for path, content in current.items():
         historical = subprocess.check_output(
-            ["git", "show", f"fcd3fff8:ds_business_process/{path.as_posix()}"], cwd=PROJECT
+            ["git", "--no-replace-objects", "show", f"fcd3fff8:ds_business_process/{path.as_posix()}"], cwd=PROJECT
         )
         assert historical == content, path
     assert current[PARTY.with_name("party-shapes.ttl")] == prior[PARTY.with_name("party-shapes.ttl")]

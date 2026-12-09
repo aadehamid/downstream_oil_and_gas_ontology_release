@@ -265,24 +265,32 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     dsbp:alignsToProcessGroup <https://w3id.org/ds-bp/ontology/process/DSBP-P-000002> .
 
 <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> a skos:Concept ;
+    dcterms:source <https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf>,
+        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
     skos:definition "The process compares results against the measure as an external reference."@en ;
     skos:inScheme dsbp:MeasureRelationship ;
     skos:notation "benchmarks" ;
     skos:prefLabel "Benchmarks"@en ;
+    skos:scopeNote "Record the population, period and basis for comparison. Apply any adjustments the comparison calls for. Use the documented external reference."@en ;
     skos:topConceptOf dsbp:MeasureRelationship .
 
 <https://w3id.org/ds-bp/ontology/measure-relationship/informs> a skos:Concept ;
+    dcterms:source <https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf> ;
     skos:definition "The process uses the measure as an input."@en ;
     skos:inScheme dsbp:MeasureRelationship ;
     skos:notation "informs" ;
     skos:prefLabel "Informs"@en ;
+    skos:scopeNote "Use the documented input. A published quotation can supply an input to a valuation calculation."@en ;
     skos:topConceptOf dsbp:MeasureRelationship .
 
 <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> a skos:Concept ;
-    skos:definition "The process tracks the measure as a result of the business."@en ;
+    dcterms:source <https://navigator.lbl.gov/guidance/task/11/download>,
+        <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf> ;
+    skos:definition "The process tracks the measure as evidence of an operating or business result."@en ;
     skos:inScheme dsbp:MeasureRelationship ;
     skos:notation "measures-performance" ;
     skos:prefLabel "Measures performance"@en ;
+    skos:scopeNote "The value can come from a reading or a calculation. Record the scope and period of the result."@en ;
     skos:topConceptOf dsbp:MeasureRelationship .
 
 <https://w3id.org/ds-bp/ontology/stage/execution-operations> a dsbp:Stage ;
@@ -1816,4 +1824,23 @@ dsbp:ValueStreamProcess a owl:Class ;
     dcterms:issued "2025-10-30"^^xsd:date ;
     dcterms:publisher "PBF Energy Inc."@en ;
     dcterms:title "PBF Energy Announces Third Quarter 2025 Results and Declares Dividend of $0.275 per Share"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://navigator.lbl.gov/guidance/task/11/download> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Task 11 PDF, p. 1"@en ;
+    dcterms:publisher "Lawrence Berkeley National Laboratory"@en ;
+    dcterms:title "50001 Ready Navigator Detailed Task Guidance Task 11"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf> a dcterms:BibliographicResource ;
+    dcterms:issued "2011-01-28"^^xsd:date ;
+    dcterms:hasVersion "FERC No. 21.2.0, PDF p. 13, G.3"@en ;
+    dcterms:publisher "ConocoPhillips Transportation Alaska, Inc."@en ;
+    dcterms:title "Local Pipeline Tariff Containing the TAPS Quality Bank Methodology"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2024 edition, PDF p. 2"@en ;
+    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+    dcterms:title "Getting Value from Your Industry's ENERGY STAR Plant Energy Performance Indicator"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .

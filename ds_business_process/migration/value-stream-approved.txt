@@ -8,6 +8,7 @@ https://fuel.premierpetroleum.com/tindell-marketing-financing-solutions/
 https://gosenergy.com/fuel-supply-planning-for-peak-demand-periods/
 https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf
 https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf
+https://navigator.lbl.gov/guidance/task/11/download
 https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm
 https://service.unece.org/trade/untdid/d11a/trmd/partin_c.htm
@@ -58,6 +59,9 @@ https://w3id.org/ds-bp/ontology/measure
 https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads
 https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel
 https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel
+https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks
+https://w3id.org/ds-bp/ontology/measure-relationship/informs
+https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance
 https://w3id.org/ds-bp/ontology/measureLink
 https://w3id.org/ds-bp/ontology/modules/value-stream
 https://w3id.org/ds-bp/ontology/outcome
@@ -145,12 +149,14 @@ https://www.accaglobal.com/content/dam/ACCA_Global/Technical/fin/Profitability-a
 https://www.buckeye.com/wp-content/uploads/2026/10/Master-Agreement-without-confirmation-attached.doc
 https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf
 https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf
+https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf
 https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-F/section-23.202
 https://www.ecfr.gov/current/title-31/subtitle-B/chapter-IX/part-904/section-904.1
 https://www.ecfr.gov/current/title-41/part-105-55
 https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php
 https://www.eia.gov/outlooks/steo/archives/nov26.pdf
 https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php
+https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf
 https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf
 https://www.gov.uk/government/publications/help-with-vat-compliance-controls-guidelines-for-compliance-gfc8/vat-reporting-part-7
 https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/heminger.pdf

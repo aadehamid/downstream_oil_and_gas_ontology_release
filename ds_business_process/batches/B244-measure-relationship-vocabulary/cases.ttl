@@ -1,0 +1,42 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/dsbp/measure-uses/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:reviewStream a dsbp:ValueStream ;
+    skos:prefLabel "Example operating review"@en ;
+    skos:notation "example-operating-review" ;
+    dsbp:usesCapabilityInStream ex:analysis ;
+    dsbp:hasStage ex:assessment .
+
+ex:analysis a dsbp:Capability ;
+    skos:prefLabel "Example analysis"@en ;
+    skos:notation "example-analysis" .
+
+ex:assessment a dsbp:Stage ;
+    skos:prefLabel "Example assessment"@en ;
+    skos:notation "example-assessment" ;
+    dsbp:sequence 1 ;
+    dsbp:hasProcess ex:calculateScenario, ex:compareResults .
+
+ex:calculateScenario a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Calculate an example scenario"@en ;
+    skos:notation "example-calculate-scenario" ;
+    dsbp:usesCapability ex:analysis ;
+    dsbp:measureLink ex:calculationInput .
+
+ex:compareResults a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Compare example results"@en ;
+    skos:notation "example-compare-results" ;
+    dsbp:usesCapability ex:analysis ;
+    dsbp:measureLink ex:externalCompare .
+
+ex:calculationInput a dsbp:MeasureLink ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/informs> ;
+    dcterms:bibliographicCitation "The example scenario uses the spread as a calculation input."@en .
+
+ex:externalCompare a dsbp:MeasureLink ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> ;
+    dcterms:bibliographicCitation "The example review compares a result with an external spread."@en .

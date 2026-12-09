@@ -1,0 +1,113 @@
+diff --git a/migration/value-stream-approved.txt b/migration/value-stream-approved.txt
+index 38c92674..1014838e 100644
+--- a/migration/value-stream-approved.txt
++++ b/migration/value-stream-approved.txt
+@@ -10,2 +10,3 @@ https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf
+ https://nacm.org/pdfs/white-papers/Whitepaper-Metrics-apr23.pdf
++https://navigator.lbl.gov/guidance/task/11/download
+ https://service.unece.org/trade/untdid/d11a/trmd/comdis_c.htm
+@@ -60,2 +61,5 @@ https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refi
+ https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel
++https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks
++https://w3id.org/ds-bp/ontology/measure-relationship/informs
++https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance
+ https://w3id.org/ds-bp/ontology/measureLink
+@@ -147,2 +151,3 @@ https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-an
+ https://www.colpipe.com/wp-content/uploads/2026/06/FERC-98.74.0.pdf
++https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf
+ https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-F/section-23.202
+@@ -153,2 +158,3 @@ https://www.eia.gov/outlooks/steo/archives/nov26.pdf
+ https://www.eia.gov/petroleum/marketing/monthly/archive/2026/2026_12/pmm_2026_12.php
++https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf
+ https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf
+diff --git a/migration/value-stream-term-map.csv b/migration/value-stream-term-map.csv
+index 104af7a7..13ffb1d2 100644
+--- a/migration/value-stream-term-map.csv
++++ b/migration/value-stream-term-map.csv
+@@ -43,5 +43,5 @@ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-trac
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--turnaround-cost-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/benchmarks,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks,retained,kept as 1.2 has it (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/informs,https://w3id.org/ds-bp/ontology/measure-relationship/informs,retained,kept as 1.2 has it (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/measures-performance,https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance,retained,kept as 1.2 has it (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/benchmarks,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks,modified,DSBP-DEC-0384 identifies the use and its evidence. The code and notation stay in place.
++https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/informs,https://w3id.org/ds-bp/ontology/measure-relationship/informs,modified,DSBP-DEC-0384 identifies the use and its evidence. The code and notation stay in place.
++https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/measures-performance,https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance,modified,DSBP-DEC-0384 identifies the use and its evidence. The code and notation stay in place.
+ https://w3id.org/mpc/ontology/modules/value-stream/measureLink,https://w3id.org/ds-bp/ontology/measureLink,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index 61f3f18d..cfee90ef 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -56,3 +56,4 @@
+     "DSBP-DEC-0326",
+-    "DSBP-DEC-0381"
++    "DSBP-DEC-0381",
++    "DSBP-DEC-0384"
+   ],
+@@ -64,3 +65,3 @@
+   },
+-  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence.",
++  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence. B244 records evidence for the three Measure Relationship codes. Its quotes table separates the definition of the use from the evidence for a specific placement.",
+   "owed": {
+@@ -70,3 +71,3 @@
+   },
+-  "triples": 1630,
++  "triples": 1654,
+   "approved_by": null,
+@@ -74,3 +75,3 @@
+     "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
+-    "value-stream.ttl": "9e3ab4c0668a1556bca34b36f3396c42dc70235e18f9d337c1eaadc7df3d7141"
++    "value-stream.ttl": "7bb143cbab0710842093321dfa58ded16b0d92436f7d5bc6f9f38d37d00d472b"
+   }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index 10f2b9c0..044cae03 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -267,2 +267,4 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+ <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> a skos:Concept ;
++    dcterms:source <https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf>,
++        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
+     skos:definition "The process compares results against the measure as an external reference."@en ;
+@@ -271,2 +273,3 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     skos:prefLabel "Benchmarks"@en ;
++    skos:scopeNote "Record the population, period and basis for comparison. Apply any adjustments the comparison calls for. Use the documented external reference."@en ;
+     skos:topConceptOf dsbp:MeasureRelationship .
+@@ -274,2 +277,3 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+ <https://w3id.org/ds-bp/ontology/measure-relationship/informs> a skos:Concept ;
++    dcterms:source <https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf> ;
+     skos:definition "The process uses the measure as an input."@en ;
+@@ -278,2 +282,3 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     skos:prefLabel "Informs"@en ;
++    skos:scopeNote "Use the documented input. A published quotation can supply an input to a valuation calculation."@en ;
+     skos:topConceptOf dsbp:MeasureRelationship .
+@@ -281,3 +286,5 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+ <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> a skos:Concept ;
+-    skos:definition "The process tracks the measure as a result of the business."@en ;
++    dcterms:source <https://navigator.lbl.gov/guidance/task/11/download>,
++        <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf> ;
++    skos:definition "The process tracks the measure as evidence of an operating or business result."@en ;
+     skos:inScheme dsbp:MeasureRelationship ;
+@@ -285,2 +292,3 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     skos:prefLabel "Measures performance"@en ;
++    skos:scopeNote "The value can come from a reading or a calculation. Record the scope and period of the result."@en ;
+     skos:topConceptOf dsbp:MeasureRelationship .
+@@ -1819 +1827,20 @@ dsbp:ValueStreamProcess a owl:Class ;
+     dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://navigator.lbl.gov/guidance/task/11/download> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Task 11 PDF, p. 1"@en ;
++    dcterms:publisher "Lawrence Berkeley National Laboratory"@en ;
++    dcterms:title "50001 Ready Navigator Detailed Task Guidance Task 11"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.conocophillipsalaska.com/tariffs/conocophillips/qualitybank/CPTAI%20Quality%20Bank%20Tariff%20FERC%20No%20%2021%202%200.pdf> a dcterms:BibliographicResource ;
++    dcterms:issued "2011-01-28"^^xsd:date ;
++    dcterms:hasVersion "FERC No. 21.2.0, PDF p. 13, G.3"@en ;
++    dcterms:publisher "ConocoPhillips Transportation Alaska, Inc."@en ;
++    dcterms:title "Local Pipeline Tariff Containing the TAPS Quality Bank Methodology"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.energystar.gov/sites/default/files/2024-10/EPA_EPI_Guide_20241018.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "September 2024 edition, PDF p. 2"@en ;
++    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
++    dcterms:title "Getting Value from Your Industry's ENERGY STAR Plant Energy Performance Indicator"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .

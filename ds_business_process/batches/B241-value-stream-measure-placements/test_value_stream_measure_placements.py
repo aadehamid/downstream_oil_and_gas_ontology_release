@@ -4,6 +4,7 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -20,6 +21,7 @@ SHAPES = VALUE_STREAM.with_name("value-stream-shapes.ttl")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 STEP = DS["value-stream-process/performance-tracking-analysis"]
 CRACK = DS["measure-link/performance-tracking-analysis--crack-spreads"]
+B241_REVIEWED_COMMIT = "0a8feccf45f1e3d1c242d0652981608f6947de48"
 
 
 def test_replay_preserves_other_placements_and_registers_the_sources():
@@ -27,7 +29,11 @@ def test_replay_preserves_other_placements_and_registers_the_sources():
     before = replay("value-stream", *inputs, through="B225-party-role-definitions")
     after = replay("value-stream", *inputs, through=HERE.name)
     for path, content in after.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        recorded = subprocess.check_output(
+            ["git", "--no-replace-objects", "show", f"{B241_REVIEWED_COMMIT}:ds_business_process/{path}"],
+            cwd=PROJECT,
+        )
+        assert recorded == content, path
     recorded_shapes = json.loads(before[VALUE_STREAM.with_name("manifest.json")])["files"][SHAPES.name]
     assert sha256(before[SHAPES]).hexdigest() == recorded_shapes
     old = Graph().parse(data=before[VALUE_STREAM], format="turtle")

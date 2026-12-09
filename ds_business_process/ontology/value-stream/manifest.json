@@ -54,7 +54,8 @@
     "DSBP-DEC-0308",
     "DSBP-DEC-0321",
     "DSBP-DEC-0326",
-    "DSBP-DEC-0381"
+    "DSBP-DEC-0381",
+    "DSBP-DEC-0384"
   ],
   "questions": {
     "10": [
@@ -62,16 +63,16 @@
       "q10b-value-stream-processes"
     ]
   },
-  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence.",
+  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence. B244 records evidence for the three Measure Relationship codes. Its quotes table separates the definition of the use from the evidence for a specific placement.",
   "owed": {
     "backcasting": "Repoint the capability when the core Backcasting process is available.",
     "kpi": "The two market-price links need evidence for the exact use. The historical turnaround cost per barrel remains held and its dollar-valued successor requires its own placement decision.",
     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
   },
-  "triples": 1630,
+  "triples": 1654,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
-    "value-stream.ttl": "9e3ab4c0668a1556bca34b36f3396c42dc70235e18f9d337c1eaadc7df3d7141"
+    "value-stream.ttl": "7bb143cbab0710842093321dfa58ded16b0d92436f7d5bc6f9f38d37d00d472b"
   }
 }

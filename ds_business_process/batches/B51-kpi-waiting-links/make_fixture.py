@@ -48,7 +48,7 @@ def build(core: rdflib.Graph, ids: list[str]) -> rdflib.Graph:
 
 if __name__ == "__main__":
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
-    text = subprocess.check_output(["git", "show", f"{COMMIT}:{CORE}"], cwd=root)
+    text = subprocess.check_output(["git", "--no-replace-objects", "show", f"{COMMIT}:{CORE}"], cwd=root)
     core = rdflib.Graph().parse(data=text, format="turtle")
     FIXTURE.parent.mkdir(exist_ok=True)
     FIXTURE.write_text(build(core, targets()).serialize(format="turtle"), encoding="utf-8", newline="\n")

@@ -1,0 +1,3 @@
+step,measure,use
+https://example.org/dsbp/measure-uses/calculateScenario,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032,https://w3id.org/ds-bp/ontology/measure-relationship/informs
+https://example.org/dsbp/measure-uses/compareResults,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks

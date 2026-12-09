@@ -1,0 +1,12 @@
+# Can two processes describe distinct uses of the same measure?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX ex: <https://example.org/dsbp/measure-uses/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?step ?measure ?use WHERE {
+  VALUES ?step { ex:calculateScenario ex:compareResults }
+  ?step a dsbp:ValueStreamProcess ; dsbp:measureLink ?link .
+  ?link a dsbp:MeasureLink ; dsbp:measure ?measure ; dsbp:relationship ?use .
+  ?measure a dsbp:MeasureDefinition .
+  ?use a skos:Concept ; skos:inScheme dsbp:MeasureRelationship .
+}

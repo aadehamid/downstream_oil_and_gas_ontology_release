@@ -50,8 +50,6 @@ Before a question is locked, every list of values a question names (fields, cate
 26. Which questions about "who is the customer on this order?" must resolve to one role?
 - *Done when:* five invented multi-role organizations can be described both ways, party to roles and role to party. *(Changed: 1.2 also described two real companies; real organizations are out of scope, policy 2.)*
 
-[Q118](../regression/queries/q118-party-legacy-identifier.rq) checks the identifier records, types and issuers for one organization.
-
 ## VIII. Measures
 27. What is a named measure, as a concept, before anyone computes it?
 28. Which population is in the measure, and which is out, in business words?
@@ -155,3 +153,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q107b. Which recorded title, custody and facility facts support the document requirements in the biointermediate example? (DSBP-DEC-0317)
 - Q108. Which Core process exchanges evidence on covered renewable fuel transfers, and which distinct processes handle pathway evidence and credit recording?
 - Q109. Does refinery throughput include gross atmospheric distillation input as a component through either recorded link? (DSBP-DEC-0335)
+- Q118. Which identifier records, types and issuers does one organization carry? (DSBP-DEC-0383)
+- Q119. Can two value-stream processes describe distinct uses of the same measure? (DSBP-DEC-0384)
