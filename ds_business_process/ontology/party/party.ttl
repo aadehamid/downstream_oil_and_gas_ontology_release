@@ -768,10 +768,13 @@ dsbp:Organization a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000623> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding> a skos:Concept ;
-    skos:definition "The customer passes the credit and compliance checks and is set up in the company's systems: created and governed in the customer master, then replicated, enriched and activated in the systems that use it."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company accepts a customer, establishes the account and enables the agreed services."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "onboarding" ;
     skos:prefLabel "Onboarding"@en ;
+    skos:scopeNote "Complete the applicable credit and compliance checks. Opening the account and activating an individual service can occur at different times."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000603>,
@@ -780,30 +783,38 @@ dsbp:Organization a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000624> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management> a skos:Concept ;
-    skos:definition "The customer's payments are received and applied, and past-due amounts are collected."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company receives and applies customer payments and collects amounts due."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "payment-management" ;
     skos:prefLabel "Payment management"@en ;
+    skos:scopeNote "Apply the allocation rules for the agreement. Collections can continue after closure."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000640>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000642>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect> a skos:Concept ;
-    skos:definition "The company qualifies a prospective customer: it captures the prospect and collects its credit application, financial statements, bank information and tax ID."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions> ;
+    skos:definition "The stage in which the company evaluates a prospective customer and collects the information it needs to decide whether to accept the customer."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "prospect" ;
     skos:prefLabel "Prospect"@en ;
+    skos:scopeNote "Collect the application and supporting information needed for the applicable checks. The required inputs vary by customer and facility."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000556>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000575>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management> a skos:Concept ;
-    skos:definition "The company manages the relationship: account reviews, the annual credit limit review, the customer portal and the territory manager."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company maintains an active customer relationship and services the agreed account."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "relationship-management" ;
     skos:prefLabel "Relationship management"@en ;
+    skos:scopeNote "Service the account and review its terms as the applicable agreement and policy require."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000557>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000610>,
@@ -811,10 +822,13 @@ dsbp:Organization a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000630> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management> a skos:Concept ;
-    skos:definition "The customer's credit exposure is watched against its limit, with news and ratings, and holds are applied when policy says so."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company monitors the customer's credit exposure and applies risk controls when the applicable rules call for them."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "risk-management" ;
     skos:prefLabel "Risk management"@en ;
+    skos:scopeNote "A temporary hold can coexist with an open account. Review triggers and controls follow the applicable policy and account terms."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000621>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000622> .

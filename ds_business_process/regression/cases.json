@@ -487,6 +487,13 @@
     "fixtures": ["batches/B234-party-offboarding/cases.ttl"],
     "queries": ["q111-customer-offboarding"]
   },
+  "customer-lifecycle": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/commercial-account-stages/",
+    "fixtures": ["batches/B237-party-lifecycle/cases.ttl"],
+    "queries": ["q112a-customer-lifecycle-stages", "q112b-customer-lifecycle-cases"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

@@ -1,0 +1,11 @@
+# Q112a. What work does each customer lifecycle stage describe, and which Core processes can contribute?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?stage ?label ?definition ?scope ?process WHERE {
+  ?stage a skos:Concept ; skos:inScheme dsbp:lifecycle-stage ;
+      skos:prefLabel ?label ; skos:definition ?definition ; skos:scopeNote ?scope ;
+      dsbp:stageProcess ?process .
+  ?process a skos:Concept .
+}
+ORDER BY ?stage ?process

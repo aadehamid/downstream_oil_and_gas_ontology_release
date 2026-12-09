@@ -2,6 +2,7 @@
 
 from collections import Counter
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
@@ -38,7 +39,11 @@ def test_offboarding_replay_keeps_the_stage_and_its_recording_process():
     before = replay("party", *inputs, through="B232-party-industry-code")
     after = replay("party", *inputs, through=HERE.name)
     for path, contents in after.items():
-        assert (PROJECT / path).read_bytes() == contents, path
+        historical = subprocess.check_output(
+            ["git", "--no-replace-objects", "show",
+             f"d08c8e9e3e9bf0a15f83fdf73ed45065060c2fbf:ds_business_process/{path.as_posix()}"], cwd=PROJECT,
+        )
+        assert historical == contents, path
     shapes = PARTY.with_name("party-shapes.ttl")
     assert before[shapes] == after[shapes]
     old = Graph().parse(data=before[PARTY], format="turtle")

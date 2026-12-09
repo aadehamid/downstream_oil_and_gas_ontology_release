@@ -1,0 +1,10 @@
+case,account,stage,accepted,cardActive,paymentApplied,closed,amountDue
+https://example.org/dsbp/commercial-account-stages/addCardholder,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management,,,,,
+https://example.org/dsbp/commercial-account-stages/allocateDeposit,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management,,,true,,
+https://example.org/dsbp/commercial-account-stages/applicationReceived,,https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect,false,,,,
+https://example.org/dsbp/commercial-account-stages/collectBalance,https://example.org/dsbp/commercial-account-stages/closedAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management,,,,true,true
+https://example.org/dsbp/commercial-account-stages/depositReceived,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management,,,false,,
+https://example.org/dsbp/commercial-account-stages/holdAccount,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management,,,,,
+https://example.org/dsbp/commercial-account-stages/openedAccount,,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,true,false,,,
+https://example.org/dsbp/commercial-account-stages/resolveDispute,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management,,,,,
+https://example.org/dsbp/commercial-account-stages/reviewLimit,https://example.org/dsbp/commercial-account-stages/openAccount,https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management,,,,,
