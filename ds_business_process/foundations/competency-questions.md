@@ -133,6 +133,7 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q87. What does Business Process Excellence cover, and which processes govern design and coordinate improvement? (DSBP-DEC-0263 and DSBP-DEC-0264)
 - Q88. What does Lubricants & Specialties cover, and where do its manufacturing, licensing, distribution and purchasing responsibilities hand off? (DSBP-DEC-0265 and DSBP-DEC-0271)
 - Q89. Which processes set enterprise risk criteria, assess exposure, coordinate site risks and manage specialist risks? (DSBP-DEC-0267, DSBP-DEC-0270 and DSBP-DEC-0273)
+- Q89c. How do enterprise assessment, trading market risk and independent assurance divide responsibility? (DSBP-DEC-0372)
 - Q90. Which active processes sit directly under Legal & External Affairs? (DSBP-DEC-0290)
 - Q91. Which active processes sit directly under Procurement & Supply Chain (Goods and Services)? (DSBP-DEC-0291)
 - Q92. What do the two root groups cover, and how many active children does each have? (DSBP-DEC-0293)

@@ -1,4 +1,4 @@
-"""Check the Finance reporting boundary and reproduce the working Core files."""
+"""Check the Finance reporting boundary and reproduce the recorded Core files."""
 
 from pathlib import Path
 import runpy
@@ -14,13 +14,21 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B228-operating-mode-evidence/test_operating_mode_evidence.py"))
-RELEASE_FILES = HISTORY["B228_OUTPUTS"]
+B229_OUTPUTS = HISTORY["B228_OUTPUTS"]
+B229_COMMIT = "6d241b5f9b2ebad89b8a3fd430ea464a038662f0"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
+def b229_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B229_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
+
+
 def test_reporting_scope_preserves_existing_handoffs_and_us_application():
-    prior = Graph().parse(data=HISTORY["b228_output"](RELEASE_FILES["--out"]), format="turtle")
-    current = Graph().parse(RELEASE_FILES["--out"])
+    prior = Graph().parse(data=HISTORY["b228_output"](B229_OUTPUTS["--out"]), format="turtle")
+    current = Graph().parse(data=b229_output(B229_OUTPUTS["--out"]), format="turtle")
     reconstructed = Graph() + prior
     additions = BUILDER["apply_scope"](reconstructed)
     assert isomorphic(reconstructed, current)
@@ -36,13 +44,13 @@ def test_reporting_scope_preserves_existing_handoffs_and_us_application():
     for source in new_sources:
         require_public_bibliography(current, source)
         assert set(current.subjects(DCTERMS.source, source)) == {process}
-    old_approvals = set(HISTORY["b228_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
-    assert set(RELEASE_FILES["--approved-out"].read_text().splitlines()) == old_approvals | additions
+    old_approvals = set(HISTORY["b228_output"](B229_OUTPUTS["--approved-out"]).decode().splitlines())
+    assert set(b229_output(B229_OUTPUTS["--approved-out"]).decode().splitlines()) == old_approvals | additions
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in B229_OUTPUTS.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b229_output(B229_OUTPUTS[option]), output.name

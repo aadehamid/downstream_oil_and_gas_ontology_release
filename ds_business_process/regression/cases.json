@@ -473,7 +473,7 @@
   "enterprise-risk-governance": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q89-enterprise-risk-governance", "q89b-risk-specialist-boundaries"]
+    "queries": ["q89-enterprise-risk-governance", "q89b-risk-specialist-boundaries", "q89c-trading-risk-assurance"]
   },
   "external-affairs": {
     "modules": ["core"],

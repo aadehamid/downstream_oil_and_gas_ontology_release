@@ -12077,15 +12077,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dcterms:source <https://www.iso.org/standard/65694.html>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> ;
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm>,
+        <https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf>,
+        <https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000711> ;
     skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en,
+        "B230 clarifies the trading risk handoff under DSBP-DEC-0372."@en,
         "DSBP-DEC-0270 clarifies risk responsibilities."@en ;
     skos:definition "Identify and assess significant or emerging enterprise risks, track exposure and treatment progress, and report or escalate significant matters to the assigned authorities."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000898" ;
     skos:prefLabel "Assess and Monitor Enterprise Risks"@en ;
-    skos:scopeNote "Identify and assess significant or emerging risks at enterprise level, including risks that arise across sites or domains. Consider how risks interact. Aggregate relevant site and specialist assessments as inputs and evaluate enterprise exposure against the criteria set by Set Enterprise Risk Governance and Criteria. Coordinate Site Business Risk Management coordinates local assessment and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance is outside this process."@en ;
+    skos:scopeNote "Consider relevant trading market risk exposures in the enterprise assessment. Trading-book risk monitoring, limit administration and market-risk controls remain with the assigned Market Risk Management processes. Independent internal audit assesses governance and risk management within its assurance remit."@en,
+        "Identify and assess significant or emerging risks at enterprise level, including risks that arise across sites or domains. Consider how risks interact. Aggregate relevant site and specialist assessments as inputs and evaluate enterprise exposure against the criteria set by Set Enterprise Risk Governance and Criteria. Coordinate Site Business Risk Management coordinates local assessment and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance is outside this process."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000901> a skos:Concept ;
@@ -15137,12 +15141,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Logistics & Transportation Segment"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
-<https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "July 2020"@en ;
-    dcterms:publisher "The Institute of Internal Auditors"@en ;
-    dcterms:title "The IIA’s Three Lines Model: An update of the Three Lines of Defense"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
-
 <https://www.tsa.gov/sites/default/files/signed_security-directive-pipeline-2021-01g-and-transmittal-memo_508c.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "SD Pipeline-2021-01G, effective 2026-01-16 to 2027-01-15"@en ;
     dcterms:issued "2026-01-09"^^xsd:date ;
@@ -16425,6 +16423,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Information Technology"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FY2024, Risk management and risk factors, printed pp. 134 and 140 and PDF pp. 136 and 142"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell Annual Report and Accounts 2024"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "5th edition"@en ;
     dcterms:issued "2024-08-01"^^xsd:date ;
@@ -16432,6 +16436,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:rights "Crude assay content, characterization structure, and test-method context. SPR procedures do not establish the enterprise's assay-governance process, quality-data ownership, refinery-model approach, commercial assay convention, or contract-quality terms; implementation-level work cites contractual assay clauses, refinery lab standards, inspector procedures, and applicable API/ASTM methods. Evidence only, not text to copy."@en ;
     dcterms:title "Strategic Petroleum Reserve Crude Oil Assay Manual"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 2020"@en ;
+    dcterms:publisher "The Institute of Internal Auditors"@en ;
+    dcterms:title "The IIA’s Three Lines Model: An update of the Three Lines of Defense"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "SD Pipeline-2021-02G, effective 2026-05-03 to 2027-05-02"@en ;
@@ -19971,10 +19981,12 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000279> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-ccro-002a>,
-        <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm> ;
+        <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
+        <https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf> ;
     skos:altLabel "Trading Market Risk Control"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000263> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en ;
+    skos:changeNote "B230 clarifies the trading risk handoff under DSBP-DEC-0372."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en ;
     skos:definition "The capability to independently measure, control, monitor, analyze, and report market risk in the trading book by governing risk-book structures, delegated authority, market-data inputs, valuations, limits, control cycles, positions, profit and loss, scenarios, and risk reporting."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19. Concept type: capability (the subject matter expert confirmed), per the batch 11 reasoning — concurrent heterogeneous control processes, no single lifecycle. Bound explicitly to the trading book at the subject matter expert's direction: refinery-margin, procurement-price, inventory, and corporate hedging exposures are governed here only when expressly booked into the governed trading portfolio; whether a separate corporate hedging program exists is a follow-up noted in batch 12 of the process-map work. Middle-office framing per the approved L3 definition names the control function, not a mandated organization (batch 10 neutrality). APQC 20711 is an IT-risk candidate; comparative evidence only."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
@@ -19982,7 +19994,8 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
     skos:prefLabel "Market Risk Management"@en ;
     skos:scopeNote """Covers the independent market-risk control over the trading book: control-framework structures (risk-book structure, delegation of authority, risk limits), market-data and valuation ownership (curves, volatilities and correlations, commodity valuations), the daily and monthly control cycles, risk measurement and monitoring, position and P&L control, risk-policy compliance monitoring, scenarios, advanced analytics, and reporting. An independent control function per the approved L3 definition; the delivery model is not prescribed. Excludes enterprise-wide strategic commodity-price risk, corporate hedging policy, capital allocation, and non-trading operating exposure unless those exposures are expressly booked into the governed trading portfolio. Excludes trading decisions and strategy stewardship, which are governed by these controls (DSBP-P-000262); excludes credit risk (DSBP-P-000264); excludes regulatory trading compliance (DSBP-P-000339); excludes accounting P&L and its reconciliation ownership (Accounting, DSBP-P-000326, with the economic-to-accounting reconciliation at DSBP-P-000335); excludes independent model validation (designated validation function). Trade Capture (DSBP-P-000250) performs pre-trade authorization within the delegated authorities and risk limits governed by Market Risk Management (DSBP-P-000279).
 In scope: Maintain risk-book structure, delegation of authority, and risk limits | own curves, volatilities, and valuations | run daily and monthly control cycles | measure, monitor, and analyze market risk, positions, and P&L | report the risk picture
-Out of scope: Enterprise-wide commodity-price risk, corporate hedging policy, and non-trading exposure not booked into the trading portfolio | trading decisions and strategy stewardship (DSBP-P-000262) | credit risk (DSBP-P-000264) | regulatory trading compliance (DSBP-P-000339) | accounting P&L (DSBP-P-000326) | independent model validation (designated validation function)"""@en ;
+Out of scope: Enterprise-wide commodity-price risk, corporate hedging policy, and non-trading exposure not booked into the trading portfolio | trading decisions and strategy stewardship (DSBP-P-000262) | credit risk (DSBP-P-000264) | regulatory trading compliance (DSBP-P-000339) | accounting P&L (DSBP-P-000326) | independent model validation (designated validation function)"""@en,
+        "Provide relevant exposure and escalation information for enterprise assessment under the reporting and escalation expectations set by Set Enterprise Risk Governance and Criteria (DSBP-P-000897)."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/capability> ;

@@ -361,6 +361,7 @@ DSBP-P-000278,source,https://www.isda.org/book-taxonomy/mas-and-user-guides/,src
 DSBP-P-000279,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20711,,,
 DSBP-P-000279,source,https://w3id.org/ds-bp/ontology/source/src-ccro-002a,src-ccro-002a,not-found,"No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new namespace; check V6 does not count it as the public source a new or changed definition needs"
 DSBP-P-000279,source,https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm,src-cftc-gloss-001,corrected,
+DSBP-P-000279,source,https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf,shell-2024-enterprise-and-trading-risk,read,
 DSBP-P-000280,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16385,,,
 DSBP-P-000280,source,https://w3id.org/ds-bp/ontology/source/src-ccro-002a,src-ccro-002a,not-found,"No public copy found yet; the core still cites it by a minted IRI, 1.2's moved to the new namespace; check V6 does not count it as the public source a new or changed definition needs"
 DSBP-P-000281,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10935,,,
@@ -1853,6 +1854,8 @@ DSBP-P-000898,source,https://www.iso.org/standard/65694.html,iso-31000,read,
 DSBP-P-000898,source,https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm,valero-proxy-2026-risk,read,
 DSBP-P-000898,source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm,issuer-2026-risk-proxy,read,
 DSBP-P-000898,source,https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm,phillips66-proxy-2026-risk,read,
+DSBP-P-000898,source,https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf,shell-2024-enterprise-and-trading-risk,read,
+DSBP-P-000898,source,https://www.theiia.org/globalassets/site/about-us/advocacy/three-lines-model-updated.pdf,iia-three-lines-2020,read,
 DSBP-P-000901,source,https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member,total-advocacy-associations,read,
 DSBP-P-000901,source,https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf,chevron-policy-engagement,read,
 DSBP-P-000901,source,https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html,shell-advocacy-policy,read,
