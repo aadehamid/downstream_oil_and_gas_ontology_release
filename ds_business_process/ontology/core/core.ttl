@@ -11524,16 +11524,23 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000771> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
+    dcterms:source <https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363503113e60821d14c3/MDA_Q4_2024.pdf>,
+        <https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-5/52109-NI-September-19-2025.pdf?dt=20250915195106>,
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-13>,
         <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15>,
-        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1> ;
+        <https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRdddb497e986c071/section-240.13a-1>,
+        <https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias34.html>,
+        <https://www.neste.com/files/pdf/AACEB57629BF2EB3-wkr0006.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
-    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
-    skos:definition "Prepare the company's financial statements in accordance with generally accepted accounting principles, file its annual and quarterly reports, and maintain disclosure controls and procedures and internal control over financial reporting, as the SEC's rules require of the companies that report to it."@en ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en,
+        "Generalized the financial reporting definition in B229 under DSBP-DEC-0371."@en ;
+    skos:definition "Prepare and present financial statements under the applicable reporting framework. File or publish required financial reports and maintain the controls that support reliable financial reporting and disclosures."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000771" ;
     skos:prefLabel "Report Financial Results and Maintain Internal Control"@en ;
-    skos:scopeNote "Consolidates and reports what other processes record: Accounting in Settlements & Accounting records Supply & Trading's activity, and Operational Accounting records the marketing sales and their receivables, closing those accounts each period. A company that does not report to the SEC follows the reporting rules of its own jurisdiction. Workforce figures in the annual report come from Human Resources."@en ;
+    skos:scopeNote "Consolidate financial records and disclosures from the contributing processes. Coordinate filing or publication under the applicable reporting rules. The officers named by those rules provide required certifications. Coordinate any required independent audit or review. The auditor performs the assurance work."@en,
+        "Consolidates and reports what other processes record: Accounting in Settlements & Accounting records Supply & Trading's activity, and Operational Accounting records the marketing sales and their receivables, closing those accounts each period. A company that does not report to the SEC follows the reporting rules of its own jurisdiction. Workforce figures in the annual report come from Human Resources."@en,
+        "United States application. Prepare the company's financial statements in accordance with generally accepted accounting principles, file its annual and quarterly reports, and maintain disclosure controls and procedures and internal control over financial reporting, as the SEC's rules require of the companies that report to it."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000773> a skos:Concept ;
@@ -12358,6 +12365,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "CHS"@en ;
     dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363503113e60821d14c3/MDA_Q4_2024.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Dated 5 March 2025, section 13.A, printed p. 37 and PDF p. 38"@en ;
+    dcterms:publisher "Parkland Corporation"@en ;
+    dcterms:title "Q4 2024 Management’s Discussion and Analysis"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://careers.bp.com/job-description/RQ116874> a dcterms:BibliographicResource ;
     dcterms:hasVersion "RQ116874"@en ;
@@ -14228,6 +14241,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "BASF's steam crackers"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-5/52109-NI-September-19-2025.pdf?dt=20250915195106> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Reference consolidation effective 19 September 2025, sections 1.1, 2.1 and 3.1 and Parts 4 and 5"@en ;
+    dcterms:publisher "British Columbia Securities Commission"@en ;
+    dcterms:title "National Instrument 52-109 Certification of Disclosure in Issuers' Annual and Interim Filings"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Design conformance and sign-off requirements for this refinery LIMS procurement under §2.1(r) and (t), printed page 52."@en ;
     dcterms:hasVersion "CRFQ 1000238405 §2.1(r) and (t) printed page 52"@en ;
@@ -14750,6 +14769,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Types of reportable incidents"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias34.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2026 issued edition, paragraphs 1, 8 and 19"@en ;
+    dcterms:publisher "IFRS Foundation"@en ;
+    dcterms:title "IAS 34 Interim Financial Reporting"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
     dcterms:hasVersion "December 2025 revision"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
@@ -14846,6 +14871,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "ENG-CCB-0001 revision 1, §4.4"@en ;
     dcterms:publisher "NASA"@en ;
     dcterms:title "Facilities, Systems, Equipment and Utilities Configuration Control Board Plan"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.neste.com/files/pdf/AACEB57629BF2EB3-wkr0006.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "First half of 2025, note 1 on printed p. 19 and PDF p. 20; audit status on PDF p. 4"@en ;
+    dcterms:publisher "Neste Corporation"@en ;
+    dcterms:title "Half-year financial report for January–June 2025"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.neste.com/news/neste-updates-its-third-quarter-2023-outlook-regarding-oil-products-and-the-status-of-its-singapore-new-line-ramp-up> a dcterms:BibliographicResource ;

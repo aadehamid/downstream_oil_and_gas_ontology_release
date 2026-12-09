@@ -1331,6 +1331,7 @@ holdStatus
 https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
+https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363503113e60821d14c3/MDA_Q4_2024.pdf
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://careers.bp.com/job-description/RQ116874
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
@@ -1449,6 +1450,7 @@ https://w3id.org/ds-bp/ontology/primaryOutputFlow
 https://w3id.org/ds-bp/ontology/primaryPurpose
 https://w3id.org/ds-bp/ontology/priorPreferredLabel
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000733
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000771
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000863
 https://w3id.org/ds-bp/ontology/refinesSequence
 https://w3id.org/ds-bp/ontology/requires
@@ -2189,6 +2191,7 @@ https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf
 https://www.basf.com/global/en/investors/calendar-and-publications/factbook/segments/chemicals/petrochemicals
 https://www.basf.com/global/en/who-we-are/organization/locations/europe/german-sites/ludwigshafen/the-site/production/the-production-verbund/Steamcracker
+https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-5/52109-NI-September-19-2025.pdf?dt=20250915195106
 https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf
 https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/laytime-definitions-for-charter-parties-2013/
 https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
@@ -2342,6 +2345,7 @@ https://www.hfsinclair.com/contact-us/
 https://www.hse.gov.uk/comah/comah15.htm
 https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm
 https://www.iea.org/reports/oil-market-report
+https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias34.html
 https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes
 https://www.irs.gov/credits-deductions/clean-fuel-production-credit
 https://www.irs.gov/forms-pubs/about-form-1120
@@ -2377,6 +2381,7 @@ https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/Termsan
 https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf
 https://www.naesb.org/wgq/imp.asp
 https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294
+https://www.neste.com/files/pdf/AACEB57629BF2EB3-wkr0006.pdf
 https://www.neste.com/news/neste-updates-its-third-quarter-2023-outlook-regarding-oil-products-and-the-status-of-its-singapore-new-line-ramp-up
 https://www.nyelubricants.com/new-video-research-development-at-fuchs
 https://www.omg.org/spec/BPMN/2.0.2/PDF
