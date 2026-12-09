@@ -1284,6 +1284,7 @@ DSBP-P-000909
 DSBP-P-000910
 DSBP-P-000911
 DSBP-P-000912
+DSBP-P-000913
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -2288,6 +2289,9 @@ https://www.ecfr.gov/current/title-40/section-80.1406
 https://www.ecfr.gov/current/title-40/section-98.1
 https://www.ecfr.gov/current/title-40/section-98.250
 https://www.ecfr.gov/current/title-40/section-98.252
+https://www.ecfr.gov/current/title-43/section-3170.3
+https://www.ecfr.gov/current/title-43/section-3174.1
+https://www.ecfr.gov/current/title-43/section-3174.2
 https://www.ecfr.gov/current/title-46/chapter-I/subchapter-D/part-31/subpart-31.10/section-31.10-21
 https://www.ecfr.gov/current/title-46/chapter-I/subchapter-M/part-137/subpart-C
 https://www.ecfr.gov/current/title-49/section-194.1
@@ -2361,6 +2365,7 @@ https://www.gov.uk/submit-vat-return
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title43-vol2/xml/CFR-2025-title43-vol2-sec3174-6.xml
 https://www.hfsinclair.com/about-us/leadership/default.aspx
 https://www.hfsinclair.com/contact-us/
 https://www.hse.gov.uk/comah/comah15.htm
@@ -2448,6 +2453,7 @@ https://www.sec.gov/Archives/edgar/data/1534504/000153450426000033/pbf-20260930.
 https://www.sec.gov/Archives/edgar/data/1534504/000153450426000041/pbf-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm
+https://www.sec.gov/Archives/edgar/data/1552000/000155200020000007/mplx-20191231x10k.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231xex1056.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm

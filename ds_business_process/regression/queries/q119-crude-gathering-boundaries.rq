@@ -1,0 +1,19 @@
+# Where does crude gathering sit, and how do its pipeline and truck peers describe initial collection?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?level ?scope
+WHERE {
+    VALUES ?process { proc:DSBP-P-000690 proc:DSBP-P-000798 proc:DSBP-P-000913 }
+    ?process skos:broader ?parent ;
+             dsbp:taxonomyLevel ?level ;
+             skos:scopeNote ?scope .
+    FILTER (?process != proc:DSBP-P-000913 || NOT EXISTS {
+        { ?process dsbp:transportMode ?mode }
+        UNION
+        { GRAPH <https://w3id.org/ds-bp/ontology/modules/transport-mode> { ?process dsbp:transportMode ?mode } }
+    })
+}
+ORDER BY ?process ?parent ?scope

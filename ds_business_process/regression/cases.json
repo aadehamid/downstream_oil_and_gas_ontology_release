@@ -545,6 +545,12 @@
     "default_graph_shapes": ["core"],
     "queries": ["q91-procurement-transactions"]
   },
+  "crude-gathering-boundaries": {
+    "modules": ["core"],
+    "named_modules": ["transport-mode"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q119-crude-gathering-boundaries"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

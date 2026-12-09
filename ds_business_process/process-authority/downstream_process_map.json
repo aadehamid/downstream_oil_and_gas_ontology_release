@@ -3574,6 +3574,13 @@
             "level": 2,
             "name": "Fractionate Natural Gas Liquids",
             "description": "Separate mixed natural gas liquids into product streams that meet the applicable specifications."
+          },
+          {
+            "id": "DSBP-P-000913",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000913",
+            "level": 2,
+            "name": "Gather Crude Oil",
+            "description": "Collect produced crude from leases or field collection points, from acceptance into the gathering service through delivery to an aggregation point, an onward carrier, or a direct destination served by the gathering service."
           }
         ]
       },

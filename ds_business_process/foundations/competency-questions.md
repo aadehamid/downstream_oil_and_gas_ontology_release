@@ -159,3 +159,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q118. Which identifier records, types and issuers does one organization carry? (DSBP-DEC-0383)
 - Q119. Can two value-stream processes describe distinct uses of the same measure? (DSBP-DEC-0384)
 - Q115b. How does the Process classification apply to continuous or event-driven work with no known schedule, and to work that also includes weekly planning? (DSBP-DEC-0386)
+- Q119. Where does Gather Crude Oil sit, and how do pipeline and truck services distinguish onward carriage from initial collection? (DSBP-DEC-0387)
