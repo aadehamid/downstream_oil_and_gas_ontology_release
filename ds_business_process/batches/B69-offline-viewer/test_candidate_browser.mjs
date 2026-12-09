@@ -192,6 +192,13 @@ try {
   await processResult.click();
   assert.equal(await page.locator("#iri").textContent(), financeProcess);
 
+  const storageDeal = namespace + "process/DSBP-P-000257";
+  const storageDealAlias = "Storage Capacity Deal Capture";
+  await page.locator("#global-search-open").click();
+  await page.locator("#global-query").fill(storageDealAlias);
+  await page.locator(`#global-results [data-result="${storageDeal}"]`).click();
+  assert.equal(await page.locator("#iri").textContent(), storageDeal);
+
   const hasValueStream = await page.locator('#module option[value="value-stream"]').count();
   assert.ok(hasValueStream || allowedPreview, "Release inputs include the Value Stream module");
   if (hasValueStream) {
@@ -303,6 +310,11 @@ try {
     for (const href of await references.evaluateAll((links) => links.map((link) => link.href))) {
       assert.ok(existsSync(new URL(href)), "The reference bundle includes " + href);
     }
+    await referencePage.goto(reference + "#browse?module=core");
+    await referencePage.locator("#search").fill(storageDealAlias);
+    await referencePage.locator(`#results a[title="${storageDeal}"]`).click();
+    await referencePage.getByRole("heading", { name: "Capture Storage Deals" }).waitFor();
+
     await referencePage.goto(reference + "#guide");
     await checkNarrowViewport(referencePage);
     await referencePage.keyboard.press("/");

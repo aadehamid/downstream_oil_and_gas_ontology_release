@@ -417,11 +417,12 @@ function browsePage(params) {
 }
 function refreshResults() {
   const s=browseState;
+  const q=s.q.trim().toLowerCase();
   const found=data.nodes.filter(n=>isLocal(n) && (s.layer==="Rules and evidence" ? layer(n)===s.layer : referenceTerms.has(n.id))
     && (!s.module||moduleNames(n).includes(s.module)) && (!s.layer||layer(n)===s.layer)
-    && (n.label+" "+(n.releasedLabel||"")+" "+n.id+" "+definition(n)).toLowerCase().includes(s.q.toLowerCase()));
+    && [n.label,n.releasedLabel||"",n.id,definition(n),...vals(n,SKOS+"altLabel").filter(v=>v.literal).map(v=>v.v)]
+      .some(text=>text.toLowerCase().includes(q)));
   // An exact label match comes first, then the labels that start with the search text, then the rest.
-  const q=s.q.trim().toLowerCase();
   const rank=n=>{const label=n.label.toLowerCase();return label===q?0:label.startsWith(q)?1:2;};
   found.sort((a,b)=>rank(a)-rank(b)||a.label.localeCompare(b.label)||a.id.localeCompare(b.id));
   s.page=Math.min(s.page,Math.max(0,Math.ceil(found.length/40)-1));
