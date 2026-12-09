@@ -85,7 +85,7 @@ Use [Core source trace](core-source-trace.csv) to find the Core process IDs that
 | `batches/B226-planning-level-evidence/sources.csv` | 1 |
 | `batches/B228-operating-mode-evidence/sources.csv` | 1 |
 | `batches/B229-financial-reporting-scope/sources.csv` | 4 |
-| `batches/B230-enterprise-trading-risk-handoff/sources.csv` | 1 |
+| `batches/B230-enterprise-trading-risk/sources.csv` | 1 |
 | `batches/B231-party-tax-identifier/sources.csv` | 2 |
 | `batches/B24-relationships/sources.csv` | 4 |
 | `batches/B25-relationships-2/sources.csv` | 4 |
