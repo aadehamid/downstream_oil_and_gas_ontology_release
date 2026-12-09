@@ -36,7 +36,9 @@ def build():
     graph.set((REPORTING, SKOS.scopeNote, Literal((HERE / "scope.txt").read_text().strip(), lang="en")))
     tools = PREVIOUS["PREVIOUS"]["PREVIOUS"]["PREVIOUS"]["SOURCE_TOOLS"]
     for record in tools["READ_SOURCES"](HERE / "sources.csv").values():
-        tools["ADD_SOURCE"](graph, record)
+        # The batch list also holds peer research that the approved definition does not cite.
+        if URIRef(record["url"]) in FORM_SOURCES:
+            tools["ADD_SOURCE"](graph, record)
     for process in (FINANCE, REPORTING):
         for source in FORM_SOURCES:
             graph.add((process, DCTERMS.source, source))

@@ -11283,14 +11283,18 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-70.1>,
         <https://www.ecfr.gov/current/title-40/section-98.1>,
         <https://www.ecfr.gov/current/title-40/section-98.250>,
-        <https://www.ecfr.gov/current/title-40/section-98.252> ;
+        <https://www.ecfr.gov/current/title-40/section-98.252>,
+        <https://www.gov.uk/government/publications/uk-emissions-trading-scheme-for-installations-how-to-comply/uk-emissions-trading-scheme-for-installations-how-to-comply>,
+        <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present at all times when regulated material is routed to it, and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "Definition generalized by B206 under DSBP-DEC-0340."@en ;
+    skos:definition "Monitor, calculate and control air emissions and greenhouse gases from facilities in scope. Apply the facility's requirements for emission sources, measurement methods and operating controls."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000730" ;
     skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
-    skos:scopeNote "Covers emission monitoring, calculation and control, permit conditions, flare operation and fenceline monitoring, including the regulatory emissions monitoring that Manage and Support Emissions Trading leaves to Environment, Health & Safety. Calculating greenhouse gas emissions is part of this process; filing the emission reports belongs to Regulatory Reporting; the allowance and credit position belongs to Manage and Support Emissions Trading and to Manage Environmental Credits and Clean-Fuel Incentives. Releases of oil or chemicals to land and water belong to Prevent and Respond to Spills and Releases."@en ;
+    skos:scopeNote "Covers emission monitoring, calculation and control, permit conditions, flare operation and fenceline monitoring, including the regulatory emissions monitoring that Manage and Support Emissions Trading leaves to Environment, Health & Safety. Calculating greenhouse gas emissions is part of this process; filing the emission reports belongs to Regulatory Reporting; the allowance and credit position belongs to Manage and Support Emissions Trading and to Manage Environmental Credits and Clean-Fuel Incentives. Releases of oil or chemicals to land and water belong to Prevent and Respond to Spills and Releases."@en,
+        "United States application. Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present at all times when regulated material is routed to it, and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000731> a skos:Concept ;
@@ -11319,14 +11323,18 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-122.1>,
         <https://www.ecfr.gov/current/title-40/section-261.1>,
         <https://www.ecfr.gov/current/title-40/section-262.10>,
-        <https://www.ecfr.gov/current/title-40/section-419.10> ;
+        <https://www.ecfr.gov/current/title-40/section-419.10>,
+        <https://www.gov.uk/dispose-hazardous-waste/producers-and-holders>,
+        <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
-    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en ;
-    skos:definition "Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
+    skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "Definition generalized by B206 under DSBP-DEC-0341."@en ;
+    skos:definition "Manage facility water withdrawal, use and discharge, including monitoring and treating effluent under applicable requirements. Reduce waste generation, classify waste and manage its reuse, recycling, recovery or disposal under applicable controls."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000732" ;
     skos:prefLabel "Manage Water and Waste"@en ;
-    skos:scopeNote "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en ;
+    skos:scopeNote "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en,
+        "United States application. Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
@@ -14603,6 +14611,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Introduction TITAN GT1 FLEX 34 SAE 5W-30"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.gov.uk/dispose-hazardous-waste/producers-and-holders> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "GOV.UK revision of 29 January 2025"@en ;
+    dcterms:issued "2025-01-29"^^xsd:date ;
+    dcterms:publisher "GOV.UK"@en ;
+    dcterms:title "Dispose of hazardous waste: Producers and holders"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications> a dcterms:BibliographicResource ;
     dcterms:description "Supports general communication planning and brand purpose in government. Sector applicability is illustrated separately by a single fuel retailer’s branded service campaign."@en ;
     dcterms:hasVersion "Version 2.1"@en ;
@@ -14610,6 +14625,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Government Communication Service"@en ;
     dcterms:title "Government Functional Standard - GovS 011: Communications"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://www.gov.uk/government/publications/uk-emissions-trading-scheme-for-installations-how-to-comply/uk-emissions-trading-scheme-for-installations-how-to-comply> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "GOV.UK revision of 9 February 2026"@en ;
+    dcterms:issued "2026-02-09"^^xsd:date ;
+    dcterms:publisher "Environment Agency"@en ;
+    dcterms:title "UK Emissions Trading Scheme for installations: how to comply"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 1, 2025 annual edition, paragraphs (a) and (f), official XML"@en ;
@@ -16045,6 +16067,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
     dcterms:title "17 CFR 229.303, Management's discussion and analysis of financial condition and results of operations (Regulation S-K, Item 303)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.legislation.gov.uk/eudn/2014/738/annex> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2014/738/EU Annex BAT 4 and BAT 10–14"@en ;
+    dcterms:issued "2014-10-09"^^xsd:date ;
+    dcterms:publisher "European Commission"@en ;
+    dcterms:title "Commission Implementing Decision 2014/738/EU, Annex: BAT conclusions for the refining of mineral oil and gas"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.mpcsupplierrelations.com/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
