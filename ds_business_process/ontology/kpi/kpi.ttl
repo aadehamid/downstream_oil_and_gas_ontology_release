@@ -6283,7 +6283,10 @@ dsbp:Measures a skos:ConceptScheme ;
         m:DSBP-M-000173,
         m:DSBP-M-000174,
         m:DSBP-M-000175,
-        m:DSBP-M-000176 ;
+        m:DSBP-M-000176,
+        m:DSBP-M-000177,
+        m:DSBP-M-000178,
+        m:DSBP-M-000179 ;
     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
 
 <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;

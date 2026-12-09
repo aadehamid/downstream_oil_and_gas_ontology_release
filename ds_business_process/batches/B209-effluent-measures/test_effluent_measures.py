@@ -38,6 +38,11 @@ def test_measure_replay_keeps_the_water_consumption_formula_and_links():
     assert held["status"] == "held"
     measure_ids = {MEASURE[row["measure_id"]] for row in dispositions}
     assert {s for s in added.subjects(RDF.type, DSBP.MeasureDefinition)} == measure_ids
+    declared = set(after.subjects(RDF.type, DSBP.MeasureDefinition))
+    assert set(after.objects(DSBP.Measures, SKOS.hasTopConcept)) == declared
+    assert set(after.subjects(SKOS.topConceptOf, DSBP.Measures)) == declared
+    assert set(after.subjects(SKOS.inScheme, DSBP.Measures)) == declared
+    assert set(added.objects(DSBP.Measures, SKOS.hasTopConcept)) == measure_ids
     reactivated, = (row for row in dispositions if row["intake_key"] == "water-discharged")
     assert reactivated["disposition"] == "reactivated"
     assert set(after.subjects(SKOS.prefLabel, after.value(MEASURE[reactivated["measure_id"]], SKOS.prefLabel))) == {

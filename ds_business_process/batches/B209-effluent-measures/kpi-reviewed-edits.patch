@@ -12,10 +12,22 @@ index 58a94edb..4ab945b3 100644
 +https://globalreporting.org/pdf.ashx?id=12488
 +https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf
 diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
-index 8549c97e..7e65470d 100644
+index 8549c97e..792b5848 100644
 --- a/ontology/kpi/kpi.ttl
 +++ b/ontology/kpi/kpi.ttl
-@@ -6306,3 +6306,76 @@ dsbp:Measures a skos:ConceptScheme ;
+@@ -6283,7 +6283,10 @@ dsbp:Measures a skos:ConceptScheme ;
+         m:DSBP-M-000173,
+         m:DSBP-M-000174,
+         m:DSBP-M-000175,
+-        m:DSBP-M-000176 ;
++        m:DSBP-M-000176,
++        m:DSBP-M-000177,
++        m:DSBP-M-000178,
++        m:DSBP-M-000179 ;
+     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
+ 
+ <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
+@@ -6306,3 +6309,76 @@ dsbp:Measures a skos:ConceptScheme ;
  <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
  <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
  <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
@@ -93,7 +105,7 @@ index 8549c97e..7e65470d 100644
 +    dcterms:title "NPDES Permit Writers' Manual, Chapter 6: Water Quality-Based Effluent Limitations"@en ;
 +    dsbp:accessDate "2026-12-08"^^xsd:date .
 diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
-index fe2315bc..49388998 100644
+index fe2315bc..effe94c8 100644
 --- a/ontology/kpi/manifest.json
 +++ b/ontology/kpi/manifest.json
 @@ -45,7 +45,10 @@
@@ -123,11 +135,11 @@ index fe2315bc..49388998 100644
    "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
    "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
 -  "triples": 6429,
-+  "triples": 6506,
++  "triples": 6509,
    "approved_by": null,
    "files": {
      "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
 -    "kpi.ttl": "f1016c1fc896776a8241b3996e8855c03033ac6876aecc2dbefbc6f5e0cd1e56"
-+    "kpi.ttl": "a7f3a0f0c057b02bce4494c8aff2be8e5cc1e42af0acc7d7b6f983a242cec2f0"
++    "kpi.ttl": "5a0fa83dc6d382b0013cce77f7d880ad8f5f0c85e01a3e9a0053bdd30b7a7810"
    }
  }
