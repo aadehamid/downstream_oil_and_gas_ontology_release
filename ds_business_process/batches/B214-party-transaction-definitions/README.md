@@ -9,6 +9,8 @@ DSBP-DEC-0356 records the approved definitions for Invoice, Order, Payment and T
 | Payment | The ECB strict sense describes a funds transfer that discharges an obligation. The local definition includes partial settlement. EU PSD2 Article 4(5) describes the act of transferring funds and Article 4(13) describes the instruction requesting execution. UBL RemittanceAdviceType describes a document that records the details of a payment. [ECB glossary](https://www.ecb.europa.eu/services/glossary/html/glossp.en.html#362) · [PSD2](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32015L2366) · [UBL Remittance Advice](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-RemittanceAdvice-2.3.xsd) |
 | Ticket or BOL | West Shore sections 2.1 and 4.3 distinguish nomination from the measurement ticket that records receipt or delivery. The manual applies to this operator's shippers. UBL BillOfLadingType supplies the carriage evidence for the other type of document in this local category. [West Shore Shippers Manual](https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf) · [UBL Bill of Lading](https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd) |
 
+The source register includes the Order Response, PSD2 and Remittance Advice records as evidence for the scope notes. The five definition citations appear on the four codes.
+
 Perplexity surfaced the source leads. The review checked the publisher documents and accepted four definitions under DSBP-DEC-0104. It left Trade's storage-rental boundary open because direct operator filings could not be retrieved. Transfer keeps its existing custody definition and regulatory citation.
 
 | Publisher capture | SHA-256 |

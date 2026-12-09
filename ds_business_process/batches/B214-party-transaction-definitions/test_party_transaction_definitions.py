@@ -40,6 +40,7 @@ def test_party_replay_preserves_transaction_codes_and_role_associations():
             {"ubl-bill-of-lading-2-3", "west-shore-measurement-ticket"},
         ),
     }
+    direct_sources = {sources[key] for _, source_keys in reviewed.values() for key in source_keys}
     _, removed, added = graph_diff(to_isomorphic(before), to_isomorphic(after))
     allowed_changes = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
     assert set(removed) == {
@@ -51,10 +52,10 @@ def test_party_replay_preserves_transaction_codes_and_role_associations():
         assert len(list(after.objects(term, SKOS.scopeNote))) == 1
         assert set(after.objects(term, DCTERMS.source)) == {sources[key] for key in source_keys}
     for subject, predicate, _ in added:
-        assert subject in sources.values() or (subject in reviewed and predicate in allowed_changes)
-    for source in sources.values():
+        assert subject in direct_sources or (subject in reviewed and predicate in allowed_changes)
+    for source in direct_sources:
         assert (source, RDF.type, DCTERMS.BibliographicResource) in after
         require_public_bibliography(after, source)
     assert set(current[APPROVED].decode().splitlines()) - set(previous[APPROVED].decode().splitlines()) == {
-        str(iri) for iri in {*reviewed, *sources.values()}
+        str(iri) for iri in {*reviewed, *direct_sources}
     }
