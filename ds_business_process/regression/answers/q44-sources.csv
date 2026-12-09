@@ -95,6 +95,8 @@ https://w3id.org/ds-bp/ontology/OfficeLanes,http://purl.org/dc/terms/source,http
 https://w3id.org/ds-bp/ontology/OfficeLanes,http://purl.org/dc/terms/source,https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf,Trafigura EMTN Base Prospectus
 https://w3id.org/ds-bp/ontology/OrganizationalUnitType,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-org/,The Organization Ontology
 https://w3id.org/ds-bp/ontology/OrganizationalUnitTypes,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-org/,The Organization Ontology
+https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,http://purl.org/dc/terms/source,https://www.gov.uk/find-utr-number,Find your UTR number
+https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,http://purl.org/dc/terms/source,https://www.irs.gov/tin/taxpayer-identification-numbers-tin,Taxpayer identification numbers (TIN)
 https://w3id.org/ds-bp/ontology/operating-mode/event-driven,http://purl.org/dc/terms/source,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf,Risk Management Framework for Information Systems and Organizations
 https://w3id.org/ds-bp/ontology/operating-mode/periodic,http://purl.org/dc/terms/source,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf,Risk Management Framework for Information Systems and Organizations
 https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty,http://purl.org/dc/terms/source,https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf,General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids
