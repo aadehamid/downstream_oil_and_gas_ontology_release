@@ -18,7 +18,7 @@ INPUTS = {
             "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup",
             "B205-ethanol-qudt-units", "B209-effluent-measures",
             "B213-water-stress-accounting", "B217-total-water-consumption", "B247-publisher-version-evidence",
-            "B264-reference-class-definitions"),
+            "B264-reference-class-definitions", "B265-base-oil-production-measure"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope"),
     "system": ("B30-system-module", "B179-office-tool-evidence", "B242-system-application-kind"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",

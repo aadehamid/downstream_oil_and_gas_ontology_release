@@ -91,18 +91,18 @@
     "nature_forecast": 1,
     "nature_market": 12,
     "nature_observation": 13,
-    "nature_operational": 122,
+    "nature_operational": 123,
     "nature_risk": 7,
-    "ready": 174,
+    "ready": 175,
     "typical_kpi": 14,
     "waiting_links": 0
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
-  "triples": 6577,
+  "triples": 6612,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "9065cc9be03d6f22a0350c3b501da01a32b13931ddb93d4ab74c4ddc7cb92fbb"
+    "kpi.ttl": "299de40234ac3f1429041e3839216854633a84da200ae96cf4285babc385728b"
   }
 }

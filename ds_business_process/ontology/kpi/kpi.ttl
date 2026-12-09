@@ -6448,3 +6448,42 @@ m:DSBP-M-000181 a skos:Concept,
     dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
     dcterms:title "Disaggregated - Combined"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .
+
+dsbp:Measures skos:hasTopConcept m:DSBP-M-000182 .
+
+m:DSBP-M-000182 a skos:Concept, dsbp:MeasureDefinition ;
+    skos:inScheme dsbp:Measures ;
+    skos:topConceptOf dsbp:Measures ;
+    skos:notation "DSBP-M-000182" ;
+    skos:prefLabel "Reported gross refinery base-oil production volume"@en ;
+    skos:definition "The reported gross volume of lubricant base oils produced at an EIA-810 reporting refinery during the reporting month, before netting reported refinery inputs."@en ;
+    skos:scopeNote "Use the Production During Month field for total lubricants (product code 854) on Form EIA-810 Part 5. The reported unit is thousand barrels. Exclude finished lubricants made at lube plants and byproducts of lubricating oil refining. The measure applies to the form’s covered reporting refinery population. Keep the national net series MLURPUS1 separate."@en,
+        "Add reported volumes only for disjoint refinery and month records on the same reporting basis. Count the total product code separately from its component grades."@en ;
+    dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf>,
+        <https://www.eia.gov/survey/form/eia_810/form.xlsx> ;
+    dsbp:unitOfMeasure "thousand barrels" ;
+    dsbp:grain "Reporting refinery × reporting month" ;
+    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
+    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
+    dsbp:isMeasureOf process:DSBP-P-000895 ;
+    dsbp:informsProcess process:DSBP-P-000774 ;
+    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+    dsbp:hasClassification [
+        dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+        dsbp:classificationReason "The form reports physical production during the reporting month."@en
+    ], [
+        dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+        dsbp:classificationReason "The published field records actual output for energy statistics reporting."@en
+    ] ;
+    dsbp:measurePopulation [
+        dcterms:source <https://www.eia.gov/survey/form/eia_810/instructions.pdf> ;
+        dsbp:includes "Lubricant base oils produced at refineries covered by Form EIA-810 during the reporting month."@en ;
+        dsbp:excludes "Finished lubricants produced at lube plants and byproducts of lubricating oil refining."@en
+    ] .
+
+<https://www.eia.gov/survey/form/eia_810/form.xlsx> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB No. 1905-0165, expires 2029-07-31"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Form EIA-810, Monthly Refinery Report"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
