@@ -31,7 +31,8 @@
     "DSBP-DEC-0321",
     "DSBP-DEC-0322",
     "DSBP-DEC-0323",
-    "DSBP-DEC-0324"
+    "DSBP-DEC-0324",
+    "DSBP-DEC-0350"
   ],
   "questions": {
     "19": [
@@ -60,12 +61,12 @@
       "q26-one-role-per-order"
     ]
   },
-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv.",
-  "triples": 1428,
+  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes.",
+  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations.",
+  "triples": 1442,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
-    "party.ttl": "303a3ecba342b4d930ece6d4ae7f89ce4b1c446667fcc87610d6f4ee8d29bcbf"
+    "party.ttl": "6c80c7ad9e8e33a28e4abe37a5d3590bf443e4dc15c6c90b4e5f9b7ecd390dfb"
   }
 }

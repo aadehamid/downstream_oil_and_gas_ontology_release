@@ -3065,3 +3065,11 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000177,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178,http://purl.org/dc/terms/source,https://www.legislation.gov.uk/eudn/2014/738/annex,"Commission Implementing Decision 2014/738/EU, Annex: BAT conclusions for the refining of mineral oil and gas"
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179,http://purl.org/dc/terms/source,https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf,"NPDES Permit Writers' Manual, Chapter 6: Water Quality-Based Effluent Limitations"
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179,http://purl.org/dc/terms/source,https://www.legislation.gov.uk/eudn/2014/738/annex,"Commission Implementing Decision 2014/738/EU, Annex: BAT conclusions for the refining of mineral oil and gas"
+https://w3id.org/ds-bp/ontology/contact-type/email,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/contact-type/email,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
+https://w3id.org/ds-bp/ontology/contact-type/fax,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/contact-type/fax,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
+https://w3id.org/ds-bp/ontology/contact-type/telephone,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/contact-type/telephone,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
+https://w3id.org/ds-bp/ontology/party-type/organization,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
+https://w3id.org/ds-bp/ontology/party-type/person,http://purl.org/dc/terms/source,https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/,Core Person Vocabulary

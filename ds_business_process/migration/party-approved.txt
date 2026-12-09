@@ -11,6 +11,7 @@ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices
 https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
 https://ref.gs1.org/standards/cbv/2.0.0/
 https://ref.gs1.org/standards/epcis/2.0.0/
+https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/
 https://uscode.house.gov/us/usc/t15/s2801/
 https://uscode.house.gov/us/usc/t15/s2802/
 https://w3id.org/ds-bp/ontology/Address

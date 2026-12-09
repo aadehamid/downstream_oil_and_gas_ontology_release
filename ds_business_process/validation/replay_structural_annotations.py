@@ -21,7 +21,8 @@ INPUTS = {
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
               "B187-party-context-evidence", "B188-party-end-dates",
               "B189-core-definition-evidence", "B190-party-classification-evidence",
-              "B191-core-party-reference-evidence", "B192-party-commercial-evidence"),
+              "B191-core-party-reference-evidence", "B192-party-commercial-evidence",
+              "B210-party-code-citations"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

@@ -680,6 +680,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/email> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "An email address."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "email" ;
@@ -687,6 +689,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/fax> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A fax number."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "fax" ;
@@ -694,6 +698,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/telephone> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A telephone number."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "telephone" ;
@@ -989,6 +995,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-type/organization> a skos:Concept ;
+    dcterms:source <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en ;
     skos:inScheme dsbp:party-type ;
     skos:notation "organization" ;
@@ -996,6 +1003,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-type .
 
 <https://w3id.org/ds-bp/ontology/party-type/person> a skos:Concept ;
+    dcterms:source <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> ;
     skos:definition "A party that is a natural person."@en ;
     skos:inScheme dsbp:party-type ;
     skos:notation "person" ;
@@ -1513,6 +1521,13 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:issued "2021-06-15"^^xsd:date ;
     dcterms:publisher "OASIS"@en ;
     dcterms:title "Universal Business Language 2.3 Common Aggregate Components"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.1.0"@en ;
+    dcterms:issued "2023-05-15"^^xsd:date ;
+    dcterms:publisher "European Commission SEMIC"@en ;
+    dcterms:title "Core Person Vocabulary"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.rfc-editor.org/rfc/rfc6350.html> a dcterms:BibliographicResource ;

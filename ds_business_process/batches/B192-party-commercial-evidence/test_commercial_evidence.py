@@ -1,6 +1,8 @@
 """Keep the six Party definitions grounded in the reviewed evidence."""
 
 import csv
+from hashlib import sha256
+import json
 from pathlib import Path
 
 from rdflib import Graph, Namespace, URIRef
@@ -21,11 +23,12 @@ def test_party_commercial_evidence_replays_with_exact_changes():
     outputs, paths = predecessor_outputs("party")
     before = replay("party", outputs, paths, through=BUILDS_ON[0])
     after = replay("party", outputs, paths, through=HERE.name)
-    for path, data in after.items():
-        assert (PROJECT / path).read_bytes() == data, path
     module = paths["module"].relative_to(PROJECT)
     baseline = Graph().parse(data=before[module], format="turtle")
     current = Graph().parse(data=after[module], format="turtle")
+    manifest = json.loads(after[module.with_name("manifest.json")])
+    assert manifest["files"][module.name] == sha256(after[module]).hexdigest()
+    assert manifest["triples"] == len(current)
     closure = current + Graph().parse(PROJECT / "ontology/core/core.ttl")
     with (HERE / "quotes.csv").open(newline="", encoding="utf-8") as source:
         quotes = list(csv.DictReader(source))
