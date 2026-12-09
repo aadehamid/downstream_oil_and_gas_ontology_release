@@ -15,13 +15,13 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B212-grease-manufacturing/test_grease_manufacturing.py"))
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-FILES = HISTORY["RELEASE_FILES"]
+RELEASE_FILES = HISTORY["B212_OUTPUTS"]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 
 
 def test_definition_fits_the_existing_accounting_assignments_and_reuses_filings():
-    before = Graph().parse(data=HISTORY["b212_output"](FILES["--out"]), format="turtle")
-    actual = Graph().parse(FILES["--out"])
+    before = Graph().parse(data=HISTORY["b212_output"](RELEASE_FILES["--out"]), format="turtle")
+    actual = Graph().parse(RELEASE_FILES["--out"])
     expected = Graph() + before
     changed_subjects = BUILDER["apply_definition"](expected)
     term = BUILDER["TERM"]
@@ -42,14 +42,14 @@ def test_definition_fits_the_existing_accounting_assignments_and_reuses_filings(
     for source in BUILDER["FILINGS"]:
         assert set(before.predicate_objects(source)) == set(actual.predicate_objects(source))
     assert changed_subjects == {str(term), *map(str, citations - set(BUILDER["FILINGS"]))}
-    approved = set(FILES["--approved-out"].read_text().splitlines())
-    prior_approved = set(HISTORY["b212_output"](FILES["--approved-out"]).decode().splitlines())
+    approved = set(RELEASE_FILES["--approved-out"].read_text().splitlines())
+    prior_approved = set(HISTORY["b212_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
     assert approved == prior_approved | changed_subjects
 
 
 def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in FILES.items()}
+    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
     arguments = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
