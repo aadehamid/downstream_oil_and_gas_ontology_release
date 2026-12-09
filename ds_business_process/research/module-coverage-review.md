@@ -477,7 +477,7 @@ OSHA's original text sets the bounds of the contractor controls. Perplexity Cont
 
 ### Purchase orders, receipt and supplier invoices
 
-Procurement & Supply Chain (Goods and Services) currently has Source and Contract Goods and Services (DSBP-P-000822) and Manage Suppliers and Contractors (DSBP-P-000823). The sourcing process selects suppliers and agrees contracts. The supplier management process qualifies and monitors suppliers. The current branch has no child for issuing and maintaining individual purchase orders. DSBP-DEC-0012 places hydrocarbon procurement in its separate commercial scope. [Procurement decision](../registers/decision-register.md)
+Procurement & Supply Chain (Goods and Services) has four direct children. Source and Contract Goods and Services (DSBP-P-000822) selects suppliers and agrees contracts. Manage Suppliers and Contractors (DSBP-P-000823) qualifies and monitors suppliers. DSBP-DEC-0291 adds Issue and Maintain Purchase Orders (DSBP-P-000903) and Receive Goods and Confirm Services (DSBP-P-000904). DSBP-DEC-0012 places hydrocarbon procurement in its separate commercial scope. [Procurement decisions](../registers/decision-register.md)
 
 | Primary source | Activity and limit |
 | --- | --- |
@@ -553,9 +553,9 @@ invoice processing can occur at different times.
 
 Perplexity supported testing one receipt and service confirmation process at
 Level 2. It found different links from receipt or service evidence to invoicing
-or payment. The proposed grouping preserves those differences and leaves the
-Finance process under review. The evidence does not support imposing invoice
-matching or a single form of acceptance on every purchase.
+or payment. DSBP-DEC-0291 preserves those differences. DSBP-DEC-0295 assigns
+invoice validation and payment to Finance with the checks required by the
+applicable process. Acceptance follows the applicable order or contract.
 
 On 8 December 2026, the review checked the original ExxonMobil page and
 TotalEnergies PDF. It read the two original Suncor guides through Firecrawl
