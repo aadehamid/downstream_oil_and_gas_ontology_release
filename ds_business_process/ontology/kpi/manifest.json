@@ -45,7 +45,10 @@
     "DSBP-DEC-0336",
     "DSBP-DEC-0337",
     "DSBP-DEC-0338",
-    "DSBP-DEC-0339"
+    "DSBP-DEC-0339",
+    "DSBP-DEC-0347",
+    "DSBP-DEC-0348",
+    "DSBP-DEC-0349"
   ],
   "questions": {
     "13": [
@@ -83,18 +86,18 @@
     "nature_forecast": 1,
     "nature_market": 12,
     "nature_observation": 13,
-    "nature_operational": 118,
+    "nature_operational": 121,
     "nature_risk": 6,
-    "ready": 169,
+    "ready": 172,
     "typical_kpi": 14,
     "waiting_links": 0
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
-  "triples": 6429,
+  "triples": 6506,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "f1016c1fc896776a8241b3996e8855c03033ac6876aecc2dbefbc6f5e0cd1e56"
+    "kpi.ttl": "a7f3a0f0c057b02bce4494c8aff2be8e5cc1e42af0acc7d7b6f983a242cec2f0"
   }
 }

@@ -399,3 +399,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000165,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000170,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000690,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000170,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000697,use
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000171,https://w3id.org/ds-bp/ontology/informsProcess,https://w3id.org/ds-bp/ontology/process/DSBP-P-000730,use
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000177,definition
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178,definition
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179,definition

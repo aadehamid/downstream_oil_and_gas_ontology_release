@@ -168,3 +168,6 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173,Reporting plant × fuel et
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000174,Reporting plant × first day of report month
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175,Reporting plant × fuel ethanol product line × report month
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,Facility × reporting period
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000177,Reporting boundary × receiving destination × reporting period
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178,Analyte × reporting basis × discharge point × sampling or averaging interval
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179,Analyte × reporting basis × discharge point × reporting period

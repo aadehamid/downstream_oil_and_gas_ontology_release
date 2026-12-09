@@ -433,3 +433,8 @@ https://www.solomoninsight.com/blog/turnaround-maintenance-insights
 https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/
 https://www.w3.org/TR/vocab-dqv/
 https://www.w3.org/TR/vocab-ssn/
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000177
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179
+https://globalreporting.org/pdf.ashx?id=12488
+https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf
