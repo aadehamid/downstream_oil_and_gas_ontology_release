@@ -10,6 +10,8 @@ https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillin
 https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
 https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/
 https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/
+https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md
+https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old
 https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
 https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
 https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
@@ -81,6 +83,7 @@ https://w3id.org/ds-bp/ontology/fromRole
 https://w3id.org/ds-bp/ontology/identifiedBy
 https://w3id.org/ds-bp/ontology/identifier-type
 https://w3id.org/ds-bp/ontology/identifier-type/industry-code
+https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier
 https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier
 https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier
 https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier
@@ -201,6 +204,7 @@ https://www.gov.uk/find-utr-number
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
 https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf
 https://www.iata.org/en/services/data/travel-agent/global-data-products/
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.irs.gov/pub/irs-pdf/p5647.pdf

@@ -1,0 +1,3 @@
+organization,identifier,kind,issuer
+https://example.org/dsbp/legacy-identifiers/organization,https://example.org/dsbp/legacy-identifiers/currentLEI,https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier,Example LEI issuer
+https://example.org/dsbp/legacy-identifiers/organization,https://example.org/dsbp/legacy-identifiers/historicalRecord,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,Example prior scheme authority

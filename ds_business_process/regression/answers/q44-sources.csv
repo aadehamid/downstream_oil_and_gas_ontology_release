@@ -428,6 +428,9 @@ https://w3id.org/ds-bp/ontology/forVersion,http://purl.org/dc/terms/source,https
 https://w3id.org/ds-bp/ontology/hasClassification,http://purl.org/dc/terms/source,https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf,"Commission Guidance on MD&A (Release 33-10751; 34-88094; FR-87), 85 FR 10568"
 https://w3id.org/ds-bp/ontology/hasComponent,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
 https://w3id.org/ds-bp/ontology/hasComponentMeasure,http://purl.org/dc/terms/source,https://ifrs.org/content/dam/ifrs/sasb/general/sasb-standards-application-guidance-2018-10.pdf,SASB Standards Application Guidance
+https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,http://purl.org/dc/terms/source,https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md,USAspending recipient API contract
+https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,http://purl.org/dc/terms/source,https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old,IdentifierUse
+https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,http://purl.org/dc/terms/source,https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf,Unique Entity ID (SAM) Frequently Asked Questions
 https://w3id.org/ds-bp/ontology/implementedBy,http://purl.org/dc/terms/source,https://www.omg.org/spec/CWM/1.1/PDF/,Common Warehouse Metamodel Specification
 https://w3id.org/ds-bp/ontology/implements,http://purl.org/dc/terms/source,https://www.postgresql.org/docs/18/sql-createview.html,CREATE VIEW
 https://w3id.org/ds-bp/ontology/inModel,http://purl.org/dc/terms/source,https://www.omg.org/spec/CWM/1.1/PDF/,Common Warehouse Metamodel Specification

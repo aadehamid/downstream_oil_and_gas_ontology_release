@@ -1,0 +1,17 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/dsbp/legacy-identifiers/> .
+@prefix kinds: <https://w3id.org/ds-bp/ontology/identifier-type/> .
+@prefix types: <https://w3id.org/ds-bp/ontology/party-type/> .
+
+ex:organization a dsbp:Organization ;
+    dsbp:legalName "Example Organization" ;
+    dsbp:partyType types:organization ;
+    dsbp:identifiedBy ex:historicalRecord, ex:currentLEI .
+
+ex:historicalRecord a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kinds:legacy-identifier ;
+    dsbp:issuer "Example prior scheme authority" .
+
+ex:currentLEI a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kinds:legal-entity-identifier ;
+    dsbp:issuer "Example LEI issuer" .

@@ -50,6 +50,8 @@ Before a question is locked, every list of values a question names (fields, cate
 26. Which questions about "who is the customer on this order?" must resolve to one role?
 - *Done when:* five invented multi-role organizations can be described both ways, party to roles and role to party. *(Changed: 1.2 also described two real companies; real organizations are out of scope, policy 2.)*
 
+[Q118](../regression/queries/q118-party-legacy-identifier.rq) checks the identifier records, types and issuers for one organization.
+
 ## VIII. Measures
 27. What is a named measure, as a concept, before anyone computes it?
 28. Which population is in the measure, and which is out, in business words?

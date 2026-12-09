@@ -1,0 +1,4 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+hl7-fhir-r5-identifier-use,https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old,IdentifierUse,Health Level Seven International,"FHIR Release 5, version 5.0.0, code old",,2026-12-09,1,interoperability specification
+gsa-uei-forum-faq,https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf,Unique Entity ID (SAM) Frequently Asked Questions,U.S. General Services Administration,"Forum FAQ, PDF pp. 1 to 4 and 9",,2026-12-09,1,government transition guidance
+usaspending-recipient-contract-c754da7,https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md,USAspending recipient API contract,U.S. Department of the Treasury,"API v2 recipient POST, commit c754da7f50f48d1e303753d158329a13cff5003d",,2026-12-09,1,government API contract

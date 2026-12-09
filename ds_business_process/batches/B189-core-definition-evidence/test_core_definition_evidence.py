@@ -32,6 +32,7 @@ CORE_OUTPUT_HASHES = {
     "--term-map-out": "57185f61ebbe5af43c004afcabd940f41b40bcad567fbb11f2d7a0f4c5309f0e",
 }
 VALUE_STREAM_OUTPUT_HASHES = {
+    "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
     "value-stream-approved.txt": "8ba2457ed89cd285afb32d01056e313d03abe2000eaf3fbb73f85b32537ad657",
     "value-stream-term-map.csv": "4e3b91d1dcf2338f7ad9c24dfe14fe25b6f0844fc0a816f8f551e6ecb25be7f5",
     "value-stream.ttl": "7af4f507cfe6ce018003fec15e41b206729c6e797f72fd633651709f20011307",

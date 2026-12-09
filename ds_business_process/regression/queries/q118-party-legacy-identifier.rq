@@ -1,0 +1,8 @@
+# What identifier records, types and issuers does one organization carry?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?organization ?identifier ?kind ?issuer WHERE {
+  ?organization a dsbp:Organization ; dsbp:identifiedBy ?identifier .
+  ?identifier a dsbp:ExternalIdentifier ; dsbp:identifierType ?kind .
+  OPTIONAL { ?identifier dsbp:issuer ?issuer }
+}

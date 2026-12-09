@@ -422,7 +422,7 @@ https://w3id.org/mpc/ontology/modules/party/governedBy,,excluded,"renamed: the c
 https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/ontology/identifiedBy,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/identifier-type,https://w3id.org/ds-bp/ontology/identifier-type,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,modified,Structural. DSBP-DEC-0374 distinguishes a party identifier from an economic activity classification.
-https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,modified,DSBP-DEC-0383 narrows the definition to identifiers retained for lookup or continuity.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,modified,Structural; FIBO PartyRoleIdentifier family. DSBP-DEC-0378 preserves the inherited value for existing records and distinguishes the LEI and securities filer identifier.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,modified,FIBO TaxIdentifier. DSBP-DEC-0373 defines tax use and records issuer separately.

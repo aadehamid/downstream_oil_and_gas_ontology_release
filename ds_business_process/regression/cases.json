@@ -521,6 +521,13 @@
     "fixtures": ["batches/B239-party-relationship-scope/cases.ttl"],
     "queries": ["q114-party-relationship-directions"]
   },
+  "party-legacy-identifier": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/legacy-identifiers/",
+    "fixtures": ["batches/B243-party-legacy-identifier/cases.ttl"],
+    "queries": ["q118-party-legacy-identifier"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

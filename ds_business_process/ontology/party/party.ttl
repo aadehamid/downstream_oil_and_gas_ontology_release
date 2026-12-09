@@ -731,10 +731,14 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> a skos:Concept ;
-    skos:definition "An identifier from an earlier or another system."@en ;
+    dcterms:source <https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md>,
+        <https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old>,
+        <https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf> ;
+    skos:definition "An identifier retained from a previous system or identification scheme for lookup or continuity."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "legacy-identifier" ;
     skos:prefLabel "Legacy identifier"@en ;
+    skos:scopeNote "Record the original issuer when known. An identifier can remain available for historical lookup after the issuing or receiving system ends its use for current transactions."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> a skos:Concept ;
@@ -1935,4 +1939,22 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "November 2025 release, section 2.2"@en ;
     dcterms:publisher "OpenPeppol"@en ;
     dcterms:title "Peppol BIS Ordering 3.3"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "API v2 recipient POST, commit c754da7f50f48d1e303753d158329a13cff5003d"@en ;
+    dcterms:publisher "U.S. Department of the Treasury"@en ;
+    dcterms:title "USAspending recipient API contract"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FHIR Release 5, version 5.0.0, code old"@en ;
+    dcterms:publisher "Health Level Seven International"@en ;
+    dcterms:title "IdentifierUse"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Forum FAQ, PDF pp. 1 to 4 and 9"@en ;
+    dcterms:publisher "U.S. General Services Administration"@en ;
+    dcterms:title "Unique Entity ID (SAM) Frequently Asked Questions"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .

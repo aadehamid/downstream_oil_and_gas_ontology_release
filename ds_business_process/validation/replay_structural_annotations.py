@@ -27,7 +27,8 @@ INPUTS = {
               "B214-party-transaction-definitions", "B215-commercial-deal-context",
               "B216-party-agreement-definitions", "B225-party-role-definitions",
               "B231-party-tax-identifier", "B232-party-industry-code", "B234-party-offboarding",
-              "B237-party-lifecycle", "B238-party-identifier-split", "B239-party-relationship-scope"),
+              "B237-party-lifecycle", "B238-party-identifier-split", "B239-party-relationship-scope",
+              "B243-party-legacy-identifier"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

@@ -1,6 +1,7 @@
 """Verify published citations and directional Party examples."""
 from collections import Counter
 from pathlib import Path
+import subprocess
 
 from pyshacl import validate
 from rdflib import Graph, Namespace
@@ -16,6 +17,7 @@ SHAPES = PARTY.with_name("party-shapes.ttl")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 REL = Namespace(str(DS["relationship-type/"]))
 KINDS = {REL[kind] for kind in ("parent-of", "guarantor-of", "contact-for", "supplies")}
+B239_REVIEWED_COMMIT = "8447c0e022b424db158e670af15e4b864d9d1101"
 
 
 def test_replay_preserves_the_allowed_relationship_kinds_and_cites_the_publications():
@@ -23,7 +25,11 @@ def test_replay_preserves_the_allowed_relationship_kinds_and_cites_the_publicati
     before = replay("party", *inputs, through="B238-party-identifier-split")
     after = replay("party", *inputs, through=HERE.name)
     for path, content in after.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        recorded = subprocess.check_output(
+            ["git", "show", f"{B239_REVIEWED_COMMIT}:ds_business_process/{path}"],
+            cwd=PROJECT,
+        )
+        assert recorded == content, path
     assert after[SHAPES] == before[SHAPES]
     old = Graph().parse(data=before[PARTY], format="turtle")
     graph = Graph().parse(data=after[PARTY], format="turtle")
