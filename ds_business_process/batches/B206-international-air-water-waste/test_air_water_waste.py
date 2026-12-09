@@ -14,12 +14,13 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 HISTORY = runpy.run_path(str(HERE.parent / "B200-refinery-plan-approval-boundary/test_regional_plan_approval.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+CORE_OUTPUTS = HISTORY["CORE_OUTPUTS"]
+B206_COMMIT = "58c66073a3bec1e6a96815e5d09d61d36dc8cc05"
 
 
 def test_only_approved_definitions_and_evidence_change():
-    baseline = Graph().parse(data=HISTORY["b200_output"](RELEASE_FILES["--out"]), format="turtle")
-    current = Graph().parse(RELEASE_FILES["--out"])
+    baseline = Graph().parse(data=HISTORY["b200_output"](CORE_OUTPUTS["--out"]), format="turtle")
+    current = Graph().parse(data=b206_output(CORE_OUTPUTS["--out"]), format="turtle")
     trial = Graph() + baseline
     BUILDER["apply_definitions"](trial)
     assert isomorphic(trial, current)
@@ -41,9 +42,17 @@ def test_only_approved_definitions_and_evidence_change():
             require_public_bibliography(current, source)
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def b206_output(path):
+    root = HERE.parents[2]
+    relative_path = path.relative_to(root)
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B206_COMMIT}:{relative_path}"], cwd=root,
+    )
+
+
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in CORE_OUTPUTS.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b206_output(CORE_OUTPUTS[option]), output.name

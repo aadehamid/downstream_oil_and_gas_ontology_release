@@ -11102,9 +11102,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dcterms:source <https://www.epa.gov/ghgreporting/learn-about-greenhouse-gas-reporting-program-ghgrp>,
         <https://www.globalreporting.org/pdf.ashx?id=12565&page=1>,
         <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf>,
+        <https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm>,
         <https://www.osha.gov/recordkeeping> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "B182 records reporting scope under DSBP-DEC-0314."@en,
+        "B207 records the UK RIDDOR filing evidence under DSBP-DEC-0344."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0045)."@en,
         "Scope note extended by batch B36 under DSBP-DEC-0111."@en ;
     skos:definition "Prepare, check and file the environmental, health and safety reports that the law requires the company to submit to government agencies, such as greenhouse gas emissions reports and records of work-related injuries and illnesses, so that the company meets those obligations completely and on time."@en ;
@@ -11305,16 +11307,20 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-280.50>,
         <https://www.ecfr.gov/current/title-40/section-280.60>,
         <https://www.ecfr.gov/current/title-49/section-194.1>,
-        <https://www.ecfr.gov/current/title-49/section-194.101> ;
+        <https://www.ecfr.gov/current/title-49/section-194.101>,
+        <https://www.gov.uk/guidance/pollution-prevention-for-businesses>,
+        <https://www.legislation.gov.uk/uksi/2015/483/regulation/26> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "Definition generalized by B207 under DSBP-DEC-0343."@en,
         "Scope note extended by batch B37 under DSBP-DEC-0112."@en ;
-    skos:definition "Prevent discharges of oil into or upon the navigable waters of the United States or adjoining shorelines from the aboveground containers and completely buried tanks of the non-transportation-related facilities that store, refine, transfer or distribute it; detect releases from the tanks and connected underground piping of underground storage tank systems, where the piping routinely contains product; immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil in violation of section 311(b)(3) of the Act, as 40 CFR 110.6 requires; report the discovery of released regulated substances at an underground storage tank site or in the surrounding area to the implementing agency within 24 hours or another reasonable period it specifies; respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action; and prepare and submit a facility response plan for each non-transportation-related onshore facility that, because of its location, could reasonably be expected to cause substantial harm to the environment by discharging oil into or on the navigable waters or adjoining shorelines, and response plans for oil discharged from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
+    skos:definition "Prevent and detect releases from the facilities and equipment in scope. Respond to releases, give the immediate notices required by applicable rules and prepare the required response plans."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000731" ;
     skos:prefLabel "Prevent and Respond to Spills and Releases"@en ;
     skos:scopeNote "Covers spill prevention, release detection, the immediate notice of a discharge or release, and the response plans for facilities and onshore oil pipelines. The immediate notice of a discharge or release that a rule requires within hours of its discovery is part of the response here; written follow-up and periodic reports are filed by Regulatory Reporting. At company-managed terminal and fleet sites, the site's incident response, including initial notification at the site, is carried out by Manage Safety (Materials, Staff, Contractor). Process-safety releases of hazardous chemicals are investigated under Manage Process Safety, and emergency planning for the people at a plant belongs to Plan Process Emergency Response; this process plans for discharges to the environment. Pipeline accident reports are filed by Regulatory Reporting, with their content from the pipeline integrity work, which is not part of this process, and neither is preventing discharges from pipelines; the condition of terminal tanks is coordinated by Manage Site Assets (Tank, Rack, Etc.)."@en,
-        "The pipeline integrity work is Manage Pipeline Integrity's."@en ;
+        "The pipeline integrity work is Manage Pipeline Integrity's."@en,
+        "United States application. Prevent discharges of oil into or upon the navigable waters of the United States or adjoining shorelines from the aboveground containers and completely buried tanks of the non-transportation-related facilities that store, refine, transfer or distribute it; detect releases from the tanks and connected underground piping of underground storage tank systems, where the piping routinely contains product; immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil in violation of section 311(b)(3) of the Act, as 40 CFR 110.6 requires; report the discovery of released regulated substances at an underground storage tank site or in the surrounding area to the implementing agency within 24 hours or another reasonable period it specifies; respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action; and prepare and submit a facility response plan for each non-transportation-related onshore facility that, because of its location, could reasonably be expected to cause substantial harm to the environment by discharging oil into or on the navigable waters or adjoining shorelines, and response plans for oil discharged from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
@@ -14633,6 +14639,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "UK Emissions Trading Scheme for installations: how to comply"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.gov.uk/guidance/pollution-prevention-for-businesses> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "GOV.UK revision of 12 February 2026"@en ;
+    dcterms:issued "2016-07-12"^^xsd:date ;
+    dcterms:publisher "Environment Agency and Department for Environment Food & Rural Affairs"@en ;
+    dcterms:title "Pollution prevention for businesses"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml> a dcterms:BibliographicResource ;
     dcterms:hasVersion "July 1, 2025 annual edition, paragraphs (a) and (f), official XML"@en ;
     dcterms:issued "2025-07-01"^^xsd:date ;
@@ -14644,6 +14657,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "Contact Us"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.hse.gov.uk/comah/comah15.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "COMAH 2015 guidance as read 8 December 2026"@en ;
+    dcterms:publisher "Health and Safety Executive"@en ;
+    dcterms:title "Control of Major Accident Hazards Regulations 2015 (COMAH)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RIDDOR guidance as read 8 December 2026"@en ;
+    dcterms:publisher "Health and Safety Executive"@en ;
+    dcterms:title "Types of reportable incidents"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.irs.gov/instructions/i7218> a dcterms:BibliographicResource ;
@@ -14702,6 +14727,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
     dcterms:title "26 U.S.C. 4081, Imposition of tax"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.legislation.gov.uk/uksi/2015/483/regulation/26> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SI 2015/483 regulation 26 current text"@en ;
+    dcterms:issued "2015-03-02"^^xsd:date ;
+    dcterms:publisher "Statute Law Database"@en ;
+    dcterms:title "The Control of Major Accident Hazards Regulations 2015, regulation 26"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 report"@en ;
@@ -19699,16 +19731,19 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:source <https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf>,
         <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.ecfr.gov/current/title-40/section-68.1>,
-        <https://www.ecfr.gov/current/title-40/section-68.10> ;
+        <https://www.ecfr.gov/current/title-40/section-68.10>,
+        <https://www.hse.gov.uk/comah/comah15.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
-        "B182 records reporting scope under DSBP-DEC-0314."@en ;
-    skos:definition "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; manage each covered process that is subject to that standard under Program 3 of EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, unless it meets the requirements of 40 CFR 68.10(g); and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries."@en ;
+        "B182 records reporting scope under DSBP-DEC-0314."@en,
+        "Definition generalized by B207 under DSBP-DEC-0342."@en ;
+    skos:definition "Identify and evaluate major hazards involving dangerous substances. Control those hazards to prevent major accidents and limit their consequences for people and the environment. Track process safety performance with leading and lagging indicators, such as API RP 754 where applicable."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000716" ;
     skos:prefLabel "Manage Process Safety"@en ;
     skos:scopeNote "Classify process safety events under the applicable scheme. Check the responsible party and process boundary before applying the API guide's informative adaptations for petroleum pipeline and terminal operations or for retail service stations."@en,
-        "Covers the process safety program for the processes the applicable rules cover, and its indicators. Its twelve children are the program's elements. Operating sites and asset owners still run their processes safely (see the scope note of Environment, Health & Safety); this process sets and assures the program. Occupational injury and illness belong to Manage Occupational Health and Safety; filing reports with regulators belongs to Regulatory Reporting. Manage Safety (Materials, Staff, Contractor) runs site safety at company-managed terminal and fleet sites and executes this program's controls where such a site holds a process the rules cover."@en ;
+        "Covers the process safety program for the processes the applicable rules cover, and its indicators. Its twelve children are the program's elements. Operating sites and asset owners still run their processes safely (see the scope note of Environment, Health & Safety); this process sets and assures the program. Occupational injury and illness belong to Manage Occupational Health and Safety; filing reports with regulators belongs to Regulatory Reporting. Manage Safety (Materials, Staff, Contractor) runs site safety at company-managed terminal and fleet sites and executes this program's controls where such a site holds a process the rules cover."@en,
+        "United States application. Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; manage each covered process that is subject to that standard under Program 3 of EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, unless it meets the requirements of 40 CFR 68.10(g)."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19521> a dcterms:BibliographicResource ;

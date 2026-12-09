@@ -3962,7 +3962,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000716",
             "level": 2,
             "name": "Manage Process Safety",
-            "description": "Prevent or minimize the consequences of catastrophic releases of toxic, reactive, flammable or explosive chemicals from the processes that handle them, through process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning and compliance audits, as the OSHA process safety management standard requires in the United States; manage each covered process that is subject to that standard under Program 3 of EPA's requirements for owners or operators of stationary sources concerning the prevention of accidental releases, unless it meets the requirements of 40 CFR 68.10(g); and track process safety performance with leading and lagging indicators, such as those of API RP 754 for the refining and petrochemical industries.",
+            "description": "Identify and evaluate major hazards involving dangerous substances. Control those hazards to prevent major accidents and limit their consequences for people and the environment. Track process safety performance with leading and lagging indicators, such as API RP 754 where applicable.",
             "children": [
               {
                 "id": "DSBP-P-000717",
@@ -4062,21 +4062,21 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000730",
             "level": 2,
             "name": "Manage Air Emissions and Greenhouse Gases",
-            "description": "Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present at all times when regulated material is routed to it, and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."
+            "description": "Monitor, calculate and control air emissions and greenhouse gases from facilities in scope. Apply the facility's requirements for emission sources, measurement methods and operating controls."
           },
           {
             "id": "DSBP-P-000731",
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000731",
             "level": 2,
             "name": "Prevent and Respond to Spills and Releases",
-            "description": "Prevent discharges of oil into or upon the navigable waters of the United States or adjoining shorelines from the aboveground containers and completely buried tanks of the non-transportation-related facilities that store, refine, transfer or distribute it; detect releases from the tanks and connected underground piping of underground storage tank systems, where the piping routinely contains product; immediately notify the National Response Center as soon as the person in charge has knowledge of a discharge of oil in violation of section 311(b)(3) of the Act, as 40 CFR 110.6 requires; report the discovery of released regulated substances at an underground storage tank site or in the surrounding area to the implementing agency within 24 hours or another reasonable period it specifies; respond to a confirmed release from a petroleum or hazardous substance underground storage tank system, other than tanks that 40 CFR 280.10(b) excludes and systems subject to RCRA Subtitle C corrective action; and prepare and submit a facility response plan for each non-transportation-related onshore facility that, because of its location, could reasonably be expected to cause substantial harm to the environment by discharging oil into or on the navigable waters or adjoining shorelines, and response plans for oil discharged from onshore oil pipelines, such as under 40 CFR parts 110, 112 and 280 and 49 CFR part 194 in the United States."
+            "description": "Prevent and detect releases from the facilities and equipment in scope. Respond to releases, give the immediate notices required by applicable rules and prepare the required response plans."
           },
           {
             "id": "DSBP-P-000732",
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000732",
             "level": 2,
             "name": "Manage Water and Waste",
-            "description": "Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."
+            "description": "Manage facility water withdrawal, use and discharge, including monitoring and treating effluent under applicable requirements. Reduce waste generation, classify waste and manage its reuse, recycling, recovery or disposal under applicable controls."
           }
         ]
       },
