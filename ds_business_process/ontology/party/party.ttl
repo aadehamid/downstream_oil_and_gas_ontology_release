@@ -1131,31 +1131,40 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:site-type .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/invoice> a skos:Concept ;
-    skos:definition "An invoice."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Invoice-2.3.xsd> ;
+    skos:definition "A document that requests payment."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "invoice" ;
     skos:prefLabel "Invoice"@en ;
+    skos:scopeNote "Use this code for the party's billing context. Payment has its own context."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/order> a skos:Concept ;
-    skos:definition "A sales or purchase order."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd> ;
+    skos:definition "A commercial document that specifies goods or services ordered from a seller."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "order" ;
     skos:prefLabel "Order"@en ;
+    skos:scopeNote "UBL SalesOrderID records the seller's identifier, and UBL OrderResponse records acceptance, rejection or a counteroffer. Buyer and seller records may use different identifiers."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/payment> a skos:Concept ;
-    skos:definition "A payment."@en ;
+    dcterms:source <https://www.ecb.europa.eu/services/glossary/html/glossp.en.html> ;
+    skos:definition "A transfer of funds that settles all or part of an obligation to a payee."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "payment" ;
     skos:prefLabel "Payment"@en ;
+    skos:scopeNote "Use the strict sense of payment and include partial settlement. A payment order requests execution. A remittance advice records the details of a payment."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol> a skos:Concept ;
-    skos:definition "A movement ticket or a bill of lading."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd>,
+        <https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf> ;
+    skos:definition "A movement document that records a receipt or delivery of goods or the details of their carriage."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "ticket-bol" ;
     skos:prefLabel "Ticket or BOL"@en ;
+    skos:scopeNote "A measurement ticket records receipt or delivery. A bill of lading records carriage details. A nomination supplies a plan. The measurement-ticket example comes from West Shore's shipper manual."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/trade> a skos:Concept ;
@@ -1676,4 +1685,35 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Section 86 revised text as read 8 December 2026"@en ;
     dcterms:publisher "Statute Law Database"@en ;
     dcterms:title "Companies Act 2006 section 86 - Duty to ensure registered office at appropriate address"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Invoice-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 InvoiceType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Invoice schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 OrderType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Order schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ecb.europa.eu/services/glossary/html/glossp.en.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Payment entries 362 and 363"@en ;
+    dcterms:publisher "European Central Bank"@en ;
+    dcterms:title "ECB glossary - Payment"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 BillOfLadingType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Bill of Lading schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "June 2017 sections 2.1 and 4.3"@en ;
+    dcterms:issued "2017-06"^^xsd:gYearMonth ;
+    dcterms:publisher "West Shore Pipe Line Company"@en ;
+    dcterms:title "West Shore Pipe Line Company Shippers Manual"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

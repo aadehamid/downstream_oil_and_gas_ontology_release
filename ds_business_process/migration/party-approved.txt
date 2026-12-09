@@ -1,6 +1,9 @@
 https://cnrgfleet.com/cardlock-fueling
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd
+https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Invoice-2.3.xsd
+https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd
 https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm
 https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
 https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
@@ -149,6 +152,10 @@ https://w3id.org/ds-bp/ontology/suppliedByTerminal
 https://w3id.org/ds-bp/ontology/suppliedFrom
 https://w3id.org/ds-bp/ontology/toRole
 https://w3id.org/ds-bp/ontology/transaction-kind
+https://w3id.org/ds-bp/ontology/transaction-kind/invoice
+https://w3id.org/ds-bp/ontology/transaction-kind/order
+https://w3id.org/ds-bp/ontology/transaction-kind/payment
+https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol
 https://w3id.org/ds-bp/ontology/transaction-kind/transfer
 https://w3id.org/ds-bp/ontology/transactionKind
 https://w3id.org/ds-bp/ontology/transactionReference
@@ -156,6 +163,7 @@ https://w3id.org/ds-bp/ontology/transactsThrough
 https://w3id.org/ds-bp/ontology/validFrom
 https://w3id.org/ds-bp/ontology/validTo
 https://w3id.org/ds-bp/ontology/worksUnderAgreement
+https://www.ecb.europa.eu/services/glossary/html/glossp.en.html
 https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/section-63.11100
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132
@@ -175,4 +183,5 @@ https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/
 https://www.rfc-editor.org/rfc/rfc6350.html
+https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf
 https://xmlns.com/foaf/spec/

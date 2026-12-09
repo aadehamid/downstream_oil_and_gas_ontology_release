@@ -646,10 +646,10 @@ https://w3id.org/mpc/ontology/modules/party/toRole,https://w3id.org/ds-bp/ontolo
 https://w3id.org/mpc/ontology/modules/party/toSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
 https://w3id.org/mpc/ontology/modules/party/transaction-kind,https://w3id.org/ds-bp/ontology/transaction-kind,retained,Generic code list.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/case,,excluded,"A CRM product's work item, not a commercial transaction."
-https://w3id.org/mpc/ontology/modules/party/transaction-kind/invoice,https://w3id.org/ds-bp/ontology/transaction-kind/invoice,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/transaction-kind/order,https://w3id.org/ds-bp/ontology/transaction-kind/order,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3id.org/ds-bp/ontology/transaction-kind/payment,retained,Generic code-list value.
-https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,retained,Generic code-list value.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/invoice,https://w3id.org/ds-bp/ontology/transaction-kind/invoice,modified,Generic code-list value with the evidence-backed definition in DSBP-DEC-0356.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/order,https://w3id.org/ds-bp/ontology/transaction-kind/order,modified,Generic code-list value with the evidence-backed definition in DSBP-DEC-0356.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3id.org/ds-bp/ontology/transaction-kind/payment,modified,Generic code-list value with the evidence-backed definition in DSBP-DEC-0356.
+https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,modified,Generic code-list value with the evidence-backed definition in DSBP-DEC-0356.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.org/ds-bp/ontology/transaction-kind/trade,retained,Generic code-list value.
 https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,modified,Generic code-list value. Scope extended under DSBP-DEC-0317.
 https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
