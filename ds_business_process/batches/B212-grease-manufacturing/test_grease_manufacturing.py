@@ -17,11 +17,20 @@ HISTORY = runpy.run_path(str(HERE.parent / "B208-mandatory-oil-stockholding/test
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 RELEASE_FILES = HISTORY["B208_OUTPUTS"]
 
+B212_COMMIT = "3a71679b27fc33d64b3eb447f9b802aa9dbfa95b"
+
+
+def b212_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B212_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
+
 
 def test_grease_manufacturing_uses_the_existing_process_and_sources():
     path = RELEASE_FILES["--out"]
     baseline = Graph().parse(data=HISTORY["b208_output"](path), format="turtle")
-    actual = Graph().parse(path)
+    actual = Graph().parse(data=b212_output(path), format="turtle")
     rebuilt = Graph() + baseline
     sources = BUILDER["apply_scope"](rebuilt)
     assert isomorphic(actual, rebuilt)
@@ -38,9 +47,9 @@ def test_grease_manufacturing_uses_the_existing_process_and_sources():
         require_public_bibliography(actual, source)
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
     outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b212_output(RELEASE_FILES[option]), output.name

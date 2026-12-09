@@ -12357,6 +12357,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
+<https://careers.bp.com/job-description/RQ116874> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RQ116874"@en ;
+    dcterms:issued "2026-11-02"^^xsd:date ;
+    dcterms:publisher "bp"@en ;
+    dcterms:title "Controllership Analyst - Refined Product Trading"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Operator example of linking business capabilities to a downstream technology roadmap. The public conference copy carries mixed Open and Internal markings. The evidence record summarizes PDF slides 5, 6 and 9."@en ;
     dcterms:hasVersion "Public AVEVA conference presentation 25 October 2023 PDF slides 5 6 and 9"@en ;
@@ -12423,6 +12430,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "HF Sinclair Corporation"@en ;
     dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Posting 1439169300 as read 8 December 2026"@en ;
+    dcterms:publisher "Exxon Mobil Corporation"@en ;
+    dcterms:title "Global Trading Process Advisor, Americas Power"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Version 6.2, 2020 edition, exhibit 1-18"@en ;
@@ -16297,12 +16310,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Moove Lubricants Holdings Form F-1/A"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0000034088-26-000045"@en ;
-    dcterms:publisher "Exxon Mobil Corporation"@en ;
-    dcterms:title "Exxon Mobil Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Volume 2 of 6"@en ;
     dcterms:issued "2002-11-19"^^xsd:date ;
@@ -17377,6 +17384,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:hasVersion "accession 0002013745-26-000007"@en ;
     dcterms:publisher "Calumet, Inc."@en ;
     dcterms:title "Calumet, Inc., Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0000034088-26-000045"@en ;
+    dcterms:publisher "Exxon Mobil Corporation"@en ;
+    dcterms:title "Exxon Mobil Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/56047/000119312526054016/kex-20251231.htm> a dcterms:BibliographicResource ;
@@ -19848,7 +19861,11 @@ dsbp:BusinessDomain a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/business-domain/refining> .
 
 <https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading> a skos:Concept ;
-    skos:definition "Supply and trading work that Finance enables."@en ;
+    dcterms:source <https://careers.bp.com/job-description/RQ116874>,
+        <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm> ;
+    skos:definition "A business domain for accounting and financial record control of commodity supply and trading activity."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/finance-enabled-supply-and-trading" ;
     skos:prefLabel "Finance-enabled Supply & Trading"@en ;

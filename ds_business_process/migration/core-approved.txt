@@ -1332,6 +1332,7 @@ https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
+https://careers.bp.com/job-description/RQ116874
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
 https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-2PSU02-PETRONASDigital-SinTee-Accelerating-digital-transformation.pdf
@@ -1351,6 +1352,7 @@ https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierl
 https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
 https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/
+https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/
 https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf
 https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services
@@ -1393,6 +1395,7 @@ https://w3id.org/ds-bp/ontology/ScopedSequence
 https://w3id.org/ds-bp/ontology/accessDate
 https://w3id.org/ds-bp/ontology/apqcMappingDecision
 https://w3id.org/ds-bp/ontology/assuredBy
+https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading
 https://w3id.org/ds-bp/ontology/businessDomain
 https://w3id.org/ds-bp/ontology/cadence
 https://w3id.org/ds-bp/ontology/conceptKind
