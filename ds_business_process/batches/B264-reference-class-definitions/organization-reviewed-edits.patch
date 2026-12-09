@@ -1,0 +1,35 @@
+diff --git a/ontology/organization/manifest.json b/ontology/organization/manifest.json
+index ed20112d..e820b897 100644
+--- a/ontology/organization/manifest.json
++++ b/ontology/organization/manifest.json
+@@ -21,7 +21,8 @@
+     "DSBP-DEC-0136",
+     "DSBP-DEC-0161",
+     "DSBP-DEC-0288",
+-    "DSBP-DEC-0318"
++    "DSBP-DEC-0318",
++    "DSBP-DEC-0404"
+   ],
+   "questions": {
+     "60": [
+@@ -41,6 +42,6 @@
+   "approved_by": null,
+   "files": {
+     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
+-    "organization.ttl": "e8f1c3f3295f8d9c31aad9cb89158147df47107cfea90dc052a7a65b91690616"
++    "organization.ttl": "8027f664195894af28c683ff023c1e8235f136d5690189d499094e17ac554b93"
+   }
+ }
+diff --git a/ontology/organization/organization.ttl b/ontology/organization/organization.ttl
+index a05c2861..f9133204 100644
+--- a/ontology/organization/organization.ttl
++++ b/ontology/organization/organization.ttl
+@@ -410,7 +410,7 @@ dsbp:OrganizationalUnitType a owl:Class ;
+     rdfs:label "organizational unit type"@en ;
+     dcterms:source <https://www.w3.org/TR/vocab-org/> ;
+     rdfs:subClassOf skos:Concept ;
+-    skos:definition "A kind of organizational unit, such as a team a regulation requires, used as the classification of a company's own organizational units."@en .
++    skos:definition "A SKOS concept used to classify organizational units by kind, such as a functional or regulatory unit type."@en .
+ 
+ dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
+     dcterms:source <https://www.w3.org/TR/vocab-org/> ;

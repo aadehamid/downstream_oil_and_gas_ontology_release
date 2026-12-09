@@ -609,7 +609,7 @@ dsbp:Organization a owl:Class ;
     dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:seeAlso org:Organization ;
     rdfs:subClassOf dsbp:Party ;
-    skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
+    skos:definition "A party structured as a social, commercial, legal, or public body to pursue a common purpose, such as a company, a partnership, or a public body."@en .
 
 <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
     dcterms:source <https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> ;

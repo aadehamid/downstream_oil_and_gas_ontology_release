@@ -52,7 +52,8 @@
     "DSBP-DEC-0353",
     "DSBP-DEC-0354",
     "DSBP-DEC-0355",
-    "DSBP-DEC-0359"
+    "DSBP-DEC-0359",
+    "DSBP-DEC-0404"
   ],
   "questions": {
     "13": [
@@ -102,6 +103,6 @@
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "ccd17fba2368cf703680266575ae29dfc0934aa3617e60654bdb966ea9d68ad8"
+    "kpi.ttl": "9065cc9be03d6f22a0350c3b501da01a32b13931ddb93d4ab74c4ddc7cb92fbb"
   }
 }

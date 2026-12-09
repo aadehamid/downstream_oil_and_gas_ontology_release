@@ -410,7 +410,7 @@ dsbp:OrganizationalUnitType a owl:Class ;
     rdfs:label "organizational unit type"@en ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "A kind of organizational unit, such as a team a regulation requires, used as the classification of a company's own organizational units."@en .
+    skos:definition "A SKOS concept used to classify organizational units by kind, such as a functional or regulatory unit type."@en .
 
 dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;

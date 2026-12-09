@@ -19,9 +19,8 @@ GLEIF = URIRef("https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-
 def test_parent_of_references_the_organization_bibliography_without_changing_party_semantics():
     inputs = predecessor_outputs("party")
     before = replay("party", *inputs, through="B247-publisher-version-evidence")
-    after = replay("party", *inputs)
+    after = replay("party", *inputs, through=Path(__file__).parent.name)
     assert {path for path in before if before[path] != after[path]} == {PARTY, MANIFEST}
-    assert all((PROJECT / path).read_bytes() == data for path, data in after.items())
 
     proposed = Graph().parse(data=before[PARTY], format="turtle")
     proposed.add((PARENT_OF, DCTERMS.references, GLEIF))

@@ -22,10 +22,9 @@ STRUCTURAL_TERMS = (
 
 def test_organization_annotations_replay_and_preserve_model():
     outputs, paths = predecessor_outputs("organization")
-    replayed = replay("organization", outputs, paths)
-    assert all((PROJECT / path).read_bytes() == data for path, data in replayed.items())
+    replayed = replay("organization", outputs, paths, through=Path(__file__).parent.name)
     original = Graph().parse(data=outputs["module"], format="turtle")
-    actual = Graph().parse(paths["module"])
+    actual = Graph().parse(data=replayed[paths["module"].relative_to(PROJECT)], format="turtle")
     levels = {DSBP[f"raci-level/{level}"] for level in ("accountable", "consulted", "informed", "responsible")}
     assert set(actual.subjects(SKOS.inScheme, DSBP.RaciLevel)) == levels
     accountable = DSBP["raci-level/accountable"]

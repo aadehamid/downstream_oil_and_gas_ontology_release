@@ -27,7 +27,7 @@
   "triples": 1927,
   "approved_by": null,
   "files": {
-    "market-data.ttl": "aa596280eb6458573ee811b51d62c26fed1512e015d788a829d43570fd8c4b1a",
+    "market-data.ttl": "ae6b0e8a3e0b87d8b388ac87627e42cb95795f9849fc3f50bf021c19eaac59b5",
     "market-data-shapes.ttl": "d6c2fd9bb1bc57ef698b3c2607aaf9b13e2857e40ba57d3e7966e9638136532f"
   },
   "recovered_from": {
@@ -80,6 +80,7 @@
     "DSBP-DEC-0251",
     "DSBP-DEC-0255",
     "DSBP-DEC-0256",
-    "DSBP-DEC-0259"
+    "DSBP-DEC-0259",
+    "DSBP-DEC-0404"
   ]
 }

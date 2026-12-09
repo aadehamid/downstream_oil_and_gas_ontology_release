@@ -6095,7 +6095,7 @@ dsbp:MeasureDefinition a owl:Class ;
     rdfs:label "measure definition"@en ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
-    skos:definition "What a measure is, before anyone computes it: its meaning, unit, nature, roles, construction and the process whose work it counts. A definition, never a value: the systems that compute the measure hold its values."@en .
+    skos:definition "A specification that defines a measure—such as an operational, financial, market, or diagnostic metric—by stating its meaning and any recorded unit, role, or calculation basis."@en .
 
 <https://w3id.org/ds-bp/ontology/measure-nature/operational> a skos:Concept ;
     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
