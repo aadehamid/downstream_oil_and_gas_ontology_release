@@ -12542,6 +12542,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Buy, Optimize, Supply: Power Trading by TotalEnergies"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1920> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ISIC Revision 4, class 1920"@en ;
+    dcterms:publisher "United Nations Statistics Division"@en ;
+    dcterms:title "Manufacture of refined petroleum products"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "page as read on the access date"@en ;
     dcterms:publisher "United Steelworkers"@en ;
@@ -14254,6 +14260,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Scheduling Coordinator"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2022, industry 324110, printed page 188"@en ;
+    dcterms:publisher "U.S. Census Bureau"@en ;
+    dcterms:title "North American Industry Classification System United States 2022"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2023 report BH 0323-2663502"@en ;
     dcterms:publisher "Chevron Corporation"@en ;
@@ -15227,7 +15239,9 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/refining> a skos:Concept ;
-    skos:definition "The refining domain."@en ;
+    dcterms:source <https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1920>,
+        <https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf> ;
+    skos:definition "A business domain for operating and managing petroleum refineries that convert crude oil and other feedstocks into refinery products."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/refining" ;
     skos:prefLabel "Refining"@en ;

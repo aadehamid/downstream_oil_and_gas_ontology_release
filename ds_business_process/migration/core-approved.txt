@@ -1384,6 +1384,7 @@ https://store.astm.org/d4814-25.html
 https://supplierdiversity.phillips66.com/
 https://totalenergies.com/sustainability/stakeholder-relationships-advocacy/advocacy-principles/professional-associations-company-member
 https://trading.totalenergies.com/en/expertise/trading-power/
+https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1920
 https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim
 https://usw.org/industries/oil-and-petroleum/national-oil-bargaining-program/
 https://usw.org/news/oil-workers-reach-new-deal/
@@ -1396,6 +1397,7 @@ https://w3id.org/ds-bp/ontology/accessDate
 https://w3id.org/ds-bp/ontology/apqcMappingDecision
 https://w3id.org/ds-bp/ontology/assuredBy
 https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading
+https://w3id.org/ds-bp/ontology/business-domain/refining
 https://w3id.org/ds-bp/ontology/businessDomain
 https://w3id.org/ds-bp/ontology/cadence
 https://w3id.org/ds-bp/ontology/conceptKind
@@ -2185,6 +2187,7 @@ https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/casey
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
 https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-services/Transportation-fuels/General-terms-and-conditions.pdf
+https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf
 https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_17_Recordkeeping/index.htm
 https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
 https://www.chevron.com/-/media/chevron/investors/documents/2023-lobbying-and-trade-associations-sept-update.pdf
