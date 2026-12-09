@@ -9,6 +9,11 @@
     "core": {
       "path": "ds_business_process/ontology/core/core.ttl",
       "version": "the working core; no release yet, so no version or checksum to pin"
+    },
+    "organization": {
+      "path": "ds_business_process/ontology/organization/organization.ttl",
+      "version": "the working organization module",
+      "purpose": "public comparison bibliography"
     }
   },
   "baseline": {

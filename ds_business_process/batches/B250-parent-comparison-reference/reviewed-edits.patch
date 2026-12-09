@@ -1,19 +1,27 @@
 diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
-index 5e45e5cc..4bdb4154 100644
+index 5e45e5cc..9cbc45e0 100644
 --- a/ontology/party/manifest.json
 +++ b/ontology/party/manifest.json
-@@ -46,3 +46,4 @@
+@@ -11,2 +11,7 @@
+       "version": "the working core; no release yet, so no version or checksum to pin"
++    },
++    "organization": {
++      "path": "ds_business_process/ontology/organization/organization.ttl",
++      "version": "the working organization module",
++      "purpose": "public comparison bibliography"
+     }
+@@ -46,3 +51,4 @@
      "DSBP-DEC-0379",
 -    "DSBP-DEC-0383"
 +    "DSBP-DEC-0383",
 +    "DSBP-DEC-0389"
    ],
-@@ -77,3 +78,3 @@
+@@ -77,3 +83,3 @@
    "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators. B239 records the verified originals and the limits of the relationship citations. B243 records the published wording for lookup and continuity in quotes.csv.",
 -  "triples": 1718,
 +  "triples": 1719,
    "approved_by": null,
-@@ -81,3 +82,3 @@
+@@ -81,3 +87,3 @@
      "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
 -    "party.ttl": "07a02778d16fa5faeb998f352ce46e2636ce8e4b13611eef5d025bfb62f6b960"
 +    "party.ttl": "6b1aca4c15cff5470438b89d462c5e58217914c876c4c7bee512c6f5d27cfcb2"

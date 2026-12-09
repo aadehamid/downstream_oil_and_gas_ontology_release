@@ -471,7 +471,7 @@
     "queries": ["q85-credit-and-ngl-price-scopes"]
   },
   "fuel-ethanol-production": {
-    "modules": ["core", "kpi", "party"],
+    "modules": ["core", "kpi", "organization", "party"],
     "default_graph_shapes": ["core", "kpi"],
     "queries": ["q76-fuel-ethanol-production", "q77-fuel-ethanol-measures", "q78-plant-dispatch", "q79-fuel-ethanol-shipments"]
   },
@@ -647,6 +647,7 @@
     "modules": [
       "core",
       "kpi",
+      "organization",
       "party"
     ],
     "default_graph_shapes": [
