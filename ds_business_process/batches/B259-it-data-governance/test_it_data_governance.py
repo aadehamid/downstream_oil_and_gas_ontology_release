@@ -15,15 +15,17 @@ HISTORY = runpy.run_path(
     str(HERE.parent / "B258-petrochemical-feedstock-sourcing/test_petrochemical_feedstock_sourcing.py")
 )
 B259_FILES = HISTORY["B258_FILES"]
+AT_REVISION = HISTORY["AT_REVISION"]
+B259_REVISION = "5b1297deffb6a09167da213c50ad951c09709252"
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
-def test_build_reproduces_current_core(tmp_path):
+def test_build_reproduces_the_it_handoff_snapshot(tmp_path):
     outputs = {flag: tmp_path / path.name for flag, path in B259_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == B259_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B259_REVISION, B259_FILES[flag]), path.name
 
 
 def test_data_governance_referral_and_it_children():

@@ -1,0 +1,46 @@
+"""Verify the new citation and the existing Market Sensing scope."""
+
+from pathlib import Path
+import runpy
+from types import SimpleNamespace
+
+from rdflib import Graph
+from rdflib.namespace import DCTERMS, SKOS
+
+from ds_business_process.validation.dsbp_checks import competency_questions, require_public_bibliography
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1]
+HISTORY = runpy.run_path(
+    str(HERE.parent / "B259-it-data-governance/test_it_data_governance.py")
+)
+B260_FILES = HISTORY["B259_FILES"]
+BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
+
+
+def test_build_reproduces_core_with_the_forecourt_citation(tmp_path):
+    outputs = {flag: tmp_path / path.name for flag, path in B260_FILES.items()}
+    arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
+    BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
+    for flag, path in outputs.items():
+        assert path.read_bytes() == B260_FILES[flag].read_bytes(), path.name
+
+
+def test_forecourt_citation_preserves_market_sensing_boundaries():
+    core_path = PROJECT / "ontology/core/core.ttl"
+    previous = Graph().parse(data=HISTORY["AT_REVISION"](HISTORY["B259_REVISION"], core_path), format="turtle")
+    core = Graph().parse(core_path)
+    term = BUILD["TERM"]
+    source, = set(core.objects(term, DCTERMS.source)) - set(previous.objects(term, DCTERMS.source))
+    require_public_bibliography(core, source)
+    assert "subsequent offer trials" in str(core.value(source, DCTERMS.description, any=False))
+    assert not previous - core
+    delta = core - previous
+    assert set(delta.subjects()) == {term, source}
+    assert set(delta.predicates(term)) == {DCTERMS.source, SKOS.changeNote}
+
+    prepare = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    regression = PROJECT / "regression"
+    assert competency_questions(
+        prepare(core), regression / "queries", regression / "answers", ["q102-market-sensing"],
+    ) == []

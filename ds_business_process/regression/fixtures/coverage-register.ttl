@@ -15,7 +15,8 @@ review:DSBP-P-000001 a review:CoverageRow ;
 review:DSBP-P-000492 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000492 ;
     review:areaLabel "New Product & Service Development" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#product-development-and-marketing> ;
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B260-forecourt-market-sensing/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#product-development-and-marketing> ;
     review:status "Open" .
 
 review:DSBP-P-000678 a review:CoverageRow ;
