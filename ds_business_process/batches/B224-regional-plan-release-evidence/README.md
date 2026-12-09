@@ -11,4 +11,8 @@ The Ecuador audit quotes a Petroecuador commission record on printed page 24. It
 
 Petroperú assigns its Distribution Department responsibility for planning supply and inventory levels and managing product transport between refineries and onward to terminals, plants or final customers. It assigns the department responsibility for validating and directing execution under applicable policies and procedures. The two articles leave the approval of a specific plan version and the threshold for renewed approval open.
 
+India’s Comptroller and Auditor General identifies a decision forum for a separate case. Public-sector oil marketing companies decide their supply and demand position for product exchange at the monthly distribution plan meeting. Section 3.1 C describes later manual adjustments as supply, demand and transport constraints change. The report leaves routine operator-side sign-off and version release open. [Report No. 13 of 2022, printed pp. 9 and 16](https://cag.gov.in/uploads/download_audit_report/2022/Report-No.-13-of-2022_Logistics_English_PDF-A-063a55532d2a2d0.38705185.pdf)
+
+India audit capture SHA-256 43fe77129f924ac73391034c58b528a4208971f6e4bce52686da24ba6318a23d.
+
 Use the Ecuador record to test the difference between a change that prompts a planning review, the decision about a supply–demand balance and communication of a delivery window. Use the Peru record to test the handoff from network supply planning to execution. The applicable procedure determines who approves a routine allocation plan and which changes need renewed approval.
