@@ -158,3 +158,4 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q109. Does refinery throughput include gross atmospheric distillation input as a component through either recorded link? (DSBP-DEC-0335)
 - Q118. Which identifier records, types and issuers does one organization carry? (DSBP-DEC-0383)
 - Q119. Can two value-stream processes describe distinct uses of the same measure? (DSBP-DEC-0384)
+- Q115b. How does the Process classification apply to continuous or event-driven work with no known schedule, and to work that also includes weekly planning? (DSBP-DEC-0386)

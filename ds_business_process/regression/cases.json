@@ -548,7 +548,7 @@
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q115-operating-mode-boundaries"]
+    "queries": ["q115-operating-mode-boundaries", "q115b-process-kind-cadence"]
   },
   "root-definitions": {
     "modules": ["core"],

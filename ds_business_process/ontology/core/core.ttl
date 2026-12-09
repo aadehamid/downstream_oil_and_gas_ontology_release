@@ -12398,6 +12398,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "PETRONAS accelerates digital transformation with decision ready data"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://committee.iso.org/files/live/sites/isoorg/files/archive/pdf/en/04_concept_and_use_of_the_process_approach_for_management_systems.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "N544R3"@en ;
+    dcterms:publisher "ISO/TC 176/SC 2"@en ;
+    dcterms:title "Guidance on the Concept and Use of the Process Approach for management systems"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2.0"@en ;
     dcterms:issued "2024-02-26"^^xsd:date ;
@@ -16569,6 +16575,7 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/structural-anchor> a skos:Concept ;
+    dcterms:references <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     skos:definition "A navigation or grouping node, such as an L0 root, an empty stub or a tombstone. Not work anyone performs."@en ;
     skos:inScheme dsbp:ConceptKind ;
     skos:notation "concept-kind/structural-anchor" ;
@@ -17503,13 +17510,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:hasVersion "V3, October 2020, section 4, Planning level, printed and PDF p. 13"@en ;
     dcterms:publisher "Greater London Authority"@en ;
     dcterms:title "Improved decision-making for infrastructure resilience in London"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
-
-<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
-    dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
-    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
-    dcterms:publisher "The Open Group"@en ;
-    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm> a dcterms:BibliographicResource ;
@@ -18789,6 +18789,13 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     dcterms:title "Publication 510, Excise Taxes"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+    dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
+    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+    dcterms:publisher "The Open Group"@en ;
+    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001552275-26-000021"@en ;
     dcterms:issued "2026-02-19"^^xsd:date ;
@@ -19448,13 +19455,6 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dcterms:title "Overview of the Renewable Fuel Standard Program"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
-    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
-    dcterms:hasVersion "2.0.2"@en ;
-    dcterms:publisher "Object Management Group"@en ;
-    dcterms:title "Business Process Model and Notation"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://www.pcisecuritystandards.org/standards/pci-dss/> a dcterms:BibliographicResource ;
     dcterms:publisher "PCI Security Standards Council"@en ;
     dcterms:rights "PCI DSS payment-card security scope and control context for card-program processes that store, process, transmit, or can affect the security of applicable payment-card account data. Applicability is fact-dependent and must be determined by Security with relevant business, technology, processor, acquirer, Treasury, and legal owners. Closed-loop/proprietary card programs may have different scope depending on architecture and data handling. The source does not determine internal process ownership, card-program design, fraud liability, payment settlement, or legal compliance conclusions."@en ;
@@ -19654,6 +19654,13 @@ Out of scope: Enterprise risk appetite, reserves, impairment, and bad-debt accou
     dcterms:rights "US federal price-discrimination and below-cost-pricing legal-context for pricing-strategy guardrails: sales to competing purchasers, competitive-injury risk, and the existence of defenses (cost justification, meeting competition) whose assessment belongs to Legal. Fact- and jurisdiction-dependent; state below-cost/unfair-sales motor-fuel statutes apply additionally; must not support conclusions that a particular pricing practice is lawful or unlawful, universal pricing-policy design, state motor-fuel law interpretation, non-US pricing law, or internal authority/process ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Price Discrimination: Robinson-Patman Violations"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+    dcterms:hasVersion "2.0.2"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Business Process Model and Notation"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001628280-26-012666"@en ;
@@ -20207,6 +20214,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     rdfs:comment "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19"@en .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/capability> a skos:Concept ;
+    dcterms:references <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     skos:definition "An ability the organization has, realized by processes. A classification value, not core:BusinessCapability."@en ;
     skos:inScheme dsbp:ConceptKind ;
     skos:notation "concept-kind/capability" ;
@@ -20407,10 +20415,13 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dcterms:title "Process Classification Framework"@en .
 
 <https://w3id.org/ds-bp/ontology/concept-kind/process> a skos:Concept ;
-    skos:definition "A real business process, with inputs, outputs and a cadence."@en ;
+    dcterms:references <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+    dcterms:source <https://committee.iso.org/files/live/sites/isoorg/files/archive/pdf/en/04_concept_and_use_of_the_process_approach_for_management_systems.pdf> ;
+    skos:definition "Classification for a set of interrelated or interacting activities that transform inputs into outputs."@en ;
     skos:inScheme dsbp:ConceptKind ;
     skos:notation "concept-kind/process" ;
     skos:prefLabel "Process"@en ;
+    skos:scopeNote "Record a cadence when the source gives a frequency for periodic work. A cadence is optional for this classification."@en ;
     skos:topConceptOf dsbp:ConceptKind .
 
 <https://w3id.org/mpc/ontology/modules/core> a owl:Ontology,
