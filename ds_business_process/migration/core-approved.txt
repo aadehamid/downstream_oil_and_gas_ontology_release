@@ -1450,8 +1450,13 @@ https://w3id.org/ds-bp/ontology/primaryOutputFlow
 https://w3id.org/ds-bp/ontology/primaryPurpose
 https://w3id.org/ds-bp/ontology/priorPreferredLabel
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000279
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000329
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000655
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000733
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000771
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000772
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000773
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000782
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000863
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000898
 https://w3id.org/ds-bp/ontology/refinesSequence
@@ -2204,6 +2209,8 @@ https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmo
 https://www.brenntag.com/en-us/industries/lubricants/
 https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf
 https://www.caiso.com/market-operations/scheduling-coordinator
+https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account/help-filing-online-form-b200-excise-tax-return.html
+https://www.canada.ca/en/revenue-agency/services/tax/technical-information/excise-taxes-other-levies/memoranda/x6-2-returns-payments.html
 https://www.caseysfleetcard.com/content/dam/legal/terms-conditions/2023-tc/caseys/mc/NAPCASEMC202302NS.pdf
 https://www.ccro.org/credit-industry-standards
 https://www.ccro.org/model-risk-in-energy
@@ -2334,11 +2341,14 @@ https://www.fuchs.com/es/en/products/product-program/lubricating-greases/lubrica
 https://www.fuchs.com/fileadmin/Home/Contentseiten/Finanzen/Annual_Report_EN/Annual_Report_2015_EN.pdf
 https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf
 https://www.globalreporting.org/pdf.ashx?id=12565&page=1
+https://www.gov.uk/corporation-tax
 https://www.gov.uk/dispose-hazardous-waste/producers-and-holders
 https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications
 https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business
 https://www.gov.uk/government/publications/uk-emissions-trading-scheme-for-installations-how-to-comply/uk-emissions-trading-scheme-for-installations-how-to-comply
 https://www.gov.uk/guidance/pollution-prevention-for-businesses
+https://www.gov.uk/paye-for-employers/paye-and-payroll
+https://www.gov.uk/submit-vat-return
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1910-119.pdf
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml
@@ -2397,6 +2407,7 @@ https://www.phillips66.com/media-request-form/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf
+https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
 https://www.rrc.texas.gov/media/05rbswaj/200230.pdf
@@ -2466,6 +2477,7 @@ https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-spa
 https://www.shell.com/media-statements.html
 https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html
 https://www.shell.com/what-we-do/our-strategy/sustainability/advocacy-and-political-activity.html
+https://www.shell.com/what-we-do/our-strategy/sustainability/our-approach/tax-transparency/tax-contribution-report/_jcr_content/root/main/section/promo/links/item0.stream/1796203151110/0672605a79b7fd718d0ba289d35906874381b47c/shell-tax-contribution-report-2025.pdf
 https://www.shell.com/who-we-are/our-values/_jcr_content/root/main/section_874829968/list/list_item_copy.multi.stream/1752580693041/6c20b8111738b9a590ba145f0d1c4fa0e530dae0/shell-annual-report-2024.pdf
 https://www.southbow.com/incident-response/
 https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf

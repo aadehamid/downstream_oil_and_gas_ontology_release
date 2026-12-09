@@ -11544,11 +11544,14 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000773> a skos:Concept ;
-    dcterms:source <https://www.irs.gov/forms-pubs/about-form-720>,
+    dcterms:source <https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account/help-filing-online-form-b200-excise-tax-return.html>,
+        <https://www.canada.ca/en/revenue-agency/services/tax/technical-information/excise-taxes-other-levies/memoranda/x6-2-returns-payments.html>,
+        <https://www.irs.gov/forms-pubs/about-form-720>,
         <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
         <https://www.law.cornell.edu/uscode/text/26/4081> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
-    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en,
+        "Applied the tax scope review in B233 under DSBP-DEC-0375."@en ;
     skos:definition "Register with the tax authority for the fuel activities the company carries out, such as refining, operating a terminal, blending, or holding taxable fuel in a terminal as its position holder, and report and pay the excise tax on taxable fuel, such as the federal tax on fuel removed from a refinery or terminal or entered into the United States."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000773" ;
@@ -11622,18 +11625,20 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000782> a skos:Concept ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+    dcterms:source <https://www.gov.uk/paye-for-employers/paye-and-payroll>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
-    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
+    skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en,
+        "Applied the tax scope review in B233 under DSBP-DEC-0375."@en ;
     skos:definition "Set employees' pay and benefits and keep them competitive."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000782" ;
     skos:prefLabel "Set Pay and Benefits"@en ;
-    skos:scopeNote "Finance, or a payroll service it designates, calculates and pays wages, withholds and remits payroll taxes and accounts for payroll; this process supplies the authorized pay, time, attendance and deduction inputs."@en ;
+    skos:scopeNote "This process supplies the authorized pay, time, attendance and deduction inputs. Finance, or its designated payroll service, calculates and pays wages, withholds payroll taxes under applicable rules, and accounts for payroll. Payroll supplies the withholding results to Manage Enterprise Taxes (DSBP-P-000772) for reporting and remittance coordination. The assigned payment channel executes remittance and may be the designated payroll service."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000783> a skos:Concept ;
@@ -12947,7 +12952,8 @@ Out of scope: Periodic credit reassessment (DSBP-P-000265) | limit decisions (DS
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10736> ;
     dcterms:source <https://www.irs.gov/publications/p510> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000326> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "Applied the tax scope review in B233 under DSBP-DEC-0375."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Execute transaction- and commodity-tax accounting for supply and trading activity by applying approved tax rules and tax-determination data to transactions, recording tax amounts, maintaining required transaction-level evidence, and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function."@en ;
@@ -12958,7 +12964,8 @@ Out of scope: Periodic credit reassessment (DSBP-P-000265) | limit decisions (DS
     skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
     skos:scopeNote """Covers transaction-tax execution for trading activity: applying approved tax rules and tax-determination data to purchases, sales, blends, and movements (in the United States, federal motor-fuels excise taxes under the IRS Publication 510 regime, plus state motor-fuel, sales and use, and similar taxes; other jurisdictions per their regimes); recording and accruing tax amounts; maintaining required transaction-level evidence; and preparing controlled tax-accounting and filing-support outputs for the accountable enterprise Tax function. This process consumes approved tax rules, jurisdiction and product tax classifications, licenses, exemption certificates, and tax-determination master data from their accountable owners; it may validate their presence and applicability to an individual transaction but does not establish tax policy, determine legal tax positions, own tax registrations or licenses, or file tax returns unless expressly delegated. Excludes tax policy, strategy, legal tax positions, registrations and licenses, corporate income tax, and tax-return filing (enterprise Tax function/Finance and accountable owners); settlement of tax-inclusive invoices (DSBP-P-000306); customs and trade compliance where separately owned. Manage Taxes (DSBP-P-000329) supplies transaction-tax accounting amounts, accruals, and supporting posting references that Manage Trading Sub-Ledger (DSBP-P-000334) consumes in its defined work.
 In scope: Apply approved tax rules and determination data to trading transactions | validate presence and applicability of licenses, exemptions, and classifications per transaction | record and accrue tax amounts with transaction-level evidence | prepare controlled tax-accounting and filing-support outputs for the Tax function
-Out of scope: Tax policy, strategy, legal positions, registrations, licenses, and return filing (enterprise Tax function/Finance and accountable owners) | corporate income tax (enterprise Tax function) | settlement of invoices (DSBP-P-000306) | separately owned customs and trade compliance"""@en ;
+Out of scope: Tax policy, strategy, legal positions, registrations, licenses, and return filing (enterprise Tax function/Finance and accountable owners) | corporate income tax (enterprise Tax function) | settlement of invoices (DSBP-P-000306) | separately owned customs and trade compliance"""@en,
+        "Supply the transaction-tax amounts and controlled filing support to Manage Enterprise Taxes (DSBP-P-000772)."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -13275,7 +13282,8 @@ Out of scope: Difference adjudication (disputes, collections, credit owners) | t
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
         <https://www.irs.gov/publications/p510> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000651> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "Applied the tax scope review in B233 under DSBP-DEC-0375."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B9 under DSBP-DEC-0079."@en ;
     skos:definition "Reconcile O2C indirect taxes each period and prepare their reporting: reconcile transaction tax lines and governed tax data to the amounts reportable and remittable by tax type and jurisdiction — excise, sales and use, VAT/GST as applicable — prepare returns and reports per the Tax function's direction, and support remittance through the authorized payment process."@en ;
@@ -13286,7 +13294,8 @@ Out of scope: Difference adjudication (disputes, collections, credit owners) | t
     skos:related <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> ;
     skos:scopeNote """Reconcile and prepare, never file on own authority: filing and remittance obligations, forms, cadences, and positions are jurisdiction-dependent and determined by the Tax function; this process reconciles transaction-level tax data (batch 36 tax lines, batch 31 governed tax master data) to reportable amounts, investigates and resolves differences through the owning processes' controlled corrections, and hands remittance to the authorized payment process (payment-authority rule). Tax reconciliation distinguishes tax collected, tax accrued, tax payable, tax recoverable, exempt, refunded, credited, self-billed, and adjusted amounts according to Tax-approved treatment. Prepared tax reports and return support preserve source transaction lineage, jurisdiction/rate version, exemption/certificate evidence, adjustments, reconciliation differences, preparer/reviewer evidence, and Tax-owner approval. Federal fuel-excise context per the registered IRS Publication 510 source — federal scope only. Exemption-certificate and treatment discrepancies route to the compliance-side taxability process and Tax.
 In scope: Period indirect-tax reconciliation by type and jurisdiction, distinguishing collected, accrued, payable, recoverable, exempt, refunded, credited, self-billed, and adjusted amounts per Tax-approved treatment | difference investigation and routing to controlled corrections | return and report preparation per Tax direction with preserved lineage, evidence, and preparer/reviewer/Tax-owner approvals | remittance support through the authorized payment process | reconciliation records for audit
-Out of scope: Tax positions, filings ownership, rulings, and interpretations (Tax function) | remittance execution (Finance/Treasury; payment-authority rule) | transaction tax determination (DSBP-P-000636) | tax master data changes (Governed submission; DSBP-P-000600)"""@en ;
+Out of scope: Tax positions, filings ownership, rulings, and interpretations (Tax function) | remittance execution (Finance/Treasury; payment-authority rule) | transaction tax determination (DSBP-P-000636) | tax master data changes (Governed submission; DSBP-P-000600)"""@en,
+        "Supply the reconciled amounts and prepared return support to Manage Enterprise Taxes (DSBP-P-000772). The assigned payment channel executes payment or recovery."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/finance> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -14297,6 +14306,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Scheduling Coordinator"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-businesses/business-account/help-filing-online-form-b200-excise-tax-return.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Motive fuels, as read on the access date"@en ;
+    dcterms:publisher "Canada Revenue Agency"@en ;
+    dcterms:title "Help with filing an online Form B200 Excise Tax Return"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2022, industry 324110, printed page 188"@en ;
     dcterms:publisher "U.S. Census Bureau"@en ;
@@ -14719,6 +14734,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Annual Report 2015 - Setting Standards Worldwide"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.gov.uk/corporation-tax> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Overview as read on the access date"@en ;
+    dcterms:publisher "HM Revenue & Customs"@en ;
+    dcterms:title "Corporation Tax overview"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.gov.uk/dispose-hazardous-waste/producers-and-holders> a dcterms:BibliographicResource ;
     dcterms:hasVersion "GOV.UK revision of 29 January 2025"@en ;
     dcterms:issued "2025-01-29"^^xsd:date ;
@@ -14746,6 +14767,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:issued "2016-07-12"^^xsd:date ;
     dcterms:publisher "Environment Agency and Department for Environment Food & Rural Affairs"@en ;
     dcterms:title "Pollution prevention for businesses"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gov.uk/submit-vat-return> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Overview as read on the access date"@en ;
+    dcterms:publisher "HM Revenue & Customs"@en ;
+    dcterms:title "Sending a VAT Return"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/xml/CFR-2025-title40-vol19-sec80-1453.xml> a dcterms:BibliographicResource ;
@@ -14941,6 +14968,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Repsol Digital Trends Radar"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 report, pp. 9 and 10"@en ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "Repsol Tax Contribution Report 2025"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2021 investor presentation, slide 12"@en ;
     dcterms:publisher "Repsol"@en ;
@@ -15095,6 +15128,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Shell"@en ;
     dcterms:title "Advocacy and political activity"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/what-we-do/our-strategy/sustainability/our-approach/tax-transparency/tax-contribution-report/_jcr_content/root/main/section/promo/links/item0.stream/1796203151110/0672605a79b7fd718d0ba289d35906874381b47c/shell-tax-contribution-report-2025.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 report, PDF pp. 16 and 18"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell Tax Contribution Report 2025"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.southbow.com/incident-response/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Update 7 dated 16 April 2025"@en ;
@@ -15976,6 +16015,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Additives for fuels and lubricants | Brenntag"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
 
+<https://www.canada.ca/en/revenue-agency/services/tax/technical-information/excise-taxes-other-levies/memoranda/x6-2-returns-payments.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Excise Taxes and Special Levies Memorandum X6-2, paragraph 1, as read on the access date"@en ;
+    dcterms:publisher "Canada Revenue Agency"@en ;
+    dcterms:title "Returns and Payments"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.ccro.org/model-risk-in-energy> a dcterms:BibliographicResource ;
     dcterms:hasVersion "first edition"@en ;
     dcterms:issued "2025-03"^^xsd:gYearMonth ;
@@ -16197,6 +16242,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:issued "2020-12-31"^^xsd:date ;
     dcterms:publisher "Department for Energy Security and Net Zero"@en ;
     dcterms:title "Running an oil or gas business"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gov.uk/paye-for-employers/paye-and-payroll> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "PAYE and payroll, Deductions from their pay, as read on the access date"@en ;
+    dcterms:publisher "HM Revenue & Customs"@en ;
+    dcterms:title "PAYE and payroll for employers"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf> a dcterms:BibliographicResource ;
@@ -19320,20 +19371,27 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000772> a skos:Concept ;
-    dcterms:source <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
+    dcterms:source <https://www.canada.ca/en/revenue-agency/services/tax/technical-information/excise-taxes-other-levies/memoranda/x6-2-returns-payments.html>,
+        <https://www.gov.uk/corporation-tax>,
+        <https://www.gov.uk/paye-for-employers/paye-and-payroll>,
+        <https://www.gov.uk/submit-vat-return>,
+        <https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes>,
         <https://www.irs.gov/forms-pubs/about-form-1120>,
         <https://www.irs.gov/forms-pubs/about-form-720>,
         <https://www.irs.gov/pub/irs-pdf/f637.pdf>,
+        <https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm> ;
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.shell.com/what-we-do/our-strategy/sustainability/our-approach/tax-transparency/tax-contribution-report/_jcr_content/root/main/section/promo/links/item0.stream/1796203151110/0672605a79b7fd718d0ba289d35906874381b47c/shell-tax-contribution-report-2025.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000679> ;
-    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en ;
-    skos:definition "Report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes, such as fuel excise taxes; withhold employment taxes from employees' wages, and deposit and report them; and collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them."@en ;
+    skos:changeNote "Added by batch B40 under DSBP-DEC-0115."@en,
+        "Applied the tax scope review in B233 under DSBP-DEC-0375."@en ;
+    skos:definition "Determine the taxes the company owes or collects. Maintain required registrations, calculate and report taxes, submit required returns, and coordinate payment or recovery under the applicable rules."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000772" ;
     skos:prefLabel "Manage Enterprise Taxes"@en ;
@@ -19343,7 +19401,8 @@ Out of scope: Accounting policy, elections, and interpretations (Finance) | tax 
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000636>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000655>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000656> ;
-    skos:scopeNote "Files the company's own returns and pays its own taxes. Manage Taxes in Settlements & Accounting applies the taxes on Supply & Trading's purchases, sales and trades and records them; Manage Tax Compliance monitors that trading's tax obligations are met; Operational Accounting's tax processes keep tax master data, decide the taxability of invoices and reconcile indirect tax. Each feeds this process, which is related to them. Human Resources supplies the payroll inputs. Its sources are United States forms; other jurisdictions have their own."@en ;
+    skos:scopeNote "Covers company income tax, applicable indirect taxes including product excise, and employment-related withholding. Supply the applicable withholding rules to payroll and use payroll results for reporting and remittance coordination. Human Resources supplies authorized payroll inputs through Set Pay and Benefits (DSBP-P-000782). Payroll calculates wages and deductions. The assigned payment channel executes payment or recovery. Recovery here covers reclaimable tax under an applicable return. Commercial and operational processes supply transaction and quantity data. Manage Taxes (DSBP-P-000329) applies approved rules to trading transactions and supplies filing support. Manage Tax Compliance (DSBP-P-000344) monitors trading compliance. Operational Accounting supplies governed tax master data, invoice taxability, and reconciled indirect tax and return support, including from Reconcile And Report Indirect Tax (DSBP-P-000655)."@en,
+        "United States application. Report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes, such as fuel excise taxes; withhold employment taxes from employees' wages, and deposit and report them; and collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10102> a dcterms:BibliographicResource ;

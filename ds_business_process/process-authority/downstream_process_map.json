@@ -4328,7 +4328,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000772",
             "level": 2,
             "name": "Manage Enterprise Taxes",
-            "description": "Report the company's income and figure its income tax liability; register for, report and pay the excise taxes it owes, such as fuel excise taxes; withhold employment taxes from employees' wages, and deposit and report them; and collect from the customers of its marketing sales the taxes on those sales, such as sales, use and value-added taxes, and remit them.",
+            "description": "Determine the taxes the company owes or collects. Maintain required registrations, calculate and report taxes, submit required returns, and coordinate payment or recovery under the applicable rules.",
             "children": [
               {
                 "id": "DSBP-P-000773",

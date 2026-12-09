@@ -475,6 +475,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q89-enterprise-risk-governance", "q89b-risk-specialist-boundaries", "q89c-trading-risk-assurance"]
   },
+  "enterprise-tax": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q110-enterprise-tax-handoffs"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
