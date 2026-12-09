@@ -1,12 +1,15 @@
 area,label,status,evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B200-refinery-plan-approval-boundary/README.md
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B208-mandatory-oil-stockholding/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,batches/B8-planning-cycle/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000001,Commercial & Marketing,Open,ontology/value-stream/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000492,New Product & Service Development,Open,research/module-coverage-review.md#product-development-and-marketing
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B181-safety-reporting/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B206-international-air-water-waste/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B207-international-safety-and-spills/README.md
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B209-effluent-measures/README.md
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,batches/B213-water-stress-accounting/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000678,"Environment, Health & Safety",Open,research/module-coverage-review.md#environment-health--safety-measure-coverage
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,Finance,Open,batches/B183-finance-energy-statistics/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000679,Finance,Open,batches/B40-finance-tax/README.md
@@ -27,6 +30,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000709,Business Process Excellenc
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000710,Strategy & Business Development,Open,research/module-coverage-review.md#enterprise-strategy-and-business-opportunities
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000711,Enterprise Risk Management,Open,batches/B151-enterprise-risk/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,Lubricants & Specialties,Open,batches/B140-lubricants-manufacturing/README.md
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000712,Lubricants & Specialties,Open,batches/B212-grease-manufacturing/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000713,Petrochemicals,Open,batches/B129-petrochemical-production/README.md
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000860,Renewable Fuels,Open,batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000860,Renewable Fuels,Open,research/fuel-ethanol-production-change.md

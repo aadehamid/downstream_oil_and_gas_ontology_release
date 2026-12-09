@@ -7,6 +7,7 @@ review:DSBP-P-000001 a review:CoverageRow ;
     review:areaLabel "Commercial & Marketing" ;
     review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B197-coverage-boundaries/README.md#fuel-transfer-evidence>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B200-refinery-plan-approval-boundary/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B208-mandatory-oil-stockholding/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B8-planning-cycle/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/ontology/value-stream/README.md> ;
     review:status "Open" .
@@ -23,6 +24,8 @@ review:DSBP-P-000678 a review:CoverageRow ;
     review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B181-safety-reporting/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B206-international-air-water-waste/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B207-international-safety-and-spills/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B209-effluent-measures/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B213-water-stress-accounting/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#environment-health--safety-measure-coverage> ;
     review:status "Open" .
 
@@ -97,7 +100,8 @@ review:DSBP-P-000711 a review:CoverageRow ;
 review:DSBP-P-000712 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000712 ;
     review:areaLabel "Lubricants & Specialties" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B140-lubricants-manufacturing/README.md> ;
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B140-lubricants-manufacturing/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B212-grease-manufacturing/README.md> ;
     review:status "Open" .
 
 review:DSBP-P-000713 a review:CoverageRow ;
