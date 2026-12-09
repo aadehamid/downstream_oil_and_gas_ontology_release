@@ -2574,7 +2574,7 @@ m:DSBP-M-000121 a skos:Concept,
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000121" ;
     skos:prefLabel "Water withdrawn in water-stressed areas"@en ;
-    skos:scopeNote "Divide withdrawals in the stressed locations by total withdrawals. Use Water withdrawn as the denominator when the observation covers the matching total. Use the same reporting boundary, water category and period for both operands. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
+    skos:scopeNote "Divide withdrawals in the stressed locations by total withdrawals. Use Water withdrawn as the denominator when the observation covers the matching total under the same accounting method. Use the same reporting boundary, water category and period for both operands. Convert them to the same unit and scale before dividing. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
@@ -6290,7 +6290,8 @@ dsbp:Measures a skos:ConceptScheme ;
         m:DSBP-M-000177,
         m:DSBP-M-000178,
         m:DSBP-M-000179,
-        m:DSBP-M-000180 ;
+        m:DSBP-M-000180,
+        m:DSBP-M-000181 ;
     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
 
 <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
@@ -6382,7 +6383,7 @@ m:DSBP-M-000180 a skos:Concept,
     skos:inScheme dsbp:Measures ;
     skos:notation "DSBP-M-000180" ;
     skos:prefLabel "Water consumed in water-stressed areas"@en ;
-    skos:scopeNote "Divide consumption in the stressed locations by total consumption under the same accounting method. Select the matching total consumption observation for the calculation. Use the same reporting boundary, water category and period for both operands. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
+    skos:scopeNote "Divide consumption in the stressed locations by total consumption under the same accounting method. Select the matching Total water consumed observation for the calculation. Use the same reporting boundary, water category and period for both operands. Convert them to the same unit and scale before dividing. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
     skos:topConceptOf dsbp:Measures ;
     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
@@ -6392,13 +6393,35 @@ m:DSBP-M-000180 a skos:Concept,
             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
     dsbp:hasComponent [ dsbp:componentLabel "water consumed in stressed areas under the reporting method" ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
-        [ dsbp:componentLabel "total water consumed under the same reporting method" ;
+        [ dsbp:componentMeasure m:DSBP-M-000181 ;
             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
+    dsbp:hasComponentMeasure m:DSBP-M-000181 ;
     dsbp:informsProcess process:DSBP-P-000146 ;
     dsbp:isMeasureOf process:DSBP-P-000732 ;
     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/risk> ;
     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
     dsbp:unitOfMeasure "percent" .
+
+m:DSBP-M-000181 a skos:Concept,
+        dsbp:MeasureDefinition ;
+    dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf> ;
+    skos:definition "Volume of water consumed by operations within a specified reporting boundary and period under the applicable water accounting method."@en ;
+    skos:inScheme dsbp:Measures ;
+    skos:notation "DSBP-M-000181" ;
+    skos:prefLabel "Total water consumed"@en ;
+    skos:scopeNote "Record the applicable method and water category. For issued SASB EM-RM-140a.1, count evaporation, water incorporated in a product or service and water that does not otherwise return to the original catchment. Return to the same catchment does not by itself satisfy the nonreturn path. The protocol gives no default for unknown fate. Follow the applicable reporting method and record any estimate it permits. Sum compatible volumes from nonoverlapping observations. Store observations in cubic metres. Multiply reported thousand cubic metres or megalitres by 1,000 and keep the reported magnitude and unit with the source evidence when they differ. Divide stored cubic metres by 1,000 to present the issued SASB disclosure in thousands of cubic metres."@en ;
+    skos:topConceptOf dsbp:Measures ;
+    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
+    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
+    dsbp:grain "Reporting boundary × water accounting method × water category × reporting period" ;
+    dsbp:hasClassification [ dsbp:classificationReason "Records a physical volume consumed by operations."@en ;
+            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
+        [ dsbp:classificationReason "Supports analysis of consumption and provides a total for the stressed-area share."@en ;
+            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
+    dsbp:isMeasureOf process:DSBP-P-000732 ;
+    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+    dsbp:unitOfMeasure "cubic metres" .
 
 <https://globalreporting.org/pdf.ashx?id=12488> a dcterms:BibliographicResource ;
     dcterms:hasVersion "GRI 303: Water and Effluents 2018, publisher copy with copyright 2025"@en ;

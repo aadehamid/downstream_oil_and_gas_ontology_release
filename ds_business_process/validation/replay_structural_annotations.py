@@ -16,7 +16,7 @@ INPUTS = {
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting",
             "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup",
             "B205-ethanol-qudt-units", "B209-effluent-measures",
-            "B213-water-stress-accounting"),
+            "B213-water-stress-accounting", "B217-total-water-consumption"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope"),
     "system": ("B30-system-module", "B179-office-tool-evidence"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",

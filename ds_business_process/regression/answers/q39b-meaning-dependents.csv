@@ -72,6 +72,7 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000143,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000152,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000059,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000019,definition
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000176,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000021,definition
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000181,https://w3id.org/ds-bp/ontology/componentMeasure,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000180,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000007,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000038,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000008,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000049,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000010,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000070,definition
@@ -212,6 +213,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ont
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000123,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000124,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000125,definition
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000732,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000181,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000733,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000003,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000734,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000134,definition
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000734,https://w3id.org/ds-bp/ontology/isMeasureOf,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000135,definition
