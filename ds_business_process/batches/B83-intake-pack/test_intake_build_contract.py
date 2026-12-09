@@ -1,6 +1,8 @@
 """Verify the shipped form payload and workbook before distributing an intake pack."""
 
 import json
+from pathlib import Path
+import re
 
 import pytest
 from openpyxl import load_workbook
@@ -36,6 +38,28 @@ def test_pack_links_the_guide_to_the_generated_form(selection):
     assert 'href="README.md"' not in guide
     script = form.split('<script id="intake-data" type="application/json">', 1)[1].split("</script>", 1)[0]
     assert json.loads(script)["guide"] == render_pack.page.GUIDE
+    render_pack.render(source, index, output, verify=True)
+
+
+def test_pack_readmes_only_link_to_shipped_local_files(selection):
+    source, index, output, _ = selection
+    render_pack.render(source, index, output)
+
+    for name in ("README.md", "examples/updates/README.md"):
+        document = output / name
+        contents = document.read_text(encoding="utf-8")
+        assert "relative to the 1.0 source checkout" in contents
+        assert "`ds_business_process/HOW-TO-UPDATE.md#change-the-owning-graph`" in contents
+        for target in re.findall(r"\]\(([^\s)]+)\)", contents):
+            path = target.split("#", 1)[0]
+            if path and "://" not in path:
+                local = (document.parent / Path(path)).resolve()
+                assert local.is_relative_to(output) and local.exists(), (name, target)
+
+    main = (output / "README.md").read_text(encoding="utf-8")
+    examples = (output / "examples/updates/README.md").read_text(encoding="utf-8")
+    assert "[offline guide](how-to-use-the-form.html)" in main
+    assert "[signed process-map procedure](../../README.md#" in examples
     render_pack.render(source, index, output, verify=True)
 
 

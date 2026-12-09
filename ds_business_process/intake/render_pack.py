@@ -1,7 +1,9 @@
 """Build the offline 1.0 intake forms using a verified package index."""
 
 from argparse import ArgumentParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from posixpath import normpath
+import re
 import sys
 from tempfile import TemporaryDirectory
 
@@ -48,6 +50,27 @@ FILES = {
 }
 
 
+def pack_readme(name, content):
+    """Keep intake links and label references that require the source checkout."""
+    folder = PurePosixPath(name).parent
+
+    def source_reference(match):
+        label, target = match.groups()
+        location = normpath(str(folder / target))
+        if not location.startswith("../"):
+            return match.group()
+        path = normpath(f"ds_business_process/intake/{location}")
+        return f"{label} (`{path}`)"
+
+    source = content.decode("utf-8")
+    rendered = re.sub(r"\[([^\]\n]+)\]\((\.\./[^\s)]+)\)", source_reference, source)
+    if rendered != source:
+        heading, separator, body = rendered.partition("\n\n")
+        rendered = (heading + separator + "Source file paths are relative to the 1.0 source checkout."
+                    + "\n\n" + body)
+    return rendered.encode("utf-8")
+
+
 def load_selection(source, index, *, preview=False, deployment=None, settings_content=None, catalogue_content=None):
     """Load the questions and build their choices from the selected packages."""
     cat = classification.apply(catalogue.load(HERE, settings_content=settings_content,
@@ -92,6 +115,8 @@ def render(source, index, output, *, preview=False, verify=False, deployment=Non
                                 settings_content=settings_content)
 
     outputs = {name: verifier.read_regular(HERE / name) for name in (*INPUTS, *EXAMPLES, *TRAINING_FILES) if name != "settings.toml"}
+    for name in ("README.md", "examples/updates/README.md"):
+        outputs[name] = pack_readme(name, outputs[name])
     outputs["settings.toml"] = settings_content
     source_form_link = b'<a href="README.md">Build the intake pack</a>. Open the form from the pack in your browser'
     if outputs[page.GUIDE].count(source_form_link) != 1:

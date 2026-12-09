@@ -91,7 +91,7 @@ def test_offline_form_and_workbook_share_the_release_choices(tmp_path, monkeypat
     assert {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()} == render_pack.FILES
     for name in render_pack.EXAMPLES:
         assert answers.read_json(output / name).catalogue_version == cat.version
-    for name in render_pack.TRAINING_FILES:
+    for name in set(render_pack.TRAINING_FILES) - {"examples/updates/README.md"}:
         assert (output / name).read_bytes() == (render_pack.HERE / name).read_bytes()
     saved = json.loads((output / "pick-lists.json").read_bytes())
     assert saved["lists"]["measure-natures"] == built["lists"]["measure-natures"]
