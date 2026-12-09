@@ -4321,7 +4321,7 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000771",
             "level": 2,
             "name": "Report Financial Results and Maintain Internal Control",
-            "description": "Prepare the company's financial statements in accordance with generally accepted accounting principles, file its annual and quarterly reports, and maintain disclosure controls and procedures and internal control over financial reporting, as the SEC's rules require of the companies that report to it."
+            "description": "Prepare and present financial statements under the applicable reporting framework. File or publish required financial reports and maintain the controls that support reliable financial reporting and disclosures."
           },
           {
             "id": "DSBP-P-000772",
