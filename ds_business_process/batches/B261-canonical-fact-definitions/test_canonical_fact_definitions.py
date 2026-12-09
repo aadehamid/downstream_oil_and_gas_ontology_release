@@ -14,26 +14,28 @@ PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(
     str(HERE.parent / "B260-forecourt-market-sensing/test_forecourt_market_sensing.py")
 )
-RELEASE_FILES = HISTORY["B260_FILES"]
+B261_FILES = HISTORY["B260_FILES"]
+B261_REVISION = "bf109f492547dc660b9438568e74c166b94bced6"
+AT_REVISION = HISTORY["AT_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 TERMS = BUILD["TERMS"]
 SH = Namespace("http://www.w3.org/ns/shacl#")
 FACT = TERMS["fact/DSBP-F-000001"]
 
 
-def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+def test_build_reproduces_the_canonical_fact_snapshot(tmp_path):
+    outputs = {flag: tmp_path / path.name for flag, path in B261_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B261_REVISION, B261_FILES[flag]), path.name
 
 
 def test_only_reviewed_definitions_and_change_notes_differ():
     path = PROJECT / "ontology/core/core.ttl"
     original = HISTORY["replay_snapshot"](HISTORY["B260_REVISION"], path)
     previous = Graph().parse(data=original, format="turtle")
-    current = Graph().parse(path)
+    current = Graph().parse(data=AT_REVISION(B261_REVISION, path), format="turtle")
     removed, added = set(), set()
     for row in BUILD["definitions"]():
         term = TERMS[row["term"]]

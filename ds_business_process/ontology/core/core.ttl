@@ -7664,22 +7664,26 @@ Out of scope: Technical-service delivery (DSBP-P-000659) | account management (D
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000520> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10092> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    dcterms:source <https://investor.phillips66.com/financial-information/news-releases/news-release-details/2013/Sapphire-Energy-and-Phillips-66-to-Advance-Commercialization-of-Algae-Crude-Oil/default.aspx>,
+        <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.bp.com/press-and-publications/press-releases/bp-and-johnson-matthey-license-innovative-waste-to-fuels-technology-to-biofuels-producer-fulcrum-bioenergy>,
+        <https://www.repsol.com/content/dam/repsol-corporate/en_gb/productos-y-servicios/chemicals/news/cn28062021-repsol-axens-and-ifpen-develop-a-new-process-to-boost-circular-materials-production.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000517> ;
     skos:changeNote "B105 leaves business-domain classification open under DSBP-DEC-0229."@en,
+        "B262 clarifies the research collaboration scope under DSBP-DEC-0402."@en,
         "Records the delegated collaboration wording in DSBP-DEC-0237."@en,
         "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
-    skos:definition "Collaborate with external research partners — universities, institutes, suppliers, and technology providers — on research and development of mutual interest, under agreements Legal executes and the IP framework governs."@en ;
+    skos:definition "Coordinate joint research and development with external partners, such as universities, research institutes, suppliers and technology providers. Shape proposed scope and contributions, conduct agreed work, and share results under the applicable agreement and intellectual-asset controls."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Partner channel; review provenance requirement verbatim (provenance, permitted-use rights, confidentiality classification, IP allocation assumptions, publication/review controls, data-sharing restrictions before integration) — extends the batch 21 evidence-lineage discipline; batch 25 procurement/Legal boundary governs. APQC 'Collaborate on design with suppliers and external partners' is a WEAK adjacent match."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000520" ;
     skos:note "Coordinates collaboration with external research partners, including universities, research institutes, suppliers and technology providers. External partners are counterparties, not participating internal functions. Partnership facilitation and any legal, contractual or intellectual-asset management interfaces may support the collaboration as needed; this process does not assign roles or decision rights."@en ;
     skos:prefLabel "Collaborate with Research Partners"@en ;
-    skos:scopeNote """Covers the research-partner channel: identifying and engaging partners against the technology needs (DSBP-P-000513) and R&D plans (DSBP-P-000496); shaping collaboration scope, contributions, and IP positions within the intellectual-asset framework (DSBP-P-000506); operating joint work under Legal-executed agreements sourced through Procurement (batch 25 boundary); and integrating partner results into concepts and development. Partner results must have defined provenance, permitted-use rights, confidentiality classification, IP allocation assumptions, publication/review controls, and data-sharing restrictions before integration into concepts or development. Partner selection and contracting follow Procurement and Legal; IP allocation positions are business input to Legal's drafting. Excludes partner contracting and agreement execution (Procurement, Legal); IP legal terms (Legal); the research/development work governance (DSBP-P-000500, DSBP-P-000502). Collaborate with Research Partners (DSBP-P-000520) brings partner research and findings that inform Conduct Research (DSBP-P-000499).
+    skos:scopeNote """Covers the research-partner channel: identifying and engaging partners against the technology needs (DSBP-P-000513) and R&D plans (DSBP-P-000496); shaping collaboration scope, contributions, and IP positions within the intellectual-asset framework (DSBP-P-000506); conducting joint work under agreements executed by the assigned contractual authority; and integrating partner results into concepts and development. Partner results must have defined provenance, permitted-use rights, confidentiality classification, IP allocation assumptions, publication/review controls, and data-sharing restrictions before integration into concepts or development. Follow applicable partner selection and contracting controls. Refer selection and contracting decisions to the assigned authorities. Provide proposed intellectual-property positions to the function responsible for legal terms. Excludes contracting decisions and agreement execution, decisions on legal intellectual-property terms, and research and development governance (DSBP-P-000500, DSBP-P-000502). Collaborate with Research Partners (DSBP-P-000520) brings partner research and findings that inform Conduct Research (DSBP-P-000499).
 In scope: Engage partners against technology needs and plans | shape scope, contributions, and IP positions as business input | operate joint work under executed agreements | integrate results only with defined provenance, rights, and restrictions
-Out of scope: Contracting/agreement execution (Procurement, Legal) | IP legal terms (Legal) | research/development governance (DSBP-P-000500, DSBP-P-000502)"""@en ;
+Out of scope: Contracting decisions and agreement execution | decisions on legal intellectual-property terms | research and development governance (DSBP-P-000500, DSBP-P-000502)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
     dsbp:keyInputFlow "Technology needs (DSBP-P-000513)"@en,
@@ -12551,6 +12555,13 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "HF Sinclair Reports 2026 Third Quarter Results and Announces Regular Cash Dividend"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://investor.phillips66.com/financial-information/news-releases/news-release-details/2013/Sapphire-Energy-and-Phillips-66-to-Advance-Commercialization-of-Algae-Crude-Oil/default.aspx> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Opening paragraphs on joint development and expanded testing"@en ;
+    dcterms:issued "2013-12-10"^^xsd:date ;
+    dcterms:publisher "Phillips 66"@en ;
+    dcterms:title "Sapphire Energy and Phillips 66 to Advance Commercialization of Algae Crude Oil"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Posting 1439169300 as read 8 December 2026"@en ;
     dcterms:publisher "Exxon Mobil Corporation"@en ;
@@ -14436,6 +14447,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "bp and Finerge sign their first wind power PPA in Spain"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.bp.com/press-and-publications/press-releases/bp-and-johnson-matthey-license-innovative-waste-to-fuels-technology-to-biofuels-producer-fulcrum-bioenergy> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Opening paragraphs and attributed statement on joint development"@en ;
+    dcterms:issued "2018-09-25"^^xsd:date ;
+    dcterms:publisher "bp"@en ;
+    dcterms:title "BP and Johnson Matthey license innovative waste-to-fuels technology to biofuels producer Fulcrum BioEnergy"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Revision 11 March 2025"@en ;
     dcterms:issued "2025-03-11"^^xsd:date ;
@@ -15145,6 +15163,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Repsol"@en ;
     dcterms:title "Repsol Digital Trends Radar"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.repsol.com/content/dam/repsol-corporate/en_gb/productos-y-servicios/chemicals/news/cn28062021-repsol-axens-and-ifpen-develop-a-new-process-to-boost-circular-materials-production.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Section on the three partners' complementary skills and expertise"@en ;
+    dcterms:issued "2021-06-28"^^xsd:date ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "Repsol, Axens, and IFPEN develop a new process to boost circular materials production"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "ES-GE-2018/0017, scope on PDF page 1"@en ;

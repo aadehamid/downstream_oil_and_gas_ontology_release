@@ -172,3 +172,4 @@ Before a question is locked, every list of values a question names (fields, cate
 
 - Q126. Where does petrochemical feedstock sourcing sit, and which scopes cover sale and dispatch? (DSBP-DEC-0397)
 - Q127. Where does Information Technology refer enterprise data policy, and what stays with data owners and IT? (DSBP-DEC-0398)
+- Q128. Which process coordinates external research, and what authority remains outside that scope? (DSBP-DEC-0402)

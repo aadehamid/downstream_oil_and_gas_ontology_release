@@ -1,0 +1,15 @@
+# Q128. Which process coordinates external research, and what authority remains outside that scope?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?definition ?scope ?note WHERE {
+  BIND(proc:DSBP-P-000520 AS ?process)
+  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 3 ;
+      skos:broader ?parent ; skos:definition ?definition ; skos:scopeNote ?scope ; skos:note ?note .
+  FILTER(LANG(?definition) = "en" && LANG(?scope) = "en" && LANG(?note) = "en")
+  FILTER NOT EXISTS { ?process dsbp:businessDomain ?domain }
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}

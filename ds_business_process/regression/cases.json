@@ -586,6 +586,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q127-it-data-governance-handoff"]
   },
+  "research-partner-authority": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q128-research-partner-authority"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

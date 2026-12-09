@@ -6,7 +6,7 @@ The [source log](source-log.csv) lists the records with a source citation in the
 
 Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a source. The relation column separates source statements from comparisons. A source statement carries the register's status and any flag. An APQC element comparison can lack a source key because the survey register inventories those elements.
 
-955 rows. The working release cites 842 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
+958 rows. The working release cites 845 of them. A row's count of citations is the number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow the survey register. APQC's process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey register, not here.
 
 | Listed in | Rows |
 |---|---|
@@ -114,6 +114,7 @@ Use [Core source trace](core-source-trace.csv) to find the Core process IDs that
 | `batches/B259-it-data-governance/sources.csv` | 2 |
 | `batches/B26-relationship-vocabulary/sources.csv` | 2 |
 | `batches/B260-forecourt-market-sensing/sources.csv` | 1 |
+| `batches/B262-research-partner-scope/sources.csv` | 3 |
 | `batches/B29-lane-module/sources.csv` | 1 |
 | `batches/B30-system-module/sources.csv` | 13 |
 | `batches/B31-organization-module/sources.csv` | 12 |

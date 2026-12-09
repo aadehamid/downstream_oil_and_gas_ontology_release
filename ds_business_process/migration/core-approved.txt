@@ -1365,6 +1365,7 @@ https://franchise.7-eleven.com/franchise-press-releases/7-eleven-pilots-cashierl
 https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf
 https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf
 https://investor.hfsinclair.com/investor-relations/press-releases/press-releases-details/2026/HF-Sinclair-Reports-2026-Third-Quarter-Results-and-Announces-Regular-Cash-Dividend/
+https://investor.phillips66.com/financial-information/news-releases/news-release-details/2013/Sapphire-Energy-and-Phillips-66-to-Advance-Commercialization-of-Algae-Crude-Oil/default.aspx
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/
 https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf
@@ -2227,6 +2228,7 @@ https://www.bp.com/api/files/6cqieuqhq4no/master/33M2iHp8A6d07McKzKqLNP/12b5d4ec
 https://www.bp.com/en-GB/press-and-publications/energy-in-focus-magazine/the-future-of-food-on-the-forecourt
 https://www.bp.com/en-ZA/about-us/what-we-do/fuels-convenience-and-ev-charging/franchising
 https://www.bp.com/en/global/bp-supply-trading-and-shipping/news/press-releases/bp-and-finerge-sign-their-first-wind-power-ppa-in-spain.html
+https://www.bp.com/press-and-publications/press-releases/bp-and-johnson-matthey-license-innovative-waste-to-fuels-technology-to-biofuels-producer-fulcrum-bioenergy
 https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html
 https://www.brenntag.com/en-us/industries/lubricants/
 https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf
@@ -2436,6 +2438,7 @@ https://www.phillips66.com/media-request-form/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf
+https://www.repsol.com/content/dam/repsol-corporate/en_gb/productos-y-servicios/chemicals/news/cn28062021-repsol-axens-and-ifpen-develop-a-new-process-to-boost-circular-materials-production.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf
