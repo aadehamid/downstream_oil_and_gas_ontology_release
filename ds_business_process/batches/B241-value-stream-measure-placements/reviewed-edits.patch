@@ -48,7 +48,7 @@ index 5fa4bd9f..104af7a7 100644
  https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/benchmarks,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks,retained,kept as 1.2 has it (DSBP-DEC-0109)
  https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/informs,https://w3id.org/ds-bp/ontology/measure-relationship/informs,retained,kept as 1.2 has it (DSBP-DEC-0109)
 diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
-index a4032d70..618fe4a8 100644
+index a4032d70..61f3f18d 100644
 --- a/ontology/value-stream/manifest.json
 +++ b/ontology/value-stream/manifest.json
 @@ -53,7 +53,8 @@
@@ -77,13 +77,14 @@ index a4032d70..618fe4a8 100644
 +  "triples": 1630,
    "approved_by": null,
    "files": {
-     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+-    "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
 -    "value-stream.ttl": "86b6185c732cb314db40e375f93321c556d3d686e2016984660cab9a06703ce9"
-+    "value-stream.ttl": "f15676ee01e405445c6a8349e72a25bbc320d26aec8acf3149fbd29d09eb824b"
++    "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
++    "value-stream.ttl": "9e3ab4c0668a1556bca34b36f3396c42dc70235e18f9d337c1eaadc7df3d7141"
    }
  }
 diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
-index ef87380d..221db4b4 100644
+index ef87380d..10f2b9c0 100644
 --- a/ontology/value-stream/value-stream.ttl
 +++ b/ontology/value-stream/value-stream.ttl
 @@ -995,6 +995,9 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
@@ -102,7 +103,7 @@ index ef87380d..221db4b4 100644
      skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .
 +
 +<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads> a dsbp:MeasureLink ;
-+    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."^^xsd:string ;
++    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."@en ;
 +    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
 +        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
 +        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
@@ -111,7 +112,7 @@ index ef87380d..221db4b4 100644
 +    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> .
 +
 +<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel> a dsbp:MeasureLink ;
-+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."^^xsd:string ;
++    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."@en ;
 +    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
 +        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
 +        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
@@ -120,7 +121,7 @@ index ef87380d..221db4b4 100644
 +    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
 +
 +<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> a dsbp:MeasureLink ;
-+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."^^xsd:string ;
++    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."@en ;
 +    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
 +        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
 +        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
@@ -148,3 +149,16 @@ index ef87380d..221db4b4 100644
 +    dcterms:publisher "PBF Energy Inc."@en ;
 +    dcterms:title "PBF Energy Announces Third Quarter 2025 Results and Declares Dividend of $0.275 per Share"@en ;
 +    dsbp:accessDate "2026-12-09"^^xsd:date .
+diff --git a/ontology/value-stream/value-stream-shapes.ttl b/ontology/value-stream/value-stream-shapes.ttl
+index 64b05955..486b4f60 100644
+--- a/ontology/value-stream/value-stream-shapes.ttl
++++ b/ontology/value-stream/value-stream-shapes.ttl
+@@ -17,6 +17,6 @@ shp:Capability a sh:NodeShape ;
+ shp:MeasureLink a sh:NodeShape ;
+-    sh:property [ sh:datatype xsd:string ;
+-            sh:maxCount 1 ;
++    sh:property [ sh:maxCount 1 ;
+             sh:message "A measure link cites its basis." ;
+             sh:minCount 1 ;
++            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+             sh:path dcterms:bibliographicCitation ],

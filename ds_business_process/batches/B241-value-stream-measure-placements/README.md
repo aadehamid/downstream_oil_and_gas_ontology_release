@@ -15,3 +15,7 @@ The stand-in under DSBP-DEC-0104 supported restoring the three links after check
 | PBF issuer release on PR Newswire | `9758c4931c52b32b91d71e5af6a9cd3c2358adb639547802a20b7550202ea437` |
 
 [Q116](../../regression/queries/q116-value-stream-measure-links.rq) checks the three placements with KPI loaded. Q37b follows the selected measure definition to its associated benchmark series. The link leaves selection of a particular series to the deployment. Q39b reports all three measure dependencies as uses. Q38b reports three asserted measure links.
+
+The [Commercial Hydrocarbon Lifecycle JSON](../../process-authority/value_stream_commercial_lifecycle.json) exports each measure ID, relationship and evidence note. The export test checks the generated file against this copy.
+
+Each link requires one text note for its evidence. The reference notes carry an English language tag. The shape also accepts existing untagged strings and rejects a source URL used as the note.

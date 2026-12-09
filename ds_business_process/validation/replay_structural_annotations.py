@@ -37,7 +37,8 @@ def replay(module, outputs, paths, *, through=None):
     batches = INPUTS[module][1:]
     if through is not None:
         batches = batches[:batches.index(through) + 1]
-    edited_keys = (*EDITED_KEYS, "shapes") if module == "party" else EDITED_KEYS
+    replay_shapes = module == "party" or (module == "value-stream" and "shapes" in outputs)
+    edited_keys = (*EDITED_KEYS, "shapes") if replay_shapes else EDITED_KEYS
     files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in edited_keys}
     with TemporaryDirectory(prefix=f"{module}-replay-") as directory:
         staging = Path(directory)
@@ -71,6 +72,12 @@ def predecessor_outputs(module):
         core = Graph().parse(PROJECT / "ontology/core/core.ttl")
         inputs, graph = builder.b35.build_with_graph(core)
         return builder.build(inputs, core, graph), builder.b35.OUT
+    if module == "value-stream":
+        original = builder.b57.b34
+        return (
+            {**builder.build(), "shapes": original.build_shapes().serialize(format="turtle")},
+            {**builder.OUT, "shapes": original.OUT["shapes"]},
+        )
     return builder.build(), builder.OUT
 
 

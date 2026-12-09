@@ -1771,7 +1771,7 @@ dsbp:ValueStreamProcess a owl:Class ;
     skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .
 
 <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads> a dsbp:MeasureLink ;
-    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."^^xsd:string ;
+    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."@en ;
     dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
         <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
         <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
@@ -1780,7 +1780,7 @@ dsbp:ValueStreamProcess a owl:Class ;
     dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> .
 
 <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel> a dsbp:MeasureLink ;
-    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."^^xsd:string ;
+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."@en ;
     dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
         <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
         <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
@@ -1789,7 +1789,7 @@ dsbp:ValueStreamProcess a owl:Class ;
     dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
 
 <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> a dsbp:MeasureLink ;
-    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."^^xsd:string ;
+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."@en ;
     dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
         <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
         <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;

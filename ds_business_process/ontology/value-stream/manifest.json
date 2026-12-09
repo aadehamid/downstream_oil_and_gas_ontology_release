@@ -71,7 +71,7 @@
   "triples": 1630,
   "approved_by": null,
   "files": {
-    "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "f15676ee01e405445c6a8349e72a25bbc320d26aec8acf3149fbd29d09eb824b"
+    "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
+    "value-stream.ttl": "9e3ab4c0668a1556bca34b36f3396c42dc70235e18f9d337c1eaadc7df3d7141"
   }
 }

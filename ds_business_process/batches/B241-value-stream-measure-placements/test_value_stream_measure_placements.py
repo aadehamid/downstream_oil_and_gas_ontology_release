@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, RDF, SH, XSD
 
 from ds_business_process.validation.dsbp_checks import answer_rows, read_answer, require_public_bibliography
 from ds_business_process.validation.replay_structural_annotations import predecessor_outputs, replay
@@ -29,7 +29,7 @@ def test_replay_preserves_other_placements_and_registers_the_sources():
     for path, content in after.items():
         assert (PROJECT / path).read_bytes() == content, path
     recorded_shapes = json.loads(before[VALUE_STREAM.with_name("manifest.json")])["files"][SHAPES.name]
-    assert sha256((PROJECT / SHAPES).read_bytes()).hexdigest() == recorded_shapes
+    assert sha256(before[SHAPES]).hexdigest() == recorded_shapes
     old = Graph().parse(data=before[VALUE_STREAM], format="turtle")
     graph = Graph().parse(data=after[VALUE_STREAM], format="turtle")
     assert not (old - graph)
@@ -65,3 +65,20 @@ def test_issued_candidate_query_checks_measure_identity_and_use():
     graph.remove((DS["measure/DSBP-M-000032"], RDF.type, DS.MeasureDefinition))
     _, unverified_target = answer_rows(graph, query)
     assert len(unverified_target) == 2
+
+
+def test_measure_link_basis_accepts_text_with_or_without_a_language_tag():
+    graph = (Graph().parse(PROJECT / VALUE_STREAM)
+             .parse(PROJECT / "ontology/kpi/kpi.ttl").parse(PROJECT / "ontology/core/core.ttl"))
+    shapes = Graph().parse(PROJECT / SHAPES)
+    citation = graph.value(CRACK, DCTERMS.bibliographicCitation, any=False)
+    assert citation.language == "en"
+    graph.set((CRACK, DCTERMS.bibliographicCitation, Literal(str(citation), datatype=XSD.string)))
+    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert conforms, report
+
+    graph.set((CRACK, DCTERMS.bibliographicCitation, URIRef("https://example.org/source")))
+    conforms, results, report = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms, report
+    assert any((result, SH.resultPath, DCTERMS.bibliographicCitation) in results
+               for result in results.subjects(SH.focusNode, CRACK))

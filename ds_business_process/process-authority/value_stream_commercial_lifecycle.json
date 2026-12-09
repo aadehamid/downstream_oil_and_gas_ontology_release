@@ -488,7 +488,23 @@
           ],
           "produces": [],
           "consumes": [],
-          "measures": []
+          "measures": [
+            {
+              "measureId": "DSBP-M-000010",
+              "relationship": "measures-performance",
+              "basis": "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."
+            },
+            {
+              "measureId": "DSBP-M-000012",
+              "relationship": "measures-performance",
+              "basis": "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."
+            },
+            {
+              "measureId": "DSBP-M-000032",
+              "relationship": "benchmarks",
+              "basis": "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."
+            }
+          ]
         },
         {
           "id": "p-risk-management-position-monitoring",
