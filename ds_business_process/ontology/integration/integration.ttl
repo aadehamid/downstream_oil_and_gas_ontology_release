@@ -58,10 +58,11 @@ dsbp:produces dsbp:placementKind kind:owning-process .
 
 dsbp:rank a owl:DatatypeProperty ;
     rdfs:label "evidence review rank"@en ;
+    dcterms:references <https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/> ;
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain skos:Concept ;
     rdfs:range xsd:integer ;
-    skos:definition "An integer that specifies the order in which the project reviews evidence tiers."@en .
+    skos:definition "A datatype property that relates an evidence tier to an integer indicating its priority in the project's evidence review order."@en .
 
 dsbp:realizes dsbp:placementKind kind:context .
 
@@ -172,3 +173,10 @@ kind:context a skos:Concept ;
 # Review priority for the Mont Belvieu sources (DSBP-DEC-0196).
 <https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> dsbp:evidenceTier tier:sector-sources .
 <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> dsbp:evidenceTier tier:sector-sources .
+
+<https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation, Second Edition, §2.2"@en ;
+    dcterms:issued "2012-12-11"^^xsd:date ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:title "OWL 2 Web Ontology Language Direct Semantics (Second Edition)"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
