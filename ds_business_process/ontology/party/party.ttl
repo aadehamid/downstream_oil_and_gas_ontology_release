@@ -655,17 +655,22 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission> a skos:Concept ;
-    skos:definition "An agreement under which the company keeps ownership of product held at a party's site, which sells it for a commission."@en ;
+    dcterms:source <https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> ;
+    skos:definition "An agreement under which a selling party sells a supplier's product at its site for a commission while the supplier retains ownership until the customer sale."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "consignment-commission" ;
     skos:prefLabel "Consignment / Commission"@en ;
+    skos:scopeNote "Use this code for arrangements with both consignment and commission features. Record the contractual conditions for holding and selling the product and remitting proceeds. The applicable law governs priority against creditors."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell> a skos:Concept ;
-    skos:definition "An agreement to swap product barrel for barrel or to buy and sell product with a counterparty."@en ;
+    dcterms:source <https://www.irs.gov/pub/irs-pdf/p5647.pdf>,
+        <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> ;
+    skos:definition "An agreement under which counterparties exchange product or arrange purchases and sales of product with one another."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "exchange-buy-sell" ;
     skos:prefLabel "Exchange / Buy-Sell"@en ;
+    skos:scopeNote "Distinguish an exchange from a buy-sell under the agreement and applicable accounting and tax rules. A barrel-for-barrel exchange can allow differentials, taxes, fees and other agreed payments. Exchange statements record and reconcile balances. Purchase and sale terms govern amounts due for those transactions."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply> a skos:Concept ;
@@ -679,10 +684,13 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> a skos:Concept ;
-    skos:definition "An agreement to move or store a party's volumes through pipelines, terminals or tanks."@en ;
+    dcterms:source <https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf>,
+        <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> ;
+    skos:definition "A service agreement for moving or storing a party's volumes through pipelines, terminals or tanks."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "throughput-storage" ;
     skos:prefLabel "Throughput / Storage"@en ;
+    skos:scopeNote "Record the capacity, throughput and handling services agreed by the parties. Storage and throughput may share an agreement and carry separate charges. Follow the contract's requirements for title, custody and storage arrangements."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/email> a skos:Concept ;
@@ -1739,4 +1747,38 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "2022 report pp. 10 17 and 111"@en ;
     dcterms:publisher "Royal Vopak"@en ;
     dcterms:title "Vopak Annual Report 2022"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "No. 17-60081 sections I and III"@en ;
+    dcterms:issued "2019-03-11"^^xsd:date ;
+    dcterms:publisher "U.S. Court of Appeals for the Ninth Circuit"@en ;
+    dcterms:title "In re Pettit Oil Co."@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Bethel Parts I and II"@en ;
+    dcterms:issued "2022-08-10"^^xsd:date ;
+    dcterms:publisher "Crowley Fuels LLC"@en ;
+    dcterms:title "Schedule of Terminal Storage and Throughput Rates"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.irs.gov/pub/irs-pdf/p5647.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publication 5647 revision June 2022 section E"@en ;
+    dcterms:issued "2022-06-01"^^xsd:date ;
+    dcterms:publisher "U.S. Internal Revenue Service"@en ;
+    dcterms:title "Petroleum Refining Audit Technique Guide"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Sample sections 1 5.1 and 17.1"@en ;
+    dcterms:publisher "SFPP L.P. through Kinder Morgan"@en ;
+    dcterms:title "SFPP Terminaling Agreement"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2016 sections 11 12 and 15"@en ;
+    dcterms:issued "2016-09-01"^^xsd:date ;
+    dcterms:publisher "U.S. Oil & Refining Co."@en ;
+    dcterms:title "General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -1,7 +1,9 @@
 term,sources,adopted
 https://example.org/integration-fixture/specifiedTerm,2,https://example.org/integration-fixture/sectorSource
 https://example.org/integration-fixture/unsettledTerm,2,
+https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell,2,
 https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply,2,
+https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage,2,
 https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker,3,
 https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark,3,
 https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures,5,

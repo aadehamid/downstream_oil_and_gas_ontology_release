@@ -35,7 +35,8 @@
     "DSBP-DEC-0350",
     "DSBP-DEC-0351",
     "DSBP-DEC-0356",
-    "DSBP-DEC-0357"
+    "DSBP-DEC-0357",
+    "DSBP-DEC-0358"
   ],
   "questions": {
     "19": [
@@ -64,12 +65,12 @@
       "q26-one-role-per-order"
     ]
   },
-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades.",
-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests.",
-  "triples": 1524,
+  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories.",
+  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, issuer file digests and scope limits.",
+  "triples": 1561,
   "approved_by": null,
   "files": {
     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
-    "party.ttl": "1fe01e460e5b311ab914eb23bf142a92b350e4e7166e0f03e8022559d74cbec0"
+    "party.ttl": "2bb864d5049bbdec739e08b513c32a48dc8f4656d337d3656884bc1aef8b78cf"
   }
 }

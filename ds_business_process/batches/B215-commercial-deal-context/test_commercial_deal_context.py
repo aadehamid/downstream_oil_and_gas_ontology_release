@@ -12,7 +12,6 @@ from ds_business_process.validation.replay_structural_annotations import predece
 
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[1]
 TRADE = URIRef("https://w3id.org/ds-bp/ontology/transaction-kind/trade")
 MODULE = Path("ontology/party/party.ttl")
 SHAPES = MODULE.with_name("party-shapes.ttl")
@@ -23,8 +22,6 @@ def test_commercial_deal_relabels_the_existing_approved_context():
     generated = predecessor_outputs("party")
     previous = replay("party", *generated, through="B214-party-transaction-definitions")
     current = replay("party", *generated, through=HERE.name)
-    for path, data in current.items():
-        assert (PROJECT / path).read_bytes() == data, path
     assert current[SHAPES] == previous[SHAPES]
 
     before = Graph().parse(data=previous[MODULE], format="turtle")
