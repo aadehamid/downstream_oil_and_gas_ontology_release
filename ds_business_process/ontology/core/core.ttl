@@ -11365,13 +11365,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
+        "B251 clarifies the onsite movement boundary under DSBP-DEC-0390."@en,
         "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
     skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
     skos:example "An existing refinery process unit co-processes renewable feedstock with petroleum feedstock to produce an aviation fuel component."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000733" ;
     skos:prefLabel "Operate Refinery Process Units"@en ;
-    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, tank and transfer line-ups, and the response to abnormal conditions. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
+    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, the unit conditions for receiving feeds and sending rundowns, and the response to abnormal unit conditions. Use Manage Onsite Refinery Material Movements to verify and execute tank and transfer line-ups. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
         "Renewable feedstock co-processed with petroleum feedstocks in these units is run here; making renewable fuel in renewable diesel units belongs to Produce Renewable Fuels, under Renewable Fuels."@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -12291,6 +12292,19 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Gathering can use pipelines or trucks. Classify each movement segment by its service purpose. A change of mode alone does not end gathering. Use the applicable custody-transfer measurement procedure. This classification does not reassign measurement or reporting responsibilities under applicable law or agreement. Use the relevant commercial processes for title transfer, lease actualization and first-purchaser settlement."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000914> a skos:Concept ;
+    dcterms:source <https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf>,
+        <https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf>,
+        <https://reference.opcfoundation.org/specs/OPC-10030/4.2.3> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "B251 adds this process under DSBP-DEC-0390."@en ;
+    skos:definition "Execute and monitor refinery receipts and onsite material transfers, verify transfer line-ups, and maintain the operational tank and movement records."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000914" ;
+    skos:prefLabel "Manage Onsite Refinery Material Movements"@en ;
+    skos:scopeNote "Cover refinery-operating receipts, tank-to-tank transfers, tank-to-unit feeds and unit rundowns. Check the transfer route and equipment availability before movement. Record the tank status, stock quantity and movement history. Refer changes in production priorities to Refinery Production Planning and Scheduling. Use the corresponding process scopes for unit conversion, finished-fuel blending and quality release, production accounting, commercial inventory stewardship, terminal and storage services, and physical departure from the production site."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12400,6 +12414,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Q4 2024 Management’s Discussion and Analysis"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher datasheet, pp. 4–7"@en ;
+    dcterms:publisher "AVEVA"@en ;
+    dcterms:title "AVEVA Offsites Management"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://careers.bp.com/job-description/RQ116874> a dcterms:BibliographicResource ;
     dcterms:hasVersion "RQ116874"@en ;
     dcterms:issued "2026-11-02"^^xsd:date ;
@@ -12492,6 +12512,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "APICS CPIM Learning System"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, pp. 2 and 8"@en ;
+    dcterms:publisher "ABB"@en ;
+    dcterms:title "Oil Refinery Offsites"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Research tasks section live edition"@en ;
     dcterms:publisher "TotalEnergies Lubmarine"@en ;
@@ -12527,6 +12553,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "Honeywell"@en ;
     dcterms:title "Engen Petroleum Improves Plant Production Schedules and Maximizes Profitability with Honeywell’s RPMS"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://reference.opcfoundation.org/specs/OPC-10030/4.2.3> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OPC 10030, version 1.00, §4.2.3"@en ;
+    dcterms:publisher "OPC Foundation"@en ;
+    dcterms:title "OPC Unified Architecture Common Object Model: ISA-95"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Revised Act section 32 as read 8 December 2026"@en ;
@@ -18344,24 +18376,6 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dsbp:responsibleDomain "Cross-functional"@en ;
     dsbp:taxonomyLevel 3 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
-    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
-    dcterms:source <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php>,
-        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
-        <https://www.eia.gov/tools/glossary/index.php?id=R> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
-        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
-    skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000684" ;
-    skos:prefLabel "Refining"@en ;
-    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds. Refining covers fuels and shared refinery operations."@en,
-        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
-    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000686> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10215> ;
     dcterms:source <https://supplierdiversity.phillips66.com/>,
@@ -18707,6 +18721,24 @@ Out of scope: Price, terms, and rebate determination (their owners) | tax positi
     skos:prefLabel "Human Resources"@en ;
     skos:scopeNote "Human Resources provides authorized employee, time, attendance, compensation, and deduction inputs to payroll; Finance or a designated payroll service owns pay calculation, payment execution, withholding/remittance, payroll accounting, and financial control. Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/rejected> ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> a skos:Concept ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19948> ;
+    dcterms:source <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.eia.gov/tools/glossary/index.php?id=R> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en,
+        "Sources added by batch B7 under DSBP-DEC-0062 to DSBP-DEC-0065, DSBP-DEC-0067, DSBP-DEC-0068, DSBP-DEC-0071 to DSBP-DEC-0076, DSBP-DEC-0078 to DSBP-DEC-0080 and DSBP-DEC-0099."@en ;
+    skos:definition "Operate petroleum refineries that convert crude oil and other feedstocks, such as unfinished oils and natural gas liquids, into petroleum products, such as gasoline, distillates, jet fuel and asphalt, and into feedstocks for making chemicals, by separating, converting and treating them, and by combining streams from the processing units to make products such as gasoline."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000684" ;
+    skos:prefLabel "Refining"@en ;
+    skos:scopeNote "Encompasses refinery production operations and the planning, execution, and recovery activities required to maintain refinery assets, reliability, integrity, safety, and operating availability, including major maintenance and turnarounds. Refining covers fuels and shared refinery operations."@en,
+        "Where a company has Lubricants & Specialties or Petrochemicals as processes of their own, making base oils and finished lubricants, and making chemicals, synthetic rubber and plastics, belong there; Refining supplies them the distillate and residue streams and the petrochemical feedstocks they start from."@en ;
+    dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-candidate> ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> a skos:Concept ;

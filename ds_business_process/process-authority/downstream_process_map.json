@@ -3821,6 +3821,13 @@
             "level": 2,
             "name": "Blend and Certify Finished Fuels",
             "description": "Combine streams from the processing units and blendstocks into gasoline, diesel and other fuels at the refinery, then sample and test the fuel as needed to certify that it meets its product specification and the fuel quality standards that apply, such as ASTM fuel specifications and EPA's fuel quality rules in the United States; EPA's rules require certain measurements of gasoline and diesel batches to be made before a batch leaves the refinery."
+          },
+          {
+            "id": "DSBP-P-000914",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000914",
+            "level": 2,
+            "name": "Manage Onsite Refinery Material Movements",
+            "description": "Execute and monitor refinery receipts and onsite material transfers, verify transfer line-ups, and maintain the operational tank and movement records."
           }
         ]
       },

@@ -1924,3 +1924,6 @@ DSBP-P-000913,source,https://www.govinfo.gov/content/pkg/CFR-2025-title43-vol2/x
 DSBP-P-000913,source,https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm,paa-10k,read,
 DSBP-P-000913,source,https://www.sec.gov/Archives/edgar/data/1552000/000155200020000007/mplx-20191231x10k.htm,mplx-gathering-trucking-2019,read,
 DSBP-P-000913,source,https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm,dkl-10k,read,
+DSBP-P-000914,source,https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf,aveva-refinery-offsites-management,read,
+DSBP-P-000914,source,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf,abb-oil-refinery-offsites,read,
+DSBP-P-000914,source,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,opc-isa95-inventory-movements,read,

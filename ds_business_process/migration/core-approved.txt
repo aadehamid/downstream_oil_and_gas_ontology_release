@@ -1285,6 +1285,7 @@ DSBP-P-000910
 DSBP-P-000911
 DSBP-P-000912
 DSBP-P-000913
+DSBP-P-000914
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1333,6 +1334,7 @@ https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
 https://asc.fasb.org/
 https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363503113e60821d14c3/MDA_Q4_2024.pdf
+https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://careers.bp.com/job-description/RQ116874
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
@@ -1358,6 +1360,7 @@ https://investor.hfsinclair.com/investor-relations/press-releases/press-releases
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Global-Trading-Process-Advisor,-Americas-Power-TX-77389/1439169300/
 https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/
 https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf
+https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf
 https://lubmarine.totalenergies.com/blog/services/early-focus-lubmarine-revamped-range-services
 https://lubmarine.totalenergies.com/innovation/cres-total-research-centre-solaize
 https://lubricants.totalenergies.com/industry/your-industrial-sector/transport-equipment/totalenergies-special-lubricants-and-greases
@@ -1373,6 +1376,7 @@ https://petrobras.com.br/documents/2677942/45035442/RS_2025_ING_v19_final.pdf/50
 https://pilotcompany.com/file/titan-fuel-card-terms-and-conditions
 https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf
 https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc-list-refining-case-studies/Engen%20RPMS%20Success%20Story_Final.pdf
+https://reference.opcfoundation.org/specs/OPC-10030/4.2.3
 https://reladyne.com/products-solutions/by-brand/
 https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/
 https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html

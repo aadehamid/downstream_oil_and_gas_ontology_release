@@ -14,20 +14,22 @@ DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 GATHERING = PROCESS["DSBP-P-000913"]
 MIDSTREAM = PROCESS["DSBP-P-000682"]
 HISTORY = runpy.run_path(str(HERE.parent / "B246-process-kind-cadence/test_process_kind_cadence.py"))
-RELEASE_FILES = HISTORY["B246_FILES"]
+GATHERING_REVISION = "087ab4a9479717965feb6dcaa54a03a371df5b83"
+B248_FILES = HISTORY["B246_FILES"]
 PIPELINE = PROCESS["DSBP-P-000690"]
 TRUCK = PROCESS["DSBP-P-000798"]
 
 
-def test_build_reproduces_the_current_core_and_registers_gathering(tmp_path):
+def test_build_reproduces_the_gathering_core_snapshot(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
     result = builder["build"]()
     graph, _, approved, *_ = result
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B248_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        snapshot = HISTORY["HISTORY"]["at_revision"](GATHERING_REVISION, B248_FILES[flag])
+        assert path.read_bytes() == snapshot, path.name
     assert GATHERING.split("/")[-1] in approved
     assert len(set(graph.objects(GATHERING, DCTERMS.source))) == 7
     assert set(graph.objects(GATHERING, SKOS.broader)) == {MIDSTREAM}
@@ -43,7 +45,7 @@ def test_competency_exposes_misplacement_and_rejects_a_fixed_mode():
     graph = dataset.default_graph.parse(PROJECT / "ontology/core/core.ttl")
     mode = dataset.graph(URIRef(str(DSBP["modules/transport-mode"])))
     mode.parse(PROJECT / "ontology/transport-mode/transport-mode.ttl")
-    query = (PROJECT / "regression/queries/q119-crude-gathering-boundaries.rq").read_text()
+    query = (PROJECT / "regression/queries/q120-crude-gathering-boundaries.rq").read_text()
     assert {row.process: row.parent for row in dataset.query(query)} == {
         GATHERING: MIDSTREAM,
         PIPELINE: MIDSTREAM,

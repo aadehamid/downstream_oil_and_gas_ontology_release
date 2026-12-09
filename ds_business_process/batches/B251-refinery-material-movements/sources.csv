@@ -1,0 +1,4 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+opc-isa95-inventory-movements,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,OPC Unified Architecture Common Object Model: ISA-95,OPC Foundation,"OPC 10030, version 1.00, §4.2.3",,2026-12-09,1,standard
+abb-oil-refinery-offsites,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf,Oil Refinery Offsites,ABB,"Publisher PDF, pp. 2 and 8",,2026-12-09,3,engineering publication
+aveva-refinery-offsites-management,https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf,AVEVA Offsites Management,AVEVA,"Publisher datasheet, pp. 4–7",,2026-12-09,3,engineering publication

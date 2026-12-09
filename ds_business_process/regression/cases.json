@@ -549,7 +549,12 @@
     "modules": ["core"],
     "named_modules": ["transport-mode"],
     "default_graph_shapes": ["core"],
-    "queries": ["q119-crude-gathering-boundaries"]
+    "queries": ["q120-crude-gathering-boundaries"]
+  },
+  "refinery-material-movements": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q121-refinery-material-movements"]
   },
   "operating-mode-boundaries": {
     "modules": ["core"],

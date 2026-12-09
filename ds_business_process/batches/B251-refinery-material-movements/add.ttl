@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000914 a skos:Concept ;
+    dcterms:source <https://reference.opcfoundation.org/specs/OPC-10030/4.2.3>,
+        <https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf>,
+        <https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf> ;
+    skos:broader proc:DSBP-P-000684 ;
+    skos:changeNote "B251 adds this process under DSBP-DEC-0390."@en ;
+    skos:definition "Execute and monitor refinery receipts and onsite material transfers, verify transfer line-ups, and maintain the operational tank and movement records."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000914" ;
+    skos:prefLabel "Manage Onsite Refinery Material Movements"@en ;
+    skos:scopeNote "Cover refinery-operating receipts, tank-to-tank transfers, tank-to-unit feeds and unit rundowns. Check the transfer route and equipment availability before movement. Record the tank status, stock quantity and movement history. Refer changes in production priorities to Refinery Production Planning and Scheduling. Use the corresponding process scopes for unit conversion, finished-fuel blending and quality release, production accounting, commercial inventory stewardship, terminal and storage services, and physical departure from the production site."@en ;
+    dsbp:taxonomyLevel 2 .

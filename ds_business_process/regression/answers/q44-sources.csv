@@ -3196,3 +3196,6 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000913,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000913,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-43/section-3174.1,"43 CFR 3174.1, Definitions and acronyms (Measurement of oil)"
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000913,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1552000/000155200020000007/mplx-20191231x10k.htm,MPLX LP annual report for fiscal year 2019
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000913,http://purl.org/dc/terms/source,https://www.ecfr.gov/current/title-43/section-3170.3,"43 CFR 3170.3, Definitions and acronyms (Onshore oil and gas production)"
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf,Oil Refinery Offsites
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf,AVEVA Offsites Management
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,OPC Unified Architecture Common Object Model: ISA-95

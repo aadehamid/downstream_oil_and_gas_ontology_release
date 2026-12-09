@@ -1,0 +1,15 @@
+# Where does onsite refinery material movement sit, and which responsibilities stay with Unit Operations?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?level ?scope
+WHERE {
+    VALUES ?process { proc:DSBP-P-000733 proc:DSBP-P-000914 }
+    ?process skos:broader ?parent ;
+             dsbp:taxonomyLevel ?level ;
+             skos:scopeNote ?scope .
+    FILTER (?process = proc:DSBP-P-000914 || STRSTARTS(STR(?scope), "Covers running the units shift by shift:"))
+}
+ORDER BY ?process ?parent ?scope
