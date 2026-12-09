@@ -14,12 +14,13 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B206-international-air-water-waste/test_air_water_waste.py"))
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = HISTORY["CORE_OUTPUTS"]
+CORE_OUTPUTS = HISTORY["CORE_OUTPUTS"]
+B207_COMMIT = "8f6fc2f831f8a0373d6518f1700c87fc2b460003"
 
 
 def test_only_approved_definitions_and_provenance_change():
-    baseline = Graph().parse(data=HISTORY["b206_output"](RELEASE_FILES["--out"]), format="turtle")
-    current = Graph().parse(RELEASE_FILES["--out"])
+    baseline = Graph().parse(data=HISTORY["b206_output"](CORE_OUTPUTS["--out"]), format="turtle")
+    current = Graph().parse(data=b207_output(CORE_OUTPUTS["--out"]), format="turtle")
     trial = Graph() + baseline
     BUILDER["apply_safety_and_spills"](trial)
     assert isomorphic(current, trial)
@@ -48,9 +49,17 @@ def test_only_approved_definitions_and_provenance_change():
             require_public_bibliography(current, source)
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def b207_output(path):
+    root = HERE.parents[2]
+    relative_path = path.relative_to(root)
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B207_COMMIT}:{relative_path}"], cwd=root,
+    )
+
+
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in CORE_OUTPUTS.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b207_output(CORE_OUTPUTS[option]), output.name

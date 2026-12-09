@@ -1367,6 +1367,7 @@ https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-
 https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc-list-refining-case-studies/Engen%20RPMS%20Success%20Story_Final.pdf
 https://reladyne.com/products-solutions/by-brand/
 https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/
+https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html
 https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf
 https://scor.ascm.org/processes/fulfill/F2.10
 https://scor.ascm.org/processes/fulfill/F3.9
@@ -2305,6 +2306,7 @@ https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_
 https://www.globalreporting.org/pdf.ashx?id=12565&page=1
 https://www.gov.uk/dispose-hazardous-waste/producers-and-holders
 https://www.gov.uk/government/publications/government-functional-standard-govs-011-communication/government-functional-standard-govs-011-communications
+https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business
 https://www.gov.uk/government/publications/uk-emissions-trading-scheme-for-installations-how-to-comply/uk-emissions-trading-scheme-for-installations-how-to-comply
 https://www.gov.uk/guidance/pollution-prevention-for-businesses
 https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf
@@ -2339,6 +2341,8 @@ https://www.law.cornell.edu/cfr/text/17/229.303
 https://www.law.cornell.edu/uscode/text/15/2801
 https://www.law.cornell.edu/uscode/text/15/2802
 https://www.law.cornell.edu/uscode/text/26/4081
+https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/epub/OEBPS/document_1/document_1.html
+https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html
 https://www.legislation.gov.uk/eudn/2014/738/annex
 https://www.legislation.gov.uk/uksi/2015/483/regulation/26
 https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf

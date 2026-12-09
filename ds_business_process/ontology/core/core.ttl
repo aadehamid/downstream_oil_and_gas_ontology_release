@@ -788,9 +788,13 @@ Out of scope: Physical discharge operation (terminal operator: Midstream or thir
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000110> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10346>,
         <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16801> ;
-    dcterms:source <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
+    dcterms:source <https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html>,
+        <https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf>,
         <https://www.energyinst.org/industry/publications/topics/hydrocarbon-management/hm-31.-guide-to-hydrocarbon-management-in-petroleum-refinery-operations>,
-        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals>,
+        <https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business>,
+        <https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/epub/OEBPS/document_1/document_1.html>,
+        <https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html> ;
     skos:altLabel "Crude & Feedstock Inventory Policy"@en,
         "Develop Crude/Feedstock Inventory Policy"@en,
         "Develop Finished Product Inventory Policy"@en,
@@ -799,7 +803,8 @@ Out of scope: Physical discharge operation (terminal operator: Midstream or thir
         "Intermediates & Blendstock Inventory Policy"@en,
         "Product Inventory Policy"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B208 records statutory stockholding scope under DSBP-DEC-0345."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Establish and maintain the policy governing inventories of each material class: crude oil and feedstocks, intermediates and blendstocks held between process units and blending, and finished products across refineries and the distribution network. It sets, as each class needs, target and minimum operating levels, safety and strategic stock, tankage, quality and brand segregation rules, and review triggers, so that feedstock supply to refineries is protected, conversion and blending operations are decoupled without trapping excess working capital, and customer supply reliability is protected, at an efficient working-capital cost."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-19 split this policy into three sibling processes by material class, following the physical flow (feedstock, intermediates, finished product); they are merged here, since each ran the same activity for one class, and the class is now a dimension of this process. 'Intermediates' is read as unfinished refinery streams and blend components held between processing and blending; 'finished product' is preferred in text, with 'finished goods' carried as an alternative label. APQC 10346 is a weak delivery-service-policy candidate and 16801 a finished-goods candidate; comparative evidence only. Operational accountability for intermediates, Refining or the planning domains, was left as a follow-up in 1.2's process-map work. The boundary with Plan Finished Goods Inventory was fixed on 2026-09-18 after a subject matter expert reviewed the documents: the policy here, the plan-period target decision there."@en ;
@@ -808,7 +813,8 @@ Out of scope: Physical discharge operation (terminal operator: Midstream or thir
     skos:prefLabel "Develop Inventory Policy"@en ;
     skos:scopeNote """Material class is a dimension of this process, with three values: crude oil and feedstock; intermediates and blendstocks; finished products. For crude oil and feedstock, the policy covers refinery and terminal storage: target, minimum operating and safety stock levels, strategic stock, tankage and quality-segregation requirements by grade, and the conditions that trigger policy review. For intermediates and blendstocks, the unfinished streams held between refinery processing stages and blending, it covers working-level ranges that buffer unit outages and campaign changes, segregation rules that protect intermediate quality, and a review cadence tied to unit campaigns and turnarounds. For finished products, the saleable products at refinery rack, terminal and depot level, it covers service-level-driven safety stocks by product and location, seasonal and regulatory grade-transition stock rules, and segregation of branded versus unbranded stock. It sets the policy that Plan Finished Goods Inventory plans within, while the plan-period target decision itself is owned there, and the operating levels, safety stocks, segregation and review triggers within which Manage Inventory Replenishment operates; the recipient retains its other decisions and authorities. Excludes day-to-day management of feedstock positions against the policy, owned by Manage Feedstock Inventory in Supply & Trading; plan-period inventory choices, owned by Regional Optimization; the production decisions that generate intermediates, owned by Refinery Planning and Optimization and Refining; replenishment management, owned by Manage Inventory Replenishment; crude purchasing, owned by Supply & Trading; sales and offer decisions, owned by Marketing; and physical tank, transfer, storage and terminal operation, owned by Midstream & Logistics and Refining.
 In scope: Set target, minimum operating, and safety stock levels for each material class, by product and location | define tankage, quality-segregation and brand segregation rules by grade | set working-level ranges for intermediates and blendstocks | set seasonal and grade-transition stock rules | define policy review triggers and cadence | approve policy exceptions
-Out of scope: Day-to-day feedstock position management (Manage Feedstock Inventory) | plan-period inventory targets and positioning (Plan Finished Goods Inventory, Regional Optimization) | production planning of intermediates (Refinery Planning and Optimization) | replenishment management (Manage Inventory Replenishment) | crude purchasing (Supply & Trading) | sales and offer decisions (Marketing) | physical storage and tank operation (Midstream & Logistics, Refining)"""@en ;
+Out of scope: Day-to-day feedstock position management (Manage Feedstock Inventory) | plan-period inventory targets and positioning (Plan Finished Goods Inventory, Regional Optimization) | production planning of intermediates (Refinery Planning and Optimization) | replenishment management (Manage Inventory Replenishment) | crude purchasing (Supply & Trading) | sales and offer decisions (Marketing) | physical storage and tank operation (Midstream & Logistics, Refining)"""@en,
+        "Where a statutory stockholding duty applies, record the obligated entity, covered product, obligation date or frequency, required quantity basis and criteria for eligible stock cover. Use the applicable rules for physically held stock and qualifying third-party arrangements."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -892,11 +898,15 @@ Out of scope: Storage agreement negotiation (Supply And Trading) | physical faci
     dcterms:provenance "1.2's intake review of 2026-09-19. Q2 decision (the decision owner, Option A, tightened): approved in place as a distinct operational process — position stewardship and exception response, which no sibling owns — with material scope limited to finished products and intermediates so it cannot silently reclaim feedstock (Q3). Preferred normalized label 'Monitor and Control Inventory Positions' recorded for the consolidated naming pass; current label retained for traceability, and the collision with the L4 label is queued with it. Decision right: this process identifies and escalates replenishment needs; Manage Inventory Replenishment (CM-1-1-3-7-9) owns the replenishment decision. Daily stock control as distinct from periodic reconciliation follows EI HM 32 practice. APQC 12942 'Manage bulk inventory' STRONG with no validator; comparative evidence only. 1.2's naming pass (2026-09-21): renamed from 'Manage Inventory' to 'Monitor and Control Inventory Positions' — critical semantic-collision resolution. Prior label 'Manage Inventory' retained as altLabel."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/12942> ;
     dcterms:source <https://doi.org/10.1007/978-3-319-42421-7_3>,
-        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals> ;
+        <https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals>,
+        <https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business>,
+        <https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/epub/OEBPS/document_1/document_1.html>,
+        <https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html> ;
     skos:altLabel "Inventory Position Management"@en,
         "Manage Inventory"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B208 records statutory stockholding scope under DSBP-DEC-0346."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B15 under DSBP-DEC-0086."@en,
         "Revised by batch B42 under DSBP-DEC-0117."@en ;
     skos:definition "Monitor and control actual and projected inventory positions for finished products and intermediates: identify operating-limit, availability, ownership, quality, location, and balance exceptions, coordinate timely response, and provide reliable current-position information to planning and operational stakeholders."@en ;
@@ -905,7 +915,8 @@ Out of scope: Storage agreement negotiation (Supply And Trading) | physical faci
     skos:prefLabel "Monitor and Control Inventory Positions"@en ;
     skos:scopeNote """Covers the recurring review of physical and book inventory positions, movements, and commitments; minimum, maximum, safety-stock, and operating-limit exceptions; short-term availability and imbalance risks; escalation and coordination of corrective actions; and maintenance of the operational inventory-position view that planning and execution consume — a recurring operational control rhythm that complements planning cycles. Excludes inventory-policy design (DSBP-P-000110), formal measurement methodology (DSBP-P-000117), reconciliation and adjustment governance (DSBP-P-000118), and replenishment planning (DSBP-P-000122); excludes the specialized consignment, commingled, re-designation, lot/batch, and third-party-storage arrangements (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112), except where those arrangements create an operational position exception requiring response; excludes day-to-day crude and feedstock position management, owned by Manage Feedstock Inventory (DSBP-P-000376). When Monitor and Control Inventory Positions (DSBP-P-000113) identifies an actual or projected inventory shortfall against the applicable replenishment threshold, or another inventory exception assessed as requiring corrective resupply, it raises a replenishment referral to Manage Inventory Replenishment (DSBP-P-000122). Upper-limit breaches and other exceptions that do not require resupply do not trigger this handoff. Monitor and Control Inventory Positions (DSBP-P-000113) monitors positions against the target and minimum operating levels, safety stocks and review triggers set by Develop Inventory Policy (DSBP-P-000110).
 In scope: Review physical and book positions, movements, and commitments by location | detect operating-limit, availability, and balance exceptions | escalate and coordinate corrective actions | maintain the operational position view for planning and execution
-Out of scope: Inventory policy design (DSBP-P-000110) | measurement methodology (DSBP-P-000117) | reconciliation governance (DSBP-P-000118) | replenishment planning and decisions (DSBP-P-000122) | specialized arrangement controls (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112) | feedstock position management (DSBP-P-000376)"""@en ;
+Out of scope: Inventory policy design (DSBP-P-000110) | measurement methodology (DSBP-P-000117) | reconciliation governance (DSBP-P-000118) | replenishment planning and decisions (DSBP-P-000122) | specialized arrangement controls (DSBP-P-000119, DSBP-P-000120, DSBP-P-000121, DSBP-P-000111, DSBP-P-000112) | feedstock position management (DSBP-P-000376)"""@en,
+        "For finished products and intermediates covered by a stockholding duty, track the eligible stock position against the applicable requirement. Record qualifying stocks by holding arrangement and location. Check that the same stock is counted once for the obligation and provide reconciled evidence for the applicable returns. Here a holding arrangement describes the cover used for the statutory duty. Manage Third Party Storage tracks company stock by third-party facility and storage agreement."@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/commercial> ;
     dsbp:cadence <https://w3id.org/ds-bp/ontology/cadence/daily> ;
@@ -12444,6 +12455,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "Engen Petroleum Improves Plant Production Schedules and Maximizes Profitability with Honeywell’s RPMS"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Revised Act section 32 as read 8 December 2026"@en ;
+    dcterms:publisher "Law Reform Commission"@en ;
+    dcterms:title "National Oil Reserves Agency Act 2007, section 32"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://scor.ascm.org/processes/fulfill/F2.10> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Web page, no edition stated"@en ;
     dcterms:publisher "Association for Supply Chain Management"@en ;
@@ -16050,6 +16067,13 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "GRI 403 Occupational Health and Safety 2018"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Oil stocking obligations and Summary"@en ;
+    dcterms:issued "2020-12-31"^^xsd:date ;
+    dcterms:publisher "Department for Energy Security and Net Zero"@en ;
+    dcterms:title "Running an oil or gas business"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-sec1904-31.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 annual edition revised July 1"@en ;
     dcterms:issued "2025-07-01"^^xsd:date ;
@@ -16099,6 +16123,20 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "U.S. Securities and Exchange Commission (CFR text via Cornell LII)"@en ;
     dcterms:title "17 CFR 229.303, Management's discussion and analysis of financial condition and results of operations (Regulation S-K, Item 303)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/epub/OEBPS/document_1/document_1.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Compilation 5 December 2025"@en ;
+    dcterms:issued "2025-12-05"^^xsd:date ;
+    dcterms:publisher "Australian Government Federal Register of Legislation"@en ;
+    dcterms:title "Fuel Security Act 2021"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Compilation 31 March 2023"@en ;
+    dcterms:issued "2023-03-31"^^xsd:date ;
+    dcterms:publisher "Australian Government Federal Register of Legislation"@en ;
+    dcterms:title "Fuel Security (Minimum Stockholding Obligation) Rules 2022"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.legislation.gov.uk/eudn/2014/738/annex> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2014/738/EU Annex BAT 4 and BAT 10–14"@en ;
