@@ -24,7 +24,7 @@ INPUTS = {
               "B189-core-definition-evidence", "B190-party-classification-evidence",
               "B191-core-party-reference-evidence", "B192-party-commercial-evidence",
               "B210-party-code-citations", "B211-party-address-citations",
-              "B214-party-transaction-definitions"),
+              "B214-party-transaction-definitions", "B215-commercial-deal-context"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

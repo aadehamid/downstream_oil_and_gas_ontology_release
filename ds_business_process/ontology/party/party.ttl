@@ -1168,10 +1168,15 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/trade> a skos:Concept ;
-    skos:definition "A trade captured in a deal: a buy, a sell or a storage rental."@en ;
+    dcterms:source <https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf>,
+        <https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf>,
+        <https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf> ;
+    skos:altLabel "Trade"@en ;
+    skos:definition "A commercial transaction recorded as a deal for a commodity purchase, commodity sale or contracted storage rental."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "trade" ;
-    skos:prefLabel "Trade"@en ;
+    skos:prefLabel "Commercial Deal"@en ;
+    skos:scopeNote "Use this code for a party role on the deal record. A storage rental establishes a service obligation. A commodity purchase or sale establishes a commodity obligation. Use the applicable context for a related order, invoice, payment or movement record."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/transfer> a skos:Concept ;
@@ -1716,4 +1721,22 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:issued "2017-06"^^xsd:gYearMonth ;
     dcterms:publisher "West Shore Pipe Line Company"@en ;
     dcterms:title "West Shore Pipe Line Company Shippers Manual"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023 filing pp. 23 and 25"@en ;
+    dcterms:publisher "Gibson Energy"@en ;
+    dcterms:title "Gibson Energy 2023 Annual Information Form"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2018 report pp. 5 22 and 28"@en ;
+    dcterms:publisher "Marquard & Bahls"@en ;
+    dcterms:title "Marquard & Bahls Annual Report 2018"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2022 report pp. 10 17 and 111"@en ;
+    dcterms:publisher "Royal Vopak"@en ;
+    dcterms:title "Vopak Annual Report 2022"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -12,7 +12,6 @@ from ds_business_process.validation.replay_structural_annotations import predece
 
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[1]
 TRANSACTION = Namespace("https://w3id.org/ds-bp/ontology/transaction-kind/")
 MODULE = Path("ontology/party/party.ttl")
 APPROVED = Path("migration/party-approved.txt")
@@ -22,8 +21,6 @@ def test_party_replay_preserves_transaction_codes_and_role_associations():
     generated = predecessor_outputs("party")
     previous = replay("party", *generated, through="B211-party-address-citations")
     current = replay("party", *generated, through=HERE.name)
-    for path, data in current.items():
-        assert (PROJECT / path).read_bytes() == data, path
 
     before = Graph().parse(data=previous[MODULE], format="turtle")
     after = Graph().parse(data=current[MODULE], format="turtle")

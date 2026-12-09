@@ -199,6 +199,17 @@ try {
   await page.locator(`#global-results [data-result="${storageDeal}"]`).click();
   assert.equal(await page.locator("#iri").textContent(), storageDeal);
 
+  const commercialDeal = namespace + "transaction-kind/trade";
+  const hasParty = await page.locator('#module option[value="party"]').count();
+  if (hasParty) {
+    await page.locator("#global-search-open").click();
+    await page.locator("#global-query").fill("Trade");
+    const result = page.locator(`#global-results [data-result="${commercialDeal}"]`);
+    assert.match(await result.textContent(), /^Commercial Deal/);
+    await result.click();
+    assert.equal(await page.locator("#iri").textContent(), commercialDeal);
+  }
+
   const hasValueStream = await page.locator('#module option[value="value-stream"]').count();
   assert.ok(hasValueStream || allowedPreview, "Release inputs include the Value Stream module");
   if (hasValueStream) {
@@ -314,6 +325,15 @@ try {
     await referencePage.locator("#search").fill(storageDealAlias);
     await referencePage.locator(`#results a[title="${storageDeal}"]`).click();
     await referencePage.getByRole("heading", { name: "Capture Storage Deals" }).waitFor();
+
+    if (hasParty) {
+      await referencePage.goto(reference + "#browse?module=party");
+      await referencePage.locator("#search").fill("Trade");
+      const deal = referencePage.locator(`#results a[title="${commercialDeal}"]`);
+      assert.equal(await deal.textContent(), "Commercial Deal");
+      await deal.click();
+      await referencePage.getByRole("heading", { name: "Commercial Deal" }).waitFor();
+    }
 
     await referencePage.goto(reference + "#guide");
     await checkNarrowViewport(referencePage);

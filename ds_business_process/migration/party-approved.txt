@@ -156,6 +156,7 @@ https://w3id.org/ds-bp/ontology/transaction-kind/invoice
 https://w3id.org/ds-bp/ontology/transaction-kind/order
 https://w3id.org/ds-bp/ontology/transaction-kind/payment
 https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol
+https://w3id.org/ds-bp/ontology/transaction-kind/trade
 https://w3id.org/ds-bp/ontology/transaction-kind/transfer
 https://w3id.org/ds-bp/ontology/transactionKind
 https://w3id.org/ds-bp/ontology/transactionReference
@@ -171,6 +172,7 @@ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
 https://www.eia.gov/survey/form/eia_820/instructions.pdf
 https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf
+https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf
 https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
 https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
@@ -178,10 +180,12 @@ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.legislation.gov.uk/ukpga/2006/46/section/86
 https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
 https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
 https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/
 https://www.rfc-editor.org/rfc/rfc6350.html
+https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf
 https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf
 https://xmlns.com/foaf/spec/

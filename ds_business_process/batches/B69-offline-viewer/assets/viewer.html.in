@@ -1708,10 +1708,13 @@
         const termMatches = termMatcher(query), iris = prefixedIris(query);
         const found = query ? ordered.filter(n => ($( "global-support").checked || !supporting.has(n.kind)) &&
           (!kind || n.kind === kind) && termMatches(n)) : [];
-        found.sort((a,b) => {
-          const rank = n => n.label.toLowerCase() === query || iris.includes(n.id.toLowerCase()) ? 0 : n.label.toLowerCase().startsWith(query) ? 1 : 2;
-          return rank(a)-rank(b) || a.label.localeCompare(b.label) || a.id.localeCompare(b.id);
-        });
+        const rank = n => {
+          const label = n.label.toLowerCase();
+          if (label === query || iris.includes(n.id.toLowerCase())) return 0;
+          if (n.values.some(v => v.p === SKOS + "altLabel" && v.literal && v.v.toLowerCase() === query)) return 1;
+          return label.startsWith(query) ? 2 : 3;
+        };
+        found.sort((a,b) => rank(a)-rank(b) || a.label.localeCompare(b.label) || a.id.localeCompare(b.id));
         const labelCounts = new Map();
         for (const node of found) {
           const label = node.label.toLowerCase();
