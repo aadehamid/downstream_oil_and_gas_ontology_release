@@ -383,6 +383,10 @@ DSBP-DEC-0152 updates the placement count recorded in DSBP-DEC-0126 and DSBP-DEC
 
 The B51 decision row records the earlier target availability. The working candidate now contains the six targets that were pending under DSBP-DEC-0131. The [link results](../batches/B51-kpi-waiting-links/link-results.csv) record all 90 outcomes.
 
+## Placement evidence updates
+
+The historical entries DSBP-DEC-0012 and DSBP-DEC-0016 cite an early research note. The current evidence and its limits are recorded under [the goods and services procurement boundary](../research/module-coverage-review.md#goods-and-services-procurement-boundary) and [the commercial planning placement](../research/module-coverage-review.md#commercial-planning-placement).
+
 ## Open questions
 
 A question a review raised that a later decision must close. As the ontology skill's human gate says, no approved concept has an open question, so a question against a concept is closed before the batch that writes the concept is applied.

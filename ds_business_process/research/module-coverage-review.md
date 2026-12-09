@@ -457,6 +457,10 @@ Perplexity deep research checked the Lifecycle Management branch (DSBP-P-000512)
 
 Use the Castrol case to distinguish the formulation test from the portfolio decision and the change to the marketed range. The existing tree can record the cases without adding a process. Evidence for recurring portfolio assessment and the handoff from recommendation to delegated approval remains open. Perplexity Context opened the three original publications in request `8290e6e1-8530-498d-9e4e-9f02a457a1b3`. A job listing named by the research could not be retrieved and is outside this evidence.
 
+### Goods and services procurement boundary
+
+DSBP-DEC-0012 records the owner's decision to place goods and services procurement under Enabling Functions. The decision puts physical hydrocarbon supply work in its commercial scope. APQC's Downstream Petroleum PCF 7.2.2 distinguishes procuring materials and services in worksheet 4.0, row 75, from commodity trading in worksheet 3.0, row 217. Its worksheet 4.0 groups procurement under Deliver Physical Products. Those categories help distinguish the work. The decision supplies the local hierarchy. [APQC Downstream Petroleum PCF](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-2) · [Decision register](../registers/decision-register.md#placement-evidence-updates)
+
 ### Goods and services supplier performance
 
 Perplexity checked the two children of Procurement & Supply Chain (Goods and Services). Source and Contract Goods and Services already covers supplier selection and agreeing contracts. Phillips 66 says suppliers are chosen first “on their ability to meet the needs of our business” and lists safety, financial standing and competence among its criteria. That page describes selection. Chevron says it manages supplier and contractor “conformance to Operational Excellence through contractual agreements” and states its stop-work expectations. This describes Chevron's requirements. [Phillips 66 Supplier Diversity, Supplier Qualifications](https://supplierdiversity.phillips66.com/) · [Chevron's Business Conduct and Ethics Expectations for Suppliers and Contractors, 2024, Operational Excellence](https://www.chevron.com/-/media/shared-media/documents/SupplierExpectations.pdf)
@@ -571,6 +575,10 @@ category also includes requisitions and vendor quotations. The local order
 candidate begins at an approved requirement and keeps existing sourcing
 separate. The local receipt candidate records delivery and service evidence,
 with inbound movement planning and accounts payable outside its scope.
+
+### Commercial planning placement
+
+DSBP-DEC-0016 puts Planning, Scheduling & Optimization under Commercial & Marketing. Phillips 66 says its Commercial team “helps determine what products we make, where they go and how they get there.” The statement establishes a commercial contribution to product and logistics decisions. APQC puts production network simulation and optimization in its Deliver Physical Products category. The owner sets the local parent. Operating companies can assign these planning responsibilities differently. The [planning outputs and approval authority](#planning-outputs-and-approval-authority) evidence describes the distinction between a network plan and a feasible site schedule. [Phillips 66 Commercial](https://www.phillips66.com/commercial/) · [APQC Downstream Petroleum PCF](https://www.apqc.org/resource-library/resource-listing/apqc-process-classification-framework-pcf-downstream-petroleum-2) · [Decision register](../registers/decision-register.md#placement-evidence-updates)
 
 ### Regional optimization
 
