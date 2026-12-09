@@ -480,6 +480,13 @@
     "default_graph_shapes": ["core"],
     "queries": ["q110-enterprise-tax-handoffs"]
   },
+  "party-offboarding": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/offboarding/",
+    "fixtures": ["batches/B234-party-offboarding/cases.ttl"],
+    "queries": ["q111-customer-offboarding"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

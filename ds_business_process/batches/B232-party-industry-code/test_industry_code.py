@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
@@ -27,7 +28,11 @@ def test_industry_code_updates_only_its_definition_scope_and_sources():
     before = replay("party", *inputs, through="B231-party-tax-identifier")
     after = replay("party", *inputs, through=HERE.name)
     for path, contents in after.items():
-        assert (PROJECT / path).read_bytes() == contents, path
+        historical = subprocess.check_output(
+            ["git", "--no-replace-objects", "show",
+             f"f50464d99603086734b2994d27638c4e03b7ad8a:ds_business_process/{path.as_posix()}"], cwd=PROJECT,
+        )
+        assert historical == contents, path
     shapes = PARTY.with_name("party-shapes.ttl")
     assert before[shapes] == after[shapes]
 

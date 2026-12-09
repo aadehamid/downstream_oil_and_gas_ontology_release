@@ -756,10 +756,13 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding> a skos:Concept ;
-    skos:definition "The customer is suspended or closed and made inactive in the company's systems."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company ends a customer relationship or closes the customer account within that relationship."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "offboarding" ;
     skos:prefLabel "Offboarding"@en ;
+    skos:scopeNote "A temporary hold on an open account or an individual card is part of ongoing risk management. Amounts due can remain payable after closure. The stage links identify processes that contribute to closure in their existing scope."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000623> .
@@ -1838,3 +1841,15 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:publisher "International Air Transport Association"@en ;
     dcterms:title "Global Data Products"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher terms as read, clauses 6.3(b) to (d) and 10.1(a)"@en ;
+    dcterms:publisher "Ampol"@en ;
+    dcterms:title "AmpolCard and Bulk Facility Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.wexinc.com/motorpass/app-terms-conditions/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Card terms as read, clauses 10.1(a), 11.5(a) and 11.6"@en ;
+    dcterms:publisher "WEX Australia"@en ;
+    dcterms:title "WEX Motorpass Card Terms"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .

@@ -1,0 +1,23 @@
+@prefix ex: <https://example.org/dsbp/offboarding/> .
+@prefix stage: <https://w3id.org/ds-bp/ontology/lifecycle-stage/> .
+
+ex:openAccountOnHold
+    ex:accountClosed false ;
+    ex:restriction ex:reversibleAccountHold ;
+    ex:balanceDue true .
+
+ex:individualCardSuspended
+    ex:accountClosed false ;
+    ex:restriction ex:cardOnly ;
+    ex:priorStage stage:relationship-management ;
+    ex:balanceDue false .
+
+ex:closedWithBalance
+    ex:accountClosed true ;
+    ex:restriction ex:reversibleAccountHold ;
+    ex:balanceDue true .
+
+ex:closedWithoutPriorHold
+    ex:accountClosed true ;
+    ex:restriction ex:noHold ;
+    ex:balanceDue false .

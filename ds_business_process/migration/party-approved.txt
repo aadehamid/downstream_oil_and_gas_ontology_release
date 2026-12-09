@@ -172,6 +172,7 @@ https://w3id.org/ds-bp/ontology/transactsThrough
 https://w3id.org/ds-bp/ontology/validFrom
 https://w3id.org/ds-bp/ontology/validTo
 https://w3id.org/ds-bp/ontology/worksUnderAgreement
+https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions
 https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf
 https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf
 https://www.ecb.europa.eu/services/glossary/html/glossp.en.html
@@ -207,4 +208,5 @@ https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Term
 https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf
 https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf
 https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf
+https://www.wexinc.com/motorpass/app-terms-conditions/
 https://xmlns.com/foaf/spec/

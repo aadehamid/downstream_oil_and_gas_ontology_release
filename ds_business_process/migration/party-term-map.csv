@@ -432,7 +432,7 @@ https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an exclud
 https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,modified,Definition retained and evidence scope clarified under DSBP-DEC-0312.; DSBP-DEC-0323 records the reviewed wording and source scope
 https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
-https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,modified,Business lifecycle stage; its stageProcess links re-pointed (all retained). DSBP-DEC-0376 distinguishes closure from a temporary hold.
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/onboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/payment-management,https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
 https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/prospect,https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
