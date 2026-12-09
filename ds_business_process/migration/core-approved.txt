@@ -1287,6 +1287,7 @@ DSBP-P-000912
 DSBP-P-000913
 DSBP-P-000914
 DSBP-P-000915
+DSBP-P-000916
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -1339,6 +1340,7 @@ https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363
 https://atiel.eu/wp-content/uploads/2025/12/251219-ATIEL-Code-of-Practice_Issue-26-Final.pdf
 https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
+https://calumet.com/about/
 https://careers.bp.com/job-description/RQ116874
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
@@ -2430,9 +2432,11 @@ https://www.phillips66.com/media-request-form/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf
+https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
+https://www.repsol.com/en/products-and-services/specialized-products/product-range/general-purpose-waxes-and-paraffins/index.cshtml
 https://www.rrc.texas.gov/media/05rbswaj/200230.pdf
 https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf
 https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/
@@ -2497,6 +2501,7 @@ https://www.shell.com/business-customers/industrial-lubricants-and-specialty-flu
 https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html
 https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf
 https://www.shell.com/careers/information-technology.html
+https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf
 https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf
 https://www.shell.com/media-statements.html
 https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html

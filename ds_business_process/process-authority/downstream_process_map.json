@@ -3876,6 +3876,13 @@
             "level": 2,
             "name": "Manufacture Finished Lubricants",
             "description": "Produce finished lubricants from base oils and applicable additives according to an established formulation."
+          },
+          {
+            "id": "DSBP-P-000916",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000916",
+            "level": 2,
+            "name": "Manufacture Petroleum Specialty Products",
+            "description": "Convert, purify, finish or formulate petroleum-derived materials to produce saleable specialty products to the applicable specification."
           }
         ]
       },

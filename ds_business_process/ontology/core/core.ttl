@@ -12311,6 +12311,20 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Run utility generation and distribution under refinery control where present, including boilers, cogeneration, steam, fuel gas, site power distribution, cooling and service water, and compressed air. Balance supply and demand within operating limits and restore utility service after interruptions. At a supplier handover, cover only refinery-controlled utility receipt and site distribution. Planning owns economic sourcing and scheduling targets. Unit Operations owns refinery-controlled hydrogen production and processing-unit restart. Provider operation, receipt and distribution of hydrogen as process feedstock, wastewater treatment, and regulatory reporting are outside this child."@en ;
     dsbp:taxonomyLevel 3 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000916> a skos:Concept ;
+    dcterms:source <https://calumet.com/about/>,
+        <https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf>,
+        <https://www.repsol.com/en/products-and-services/specialized-products/product-range/general-purpose-waxes-and-paraffins/index.cshtml>,
+        <https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
+    skos:changeNote "B257 adds this process under DSBP-DEC-0396."@en ;
+    skos:definition "Convert, purify, finish or formulate petroleum-derived materials to produce saleable specialty products to the applicable specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000916" ;
+    skos:prefLabel "Manufacture Petroleum Specialty Products"@en ;
+    skos:scopeNote "Cover manufacture of finished specialty grades, such as petroleum wax, white mineral oil or specialty solvents. Include release checks and packaging performed as part of manufacture where applicable. Classify feedstock or intermediate production by its own purpose and specification. Use Manufacture Base Oils for lubricant-grade base oil production and Manufacture Finished Lubricants for established lubricant formulations. Use the applicable Refining or Petrochemicals processes for outputs within their scope. Sourcing, repacking a purchased finished grade without further manufacture, outbound loading and distribution follow their applicable processes."@en ;
+    dsbp:taxonomyLevel 2 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12424,6 +12438,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:hasVersion "Publisher datasheet, pp. 4–7"@en ;
     dcterms:publisher "AVEVA"@en ;
     dcterms:title "AVEVA Offsites Management"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://calumet.com/about/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher history entries for 1995, 2001, 2008 and 2020"@en ;
+    dcterms:publisher "Calumet"@en ;
+    dcterms:title "About Calumet and Our History"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://careers.bp.com/job-description/RQ116874> a dcterms:BibliographicResource ;
@@ -15095,6 +15115,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Repsol Digital Trends Radar"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ES-GE-2018/0017, scope on PDF page 1"@en ;
+    dcterms:issued "2024-12-11"^^xsd:date ;
+    dcterms:publisher "AENOR"@en ;
+    dcterms:title "Energy Management System certificate for Repsol Petróleo Puertollano"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/reports/2025/2025-tax-contribution-report.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2025 report, pp. 9 and 10"@en ;
     dcterms:publisher "Repsol"@en ;
@@ -15106,6 +15133,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Repsol"@en ;
     dcterms:title "Driving the Refining Transformation"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.repsol.com/en/products-and-services/specialized-products/product-range/general-purpose-waxes-and-paraffins/index.cshtml> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher product range and introduction"@en ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "General purpose waxes and paraffins"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001022321-26-000008"@en ;
@@ -15235,6 +15268,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Shell"@en ;
     dcterms:title "Shell Starts Production at its Grease Manufacturing Plant in Indonesia"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2013, PDF pages 1 and 3"@en ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Lubricant Base Oils Product Stewardship Summary for White Mineral Oil (Petroleum)"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "April 2025 edition"@en ;
@@ -17401,33 +17440,6 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     skos:scopeNote "Includes Set Enterprise Risk Governance and Criteria, Assess and Monitor Enterprise Risks, and Coordinate Site Business Risk Management. The assigned site and specialist authorities retain risk treatment and controls. Environment, Health & Safety retains EHS and process-safety risk management. Information Technology includes Manage Cybersecurity Risk. Enterprise Risk Management assesses enterprise exposure in coordination with those specialist processes."@en ;
     dsbp:taxonomyLevel 1 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
-    dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
-        <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf>,
-        <https://reladyne.com/products-solutions/by-brand/>,
-        <https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/>,
-        <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf>,
-        <https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html>,
-        <https://www.brenntag.com/en-us/industries/lubricants/>,
-        <https://www.eia.gov/tools/glossary/index.php?id=L>,
-        <https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf>,
-        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
-        <https://www.sec.gov/Archives/edgar/data/2026793/000119312524229454/d824889df1a.htm>,
-        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm>,
-        <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
-    skos:changeNote "DSBP-DEC-0268 clarifies the scope."@en,
-        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
-        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
-    skos:definition "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute finished lubricants made internally or sourced, and related specialties."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000712" ;
-    skos:prefLabel "Lubricants & Specialties"@en ;
-    skos:scopeNote "Make base oils and make finished lubricants with internally produced or purchased base oils. Package where applicable and supply in containers or in bulk. Related specialties include waxes, white oils and solvents. Sourced specialties may include white oils under distribution agreements. Refining covers fuels and shared refinery operations. Conduct Product and Service Development covers new formulation trials. License Engine Oils to Industry Marks is part of the lubricants commercial branch. Dispatch Products from Production Sites covers verified departure from a production site. A company without this business leaves the branch empty."@en ;
-    dsbp:taxonomyLevel 1 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000739> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.energy.ca.gov/sites/default/files/2024-05/SBX1-2_Refinery_Maintenance_Guidelines_ada.pdf>,
@@ -18467,6 +18479,33 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     skos:notation "DSBP-P-000708" ;
     skos:prefLabel "Information Technology"@en ;
     skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
+    dsbp:taxonomyLevel 1 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;
+    dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
+        <https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf>,
+        <https://reladyne.com/products-solutions/by-brand/>,
+        <https://reladyne.com/products-solutions/chevron/brands-chevron-delo-havoline-techron/>,
+        <https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf>,
+        <https://www.brenntag.com/de-de/medien/aktuelles/brenntag-specialties-und-exxonmobil-verlaengern-vertriebsvereinbarung-fuer-weissoele-in-emea.html>,
+        <https://www.brenntag.com/en-us/industries/lubricants/>,
+        <https://www.eia.gov/tools/glossary/index.php?id=L>,
+        <https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2013745/000201374526000007/clmt-20251231x10k.htm>,
+        <https://www.sec.gov/Archives/edgar/data/2026793/000119312524229454/d824889df1a.htm>,
+        <https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm>,
+        <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676> ;
+    skos:changeNote "DSBP-DEC-0268 clarifies the scope."@en,
+        "DSBP-DEC-0271 clarifies lubricants responsibilities."@en,
+        "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0030)."@en ;
+    skos:definition "Manufacture lubricant-grade base oils, finished lubricants and related specialty products. Market and distribute finished lubricants made internally or sourced, and related specialties."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000712" ;
+    skos:prefLabel "Lubricants & Specialties"@en ;
+    skos:scopeNote "Make base oils and make finished lubricants with internally produced or purchased base oils. Package where applicable and supply in containers or in bulk. Related specialties include waxes, white oils and solvents. Sourced specialties may include white oils under distribution agreements. Refining covers fuels and shared refinery operations. Conduct Product and Service Development covers new formulation trials. License Engine Oils to Industry Marks is part of the lubricants commercial branch. Dispatch Products from Production Sites covers verified departure from a production site. A company without this business leaves the branch empty."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000860> a skos:Concept ;

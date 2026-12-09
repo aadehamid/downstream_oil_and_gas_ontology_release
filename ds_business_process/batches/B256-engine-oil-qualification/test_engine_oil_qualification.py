@@ -10,18 +10,20 @@ from rdflib.namespace import SKOS
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B255-evidence-property-definitions/test_evidence_property_definitions.py"))
-RELEASE_FILES = HISTORY["B255_FILES"]
+B256_FILES = HISTORY["B255_FILES"]
+QUALIFICATION_REVISION = "576ed837ddfbcbc96c327b7433046e1ba912f1ba"
+AT_REVISION = HISTORY["AT_REVISION"]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 
 
-def test_build_reproduces_current_core(tmp_path):
+def test_build_reproduces_the_engine_oil_qualification_snapshot(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
     result = builder["build"]()
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B256_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(QUALIFICATION_REVISION, B256_FILES[flag]), path.name
 
 
 def test_query_requires_qualification_and_change_authority():

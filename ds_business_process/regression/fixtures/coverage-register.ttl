@@ -27,6 +27,8 @@ review:DSBP-P-000678 a review:CoverageRow ;
         <https://example.org/dsbp/coverage-review/evidence/batches/B209-effluent-measures/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B213-water-stress-accounting/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B217-total-water-consumption/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B253-wastewater-treatment-scope/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B254-refinery-flare-responsibilities/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#environment-health--safety-measure-coverage> ;
     review:status "Open" .
 
@@ -62,7 +64,9 @@ review:DSBP-P-000682 a review:CoverageRow ;
 review:DSBP-P-000684 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000684 ;
     review:areaLabel "Refining" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B47-handoff-chain/README.md>,
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B251-refinery-material-movements/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B252-refinery-utility-systems/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B47-handoff-chain/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B48-refining-depth/README.md> ;
     review:status "Open" .
 
@@ -102,7 +106,9 @@ review:DSBP-P-000712 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000712 ;
     review:areaLabel "Lubricants & Specialties" ;
     review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B140-lubricants-manufacturing/README.md>,
-        <https://example.org/dsbp/coverage-review/evidence/batches/B212-grease-manufacturing/README.md> ;
+        <https://example.org/dsbp/coverage-review/evidence/batches/B212-grease-manufacturing/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B256-engine-oil-qualification/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B257-petroleum-specialty-manufacturing/README.md> ;
     review:status "Open" .
 
 review:DSBP-P-000713 a review:CoverageRow ;

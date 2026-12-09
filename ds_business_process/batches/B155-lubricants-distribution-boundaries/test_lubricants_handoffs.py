@@ -43,7 +43,10 @@ def test_lubricants_handoffs_and_finished_product_evidence(working):
 
 
 def test_development_scope_and_procurement_preserve_the_existing_boundaries(working):
-    development = str(working.value(PROCESSES["DSBP-P-000503"], SKOS.scopeNote, any=False))
+    development, = (
+        str(note) for note in working.objects(PROCESSES["DSBP-P-000503"], SKOS.scopeNote)
+        if str(note).startswith("Covers per-product and per-service development execution:")
+    )
     positive, separator, excluded = development.partition("\nOut of scope:")
     assert separator and "Coordinate new lubricant formulation trials" in positive
     assert "Coordinate new lubricant formulation trials" not in excluded

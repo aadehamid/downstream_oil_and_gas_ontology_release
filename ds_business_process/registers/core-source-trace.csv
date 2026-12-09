@@ -1936,3 +1936,7 @@ DSBP-P-000914,source,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b7500
 DSBP-P-000914,source,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,opc-isa95-inventory-movements,read,
 DSBP-P-000915,source,https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf,jrc-refining-utility-systems,read,
 DSBP-P-000915,source,https://www.eia.gov/todayinenergy/detail.php?id=24612,eia-refinery-hydrogen-supply,read,
+DSBP-P-000916,source,https://calumet.com/about/,calumet-specialty-products-history,read,
+DSBP-P-000916,source,https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf,repsol-puertollano-specialty-production,read,
+DSBP-P-000916,source,https://www.repsol.com/en/products-and-services/specialized-products/product-range/general-purpose-waxes-and-paraffins/index.cshtml,repsol-finished-wax-range,read,
+DSBP-P-000916,source,https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf,shell-white-mineral-oil-manufacture,read,
