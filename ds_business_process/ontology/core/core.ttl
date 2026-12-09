@@ -12581,6 +12581,7 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/cadence/annual> a skos:Concept ;
+    dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;
     skos:definition "Once a year."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/annual" ;
@@ -12588,6 +12589,7 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/cadence/quarterly> a skos:Concept ;
+    dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;
     skos:definition "Once a quarter."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/quarterly" ;
@@ -18313,6 +18315,13 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     rdfs:comment "1.2 cited it for trademark and patent basics; the page covers trademarks only"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
+<https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 2.1, 13 February 2021"@en ;
+    dcterms:issued "2021-02-13"^^xsd:date ;
+    dcterms:publisher "SDMX Statistical Working Group"@en ;
+    dcterms:title "Code list for concept 'Frequency' (ID 'FREQ')"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000004> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-19. Q1 decision (the decision owner, 2026-09-19, Option A): the L4 carries the same label as its L3 parent (CM-1-1-1) and is its only child; authored in place as the operational forecast-production cycle, with the L3 remaining the domain umbrella — no tree change, consistent with the restraint precedent on 1.2's change that moved nodes out of Refinery Planning; a later naming pass may disambiguate the duplicate prefLabels. Q2 decision (the decision owner, 2026-09-19, Option A): binding constraint on the future definition of CM-1-2-6-2-3 — it must be scoped as Supply And Trading's operational demand forecasting within Refined Product Supply Chain Management and must not claim ownership of the approved commercial planning forecast; same decide-versus-advise pattern as the slate and run-rate decision. Evidence basis: the planning-cycle forecast (monthly, product/market level; IEA OMR and EIA STEO practice) is distinct from operational network demand forecasting (short-notice, terminal/station level; Mota et al. 2017). APQC 10240 'Evaluate and revise demand forecasting approach' is REVIEW LINK only; approach-governance content sits closest to CM-1-3-5-1-2, not here. 1.2's naming pass (2026-09-21): renamed from 'Demand Forecasting' to 'Produce Demand Forecast' — critical semantic-collision resolution. Prior label not retained as altLabel: the L3 keeps it as prefLabel."@en ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10240> ;
@@ -20021,6 +20030,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/cadence/weekly> a skos:Concept ;
+    dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;
     skos:definition "Once a week."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/weekly" ;
@@ -20134,6 +20144,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/cadence/monthly> a skos:Concept ;
+    dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;
     skos:definition "Once a month."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/monthly" ;
@@ -20159,6 +20170,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/cadence/daily> a skos:Concept ;
+    dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;
     skos:definition "Once a day."@en ;
     skos:inScheme dsbp:Cadence ;
     skos:notation "cadence/daily" ;

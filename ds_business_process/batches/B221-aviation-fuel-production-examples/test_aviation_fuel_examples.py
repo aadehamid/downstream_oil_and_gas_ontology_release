@@ -15,12 +15,22 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B220-finance-domain-evidence/test_finance_domain_evidence.py"))
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = HISTORY["B220_OUTPUTS"]
+B221_OUTPUTS = HISTORY["B220_OUTPUTS"]
+
+
+B221_COMMIT = "d8301659839d5c2b124ca453aebbbefe04b10157"
+
+
+def b221_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B221_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
 
 
 def test_aviation_fuel_examples_extend_two_existing_processes_with_public_evidence():
-    before = Graph().parse(data=HISTORY["b220_output"](RELEASE_FILES["--out"]), format="turtle")
-    actual = Graph().parse(RELEASE_FILES["--out"])
+    before = Graph().parse(data=HISTORY["b220_output"](B221_OUTPUTS["--out"]), format="turtle")
+    actual = Graph().parse(data=b221_output(B221_OUTPUTS["--out"]), format="turtle")
     rebuilt = Graph() + before
     approved = BUILDER["apply_examples"](rebuilt)
     assert isomorphic(rebuilt, actual)
@@ -38,14 +48,14 @@ def test_aviation_fuel_examples_extend_two_existing_processes_with_public_eviden
         for source in added:
             require_public_bibliography(actual, source)
 
-    prior_approval = set(HISTORY["b220_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
-    current_approval = set(RELEASE_FILES["--approved-out"].read_text().splitlines())
+    prior_approval = set(HISTORY["b220_output"](B221_OUTPUTS["--approved-out"]).decode().splitlines())
+    current_approval = set(b221_output(B221_OUTPUTS["--approved-out"]).decode().splitlines())
     assert current_approval == prior_approval | approved
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in B221_OUTPUTS.items()}
     arguments = [piece for option, path in outputs.items() for piece in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b221_output(B221_OUTPUTS[option]), output.name

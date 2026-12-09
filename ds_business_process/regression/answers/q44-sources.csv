@@ -15,6 +15,11 @@ https://w3id.org/ds-bp/ontology/BenchmarkSeries,http://purl.org/dc/terms/source,
 https://w3id.org/ds-bp/ontology/BlendSeriesComponent,http://purl.org/dc/terms/source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm,"Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"
 https://w3id.org/ds-bp/ontology/Brand,http://purl.org/dc/terms/source,https://www.law.cornell.edu/uscode/text/15/2801,"15 U.S.C. 2801, Definitions (Petroleum Marketing Practices Act)"
 https://w3id.org/ds-bp/ontology/Builder,http://purl.org/dc/terms/source,https://openlineage.io/spec/2-0-2/OpenLineage.json,OpenLineage RunEvent
+https://w3id.org/ds-bp/ontology/cadence/annual,http://purl.org/dc/terms/source,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ')
+https://w3id.org/ds-bp/ontology/cadence/daily,http://purl.org/dc/terms/source,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ')
+https://w3id.org/ds-bp/ontology/cadence/monthly,http://purl.org/dc/terms/source,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ')
+https://w3id.org/ds-bp/ontology/cadence/quarterly,http://purl.org/dc/terms/source,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ')
+https://w3id.org/ds-bp/ontology/cadence/weekly,http://purl.org/dc/terms/source,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ')
 https://w3id.org/ds-bp/ontology/CanonicalFact,http://purl.org/dc/terms/source,https://www.w3.org/TR/swbp-n-aryRelations/,Defining N-ary Relations on the Semantic Web
 https://w3id.org/ds-bp/ontology/CheckObservation,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-dqv/,Data on the Web Best Practices: Data Quality Vocabulary (DQV)
 https://w3id.org/ds-bp/ontology/CheckResults,http://purl.org/dc/terms/source,https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json,OpenLineage Data Quality Assertions Dataset Facet

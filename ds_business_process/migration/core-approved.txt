@@ -1374,6 +1374,7 @@ https://revisedacts.lawreform.ie/eli/2007/act/7/section/32/revised/en/html
 https://richmond.chevron.com/-/media/richmond/news/documents/richmond-today/Richmond-Today-06-2019.pdf
 https://scor.ascm.org/processes/fulfill/F2.10
 https://scor.ascm.org/processes/fulfill/F3.9
+https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx
 https://shell.com/what-we-do/technology-and-innovation/shell-techxplorer-digest/2024-shell-techxplorer-digest--powering-energy-innovation-houst/_jcr_content/root/main/section/list_306812369/list_item_copy_copy__1377260472/links/item0.stream/1705305777681/18788c81d359c974de5096670000afe585d9019a/STCH%20Digest_2024_Pathways%20from%20bright%20ideas%20to%20briliant%20solutions_Xu.pdf
 https://snf.no/media/2uvkatl3/r29_08.pdf
 https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf
@@ -1401,6 +1402,11 @@ https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-tradi
 https://w3id.org/ds-bp/ontology/business-domain/refining
 https://w3id.org/ds-bp/ontology/businessDomain
 https://w3id.org/ds-bp/ontology/cadence
+https://w3id.org/ds-bp/ontology/cadence/annual
+https://w3id.org/ds-bp/ontology/cadence/daily
+https://w3id.org/ds-bp/ontology/cadence/monthly
+https://w3id.org/ds-bp/ontology/cadence/quarterly
+https://w3id.org/ds-bp/ontology/cadence/weekly
 https://w3id.org/ds-bp/ontology/conceptKind
 https://w3id.org/ds-bp/ontology/constrainedBy
 https://w3id.org/ds-bp/ontology/dependsOnOutputOf
