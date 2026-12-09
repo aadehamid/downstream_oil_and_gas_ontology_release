@@ -105,8 +105,9 @@ dsbp:evidenceBasis a owl:FunctionalProperty,
     dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range skos:Concept ;
-    skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "The kind of public evidence that the relationship fact rests on, taken from the evidence-basis list."@en .
+    skos:changeNote "B255 clarifies the property definition under DSBP-DEC-0394."@en,
+        "Revised by batch B26 under DSBP-DEC-0097."@en ;
+    skos:definition "A functional object property that relates a canonical relationship fact to the code for the kind of public evidence it relies on."@en .
 
 dsbp:evidenceSource a owl:ObjectProperty ;
     rdfs:label "evidence source"@en ;
@@ -114,8 +115,9 @@ dsbp:evidenceSource a owl:ObjectProperty ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology> ;
     rdfs:range dcterms:BibliographicResource ;
-    skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "A public source that states the link the relationship fact records and that the fact rests on: a primary source, such as a standard, a regulator's rule or a company's own published terms or filing."@en .
+    skos:changeNote "Added by batch B26 under DSBP-DEC-0097."@en,
+        "B255 clarifies the property definition under DSBP-DEC-0394."@en ;
+    skos:definition "An object property that relates a canonical relationship fact to a public primary source that states and supports its asserted link, such as a standard, a regulatory rule or an operator publication."@en .
 
 <https://w3id.org/ds-bp/ontology/fact/DSBP-F-000001> a dsbp:CanonicalFact ;
     dcterms:source <https://www.cenovus.com/-/media/Project/WWW/docs/operations/Products-and-services/Transportation-fuels/General-terms-and-conditions.pdf>,
