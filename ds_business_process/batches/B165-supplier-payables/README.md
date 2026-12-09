@@ -1,8 +1,8 @@
 # Supplier invoices and payments
 
-Finance covers customer invoicing, receivables, financial planning, reporting, Treasury and tax. Operational Accounting covers customer revenue and receivables. Procurement records purchase orders, goods receipts and service confirmations. The current tree has no supplier invoice and payment process in Finance.
+Finance covers customer invoicing, receivables, financial planning, reporting, Treasury and tax. Operational Accounting covers customer revenue and receivables. Procurement records purchase orders, goods receipts and service confirmations. DSBP-DEC-0295 adds Process Supplier Invoices and Payments (DSBP-P-000906) under Finance.
 
-The proposed process is a Level 2 child of Finance. APQC Downstream Petroleum 7.2.2 distinguishes 9.6.1 Process accounts payable from 9.3 Perform general accounting and reporting. The original Combined worksheet has accounts payable at row 1473. Rows 1474, 1476, 1477, 1480 and 1481 distinguish the order and vendor master check, invoice review, payment approval, exceptions and payment. The local grouping follows that activity boundary. [Pinned edition and its attribution](../../foundations/survey-register.md#reference-framework)
+The process is a Level 2 child of Finance. APQC Downstream Petroleum 7.2.2 distinguishes 9.6.1 Process accounts payable from 9.3 Perform general accounting and reporting. The original Combined worksheet has accounts payable at row 1473. Rows 1474, 1476, 1477, 1480 and 1481 distinguish the order and vendor master check, invoice review, payment approval, exceptions and payment. The local grouping follows that activity boundary. [Pinned edition and its attribution](../../foundations/survey-register.md#reference-framework)
 
 ## Proposed scope
 
@@ -35,4 +35,4 @@ The 8 December 2026 Perplexity app review said “APPROVE, with a self-billing c
 | A trader settles an approved commodity trade. | The trading settlement process retains the settlement activity. |
 | Treasury manages cash reserves and banking facilities. | Manage Treasury, Liquidity and Debt retains those responsibilities. |
 
-Confirm the proposal against the cited evidence before changing the graph. Then verify the exact parent and retained siblings, the receipt and order boundaries, and the release build outputs.
+The delegated review of `2bcade87` approved the exact candidate under DSBP-DEC-0104. Q94 verifies the seven Finance children in the packaged preview. Read the scope cases above with the [Procurement and Finance handoff evidence](../../research/module-coverage-review.md#reviewed-procurement-and-finance-handoff).
