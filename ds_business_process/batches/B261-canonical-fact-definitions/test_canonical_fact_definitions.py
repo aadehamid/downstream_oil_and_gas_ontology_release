@@ -14,7 +14,7 @@ PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(
     str(HERE.parent / "B260-forecourt-market-sensing/test_forecourt_market_sensing.py")
 )
-B261_FILES = HISTORY["B260_FILES"]
+RELEASE_FILES = HISTORY["B260_FILES"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 TERMS = BUILD["TERMS"]
 SH = Namespace("http://www.w3.org/ns/shacl#")
@@ -22,11 +22,11 @@ FACT = TERMS["fact/DSBP-F-000001"]
 
 
 def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in B261_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == B261_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
 
 
 def test_only_reviewed_definitions_and_change_notes_differ():
