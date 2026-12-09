@@ -65,6 +65,14 @@
       "q69-capability-examples"
     ]
   },
+  "reference-system-kind-assignments": {
+    "modules": ["core", "system"],
+    "default_graph_shapes": ["system"],
+    "queries": ["q117-reference-system-kind-assignments"],
+    "empty_result_controls": {
+      "q117-reference-system-kind-assignments": "batches/B242-system-application-kind/cases.ttl"
+    }
+  },
   "data-product": {
     "modules": [
       "core",

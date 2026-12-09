@@ -1,0 +1,6 @@
+# Which resources have a deployed system-kind assignment in the reference graph?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT ?resource ?kind WHERE {
+  ?resource dsbp:systemKind ?kind .
+}
+ORDER BY ?resource ?kind

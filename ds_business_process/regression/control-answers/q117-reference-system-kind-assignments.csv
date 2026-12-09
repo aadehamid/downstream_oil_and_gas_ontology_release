@@ -1,0 +1,4 @@
+resource,kind
+https://example.org/dsbp/application-kind/hostedWorkflow,https://w3id.org/ds-bp/ontology/system-kind/application
+https://example.org/dsbp/application-kind/integrationService,https://w3id.org/ds-bp/ontology/system-kind/application
+https://example.org/dsbp/application-kind/officeSuite,https://w3id.org/ds-bp/ontology/system-kind/office-tool

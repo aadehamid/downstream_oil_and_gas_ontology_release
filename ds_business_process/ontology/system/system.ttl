@@ -167,10 +167,13 @@ cap:terminal-automation a skos:Concept,
     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
 
 <https://w3id.org/ds-bp/ontology/system-kind/application> a skos:Concept ;
-    skos:definition "A software application, database, dashboard or integration that the business runs."@en ;
+    dcterms:source <https://csrc.nist.gov/glossary/term/application>,
+        <https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf> ;
+    skos:definition "An operational software system that supports a specific business or technical function."@en ;
     skos:inScheme dsbp:SystemKind ;
     skos:notation "application" ;
     skos:prefLabel "Application"@en ;
+    skos:scopeNote "Use the deployed system at the inventory level the organization has chosen. A managed database, dashboard or integration can qualify when the inventory treats it as a system in its own right. Use the same rule for vendor-hosted and internally hosted deployments. Use Office tool for general-purpose office productivity or workplace communications. Record reports, datasets, files and interface specifications as artifacts. Record the abilities a deployment supports through its capabilities."@en ;
     skos:topConceptOf dsbp:SystemKind .
 
 <https://w3id.org/ds-bp/ontology/system-kind/office-tool> a skos:Concept ;
@@ -274,3 +277,16 @@ dsbp:SystemCapabilities a skos:ConceptScheme ;
     dcterms:hasVersion "Annex I, revised CPV, OJ L 74, 15 March 2008"@en ;
     dcterms:description "Main Vocabulary entries 48920000-3, 48316000-6, 48991000-1, 48811000-6 and 48510000-6. The source classifies objects of procurement contracts. The reference model defines its local deployed-system kind."@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://csrc.nist.gov/glossary/term/application> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "CSRC glossary entry as read, definition from SP 800-137"@en ;
+    dcterms:publisher "National Institute of Standards and Technology"@en ;
+    dcterms:title "Application"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "MGMT-01-01-G Version 7.1, Application Definition and guidelines 3 to 6, pp. 1 and 2"@en ;
+    dcterms:issued "2023-06-08"^^xsd:date ;
+    dcterms:publisher "Washington Technology Solutions"@en ;
+    dcterms:title "Application Guidelines"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .

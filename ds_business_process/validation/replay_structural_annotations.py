@@ -18,7 +18,7 @@ INPUTS = {
             "B205-ethanol-qudt-units", "B209-effluent-measures",
             "B213-water-stress-accounting", "B217-total-water-consumption"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope"),
-    "system": ("B30-system-module", "B179-office-tool-evidence"),
+    "system": ("B30-system-module", "B179-office-tool-evidence", "B242-system-application-kind"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
               "B187-party-context-evidence", "B188-party-end-dates",
               "B189-core-definition-evidence", "B190-party-classification-evidence",

@@ -1,0 +1,3 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+nist-application-glossary,https://csrc.nist.gov/glossary/term/application,Application,National Institute of Standards and Technology,"CSRC glossary entry as read, definition from SP 800-137",,2026-12-09,1,government technical glossary
+watech-application-guidelines-2023,https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf,Application Guidelines,Washington Technology Solutions,"MGMT-01-01-G Version 7.1, Application Definition and guidelines 3 to 6, pp. 1 and 2",2023-06-08,2026-12-09,1,government application inventory guide

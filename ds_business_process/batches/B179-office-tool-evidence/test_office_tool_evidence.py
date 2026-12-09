@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,10 +28,16 @@ def test_office_tool_evidence_preserves_the_system_model():
     b30 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(b30)
     outputs = b30.build()
-    assert all((PROJECT / path).read_bytes() == data for path, data in replay("system", outputs, b30.OUT).items())
+    historical = replay("system", outputs, b30.OUT, through=HERE.name)
+    for path, content in historical.items():
+        expected = subprocess.check_output(
+            ["git", "--no-replace-objects", "show", f"ad8ac9aeec8aede9387324fb0f4c81f9bc581fe4:ds_business_process/{path}"],
+            cwd=PROJECT,
+        )
+        assert content == expected, path
     baseline = Graph().parse(data=outputs["module"], format="turtle")
     ontology = PROJECT / "ontology/system/system.ttl"
-    actual = Graph().parse(ontology)
+    actual = Graph().parse(data=historical[ontology.relative_to(PROJECT)], format="turtle")
     assert actual.value(OFFICE_TOOL, SKOS.definition) == Literal(
         "General-purpose software used for office productivity or workplace communication, such as email, presentations or spreadsheets.",
         lang="en",
@@ -41,10 +48,10 @@ def test_office_tool_evidence_preserves_the_system_model():
     assert str(SOURCE) == record["url"]
     assert actual.value(SOURCE, DCTERMS.title) == Literal(record["title"], lang="en")
 
-    manifest = json.loads(ontology.with_name("manifest.json").read_text())
+    manifest = json.loads(historical[ontology.with_name("manifest.json").relative_to(PROJECT)])
     assert manifest["decisions"] == json.loads(outputs["manifest"])["decisions"] + [DECISION]
     assert manifest["triples"] == len(actual)
-    assert manifest["files"][ontology.name] == hashlib.sha256(ontology.read_bytes()).hexdigest()
+    assert manifest["files"][ontology.name] == hashlib.sha256(historical[ontology.relative_to(PROJECT)]).hexdigest()
 
     actual.remove((SOURCE, None, None))
     for predicate in (SKOS.definition, DCTERMS.source):
@@ -52,8 +59,8 @@ def test_office_tool_evidence_preserves_the_system_model():
         actual.remove((OFFICE_TOOL, predicate, None))
     assert isomorphic(baseline, actual)
 
-    with (PROJECT / "migration/system-term-map.csv").open(newline="") as stream:
-        current = {row["baseline_iri"]: row for row in csv.DictReader(stream)}
+    rows = historical[Path("migration/system-term-map.csv")].decode().splitlines()
+    current = {row["baseline_iri"]: row for row in csv.DictReader(rows)}
     previous = {row["baseline_iri"]: row for row in csv.DictReader(outputs["map"].splitlines())}
     assert current.keys() == previous.keys()
     for iri, row in current.items():
