@@ -6,17 +6,9 @@ The proposed change is in `personal-agent-skills` at `23d5481cb0b1e67808b176edee
 
 The shared check also ran against the exact 13-module downstream preview at `db2d5786888b93609e19b6bc47e748a79e2a0d4a`. The pin list came from the module and version folders in that assembled release.
 
-```text
-13 release packages are intact and conform over their closures
-13 selected packages have verified bibliography ownership and direct pins
-```
+The check reported `13 release packages are intact and conform over their closures` and `13 selected packages have verified bibliography ownership and direct pins`.
 
-To reproduce the downstream check, assemble the exact preview. Supply a pin file containing one module and version per line from the selected packages. From the shared skills checkout at the recorded commit, run the following command with the release directory and pins defined.
-
-```sh
-uv run --no-project --with rdflib --with pyshacl python skills/data/ontology/scripts/check_packages.py \
-  --releases "$release_packages" --expect "$pins" --bibliography-selection "$pins"
-```
+To reproduce the change, assemble the exact preview and write one module and version per line from the selected packages into a pin file. Run `check_packages.py` from the shared ontology skill. Pass the assembled package directory to `--releases` and the pin file to both `--expect` and `--bibliography-selection`.
 
 | Original record | SHA-256 |
 | --- | --- |
