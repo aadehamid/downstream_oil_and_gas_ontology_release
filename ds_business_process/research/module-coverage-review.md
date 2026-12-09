@@ -949,6 +949,22 @@ Approved scope. Provide architectural direction and requirements to Deliver and 
 
 Q101 checks which Information Technology process sets technology direction and assesses solution alignment. Its scope names the delivery handoff and preserves the authorities for exceptions. Q95 checks all four direct children. A refinery application design with a submitted exception should retain its delivery process and route the exception through the assigned authority.
 
+#### Acceptance, release and stewardship
+
+Perplexity identified a refinery laboratory system tender and a public-sector data ownership model. The original BPCL tender distinguishes design acceptance from testing and release. Section 2.2.7 requires the supplier to prepare the user acceptance plan, run tests with BPCL and submit the results. Migration to the production server follows BPCL's sign-off on user acceptance testing. The tender assigns acceptance to BPCL for this procurement. Each operator sets the release controls and assigns its own authorities. [BPCL tender, section 2.2.7, printed and PDF page 55](https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf)
+
+The UK government's Data ownership model assigns accountability for data meaning and quality to a data owner and day-to-day management to stewards. It describes government practice. Use it to compare responsibilities when an IT change includes a change to a governed data definition. [UK Government Data ownership model, section 6](https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model#data-ownership-roles-and-responsibilities)
+
+| Scenario | Process and handoff |
+| --- | --- |
+| Set standards for a new refinery application or review an architecture exception. | Set IT Strategy and Enterprise Architecture (DSBP-P-000911) assesses alignment and refers the exception to the assigned authority. |
+| Prepare, test and release a change to a laboratory application. | Deliver and Change IT Solutions (DSBP-P-000907) manages the technical work and transition. The assigned business users confirm acceptance under the release controls. |
+| Restore a live application after a failure. | Operate and Support IT Services (DSBP-P-000908) handles restoration and refers changes requiring a release to delivery. Manage Cybersecurity Risk (DSBP-P-000785) handles security responsibilities where the incident warrants a security response. |
+| Change the definition of a commercial product master field. | Manage Commercial Master Data Stewardship (DSBP-P-000596) retains the commercial data decision. Deliver and Change IT Solutions implements a software change where needed. |
+| Change a service platform's business configuration or a covered plant operating condition. | Manage Technology (DSBP-P-000665) covers service-side configuration. Manage Process Change (DSBP-P-000725) covers applicable plant changes. The assigned authorities apply the controls for the change. |
+
+These cases fit the four children covered by Q95 and the architecture handoff checked by Q101. The cases also exercise responsibilities outside the IT tree. [Delivery and support evidence](../batches/B166-it-delivery-and-support/README.md)
+
 ### Enterprise strategy and business opportunities
 
 DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling Functions and moves Develop Strategic Business Plan (DSBP-P-000144) under it. The decision also retires the predecessor's Commercial Development node. DSBP-DEC-0294 adds Evaluate Strategic Business Opportunities as a sibling of Develop Strategic Business Plan. [Decision register](../registers/decision-register.md)
