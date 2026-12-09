@@ -1,4 +1,5 @@
-# Q37b. Which value-stream steps and capabilities use a data product or a benchmark series?
+# Q37b. Which value-stream steps produce or consume a data product or link to a measure with benchmark series?
+# The series follows from its relationship to the measure. A step does not select a specific series here.
 PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
 PREFIX dprod: <https://www.omg.org/spec/DPROD/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>

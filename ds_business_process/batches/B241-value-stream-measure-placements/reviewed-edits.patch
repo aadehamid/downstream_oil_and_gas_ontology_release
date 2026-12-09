@@ -1,0 +1,150 @@
+diff --git a/migration/value-stream-approved.txt b/migration/value-stream-approved.txt
+index 5b43f3bd..38c92674 100644
+--- a/migration/value-stream-approved.txt
++++ b/migration/value-stream-approved.txt
+@@ -55,6 +55,9 @@ https://w3id.org/ds-bp/ontology/hasStage
+ https://w3id.org/ds-bp/ontology/informs
+ https://w3id.org/ds-bp/ontology/loopsTo
+ https://w3id.org/ds-bp/ontology/measure
++https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads
++https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel
++https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel
+ https://w3id.org/ds-bp/ontology/measureLink
+ https://w3id.org/ds-bp/ontology/modules/value-stream
+ https://w3id.org/ds-bp/ontology/outcome
+@@ -158,6 +161,8 @@ https://www.omg.org/spec/BPMN/2.0.2/PDF
+ https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf
+ https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/
+ https://www.phillips66lubricants.com/terms-conditions/
++https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html
++https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html
+ https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf
+ https://www.sec.gov/Archives/edgar/data/0001510295/000151029526000071/mpc-20260930.htm
+ https://www.sec.gov/Archives/edgar/data/1035002/000162828026067679/vlo-20260930.htm
+@@ -172,6 +177,7 @@ https://www.sec.gov/Archives/edgar/data/1694426/000162828026028274/dk-20260331.h
+ https://www.sec.gov/Archives/edgar/data/1741220/000164117225025975/form1-sa.htm
+ https://www.sec.gov/Archives/edgar/data/2080921/000119312526015868/d928360dex109.htm
+ https://www.valero.com/sites/default/files/valero-documents/2023-Valero-GTC-US-Domestic-Final.pdf
++https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf
+ https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf
+ https://www.worksafebc.com/en/law-policy/occupational-health-safety/searchable-ohs-regulation/ohs-guidelines/guidelines-part-04#SectionNumber:G4.22.2
+ https://www1.eere.energy.gov/manufacturing/eguide/iso_step_4_1.html
+diff --git a/migration/value-stream-term-map.csv b/migration/value-stream-term-map.csv
+index 5fa4bd9f..104af7a7 100644
+--- a/migration/value-stream-term-map.csv
++++ b/migration/value-stream-term-map.csv
+@@ -36,10 +36,10 @@ https://w3id.org/mpc/ontology/modules/value-stream/loopsTo,https://w3id.org/ds-b
+ https://w3id.org/mpc/ontology/modules/value-stream/measure,https://w3id.org/ds-bp/ontology/measure,modified,"property; its range, the kpi module's measure class, is left out until the kpi batch settles that class's IRI; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope"
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/market-price-calculation-validation--crack-spreads,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/market-price-calculation-validation--rm-margin-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--crack-spreads,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--crack-spreads,https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads,modified,Reconnected to the public measure and comparative evidence under DSBP-DEC-0381.
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--distribution-cost-per-barrel,,excluded,"measure link; excluded: decision pack 1, decision 4 puts distribution cost per barrel in the company layer (DSBP-DEC-0109)"
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--refining-opex-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--rm-margin-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--refining-opex-per-barrel,https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel,modified,Reconnected to the public measure and comparative evidence under DSBP-DEC-0381.
++https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--rm-margin-per-barrel,https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel,modified,Reconnected to the public measure and comparative evidence under DSBP-DEC-0381.
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--turnaround-cost-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/benchmarks,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks,retained,kept as 1.2 has it (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/informs,https://w3id.org/ds-bp/ontology/measure-relationship/informs,retained,kept as 1.2 has it (DSBP-DEC-0109)
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index a4032d70..618fe4a8 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -53,7 +53,8 @@
+     "DSBP-DEC-0176",
+     "DSBP-DEC-0308",
+     "DSBP-DEC-0321",
+-    "DSBP-DEC-0326"
++    "DSBP-DEC-0326",
++    "DSBP-DEC-0381"
+   ],
+   "questions": {
+     "10": [
+@@ -61,16 +62,16 @@
+       "q10b-value-stream-processes"
+     ]
+   },
+-  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency.",
++  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence.",
+   "owed": {
+     "backcasting": "Repoint the capability when the core Backcasting process is available.",
+-    "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
++    "kpi": "The two market-price links need evidence for the exact use. The historical turnaround cost per barrel remains held and its dollar-valued successor requires its own placement decision.",
+     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
+   },
+-  "triples": 1585,
++  "triples": 1630,
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+-    "value-stream.ttl": "86b6185c732cb314db40e375f93321c556d3d686e2016984660cab9a06703ce9"
++    "value-stream.ttl": "f15676ee01e405445c6a8349e72a25bbc320d26aec8acf3149fbd29d09eb824b"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index ef87380d..221db4b4 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -995,6 +995,9 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     skos:notation "p-performance-tracking-analysis"^^xsd:string ;
+     skos:prefLabel "Performance Tracking and Analysis"@en ;
+     skos:scopeNote "Use the plan and assumptions in force for the period being assessed. A separate hindsight or retrospective model, where a business uses one, is outside this definition. The definition names no process that receives the findings. The core retains Regional Backcasting and Distribution Backcasting as distinct comparisons."@en ;
++    dsbp:measureLink <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads>,
++        <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel>,
++        <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> ;
+     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156>,
+         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
+     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/performance-management-backcasting> .
+@@ -1766,3 +1769,51 @@ dsbp:ValueStreamProcess a owl:Class ;
+         <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     skos:definition "A unit of work defined for a stage of a value stream."@en ;
+     skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .
++
++<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads> a dsbp:MeasureLink ;
++    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."^^xsd:string ;
++    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
++        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
++        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
++    skos:scopeNote "Use the comparable market, product ratio, price basis and period. Compare the realized margin with the external spread to explain differences."@en ;
++    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> ;
++    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> .
++
++<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel> a dsbp:MeasureLink ;
++    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."^^xsd:string ;
++    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
++        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
++        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
++    skos:scopeNote "Use the expense scope and throughput basis that apply to the assessed period. Record treatment of depreciation, planned turnaround and included logistics expenses."@en ;
++    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000012> ;
++    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
++
++<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> a dsbp:MeasureLink ;
++    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."^^xsd:string ;
++    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
++        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
++        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
++    skos:scopeNote "Use the refinery scope, barrel denominator and margin adjustments that apply to the assessed results."@en ;
++    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000010> ;
++    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
++
++<https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Q3 2025, earnings release PDF pp. 13 and 25"@en ;
++    dcterms:issued "2025-10-23"^^xsd:date ;
++    dcterms:publisher "Valero Energy Corporation"@en ;
++    dcterms:title "Valero Energy Reports Third Quarter 2025 Results"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Q3 2025, Refining & Marketing and Operating Statistics"@en ;
++    dcterms:issued "2025-11-04"^^xsd:date ;
++    dcterms:publisher "Marathon Petroleum Corporation"@en ;
++    dcterms:title "Marathon Petroleum Corp. Reports Third-Quarter 2025 Results"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Q3 2025, Market Indicators and Notes 10 and 11"@en ;
++    dcterms:issued "2025-10-30"^^xsd:date ;
++    dcterms:publisher "PBF Energy Inc."@en ;
++    dcterms:title "PBF Energy Announces Third Quarter 2025 Results and Declares Dividend of $0.275 per Share"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .

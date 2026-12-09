@@ -231,6 +231,11 @@
       "regression/fixtures/benchmark-series-placement.ttl"
     ]
   },
+  "value-stream-measure-links": {
+    "modules": ["core", "kpi", "value-stream"],
+    "default_graph_shapes": ["value-stream"],
+    "queries": ["q116-value-stream-measure-links"]
+  },
   "reference-placement": {
     "modules": [
       "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",

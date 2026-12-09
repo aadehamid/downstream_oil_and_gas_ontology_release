@@ -53,7 +53,8 @@
     "DSBP-DEC-0176",
     "DSBP-DEC-0308",
     "DSBP-DEC-0321",
-    "DSBP-DEC-0326"
+    "DSBP-DEC-0326",
+    "DSBP-DEC-0381"
   ],
   "questions": {
     "10": [
@@ -61,16 +62,16 @@
       "q10b-value-stream-processes"
     ]
   },
-  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency.",
+  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency. B241 connects three Performance Tracking and Analysis uses to the KPI catalogue and cited issuer evidence.",
   "owed": {
     "backcasting": "Repoint the capability when the core Backcasting process is available.",
-    "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
+    "kpi": "The two market-price links need evidence for the exact use. The historical turnaround cost per barrel remains held and its dollar-valued successor requires its own placement decision.",
     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
   },
-  "triples": 1585,
+  "triples": 1630,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "86b6185c732cb314db40e375f93321c556d3d686e2016984660cab9a06703ce9"
+    "value-stream.ttl": "f15676ee01e405445c6a8349e72a25bbc320d26aec8acf3149fbd29d09eb824b"
   }
 }

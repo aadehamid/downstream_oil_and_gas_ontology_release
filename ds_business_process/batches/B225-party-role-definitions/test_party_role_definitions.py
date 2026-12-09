@@ -85,7 +85,11 @@ def test_value_stream_resolves_the_shared_bibliography_through_party():
     prior = replay("value-stream", *predecessor, through="B194-value-stream-definition-evidence")
     current = replay("value-stream", *predecessor, through=HERE.name)
     for path, content in current.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        expected = subprocess.check_output(
+            ["git", "--no-replace-objects", "show", f"74e862551d18e79a0bb5289510137067d475a9da:ds_business_process/{path}"],
+            cwd=PROJECT,
+        )
+        assert expected == content, path
     path = Path("ontology/value-stream/value-stream.ttl")
     before = Graph().parse(data=prior[path], format="turtle")
     after = Graph().parse(data=current[path], format="turtle")

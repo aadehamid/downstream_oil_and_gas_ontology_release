@@ -995,6 +995,9 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
     skos:notation "p-performance-tracking-analysis"^^xsd:string ;
     skos:prefLabel "Performance Tracking and Analysis"@en ;
     skos:scopeNote "Use the plan and assumptions in force for the period being assessed. A separate hindsight or retrospective model, where a business uses one, is outside this definition. The definition names no process that receives the findings. The core retains Regional Backcasting and Distribution Backcasting as distinct comparisons."@en ;
+    dsbp:measureLink <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads>,
+        <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel>,
+        <https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> ;
     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000156>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000208> ;
     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/performance-management-backcasting> .
@@ -1766,3 +1769,51 @@ dsbp:ValueStreamProcess a owl:Class ;
         <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
     skos:definition "A unit of work defined for a stage of a value stream."@en ;
     skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .
+
+<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--crack-spreads> a dsbp:MeasureLink ;
+    dcterms:bibliographicCitation "The linked Q3 2025 market indicator and operating statistics tables compare realized margin with external market references. See the Market Indicators table and Note 10 for the explicit benchmark comparison."^^xsd:string ;
+    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
+        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
+        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
+    skos:scopeNote "Use the comparable market, product ratio, price basis and period. Compare the realized margin with the external spread to explain differences."@en ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks> .
+
+<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--refining-opex-per-barrel> a dsbp:MeasureLink ;
+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 11 report refining operating expense or operating cost per throughput barrel."^^xsd:string ;
+    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
+        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
+        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
+    skos:scopeNote "Use the expense scope and throughput basis that apply to the assessed period. Record treatment of depreciation, planned turnaround and included logistics expenses."@en ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000012> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
+
+<https://w3id.org/ds-bp/ontology/measure-link/performance-tracking-analysis--rm-margin-per-barrel> a dsbp:MeasureLink ;
+    dcterms:bibliographicCitation "The linked Q3 2025 operating statistics and Note 10 report realized refining margin per barrel as financial and operating performance."^^xsd:string ;
+    dcterms:source <https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf>,
+        <https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html>,
+        <https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> ;
+    skos:scopeNote "Use the refinery scope, barrel denominator and margin adjustments that apply to the assessed results."@en ;
+    dsbp:measure <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000010> ;
+    dsbp:relationship <https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance> .
+
+<https://www.valero.com/sites/default/files/valero-documents/2025-10/VLO%203Q25%20Earnings%20Release.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Q3 2025, earnings release PDF pp. 13 and 25"@en ;
+    dcterms:issued "2025-10-23"^^xsd:date ;
+    dcterms:publisher "Valero Energy Corporation"@en ;
+    dcterms:title "Valero Energy Reports Third Quarter 2025 Results"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.prnewswire.com/news-releases/marathon-petroleum-corp-reports-third-quarter-2025-results-302603795.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Q3 2025, Refining & Marketing and Operating Statistics"@en ;
+    dcterms:issued "2025-11-04"^^xsd:date ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corp. Reports Third-Quarter 2025 Results"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.prnewswire.com/news-releases/pbf-energy-announces-third-quarter-2025-results-and-declares-dividend-of-0-275-per-share-302599304.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Q3 2025, Market Indicators and Notes 10 and 11"@en ;
+    dcterms:issued "2025-10-30"^^xsd:date ;
+    dcterms:publisher "PBF Energy Inc."@en ;
+    dcterms:title "PBF Energy Announces Third Quarter 2025 Results and Declares Dividend of $0.275 per Share"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .

@@ -1,6 +1,6 @@
 relation,kind,links
 https://w3id.org/ds-bp/ontology/consumes,https://w3id.org/ds-bp/ontology/placement-kind/context,0
-https://w3id.org/ds-bp/ontology/measureLink,https://w3id.org/ds-bp/ontology/placement-kind/context,0
+https://w3id.org/ds-bp/ontology/measureLink,https://w3id.org/ds-bp/ontology/placement-kind/context,3
 https://w3id.org/ds-bp/ontology/officeLane,https://w3id.org/ds-bp/ontology/placement-kind/context,7
 https://w3id.org/ds-bp/ontology/priceOf,https://w3id.org/ds-bp/ontology/placement-kind/context,12
 https://w3id.org/ds-bp/ontology/produces,https://w3id.org/ds-bp/ontology/placement-kind/owning-process,0
