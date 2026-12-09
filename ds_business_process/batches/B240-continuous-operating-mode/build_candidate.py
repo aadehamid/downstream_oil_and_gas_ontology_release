@@ -63,7 +63,9 @@ def build():
     for row in terms:
         if row["new_iri"] in {str(concept) for concept in DEFINITIONS}:
             row["status"] = "modified"
-            row["note"] = "B240 distinguishes ongoing operation from scheduled or triggered process instances."
+            row["note"] = "DSBP-DEC-0380 distinguishes ongoing operation from scheduled or triggered process instances."
+            if row["new_iri"] == str(DS.OperatingMode):
+                row["note"] += " The definition drops the (Q6) cross-reference and the decision records the trace."
     return graph, rows, approved, terms, sources, facts, removals, table
 
 

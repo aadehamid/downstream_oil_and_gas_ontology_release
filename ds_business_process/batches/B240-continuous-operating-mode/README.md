@@ -6,6 +6,8 @@ Use the process scope note to record the scheduled or triggered activities withi
 
 The two reviews under DSBP-DEC-0104 supported updating the scheme while preserving its three identifiers and the one-mode rule. The second review asked for wording that distinguishes ongoing work from a responsibility that merely stays assigned. The model still records its 91 previous Continuous assignments. The 17 [provisional assignments](provisional-assignments.csv) require confirmation of the work or trigger. They do not serve as confirmed examples.
 
+The formula and timing of performance reporting remain open for DSBP-P-000127 and DSBP-P-000223. Replace the inherited editorial claims about recorded cadence in the batch that confirms those assignments.
+
 ## Evidence
 
 NIST SP 800-137 uses continuous monitoring for work that collects data at discrete intervals. Its footnote describes a minimum frequency sufficient for risk decisions in that context. NIST SP 800-37 Revision 2 describes ongoing authorization that uses both time-driven and event-driven decisions. These are examples for interpreting the scheme. [NIST SP 800-137, printed p. 1, footnote 2](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf) · [NIST SP 800-37 Revision 2, Appendix F, printed pp. 139 and 153](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf)
@@ -18,4 +20,4 @@ IPLOM describes hourly yield reconciliation, KPI availability and aggregation at
 
 I checked the original sources after comparing the definitions and operator examples with Perplexity. The NIST SP 800-137 capture has SHA-256 `2d1c0bf459f5e1bfd41ceb5eac83bf62e4c34bf08e2e7088b37cb73a11442b98`.
 
-[Q115](../../regression/queries/q115-operating-mode-boundaries.rq) checks the scope of all three modes and cadence. The batch test checks that the reference edit preserves every process assignment and keeps the provisional cases out of confirmed examples.
+[Q115](../../regression/queries/q115-operating-mode-boundaries.rq) checks the scope of all three modes and cadence. The batch test checks that the reference edit preserves every process assignment, including the 17 provisional cases.

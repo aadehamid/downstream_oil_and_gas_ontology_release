@@ -1784,13 +1784,25 @@ def test_core_vocabulary_preserves_the_protected_release_with_reviewed_changes()
         builder.PROJECT / "batches/B191-core-party-reference-evidence/core-reviewed-evidence.ttl"
     )
     reviewed += follow_up
+    operating_mode = Namespace("https://w3id.org/ds-bp/ontology/")
+    operating_terms = {operating_mode.OperatingMode, operating_mode["operating-mode/continuous"]}
+    assert operating_terms <= set(successors.values())
+    mode_answers = builder.PROJECT / "regression/answers/q115-operating-mode-boundaries.csv"
+    with mode_answers.open(newline="", encoding="utf-8") as stream:
+        mode_definitions = {
+            URIRef(item["term"]): Literal(item["definition"], lang="en")
+            for item in csv.DictReader(stream) if URIRef(item["term"]) in operating_terms
+        }
+    assert set(mode_definitions) == operating_terms
+    for term, definition in mode_definitions.items():
+        reviewed.set((term, SKOS.definition, definition))
     changed_definitions = {
         triple for triple in expected
         if triple[1] == SKOS.definition and any(
             value != triple[2] for value in reviewed.objects(triple[0], SKOS.definition)
         )
     }
-    assert len(changed_definitions) == 21
+    assert len(changed_definitions) == 23
     changed_terms = {term for term, _, _ in changed_definitions}
     for entry in rows:
         term = URIRef(entry["new_iri"])
@@ -1798,6 +1810,8 @@ def test_core_vocabulary_preserves_the_protected_release_with_reviewed_changes()
         if term in changed_terms:
             assert set(core.objects(term, SKOS.definition)) == set(reviewed.objects(term, SKOS.definition))
             decision = "DSBP-DEC-0323" if (term, SKOS.definition, None) in follow_up else "DSBP-DEC-0321"
+            if term in operating_terms:
+                decision = "DSBP-DEC-0380"
             assert decision in entry["note"]
     assert expected - set(core) == changed_definitions
     stage = runpy.run_path(str(builder.REPO / builder.CORE_STAGE))["prepare_core"]

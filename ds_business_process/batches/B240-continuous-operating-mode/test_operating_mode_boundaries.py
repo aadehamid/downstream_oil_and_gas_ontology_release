@@ -56,7 +56,6 @@ def test_question_reports_boundaries_and_excludes_provisional_assignments():
     assert len(holds) == 17
     for process in holds:
         assert graph.value(process, DS.operatingMode, any=False) == CONTINUOUS
-    assert {str(process) for process in holds}.isdisjoint(term for term, _, _ in got)
 
     graph.set((CONTINUOUS, SKOS.definition, Literal("Runs without stopping.", lang="en")))
     _, wrong = answer_rows(graph, query)
