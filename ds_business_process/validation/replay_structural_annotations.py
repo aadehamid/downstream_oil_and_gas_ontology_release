@@ -17,7 +17,7 @@ INPUTS = {
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting",
             "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup",
             "B205-ethanol-qudt-units", "B209-effluent-measures",
-            "B213-water-stress-accounting", "B217-total-water-consumption"),
+            "B213-water-stress-accounting", "B217-total-water-consumption", "B247-publisher-version-evidence"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope"),
     "system": ("B30-system-module", "B179-office-tool-evidence", "B242-system-application-kind"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
@@ -29,7 +29,7 @@ INPUTS = {
               "B216-party-agreement-definitions", "B225-party-role-definitions",
               "B231-party-tax-identifier", "B232-party-industry-code", "B234-party-offboarding",
               "B237-party-lifecycle", "B238-party-identifier-split", "B239-party-relationship-scope",
-              "B243-party-legacy-identifier"),
+              "B243-party-legacy-identifier", "B247-publisher-version-evidence"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

@@ -26,7 +26,7 @@ def test_legacy_identifier_keeps_its_identity_and_records_evidence():
     inputs = predecessor_outputs("party")
     before = replay("party", *inputs, through="B239-party-relationship-scope")
     after = replay("party", *inputs, through=HERE.name)
-    for path, data in after.items():
+    for path, data in replay("party", *inputs).items():
         assert (PROJECT / path).read_bytes() == data, path
     assert before[SHAPES] == after[SHAPES]
     old = Graph().parse(data=before[PARTY], format="turtle")

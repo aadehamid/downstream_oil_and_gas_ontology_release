@@ -904,10 +904,24 @@ def test_k8_one_source_has_one_record(module, source_records):
 
 
 def test_the_source_register_lists_the_batch_sources():
+    from ds_business_process.registers.build_source_register import SOURCE_CORRECTIONS
+
+    original = "batches/B35-kpi-module/sources.csv"
+    corrections = {
+        key: (location, successor)
+        for previous, location, keys in SOURCE_CORRECTIONS if previous == original
+        for key, successor in keys.items()
+    }
     with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["address"]: r for r in csv.DictReader(fh)}
-    for r in read_csv(HERE / "sources.csv"):
-        assert rows[r["url"]]["listed_in"] == "batches/B35-kpi-module/sources.csv", r["url"]
+    for source in read_csv(HERE / "sources.csv"):
+        key = source["key"]
+        location, successor = corrections.get(key, (original, key))
+        row = rows[source["url"]]
+        assert (row["listed_in"], row["key"]) == (location, successor), source["url"]
+        if key in corrections:
+            assert row["note"] == f"Corrects {key} in {original}."
+
 
 
 # The checks and the map -------------------------------------------------------------------------------------------
@@ -1005,7 +1019,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
     for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
-                 "eia-856-evidence.csv", "eia-819-evidence.csv", "cftc-report-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
+                 "eia-856-evidence.csv", "eia-819-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
     ids_path = scratch_batch / "inputs" / "measure-ids.csv"
@@ -1224,9 +1238,8 @@ def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
     sources = {URIRef(quotes[key]["url"]) for key in ("WH1", "WH3")}
     assert all(str(source).startswith("https://www.cftc.gov/") for source in sources)
     assert all(str(source).endswith("/index.htm") for source in sources)
-    datasets = {URIRef(quotes[key]["url"]) for key in ("CFTC-D1", "CFTC-D2")}
-    assert set(module.objects(measure, DCTERMS.source)) == sources | datasets
-    assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3", "CFTC-D1", "CFTC-D2"))
+    assert set(module.objects(measure, DCTERMS.source)) == sources
+    assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
     nature = DS["measure-nature/market"]
     assert (nature, DCTERMS.source, URIRef(quotes["WH1"]["url"])) in module
     assert all("search-result" not in str(note) for note in module.objects(nature, SKOS.editorialNote))
@@ -1637,13 +1650,13 @@ def fresh(tmp_path_factory):
 B35_PRE_REPOINT_HASHES = {
     "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "da6d483f51e883a59ac027c154b44431e1d7ea0382027d5bb64cc23a8487f634",
+    "approved": "9df65eac83288e7235c22d225284a0a58d0d3520dfd230917de939a9a4bb3e9c",
     "answer:q33b-measure-of-process": "d64935443ab1e487d91623575dbcde8c76d02452b0c60a9c1c51fd932ffd5b3f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
     "links": "80cedeae4c16dc3f5f9abd9608859c10dccb9e459d51b7b1563f5cadf0af91f3",
-    "manifest": "0dabfe43c12febaa010c6035a61f0be4457ce3e9659e3b6425d20f2f54cf0f91",
-    "module": "3d32c34077ffe1eb0a3642c06dc915c4f745fad4735bc0abfe36797a49db86dd",
+    "manifest": "2a43baeb3925b0bdd67cda0703c82d4f67d6c8bbaba38dbdf4dd7cccaffee13c",
+    "module": "f08dd9c65ee1c72fdc7394212366c5aaf70c11c5caef35427dcba0687fe78c70",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
     "answer:q34b-measure-components": "e42527aeab3263150773db689d99a71e5ea94324d284485ecfd360ce02a064a9",
     "answer:q28-measure-population": "b1e194f4e43e36223951f8a83fb99583139a9c2359ef2caaec5fc7e6034d8255",

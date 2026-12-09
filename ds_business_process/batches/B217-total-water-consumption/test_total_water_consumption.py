@@ -26,7 +26,7 @@ def test_named_total_uses_the_matching_reporting_basis_and_pinned_unit():
     predecessor = predecessor_outputs("kpi")
     previous = replay("kpi", *predecessor, through="B213-water-stress-accounting")
     current = replay("kpi", *predecessor, through=HERE.name)
-    assert all((PROJECT / path).read_bytes() == data for path, data in current.items())
+    assert all((PROJECT / path).read_bytes() == data for path, data in replay("kpi", *predecessor).items())
     before = Graph().parse(data=previous[TURTLE], format="turtle")
     after = Graph().parse(data=current[TURTLE], format="turtle")
     assert not kpi_catalogue_findings(after, DS)

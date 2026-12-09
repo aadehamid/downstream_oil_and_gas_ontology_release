@@ -227,6 +227,9 @@ def test_feedstock_correction_cannot_take_over_a_different_source(tmp_path, monk
     content = path.read_text(encoding="utf-8")
     path.write_text(content.replace("/ex10-12.htm", "/ex10-13.htm"), encoding="utf-8")
     monkeypatch.setattr(reg, "BATCHES", batches)
+    monkeypatch.setattr(reg, "SOURCE_CORRECTIONS", (
+        (reg.FEEDSTOCK_ORIGINAL, reg.FEEDSTOCK_CORRECTION, reg.FEEDSTOCK_CORRECTED_KEYS),
+    ))
     with pytest.raises(ValueError, match="must match the original source address in batches/B91-"):
         reg._batch_rows()
 

@@ -83,7 +83,7 @@ def checked_passage(row: dict) -> bool:
     method = row["read_method"]
     return (row["verdict"] in QUOTED and d._is_date(row["access_date"]) and bool(row["passage"].strip())
             and (method in {"tinyfish-markdown", "chrome-fetch", "firecrawl-directQuote", "firecrawl-markdown",
-                            "curl-pdftotext", "perplexity-context-markdown", "Publisher dataset metadata API"}
+                            "curl-pdftotext", "perplexity-context-markdown"}
                  or method.startswith(("TinyFish fetch_content, ", "opened PDF, ", "opened XLSX, "))))
 
 
@@ -128,7 +128,6 @@ RIGHTS = "Pre-release working copy. On release this module is licensed under CC 
 # companies, and the batch opened three refiners' releases (B35-R1 to R4, B35-U2). The current text asks for a fatality
 # rate, not a count, so the fatality count rests on BLS's census instead (WC32).
 ADDED_EVIDENCE = {
-    "futures-open-interest": ["CFTC-D1", "CFTC-D2"],
     "advanced-biofuels-revenue": ["B35-S1", "B35-S10"],
     "advanced-biofuels-market-share": ["B35-S1", "B35-S10"],
     "work-related-fatalities": ["WC32"],
@@ -290,11 +289,6 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
-    "futures-open-interest": (
-        "The number of outstanding contracts in a commodity futures market at the report date, by trader category. "
-        "The CFTC publishes futures-only and futures-and-options combined figures. Its disaggregated reports use "
-        "four categories: producer/merchant/processor/user, swap dealers, managed money, and other reportables."
-    ),
     "crude-unit-operable-capacity": (
         "The processing capacity of atmospheric crude oil distillation units that qualifies as operating or idle "
         "at the start of the reporting period, expressed on a calendar-day basis. Scope: Include capacity in "

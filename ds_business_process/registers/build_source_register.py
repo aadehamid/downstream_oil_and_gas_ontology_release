@@ -51,6 +51,49 @@ FEEDSTOCK_CORRECTED_KEYS = {
     "vertex-equilon-2022-crude-supply": "vertex-shell-2022-crude-feedstock-supply",
 }
 SOURCE_CORRECTIONS = (
+    (
+        "batches/B32-party-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "ecfr-26-48-4081-1",
+            "ecfr-40-63-11100",
+            "ecfr-40-63-11132",
+        )},
+    ),
+    (
+        "batches/B33-market-data-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "ecfr-renewable-definitions",
+            "ecfr-rin-generation",
+        )},
+    ),
+    (
+        "batches/B35-kpi-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "kpi-wc17",
+            "kpi-wc18",
+            "kpi-wc20",
+            "kpi-wc31",
+            "kpi-wc33",
+            "kpi-wc34",
+            "kpi-wc8",
+            "kpi-we1",
+            "kpi-we10",
+            "kpi-we13",
+            "kpi-we18",
+            "kpi-we19",
+            "kpi-we2",
+            "kpi-we23",
+            "kpi-we24",
+            "kpi-we4",
+            "kpi-we7",
+            "kpi-wf39",
+            "kpi-wh7",
+            "kpi-wi27",
+        )},
+    ),
     (FEEDSTOCK_ORIGINAL, FEEDSTOCK_CORRECTION, FEEDSTOCK_CORRECTED_KEYS),
     (
         "batches/B182-safety-reporting-boundaries/sources.csv",

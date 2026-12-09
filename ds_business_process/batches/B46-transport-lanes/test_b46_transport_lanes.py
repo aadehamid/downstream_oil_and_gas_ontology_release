@@ -401,8 +401,8 @@ def test_t8_consistent(module):
 
 def test_t9_builder_reproduces_the_merged_b46_snapshot(outputs):
     expected = {
-        "manifest": "90d372e47f310dd40f84891df624e8c50fc4a4e113396946fa349a8ef19e7f43",
-        "module": "089450028eeb920a18712c8786fa18cb94c4f6d45accf38f44958a592e386a8f",
+        "manifest": "65a0a57102a9276e541281efe683ab656c7bf1cd2c34bb5c137176b5904c5819",
+        "module": "7d36fe4f35cce29ba684742fb8036a65824ff8aa17bc22b514b7706757e9b5bc",
         "shapes": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
     }
     assert {key: hashlib.sha256(text.encode("utf-8")).hexdigest() for key, text in outputs.items()} == expected

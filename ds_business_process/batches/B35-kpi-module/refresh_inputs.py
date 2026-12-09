@@ -192,7 +192,6 @@ def main(research: Path, copy: bool = True) -> None:
     quotes += read(HERE / "workforce-and-loading-evidence.csv")
     quotes += read(HERE / "eia-856-evidence.csv")
     quotes += read(HERE / "eia-819-evidence.csv")
-    quotes += read(HERE / "cftc-report-evidence.csv")
     for q in quotes:
         q["url"] = SAME_SOURCE.get(q["url"], q["url"])
         if q["verdict"] == "failed":

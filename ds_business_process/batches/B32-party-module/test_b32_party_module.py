@@ -1160,9 +1160,9 @@ HISTORICAL_OUTPUT_HASHES = {
     "shapes": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",
     "answer:q20-roles-one-party": "3d75e0cf070a1378a5b91b4e7d64199cea5fba28928d23e50dbcb920b0e461fe",
     "approved": "987162e201c3c6f2a5a2388325738f283c75616165971ecc24c11c0c0d26e68c",
-    "manifest": "9c8660598e60ad65a4b1d5368f60ab367c13a5b3ffb81af9492b68b3b07fdbfd",
+    "manifest": "ab3640a5be9f4be1a1e0142e56f83708e04acd72d8e732f4143a9992247abef1",
     "map": "5f4506fd48fc238ee4a1c1787d63a3ecb55cd793ab34380109f8a5da33416121",
-    "module": "f7657297f2c6efbfde91d78ab7353cf09520bac373dd00356a9c3225d4219a5a",
+    "module": "edc5aa1ef42be6a6fa6e66694390a7ab876f2274d276fa82d7efae1a7a4f944b",
 }
 
 
