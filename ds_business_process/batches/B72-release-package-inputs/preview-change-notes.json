@@ -51,12 +51,14 @@
   "party": {
     "1.0.0-rc.6": {
       "requires": {
-        "core": "1.0.0-rc.3"
+        "core": "1.0.0-rc.3",
+        "organization": "1.0.0-rc.3"
       },
       "changes": [
         "Major meaning change within the unissued candidate. Narrow Rack customer and Bulk customer to resale purchases using EIA reporting categories (DSBP-DEC-0279).",
         "Patch clarification. Use qualifying resale purchases as evidence for dated account classification and record the lifting guidance in the local transaction modeling note (DSBP-DEC-0282).",
-        "Minor additive provenance. Cite the original operator filing for rack and bulk end users through Core's existing bibliography."
+        "Minor additive provenance. Cite the original operator filing for rack and bulk end users through Core's existing bibliography.",
+        "Dependency pin. Load organization 1.0.0-rc.3 for the existing GLEIF bibliography record used by the Party parent comparison (DSBP-DEC-0389)."
       ]
     }
   },
