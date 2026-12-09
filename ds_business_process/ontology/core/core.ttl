@@ -12030,16 +12030,21 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000896> a skos:Concept ;
     dcterms:source <https://corporate.exxonmobil.com/locations/netherlands/our-operations>,
+        <https://lubricants.totalenergies.com/industry/your-industrial-sector/transport-equipment/totalenergies-special-lubricants-and-greases>,
+        <https://www.fuchs.com/es/en/products/product-program/lubricating-greases/lubricating-grease-manufacturing/>,
+        <https://www.fuchs.com/fileadmin/Home/Contentseiten/Finanzen/Annual_Report_EN/Annual_Report_2015_EN.pdf>,
         <https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf>,
         <https://www.sec.gov/Archives/edgar/data/2026793/000119312524229454/d824889df1a.htm>,
+        <https://www.shell.com/business-customers/industrial-lubricants-and-specialty-fluids-for-business/news-and-media-releases/2026/shell-starts-production-at-its-grease-manufacturing-plant-in-indonesia.html>,
         <https://www.shell.com/business-customers/marine/news-and-media-releases/news-and-media-2016/shell-indonesia-lubes-plant-producing-marine-lubricants.html> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> ;
-    skos:changeNote "B140 adds this process under DSBP-DEC-0265."@en ;
+    skos:changeNote "B140 adds this process under DSBP-DEC-0265."@en,
+        "B212 records grease manufacture under DSBP-DEC-0352."@en ;
     skos:definition "Produce finished lubricants from base oils and applicable additives according to an established formulation."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000896" ;
     skos:prefLabel "Manufacture Finished Lubricants"@en ;
-    skos:scopeNote "Use purchased or internally produced base oils. Include the applicable production checks and product release. Fill and package where the product ships in containers. Hand off bulk product for the applicable loading and dispatch steps. Dispatch Products from Production Sites records physical departure or crossing the outbound shipping interface. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
+    skos:scopeNote "Use purchased or internally produced base oils. Include liquid lubricant blending and grease manufacture. For the applicable grease formulation, include forming a thickener and finishing the grease to its specified consistency. Include the applicable production checks and product release. Fill and package where the product ships in containers. Hand off bulk product for the applicable loading and dispatch steps. Dispatch Products from Production Sites records physical departure or crossing the outbound shipping interface. Use technical development for new formulation trials and the existing commercial processes for distribution and engine oil licensing."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000897> a skos:Concept ;
@@ -12429,6 +12434,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:hasVersion "Research tasks section live edition"@en ;
     dcterms:publisher "TotalEnergies Lubmarine"@en ;
     dcterms:title "CRES Research Center"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://lubricants.totalenergies.com/industry/your-industrial-sector/transport-equipment/totalenergies-special-lubricants-and-greases> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher product overview as read 8 December 2026"@en ;
+    dcterms:publisher "TotalEnergies Lubrifiants"@en ;
+    dcterms:title "TotalEnergies Special Lubricants and Greases for the Car Manufacturing Industry"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://marathonarcorewards.com/faq> a dcterms:BibliographicResource ;
@@ -14634,6 +14645,18 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Introduction TITAN GT1 FLEX 34 SAE 5W-30"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.fuchs.com/es/en/products/product-program/lubricating-greases/lubricating-grease-manufacturing/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher process page as read 8 December 2026"@en ;
+    dcterms:publisher "FUCHS Lubricantes"@en ;
+    dcterms:title "Manufacturing of Lubricating Greases"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.fuchs.com/fileadmin/Home/Contentseiten/Finanzen/Annual_Report_EN/Annual_Report_2015_EN.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2015 annual report"@en ;
+    dcterms:publisher "FUCHS Petrolub"@en ;
+    dcterms:title "Annual Report 2015 - Setting Standards Worldwide"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.gov.uk/dispose-hazardous-waste/producers-and-holders> a dcterms:BibliographicResource ;
     dcterms:hasVersion "GOV.UK revision of 29 January 2025"@en ;
     dcterms:issued "2025-01-29"^^xsd:date ;
@@ -14946,6 +14969,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Chevron Corporation"@en ;
     dcterms:title "Chevron Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
     dsbp:accessDate "2026-11-24"^^xsd:date .
+
+<https://www.shell.com/business-customers/industrial-lubricants-and-specialty-fluids-for-business/news-and-media-releases/2026/shell-starts-production-at-its-grease-manufacturing-plant-in-indonesia.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "15 September 2026 announcement"@en ;
+    dcterms:issued "2026-09-15"^^xsd:date ;
+    dcterms:publisher "Shell"@en ;
+    dcterms:title "Shell Starts Production at its Grease Manufacturing Plant in Indonesia"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/my-work-space/documents/supplier-quality-manual-versionnine.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "April 2025 edition"@en ;
