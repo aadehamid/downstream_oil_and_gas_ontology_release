@@ -1,0 +1,125 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 3bfda384..7e62510b 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -1,6 +1,7 @@
+ https://cnrgfleet.com/cardlock-fueling
+ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
+ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
++https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm
+ https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
+ https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
+ https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+@@ -151,11 +152,14 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBB
+ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132
+ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
+ https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
++https://www.eia.gov/survey/form/eia_820/instructions.pdf
++https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf
+ https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
+ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
+ https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
+ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
++https://www.legislation.gov.uk/ukpga/2006/46/section/86
+ https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+ https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
+ https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index dd49a6d9..b3fbd986 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -32,7 +32,8 @@
+     "DSBP-DEC-0322",
+     "DSBP-DEC-0323",
+     "DSBP-DEC-0324",
+-    "DSBP-DEC-0350"
++    "DSBP-DEC-0350",
++    "DSBP-DEC-0351"
+   ],
+   "questions": {
+     "19": [
+@@ -61,12 +62,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations.",
+-  "triples": 1442,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests.",
++  "triples": 1469,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "6c80c7ad9e8e33a28e4abe37a5d3590bf443e4dc15c6c90b4e5f9b7ecd390dfb"
++    "party.ttl": "58051277c641a8c652a617e91bc6632fe8ee77b8edc97e1d6c3907619bdf4c97"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 1f1fb826..73dd075e 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -612,6 +612,7 @@ dsbp:Organization a owl:Class ;
+     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
++    dcterms:source <https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> ;
+     skos:definition "The address a party's invoices go to."@en ;
+     skos:inScheme dsbp:address-usage ;
+     skos:notation "billing" ;
+@@ -619,6 +620,8 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:address-usage .
+ 
+ <https://w3id.org/ds-bp/ontology/address-usage/mailing> a skos:Concept ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.eia.gov/survey/form/eia_820/instructions.pdf> ;
+     skos:definition "The address a party receives mail at."@en ;
+     skos:inScheme dsbp:address-usage ;
+     skos:notation "mailing" ;
+@@ -626,6 +629,7 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:address-usage .
+ 
+ <https://w3id.org/ds-bp/ontology/address-usage/operating-location> a skos:Concept ;
++    dcterms:source <https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> ;
+     skos:definition "An address where a party operates."@en ;
+     skos:inScheme dsbp:address-usage ;
+     skos:notation "operating-location" ;
+@@ -633,6 +637,8 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:address-usage .
+ 
+ <https://w3id.org/ds-bp/ontology/address-usage/registered-office> a skos:Concept ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.legislation.gov.uk/ukpga/2006/46/section/86> ;
+     skos:definition "The address of a party's registered office."@en ;
+     skos:inScheme dsbp:address-usage ;
+     skos:notation "registered-office" ;
+@@ -1646,3 +1652,28 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "NASA"@en ;
+     dcterms:title "NASA Systems Engineering Handbook: Fundamentals of Systems Engineering"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "E13461-06, Bill-To Information"@en ;
++    dcterms:publisher "Oracle"@en ;
++    dcterms:title "Oracle Quoting User Guide - Customers and Relationships"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.eia.gov/survey/form/eia_820/instructions.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "OMB 1905-0165 expires 31 July 2029"@en ;
++    dcterms:publisher "US Energy Information Administration"@en ;
++    dcterms:title "EIA-820 Annual Refinery Report instructions"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "September 2012 appendix"@en ;
++    dcterms:issued "2012-09"^^xsd:gYearMonth ;
++    dcterms:publisher "US Environmental Protection Agency"@en ;
++    dcterms:title "Appendix C Sample Permit Application Form"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.legislation.gov.uk/ukpga/2006/46/section/86> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Section 86 revised text as read 8 December 2026"@en ;
++    dcterms:publisher "Statute Law Database"@en ;
++    dcterms:title "Companies Act 2006 section 86 - Duty to ensure registered office at appropriate address"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .

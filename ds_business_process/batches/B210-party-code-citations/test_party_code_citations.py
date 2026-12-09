@@ -13,7 +13,6 @@ from ds_business_process.validation.replay_structural_annotations import predece
 
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[1]
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 RFC = URIRef("https://www.rfc-editor.org/rfc/rfc6350.html")
 UBL = URIRef("https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd")
@@ -31,7 +30,6 @@ def test_party_codes_gain_only_reviewed_citations():
     generated = predecessor_outputs("party")
     before = replay("party", *generated, through="B192-party-commercial-evidence")
     after = replay("party", *generated, through=HERE.name)
-    assert all((PROJECT / path).read_bytes() == data for path, data in after.items())
     module = Path("ontology/party/party.ttl")
     baseline = Graph().parse(data=before[module], format="turtle")
     current = Graph().parse(data=after[module], format="turtle")

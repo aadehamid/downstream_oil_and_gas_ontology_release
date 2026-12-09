@@ -1,6 +1,7 @@
 https://cnrgfleet.com/cardlock-fueling
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
 https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm
 https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
 https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
 https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
@@ -151,11 +152,14 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBB
 https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132
 https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
+https://www.eia.gov/survey/form/eia_820/instructions.pdf
+https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf
 https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
 https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
+https://www.legislation.gov.uk/ukpga/2006/46/section/86
 https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
 https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
 https://www.omg.org/spec/Commons/RolesAndCompositions.ttl

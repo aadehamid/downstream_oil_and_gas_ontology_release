@@ -612,6 +612,7 @@ dsbp:Organization a owl:Class ;
     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
 
 <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
+    dcterms:source <https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> ;
     skos:definition "The address a party's invoices go to."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "billing" ;
@@ -619,6 +620,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/mailing> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.eia.gov/survey/form/eia_820/instructions.pdf> ;
     skos:definition "The address a party receives mail at."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "mailing" ;
@@ -626,6 +629,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/operating-location> a skos:Concept ;
+    dcterms:source <https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> ;
     skos:definition "An address where a party operates."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "operating-location" ;
@@ -633,6 +637,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/registered-office> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.legislation.gov.uk/ukpga/2006/46/section/86> ;
     skos:definition "The address of a party's registered office."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "registered-office" ;
@@ -1645,4 +1651,29 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Online chapter 2, §2.2, as read"@en ;
     dcterms:publisher "NASA"@en ;
     dcterms:title "NASA Systems Engineering Handbook: Fundamentals of Systems Engineering"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "E13461-06, Bill-To Information"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Oracle Quoting User Guide - Customers and Relationships"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_820/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB 1905-0165 expires 31 July 2029"@en ;
+    dcterms:publisher "US Energy Information Administration"@en ;
+    dcterms:title "EIA-820 Annual Refinery Report instructions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2012 appendix"@en ;
+    dcterms:issued "2012-09"^^xsd:gYearMonth ;
+    dcterms:publisher "US Environmental Protection Agency"@en ;
+    dcterms:title "Appendix C Sample Permit Application Form"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.legislation.gov.uk/ukpga/2006/46/section/86> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Section 86 revised text as read 8 December 2026"@en ;
+    dcterms:publisher "Statute Law Database"@en ;
+    dcterms:title "Companies Act 2006 section 86 - Duty to ensure registered office at appropriate address"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

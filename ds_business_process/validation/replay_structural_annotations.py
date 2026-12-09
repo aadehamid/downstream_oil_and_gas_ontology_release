@@ -22,7 +22,7 @@ INPUTS = {
               "B187-party-context-evidence", "B188-party-end-dates",
               "B189-core-definition-evidence", "B190-party-classification-evidence",
               "B191-core-party-reference-evidence", "B192-party-commercial-evidence",
-              "B210-party-code-citations"),
+              "B210-party-code-citations", "B211-party-address-citations"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

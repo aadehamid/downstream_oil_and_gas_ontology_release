@@ -3073,3 +3073,9 @@ https://w3id.org/ds-bp/ontology/contact-type/telephone,http://purl.org/dc/terms/
 https://w3id.org/ds-bp/ontology/contact-type/telephone,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
 https://w3id.org/ds-bp/ontology/party-type/organization,http://purl.org/dc/terms/source,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification
 https://w3id.org/ds-bp/ontology/party-type/person,http://purl.org/dc/terms/source,https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/,Core Person Vocabulary
+https://w3id.org/ds-bp/ontology/address-usage/billing,http://purl.org/dc/terms/source,https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm,Oracle Quoting User Guide - Customers and Relationships
+https://w3id.org/ds-bp/ontology/address-usage/mailing,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/address-usage/mailing,http://purl.org/dc/terms/source,https://www.eia.gov/survey/form/eia_820/instructions.pdf,EIA-820 Annual Refinery Report instructions
+https://w3id.org/ds-bp/ontology/address-usage/operating-location,http://purl.org/dc/terms/source,https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf,Appendix C Sample Permit Application Form
+https://w3id.org/ds-bp/ontology/address-usage/registered-office,http://purl.org/dc/terms/source,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components
+https://w3id.org/ds-bp/ontology/address-usage/registered-office,http://purl.org/dc/terms/source,https://www.legislation.gov.uk/ukpga/2006/46/section/86,Companies Act 2006 section 86 - Duty to ensure registered office at appropriate address
