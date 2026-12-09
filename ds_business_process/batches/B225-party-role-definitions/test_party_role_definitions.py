@@ -1,13 +1,14 @@
 """Replay the reviewed Party roles and the loading-permission competency question."""
 
 import csv
+import json
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
 from rdflib.namespace import DCTERMS, SKOS
 
-from ds_business_process.validation.dsbp_checks import require_public_bibliography
+from ds_business_process.validation.dsbp_checks import package_bibliography, require_public_bibliography
 from ds_business_process.validation.replay_structural_annotations import predecessor_outputs, replay
 
 
@@ -62,3 +63,39 @@ def test_loading_role_answers_the_existing_permission_question():
     with (regression / "answers/q22-loading-authorized-party.csv").open(newline="") as stream:
         approved, = csv.DictReader(stream)
     assert rows == [(Literal(approved["definition"], lang="en"),)]
+
+
+def test_value_stream_resolves_the_shared_bibliography_through_party():
+    predecessor = predecessor_outputs("value-stream")
+    prior = replay("value-stream", *predecessor, through="B194-value-stream-definition-evidence")
+    current = replay("value-stream", *predecessor, through=HERE.name)
+    for path, content in current.items():
+        assert (PROJECT / path).read_bytes() == content, path
+    path = Path("ontology/value-stream/value-stream.ttl")
+    before = Graph().parse(data=prior[path], format="turtle")
+    after = Graph().parse(data=current[path], format="turtle")
+    _, removed, added = graph_diff(to_isomorphic(before), to_isomorphic(after))
+    assert set(removed) == set(before.triples((VALERO_ACCESS, None, None)))
+    assert not added
+
+    source = Graph().parse(PROJECT / PARTY)
+    assert set(source.triples((VALERO_ACCESS, None, None))) == set(removed)
+    def source_graph(graph):
+        relevant = Graph()
+        for triple in graph.triples((VALERO_ACCESS, None, None)):
+            relevant.add(triple)
+        for triple in graph.triples((None, DCTERMS.source, VALERO_ACCESS)):
+            relevant.add(triple)
+        return relevant
+
+    closure = {"party": source_graph(source), "value-stream": source_graph(after)}
+    dependencies = {
+        name: set(json.loads((PROJECT / "ontology" / name / "manifest.json").read_bytes())["requires"])
+        for name in closure
+    }
+    assert not package_bibliography(closure, dependencies)
+    closure["value-stream"] = source_graph(before)
+    assert any(
+        "bibliography is declared by party and value-stream" in finding
+        for finding in package_bibliography(closure, dependencies)
+    )

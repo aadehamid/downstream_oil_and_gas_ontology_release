@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Namespace, URIRef
 from rdflib.compare import isomorphic
@@ -13,6 +14,7 @@ from ds_business_process.validation.replay_structural_annotations import predece
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
+B194_COMMIT = "802e238f64f2fd8c3c6afa0a2e626038761ae472"
 BUILDS_ON = ("B189-core-definition-evidence",)
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 EDGE = (
@@ -27,7 +29,10 @@ def test_value_stream_replay_withholds_only_the_reviewed_handoff():
     prior = replay("value-stream", outputs, paths, through=BUILDS_ON[0])
     present = replay("value-stream", outputs, paths, through=HERE.name)
     for path, content in present.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        expected = subprocess.check_output([
+            "git", "--no-replace-objects", "show", f"{B194_COMMIT}:ds_business_process/{path}",
+        ], cwd=PROJECT)
+        assert expected == content, path
     module = paths["module"].relative_to(PROJECT)
     before = Graph().parse(data=prior[module], format="turtle")
     after = Graph().parse(data=present[module], format="turtle")

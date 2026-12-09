@@ -61,16 +61,16 @@
       "q10b-value-stream-processes"
     ]
   },
-  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target.",
+  "evidence": "Evidence class I. Order to Cash and Commercial Hydrocarbon Lifecycle definitions use reviewed public evidence. Each value-stream process realizes retained core processes. Public evidence varies by target. B225 resolves the carrier access publication through the existing Party dependency.",
   "owed": {
     "backcasting": "Repoint the capability when the core Backcasting process is available.",
     "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
   },
-  "triples": 1591,
+  "triples": 1585,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
-    "value-stream.ttl": "c12196618bcabf792d9afe4e1da7c798a974197867e64ab4f853722ee4467a13"
+    "value-stream.ttl": "86b6185c732cb314db40e375f93321c556d3d686e2016984660cab9a06703ce9"
   }
 }

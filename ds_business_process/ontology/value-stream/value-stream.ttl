@@ -1555,13 +1555,6 @@ dsbp:MeasureLink a owl:Class ;
     dcterms:title "Monitoring and Reconciling Unapplied Cash Receipts"@en ;
     dsbp:accessDate "2026-12-04"^^xsd:date .
 
-<https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Published agreement dated 2022-06-21"@en ;
-    dcterms:issued "2022-06-21"^^xsd:date ;
-    dcterms:publisher "Valero Marketing and Supply Company"@en ;
-    dcterms:title "Valero Carrier Access Agreement"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://nacm.org/pdfs/webinars/Credit-Policy-Webinar-20181105.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Credit Risk Management and Credit Policy Structure address credit policy, setting and extending limits, risk profiles, payment terms and approval."@en ;
     dcterms:hasVersion "2018 webinar materials"@en ;

@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import subprocess
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -24,6 +25,7 @@ ANNOTATIONS = {SKOS.definition, SKOS.scopeNote, DCTERMS.source}
 STREAM_ANNOTATIONS = ANNOTATIONS | {SKOS.note, DSBP.trigger, DSBP.outcome}
 SOURCE_PROPERTIES = {DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DSBP.accessDate}
 DEPENDENCIES = ("core", "data-product", "kpi", "party")
+PARTY_BEFORE_BIBLIOGRAPHY_MOVE = "f4083c771d1db0b1b970204032c1cfc15d3c248e"
 PRODUCT_LINK_DECISION = "DSBP-DEC-0167"
 PRODUCT_SOURCE = URIRef("https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl")
 PRODUCT_LINKS = {
@@ -239,7 +241,16 @@ def build():
     manifest = json.loads(outputs["manifest"])
     for name in DEPENDENCIES:
         path = ROOT / "ontology" / name / f"{name}.ttl"
-        closure.parse(path)
+        if name == "party":
+            # Rebuild the historical output before Party acquired this bibliography in B225.
+            historical = subprocess.check_output(
+                ["git", "--no-replace-objects", "show",
+                 f"{PARTY_BEFORE_BIBLIOGRAPHY_MOVE}:{path.relative_to(ROOT.parent)}"],
+                cwd=ROOT.parent,
+            )
+            closure.parse(data=historical, format="turtle")
+        else:
+            closure.parse(path)
         manifest["requires"].setdefault(name, {
             "path": str(path.relative_to(ROOT.parent)),
             "version": "working module; pin the exact package at release",
