@@ -11289,7 +11289,8 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000730> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-40/section-60.100a>,
+    dcterms:source <https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf>,
+        <https://www.ecfr.gov/current/title-40/section-60.100a>,
         <https://www.ecfr.gov/current/title-40/section-63.640>,
         <https://www.ecfr.gov/current/title-40/section-63.658>,
         <https://www.ecfr.gov/current/title-40/section-63.670>,
@@ -11301,12 +11302,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "B254 clarifies the flare boundary under DSBP-DEC-0393."@en,
         "Definition generalized by B206 under DSBP-DEC-0340."@en ;
     skos:definition "Monitor, calculate and control air emissions and greenhouse gases from facilities in scope. Apply the facility's requirements for emission sources, measurement methods and operating controls."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000730" ;
     skos:prefLabel "Manage Air Emissions and Greenhouse Gases"@en ;
-    skos:scopeNote "Covers emission monitoring, calculation and control, permit conditions, flare operation and fenceline monitoring, including the regulatory emissions monitoring that Manage and Support Emissions Trading leaves to Environment, Health & Safety. Calculating greenhouse gas emissions is part of this process; filing the emission reports belongs to Regulatory Reporting; the allowance and credit position belongs to Manage and Support Emissions Trading and to Manage Environmental Credits and Clean-Fuel Incentives. Releases of oil or chemicals to land and water belong to Prevent and Respond to Spills and Releases."@en,
+    skos:scopeNote "Cover flare-related emissions monitoring, calculation, permit conditions and the operating controls needed to meet applicable emissions requirements. Refer real-time process response during startup, upset and recovery to the applicable Refining operating process. Use Regulatory Reporting for filing."@en,
+        "Covers emission monitoring, calculation and control, permit conditions, emissions operating requirements for flares and fenceline monitoring, including the regulatory emissions monitoring that Manage and Support Emissions Trading leaves to Environment, Health & Safety. Calculating greenhouse gas emissions is part of this process; filing the emission reports belongs to Regulatory Reporting; the allowance and credit position belongs to Manage and Support Emissions Trading and to Manage Environmental Credits and Clean-Fuel Incentives. Releases of oil or chemicals to land and water belong to Prevent and Respond to Spills and Releases."@en,
         "United States application. Monitor, calculate and control the emissions and greenhouse gases that the company's petroleum refineries and other facilities emit, from sources such as process heaters, catalytic cracking and coking units, flares, storage tanks and sulfur recovery plants; meet requirements such as operating each flare with a pilot flame present at all times when regulated material is routed to it, and sampling along the facility property boundary for benzene; and hold, for each source subject to 40 CFR part 70, a permit to operate that assures compliance by the source with all applicable requirements."@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -13393,7 +13396,8 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:taxonomyLevel 4 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+    dcterms:source <https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf>,
+        <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
         <https://www.ecfr.gov/current/title-40/section-60.100a>,
         <https://www.ecfr.gov/current/title-40/section-98.250>,
         <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
@@ -13405,13 +13409,15 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
         "B251 clarifies the onsite movement boundary under DSBP-DEC-0390."@en,
         "B252 identifies the utility operation child under DSBP-DEC-0391."@en,
+        "B254 clarifies the flare boundary under DSBP-DEC-0393."@en,
         "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
     skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
     skos:example "An existing refinery process unit co-processes renewable feedstock with petroleum feedstock to produce an aviation fuel component."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000733" ;
     skos:prefLabel "Operate Refinery Process Units"@en ;
-    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, the unit conditions for receiving feeds and sending rundowns, and the response to abnormal unit conditions. Use Manage Onsite Refinery Material Movements to verify and execute tank and transfer line-ups. Use Operate Refinery Utility Systems for refinery-controlled utility supply. Refinery-controlled hydrogen production and the restart of individual processing units remain process-unit operations. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
+    skos:scopeNote "Cover the operating response of refinery processing units when flaring is needed. Apply the facility’s flare operating requirements and provide operating information to Manage Air Emissions and Greenhouse Gases."@en,
+        "Covers running the units shift by shift: unit feed rates and operating modes, the unit conditions for receiving feeds and sending rundowns, and the response to abnormal unit conditions. Use Manage Onsite Refinery Material Movements to verify and execute tank and transfer line-ups. Use Operate Refinery Utility Systems for refinery-controlled utility supply. Refinery-controlled hydrogen production and the restart of individual processing units remain process-unit operations. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
         "Renewable feedstock co-processed with petroleum feedstocks in these units is run here; making renewable fuel in renewable diesel units belongs to Produce Renewable Fuels, under Renewable Fuels."@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -15386,12 +15392,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
     dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
-
-<https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "EUR 27140 EN (2015), sections 2.8, 2.10, 2.14, 2.15 and 4.10.1.2.2.1"@en ;
-    dcterms:publisher "European Commission Joint Research Centre"@en ;
-    dcterms:title "Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas"@en ;
-    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Posting 1424876900"@en ;
@@ -17718,6 +17718,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:publisher "Agency for Healthcare Research and Quality"@en ;
     dcterms:title "Supplier, Inputs, Process, Outputs, Customer"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "EUR 27140 EN (2015), sections 2.8, 2.10, 2.14, 2.15 and 4.10.1.2.2.1"@en ;
+    dcterms:publisher "European Commission Joint Research Centre"@en ;
+    dcterms:title "Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 dsbp:EvidenceBases a skos:ConceptScheme ;
     dcterms:source <https://www.w3.org/TR/prov-o/> ;

@@ -566,6 +566,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q123-wastewater-treatment-boundaries"]
   },
+  "refinery-flare-responsibilities": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q124-refinery-flare-responsibilities"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

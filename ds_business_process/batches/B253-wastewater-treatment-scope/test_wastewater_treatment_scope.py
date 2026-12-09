@@ -10,20 +10,22 @@ from rdflib.namespace import SKOS
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B252-refinery-utility-systems/test_refinery_utility_systems.py"))
-RELEASE_FILES = HISTORY["B252_FILES"]
+B253_FILES = HISTORY["B252_FILES"]
+WASTEWATER_REVISION = "2023fbf5d58f0ba07ac1607c2cb43d66406c55fb"
+AT_REVISION = HISTORY["AT_REVISION"]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 TREATMENT = PROCESS["DSBP-P-000732"]
 UTILITY = PROCESS["DSBP-P-000915"]
 
 
-def test_build_reproduces_current_outputs(tmp_path):
+def test_build_reproduces_the_wastewater_scope_snapshot(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
     result = builder["build"]()
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B253_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(WASTEWATER_REVISION, B253_FILES[flag]), path.name
 
 
 def test_query_requires_both_boundary_notes():

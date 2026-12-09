@@ -165,3 +165,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q122. Where does refinery utility operation sit, and who operates the unit after utility service returns? (DSBP-DEC-0391)
 
 - Q123. Which scopes cover wastewater treatment and distinguish it from utility operation? (DSBP-DEC-0392)
+
+- Q124. Which process scopes cover flare emissions, refinery response, and regulatory filing? (DSBP-DEC-0393)

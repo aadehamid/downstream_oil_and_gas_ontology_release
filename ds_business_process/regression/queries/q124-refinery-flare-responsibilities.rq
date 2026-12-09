@@ -1,0 +1,17 @@
+# Which process scopes cover flare emissions, refinery response, and regulatory filing?
+
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?emissions ?emissionsGeneralScope ?emissionsScope ?unit ?unitScope ?reporting ?reportingScope
+WHERE {
+    VALUES (?emissions ?unit ?reporting) { (proc:DSBP-P-000730 proc:DSBP-P-000733 proc:DSBP-P-000715) }
+    ?emissions skos:scopeNote ?emissionsGeneralScope, ?emissionsScope .
+    ?unit skos:scopeNote ?unitScope .
+    ?reporting skos:scopeNote ?reportingScope .
+    FILTER (CONTAINS(STR(?emissionsGeneralScope), "emissions operating requirements for flares"))
+    FILTER (STRSTARTS(STR(?emissionsScope), "Cover flare-related emissions monitoring"))
+    FILTER (STRSTARTS(STR(?unitScope), "Cover the operating response of refinery processing units when flaring"))
+    FILTER (CONTAINS(STR(?reportingScope), "this process prepares, checks and files the reports"))
+}
+ORDER BY ?emissions ?unit ?reporting
