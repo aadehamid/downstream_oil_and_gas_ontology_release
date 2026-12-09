@@ -1,0 +1,14 @@
+# Party identifiers in financial markets
+
+DSBP-DEC-0378 adds a Legal Entity Identifier (LEI) type for the entity identified under ISO 17442 and a Securities filer identifier type for the party registered to file. One legal entity can have both identifier records. Each record carries one type and retains the separate issuer field.
+
+The old Public-company identifier value stays valid for records classified under the earlier definition. For new records, use the type that represents the identifier scheme. Verify the subject of an existing identifier before migrating it. The old type appeared in the vocabulary and its allowed list at preview `d08c8e9e`. No record used it in the 39 catalog, ontology and shape Turtle files from the 13 indexed module packages or in the protected 1.2 Party graph and examples. Deployed records require a separate inventory.
+
+| Source | Boundary | SHA-256 of original |
+| --- | --- | --- |
+| GLEIF | The LEI identifies a legal entity under ISO 17442. A company can have an LEI regardless of public listing. [Introduction to the LEI](https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei) | `26401152e2e61df58101782a2741693bd57b0045e9333f36bb582e99eac2b850` |
+| ESMA FIRDS | Sections 2.3.4.2.1 and 2.3.4.2.5 distinguish the instrument's ISIN from the issuer's LEI. Some venue-issued derivatives report the venue operator's LEI. The document control table identifies version 2.3. [ESMA instructions](https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf) | `3adf857d5b81e759a98a5c8e42f30617a306ed21f83de560f0aff55b1be901dc` |
+| SEC EDGAR | Printed page 106204 describes filers that include people and companies. Approval of the application gives the filer a CIK. Other filers can file on behalf of affiliated or related entities. [Federal Register rule](https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf) | `7e4d72de6615024a22e1dbdb96f09d706b1f79622ac15845ec60fa9bc73794cd` |
+| Nasdaq | The symbol directory defines the ACT Symbol per security. Use the instrument and the symbol scheme to identify the security. [Symbol directory definitions](https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs) | `9fe67104f8050a390bc26d19d4c17c87d9e6ea187d45916cae5e0e02f72a76d8` |
+
+The release checks verify the two new types, the compatibility type, and the one-type rule against Party records. A case with two securities illustrates why a ticker belongs to the instrument. A filing on behalf of a second organization and a venue operator reporting its own LEI illustrate why the record must identify the actual subject. These are examples for classification review. The Party graph carries the assigned type and issuer. Scheme-specific value checks and issuer or filer relationships for securities need an instrument use case.

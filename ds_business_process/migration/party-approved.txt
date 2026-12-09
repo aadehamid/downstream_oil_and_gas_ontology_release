@@ -79,6 +79,9 @@ https://w3id.org/ds-bp/ontology/fromRole
 https://w3id.org/ds-bp/ontology/identifiedBy
 https://w3id.org/ds-bp/ontology/identifier-type
 https://w3id.org/ds-bp/ontology/identifier-type/industry-code
+https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier
+https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier
+https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier
 https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier
 https://w3id.org/ds-bp/ontology/identifierType
 https://w3id.org/ds-bp/ontology/issuer
@@ -183,11 +186,14 @@ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
 https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
 https://www.eia.gov/survey/form/eia_820/instructions.pdf
 https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf
+https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf
 https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf
+https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei
 https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
 https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
 https://www.gov.uk/find-utr-number
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
+https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iata.org/en/services/data/travel-agent/global-data-products/
 https://www.iea.org/articles/oil-market-report-glossary
@@ -197,6 +203,7 @@ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pd
 https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
 https://www.legislation.gov.uk/ukpga/2006/46/section/86
 https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs
 https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
 https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
 https://www.omg.org/spec/Commons/RolesAndCompositions.ttl

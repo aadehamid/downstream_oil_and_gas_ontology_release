@@ -1,0 +1,26 @@
+@prefix ex: <https://example.org/dsbp/financial-identifiers/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/identifier-type/> .
+@prefix party: <https://w3id.org/ds-bp/ontology/party-type/> .
+
+ex:exampleCompany a dsbp:Organization ;
+    dsbp:legalName "Example Company" ;
+    dsbp:partyType party:organization ;
+    dsbp:identifiedBy ex:companyLEI, ex:companyFiler .
+
+ex:examplePerson a dsbp:Person ;
+    dsbp:legalName "Example Person" ;
+    dsbp:partyType party:person ;
+    dsbp:identifiedBy ex:personFiler .
+
+ex:companyLEI a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kind:legal-entity-identifier ;
+    dsbp:issuer "Example LEI issuer" .
+ex:companyFiler a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kind:securities-filer-identifier ;
+    dsbp:issuer "Example securities authority" .
+ex:personFiler a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kind:securities-filer-identifier ;
+    dsbp:issuer "Example securities authority" .
+ex:compatibilityRecord a dsbp:ExternalIdentifier ;
+    dsbp:identifierType kind:public-company-identifier .

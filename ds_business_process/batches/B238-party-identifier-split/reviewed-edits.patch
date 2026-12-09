@@ -1,0 +1,173 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 68e7e16a..79b0a7f4 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -79,6 +79,9 @@ https://w3id.org/ds-bp/ontology/fromRole
+ https://w3id.org/ds-bp/ontology/identifiedBy
+ https://w3id.org/ds-bp/ontology/identifier-type
+ https://w3id.org/ds-bp/ontology/identifier-type/industry-code
++https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier
++https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier
++https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier
+ https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier
+ https://w3id.org/ds-bp/ontology/identifierType
+ https://w3id.org/ds-bp/ontology/issuer
+@@ -183,11 +186,14 @@ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
+ https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
+ https://www.eia.gov/survey/form/eia_820/instructions.pdf
+ https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf
++https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf
+ https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf
++https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei
+ https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
+ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
+ https://www.gov.uk/find-utr-number
+ https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
++https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf
+ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iata.org/en/services/data/travel-agent/global-data-products/
+ https://www.iea.org/articles/oil-market-report-glossary
+@@ -197,6 +203,7 @@ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pd
+ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
+ https://www.legislation.gov.uk/ukpga/2006/46/section/86
+ https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
++https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs
+ https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
+ https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
+ https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index c9152a15..b1241fe9 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -423,7 +423,7 @@ https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/
+ https://w3id.org/mpc/ontology/modules/party/identifier-type,https://w3id.org/ds-bp/ontology/identifier-type,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,modified,Structural. DSBP-DEC-0374 distinguishes a party identifier from an economic activity classification.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
+-https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
++https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,modified,Structural; FIBO PartyRoleIdentifier family. DSBP-DEC-0378 preserves the inherited value for existing records and distinguishes the LEI and securities filer identifier.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,modified,FIBO TaxIdentifier. DSBP-DEC-0373 defines tax use and records issuer separately.
+ https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index dcb683d9..94ae9a26 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -41,7 +41,8 @@
+     "DSBP-DEC-0373",
+     "DSBP-DEC-0374",
+     "DSBP-DEC-0376",
+-    "DSBP-DEC-0377"
++    "DSBP-DEC-0377",
++    "DSBP-DEC-0378"
+   ],
+   "questions": {
+     "19": [
+@@ -70,12 +71,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests.",
+-  "triples": 1638,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators.",
++  "triples": 1682,
+   "approved_by": null,
+   "files": {
+-    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "d19555051cbe6de48930692c33d11ceb501243647111e4a250a7117f1cb5162f"
++    "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
++    "party.ttl": "014bd26ab82d433e257cb007190a25db61430fc766436b9e852e97b9df23594a"
+   }
+ }
+diff --git a/ontology/party/party-shapes.ttl b/ontology/party/party-shapes.ttl
+index 212d43e8..ce18d04a 100644
+--- a/ontology/party/party-shapes.ttl
++++ b/ontology/party/party-shapes.ttl
+@@ -340,7 +340,7 @@ shp:InCustomerClass a sh:NodeShape ;
+     sh:targetObjectsOf dsbp:classValue .
+
+ shp:InIdentifierType a sh:NodeShape ;
+-    sh:in ( <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> ) ;
++    sh:in ( <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> ) ;
+     sh:property [ sh:hasValue dsbp:identifier-type ;
+             sh:path skos:inScheme ] ;
+     sh:targetObjectsOf dsbp:identifierType .
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 74ffc82e..6eeb6848 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -737,11 +737,33 @@ dsbp:Organization a owl:Class ;
+     skos:prefLabel "Legacy identifier"@en ;
+     skos:topConceptOf dsbp:identifier-type .
+
++<https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> a skos:Concept ;
++    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
++        <https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> ;
++    skos:definition "An identifier issued to a legal entity under ISO 17442."@en ;
++    skos:inScheme dsbp:identifier-type ;
++    skos:notation "legal-entity-identifier" ;
++    skos:prefLabel "Legal Entity Identifier (LEI)"@en ;
++    skos:scopeNote "Use this type for the entity that the LEI identifies. Establish any public listing separately."@en ;
++    skos:topConceptOf dsbp:identifier-type .
++
++<https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> a skos:Concept ;
++    dcterms:source <https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> ;
++    skos:definition "An identifier assigned to a person or organization for filings with a securities authority."@en ;
++    skos:inScheme dsbp:identifier-type ;
++    skos:notation "securities-filer-identifier" ;
++    skos:prefLabel "Securities filer identifier"@en ;
++    skos:scopeNote "Use this type for the filer that the identifier denotes. An SEC Central Index Key (CIK) can identify a filer acting on behalf of another party."@en ;
++    skos:topConceptOf dsbp:identifier-type .
++
+ <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> a skos:Concept ;
+-    skos:definition "An identifier of a listed or registered company, such as a ticker symbol or an SEC CIK."@en ;
++    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
++        <https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> ;
++    skos:definition "A legacy category for a value previously recorded as a company's public-market identifier."@en ;
+     skos:inScheme dsbp:identifier-type ;
+     skos:notation "public-company-identifier" ;
+     skos:prefLabel "Public-company identifier"@en ;
++    skos:scopeNote "Use this compatibility value for records made under the earlier definition. Classify new records by the identifier scheme. Review the subject before migrating an existing record. A ticker or ISIN identifies the instrument in its own scheme."@en ;
+     skos:topConceptOf dsbp:identifier-type .
+
+ <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> a skos:Concept ;
+@@ -1431,6 +1453,8 @@ dsbp:identifier-type a skos:ConceptScheme ;
+     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/identifier-type/industry-code>,
+         <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier>,
+         <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier>,
++        <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier>,
++        <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier>,
+         <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> .
+
+ dsbp:relationship-type a skos:ConceptScheme ;
+@@ -1867,3 +1891,29 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "WEX Australia"@en ;
+     dcterms:title "WEX Motorpass Card Terms"@en ;
+     dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "ESMA 65-11-1193, document control version 2.3, sections 2.3.4.2.1 and 2.3.4.2.5"@en ;
++    dcterms:issued "2020-09-17"^^xsd:date ;
++    dcterms:publisher "European Securities and Markets Authority"@en ;
++    dcterms:title "Reporting Instructions for the FIRDS Reference Data System"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Federal Register Volume 89 No. 248, printed p. 106204"@en ;
++    dcterms:issued "2024-12-27"^^xsd:date ;
++    dcterms:publisher "Securities and Exchange Commission"@en ;
++    dcterms:title "EDGAR Filer Access and Account Management"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher directory documentation as read, ACT Symbol"@en ;
++    dcterms:publisher "Nasdaq"@en ;
++    dcterms:title "Symbol Directory Definitions"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher introduction as read on the access date"@en ;
++    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
++    dcterms:title "Introducing the Legal Entity Identifier (LEI)"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .

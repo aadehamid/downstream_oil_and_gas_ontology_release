@@ -2,6 +2,7 @@
 
 from collections import Counter
 from pathlib import Path
+import subprocess
 
 import pytest
 from rdflib import Graph, Literal, Namespace
@@ -25,7 +26,11 @@ def test_replay_generalizes_only_five_stages():
     old_files = replay("party", *inputs, through="B234-party-offboarding")
     new_files = replay("party", *inputs, through=HERE.name)
     for path, data in new_files.items():
-        assert (PROJECT / path).read_bytes() == data, path
+        historical = subprocess.check_output(
+            ["git", "--no-replace-objects", "show",
+             f"ed54dbbe82e0545ddd55feee25b7f795001fcea0:ds_business_process/{path.as_posix()}"], cwd=PROJECT,
+        )
+        assert historical == data, path
     shape = PARTY.with_name("party-shapes.ttl")
     assert old_files[shape] == new_files[shape]
     old = Graph().parse(data=old_files[PARTY], format="turtle")

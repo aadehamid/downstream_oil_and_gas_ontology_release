@@ -494,6 +494,13 @@
     "fixtures": ["batches/B237-party-lifecycle/cases.ttl"],
     "queries": ["q112a-customer-lifecycle-stages", "q112b-customer-lifecycle-cases"]
   },
+  "party-financial-identifiers": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/financial-identifiers/",
+    "fixtures": ["batches/B238-party-identifier-split/cases.ttl"],
+    "queries": ["q113-party-financial-identifiers"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

@@ -737,11 +737,33 @@ dsbp:Organization a owl:Class ;
     skos:prefLabel "Legacy identifier"@en ;
     skos:topConceptOf dsbp:identifier-type .
 
+<https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> a skos:Concept ;
+    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
+        <https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> ;
+    skos:definition "An identifier issued to a legal entity under ISO 17442."@en ;
+    skos:inScheme dsbp:identifier-type ;
+    skos:notation "legal-entity-identifier" ;
+    skos:prefLabel "Legal Entity Identifier (LEI)"@en ;
+    skos:scopeNote "Use this type for the entity that the LEI identifies. Establish any public listing separately."@en ;
+    skos:topConceptOf dsbp:identifier-type .
+
+<https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> a skos:Concept ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> ;
+    skos:definition "An identifier assigned to a person or organization for filings with a securities authority."@en ;
+    skos:inScheme dsbp:identifier-type ;
+    skos:notation "securities-filer-identifier" ;
+    skos:prefLabel "Securities filer identifier"@en ;
+    skos:scopeNote "Use this type for the filer that the identifier denotes. An SEC Central Index Key (CIK) can identify a filer acting on behalf of another party."@en ;
+    skos:topConceptOf dsbp:identifier-type .
+
 <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> a skos:Concept ;
-    skos:definition "An identifier of a listed or registered company, such as a ticker symbol or an SEC CIK."@en ;
+    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
+        <https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> ;
+    skos:definition "A legacy category for a value previously recorded as a company's public-market identifier."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "public-company-identifier" ;
     skos:prefLabel "Public-company identifier"@en ;
+    skos:scopeNote "Use this compatibility value for records made under the earlier definition. Classify new records by the identifier scheme. Review the subject before migrating an existing record. A ticker or ISIN identifies the instrument in its own scheme."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> a skos:Concept ;
@@ -1431,6 +1453,8 @@ dsbp:identifier-type a skos:ConceptScheme ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/identifier-type/industry-code>,
         <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier>,
         <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier>,
+        <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier>,
+        <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier>,
         <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> .
 
 dsbp:relationship-type a skos:ConceptScheme ;
@@ -1866,4 +1890,30 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Card terms as read, clauses 10.1(a), 11.5(a) and 11.6"@en ;
     dcterms:publisher "WEX Australia"@en ;
     dcterms:title "WEX Motorpass Card Terms"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ESMA 65-11-1193, document control version 2.3, sections 2.3.4.2.1 and 2.3.4.2.5"@en ;
+    dcterms:issued "2020-09-17"^^xsd:date ;
+    dcterms:publisher "European Securities and Markets Authority"@en ;
+    dcterms:title "Reporting Instructions for the FIRDS Reference Data System"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Federal Register Volume 89 No. 248, printed p. 106204"@en ;
+    dcterms:issued "2024-12-27"^^xsd:date ;
+    dcterms:publisher "Securities and Exchange Commission"@en ;
+    dcterms:title "EDGAR Filer Access and Account Management"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher directory documentation as read, ACT Symbol"@en ;
+    dcterms:publisher "Nasdaq"@en ;
+    dcterms:title "Symbol Directory Definitions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher introduction as read on the access date"@en ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "Introducing the Legal Entity Identifier (LEI)"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .

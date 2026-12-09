@@ -340,7 +340,7 @@ shp:InCustomerClass a sh:NodeShape ;
     sh:targetObjectsOf dsbp:classValue .
 
 shp:InIdentifierType a sh:NodeShape ;
-    sh:in ( <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> ) ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> ) ;
     sh:property [ sh:hasValue dsbp:identifier-type ;
             sh:path skos:inScheme ] ;
     sh:targetObjectsOf dsbp:identifierType .
