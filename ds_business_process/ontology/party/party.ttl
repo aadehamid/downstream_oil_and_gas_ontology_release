@@ -1129,17 +1129,21 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:product .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/contact-for> a skos:Concept ;
-    skos:definition "One role is the contact for the other."@en ;
+    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> ;
+    skos:definition "A relationship in which the party in the originating role serves as the designated contact for the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "contact-for" ;
     skos:prefLabel "contact for"@en ;
+    skos:scopeNote "A contact designation establishes whom to contact. Any authority to represent the other party follows a separate authorization."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of> a skos:Concept ;
-    skos:definition "One role guarantees the other's obligations."@en ;
+    dcterms:source <https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf> ;
+    skos:definition "A relationship in which the party in the originating role guarantees specified obligations of the party in the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "guarantor-of" ;
     skos:prefLabel "guarantor of"@en ;
+    skos:scopeNote "Use the guarantee to determine the obligor and covered obligations. A parent relationship or a credit exposure roll-up alone supplies no guarantee."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/parent-of> a skos:Concept ;
@@ -1147,13 +1151,16 @@ dsbp:Organization a owl:Class ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "parent-of" ;
     skos:prefLabel "parent of"@en ;
+    skos:scopeNote "Read this relationship from the parent in the originating role to the child in the destination role. Record the basis for the parent relationship. A GLEIF consolidation record identifies a direct or ultimate accounting parent and runs from the child to the parent. Guarantees and credit exposure roll-up require their own evidence."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/supplies> a skos:Concept ;
-    skos:definition "One role supplies product to the other."@en ;
+    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> ;
+    skos:definition "A relationship in which the party in the originating role supplies product to the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "supplies" ;
     skos:prefLabel "supplies"@en ;
+    skos:scopeNote "Identify the party that provides the product. A seller may act on behalf of the supplier. This relationship covers product supply. Record actual deliveries through the applicable transaction or movement."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/site-type/bulk-plant> a skos:Concept ;
@@ -1916,4 +1923,16 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Publisher introduction as read on the access date"@en ;
     dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
     dcterms:title "Introducing the Legal Entity Identifier (LEI)"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2025 release, BuyerCustomerParty and SellerSupplierParty"@en ;
+    dcterms:publisher "OpenPeppol"@en ;
+    dcterms:title "Peppol Order transaction 3.7, syntax tree"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2025 release, section 2.2"@en ;
+    dcterms:publisher "OpenPeppol"@en ;
+    dcterms:title "Peppol BIS Ordering 3.3"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .

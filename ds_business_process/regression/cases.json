@@ -501,6 +501,13 @@
     "fixtures": ["batches/B238-party-identifier-split/cases.ttl"],
     "queries": ["q113-party-financial-identifiers"]
   },
+  "party-relationship-directions": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/party-relationships/",
+    "fixtures": ["batches/B239-party-relationship-scope/cases.ttl"],
+    "queries": ["q114-party-relationship-directions"]
+  },
   "external-affairs": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

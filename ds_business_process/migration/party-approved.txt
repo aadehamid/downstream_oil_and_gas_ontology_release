@@ -8,6 +8,8 @@ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd
 https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm
 https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
 https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
+https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/
+https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/
 https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
 https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
 https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx

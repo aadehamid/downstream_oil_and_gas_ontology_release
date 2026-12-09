@@ -3,6 +3,7 @@
 from collections import Counter
 import csv
 from pathlib import Path
+import subprocess
 
 from pyshacl import validate
 from rdflib import Graph, Namespace, URIRef
@@ -30,7 +31,11 @@ def test_party_replay_preserves_compatibility_and_extends_only_the_allowed_type_
     before = replay("party", *inputs, through="B237-party-lifecycle")
     after = replay("party", *inputs, through=HERE.name)
     for path, contents in after.items():
-        assert (PROJECT / path).read_bytes() == contents, path
+        expected = subprocess.check_output(
+            ["git", "show", f"58269f2b2f1048db3ed71122a3ccd68305a1d92a:ds_business_process/{path}"],
+            cwd=PROJECT,
+        )
+        assert expected == contents, path
     old = Graph().parse(data=before[PARTY], format="turtle")
     new = Graph().parse(data=after[PARTY], format="turtle")
     _, removed, added = graph_diff(to_isomorphic(old), to_isomorphic(new))

@@ -1,0 +1,127 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 79b0a7f4..5a5d66c0 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -8,6 +8,8 @@ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd
+ https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm
+ https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html
+ https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html
++https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/
++https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/
+ https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
+ https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
+ https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index b1241fe9..0454f6d2 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -512,12 +512,12 @@ https://w3id.org/mpc/ontology/modules/party/product/ulsd,https://w3id.org/ds-bp/
+ https://w3id.org/mpc/ontology/modules/party/product/xylene,https://w3id.org/ds-bp/ontology/product/xylene,modified,"drops one company's annual report as its source and the note that named it; the IRS lists it among gasoline blendstocks; its parent, NGLs and petrochemicals, is held, so it becomes a top value of the list"
+ https://w3id.org/mpc/ontology/modules/party/reachableAt,https://w3id.org/ds-bp/ontology/reachableAt,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/relationship-type,https://w3id.org/ds-bp/ontology/relationship-type,retained,Generic code list.
+-https://w3id.org/mpc/ontology/modules/party/relationship-type/contact-for,https://w3id.org/ds-bp/ontology/relationship-type/contact-for,retained,Structural.
++https://w3id.org/mpc/ontology/modules/party/relationship-type/contact-for,https://w3id.org/ds-bp/ontology/relationship-type/contact-for,modified,B239 defines the direction and scope of this relationship.
+ https://w3id.org/mpc/ontology/modules/party/relationship-type/credit-roll-up,,excluded,held: A credit practice; needs a public source naming it (CQ 23).
+ https://w3id.org/mpc/ontology/modules/party/relationship-type/grouped-under,,excluded,Exists for one company's sub-jobber settlement.
+-https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of,retained,FIBO Guarantor.
+-https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,retained,"Commons Situation (control, ownership)."
+-https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
++https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of,modified,B239 defines the direction and scope of this relationship.
++https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,modified,B239 defines the direction and scope of this relationship.
++https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,modified,B239 defines the direction and scope of this relationship.
+ https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,modified,Structural property of the kept entity model.; DSBP-DEC-0321 records the definition and the CHS product clause
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 94ae9a26..28605167 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -42,7 +42,8 @@
+     "DSBP-DEC-0374",
+     "DSBP-DEC-0376",
+     "DSBP-DEC-0377",
+-    "DSBP-DEC-0378"
++    "DSBP-DEC-0378",
++    "DSBP-DEC-0379"
+   ],
+   "questions": {
+     "19": [
+@@ -71,12 +72,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators.",
+-  "triples": 1682,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq. B239 cites OpenPeppol for contact and supply and FIBO for the guarantee relationship.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators. B239 records the verified originals and the limits of the relationship citations.",
++  "triples": 1699,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
+-    "party.ttl": "014bd26ab82d433e257cb007190a25db61430fc766436b9e852e97b9df23594a"
++    "party.ttl": "11538aef1de28cde389808c0ae413e05b87190cf4006304fc8657a744605abf0"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 6eeb6848..f43e68a2 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -1129,17 +1129,21 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:product .
+
+ <https://w3id.org/ds-bp/ontology/relationship-type/contact-for> a skos:Concept ;
+-    skos:definition "One role is the contact for the other."@en ;
++    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> ;
++    skos:definition "A relationship in which the party in the originating role serves as the designated contact for the destination role."@en ;
+     skos:inScheme dsbp:relationship-type ;
+     skos:notation "contact-for" ;
+     skos:prefLabel "contact for"@en ;
++    skos:scopeNote "A contact designation establishes whom to contact. Any authority to represent the other party follows a separate authorization."@en ;
+     skos:topConceptOf dsbp:relationship-type .
+
+ <https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of> a skos:Concept ;
+-    skos:definition "One role guarantees the other's obligations."@en ;
++    dcterms:source <https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf> ;
++    skos:definition "A relationship in which the party in the originating role guarantees specified obligations of the party in the destination role."@en ;
+     skos:inScheme dsbp:relationship-type ;
+     skos:notation "guarantor-of" ;
+     skos:prefLabel "guarantor of"@en ;
++    skos:scopeNote "Use the guarantee to determine the obligor and covered obligations. A parent relationship or a credit exposure roll-up alone supplies no guarantee."@en ;
+     skos:topConceptOf dsbp:relationship-type .
+
+ <https://w3id.org/ds-bp/ontology/relationship-type/parent-of> a skos:Concept ;
+@@ -1147,13 +1151,16 @@ dsbp:Organization a owl:Class ;
+     skos:inScheme dsbp:relationship-type ;
+     skos:notation "parent-of" ;
+     skos:prefLabel "parent of"@en ;
++    skos:scopeNote "Read this relationship from the parent in the originating role to the child in the destination role. Record the basis for the parent relationship. A GLEIF consolidation record identifies a direct or ultimate accounting parent and runs from the child to the parent. Guarantees and credit exposure roll-up require their own evidence."@en ;
+     skos:topConceptOf dsbp:relationship-type .
+
+ <https://w3id.org/ds-bp/ontology/relationship-type/supplies> a skos:Concept ;
+-    skos:definition "One role supplies product to the other."@en ;
++    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> ;
++    skos:definition "A relationship in which the party in the originating role supplies product to the destination role."@en ;
+     skos:inScheme dsbp:relationship-type ;
+     skos:notation "supplies" ;
+     skos:prefLabel "supplies"@en ;
++    skos:scopeNote "Identify the party that provides the product. A seller may act on behalf of the supplier. This relationship covers product supply. Record actual deliveries through the applicable transaction or movement."@en ;
+     skos:topConceptOf dsbp:relationship-type .
+
+ <https://w3id.org/ds-bp/ontology/site-type/bulk-plant> a skos:Concept ;
+@@ -1917,3 +1924,15 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+     dcterms:title "Introducing the Legal Entity Identifier (LEI)"@en ;
+     dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "November 2025 release, BuyerCustomerParty and SellerSupplierParty"@en ;
++    dcterms:publisher "OpenPeppol"@en ;
++    dcterms:title "Peppol Order transaction 3.7, syntax tree"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "November 2025 release, section 2.2"@en ;
++    dcterms:publisher "OpenPeppol"@en ;
++    dcterms:title "Peppol BIS Ordering 3.3"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
