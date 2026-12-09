@@ -615,7 +615,7 @@ West Shore Pipe Line Company's August 2020 shipper manual gives a carrier capaci
 
 Australia's Liquid Fuel Emergency Act gives a separate statutory case. Section 16 provides for a national liquid fuel emergency proclamation. During that emergency, section 21 permits the Minister to direct relevant fuel industry corporations on the amounts they make available for bulk purchase. The direction applies to the customers, products, jurisdiction and planning periods specified under that section. Test the emergency case against the legal trigger and recorded direction before applying the resulting quantities to the commercial and execution plans. This law assigns authority for a declared emergency in Australia. Routine commercial plan issuance and approval remain open. [Federal Register of Legislation, compilation of 5 December 2025, sections 16 and 21](https://www.legislation.gov.au/C2004A02869/2025-12-05/text)
 
-Perplexity found both originals and a Frontier contract exhibit. The two originals were checked directly. The SEC returned HTTP 403 for the Frontier exhibit, so it remains a research lead.
+Perplexity found both originals and a Frontier contract exhibit. The two originals were checked directly. The SEC returned HTTP 403 for the Frontier exhibit, so it remains a research lead. [Capture records and versions](../batches/B222-distribution-allocation-evidence/README.md)
 
 #### Network plans, inventory and scheduling
 
