@@ -1,8 +1,7 @@
 diff --git a/migration/party-approved.txt b/migration/party-approved.txt
-index b82dcdf7..3bfda384 100644
 --- a/migration/party-approved.txt
 +++ b/migration/party-approved.txt
-@@ -11,6 +11,7 @@ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices
+@@ -11,6 +11,7 @@
  https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
  https://ref.gs1.org/standards/cbv/2.0.0/
  https://ref.gs1.org/standards/epcis/2.0.0/
@@ -10,6 +9,25 @@ index b82dcdf7..3bfda384 100644
  https://uscode.house.gov/us/usc/t15/s2801/
  https://uscode.house.gov/us/usc/t15/s2802/
  https://w3id.org/ds-bp/ontology/Address
+@@ -42,6 +43,9 @@
+ https://w3id.org/ds-bp/ontology/authorizesBrandAtSite
+ https://w3id.org/ds-bp/ontology/classValue
+ https://w3id.org/ds-bp/ontology/classifiedAs
++https://w3id.org/ds-bp/ontology/contact-type/email
++https://w3id.org/ds-bp/ontology/contact-type/fax
++https://w3id.org/ds-bp/ontology/contact-type/telephone
+ https://w3id.org/ds-bp/ontology/contactType
+ https://w3id.org/ds-bp/ontology/coversBrand
+ https://w3id.org/ds-bp/ontology/creditTerms
+@@ -100,6 +104,8 @@
+ https://w3id.org/ds-bp/ontology/party-role/throughput-holder
+ https://w3id.org/ds-bp/ontology/party-role/transferee
+ https://w3id.org/ds-bp/ontology/party-role/transferor
++https://w3id.org/ds-bp/ontology/party-type/organization
++https://w3id.org/ds-bp/ontology/party-type/person
+ https://w3id.org/ds-bp/ontology/partyStatus
+ https://w3id.org/ds-bp/ontology/partyType
+ https://w3id.org/ds-bp/ontology/paymentTerms
 diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
 index 0111be10..dd49a6d9 100644
 --- a/ontology/party/manifest.json

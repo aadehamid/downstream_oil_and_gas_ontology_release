@@ -33,6 +33,10 @@ https://w3id.org/ds-bp/ontology/Site
 https://w3id.org/ds-bp/ontology/SiteBrandAssignment
 https://w3id.org/ds-bp/ontology/accountFacet
 https://w3id.org/ds-bp/ontology/accountStatus
+https://w3id.org/ds-bp/ontology/address-usage/billing
+https://w3id.org/ds-bp/ontology/address-usage/mailing
+https://w3id.org/ds-bp/ontology/address-usage/operating-location
+https://w3id.org/ds-bp/ontology/address-usage/registered-office
 https://w3id.org/ds-bp/ontology/addressUsage
 https://w3id.org/ds-bp/ontology/agreement-type
 https://w3id.org/ds-bp/ontology/agreement-type/brand-license
@@ -44,6 +48,9 @@ https://w3id.org/ds-bp/ontology/atSite
 https://w3id.org/ds-bp/ontology/authorizesBrandAtSite
 https://w3id.org/ds-bp/ontology/classValue
 https://w3id.org/ds-bp/ontology/classifiedAs
+https://w3id.org/ds-bp/ontology/contact-type/email
+https://w3id.org/ds-bp/ontology/contact-type/fax
+https://w3id.org/ds-bp/ontology/contact-type/telephone
 https://w3id.org/ds-bp/ontology/contactType
 https://w3id.org/ds-bp/ontology/coversBrand
 https://w3id.org/ds-bp/ontology/creditTerms
@@ -102,6 +109,8 @@ https://w3id.org/ds-bp/ontology/party-role/terminal-operator
 https://w3id.org/ds-bp/ontology/party-role/throughput-holder
 https://w3id.org/ds-bp/ontology/party-role/transferee
 https://w3id.org/ds-bp/ontology/party-role/transferor
+https://w3id.org/ds-bp/ontology/party-type/organization
+https://w3id.org/ds-bp/ontology/party-type/person
 https://w3id.org/ds-bp/ontology/partyStatus
 https://w3id.org/ds-bp/ontology/partyType
 https://w3id.org/ds-bp/ontology/paymentTerms
