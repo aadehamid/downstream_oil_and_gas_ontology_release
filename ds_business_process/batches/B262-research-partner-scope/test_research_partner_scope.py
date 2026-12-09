@@ -14,16 +14,17 @@ PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(
     str(HERE.parent / "B261-canonical-fact-definitions/test_canonical_fact_definitions.py")
 )
-RELEASE_FILES = HISTORY["B261_FILES"]
+B262_FILES = HISTORY["B261_FILES"]
+B262_REVISION = "938c466fe79d07e5fffa8c23436fda1d4677d0c6"
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
 def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B262_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == HISTORY["AT_REVISION"](B262_REVISION, B262_FILES[flag]), path.name
 
 
 def test_research_authority_scope_and_open_domain():

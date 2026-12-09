@@ -7637,9 +7637,13 @@ Out of scope: Operational direction (Refining/Midstream locks) | trial approvals
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000519> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20044> ;
-    dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
+    dcterms:source <https://go.lubmarine.totalenergies.com/lp-sk-shipping-case-study>,
+        <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001>,
+        <https://www.castrol.com/content/dam/castrol/country-sites-new/en_au/australia/home/documents/products/vecton-toughest-track-white-paper.pdf>,
+        <https://www.shell.com/content/dam/shell/assets/en/business-functions/business-customer/lubricant-for-business/documents/shell-b2b-lubricants-tco-fleet-low.pdf> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000517> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B263 clarifies agreement authority under DSBP-DEC-0403."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B16 under DSBP-DEC-0087."@en ;
     skos:definition "Collaborate with customers and technical service on product innovation — performance needs, field experience, and field trials — under the applicable privacy, confidentiality, and intake controls, feeding real-use evidence into concepts and development."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Customer channel; review field-trial readiness statement verbatim (suitability, safety, insurance/liability, privacy/confidentiality, product stewardship, consent, technical-service, contractual controls before use) — material for fuels, additives, lubricants, and services; batch 21 privacy/competitive controls and batch 25 intake rule govern. APQC 'Collaborate with customers' STRONG, no validator — genuine comparative anchor."@en ;
@@ -7647,9 +7651,9 @@ Out of scope: Operational direction (Refining/Midstream locks) | trial approvals
     skos:notation "DSBP-P-000519" ;
     skos:note "Cross-functional domain detail: Participating functions include Product and Service Development, Customer and Technical Service, Commercial & Marketing as applicable. Control or interface input can come from Legal, Privacy, Safety, Product Stewardship. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
     skos:prefLabel "Collaborate with Customers/Technical Service"@en ;
-    skos:scopeNote """Covers the customer collaboration channel: engaging customers, marketers, and technical service on product performance needs and field experience; coordinating field trials with customer consent and clear IP/confidentiality terms (through approved intake channels and Legal-executed agreements — batch 25 rule); and feeding validated field evidence into concepts (DSBP-P-000497) and development (DSBP-P-000501). Customer or field trials require appropriate product suitability, safety, insurance/liability, privacy/confidentiality, product stewardship, consent, technical-service, and contractual controls before use. Customer data and feedback operate under the batch 21 privacy and counterparty-confidentiality controls; competitively sensitive information about other parties is never solicited (batch 21 prohibition). Technical-service delivery itself is Service & Support's (DSBP-P-000659). Excludes technical-service delivery (DSBP-P-000659); account management (DSBP-P-000549); agreement drafting (Legal); trial-readiness control ownership (accountable functions); the analyses (DSBP-P-000416). Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated customer performance needs, field experience, and concept-trial evidence to inform Conduct Research (DSBP-P-000499); the recipient retains its own decisions. Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated field-trial results and customer performance needs to inform Conduct Product and Service Development (DSBP-P-000503); the recipient retains its own decisions.
+    skos:scopeNote """Covers the customer collaboration channel: engaging customers, marketers, and technical service on product performance needs and field experience; coordinating field trials with customer consent through approved intake and applicable agreement, intellectual-property and confidentiality controls; and feeding validated field evidence into concepts (DSBP-P-000497) and development (DSBP-P-000501). Customer or field trials require appropriate product suitability, safety, insurance/liability, privacy/confidentiality, product stewardship, consent, technical-service, and contractual controls before use. Customer data and feedback operate under the batch 21 privacy and counterparty-confidentiality controls; competitively sensitive information about other parties is never solicited (batch 21 prohibition). Technical-service delivery itself is Service & Support's (DSBP-P-000659). Excludes technical-service delivery (DSBP-P-000659); account management (DSBP-P-000549); agreement drafting; trial-readiness control ownership (accountable functions); the analyses (DSBP-P-000416). Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated customer performance needs, field experience, and concept-trial evidence to inform Conduct Research (DSBP-P-000499); the recipient retains its own decisions. Collaborate with Customers/Technical Service (DSBP-P-000519) provides validated field-trial results and customer performance needs to inform Conduct Product and Service Development (DSBP-P-000503); the recipient retains its own decisions.
 In scope: Engage customers and technical service on performance needs and field experience | coordinate consented field trials only after the required readiness controls are satisfied | feed validated field evidence into concepts and development
-Out of scope: Technical-service delivery (DSBP-P-000659) | account management (DSBP-P-000549) | agreement drafting (Legal) | trial-readiness control ownership (accountable functions) | the analyses (DSBP-P-000416)"""@en ;
+Out of scope: Technical-service delivery (DSBP-P-000659) | account management (DSBP-P-000549) | agreement drafting | trial-readiness control ownership (accountable functions) | the analyses (DSBP-P-000416)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;
@@ -12535,6 +12539,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "7-Eleven Pilots Cashierless Store Concept"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://go.lubmarine.totalenergies.com/lp-sk-shipping-case-study> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SK Shipping case-study page"@en ;
+    dcterms:publisher "TotalEnergies Lubmarine"@en ;
+    dcterms:title "WinGD, SK Shipping and Lubmarine unearth perfect match cylinder oil"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher file Business-process-appendix-220718"@en ;
     dcterms:publisher "IMO GreenVoyage2050"@en ;
@@ -14473,6 +14483,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Help with filing an online Form B200 Excise Tax Return"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .
 
+<https://www.castrol.com/content/dam/castrol/country-sites-new/en_au/australia/home/documents/products/vecton-toughest-track-white-paper.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Australian field trials white paper, VECTON CK-4/E9"@en ;
+    dcterms:publisher "Castrol"@en ;
+    dcterms:title "Castrol VECTON Long Drain 15W-40 CK-4/E9 Australian Field Trials White Paper"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2022, industry 324110, printed page 188"@en ;
     dcterms:publisher "U.S. Census Bureau"@en ;
@@ -15337,6 +15353,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Shell"@en ;
     dcterms:title "Shell Starts Production at its Grease Manufacturing Plant in Indonesia"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/content/dam/shell/assets/en/business-functions/business-customer/lubricant-for-business/documents/shell-b2b-lubricants-tco-fleet-low.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Fleet case-study collection, Van der Lee Transport"@en ;
+    dcterms:publisher "Shell Lubricants"@en ;
+    dcterms:title "Powering Efficient Fleets"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "August 2013, PDF pages 1 and 3"@en ;
@@ -18368,7 +18390,8 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change imp
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16824> ;
     dcterms:source <https://w3id.org/ds-bp/ontology/source/src-apqc-pcf-001> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000492> ;
-    skos:changeNote "Revised by batch B14 under DSBP-DEC-0085."@en,
+    skos:changeNote "B263 clarifies agreement authority under DSBP-DEC-0403."@en,
+        "Revised by batch B14 under DSBP-DEC-0085."@en,
         "Revised by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Coordinate the collaboration channels through which product and service innovation works with manufacturing, customers and technical service, research partners, and marketing — consistent intake, IP, and confidentiality controls across all channels — so collaboration accelerates innovation without leaking assets or blurring operational boundaries."@en ;
     skos:editorialNote "1.2's intake review of 2026-09-20. Concept-type: process — parallel collaboration variant set integrated at the L4 (batch 24 pattern); children continuous (standing channels). Review collaboration rule verbatim in scope note — no channel creates implied obligations outside the approved control set; strengthens the batch 25 external-idea boundary. APQC candidate is a WEAK broad match."@en ;
@@ -18376,9 +18399,9 @@ Out of scope: Investment/portfolio approval (delegated authorities) | change imp
     skos:notation "DSBP-P-000517" ;
     skos:note "Cross-functional domain detail: Participating functions include Research and Development, Manufacturing, Technical Service, Commercial & Marketing as applicable. Control or interface input can come from Legal and Intellectual Property, Procurement, Privacy, Security, Research Partners. Names participating functional domains only; formal RACI assignments, company posts, and decision authority belong to the Organization module or the company layer."@en ;
     skos:prefLabel "R&D Collaboration"@en ;
-    skos:scopeNote """Covers the collaboration channel set: manufacturing collaboration (DSBP-P-000518), customer and technical-service collaboration (DSBP-P-000519), research-partner collaboration (DSBP-P-000520), and marketing collaboration (DSBP-P-000521) — a parallel variant set integrated in this parent process (consistency of intake, IP, and confidentiality controls; prioritization; conflict resolution — the batch 24 integration pattern). No collaboration channel creates an implied confidentiality, ownership, compensation, exclusivity, procurement, licensing, co-development, publication, data-sharing, or evaluation obligation outside approved intake, Legal/IP, Procurement, Privacy, Security, and delegated-authority controls. All channels operate under the intellectual-asset framework (DSBP-P-000506) with agreements drafted and executed by Legal and sourced through Procurement (batch 25 boundary), and the batch 21 privacy and competitor-information controls where customer or market information is involved. Excludes collaboration agreement drafting/execution (Legal, Procurement); the development work itself (DSBP-P-000501); operational direction of any counterpart function (their owners, locked rules); IP framework ownership (DSBP-P-000506, Legal). R&D Collaboration (DSBP-P-000517) provides manufacturing, customer, research-partner, and marketing collaboration evidence to inform Product & Service Development (DSBP-P-000501); the recipient retains its own decisions. R&D Collaboration (DSBP-P-000517) provides governed collaboration results, real-use evidence, feasibility constraints, and timing to inform Concept & Feasibility Study (DSBP-P-000497); the recipient retains its own decisions.
+    skos:scopeNote """Covers the collaboration channel set: manufacturing collaboration (DSBP-P-000518), customer and technical-service collaboration (DSBP-P-000519), research-partner collaboration (DSBP-P-000520), and marketing collaboration (DSBP-P-000521) — a parallel variant set integrated in this parent process (consistency of intake, IP, and confidentiality controls; prioritization; conflict resolution — the batch 24 integration pattern). No collaboration channel creates an implied confidentiality, ownership, compensation, exclusivity, procurement, licensing, co-development, publication, data-sharing, or evaluation obligation outside approved intake, Legal/IP, Procurement, Privacy, Security, and delegated-authority controls. All channels operate under the intellectual-asset framework (DSBP-P-000506). Where an agreement is needed, refer sourcing, drafting, approval and execution to the assigned authorities. Apply the privacy and competitor-information controls where customer or market information is involved. Excludes collaboration agreement sourcing, drafting, approval and execution; the development work itself (DSBP-P-000501); operational direction of any counterpart function (their owners, locked rules); IP framework ownership (DSBP-P-000506, Legal). R&D Collaboration (DSBP-P-000517) provides manufacturing, customer, research-partner, and marketing collaboration evidence to inform Product & Service Development (DSBP-P-000501); the recipient retains its own decisions. R&D Collaboration (DSBP-P-000517) provides governed collaboration results, real-use evidence, feasibility constraints, and timing to inform Concept & Feasibility Study (DSBP-P-000497); the recipient retains its own decisions.
 In scope: Coordinate the four collaboration channels with consistent intake, IP, and confidentiality controls | integrate collaboration input into the innovation processes | prioritize and resolve conflicts across channels
-Out of scope: Agreement drafting/execution (Legal, Procurement) | development execution (DSBP-P-000501) | operational direction of counterpart functions (their owners, locked rules) | IP framework ownership (DSBP-P-000506, Legal)"""@en ;
+Out of scope: Agreement sourcing, drafting, approval and execution | development execution (DSBP-P-000501) | operational direction of counterpart functions (their owners, locked rules) | IP framework ownership (DSBP-P-000506, Legal)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/review-link> ;
     dsbp:businessDomain <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> ;
     dsbp:conceptKind <https://w3id.org/ds-bp/ontology/concept-kind/process> ;

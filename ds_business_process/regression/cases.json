@@ -589,7 +589,7 @@
   "research-partner-authority": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q128-research-partner-authority"]
+    "queries": ["q128-research-partner-authority", "q129-collaboration-agreement-authority"]
   },
   "operating-mode-boundaries": {
     "modules": ["core"],
