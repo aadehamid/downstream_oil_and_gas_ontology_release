@@ -53,11 +53,11 @@ def test_replay_refuses_removing_site_coordination(working_core):
 
 
 def test_replay_refuses_transfer_of_domain_controls_to_enterprise(working_core):
-    scope = str(working_core.value(ASSESSMENT, SKOS.scopeNote, any=False))
     owned = "Site and specialist risk owners retain treatment and controls."
-    assert owned in scope
-    changed = scope.replace(owned, "Enterprise Risk Management takes over treatment and specialist controls.")
-    working_core.set((ASSESSMENT, SKOS.scopeNote, Literal(changed, lang="en")))
+    scope, = [note for note in working_core.objects(ASSESSMENT, SKOS.scopeNote) if owned in str(note)]
+    changed = str(scope).replace(owned, "Enterprise Risk Management takes over treatment and specialist controls.")
+    working_core.remove((ASSESSMENT, SKOS.scopeNote, scope))
+    working_core.add((ASSESSMENT, SKOS.scopeNote, Literal(changed, lang=scope.language)))
     assert any("1 missing" in result for result in replay(working_core))
 
 

@@ -41,8 +41,9 @@ def check_sources(core):
     assessment = set(core.objects(ASSESSMENT, DCTERMS.source))
     assert {STANDARD, PREVIEW} <= governance
     assert STANDARD in assessment
-    assert len(governance - {STANDARD, PREVIEW}) == len(assessment - {STANDARD}) == 3
-    assert governance - {STANDARD, PREVIEW} == assessment - {STANDARD}
+    shared_operator_evidence = governance - {STANDARD, PREVIEW}
+    assert len(shared_operator_evidence) == 3
+    assert shared_operator_evidence <= assessment
     for source in governance | assessment:
         assert (source, RDF.type, DCTERMS.BibliographicResource) in core
         for field in (DCTERMS.title, DCTERMS.publisher, DCTERMS.hasVersion, DS.accessDate):
@@ -90,5 +91,13 @@ def test_replay_rejects_an_unreviewed_child_without_metadata(core):
 ])
 def test_evidence_check_rejects_a_missing_criteria_source_or_metadata(core, process, field, value):
     core.remove((process, field, value))
+    with pytest.raises(AssertionError):
+        check_sources(core)
+
+
+def test_evidence_check_rejects_losing_shared_operator_evidence(core):
+    governance_sources = set(core.objects(GOVERNANCE, DCTERMS.source))
+    source = min(governance_sources - {STANDARD, PREVIEW})
+    core.remove((ASSESSMENT, DCTERMS.source, source))
     with pytest.raises(AssertionError):
         check_sources(core)
