@@ -7,3 +7,5 @@ The UK COMAH guidance supports identifying and controlling major hazards. Regula
 Regulatory Reporting retains written follow-up and periodic filings. RIDDOR distinguishes work-related reportable injuries, occupational diseases, gas incidents and Schedule 2 dangerous occurrences. Apply each duty to the relevant incident and duty holder. [HSE reportable incident types](https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm)
 
 Perplexity surfaced the UK sources. The stand-in verified the publisher text and approved the two definitions and four citations under DSBP-DEC-0104 on 8 December 2026. [Source list](sources.csv)
+
+[Publisher receipts](../../research/publisher-receipts-ehs-and-stockholding.md)
