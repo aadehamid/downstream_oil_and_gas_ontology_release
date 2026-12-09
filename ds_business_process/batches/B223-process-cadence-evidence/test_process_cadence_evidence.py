@@ -1,4 +1,4 @@
-"""Check cadence citation scope and reproduce the current Core outputs."""
+"""Check cadence citation scope and replay the recorded Core outputs."""
 
 from pathlib import Path
 import runpy

@@ -1,4 +1,4 @@
-"""Check planning-level citation scope and reproduce the current Core outputs."""
+"""Check planning-level citation scope and replay the recorded Core outputs."""
 
 from pathlib import Path
 import runpy
