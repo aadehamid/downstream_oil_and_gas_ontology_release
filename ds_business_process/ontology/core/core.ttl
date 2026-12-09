@@ -12459,6 +12459,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:title "About Calumet and Our History"@en ;
     dsbp:accessDate "2026-12-09"^^xsd:date .
 
+<https://careers.aramco.com/expat_uk/job/Senior-Data-Governance-&-Architecture-Specialist/857413223/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Posting 857413223 responsibilities"@en ;
+    dcterms:publisher "Saudi Aramco"@en ;
+    dcterms:title "Senior Data Governance & Architecture Specialist"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://careers.bp.com/job-description/RQ116874> a dcterms:BibliographicResource ;
     dcterms:hasVersion "RQ116874"@en ;
     dcterms:issued "2026-11-02"^^xsd:date ;
@@ -14767,14 +14773,6 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "49 CFR 395.3, Maximum driving time for property-carrying vehicles"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi> a dcterms:BibliographicResource ;
-    dcterms:description "Roadmap alignment, architecture guidelines and scoped decision rights in this organization's analytics and AI governance guide, §3.3, printed page 6."@en ;
-    dcterms:hasVersion "GEE-G-051 version 4 §3.3 printed page 6"@en ;
-    dcterms:issued "2026-09-15"^^xsd:date ;
-    dcterms:publisher "Ecopetrol"@en ;
-    dcterms:title "Guía de Gobernanza para el Uso de Analítica e Inteligencia Artificial"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
-
 <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_refp2_tbldef2.asp> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date; the page shows no version date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
@@ -14985,6 +14983,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "International Organization for Standardization"@en ;
     dcterms:title "ISO 30414:2025, Human resource management: Requirements and recommendations for human capital reporting and disclosure"@en ;
     dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.iso.org/standard/56639.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2017 public abstract"@en ;
+    dcterms:publisher "ISO/IEC"@en ;
+    dcterms:title "ISO/IEC 38505-1:2017 Governance of data Part 1"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.iso.org/standard/64076.html> a dcterms:BibliographicResource ;
     dcterms:hasVersion "edition 3, 2016-09"@en ;
@@ -16359,6 +16363,14 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
     dcterms:title "49 CFR 177.837, Class 3 (flammable liquid) materials"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi> a dcterms:BibliographicResource ;
+    dcterms:description "Roadmap alignment, architecture guidelines and scoped decision rights in this organization's analytics and AI governance guide, §3.3, printed page 6."@en ;
+    dcterms:hasVersion "GEE-G-051 version 4 §3.3 printed page 6"@en ;
+    dcterms:issued "2026-09-15"^^xsd:date ;
+    dcterms:publisher "Ecopetrol"@en ;
+    dcterms:title "Guía de Gobernanza para el Uso de Analítica e Inteligencia Artificial"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php> a dcterms:BibliographicResource ;
     dcterms:hasVersion "last updated 2024-02-26"@en ;
@@ -18489,18 +18501,22 @@ Out of scope: Credit-memo and correction issuance (DSBP-P-000633 controlled docu
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000708> a skos:Concept ;
-    dcterms:source <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+    dcterms:source <https://careers.aramco.com/expat_uk/job/Senior-Data-Governance-&-Architecture-Specialist/857413223/>,
+        <https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final>,
+        <https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi>,
+        <https://www.iso.org/standard/56639.html>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/789460/000078946026000015/wkc-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000677> ;
-    skos:changeNote "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
+    skos:changeNote "B259 records data governance handoffs under DSBP-DEC-0398."@en,
+        "DSBP-DEC-0273 clarifies the reciprocal risk boundaries."@en,
         "Revised by batch B5 under DSBP-DEC-0053 (DSBP-DEC-0017)."@en ;
     skos:definition "Plan, build, run and secure the applications, data and infrastructure the business works with, and manage their cybersecurity risk, so that operations and decisions rest on systems and data that are available, accurate and protected."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000708" ;
     skos:prefLabel "Information Technology"@en ;
-    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope."@en ;
+    skos:scopeNote "Includes IT strategy, applications, data, infrastructure and the management of cybersecurity risk. Defining and improving business processes is Business Process Excellence; this area supplies the technology they use. Enterprise Risk Management establishes the enterprise framework and assesses enterprise exposure. Information Technology retains responsibility for managing cybersecurity risk within its assigned scope. Refer enterprise data policy, cross-domain data definitions and quality rules, and unresolved stewardship issues to the assigned data governance authorities. Business data owners and stewards apply approved rules in their domains. Information Technology delivers and supports the systems that implement those rules."@en ;
     dsbp:taxonomyLevel 1 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000712> a skos:Concept ;

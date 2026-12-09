@@ -581,6 +581,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q126-petrochemical-sourcing-handoffs"]
   },
+  "it-data-governance-handoff": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q127-it-data-governance-handoff"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

@@ -1342,6 +1342,7 @@ https://atiel.eu/wp-content/uploads/2025/12/251219-ATIEL-Code-of-Practice_Issue-
 https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://calumet.com/about/
+https://careers.aramco.com/expat_uk/job/Senior-Data-Governance-&-Architecture-Specialist/857413223/
 https://careers.bp.com/job-description/RQ116874
 https://careers.chevron.com/job/bengaluru/it-system-support-analyst/38138/104023621552
 https://careers.hfsinclair.com/job/El-Dorado-Strategic-Sourcing-Specialist-KS-67042/1439850200/
@@ -2397,6 +2398,7 @@ https://www.isda.org/book-taxonomy/mas-and-user-guides/
 https://www.iso.org/files/live/sites/isoorg/files/standards/docs/en/iso_9001_2015_process_appr.pdf
 https://www.iso.org/standard/30414
 https://www.iso.org/standard/45001
+https://www.iso.org/standard/56639.html
 https://www.iso.org/standard/64076.html
 https://www.iso.org/standard/65694.html
 https://www.iso.org/standard/70636.html

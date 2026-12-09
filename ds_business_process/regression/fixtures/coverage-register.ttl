@@ -81,6 +81,7 @@ review:DSBP-P-000708 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000708 ;
     review:areaLabel "Information Technology" ;
     review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B166-it-delivery-and-support/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B259-it-data-governance/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#it-strategy-and-architecture> ;
     review:status "Open" .
 
