@@ -580,7 +580,7 @@
   "workforce-coverage": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q96-workforce-coverage"]
+    "queries": ["q96-workforce-coverage", "q96b-workforce-reporting-scope"]
   },
   "refinery-scheduling": {
     "modules": ["core"],

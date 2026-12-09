@@ -143,6 +143,7 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q94b. Which scopes distinguish order confirmation, receiving, supplier invoices and hydrocarbon procurement? (DSBP-DEC-0012, DSBP-DEC-0291 and DSBP-DEC-0295)
 - Q95. Which active processes sit directly under Information Technology? (DSBP-DEC-0296)
 - Q96. Which activities does Human Resources cover, and which processes sit directly below it? (DSBP-DEC-0297)
+- Q96b. Which workforce reporting population and filing boundary does Core record? (DSBP-DEC-0385)
 - Q97. What does refinery production planning and scheduling cover, and which processes sit directly below it? (DSBP-DEC-0299)
 - Q98. Where does Trade Electric Power sit and what does it cover? (DSBP-DEC-0300)
 - Q99. Where does Fractionate Natural Gas Liquids sit and what does it cover? (DSBP-DEC-0301)

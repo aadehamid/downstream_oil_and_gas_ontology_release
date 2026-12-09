@@ -931,6 +931,8 @@ Keep supplier selection and performance with Procurement. Site access, safety or
 
 Valero, Phillips 66 and Neste report year-end employee headcounts. Neste distinguishes that population from its annual average headcount and the site workers in its contractor-inclusive injury metric. This corroborates workforce reporting while preserving the population and reporting period for each measure. [Issuer disclosures and hierarchy evidence](../batches/B201-workforce-reporting-evidence/README.md)
 
+DSBP-DEC-0385 distinguishes reporting populations by the applicable disclosure rule. Q96b checks the refreshed scope note, including the statutory filing handoff. [Workforce reporting scope](../batches/B245-workforce-reporting-scope/README.md)
+
 ### IT strategy and architecture
 
 Perplexity proposed a separate child for IT direction and architecture. The original APQC 7.2.2 Combined worksheet separates IT business strategy (row 1056), business technology and governance strategy (row 1057), portfolio strategy (row 1064) and enterprise architecture (row 1071). These activities are useful crosswalks. The plan and the operating structure remain local decisions. [Pinned APQC edition](../foundations/survey-register.md#reference-framework)

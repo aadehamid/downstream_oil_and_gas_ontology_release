@@ -1460,6 +1460,7 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000771
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000772
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000773
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000782
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000784
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000863
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000898
 https://w3id.org/ds-bp/ontology/refinesSequence
@@ -2343,6 +2344,7 @@ https://www.fuchs.com/cz/en/company/actualities/actualities/news-entry/2435-Intr
 https://www.fuchs.com/es/en/products/product-program/lubricating-greases/lubricating-grease-manufacturing/
 https://www.fuchs.com/fileadmin/Home/Contentseiten/Finanzen/Annual_Report_EN/Annual_Report_2015_EN.pdf
 https://www.fuchs.com/fileadmin/Home/Hauptversammlung/HV_2025/Englisch/FPL_GB24_englisch_final_interaktiv_geschuetzt.pdf
+https://www.globalreporting.org/pdf.ashx?id=12358
 https://www.globalreporting.org/pdf.ashx?id=12565&page=1
 https://www.gov.uk/corporation-tax
 https://www.gov.uk/dispose-hazardous-waste/producers-and-holders

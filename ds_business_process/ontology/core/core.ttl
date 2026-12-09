@@ -11659,7 +11659,9 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000784> a skos:Concept ;
-    dcterms:source <https://www.law.cornell.edu/cfr/text/17/229.101>,
+    dcterms:source <https://www.globalreporting.org/pdf.ashx?id=12358>,
+        <https://www.globalreporting.org/pdf.ashx?id=12565&page=1>,
+        <https://www.law.cornell.edu/cfr/text/17/229.101>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000680> ;
     skos:changeNote "Added by batch B41 under DSBP-DEC-0116."@en ;
@@ -11667,7 +11669,7 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000784" ;
     skos:prefLabel "Report on the Workforce"@en ;
-    skos:scopeNote "Human Resources supplies the workforce content of the annual report's human capital description; Finance's statutory reporting files the report."@en ;
+    skos:scopeNote "For each disclosure, record the reporting entity, worker population, counting method and reporting period. Distinguish employees from any separately reported workers who are not employees. Use the applicable reporting rule to determine who is included, including control of the work or the workplace where the rule uses those criteria. Human Resources supplies the workforce content of the annual report's human capital description. Finance's statutory reporting files the report. Site safety and supplier management stay with their assigned processes."@en ;
     dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000786> a skos:Concept ;
@@ -14734,6 +14736,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Annual Report 2015 - Setting Standards Worldwide"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.globalreporting.org/pdf.ashx?id=12358> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2021 edition"@en ;
+    dcterms:publisher "Global Reporting Initiative"@en ;
+    dcterms:title "GRI 2 General Disclosures 2021"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
 <https://www.gov.uk/corporation-tax> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Overview as read on the access date"@en ;
     dcterms:publisher "HM Revenue & Customs"@en ;
@@ -16231,12 +16239,6 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:title "Annual Report 2024"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://www.globalreporting.org/pdf.ashx?id=12565&page=1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "2018 edition"@en ;
-    dcterms:publisher "Global Reporting Initiative"@en ;
-    dcterms:title "GRI 403 Occupational Health and Safety 2018"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
-
 <https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Oil stocking obligations and Summary"@en ;
     dcterms:issued "2020-12-31"^^xsd:date ;
@@ -17452,6 +17454,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:rights "US motor-carrier and hazardous-materials transport-safety compliance context for fleet management. FMCSA and PHMSA are distinct agencies and legal regimes; state, hours-of-service, CDL, drug/alcohol, inspection, and insurance requirements apply additionally; does not determine internal fleet ownership or process design; non-US regimes differ. Evidence only, not text to copy."@en ;
     dcterms:title "Regulations (Federal Motor Carrier Safety Regulations, 49 CFR Parts 300 to 399)"@en ;
     rdfs:comment "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The page was read on 2026-11-28; the work itself was not."@en .
+
+<https://www.globalreporting.org/pdf.ashx?id=12565&page=1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2018 edition"@en ;
+    dcterms:publisher "Global Reporting Initiative"@en ;
+    dcterms:title "GRI 403 Occupational Health and Safety 2018"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.hfsinclair.com/about-us/leadership/default.aspx> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
