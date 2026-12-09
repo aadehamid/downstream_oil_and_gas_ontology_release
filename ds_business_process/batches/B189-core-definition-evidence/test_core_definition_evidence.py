@@ -38,6 +38,7 @@ VALUE_STREAM_OUTPUT_HASHES = {
     "manifest.json": "d8f4c842068ce49f404b83cdcc65c5dfa4502daa128210d0a3467a49bdf093af",
 }
 PARTY_OUTPUT_HASHES = {
+    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
     "party-approved.txt": "edc637a064a806a4194f0def550137b90e0949766c616e7f2bf024ffdb130cc1",
     "party-term-map.csv": "7701ba6296212f226e53c6500c602adc2748b60f71d4794b314c52b32b0acddc",
     "manifest.json": "56cd399da950fbe7ea30cfa19ab53a18aecc0bd9f7d40f4dfa6fb826e5b0bc5b",

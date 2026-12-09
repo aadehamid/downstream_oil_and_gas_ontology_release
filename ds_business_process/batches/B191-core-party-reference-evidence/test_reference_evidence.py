@@ -33,6 +33,7 @@ CORE_HASHES = {
     "core-removals.txt": "05f7df059e6bee94fd0c9e381dfb60f4ea917d075a216b60bb770c8aa70311f4",
 }
 PARTY_HASHES = {
+    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
     "party.ttl": "8ff1013422a18c72acc13ec4fae39ff3c9249b73feaab1cc489fc3238d6ad5e3",
     "manifest.json": "e3bfc47034b44c9bab1b8e15b19cc23fef56ee004ea933ac15002fdb9e344edc",
     "party-approved.txt": "ea943c9d2814a9c7bab3a99cb6e61144d3845681a061c77fd61575d5b3fd2b98",

@@ -23,6 +23,7 @@ TERMS = {DSBP[name] for name in (
 
 
 PARTY_OUTPUT_HASHES = {
+    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
     "party.ttl": "be6f93852aa5bd400227608a71c6dd83b1e689cb822e1329c52f0ba2caa9c68b",
     "manifest.json": "f32158ea12fdc0e36dfe8a7654e1a31a7117e66e8cadb06360c4af584d9fd28a",
     "party-approved.txt": "bd757c590c8adb2ddd87255f626ceb5ba9c29281bf35bb1beab7603ad3f8e423",
