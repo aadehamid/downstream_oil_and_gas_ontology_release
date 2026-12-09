@@ -21,4 +21,4 @@ The original table remains at `business_architecture/ontology/market-data/market
 - [Compliance credit and Enterprise NGL prices](../B125-credit-and-ngl-price-scopes/credit-and-ngl-trace.csv)
 - [Refined products prices](refined-price-trace.csv)
 
-The file ledger proposes this page as the successor route. The owner approves the exclusion of the original table and the release itself as separate decisions.
+The file ledger proposes this page as the successor route. The owner approved the original table’s file disposition in DSBP-DEC-0365. Final release approval is separate.

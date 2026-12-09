@@ -77,5 +77,5 @@ cover two column spelling changes, one column rename and one proposed
 second measure source. The current tests generate review inputs for table
 and column spelling differences, unique and ambiguous renames, unmodeled
 objects and edges, and refused changes. Keep the old report and spreadsheet
-at their pinned paths for historical replay. The proposal to supersede
-these fixtures needs approval in the exact release exclusion list.
+at their pinned paths for historical replay. The owner approved superseding
+these fixtures in DSBP-DEC-0365.
