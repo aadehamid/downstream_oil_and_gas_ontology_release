@@ -26,6 +26,7 @@ review:DSBP-P-000678 a review:CoverageRow ;
         <https://example.org/dsbp/coverage-review/evidence/batches/B207-international-safety-and-spills/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B209-effluent-measures/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/batches/B213-water-stress-accounting/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B217-total-water-consumption/README.md>,
         <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#environment-health--safety-measure-coverage> ;
     review:status "Open" .
 
