@@ -444,3 +444,7 @@ https://publicreporting.cftc.gov/api/views/72hh-3qpy.json
 https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json
 https://w3id.org/ds-bp/ontology/measure/DSBP-M-000182
 https://www.eia.gov/survey/form/eia_810/form.xlsx
+https://w3id.org/ds-bp/ontology/measure/DSBP-M-000183
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-240.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-241.xml
+https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-246.xml
