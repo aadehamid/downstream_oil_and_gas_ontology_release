@@ -62,7 +62,7 @@ Limits:
 |---|---|---|
 | 30 | Manufacture Base Oils | Near: its 10-K passages (batch B5) need re-quoting on sec.gov or the companies' own sites |
 | 31 | Blend and Package Finished Lubricants and Specialties | Near: the same |
-| 34 | Produce and Sell Refinery Petrochemicals | Near; and the stand-in's decision pack 7 (E-Q5) recommends no Petrochemicals L2 for refinery petrochemicals, which is the owner's call |
+| 34 | Produce and Sell Refinery Petrochemicals | E-Q5 is settled. The owner approved the existing placement in [DSBP-DEC-0364](../../registers/decision-register.md). |
 | 35 | Operate Chemical Plants and Joint Ventures | Near: its 10-K passages need re-quoting |
 | 38 | Manage Insurance and Risk Transfer | Held: no evidence read yet |
 | 39 | Evaluate and Execute Acquisitions and Divestitures | Near: a third company to quote |
