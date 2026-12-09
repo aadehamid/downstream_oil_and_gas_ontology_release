@@ -11,6 +11,7 @@ from rdflib.compare import graph_diff, to_isomorphic
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 from ds_business_process.validation.dsbp_checks import require_public_bibliography
+from ds_business_process.validation.packaged_core import kpi_catalogue_findings
 from ds_business_process.validation.replay_structural_annotations import predecessor_outputs, replay
 
 HERE = Path(__file__).resolve().parent
@@ -38,10 +39,16 @@ def test_measure_replay_keeps_the_water_consumption_formula_and_links():
     assert held["status"] == "held"
     measure_ids = {MEASURE[row["measure_id"]] for row in dispositions}
     assert {s for s in added.subjects(RDF.type, DSBP.MeasureDefinition)} == measure_ids
-    declared = set(after.subjects(RDF.type, DSBP.MeasureDefinition))
-    assert set(after.objects(DSBP.Measures, SKOS.hasTopConcept)) == declared
-    assert set(after.subjects(SKOS.topConceptOf, DSBP.Measures)) == declared
-    assert set(after.subjects(SKOS.inScheme, DSBP.Measures)) == declared
+    assert not kpi_catalogue_findings(after, DSBP)
+    measure = MEASURE["DSBP-M-000177"]
+    outsider = DSBP["concept-kind/structural-anchor"]
+    invalid = after + Graph()
+    invalid.remove((DSBP.Measures, SKOS.hasTopConcept, measure))
+    invalid.add((DSBP.Measures, SKOS.hasTopConcept, outsider))
+    assert kpi_catalogue_findings(invalid, DSBP) == [
+        f"V2: KPI measure {measure} is missing from Measures via skos:hasTopConcept.",
+        f"V2: Measures via skos:hasTopConcept includes undeclared KPI measure {outsider}.",
+    ]
     assert set(added.objects(DSBP.Measures, SKOS.hasTopConcept)) == measure_ids
     reactivated, = (row for row in dispositions if row["intake_key"] == "water-discharged")
     assert reactivated["disposition"] == "reactivated"

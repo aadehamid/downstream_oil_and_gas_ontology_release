@@ -96,6 +96,25 @@ def fibo_mapping_findings(bundle, selection, verifier, publisher_file):
     return findings
 
 
+
+def kpi_catalogue_findings(kpi, namespace):
+    """Require the same measure identifiers in the class and each catalogue traversal."""
+    scheme = namespace.Measures
+    declared = set(kpi.subjects(RDF.type, namespace.MeasureDefinition))
+    listings = {
+        "skos:inScheme": set(kpi.subjects(SKOS.inScheme, scheme)),
+        "skos:topConceptOf": set(kpi.subjects(SKOS.topConceptOf, scheme)),
+        "skos:hasTopConcept": set(kpi.objects(scheme, SKOS.hasTopConcept)),
+    }
+    findings = []
+    for predicate, listed in listings.items():
+        for measure in sorted(declared - listed):
+            findings.append(f"V2: KPI measure {measure} is missing from Measures via {predicate}.")
+        for resource in sorted(listed - declared):
+            findings.append(f"V2: Measures via {predicate} includes undeclared KPI measure {resource}.")
+    return findings
+
+
 def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source=None, qudt_source_dir=None):
     audit, replay = import_package_tools()
     repo = PROJECT.parent
@@ -122,9 +141,9 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
         candidate = Graph().parse(data=verifier.read_package_file(copy, row["path"]), format="turtle")
         mapping_path = str(PurePosixPath(row["path"]).with_name(verifier.MAPPING_FILE))
         mapping = verifier.read_package_file(copy, mapping_path)
-        kpi_findings = []
         kpi_row, = [item for item in selection["inputs"] if item["module"] == "kpi"]
         kpi_graph = Graph().parse(data=verifier.read_package_file(copy, kpi_row["path"]), format="turtle")
+        kpi_findings = kpi_catalogue_findings(kpi_graph, checks.DSBP)
         kpi_mapping_path = PurePosixPath(kpi_row["path"]).with_name(verifier.MAPPING_FILE)
         if not (copy / kpi_mapping_path).is_file():
             kpi_findings.append("V2: the packaged KPI module must carry the approved KPIOnto mapping table.")
