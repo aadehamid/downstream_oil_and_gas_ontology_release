@@ -941,7 +941,7 @@ Perplexity found three longer operator documents. I checked all three originals 
 | Bharat Petroleum Corporation Limited, refinery LIMS tender CRFQ 1000238405, released 20 August 2015, §2.1(r) and (t), printed p. 52 | BPCL requires the proposed architecture to align with IT frameworks, standards and policies at the four named refineries. The tender sends submitted design documents to the implementation team for validation and sign-off. This establishes design conformance on this procurement. [BPCL tender](https://www.bharatpetroleum.in/pdf/tender_-_laboratory_information_management_system.pdf) |
 | Ecopetrol, Guía de Gobernanza para el Uso de Analítica e Inteligencia Artificial, GEE-G-051, version 4, 15 September 2026, §3.3, p. 6 | In analytics and AI, the Digital Architect aligns work with the portfolio and roadmap and promotes compliance with architecture guidelines and standards. The guide gives this role a proof-of-concept approval and describes a separate cybersecurity role. The assignments apply to the guide's specific domain and organization. [Ecopetrol governance guide](https://www.ecopetrol.com.co/wps/wcm/connect/009c7258-47bd-4e0a-b0d0-db3b7ccfa333/Gu%C3%ADa_de_Gobernanza_para_el_Uso_de_Anal%C3%ADtica_e_Inteligencia_Artificial+(2).pdf?MOD=AJPERES&CVID=q4nL-zi) |
 
-The Information Technology scope already includes IT strategy. The hierarchy has no direct child for technology roadmaps, architecture direction or alignment reviews. DSBP-DEC-0303 adds one optional Level 2 child, Set IT Strategy and Enterprise Architecture. The combined evidence supports the scope across distinct contexts. The grouping and authority boundary are reference-model decisions.
+DSBP-DEC-0303 adds Set IT Strategy and Enterprise Architecture as an optional Level 2 child of Information Technology. It covers technology roadmaps, architecture direction and alignment reviews. The combined evidence supports the scope across distinct contexts. The grouping and authority boundary are reference-model decisions.
 
 > Translate business direction into IT strategy, technology roadmaps and target architectures. Maintain architecture guidelines and standards for solution design. Assess proposed solutions and changes for alignment. Refer decisions and exceptions to the responsible authorities.
 
@@ -951,7 +951,7 @@ Q101 checks which Information Technology process sets technology direction and a
 
 ### Enterprise strategy and business opportunities
 
-DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling Functions and moves Develop Strategic Business Plan (DSBP-P-000144) under it. The decision also retires the predecessor's Commercial Development node. Keep that disposition. Review the gap created by the current parent's responsibility for finding and assessing opportunities and its single strategic-plan child. [Decision register](../registers/decision-register.md)
+DSBP-DEC-0026 places Strategy & Business Development (DSBP-P-000710) in Enabling Functions and moves Develop Strategic Business Plan (DSBP-P-000144) under it. The decision also retires the predecessor's Commercial Development node. DSBP-DEC-0294 adds Evaluate Strategic Business Opportunities as a sibling of Develop Strategic Business Plan. [Decision register](../registers/decision-register.md)
 
 | Primary source | Activity it supports |
 | --- | --- |
