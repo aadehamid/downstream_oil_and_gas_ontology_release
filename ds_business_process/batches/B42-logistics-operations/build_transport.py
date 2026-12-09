@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import runpy
 import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -25,6 +26,14 @@ SHARED = {
 }
 
 
+def historical_party_bibliography():
+    party_builder = runpy.run_path(str(HERE.parent / "B32-party-module/build_candidate.py"))
+    source = party_builder["sources"]()["ecfr-26-48-4081-1"]
+    graph = Graph()
+    party_builder["source_record"](graph, source)
+    return graph
+
+
 def build(core, *, organization=None, party=None):
     spec = importlib.util.spec_from_file_location("b39_transport_snapshot", TRANSPORT)
     preceding = importlib.util.module_from_spec(spec)
@@ -32,7 +41,11 @@ def build(core, *, organization=None, party=None):
     outputs = preceding.build()
     graph = Graph().parse(data=outputs["transport-mode.ttl"], format="turtle")
     d.reuse_public_bibliography(graph, core, RULE)
-    owners = {"organization": organization, "party": party}
+    # B247 corrects the current Party edition after this historical replay.
+    owners = {
+        "organization": organization,
+        "party": party if party is not None else historical_party_bibliography(),
+    }
     manifest = json.loads(outputs["manifest.json"])
     for name, source in SHARED.items():
         path = PROJECT / "ontology" / name / f"{name}.ttl"
