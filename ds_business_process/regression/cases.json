@@ -558,12 +558,12 @@
   "strategic-opportunities": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q93-strategic-opportunities"]
+    "queries": ["q93-strategic-opportunities", "q93b-strategy-handoffs"]
   },
   "finance-payables": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
-    "queries": ["q94-finance-payables"]
+    "queries": ["q94-finance-payables", "q94b-procurement-payables-handoffs"]
   },
   "it-delivery-and-support": {
     "modules": ["core"],

@@ -12,6 +12,10 @@ A query can have a SPARQL CONSTRUCT file with the same name under [preparations]
 
 Q16 checks the preferred labels, aliases, former preferred labels and scope notes for two named processes in the assembled Core. Set the query's process identifiers to inspect other Core concepts. Each row identifies the field and the language. A former preferred label records the concept's naming history. The scope note shows any exclusions as written.
 
+## Strategy and procurement handoffs
+
+[Q93b](queries/q93b-strategy-handoffs.rq) checks the recorded scopes for strategic planning, opportunity evaluation, annual budgeting and regional planning. [Q94b](queries/q94b-procurement-payables-handoffs.rq) checks the scopes for order confirmation, receiving, invoice processing and hydrocarbon procurement. The replay compares each scope note with its expected answer in the assembled Core graph.
+
 ## APQC comparison
 
 Q11 uses all 2,012 elements of the APQC Downstream Petroleum Process Classification Framework, edition 7.2.2. The [pinned APQC workbook](../reference/APQC-PCF-Downstream-Petroleum-v7.2.2.xlsx) supplies the identifier, name and hierarchy identifier from its Combined sheet. The [survey register](../foundations/survey-register.md) records the comparison with the 1.2 copy. The replay checks the assembled Core and edition graphs against the packaged Core shapes before running the questions. The replay loads the [attributed edition graph](../batches/B82-apqc-coverage/apqc-elements.ttl) alongside the packaged Core graph. The edition graph stays outside the Core package.

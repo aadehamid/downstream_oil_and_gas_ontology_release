@@ -1,0 +1,22 @@
+# Which scopes distinguish strategic planning, opportunity evaluation, annual budgeting and regional planning?
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?process ?parent ?label ?scope WHERE {
+  VALUES ?process {
+    proc:DSBP-P-000010
+    proc:DSBP-P-000144
+    proc:DSBP-P-000687
+    proc:DSBP-P-000710
+    proc:DSBP-P-000905
+  }
+  ?process a skos:Concept ;
+           skos:inScheme mod:core ;
+           skos:broader ?parent ;
+           skos:prefLabel ?label ;
+           skos:scopeNote ?scope .
+  FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process ?parent ?scope
