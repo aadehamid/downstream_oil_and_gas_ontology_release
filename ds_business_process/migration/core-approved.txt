@@ -1436,6 +1436,8 @@ https://w3id.org/ds-bp/ontology/precedes
 https://w3id.org/ds-bp/ontology/primaryOutputFlow
 https://w3id.org/ds-bp/ontology/primaryPurpose
 https://w3id.org/ds-bp/ontology/priorPreferredLabel
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000733
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000863
 https://w3id.org/ds-bp/ontology/refinesSequence
 https://w3id.org/ds-bp/ontology/requires
 https://w3id.org/ds-bp/ontology/responsibleDomain
@@ -2362,6 +2364,7 @@ https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/Termsan
 https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf
 https://www.naesb.org/wgq/imp.asp
 https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294
+https://www.neste.com/news/neste-updates-its-third-quarter-2023-outlook-regarding-oil-products-and-the-status-of-its-singapore-new-line-ramp-up
 https://www.nyelubricants.com/new-video-research-development-at-fuchs
 https://www.omg.org/spec/BPMN/2.0.2/PDF
 https://www.oneok.com/customers/ngl
@@ -2372,7 +2375,9 @@ https://www.osha.gov/sites/default/files/enforcement/directives/CPL_03-00-010_1.
 https://www.pcisecuritystandards.org/standards/pci-dss/
 https://www.phillips66.com/media-request-form/
 https://www.phillips66lubricants.com/news/phillips-66-lubricants-launches-versatrans-ulv-atf/
+https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf
 https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf
+https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf
 https://www.repsol.com/content/dam/repsol-corporate/es/productos-y-servicios/productos/oil-gas-trading/trading-general-terms-conditions-sales-purchases-crude-oil-petroleum-products.pdf
 https://www.rrc.texas.gov/media/05rbswaj/200230.pdf
 https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf

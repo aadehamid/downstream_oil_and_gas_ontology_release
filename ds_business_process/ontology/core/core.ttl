@@ -11359,6 +11359,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.ecfr.gov/current/title-40/section-60.100a>,
         <https://www.ecfr.gov/current/title-40/section-98.250>,
         <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
@@ -11366,6 +11367,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
         "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
     skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
+    skos:example "An existing refinery process unit co-processes renewable feedstock with petroleum feedstock to produce an aviation fuel component."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000733" ;
     skos:prefLabel "Operate Refinery Process Units"@en ;
@@ -13365,6 +13367,8 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
         <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1426>,
         <https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php>,
         <https://www.eia.gov/tools/glossary/?id=renewable>,
+        <https://www.neste.com/news/neste-updates-its-third-quarter-2023-outlook-regarding-oil-products-and-the-status-of-its-singapore-new-line-ramp-up>,
+        <https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf>,
         <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
@@ -13373,6 +13377,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     skos:changeNote "Added by batch B49 under DSBP-DEC-0129."@en,
         "Fuel ethanol production scope added under DSBP-DEC-0211."@en ;
     skos:definition "Convert renewable feedstocks into fuels at facilities that run renewable fuel production processes. Examples include fermentation to produce fuel ethanol, hydrotreating oils and fats to produce renewable diesel, and transesterification to produce biodiesel."@en ;
+    skos:example "A dedicated renewable fuel unit produces a renewable aviation fuel component."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000863" ;
     skos:prefLabel "Produce Renewable Fuels"@en ;
@@ -14840,6 +14845,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Facilities, Systems, Equipment and Utilities Configuration Control Board Plan"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
 
+<https://www.neste.com/news/neste-updates-its-third-quarter-2023-outlook-regarding-oil-products-and-the-status-of-its-singapore-new-line-ramp-up> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "12 September 2023 stock exchange release"@en ;
+    dcterms:issued "2023-09-12"^^xsd:date ;
+    dcterms:publisher "Neste Corporation"@en ;
+    dcterms:title "Neste updates its third-quarter 2023 outlook regarding Oil Products and the status of its Singapore new line ramp-up"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.nyelubricants.com/new-video-research-development-at-fuchs> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Article of 1 February 2024"@en ;
     dcterms:issued "2024-02-01"^^xsd:date ;
@@ -14879,11 +14891,23 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Phillips 66 Lubricants Launches VersaTrans ULV ATF"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.repsol.com/content/dam/repsol-corporate/en_gb/accionistas-e-inversores/informes-anuales/2024/consolidated-management-report-2024.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2024 report and annexes"@en ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "Integrated Management Report 2024"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.repsol.com/content/dam/repsol-corporate/en_gb/energia-e-innovacion/repsol-digital-trends-radar.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "April 2026 edition"@en ;
     dcterms:publisher "Repsol"@en ;
     dcterms:title "Repsol Digital Trends Radar"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2021 investor presentation, slide 12"@en ;
+    dcterms:publisher "Repsol"@en ;
+    dcterms:title "Driving the Refining Transformation"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://www.sec.gov/Archives/edgar/data/1022321/000102232126000008/gel-20251231.htm> a dcterms:BibliographicResource ;
     dcterms:hasVersion "accession 0001022321-26-000008"@en ;

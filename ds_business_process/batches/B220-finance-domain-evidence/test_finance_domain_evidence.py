@@ -15,14 +15,22 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B219-business-domain-evidence/test_business_domain_evidence.py"))
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = HISTORY["B219_OUTPUTS"]
+B220_OUTPUTS = HISTORY["B219_OUTPUTS"]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 PROCESS = Namespace(str(DS) + "process/")
+B220_COMMIT = "ed207bd80c354dd4ff8155e28d9503d5965add31"
+
+
+def b220_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B220_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
 
 
 def test_finance_definition_preserves_exact_assignments_and_cites_the_public_source():
-    prior = Graph().parse(data=HISTORY["b219_output"](RELEASE_FILES["--out"]), format="turtle")
-    current = Graph().parse(RELEASE_FILES["--out"])
+    prior = Graph().parse(data=HISTORY["b219_output"](B220_OUTPUTS["--out"]), format="turtle")
+    current = Graph().parse(data=b220_output(B220_OUTPUTS["--out"]), format="turtle")
     expected = Graph() + prior
     approved = BUILDER["apply_definition"](expected)
     assert isomorphic(expected, current)
@@ -47,14 +55,14 @@ def test_finance_definition_preserves_exact_assignments_and_cites_the_public_sou
     assert approved == {str(finance), str(source)}
     for predicate in (SKOS.prefLabel, SKOS.notation, SKOS.inScheme, SKOS.topConceptOf):
         assert set(prior.objects(finance, predicate)) == set(current.objects(finance, predicate))
-    prior_list = set(HISTORY["b219_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
-    current_list = set(RELEASE_FILES["--approved-out"].read_text().splitlines())
+    prior_list = set(HISTORY["b219_output"](B220_OUTPUTS["--approved-out"]).decode().splitlines())
+    current_list = set(b220_output(B220_OUTPUTS["--approved-out"]).decode().splitlines())
     assert current_list == prior_list | approved
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in B220_OUTPUTS.items()}
     arguments = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b220_output(B220_OUTPUTS[option]), output.name
