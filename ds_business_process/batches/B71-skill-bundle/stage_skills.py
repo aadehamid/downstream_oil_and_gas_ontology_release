@@ -87,7 +87,30 @@ def tracked(repository: Path, revision: str, path: str) -> dict[str, tuple[str, 
     return found
 
 
-def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = False) -> int:
+def supersession_row(source, revision, path, maintainer_path, approved):
+    prefix = "DSBP-DEC-0035; source commit "
+    row = {
+        "path": path, "target_path": BUNDLE_AUDITOR,
+        "disposition": "superseded", "kind": "excluded",
+        "reason": ("Source CI checks the playbook and renderer with maintainer fixtures. "
+                   "The release audit checks the assembled skill files."),
+    }
+    previous = approved.get(path, {})
+    previous_basis = previous.get("basis", "")
+    prior_pin = re.fullmatch(re.escape(prefix) + r"([a-f0-9]{40}); " + re.escape(maintainer_path),
+                             previous_basis)
+    if prior_pin and all(previous.get(key) == value for key, value in row.items()):
+        old = prior_pin[1]
+        resolved = git(source, "rev-parse", "--verify", "--end-of-options", f"{old}^{{commit}}").decode().strip()
+        if resolved != old:
+            raise ValueError("The approved skill disposition must cite a commit SHA.")
+        if tracked(source, old, maintainer_path) == tracked(source, revision, maintainer_path):
+            return {**row, "basis": previous_basis}
+    return {**row, "basis": f"{prefix}{revision}; {maintainer_path}"}
+
+
+def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = False,
+          approved_exclusions: Path | None = None) -> int:
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Pass the full shared skill source commit SHA.")
     try:
@@ -107,6 +130,13 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
         raise ValueError("The pinned skill source must provide the portable copy tool.")
     _, copier_blob = copier_entry
     copier_bytes = git(source, "cat-file", "blob", copier_blob)
+    approved = {}
+    if approved_exclusions is not None:
+        with approved_exclusions.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row["path"] in approved:
+                    raise ValueError(f"Repeated approved disposition: {row['path']}")
+                approved[row["path"]] = row
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as tmp:
@@ -173,13 +203,7 @@ def stage(source: Path, revision: str, out: Path, *, reviewed_source: bool = Fal
             writer.writeheader()
             for path in sorted(baseline):
                 if path in superseded:
-                    writer.writerow({
-                        "path": path, "target_path": BUNDLE_AUDITOR,
-                        "disposition": "superseded", "kind": "excluded",
-                        "reason": ("Source CI checks the playbook and renderer with maintainer fixtures. "
-                                   "The release audit checks the assembled skill files."),
-                        "basis": f"DSBP-DEC-0035; source commit {revision}; {superseded[path]}",
-                    })
+                    writer.writerow(supersession_row(source, revision, path, superseded[path], approved))
                 else:
                     commit = files[path][0]
                     copied = baseline[path] == files[path][-2:]
@@ -247,6 +271,9 @@ if __name__ == "__main__":
     parser.add_argument("--commit", required=True, help="the full reviewed commit in the shared skill repository")
     parser.add_argument("--out", required=True, type=Path, help="a new staging directory")
     parser.add_argument("--reviewed-source", action="store_true", help="attest the source commit has passed review")
+    parser.add_argument("--approved-exclusions", type=Path,
+                        help="preserve the approved basis of a supersession when its cited file is identical")
     options = parser.parse_args()
-    count = stage(options.source, options.commit, options.out, reviewed_source=options.reviewed_source)
+    count = stage(options.source, options.commit, options.out, reviewed_source=options.reviewed_source,
+                  approved_exclusions=options.approved_exclusions)
     print(f"Recorded {count} predecessor skill files in the migration ledger.")

@@ -17,4 +17,6 @@ Copy the staged `skills/` tree and `migration/skills-source.json` into the assem
 
 ## Source review
 
+When refreshing a skill pin after the owner approves the predecessor dispositions, pass `--approved-exclusions ds_business_process/migration/owner-approved-exclusions.csv`. The stager keeps the historical citation on a supersession only when the approval describes the same disposition and the cited maintainer file has identical bytes and Git mode at both commits. The source receipt still records the new pin for the bundled files. If a cited maintainer file changes, the stager records the new basis for review.
+
 The independent review returned READY for shared skills commit `d994c2470688e83f3a43ce3154ba943510bdc79c`. The ontology suite reported 412 tests with zero failures and ten live checks skipped. The shared repository's separate local full check passed. The hosted check job `147567586935` and Cursor review both reported success for that head. The merge produced the source pin `05d72554ab3e540e3075c504eefbbd3330677794`. The source receipt above records the staged files and their hashes. The pin includes the earlier child-list guidance and the canonical RDF comparison procedure added for SG-17.

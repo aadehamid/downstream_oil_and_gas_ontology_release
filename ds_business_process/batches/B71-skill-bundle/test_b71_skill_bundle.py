@@ -144,6 +144,26 @@ for skill in args.skill:
         assert moved in row["basis"]
         assert bundle.MAINTAINER_TESTS[old] in row["basis"]
 
+    changed_maintainer_path = bundle.MAINTAINER_TESTS[guide_test]
+    changed_maintainer_file = shared / changed_maintainer_path
+    changed_maintainer_file.write_bytes(changed_maintainer_file.read_bytes() + b"\n# Changed in source CI.\n")
+    bundle.git(shared, "add", changed_maintainer_path)
+    bundle.git(shared, "-c", "user.name=fixture", "-c", "user.email=fixture@example.org",
+               "commit", "-qm", "Update one maintainer check")
+    updated_pin = bundle.git(shared, "rev-parse", "HEAD").decode().strip()
+    refreshed = tmp_path / "refreshed"
+    approved_ledger = reviewed / "migration/skills-files.csv"
+    assert bundle.stage(shared, updated_pin, refreshed, approved_exclusions=approved_ledger) == len(baseline)
+    with (refreshed / "migration/skills-files.csv").open(encoding="utf-8", newline="") as stream:
+        refreshed_rows = {row["path"]: row for row in csv.DictReader(stream)}
+    assert refreshed_rows[guide_test]["basis"] == (
+        f"DSBP-DEC-0035; source commit {updated_pin}; {changed_maintainer_path}"
+    )
+    html_test = "skills/scripts/test_playbook_html.py"
+    assert refreshed_rows[html_test] == superseded[html_test]
+    refreshed_receipt = json.loads((refreshed / "migration/skills-source.json").read_bytes())
+    assert any(file["source_commit"] == updated_pin for file in refreshed_receipt["files"])
+
     changed_file = out / changed
     original = changed_file.read_bytes()
     changed_file.write_bytes(original + b"unreviewed content")
