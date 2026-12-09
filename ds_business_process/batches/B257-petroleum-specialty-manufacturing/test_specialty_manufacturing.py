@@ -10,18 +10,20 @@ from rdflib.namespace import DCTERMS, SKOS
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B256-engine-oil-qualification/test_engine_oil_qualification.py"))
-RELEASE_FILES = HISTORY["B256_FILES"]
+B257_FILES = HISTORY["B256_FILES"]
+SPECIALTIES_REVISION = "681692a641fbcfa3d7bea35fb2a55248a7cc2740"
+AT_REVISION = HISTORY["AT_REVISION"]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 
 
-def test_build_reproduces_current_core(tmp_path):
+def test_build_reproduces_the_specialty_snapshot(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
     result = builder["build"]()
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B257_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(SPECIALTIES_REVISION, B257_FILES[flag]), path.name
 
 
 def test_q88_covers_specialty_manufacturing_beside_the_existing_processes():

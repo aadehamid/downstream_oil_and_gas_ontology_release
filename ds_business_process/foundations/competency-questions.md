@@ -169,3 +169,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q124. Which process scopes cover flare emissions, refinery response, and regulatory filing? (DSBP-DEC-0393)
 
 - Q125. Where do technical qualification and authorization of an engine-oil formulation change sit? (DSBP-DEC-0395)
+
+- Q126. Where does petrochemical feedstock sourcing sit, and which scopes cover sale and dispatch? (DSBP-DEC-0397)

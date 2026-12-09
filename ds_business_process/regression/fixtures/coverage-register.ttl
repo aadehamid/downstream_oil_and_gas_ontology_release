@@ -114,7 +114,8 @@ review:DSBP-P-000712 a review:CoverageRow ;
 review:DSBP-P-000713 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000713 ;
     review:areaLabel "Petrochemicals" ;
-    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B129-petrochemical-production/README.md> ;
+    review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B129-petrochemical-production/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B258-petrochemical-feedstock-sourcing/README.md> ;
     review:status "Open" .
 
 review:DSBP-P-000860 a review:CoverageRow ;

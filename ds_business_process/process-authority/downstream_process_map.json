@@ -3906,6 +3906,13 @@
             "level": 2,
             "name": "Produce Petrochemical Derivatives",
             "description": "Convert petrochemical intermediates into downstream products such as polymers and glycols."
+          },
+          {
+            "id": "DSBP-P-000917",
+            "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000917",
+            "level": 2,
+            "name": "Source and Contract Petrochemical Feedstocks",
+            "description": "Arrange contracted or spot supply of petroleum-derived feedstocks and petrochemical intermediates for petrochemical manufacture."
           }
         ]
       },

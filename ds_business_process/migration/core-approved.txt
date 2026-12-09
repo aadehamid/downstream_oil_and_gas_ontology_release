@@ -1288,6 +1288,7 @@ DSBP-P-000913
 DSBP-P-000914
 DSBP-P-000915
 DSBP-P-000916
+DSBP-P-000917
 L0-downstream-operations
 L0-enabling-functions
 L1-ehs-gov-reporting
@@ -2447,6 +2448,7 @@ https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm
 https://www.sec.gov/Archives/edgar/data/1035002/000162828026066795/a9302026exh9901earningsrel.htm
 https://www.sec.gov/Archives/edgar/data/1070423/000107042326000014/paa-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1071438/000129281425004327/bak20251218_6k.htm
 https://www.sec.gov/Archives/edgar/data/1176334/000117633426000012/mmlp-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1306965/000162828026017027/shellannualreportandacco.htm
@@ -2472,6 +2474,7 @@ https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231
 https://www.sec.gov/Archives/edgar/data/1552275/000155227526000021/sun-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1552275/000155227526000096/sun-20260930.htm
 https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm
+https://www.sec.gov/Archives/edgar/data/1604665/000160466526000010/wlkp-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026028089/dk-ex991earningsreleasex03.htm
 https://www.sec.gov/Archives/edgar/data/1694426/000162828026071515/dk-20260930.htm

@@ -576,6 +576,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q125-engine-oil-qualification"]
   },
+  "petrochemical-sourcing-handoffs": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q126-petrochemical-sourcing-handoffs"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
