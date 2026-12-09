@@ -7,7 +7,7 @@ import pytest
 from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
-from ds_business_process.validation.dsbp_checks import competency_questions
+from ds_business_process.validation.dsbp_checks import competency_questions, read_answer
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -34,8 +34,14 @@ def test_q88_checks_sourcing_and_packaging_at_the_parent(core, field):
     question = "q88-lubricants-manufacturing"
     assert set(BUILDER["LUBRICANTS_SOURCES"]) <= set(core.objects(LUBRICANTS, DCTERMS.source))
     assert replay(core, question) == []
+    _, expected_rows = read_answer(PROJECT / "regression/answers" / f"{question}.csv")
+    changed_rows = len(expected_rows)
+    assert changed_rows > 0
+
     core.set((LUBRICANTS, field, Literal("Package all internally made products.", lang="en")))
-    assert any("3 missing" in result for result in replay(core, question))
+    failures = replay(core, question)
+    assert len(failures) == 1
+    assert failures[0].endswith(f"({changed_rows} missing, {changed_rows} not expected)")
 
 
 def test_q88_rejects_a_linked_child_without_metadata(core):
