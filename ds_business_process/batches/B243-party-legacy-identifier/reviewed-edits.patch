@@ -1,10 +1,12 @@
 diff --git a/migration/party-approved.txt b/migration/party-approved.txt
-index df29cab0..bcf8e1ae 100644
+index df29cab0..1f7e7f15 100644
 --- a/migration/party-approved.txt
 +++ b/migration/party-approved.txt
-@@ -12,2 +12,4 @@ https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/
+@@ -1 +1,2 @@
++https://api.usaspending.gov/docs/endpoints
+ https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf
+@@ -12,2 +13,3 @@ https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/
  https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/
-+https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md
 +https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old
  https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
 @@ -83,2 +85,3 @@ https://w3id.org/ds-bp/ontology/identifier-type
@@ -25,7 +27,7 @@ index 0454f6d2..aa1b32fb 100644
 +https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,modified,DSBP-DEC-0383 narrows the definition to identifiers retained for lookup or continuity.
  https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,modified,Structural; FIBO PartyRoleIdentifier family. DSBP-DEC-0378 preserves the inherited value for existing records and distinguishes the LEI and securities filer identifier.
 diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
-index 28605167..22f93a5e 100644
+index 28605167..45466a3a 100644
 --- a/ontology/party/manifest.json
 +++ b/ontology/party/manifest.json
 @@ -45,3 +45,4 @@
@@ -39,23 +41,23 @@ index 28605167..22f93a5e 100644
 -  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq. B239 cites OpenPeppol for contact and supply and FIBO for the guarantee relationship.",
 -  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators. B239 records the verified originals and the limits of the relationship citations.",
 -  "triples": 1699,
-+  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq. B239 cites OpenPeppol for contact and supply and FIBO for the guarantee relationship. B243 cites FHIR R5, the GSA transition FAQ and the USAspending recipient contract for legacy identifier use.",
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq. B239 cites OpenPeppol for contact and supply and FIBO for the guarantee relationship. B243 cites FHIR R5, the GSA transition FAQ and the USAspending recipient endpoint list for legacy identifier use.",
 +  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators. B239 records the verified originals and the limits of the relationship citations. B243 records the published wording for lookup and continuity in quotes.csv.",
 +  "triples": 1718,
    "approved_by": null,
 @@ -80,3 +81,3 @@
      "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
 -    "party.ttl": "11538aef1de28cde389808c0ae413e05b87190cf4006304fc8657a744605abf0"
-+    "party.ttl": "0c5a1ae688068131e4c7d61049108a982b97a9a987452555fd813983da6d753e"
++    "party.ttl": "539523fc800b27fe30be2d0fb9642880e65b1225ca4f448deb1c1a1f11b5378d"
    }
 diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
-index f43e68a2..942db095 100644
+index f43e68a2..51999958 100644
 --- a/ontology/party/party.ttl
 +++ b/ontology/party/party.ttl
 @@ -733,3 +733,6 @@ dsbp:Organization a owl:Class ;
  <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> a skos:Concept ;
 -    skos:definition "An identifier from an earlier or another system."@en ;
-+    dcterms:source <https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md>,
++    dcterms:source <https://api.usaspending.gov/docs/endpoints>,
 +        <https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old>,
 +        <https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf> ;
 +    skos:definition "An identifier retained from a previous system or identification scheme for lookup or continuity."@en ;
@@ -67,10 +69,10 @@ index f43e68a2..942db095 100644
 @@ -1938 +1942,19 @@ dsbp:party-role a skos:ConceptScheme ;
      dsbp:accessDate "2026-12-09"^^xsd:date .
 +
-+<https://github.com/fedspendingtransparency/usaspending-api/blob/c754da7f50f48d1e303753d158329a13cff5003d/usaspending_api/api_contracts/contracts/v2/recipient.md> a dcterms:BibliographicResource ;
-+    dcterms:hasVersion "API v2 recipient POST, commit c754da7f50f48d1e303753d158329a13cff5003d"@en ;
++<https://api.usaspending.gov/docs/endpoints> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "API v2 endpoint list, Recipient children"@en ;
 +    dcterms:publisher "U.S. Department of the Treasury"@en ;
-+    dcterms:title "USAspending recipient API contract"@en ;
++    dcterms:title "USAspending API Endpoints"@en ;
 +    dsbp:accessDate "2026-12-09"^^xsd:date .
 +
 +<https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old> a dcterms:BibliographicResource ;

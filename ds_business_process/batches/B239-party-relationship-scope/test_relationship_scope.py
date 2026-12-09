@@ -26,7 +26,7 @@ def test_replay_preserves_the_allowed_relationship_kinds_and_cites_the_publicati
     after = replay("party", *inputs, through=HERE.name)
     for path, content in after.items():
         recorded = subprocess.check_output(
-            ["git", "show", f"{B239_REVIEWED_COMMIT}:ds_business_process/{path}"],
+            ["git", "--no-replace-objects", "show", f"{B239_REVIEWED_COMMIT}:ds_business_process/{path}"],
             cwd=PROJECT,
         )
         assert recorded == content, path
