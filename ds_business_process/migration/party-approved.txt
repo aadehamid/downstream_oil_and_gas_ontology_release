@@ -149,6 +149,10 @@ https://w3id.org/ds-bp/ontology/product/ulsd
 https://w3id.org/ds-bp/ontology/product/xylene
 https://w3id.org/ds-bp/ontology/reachableAt
 https://w3id.org/ds-bp/ontology/relationship-type
+https://w3id.org/ds-bp/ontology/relationship-type/contact-for
+https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of
+https://w3id.org/ds-bp/ontology/relationship-type/parent-of
+https://w3id.org/ds-bp/ontology/relationship-type/supplies
 https://w3id.org/ds-bp/ontology/relationshipType
 https://w3id.org/ds-bp/ontology/roleType
 https://w3id.org/ds-bp/ontology/scopedToProduct

@@ -1,5 +1,5 @@
 diff --git a/migration/party-approved.txt b/migration/party-approved.txt
-index 79b0a7f4..5a5d66c0 100644
+index 79b0a7f4..df29cab0 100644
 --- a/migration/party-approved.txt
 +++ b/migration/party-approved.txt
 @@ -8,6 +8,8 @@ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd
@@ -11,6 +11,17 @@ index 79b0a7f4..5a5d66c0 100644
  https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information
  https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
  https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
+@@ -147,6 +149,10 @@ https://w3id.org/ds-bp/ontology/product/ulsd
+ https://w3id.org/ds-bp/ontology/product/xylene
+ https://w3id.org/ds-bp/ontology/reachableAt
+ https://w3id.org/ds-bp/ontology/relationship-type
++https://w3id.org/ds-bp/ontology/relationship-type/contact-for
++https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of
++https://w3id.org/ds-bp/ontology/relationship-type/parent-of
++https://w3id.org/ds-bp/ontology/relationship-type/supplies
+ https://w3id.org/ds-bp/ontology/relationshipType
+ https://w3id.org/ds-bp/ontology/roleType
+ https://w3id.org/ds-bp/ontology/scopedToProduct
 diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
 index b1241fe9..0454f6d2 100644
 --- a/migration/party-term-map.csv
