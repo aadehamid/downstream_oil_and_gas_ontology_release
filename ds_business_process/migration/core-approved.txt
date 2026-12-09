@@ -1396,6 +1396,7 @@ https://w3id.org/ds-bp/ontology/ScopedSequence
 https://w3id.org/ds-bp/ontology/accessDate
 https://w3id.org/ds-bp/ontology/apqcMappingDecision
 https://w3id.org/ds-bp/ontology/assuredBy
+https://w3id.org/ds-bp/ontology/business-domain/finance
 https://w3id.org/ds-bp/ontology/business-domain/finance-enabled-supply-and-trading
 https://w3id.org/ds-bp/ontology/business-domain/refining
 https://w3id.org/ds-bp/ontology/businessDomain
@@ -2168,6 +2169,7 @@ https://www.api.org/products-and-services/standards/important-standards-announce
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/mechanical_integrity_standards_2019.pdf
 https://www.api.org/~/media/files/oil-and-natural-gas/refining/process%20safety/rp-754-fact-sheet.pdf
 https://www.api.org/~/media/files/publications/whats%20new/580_e3%20pa.pdf
+https://www.apqc.org/sites/default/files/K04087_8.0_Manage_Financial_Resources.pdf
 https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la
 https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf
 https://www.ascm.org/globalassets/ascm_website_assets/docs/scor/scor_crosswalk.pdf

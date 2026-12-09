@@ -15,13 +15,21 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B218-trading-accounting-domain/test_trading_accounting_domain.py"))
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-RELEASE_FILES = HISTORY["B218_OUTPUTS"]
+B219_OUTPUTS = HISTORY["B218_OUTPUTS"]
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
+B219_COMMIT = "bdd9f44b0e47680a5208813801a7f415fb5d4638"
+
+
+def b219_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B219_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
 
 
 def test_definitions_and_evidence_leave_business_domain_placements_intact():
-    before = Graph().parse(data=HISTORY["b218_output"](RELEASE_FILES["--out"]), format="turtle")
-    after = Graph().parse(RELEASE_FILES["--out"])
+    before = Graph().parse(data=HISTORY["b218_output"](B219_OUTPUTS["--out"]), format="turtle")
+    after = Graph().parse(data=b219_output(B219_OUTPUTS["--out"]), format="turtle")
     expected = Graph() + before
     approved_subjects = BUILDER["apply_definitions"](expected)
     assert isomorphic(after, expected)
@@ -44,14 +52,14 @@ def test_definitions_and_evidence_leave_business_domain_placements_intact():
     kpi = Graph().parse(HERE.parents[1] / "ontology/kpi/kpi.ttl")
     require_public_bibliography(kpi, eia)
     assert not set(after.predicate_objects(eia))
-    prior_approved = set(HISTORY["b218_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
-    current_approved = set(RELEASE_FILES["--approved-out"].read_text().splitlines())
+    prior_approved = set(HISTORY["b218_output"](B219_OUTPUTS["--approved-out"]).decode().splitlines())
+    current_approved = set(b219_output(B219_OUTPUTS["--approved-out"]).decode().splitlines())
     assert current_approved == prior_approved | approved_subjects
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in B219_OUTPUTS.items()}
     arguments = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b219_output(B219_OUTPUTS[option]), output.name

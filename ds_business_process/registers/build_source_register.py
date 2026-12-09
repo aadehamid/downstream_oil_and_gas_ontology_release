@@ -41,7 +41,7 @@ BATCHES = ROOT / "batches"
 B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
 # A batch may take ownership of the same address only when the survey and batch cite the same item.
-HANDOVER = {"iso-14224-2016", "foaf-vocabulary-099"}
+HANDOVER = {"iso-14224-2016", "foaf-vocabulary-099", "apqc-financial-management-definitions"}
 FEEDSTOCK_ORIGINAL = "batches/B91-feedstock-arrival-sources/sources.csv"
 FEEDSTOCK_CORRECTION = "batches/B93-feedstock-evidence-scope/sources.csv"
 # B93 corrects the metadata for these publications. B91 remains the historical batch input.

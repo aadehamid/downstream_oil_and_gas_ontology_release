@@ -14190,6 +14190,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "API Recommended Practice 580, Risk-based Inspection, Third Edition (product sheet)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://www.apqc.org/sites/default/files/K04087_8.0_Manage_Financial_Resources.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 2.0.0, November 2012, based on cross-industry PCF 6.0.0"@en ;
+    dcterms:publisher "APQC"@en ;
+    dcterms:title "Financial Management Definitions and Key Measures"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.aramco.com/-/media/images/annual-review-2017/pdfs/en/07-downstream-operations_en.pdf?la> a dcterms:BibliographicResource ;
     dcterms:hasVersion "2017 annual review"@en ;
     dcterms:publisher "Saudi Aramco"@en ;
@@ -20059,7 +20065,8 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/business-domain/finance> a skos:Concept ;
-    skos:definition "The finance domain."@en ;
+    dcterms:source <https://www.apqc.org/sites/default/files/K04087_8.0_Manage_Financial_Resources.pdf> ;
+    skos:definition "A business domain for managing financial resources and records through activities such as billing, receivables, accounting, financial planning, treasury, taxation, reporting and financial controls."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/finance" ;
     skos:prefLabel "Finance"@en ;

@@ -1,0 +1,9 @@
+# Finance business-domain evidence
+
+Finance is the business domain for managing financial resources and records through activities such as billing, receivables, accounting, financial planning, treasury, taxation, reporting and financial controls. A process belongs to this domain based on the financial work it performs. The financial impact of a production or scheduling decision is insufficient for assigning the Finance code.
+
+The existing 25 assignments cover budgeting, invoicing, receivables, cash application, revenue accounting, reconciliations, financial planning and related processes. The 13 trading accounting assignments follow DSBP-DEC-0360 under Finance-enabled Supply & Trading. Treasury, financial reporting and control processes retain their current placements. This definition records the purpose of a code. The process hierarchy and the domain assignments each have their own decisions.
+
+APQC's financial management publication describes planning and management accounting, revenue accounting, general accounting and reporting, treasury, internal controls and taxes. Its cross-industry category supplies descriptive evidence for Finance. The project's mapping edition remains APQC Downstream PCF 7.2.2. [APQC Financial Management Definitions and Key Measures, v2.0.0, category 8.0](https://www.apqc.org/sites/default/files/K04087_8.0_Manage_Financial_Resources.pdf)
+
+Perplexity identified the public APQC publication and checked the boundary between financial work and operational decisions with a financial impact. The stand-in approved the definition and assignment limits under DSBP-DEC-0104, subject to narrowing the evidence claim or providing more specific excerpts for a further ruling. This batch uses the confirmed category headings. [Decision register](../../registers/decision-register.md)
