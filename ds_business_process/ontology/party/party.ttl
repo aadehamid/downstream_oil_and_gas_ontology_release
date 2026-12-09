@@ -1151,6 +1151,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/parent-of> a skos:Concept ;
+    dcterms:references <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     skos:definition "One role's party is the parent of the other's, for example a parent company and a subsidiary."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "parent-of" ;
