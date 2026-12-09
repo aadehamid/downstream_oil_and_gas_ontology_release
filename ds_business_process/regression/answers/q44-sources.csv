@@ -95,6 +95,8 @@ https://w3id.org/ds-bp/ontology/OfficeLanes,http://purl.org/dc/terms/source,http
 https://w3id.org/ds-bp/ontology/OfficeLanes,http://purl.org/dc/terms/source,https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf,Trafigura EMTN Base Prospectus
 https://w3id.org/ds-bp/ontology/OrganizationalUnitType,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-org/,The Organization Ontology
 https://w3id.org/ds-bp/ontology/OrganizationalUnitTypes,http://purl.org/dc/terms/source,https://www.w3.org/TR/vocab-org/,The Organization Ontology
+https://w3id.org/ds-bp/ontology/identifier-type/industry-code,http://purl.org/dc/terms/source,https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf,NAICS Update Process Fact Sheet
+https://w3id.org/ds-bp/ontology/identifier-type/industry-code,http://purl.org/dc/terms/source,https://www.iata.org/en/services/data/travel-agent/global-data-products/,Global Data Products
 https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,http://purl.org/dc/terms/source,https://www.gov.uk/find-utr-number,Find your UTR number
 https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,http://purl.org/dc/terms/source,https://www.irs.gov/tin/taxpayer-identification-numbers-tin,Taxpayer identification numbers (TIN)
 https://w3id.org/ds-bp/ontology/operating-mode/event-driven,http://purl.org/dc/terms/source,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf,Risk Management Framework for Information Systems and Organizations

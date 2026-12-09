@@ -421,7 +421,7 @@ https://w3id.org/mpc/ontology/modules/party/fromSystem,,excluded,"Serves an excl
 https://w3id.org/mpc/ontology/modules/party/governedBy,,excluded,"renamed: the core already declares dsbp:governedBy with another meaning, so the property is dsbp:worksUnderAgreement, a new term with the same definition and a public source (decision pack 2, TECH-Q-5)"
 https://w3id.org/mpc/ontology/modules/party/identifiedBy,https://w3id.org/ds-bp/ontology/identifiedBy,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
 https://w3id.org/mpc/ontology/modules/party/identifier-type,https://w3id.org/ds-bp/ontology/identifier-type,retained,Generic code list.
-https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,retained,Structural.
+https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https://w3id.org/ds-bp/ontology/identifier-type/industry-code,modified,Structural. DSBP-DEC-0374 distinguishes a party identifier from an economic activity classification.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
 https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.

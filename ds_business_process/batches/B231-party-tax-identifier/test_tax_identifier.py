@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
@@ -27,7 +28,10 @@ def test_tax_identifier_replay_preserves_membership_and_shape():
     before = replay("party", *inputs, through="B225-party-role-definitions")
     after = replay("party", *inputs, through=HERE.name)
     for path, content in after.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        historical = subprocess.check_output(
+            ["git", "show", f"22a8023b:ds_business_process/{path.as_posix()}"], cwd=PROJECT
+        )
+        assert historical == content, path
 
     shapes = PARTY.with_name("party-shapes.ttl")
     assert before[shapes] == after[shapes]

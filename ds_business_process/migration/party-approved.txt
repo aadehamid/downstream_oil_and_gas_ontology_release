@@ -78,6 +78,7 @@ https://w3id.org/ds-bp/ontology/framedBy
 https://w3id.org/ds-bp/ontology/fromRole
 https://w3id.org/ds-bp/ontology/identifiedBy
 https://w3id.org/ds-bp/ontology/identifier-type
+https://w3id.org/ds-bp/ontology/identifier-type/industry-code
 https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier
 https://w3id.org/ds-bp/ontology/identifierType
 https://w3id.org/ds-bp/ontology/issuer
@@ -171,6 +172,7 @@ https://w3id.org/ds-bp/ontology/transactsThrough
 https://w3id.org/ds-bp/ontology/validFrom
 https://w3id.org/ds-bp/ontology/validTo
 https://w3id.org/ds-bp/ontology/worksUnderAgreement
+https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf
 https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf
 https://www.ecb.europa.eu/services/glossary/html/glossp.en.html
 https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1
@@ -186,6 +188,7 @@ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-
 https://www.gov.uk/find-utr-number
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+https://www.iata.org/en/services/data/travel-agent/global-data-products/
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.irs.gov/pub/irs-pdf/p5647.pdf
 https://www.irs.gov/tin/taxpayer-identification-numbers-tin

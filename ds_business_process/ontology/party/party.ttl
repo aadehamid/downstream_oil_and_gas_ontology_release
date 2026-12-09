@@ -721,10 +721,13 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> a skos:Concept ;
-    skos:definition "An identifier or code issued by an industry body."@en ;
+    dcterms:source <https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf>,
+        <https://www.iata.org/en/services/data/travel-agent/global-data-products/> ;
+    skos:definition "An identifier that an industry body assigns to a party."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "industry-code" ;
     skos:prefLabel "Industry code"@en ;
+    skos:scopeNote "Use this value when the issuing scheme identifies the party. An economic activity code such as NAICS classifies an establishment by activity."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> a skos:Concept ;
@@ -1822,4 +1825,16 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Publisher page reviewed 11 June 2026"@en ;
     dcterms:publisher "Internal Revenue Service"@en ;
     dcterms:title "Taxpayer identification numbers (TIN)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, page 1, 2027 revision schedule"@en ;
+    dcterms:publisher "U.S. Census Bureau"@en ;
+    dcterms:title "NAICS Update Process Fact Sheet"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.iata.org/en/services/data/travel-agent/global-data-products/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher FAQ, What are IATA Codes and why are they important?"@en ;
+    dcterms:publisher "International Air Transport Association"@en ;
+    dcterms:title "Global Data Products"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
