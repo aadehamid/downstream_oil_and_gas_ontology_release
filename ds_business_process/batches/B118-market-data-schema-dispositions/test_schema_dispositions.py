@@ -1,5 +1,6 @@
 """Check the final schema group against the frozen and current RDF."""
 
+import json
 from pathlib import Path
 import runpy
 
@@ -15,10 +16,16 @@ OLD = Namespace("https://w3id.org/mpc/ontology/modules/market-data/")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 ARCHIVE = "business_architecture/ontology/releases/market-data/1.1.0/market-data.ttl"
 MARKET = PROJECT / "ontology/market-data"
+DEFINITION_REVIEW = HERE.parent / "B264-reference-class-definitions/definitions.json"
+MARKET_PRICE_DEFINITION, = (
+    row["approved_wording"]
+    for row in json.loads(DEFINITION_REVIEW.read_text(encoding="utf-8"))
+    if row["class"] == str(DS.MarketPrice)
+)
 MODIFIED = {
     "Benchmark": "A market price that the industry uses as a reference, or marker, for pricing other crude streams or products, or as a leg of a price spread.",
     "BenchmarkSeries": "A price spread between a basket of refined-product prices and a crude price, in a stated ratio of barrels, used across the industry as a market indicator of refining margin; it is not a realized margin. Two crack spreads with the same name and different legs or ratios are different spreads.",
-    "MarketPrice": "A named price for a stated commodity at a stated location or on a stated contract, such as a spot price, a daily futures settlement price, or the market price of a compliance credit. A definition, never a price.",
+    "MarketPrice": MARKET_PRICE_DEFINITION,
     "MarketRegions": "Locations used to identify where a commodity price applies, as specified by a publisher, contract, law or statistical series.",
     "benchmarkKind": "Whether the benchmark is a crude marker or a refined-product benchmark.",
     "priceOf": "The measure of the kpi module that presents this market price.",
