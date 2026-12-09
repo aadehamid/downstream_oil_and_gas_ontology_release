@@ -1437,6 +1437,9 @@ https://w3id.org/ds-bp/ontology/operatingMode
 https://w3id.org/ds-bp/ontology/plannedChildNote
 https://w3id.org/ds-bp/ontology/plannedInput
 https://w3id.org/ds-bp/ontology/plannedOutput
+https://w3id.org/ds-bp/ontology/planning-level/operational
+https://w3id.org/ds-bp/ontology/planning-level/strategic
+https://w3id.org/ds-bp/ontology/planning-level/tactical
 https://w3id.org/ds-bp/ontology/planningLevel
 https://w3id.org/ds-bp/ontology/precedes
 https://w3id.org/ds-bp/ontology/primaryOutputFlow
@@ -2364,6 +2367,7 @@ https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/e
 https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html
 https://www.legislation.gov.uk/eudn/2014/738/annex
 https://www.legislation.gov.uk/uksi/2015/483/regulation/26
+https://www.london.gov.uk/sites/default/files/gla_infra_resilience.pdf
 https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Engage_Staekholders.pdf
 https://www.mpcsupplierrelations.com/
 https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf

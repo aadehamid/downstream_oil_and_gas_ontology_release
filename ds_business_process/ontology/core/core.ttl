@@ -12706,6 +12706,7 @@ dsbp:governedBy a owl:ObjectProperty ;
     skos:topConceptOf dsbp:LifecycleStatus .
 
 <https://w3id.org/ds-bp/ontology/planning-level/operational> a skos:Concept ;
+    dcterms:source <https://www.london.gov.uk/sites/default/files/gla_infra_resilience.pdf> ;
     skos:definition "Short-horizon execution planning."@en ;
     skos:inScheme dsbp:PlanningLevel ;
     skos:notation "planning-level/operational" ;
@@ -17386,6 +17387,12 @@ Out of scope: Staffing, technology, capital, and service-level decisions (Their 
     dcterms:title "The process approach in ISO 9001:2015"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://www.london.gov.uk/sites/default/files/gla_infra_resilience.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "V3, October 2020, section 4, Planning level, printed and PDF p. 13"@en ;
+    dcterms:publisher "Greater London Authority"@en ;
+    dcterms:title "Improved decision-making for infrastructure resilience in London"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
     dcterms:description "Document N221, 2022 edition. PDF page 2 covers relationships, including Composition, Flow and Triggering. Page 5 describes Value Stream and Capability."@en ;
     dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
@@ -20115,6 +20122,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/planning-level/strategic> a skos:Concept ;
+    dcterms:source <https://www.london.gov.uk/sites/default/files/gla_infra_resilience.pdf> ;
     skos:definition "Long-horizon direction setting."@en ;
     skos:inScheme dsbp:PlanningLevel ;
     skos:notation "planning-level/strategic" ;
@@ -20178,6 +20186,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:Cadence .
 
 <https://w3id.org/ds-bp/ontology/planning-level/tactical> a skos:Concept ;
+    dcterms:source <https://www.london.gov.uk/sites/default/files/gla_infra_resilience.pdf> ;
     skos:definition "Medium-horizon planning within the strategy."@en ;
     skos:inScheme dsbp:PlanningLevel ;
     skos:notation "planning-level/tactical" ;

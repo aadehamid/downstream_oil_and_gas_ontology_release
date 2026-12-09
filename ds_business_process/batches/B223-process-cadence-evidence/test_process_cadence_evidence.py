@@ -14,7 +14,7 @@ from ds_business_process.validation.dsbp_checks import require_public_bibliograp
 
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B221-aviation-fuel-production-examples/test_aviation_fuel_examples.py"))
-RELEASE_FILES = HISTORY["B221_OUTPUTS"]
+B223_OUTPUTS = HISTORY["B221_OUTPUTS"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 DEFINITIONS = {
     "annual": ("Once a year.", 0),
@@ -25,9 +25,19 @@ DEFINITIONS = {
 }
 
 
+B223_COMMIT = "161dde975450e062c55aec3a015c0ad3549e1a14"
+
+
+def b223_output(path):
+    root = HERE.parents[2]
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "show", f"{B223_COMMIT}:{path.relative_to(root)}"], cwd=root,
+    )
+
+
 def test_citations_leave_all_cadence_terms_and_assignments_intact():
-    prior = Graph().parse(data=HISTORY["b221_output"](RELEASE_FILES["--out"]), format="turtle")
-    actual = Graph().parse(RELEASE_FILES["--out"])
+    prior = Graph().parse(data=HISTORY["b221_output"](B223_OUTPUTS["--out"]), format="turtle")
+    actual = Graph().parse(data=b223_output(B223_OUTPUTS["--out"]), format="turtle")
     rebuilt = Graph() + prior
     approved = BUILDER["apply_citations"](rebuilt)
     assert isomorphic(rebuilt, actual)
@@ -44,13 +54,13 @@ def test_citations_leave_all_cadence_terms_and_assignments_intact():
         assert actual.value(term, SKOS.inScheme, any=False) == ds.Cadence
         assert len(set(actual.subjects(ds.cadence, term))) == count
 
-    old_approval = set(HISTORY["b221_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
-    assert set(RELEASE_FILES["--approved-out"].read_text().splitlines()) == old_approval | approved
+    old_approval = set(HISTORY["b221_output"](B223_OUTPUTS["--approved-out"]).decode().splitlines())
+    assert set(b223_output(B223_OUTPUTS["--approved-out"]).decode().splitlines()) == old_approval | approved
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {option: tmp_path / path.name for option, path in B223_OUTPUTS.items()}
     arguments = [value for pair in outputs.items() for value in (pair[0], str(pair[1]))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *arguments], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name
+        assert output.read_bytes() == b223_output(B223_OUTPUTS[option]), output.name
