@@ -6,7 +6,7 @@ The draft tests a proposed expansion of Value Stream’s `produces` and `consume
 
 The term map accounts for the old module's 149 terms and eight source records. It names the reference successors for the old product class and the reverse production and consumption predicates. The first 86 rows account for links from legacy product, portfolio and platform resources, and links from Value Stream to company products. The separate relationship ledger records their dispositions.
 
-The file map accounts for 33 predecessor files. The reference package still needs its rendered guide, changelog, catalog and JSON-LD. The owner approved the exclusion rows for the company portfolio and pricing implementation in DSBP-DEC-0365.
+The file map accounts for 33 predecessor files. The combined preview includes the Data Product changelog, catalog and JSON-LD. The viewer reads the packaged profile. The owner approved the exclusion rows for the company portfolio and pricing implementation in DSBP-DEC-0365.
 
 ## Check the profile
 
@@ -16,4 +16,4 @@ The normal validator runs V1 through V9 on the draft. Its reasoner checks the dr
 
 ## Production and consumption links
 
-Core processes and Value Stream steps can declare products they produce or consume. The profile checks the two subject placements and the Data Product type with SHACL. The Value Stream definitions leave the RDFS domain and range open for these two properties. An asserted Core link therefore leaves the process's class as Core. This is the candidate rule under DSBP-DEC-0167. The review of which inherited product links to bring forward is still open. [RDF Schema domain and range](https://www.w3.org/TR/rdf-schema/#ch_domain) · [SHACL logical constraints](https://www.w3.org/TR/shacl/#OrConstraintComponent) · [OMG DPROD](https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl)
+Core processes and Value Stream steps can declare products they produce or consume. The profile checks the two subject placements and the Data Product type with SHACL. The Value Stream definitions leave the RDFS domain and range open for these two properties. An asserted Core link therefore leaves the process's class as Core. This is the candidate rule under DSBP-DEC-0167. The companion ledger traces the forward relations and the package dependencies. The company portfolio and its deployment bindings stay with the company layer. [RDF Schema domain and range](https://www.w3.org/TR/rdf-schema/#ch_domain) · [SHACL logical constraints](https://www.w3.org/TR/shacl/#OrConstraintComponent) · [OMG DPROD](https://www.omg.org/spec/DPROD/20260601/dprod-ontology.ttl)

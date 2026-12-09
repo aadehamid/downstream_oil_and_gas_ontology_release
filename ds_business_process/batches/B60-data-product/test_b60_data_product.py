@@ -98,9 +98,27 @@ def test_companion_source_and_schema_references_are_reviewed():
     assert Counter(tuple(row[column] for column in ("module", "subject", "predicate", "object"))
                    for row in rows) == Counter(expected)
     assert all(row["disposition"] and row["reason"] for row in rows)
-    publication_domain, = (row for row in rows if row["subject"].endswith("/publishesMeasure")
-                           and row["predicate"].endswith("#domain"))
-    assert publication_domain["disposition"] == "review public measure publication domain"
+    assert Counter(row["disposition"] for row in rows) == {
+        "deployment layer": 2,
+        "company layer": 1,
+        "reference successor": 2,
+        "verified dependency": 2,
+        "dependency not carried forward": 2,
+        "company evidence": 57,
+        "retire legacy evidence association": 16,
+        "predecessor package history": 1,
+    }
+    assert {
+        row["subject"].rsplit("/", 1)[1]: row["disposition"]
+        for row in rows
+        if row["disposition"] in {"deployment layer", "company layer", "reference successor"}
+    } == {
+        "publishesMeasure": "deployment layer",
+        "value-through-bound-view": "deployment layer",
+        "anchoredIn": "company layer",
+        "consumedBy": "reference successor",
+        "producedBy": "reference successor",
+    }
 
 
 def schema_references():
