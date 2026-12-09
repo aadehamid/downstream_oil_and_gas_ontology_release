@@ -884,17 +884,21 @@ def test_projection_accepts_a_temporary_directory_alias(full_selection, tmp_path
 
 
 def test_preview_notes_explain_the_party_change_and_each_rebuilt_dependency():
-    from assemble_preview import CHANGE_NOTES, inputs, preview_change_lines
+    from assemble_preview import CHANGE_NOTES, git, preview_change_lines
 
     notes = json.loads(CHANGE_NOTES.read_bytes())
     version = "1.0.0-rc.6"
     before = "1.0.0-rc.5"
-    planned = inputs()
+    changelog_revision = "b8a5f330dd7fa0b547b187fcfbc424bdaa5941ef"
     cohort = {"party", "integration", "kpi", "logical-model", "market-data",
               "technical-graph", "transport-mode", "value-stream"}
-    versions = {module: version if module in cohort else "1.0.0-rc.3" for module in planned}
-    for module in cohort:
-        requires = {dependency: versions[dependency] for dependency in planned[module][2]}
+    for module in sorted(cohort):
+        manifest_path = f"ds_business_process/ontology/{module}/manifest.json"
+        historical_manifest = json.loads(git("show", f"{changelog_revision}:{manifest_path}"))
+        requires = {
+            dependency: version if dependency in cohort else "1.0.0-rc.3"
+            for dependency in historical_manifest["requires"]
+        }
         lines = preview_change_lines(notes, module, version, requires)
         assert len(lines) >= 1
         if module == "party":

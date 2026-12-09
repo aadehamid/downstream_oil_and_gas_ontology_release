@@ -67,9 +67,11 @@ def test_safety_populations_and_adaptation_control(monkeypatch):
     regression = PROJECT / "regression"
     case = json.loads((regression / "cases.json").read_text())["safety-reporting-populations"]
     core = stage(Graph().parse(PROJECT / "ontology/core/core.ttl"))
-    kpi = Graph().parse(PROJECT / "ontology/kpi/kpi.ttl")
-    party = Graph().parse(PROJECT / "ontology/party/party.ttl")
-    modules = {"core": core, "kpi": kpi, "party": party}
+    modules = {
+        name: Graph().parse(PROJECT / "ontology" / name / f"{name}.ttl")
+        for name in case["modules"] if name != "core"
+    }
+    modules["core"] = core
     shapes = {
         name: Graph().parse(PROJECT / "ontology" / name / f"{name}-shapes.ttl") for name in case["default_graph_shapes"]
     }

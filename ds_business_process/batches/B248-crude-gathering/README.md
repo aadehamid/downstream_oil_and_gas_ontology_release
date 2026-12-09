@@ -9,4 +9,8 @@ Perplexity asked us to include direct refinery deliveries and to preserve the re
 - Delek's El Dorado assets receive crude by truck or gathering pipeline and deliver to a station, a pipeline system or directly to the refinery. The company says it keeps ownership separate for the transport and storage services it describes. [2025 Form 10-K, PDF pages 16 and 18](https://www.annualreports.com/HostedData/AnnualReports/PDF/NYSE_DKL_2025.pdf)
 - BLM lists the allowed equipment for measuring oil on leases that its rule covers. Section 3174.6 describes transfer from a tank to a tanker truck. [Measurement requirements](https://www.govinfo.gov/content/pkg/CFR-2025-title43-vol2/xml/CFR-2025-title43-vol2-sec3174-2.xml) [Tank gauging](https://www.govinfo.gov/content/pkg/CFR-2025-title43-vol2/xml/CFR-2025-title43-vol2-sec3174-6.xml)
 
+The first Perplexity review cited Delek's 2021 filing. Codex verified the 2025 filing independently. Page 16 gives the El Dorado delivery examples. Page 18 says Delek does not take ownership of the products or crude it transports or stores.
+
+Perplexity also approved the exact Midstream & Logistics scope sentence, “Crude gathering covers initial collection by pipeline or truck under DSBP-DEC-0387.” The full gathering scope describes how to classify a service with multiple legs.
+
 The three reports support the activity and its boundaries. The reference ontology places it at Level 2. Codex verified the quoted passages in the issuer reports through PDF copies after direct SEC retrieval returned HTTP 403. [Publisher-copy digests](publisher-digests.txt)

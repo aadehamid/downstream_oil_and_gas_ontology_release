@@ -18,7 +18,7 @@ Each package includes an ontology graph named for the module, a `shapes.ttl` gra
 | `logical-model` | How can a project describe entities, attributes and keys and link them to the reference? | `core`, `party`, `system` |
 | `market-data` | Which price basis, benchmark or spread recipe does a definition identify? | `core`, `kpi`, `party` |
 | `organization` | How does a role type take responsibility for a process? | `core` |
-| `party` | How do parties, their contextual roles, accounts, sites and customer stages relate? | `core` |
+| `party` | How do parties, their contextual roles, accounts, sites and customer stages relate? | `core`, `organization` |
 | `system` | Which system capabilities support a process? | `core` |
 | `technical-graph` | What evidence identifies the asset version, run or measure a deployment actually reported? | `core`, `kpi`, `system` |
 | `transport-mode` | Which transport mode is recorded for a process? | `core`, `organization`, `party` |
@@ -128,7 +128,7 @@ measure:DSBP-M-000031 skos:prefLabel "Futures settlement price"@en .
 
 ### Party and Organization
 
-The Party module links the Onboarding stage to Core processes. Organization defines `forProcess` for responsibility assignments. To answer who is accountable at a particular company, add its assignments with the role and the RACI level. [Party](party/README.md) · [Organization](organization/README.md)
+The Party module links the Onboarding stage to Core processes. Party uses the Organization bibliography for its comparison with GLEIF parent records. Organization defines `forProcess` for responsibility assignments. To answer who is accountable at a particular company, add its assignments with the role and the RACI level. [Party](party/README.md) · [Organization](organization/README.md)
 
 <!-- module: party -->
 ```turtle parse
