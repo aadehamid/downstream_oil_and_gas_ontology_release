@@ -1154,6 +1154,7 @@ def fresh(tmp_path_factory):
 
 
 HISTORICAL_OUTPUT_HASHES = {
+    "answer:q22-loading-authorized-party": "d5a9224beee4a51c0e5f694048b641902e6f82e5536dff3d5ab4b3f5f4d440e4",
     "answer:q23-where-credit-sits": "5ae8940d53278b9208de3c3c4c01c7c2189755d225ecf3fe4d644dad842ef656",
     "answer:q21a-roles-are-dated": "d672e3e0a33f1458a6773e33c13d69df0d1b07a15215ebbd8f4f63b906688195",
     "shapes": "1b2afff0dff388ce5b9be676dfb721c95f60daf9cf8aec4208e15d1e2fecce9c",

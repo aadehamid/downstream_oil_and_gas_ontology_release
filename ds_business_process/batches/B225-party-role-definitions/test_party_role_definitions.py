@@ -51,6 +51,17 @@ def test_replay_preserves_role_identity_and_adds_only_reviewed_evidence():
         for predicate in (SKOS.prefLabel, SKOS.notation, SKOS.inScheme, SKOS.topConceptOf):
             assert set(after.objects(role, predicate)) == set(before.objects(role, predicate))
     assert set(added.subjects()) == set(roles) | publications | {VALERO_ACCESS}
+
+    map_path = Path("migration/party-term-map.csv")
+    old_map = {row["baseline_iri"]: row for row in csv.DictReader(prior[map_path].decode().splitlines())}
+    new_map = {row["baseline_iri"]: row for row in csv.DictReader(current[map_path].decode().splitlines())}
+    assert old_map.keys() == new_map.keys()
+    changed = [key for key in old_map if old_map[key] != new_map[key]]
+    assert {new_map[key]["new_iri"] for key in changed} == set(map(str, roles))
+    for key in changed:
+        assert old_map[key]["status"] == "retained"
+        assert new_map[key]["status"] == "modified"
+        assert "DSBP-DEC-0367" in new_map[key]["note"]
     assert set(current[APPROVED].decode().splitlines()) - set(prior[APPROVED].decode().splitlines()) == {
         str(iri) for iri in {*roles, *publications, VALERO_ACCESS}
     }
