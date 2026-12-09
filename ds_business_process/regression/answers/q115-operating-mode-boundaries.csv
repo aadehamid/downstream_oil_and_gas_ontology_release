@@ -1,0 +1,6 @@
+term,definition,scope
+https://w3id.org/ds-bp/ontology/OperatingMode,The operation or initiation pattern recorded for a process.,
+https://w3id.org/ds-bp/ontology/cadence,Links a periodically run process to the frequency specified for it in the cadence list.,Leave the value absent when the source states no process frequency.
+https://w3id.org/ds-bp/ontology/operating-mode/continuous,"An operating mode for work that continues throughout its operating scope, including between individual scheduled or event-triggered activities.",Use this value for ongoing work. Individual activities may run at scheduled times or begin in response to events. Record the timing of those activities in the process scope. State required operating hours or uninterrupted service separately.
+https://w3id.org/ds-bp/ontology/operating-mode/event-driven,Runs when a defined event occurs.,
+https://w3id.org/ds-bp/ontology/operating-mode/periodic,Runs on a repeating schedule.,

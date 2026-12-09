@@ -15283,11 +15283,11 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Early Focus on Lubmarine’s Revamped Range of Services"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
-<https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "SP 800-37 Revision 2, December 2018, Appendix F, printed pp. 139 and 153 and PDF pp. 158 and 172; security and privacy authorization examples"@en ;
+<https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SP 800-137, September 2011, printed p. 1 footnote 2"@en ;
     dcterms:publisher "National Institute of Standards and Technology"@en ;
-    dcterms:title "Risk Management Framework for Information Systems and Organizations"@en ;
-    dsbp:accessDate "2026-12-08"^^xsd:date .
+    dcterms:title "Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
@@ -16553,6 +16553,12 @@ Out of scope: enterprise strategic direction, portfolio choices, and capital all
     dcterms:publisher "California Department of Industrial Relations"@en ;
     dcterms:title "California Code of Regulations, Title 8, section 5189.1, Process Safety Management for Petroleum Refineries"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SP 800-37 Revision 2, December 2018, Appendix F, printed pp. 139 and 153 and PDF pp. 158 and 172; security and privacy authorization examples"@en ;
+    dcterms:publisher "National Institute of Standards and Technology"@en ;
+    dcterms:title "Risk Management Framework for Information Systems and Organizations"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
 
 <https://supplierdiversity.phillips66.com/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
@@ -18798,7 +18804,9 @@ dsbp:LifecycleStatus a skos:ConceptScheme ;
 
 dsbp:OperatingMode a skos:ConceptScheme ;
     rdfs:label "Operating mode"@en ;
-    skos:definition "How a process is set off (Q6)."@en ;
+    dcterms:source <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf>,
+        <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> ;
+    skos:definition "The operation or initiation pattern recorded for a process."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/operating-mode/continuous>,
         <https://w3id.org/ds-bp/ontology/operating-mode/event-driven>,
         <https://w3id.org/ds-bp/ontology/operating-mode/periodic> .
@@ -20318,10 +20326,12 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:ApqcMappingDecision .
 
 <https://w3id.org/ds-bp/ontology/operating-mode/continuous> a skos:Concept ;
-    skos:definition "Runs without stopping."@en ;
+    dcterms:source <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf> ;
+    skos:definition "An operating mode for work that continues throughout its operating scope, including between individual scheduled or event-triggered activities."@en ;
     skos:inScheme dsbp:OperatingMode ;
     skos:notation "operating-mode/continuous" ;
     skos:prefLabel "Continuous"@en ;
+    skos:scopeNote "Use this value for ongoing work. Individual activities may run at scheduled times or begin in response to events. Record the timing of those activities in the process scope. State required operating hours or uninterrupted service separately."@en ;
     skos:topConceptOf dsbp:OperatingMode .
 
 <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> a skos:Concept ;

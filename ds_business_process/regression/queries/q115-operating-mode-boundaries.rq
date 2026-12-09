@@ -1,0 +1,11 @@
+# What do the operating-mode scheme, its values and the cadence property describe?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mode: <https://w3id.org/ds-bp/ontology/operating-mode/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?term ?definition ?scope WHERE {
+  VALUES ?term { dsbp:OperatingMode dsbp:cadence mode:continuous mode:event-driven mode:periodic }
+  ?term skos:definition ?definition .
+  OPTIONAL { ?term skos:scopeNote ?scope }
+}
+ORDER BY ?term

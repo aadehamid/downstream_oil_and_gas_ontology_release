@@ -518,6 +518,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q91-procurement-transactions"]
   },
+  "operating-mode-boundaries": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q115-operating-mode-boundaries"]
+  },
   "root-definitions": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

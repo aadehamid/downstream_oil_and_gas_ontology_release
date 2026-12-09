@@ -1,0 +1,18 @@
+process_id,label,application_note
+DSBP-P-000127,Monitor Secondary Distribution Performance,Reports performance on agreed levels. Establish whether the named assignment means standing performance monitoring or a reporting run.
+DSBP-P-000223,Measure Production Scheduling Performance,Separates performance measurement from the issued production schedule. Establish the reporting trigger or interval independently.
+DSBP-P-000518,Collaborate with Manufacturing,Collaboration may be an ongoing responsibility or work carried out within a product development initiative.
+DSBP-P-000519,Collaborate with Customers/Technical Service,Discovery and field trials can be work within a specific initiative. Check the deployed process boundary.
+DSBP-P-000520,Collaborate with Research Partners,Research partnerships can continue across projects. Individual projects have distinct starts and ends.
+DSBP-P-000521,Collaborate with marketing,Coordination with Marketing can continue across initiatives. A request can start a particular activity.
+DSBP-P-000537,Manage Use Of Brand,Material and release-package reviews may start on submission. Check whether the code describes control stewardship or each review.
+DSBP-P-000570,Marketing Plan Execution,Coordinates work under released marketing plans and calendars. Separate the standing function from one plan's execution.
+DSBP-P-000571,Manage Advertising,Starts with released advertising. A campaign can be monitored throughout an approved placement window.
+DSBP-P-000573,Manage Direct Marketing,Starts with released direct marketing activity. Keep campaign release and ongoing channel support distinct.
+DSBP-P-000576,Perform Physical Card Handling,Issuance and returns are discrete. Secure custody can continue between individual events.
+DSBP-P-000615,Manage Fulfillment,Work is bounded by the released order and evidenced completion. Distinguish one order from the coordination function.
+DSBP-P-000633,Manage Customer Invoicing and Billing,"Invoice and correction events follow evidence that changes. At the parent level, billing is a standing activity."
+DSBP-P-000639,"Manage Cash Application, A/R & Revenue Accounting","Receipts, settlement information, adjustments and reconciliation can have different triggers or schedules."
+DSBP-P-000648,Manage Receivables Collections,Dunning and contact cycles run by segment and aging. Keep the continued responsibility separate from the cycles.
+DSBP-P-000651,"Manage Accounting, Regulatory Reporting and Compliance",Several activities run at period end. The parent also administers ongoing intercompany and brand-fee obligations.
+DSBP-P-000663,Manage Service Employees,"Rosters, training and daily support have different activity patterns. Check the named boundary before assigning cadence."

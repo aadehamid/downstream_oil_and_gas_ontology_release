@@ -1362,6 +1362,7 @@ https://lubricants.totalenergies.com/industry/your-industrial-sector/transport-e
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
 https://maverik.com/xfleet-business-account-agreement/
+https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-137.pdf
 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf
 https://ofac.treasury.gov/
 https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables
@@ -1394,6 +1395,7 @@ https://usw.org/news/oil-workers-reach-new-deal/
 https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf
 https://w3id.org/ds-bp/ontology/CanonicalFact
 https://w3id.org/ds-bp/ontology/EvidenceBases
+https://w3id.org/ds-bp/ontology/OperatingMode
 https://w3id.org/ds-bp/ontology/ScopeUnits
 https://w3id.org/ds-bp/ontology/ScopedSequence
 https://w3id.org/ds-bp/ontology/accessDate
@@ -1435,6 +1437,7 @@ https://w3id.org/ds-bp/ontology/keyInputFlow
 https://w3id.org/ds-bp/ontology/laterProcess
 https://w3id.org/ds-bp/ontology/lifecycleStatus
 https://w3id.org/ds-bp/ontology/linksToAncestor
+https://w3id.org/ds-bp/ontology/operating-mode/continuous
 https://w3id.org/ds-bp/ontology/operating-mode/event-driven
 https://w3id.org/ds-bp/ontology/operating-mode/periodic
 https://w3id.org/ds-bp/ontology/operatingMode
