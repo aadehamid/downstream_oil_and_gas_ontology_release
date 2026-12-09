@@ -15215,6 +15215,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:title "Early Focus on Lubmarine’s Revamped Range of Services"@en ;
     dsbp:accessDate "2026-12-06"^^xsd:date .
 
+<https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "SP 800-37 Revision 2, December 2018, Appendix F, printed pp. 139 and 153 and PDF pp. 158 and 172; security and privacy authorization examples"@en ;
+    dcterms:publisher "National Institute of Standards and Technology"@en ;
+    dcterms:title "Risk Management Framework for Information Systems and Organizations"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
 <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Publisher page on the access date"@en ;
     dcterms:publisher "ExxonMobil"@en ;
@@ -20216,6 +20222,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:OperatingMode .
 
 <https://w3id.org/ds-bp/ontology/operating-mode/event-driven> a skos:Concept ;
+    dcterms:source <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> ;
     skos:definition "Runs when a defined event occurs."@en ;
     skos:inScheme dsbp:OperatingMode ;
     skos:notation "operating-mode/event-driven" ;
@@ -20240,6 +20247,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     skos:topConceptOf dsbp:BusinessDomain .
 
 <https://w3id.org/ds-bp/ontology/operating-mode/periodic> a skos:Concept ;
+    dcterms:source <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf> ;
     skos:definition "Runs on a repeating schedule."@en ;
     skos:inScheme dsbp:OperatingMode ;
     skos:notation "operating-mode/periodic" ;

@@ -1361,6 +1361,7 @@ https://lubricants.totalenergies.com/industry/your-industrial-sector/transport-e
 https://marathonarcorewards.com/faq
 https://marathonfuel.com/fleet-cards
 https://maverik.com/xfleet-business-account-agreement/
+https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf
 https://ofac.treasury.gov/
 https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables
 https://parmanenergy.com/wp-content/uploads/2024/10/Saint-Cloud-Fire-Sale-2024.pdf
@@ -1433,6 +1434,8 @@ https://w3id.org/ds-bp/ontology/keyInputFlow
 https://w3id.org/ds-bp/ontology/laterProcess
 https://w3id.org/ds-bp/ontology/lifecycleStatus
 https://w3id.org/ds-bp/ontology/linksToAncestor
+https://w3id.org/ds-bp/ontology/operating-mode/event-driven
+https://w3id.org/ds-bp/ontology/operating-mode/periodic
 https://w3id.org/ds-bp/ontology/operatingMode
 https://w3id.org/ds-bp/ontology/plannedChildNote
 https://w3id.org/ds-bp/ontology/plannedInput
