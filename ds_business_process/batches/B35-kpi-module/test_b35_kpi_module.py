@@ -1005,7 +1005,7 @@ def test_refresh_keeps_the_rechecked_phmsa_passage_and_source_date(tmp_path, mon
     scratch_batch = tmp_path / "batch"
     copytree(HERE / "inputs", scratch_batch / "inputs")
     for name in ("opened-rows.csv", "population-method.csv", "volume-evidence.csv",
-                 "eia-856-evidence.csv", "eia-819-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
+                 "eia-856-evidence.csv", "eia-819-evidence.csv", "cftc-report-evidence.csv", "adopted-measures.csv", "workforce-and-loading-evidence.csv", "publication-versions.csv"):
         copyfile(HERE / name, scratch_batch / name)
     monkeypatch.setattr(refresh_inputs, "HERE", scratch_batch)
     ids_path = scratch_batch / "inputs" / "measure-ids.csv"
@@ -1637,7 +1637,7 @@ def fresh(tmp_path_factory):
 B35_PRE_REPOINT_HASHES = {
     "map": "97d13c67216ad4c8b2f67aecc81218cf6e511e0259ca7eb7bda21b87e4758814",
     "shapes": "f0e4516311ec8d79c1f959a406716af8f52a915034c214ead434e458412d5a1e",
-    "approved": "9df65eac83288e7235c22d225284a0a58d0d3520dfd230917de939a9a4bb3e9c",
+    "approved": "da6d483f51e883a59ac027c154b44431e1d7ea0382027d5bb64cc23a8487f634",
     "answer:q33b-measure-of-process": "d64935443ab1e487d91623575dbcde8c76d02452b0c60a9c1c51fd932ffd5b3f",
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
