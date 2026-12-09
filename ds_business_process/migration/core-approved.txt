@@ -1333,8 +1333,10 @@ holdReason
 holdStatus
 https://afdc.energy.gov/fuels/ethanol-production
 https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf
+https://apidam.widen.net/content/qmt0myxb9v/pdf/APIorg_Documents_API%201509%2024th%20Edition%20July%202026%20Amended%20September%2023%202026_20261103.pdf?position=c&quality=80&x.app=portals
 https://asc.fasb.org/
 https://assets.ctfassets.net/tatgxebmkmwo/77OjEKTdb8x7DKsyGKzHQh/22cde1918fa3363503113e60821d14c3/MDA_Q4_2024.pdf
+https://atiel.eu/wp-content/uploads/2025/12/251219-ATIEL-Code-of-Practice_Issue-26-Final.pdf
 https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf
 https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf
 https://careers.bp.com/job-description/RQ116874

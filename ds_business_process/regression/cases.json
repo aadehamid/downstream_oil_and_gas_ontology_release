@@ -571,6 +571,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q124-refinery-flare-responsibilities"]
   },
+  "engine-oil-qualification": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q125-engine-oil-qualification"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],
