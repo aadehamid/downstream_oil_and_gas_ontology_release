@@ -45,4 +45,4 @@ uv run --no-project --with pytest==9.2.0 --with rdflib==7.6.0 --with pyshacl==0.
   python -m pytest -q business_architecture/ontology/consumer/test_consumer_rules.py
 ```
 
-Perplexity reviewed each proposed disposition and supported preserving the original suite and tracing the changed validation obligations. The review covered the proposed architecture. Independent review of this implementation and owner approval of the exact exclusion list are pending. [Decision register](../../registers/decision-register.md)
+Perplexity reviewed each proposed disposition and supported preserving the original suite and tracing the changed validation obligations. The review covered the proposed architecture. The owner approved the exact exclusion list in DSBP-DEC-0365. Independent review of the implementation is a separate check. [Decision register](../../registers/decision-register.md)

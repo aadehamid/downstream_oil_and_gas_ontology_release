@@ -358,6 +358,8 @@ IDs are given in the order the decisions were recorded, so a decision can carry 
 | DSBP-DEC-0365 | Approve the exact predecessor file dispositions for 1.0 | Leave the 79 exclusions and 273 supersessions in the protected 1.2 baseline. Ship the current successors identified in the ledger where applicable. The approved CSV has SHA-256 `93463bff3cc94ac6e3143266e3f04673fba27fe2aba1810eea398a37990c6f21`. [Approved list](../migration/owner-approved-exclusions.csv) | “makes sesne. I approve then” | 2026-12-08, project thread after Plannotator review and clarification |
 | DSBP-DEC-0366 | Cite the published cadence period terminology | Cite SDMX CL_FREQ v2.1 as descriptive evidence for Annual, Quarterly, Monthly, Weekly and Daily. Retain their local definitions and existing assignments under the Cadence scheme. Treat recurrence rules and statistical series as separate uses. [Publisher and definitions](../batches/B223-process-cadence-evidence/README.md) | The stand-in ruled “approved as a descriptive-evidence citation” under DSBP-DEC-0104, subject to limiting the cited evidence to the verified period rows. | 2026-12-08 |
 
+Note of 2026-12-08. DSBP-DEC-0365 settles the exact exclusion and supersession list referenced by the earlier file-disposition decisions. It records the owner approval separately from the historical batch rulings and the final release approval.
+
 B39 originally ran on B28. DSBP-DEC-0114 preserves the reviewed counts from that run. The working replay follows B56. Its current counts and evidence checks are in [the B39 README](../batches/B39-trading-additions/README.md).
 
 DSBP-DEC-0152 updates the placement count recorded in DSBP-DEC-0126 and DSBP-DEC-0134 when the trading merges apply. The earlier counts describe the B46 snapshot.

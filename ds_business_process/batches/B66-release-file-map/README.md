@@ -113,7 +113,7 @@ The former store `expected` step maps to the indexed file-only plan. The `check`
 
 ## Predecessor competency questions
 
-The [roster check](verify_predecessor_questions.py) reads the original expected-answer roster from the protected commit. It verifies dispositions for all 83 query files. Seventy-six file dispositions link to registered package queries and their saved answers. Three point to module or validation checks. Four are excluded under the decisions in the file ledger and still require final owner approval of the exclusion list. Question 17 had no query in the predecessor and retains its recorded reason for waiting in this report. These counts describe predecessor files. Several old files can point to one current query.
+The [roster check](verify_predecessor_questions.py) reads the original expected-answer roster from the protected commit. It verifies dispositions for all 83 query files. Seventy-six file dispositions link to registered package queries and their saved answers. Three point to module or validation checks. Four are excluded under the file ledger decisions and the owner approval in DSBP-DEC-0365. Question 17 had no query in the predecessor and retains its recorded reason for waiting in this report. These counts describe predecessor files. Several old files can point to one current query.
 
 Run the roster check to verify the correspondence. Run the [package replay](../B72-release-package-inputs/README.md#run-the-package-questions) to check the current answers.
 

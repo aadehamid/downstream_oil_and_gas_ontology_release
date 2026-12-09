@@ -6,7 +6,7 @@ The draft tests a proposed expansion of Value Stream’s `produces` and `consume
 
 The term map accounts for the old module's 149 terms and eight source records. It names the reference successors for the old product class and the reverse production and consumption predicates. The first 86 rows account for links from legacy product, portfolio and platform resources, and links from Value Stream to company products. The separate relationship ledger records their dispositions.
 
-The file map accounts for 33 predecessor files. The reference package still needs its rendered guide, changelog, catalog and JSON-LD. The exclusion rows for the company portfolio and pricing implementation await owner approval.
+The file map accounts for 33 predecessor files. The reference package still needs its rendered guide, changelog, catalog and JSON-LD. The owner approved the exclusion rows for the company portfolio and pricing implementation in DSBP-DEC-0365.
 
 ## Check the profile
 
