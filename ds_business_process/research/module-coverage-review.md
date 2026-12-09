@@ -863,10 +863,11 @@ Competency question Q106. For the same reporting period and site, which denomina
 
 ### Environment, Health & Safety measure coverage
 
-The `8f6fc2f8` package connects 50 measure definitions to the six Environment, Health & Safety processes at Level 2 or their descendants. The count follows each KPI `isMeasureOf` link to the Core process tree. Each row counts distinct measure IDs for that process and its children. [EHS process scope](../batches/B206-international-air-water-waste/README.md) · [Safety and spill scope](../batches/B207-international-safety-and-spills/README.md)
+The `8f6fc2f8` package connects 52 measure definitions to Environment, Health & Safety. The count follows each KPI `isMeasureOf` link to the Core process tree. Two measures link directly to the Level 1 area. The other 50 link to its six Level 2 processes or their descendants. [EHS process scope](../batches/B206-international-air-water-waste/README.md) · [Safety and spill scope](../batches/B207-international-safety-and-spills/README.md)
 
 | Process | Definitions | Examples |
 | --- | ---: | --- |
+| Environment, Health & Safety (Level 1) | 2 | Transport-related workforce fatalities and rail hazardous material releases |
 | Regulatory Reporting | 4 | Toxic chemical releases, gasoline sulfur and benzene compliance averages and compliance sulfur value |
 | Manage Process Safety | 12 | Tier 1 and Tier 2 event counts and rates, safety-system demands, safety-critical inspections and API process safety work hours |
 | Manage Occupational Health and Safety | 8 | Total work hours, recordable cases, recordable incident and DART rates, fatalities and near misses |
