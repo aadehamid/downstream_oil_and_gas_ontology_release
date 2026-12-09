@@ -78,6 +78,7 @@ https://w3id.org/ds-bp/ontology/framedBy
 https://w3id.org/ds-bp/ontology/fromRole
 https://w3id.org/ds-bp/ontology/identifiedBy
 https://w3id.org/ds-bp/ontology/identifier-type
+https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier
 https://w3id.org/ds-bp/ontology/identifierType
 https://w3id.org/ds-bp/ontology/issuer
 https://w3id.org/ds-bp/ontology/legalName
@@ -182,10 +183,12 @@ https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.
 https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf
 https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
 https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
+https://www.gov.uk/find-utr-number
 https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
 https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.irs.gov/pub/irs-pdf/p5647.pdf
+https://www.irs.gov/tin/taxpayer-identification-numbers-tin
 https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf
 https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
 https://www.legislation.gov.uk/ukpga/2006/46/section/86

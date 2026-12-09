@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
@@ -27,7 +28,10 @@ def test_replay_preserves_role_identity_and_adds_only_reviewed_evidence():
     prior = replay("party", *predecessor, through="B216-party-agreement-definitions")
     current = replay("party", *predecessor, through=HERE.name)
     for path, content in current.items():
-        assert (PROJECT / path).read_bytes() == content, path
+        historical = subprocess.check_output(
+            ["git", "show", f"fcd3fff8:ds_business_process/{path.as_posix()}"], cwd=PROJECT
+        )
+        assert historical == content, path
     assert current[PARTY.with_name("party-shapes.ttl")] == prior[PARTY.with_name("party-shapes.ttl")]
     before = Graph().parse(data=prior[PARTY], format="turtle")
     after = Graph().parse(data=current[PARTY], format="turtle")

@@ -742,7 +742,11 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> a skos:Concept ;
-    skos:definition "A tax identifier issued by a tax authority, such as an EIN or FEIN."@en ;
+    dcterms:source <https://www.irs.gov/tin/taxpayer-identification-numbers-tin>,
+        <https://www.gov.uk/find-utr-number> ;
+    skos:definition "An identifier used to identify a party for tax administration."@en ;
+    skos:example "United States Employer Identification Number (EIN)."@en,
+        "United Kingdom Unique Taxpayer Reference (UTR)."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "tax-identifier" ;
     skos:prefLabel "Tax identifier"@en ;
@@ -1807,4 +1811,15 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:hasVersion "Publisher PDF, Accounts steps 5–7 and Assigning Carrier to Customer/Accounts"@en ;
     dcterms:publisher "Kinder Morgan"@en ;
     dcterms:title "TABS Setup"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+<https://www.gov.uk/find-utr-number> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Public update of 16 January 2017"@en ;
+    dcterms:publisher "UK Government"@en ;
+    dcterms:title "Find your UTR number"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.irs.gov/tin/taxpayer-identification-numbers-tin> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page reviewed 11 June 2026"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Taxpayer identification numbers (TIN)"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

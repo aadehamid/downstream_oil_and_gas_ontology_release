@@ -1,0 +1,101 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index f029c914..e061b0d8 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -78,6 +78,7 @@ https://w3id.org/ds-bp/ontology/framedBy
+ https://w3id.org/ds-bp/ontology/fromRole
+ https://w3id.org/ds-bp/ontology/identifiedBy
+ https://w3id.org/ds-bp/ontology/identifier-type
++https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier
+ https://w3id.org/ds-bp/ontology/identifierType
+ https://w3id.org/ds-bp/ontology/issuer
+ https://w3id.org/ds-bp/ontology/legalName
+@@ -182,10 +183,12 @@ https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.
+ https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf
+ https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
+ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
++https://www.gov.uk/find-utr-number
+ https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
+ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
+ https://www.irs.gov/pub/irs-pdf/p5647.pdf
++https://www.irs.gov/tin/taxpayer-identification-numbers-tin
+ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf
+ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
+ https://www.legislation.gov.uk/ukpga/2006/46/section/86
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index ae029d80..e8b55a45 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -425,7 +425,7 @@ https://w3id.org/mpc/ontology/modules/party/identifier-type/industry-code,https:
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier,retained,Structural.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
+-https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,retained,FIBO TaxIdentifier.
++https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,modified,FIBO TaxIdentifier. DSBP-DEC-0373 defines tax use and records issuer separately.
+ https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+ https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index bead2b54..5c9c24eb 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -37,7 +37,8 @@
+     "DSBP-DEC-0356",
+     "DSBP-DEC-0357",
+     "DSBP-DEC-0358",
+-    "DSBP-DEC-0367"
++    "DSBP-DEC-0367",
++    "DSBP-DEC-0373"
+   ],
+   "questions": {
+     "19": [
+@@ -66,12 +67,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary.",
+-  "triples": 1584,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests.",
++  "triples": 1598,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "3500d42b389f74d33f480a367fd043ce6e4f25487c6fd818655b3819226abb8b"
++    "party.ttl": "357792c31615573cc8b1fe39fa2fa76c095a950735a1e3d5f2b5669fb4e1c1c1"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index c30358fd..76ba9647 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -742,7 +742,11 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:identifier-type .
+
+ <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> a skos:Concept ;
+-    skos:definition "A tax identifier issued by a tax authority, such as an EIN or FEIN."@en ;
++    dcterms:source <https://www.irs.gov/tin/taxpayer-identification-numbers-tin>,
++        <https://www.gov.uk/find-utr-number> ;
++    skos:definition "An identifier used to identify a party for tax administration."@en ;
++    skos:example "United States Employer Identification Number (EIN)."@en,
++        "United Kingdom Unique Taxpayer Reference (UTR)."@en ;
+     skos:inScheme dsbp:identifier-type ;
+     skos:notation "tax-identifier" ;
+     skos:prefLabel "Tax identifier"@en ;
+@@ -1808,3 +1812,14 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "Kinder Morgan"@en ;
+     dcterms:title "TABS Setup"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++<https://www.gov.uk/find-utr-number> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Public update of 16 January 2017"@en ;
++    dcterms:publisher "UK Government"@en ;
++    dcterms:title "Find your UTR number"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.irs.gov/tin/taxpayer-identification-numbers-tin> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher page reviewed 11 June 2026"@en ;
++    dcterms:publisher "Internal Revenue Service"@en ;
++    dcterms:title "Taxpayer identification numbers (TIN)"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
