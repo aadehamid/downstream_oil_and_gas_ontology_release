@@ -2,6 +2,7 @@
 
 import runpy
 from pathlib import Path
+from types import SimpleNamespace
 
 from rdflib import Dataset, Namespace, URIRef
 from rdflib.namespace import DCTERMS, SKOS
@@ -12,15 +13,21 @@ PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 GATHERING = PROCESS["DSBP-P-000913"]
 MIDSTREAM = PROCESS["DSBP-P-000682"]
+HISTORY = runpy.run_path(str(HERE.parent / "B246-process-kind-cadence/test_process_kind_cadence.py"))
+RELEASE_FILES = HISTORY["B246_FILES"]
 PIPELINE = PROCESS["DSBP-P-000690"]
 TRUCK = PROCESS["DSBP-P-000798"]
 
 
-def test_build_reproduces_the_current_core_and_registers_gathering():
+def test_build_reproduces_the_current_core_and_registers_gathering(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
-    graph, _, approved, *_ = builder["build"]()
-    actual = (PROJECT / "ontology/core/core.ttl").read_bytes()
-    assert (graph.serialize(format="turtle").rstrip() + "\n").encode() == actual
+    result = builder["build"]()
+    graph, _, approved, *_ = result
+    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
+    builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
+    for flag, path in outputs.items():
+        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
     assert GATHERING.split("/")[-1] in approved
     assert len(set(graph.objects(GATHERING, DCTERMS.source))) == 7
     assert set(graph.objects(GATHERING, SKOS.broader)) == {MIDSTREAM}

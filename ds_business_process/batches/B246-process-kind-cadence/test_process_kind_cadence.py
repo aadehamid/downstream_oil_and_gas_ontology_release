@@ -15,15 +15,16 @@ from ds_business_process.validation.dsbp_checks import answer_rows, read_answer,
 
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B245-workforce-reporting-scope/test_workforce_reporting_scope.py"))
-RELEASE_FILES = HISTORY["B245_FILES"]
+B246 = "5bebb797c839a234a9168d8095afabf685b236ee"
+B246_FILES = HISTORY["B245_FILES"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 PROCESS = BUILDER["PROCESS"]
 
 
 def test_only_the_approved_classification_and_evidence_change():
-    prior_bytes = HISTORY["at_revision"](HISTORY["B245"], RELEASE_FILES["--out"])
+    prior_bytes = HISTORY["at_revision"](HISTORY["B245"], B246_FILES["--out"])
     before = Graph().parse(data=prior_bytes, format="turtle")
-    current = Graph().parse(RELEASE_FILES["--out"])
+    current = Graph().parse(data=HISTORY["at_revision"](B246, B246_FILES["--out"]), format="turtle")
     rebuilt = Graph() + before
     approved = BUILDER["apply_concept_kind"](rebuilt)
     assert isomorphic(rebuilt, current)
@@ -33,15 +34,16 @@ def test_only_the_approved_classification_and_evidence_change():
                             (kind.capability, DCTERMS.references), (kind["structural-anchor"], DCTERMS.references)):
         citation = current.value(code, predicate, any=False)
         require_public_bibliography(current, citation)
-    prior_approvals = HISTORY["at_revision"](HISTORY["B245"], RELEASE_FILES["--approved-out"])
-    assert set(RELEASE_FILES["--approved-out"].read_text().splitlines()) == set(
+    prior_approvals = HISTORY["at_revision"](HISTORY["B245"], B246_FILES["--approved-out"])
+    assert set(HISTORY["at_revision"](B246, B246_FILES["--approved-out"]).decode().splitlines()) == set(
         prior_approvals.decode().splitlines()
     ) | approved
 
 
 def test_cadence_query_rejects_the_two_wrong_interpretations():
     prepare_core = HISTORY["HISTORY"]["PREPARE_CORE"]
-    graph = prepare_core(Graph().parse(RELEASE_FILES["--out"]))
+    data = HISTORY["at_revision"](B246, B246_FILES["--out"])
+    graph = prepare_core(Graph().parse(data=data, format="turtle"))
     regression = HERE.parents[1] / "regression"
     name = "q115b-process-kind-cadence"
     query = (regression / "queries" / f"{name}.rq").read_text()
@@ -61,9 +63,9 @@ def test_cadence_query_rejects_the_two_wrong_interpretations():
     assert len(mandatory) == 3 and Counter(mandatory) != Counter(expected)
 
 
-def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+def test_historical_core_outputs_reproduce_the_batch(tmp_path):
+    outputs = {flag: tmp_path / path.name for flag, path in B246_FILES.items()}
     args = [item for flag, path in outputs.items() for item in (flag, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for flag, output in outputs.items():
-        assert output.read_bytes() == RELEASE_FILES[flag].read_bytes(), output.name
+        assert output.read_bytes() == HISTORY["at_revision"](B246, B246_FILES[flag]), output.name
