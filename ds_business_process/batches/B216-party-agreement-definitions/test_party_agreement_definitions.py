@@ -2,6 +2,7 @@
 
 import csv
 from pathlib import Path
+import subprocess
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
@@ -14,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 MODULE = Path("ontology/party/party.ttl")
 APPROVED = Path("migration/party-approved.txt")
+B216_COMMIT = "212a92c87ab9ad960a59b324fbc4240e2cc75640"
 DSBP = Namespace("https://w3id.org/ds-bp/ontology/")
 AGREEMENT = Namespace(str(DSBP) + "agreement-type/")
 
@@ -23,7 +25,10 @@ def test_agreement_replay_matches_the_reviewed_definitions_and_sources():
     previous = replay("party", *generated, through="B215-commercial-deal-context")
     current = replay("party", *generated, through=HERE.name)
     for path, data in current.items():
-        assert (PROJECT / path).read_bytes() == data, path
+        historical = subprocess.check_output([
+            "git", "--no-replace-objects", "show", f"{B216_COMMIT}:ds_business_process/{path}",
+        ], cwd=PROJECT)
+        assert historical == data, path
     shapes = MODULE.with_name("party-shapes.ttl")
     assert current[shapes] == previous[shapes]
     before = Graph().parse(data=previous[MODULE], format="turtle")

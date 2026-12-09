@@ -887,10 +887,13 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty> a skos:Concept ;
-    skos:definition "The role of a party that swaps product with the company, or buys and sells with it, under an exchange or buy-sell agreement."@en ;
+    dcterms:source <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:definition "A role held by a party that exchanges products under an exchange agreement or acts as the counterparty to linked purchases and sales under a buy-sell arrangement."@en ;
     skos:inScheme dsbp:party-role ;
     skos:notation "exchange-counterparty" ;
     skos:prefLabel "Exchange Counterparty"@en ;
+    skos:scopeNote "Identify the role from the agreement and transaction. The same party may hold the Buyer role on a separate sale. Assess revenue-standard scope and gross or net presentation from the specific arrangement and applicable accounting rules."@en ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/franchisee> a skos:Concept ;
@@ -927,10 +930,14 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party> a skos:Concept ;
-    skos:definition "The role of a party that is allowed to lift product at a terminal. The role is held for a period; the permission that grants it is a separate record."@en ;
+    dcterms:source <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf>,
+        <https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf>,
+        <https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> ;
+    skos:definition "A role held by a party allowed to lift product at a terminal within the scope of its valid loading authorization. The role is held for a period; the permission that grants it is a separate record."@en ;
     skos:inScheme dsbp:party-role ;
     skos:notation "loading-authorized-party" ;
     skos:prefLabel "Loading-Authorized Party"@en ;
+    skos:scopeNote "Use the terminal, products, accounts and dates that apply under the authorization. Carrier registration, driver qualifications and lifting records establish distinct facts."@en ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/payer> a skos:Concept ;
@@ -1781,4 +1788,23 @@ dsbp:party-role a skos:ConceptScheme ;
     dcterms:issued "2016-09-01"^^xsd:date ;
     dcterms:publisher "U.S. Oil & Refining Co."@en ;
     dcterms:title "General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Published agreement dated 2022-06-21"@en ;
+    dcterms:issued "2022-06-21"^^xsd:date ;
+    dcterms:publisher "Valero Marketing and Supply Company"@en ;
+    dcterms:title "Valero Carrier Access Agreement"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, section I.d.iii, printed p. 3"@en ;
+    dcterms:publisher "U.S. Venture Inc."@en ;
+    dcterms:title "U.S. Venture Terminalling Agreement General Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, Accounts steps 5–7 and Assigning Carrier to Customer/Accounts"@en ;
+    dcterms:publisher "Kinder Morgan"@en ;
+    dcterms:title "TABS Setup"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .

@@ -101,10 +101,12 @@ https://w3id.org/ds-bp/ontology/party-role/consignee
 https://w3id.org/ds-bp/ontology/party-role/consignor
 https://w3id.org/ds-bp/ontology/party-role/dealer
 https://w3id.org/ds-bp/ontology/party-role/delivery-party
+https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty
 https://w3id.org/ds-bp/ontology/party-role/franchisee
 https://w3id.org/ds-bp/ontology/party-role/franchisor
 https://w3id.org/ds-bp/ontology/party-role/importer
 https://w3id.org/ds-bp/ontology/party-role/jobber
+https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party
 https://w3id.org/ds-bp/ontology/party-role/payer
 https://w3id.org/ds-bp/ontology/party-role/position-holder
 https://w3id.org/ds-bp/ontology/party-role/refiner
@@ -185,6 +187,7 @@ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
 https://www.iea.org/articles/oil-market-report-glossary
 https://www.irs.gov/pub/irs-pdf/p5647.pdf
 https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf
+https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
 https://www.legislation.gov.uk/ukpga/2006/46/section/86
 https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
 https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
@@ -194,6 +197,8 @@ https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms
 https://www.petrocard.com/fleet-cards/cardlock-network/
 https://www.quickfuel.com/
 https://www.rfc-editor.org/rfc/rfc6350.html
+https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf
+https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf
 https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf
 https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf
 https://xmlns.com/foaf/spec/
