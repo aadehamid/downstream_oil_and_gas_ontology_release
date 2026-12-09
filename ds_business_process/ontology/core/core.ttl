@@ -11354,28 +11354,6 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         "United States application. Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
     dsbp:taxonomyLevel 2 .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
-    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
-        <https://www.ecfr.gov/current/title-40/section-60.100a>,
-        <https://www.ecfr.gov/current/title-40/section-98.250>,
-        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
-        <https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf>,
-        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
-        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
-    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
-    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
-        "B251 clarifies the onsite movement boundary under DSBP-DEC-0390."@en,
-        "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
-    skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
-    skos:example "An existing refinery process unit co-processes renewable feedstock with petroleum feedstock to produce an aviation fuel component."@en ;
-    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
-    skos:notation "DSBP-P-000733" ;
-    skos:prefLabel "Operate Refinery Process Units"@en ;
-    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, the unit conditions for receiving feeds and sending rundowns, and the response to abnormal unit conditions. Use Manage Onsite Refinery Material Movements to verify and execute tank and transfer line-ups. The utility systems Refining operates and controls (boilers, cogeneration, steam, fuel gas) are run here too, as Energy & Utility Management's scope note says. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
-        "Renewable feedstock co-processed with petroleum feedstocks in these units is run here; making renewable fuel in renewable diesel units belongs to Produce Renewable Fuels, under Renewable Fuels."@en ;
-    dsbp:taxonomyLevel 2 .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000734> a skos:Concept ;
     dcterms:source <https://store.astm.org/d0975-25.html>,
         <https://store.astm.org/d1655-25.html>,
@@ -12305,6 +12283,18 @@ Out of scope: Risk management and hedging policy and risk appetite (accountable 
     skos:scopeNote "Cover refinery-operating receipts, tank-to-tank transfers, tank-to-unit feeds and unit rundowns. Check the transfer route and equipment availability before movement. Record the tank status, stock quantity and movement history. Refer changes in production priorities to Refinery Production Planning and Scheduling. Use the corresponding process scopes for unit conversion, finished-fuel blending and quality release, production accounting, commercial inventory stewardship, terminal and storage services, and physical departure from the production site."@en ;
     dsbp:taxonomyLevel 2 .
 
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000915> a skos:Concept ;
+    dcterms:source <https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24612> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> ;
+    skos:changeNote "B252 adds this process under DSBP-DEC-0391."@en ;
+    skos:definition "Operate the site utility systems under refinery control to supply processing units and shared refinery facilities within operating limits."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000915" ;
+    skos:prefLabel "Operate Refinery Utility Systems"@en ;
+    skos:scopeNote "Run utility generation and distribution under refinery control where present, including boilers, cogeneration, steam, fuel gas, site power distribution, cooling and service water, and compressed air. Balance supply and demand within operating limits and restore utility service after interruptions. At a supplier handover, cover only refinery-controlled utility receipt and site distribution. Planning owns economic sourcing and scheduling targets. Unit Operations owns refinery-controlled hydrogen production and processing-unit restart. Provider operation, receipt and distribution of hydrogen as process feedstock, wastewater treatment, and regulatory reporting are outside this child."@en ;
+    dsbp:taxonomyLevel 3 .
+
 dsbp:requires a owl:ObjectProperty ;
     rdfs:label "requires"@en ;
     dcterms:bibliographicCitation "1.2's Step 4 modelling decisions, requires definition (2026-09-25)"@en ;
@@ -12453,6 +12443,12 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "TotalEnergies Marketing UK"@en ;
     dcterms:title "General Conditions of Purchase for Goods, Works and/or Services"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "EUR 27140 EN (2015), sections 2.8, 2.10, 2.14, 2.15 and 4.10.1.2.2.1"@en ;
+    dcterms:publisher "European Commission Joint Research Centre"@en ;
+    dcterms:title "Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://enbridge.mediaroom.com/index.php?s=2429&item=122512> a dcterms:BibliographicResource ;
     dcterms:hasVersion "18 February 2017 release"@en ;
@@ -13398,6 +13394,29 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:priorPreferredLabel "Determine Taxability"@en ;
     dsbp:responsibleDomain "Finance"@en ;
     dsbp:taxonomyLevel 4 .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000733> a skos:Concept ;
+    dcterms:source <https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119>,
+        <https://www.ecfr.gov/current/title-40/section-60.100a>,
+        <https://www.ecfr.gov/current/title-40/section-98.250>,
+        <https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php>,
+        <https://www.repsol.com/content/dam/repsol-corporate/es/accionistas-e-inversores/pdf/driving-the-refining-transformation.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000684> ;
+    skos:changeNote "Added by batch B37 under DSBP-DEC-0112."@en,
+        "B251 clarifies the onsite movement boundary under DSBP-DEC-0390."@en,
+        "B252 identifies the utility operation child under DSBP-DEC-0391."@en,
+        "Scope note extended by batch B49 under DSBP-DEC-0129."@en ;
+    skos:definition "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."@en ;
+    skos:example "An existing refinery process unit co-processes renewable feedstock with petroleum feedstock to produce an aviation fuel component."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000733" ;
+    skos:prefLabel "Operate Refinery Process Units"@en ;
+    skos:scopeNote "Covers running the units shift by shift: unit feed rates and operating modes, the unit conditions for receiving feeds and sending rundowns, and the response to abnormal unit conditions. Use Manage Onsite Refinery Material Movements to verify and execute tank and transfer line-ups. Use Operate Refinery Utility Systems for refinery-controlled utility supply. Refinery-controlled hydrogen production and the restart of individual processing units remain process-unit operations. Writing the operating procedures belongs to Develop Process Operating Procedures; the dated schedule and its daily instructions come from Create Production Scheduling and Sequencing Plan and Update Refinery Execution Instructions, under Refinery Production Planning and Scheduling; blending the fuels belongs to Blend and Certify Finished Fuels; inspecting and maintaining the equipment belongs to Manage Equipment Reliability and Maintenance."@en,
+        "Renewable feedstock co-processed with petroleum feedstocks in these units is run here; making renewable fuel in renewable diesel units belongs to Produce Renewable Fuels, under Renewable Fuels."@en ;
+    dsbp:taxonomyLevel 2 .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000736> a skos:Concept ;
     dcterms:source <https://www.ecfr.gov/current/title-49/section-195.401>,
@@ -14727,6 +14746,13 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "Oil and petroleum products explained"@en ;
     dsbp:accessDate "2026-11-30"^^xsd:date .
+
+<https://www.eia.gov/todayinenergy/detail.php?id=24612> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Today in Energy"@en ;
+    dcterms:issued "2016-01-20"^^xsd:date ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Hydrogen for refineries is increasingly provided by industrial suppliers"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://www.eia.gov/tools/glossary/index.php?id=L> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;

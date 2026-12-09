@@ -556,6 +556,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q121-refinery-material-movements"]
   },
+  "refinery-utility-systems": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q122-refinery-utility-systems"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

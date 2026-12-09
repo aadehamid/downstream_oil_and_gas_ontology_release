@@ -1927,3 +1927,5 @@ DSBP-P-000913,source,https://www.sec.gov/Archives/edgar/data/1552797/00016282802
 DSBP-P-000914,source,https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf,aveva-refinery-offsites-management,read,
 DSBP-P-000914,source,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf,abb-oil-refinery-offsites,read,
 DSBP-P-000914,source,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,opc-isa95-inventory-movements,read,
+DSBP-P-000915,source,https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf,jrc-refining-utility-systems,read,
+DSBP-P-000915,source,https://www.eia.gov/todayinenergy/detail.php?id=24612,eia-refinery-hydrogen-supply,read,

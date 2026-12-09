@@ -3199,3 +3199,5 @@ https://w3id.org/ds-bp/ontology/process/DSBP-P-000913,http://purl.org/dc/terms/s
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://library.e.abb.com/public/4f58f8c3879e9e19c1257b75003c525b/Oil%20Refinery%20Offsites.pdf,Oil Refinery Offsites
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://aveva.com/content/dam/aveva/documents/perspectives/datasheets/Datasheet_OffsitesManagement.pdf,AVEVA Offsites Management
 https://w3id.org/ds-bp/ontology/process/DSBP-P-000914,http://purl.org/dc/terms/source,https://reference.opcfoundation.org/specs/OPC-10030/4.2.3,OPC Unified Architecture Common Object Model: ISA-95
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000915,http://purl.org/dc/terms/source,https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf,Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000915,http://purl.org/dc/terms/source,https://www.eia.gov/todayinenergy/detail.php?id=24612,Hydrogen for refineries is increasingly provided by industrial suppliers

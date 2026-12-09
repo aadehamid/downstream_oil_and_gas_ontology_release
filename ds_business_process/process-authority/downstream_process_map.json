@@ -3813,7 +3813,16 @@
             "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000733",
             "level": 2,
             "name": "Operate Refinery Process Units",
-            "description": "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover."
+            "description": "Run the refinery's processing units, such as atmospheric and vacuum distillation, catalytic cracking, hydrocracking, catalytic reforming and coking units, that separate, convert and treat crude oil, by written operating procedures, which process safety rules such as OSHA's require for covered processes, and within the operating limits those procedures cover.",
+            "children": [
+              {
+                "id": "DSBP-P-000915",
+                "iri": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000915",
+                "level": 3,
+                "name": "Operate Refinery Utility Systems",
+                "description": "Operate the site utility systems under refinery control to supply processing units and shared refinery facilities within operating limits."
+              }
+            ]
           },
           {
             "id": "DSBP-P-000734",
