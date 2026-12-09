@@ -1,0 +1,15 @@
+# Which scopes cover wastewater treatment and distinguish it from utility operation?
+
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?treatment ?treatmentScope ?utility ?utilityScope
+WHERE {
+    BIND (proc:DSBP-P-000732 AS ?treatment)
+    BIND (proc:DSBP-P-000915 AS ?utility)
+    ?treatment skos:scopeNote ?treatmentScope .
+    ?utility skos:scopeNote ?utilityScope .
+    FILTER (STRSTARTS(STR(?treatmentScope), "Cover the operation of wastewater treatment"))
+    FILTER (CONTAINS(STR(?utilityScope), "wastewater treatment, and regulatory reporting are outside this child."))
+}
+ORDER BY ?treatment ?treatmentScope ?utility ?utilityScope

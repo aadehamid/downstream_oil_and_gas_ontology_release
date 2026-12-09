@@ -10,21 +10,23 @@ from rdflib.namespace import SKOS
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B251-refinery-material-movements/test_refinery_material_movements.py"))
-RELEASE_FILES = HISTORY["B251_FILES"]
+B252_FILES = HISTORY["B251_FILES"]
+UTILITY_REVISION = "50d758f0d1b27cf2bb5f35395dad472787aeedd4"
+AT_REVISION = HISTORY["HISTORY"]["HISTORY"]["HISTORY"]["at_revision"]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 UNIT_OPERATIONS = PROCESS["DSBP-P-000733"]
 UTILITY = PROCESS["DSBP-P-000915"]
 PLANNING = PROCESS["DSBP-P-000213"]
 
 
-def test_build_reproduces_current_core(tmp_path):
+def test_build_reproduces_the_utility_systems_snapshot(tmp_path):
     builder = runpy.run_path(str(HERE / "build_candidate.py"))
     result = builder["build"]()
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B252_FILES.items()}
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(UTILITY_REVISION, B252_FILES[flag]), path.name
 
 
 def test_query_checks_utility_and_unit_boundaries():

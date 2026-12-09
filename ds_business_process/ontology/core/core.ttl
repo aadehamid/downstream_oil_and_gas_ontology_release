@@ -11336,6 +11336,7 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000732> a skos:Concept ;
     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+        <https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf>,
         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
         <https://www.ecfr.gov/current/title-40/section-122.1>,
         <https://www.ecfr.gov/current/title-40/section-261.1>,
@@ -11345,12 +11346,14 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
         <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000678> ;
     skos:changeNote "Added by batch B36 under DSBP-DEC-0111."@en,
+        "B253 clarifies wastewater treatment under DSBP-DEC-0392."@en,
         "Definition generalized by B206 under DSBP-DEC-0341."@en ;
     skos:definition "Manage facility water withdrawal, use and discharge, including monitoring and treating effluent under applicable requirements. Reduce waste generation, classify waste and manage its reuse, recycling, recovery or disposal under applicable controls."@en ;
     skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
     skos:notation "DSBP-P-000732" ;
     skos:prefLabel "Manage Water and Waste"@en ;
-    skos:scopeNote "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en,
+    skos:scopeNote "Cover the operation of wastewater treatment that the facility controls. Receive wastewater at the treatment handover, run the treatment and check treated water for reuse or discharge against applicable requirements. Classify pretreatment by its purpose and operating boundary. Use the applicable production process for operations that remain within the production train. When a separate provider treats the wastewater, cover the facility’s handover and its own verification and compliance duties. Permit, monitoring and reporting responsibilities follow the applicable requirements."@en,
+        "Covers water withdrawal, consumption and discharge, wastewater discharge permits, and the generation, handling and recycling of solid and hazardous waste. Oil spills belong to Prevent and Respond to Spills and Releases."@en,
         "United States application. Manage the water the company's facilities withdraw, consume and discharge, holding a permit for each discharge of pollutants from a point source into waters of the United States, such as the discharges of facilities that produce petroleum products by topping and catalytic reforming, under the petroleum refining point source category; identify which of the solid wastes they generate are hazardous wastes and send those only to a designated facility; and dispose of, recycle, reuse or recover the wastes they generate, such as under 40 CFR parts 122, 419, 261 and 262 in the United States."@en ;
     dsbp:taxonomyLevel 2 .
 
@@ -12443,12 +12446,6 @@ dsbp:triggeredBy a owl:ObjectProperty ;
     dcterms:publisher "TotalEnergies Marketing UK"@en ;
     dcterms:title "General Conditions of Purchase for Goods, Works and/or Services"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
-
-<https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "EUR 27140 EN (2015), sections 2.8, 2.10, 2.14, 2.15 and 4.10.1.2.2.1"@en ;
-    dcterms:publisher "European Commission Joint Research Centre"@en ;
-    dcterms:title "Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas"@en ;
-    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://enbridge.mediaroom.com/index.php?s=2429&item=122512> a dcterms:BibliographicResource ;
     dcterms:hasVersion "18 February 2017 release"@en ;
@@ -15389,6 +15386,12 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dcterms:publisher "Trans Mountain Pipeline ULC"@en ;
     dcterms:title "Service Standards Regarding the Transportation of Petroleum"@en ;
     dsbp:accessDate "2026-12-07"^^xsd:date .
+
+<https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "EUR 27140 EN (2015), sections 2.8, 2.10, 2.14, 2.15 and 4.10.1.2.2.1"@en ;
+    dcterms:publisher "European Commission Joint Research Centre"@en ;
+    dcterms:title "Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Trading-Desk-Full-Stack-Developer-TX-77389/1424876900/> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Posting 1424876900"@en ;

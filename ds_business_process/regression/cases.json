@@ -561,6 +561,11 @@
     "default_graph_shapes": ["core"],
     "queries": ["q122-refinery-utility-systems"]
   },
+  "wastewater-treatment-boundaries": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q123-wastewater-treatment-boundaries"]
+  },
   "operating-mode-boundaries": {
     "modules": ["core"],
     "default_graph_shapes": ["core"],

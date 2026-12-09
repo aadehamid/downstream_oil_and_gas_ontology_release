@@ -163,3 +163,5 @@ Before a question is locked, every list of values a question names (fields, cate
 - Q121. Where does onsite refinery material movement sit, and which responsibilities stay with Unit Operations? (DSBP-DEC-0390)
 
 - Q122. Where does refinery utility operation sit, and who operates the unit after utility service returns? (DSBP-DEC-0391)
+
+- Q123. Which scopes cover wastewater treatment and distinguish it from utility operation? (DSBP-DEC-0392)
