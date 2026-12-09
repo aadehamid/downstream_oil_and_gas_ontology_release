@@ -36,7 +36,7 @@ The [workspace helper ledger](../../migration/workspace-rehearsal-files.csv) tra
 
 ### Company anchor records
 
-The [anchor ledger](../../migration/company-anchor-files.csv) proposes keeping the company reference introduction and both issuer fact sheets in the protected predecessor. The fact sheets describe ownership, facilities, reporting segments and the operations of their respective issuers. Use the [reference evidence policy](../../foundations/policies.md) to decide when public issuer evidence supports a reference concept. Read examples and removed scope passages in the [scope-note trace](../B23-scope-note-examples/README.md). The [Core source trace](../../registers/core-source-trace.csv) identifies the cited filings and associated process IDs. The release owner still needs to approve the exact exclusions.
+The [anchor ledger](../../migration/company-anchor-files.csv) proposes keeping the company reference introduction and both issuer fact sheets in the protected predecessor. The fact sheets describe ownership, facilities, reporting segments and the operations of their respective issuers. Use the [reference evidence policy](../../foundations/policies.md) to decide when public issuer evidence supports a reference concept. Read examples and removed scope passages in the [scope-note trace](../B23-scope-note-examples/README.md). The [Core source trace](../../registers/core-source-trace.csv) identifies the cited filings and associated process IDs. The release owner approved the exact exclusions in DSBP-DEC-0365.
 
 ## KPI Store package and test helpers
 

@@ -33,7 +33,7 @@ uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python \
   --out-dir "$replay_output"
 ```
 
-Perplexity reviewed the proposed file treatment using PROV-O and SKOS. It distinguished the builders' operational replacements from the snapshots and reports that still serve as historical evidence. The proposed rows exclude the eight paths from the shipped reference bundle. The original files remain available for the archive checks and legacy consumers. The owner approves the exact exclusion list.
+Perplexity reviewed the proposed file treatment using PROV-O and SKOS. It distinguished the builders' operational replacements from the snapshots and reports that still serve as historical evidence. The proposed rows exclude the eight paths from the shipped reference bundle. The original files remain available for the archive checks and legacy consumers. The owner approved the exact exclusion list in DSBP-DEC-0365.
 
 ## Process authority integrity tests
 

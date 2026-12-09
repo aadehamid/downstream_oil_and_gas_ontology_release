@@ -1,6 +1,6 @@
 # Historical process proposal trace
 
-The source packets remain at their original paths in the protected 1.2 commit. The migration ledger records the Markdown text and its HTML rendering separately. The current workflow uses the neutral Core and its migration map. This trace records where the decisions took effect and where later decisions changed their scope. Final exclusions await the release owner's approval.
+The source packets remain at their original paths in the protected 1.2 commit. The migration ledger records the Markdown text and its HTML rendering separately. The current workflow uses the neutral Core and its migration map. This trace records where the decisions took effect and where later decisions changed their scope. The release owner approved the exact file dispositions in DSBP-DEC-0365.
 
 | Predecessor proposal | Scope and disposition in the reference |
 |---|---|
