@@ -83,6 +83,8 @@ The shape on a customer's class now says a class assignment names a class, never
 
 The quotations are the sources' text, quoted for citation, not under the module's CC BY 4.0. `quotes.csv` stays in this batch folder, and the manifest lists only `party.ttl` and `party-shapes.ttl` and says so.
 
+The Party graph records section versions from the eCFR history. The source register keeps the date of the evidence read in a separate field. Transport Mode cites the Party record for the taxable-fuel definitions. [26 CFR 48.4081-1](https://www.ecfr.gov/api/versioner/v1/versions/title-26.json?part=48&section=48.4081-1) [40 CFR 63.11100](https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?part=63&section=63.11100) [40 CFR 63.11132](https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?part=63&section=63.11132)
+
 ### The shapes
 
 1.2's shapes come across less every shape that names an excluded item. The six shapes that fix each business lifecycle stage's processes were aimed with SPARQL targets, which are advanced SHACL; the shared check runs core SHACL only, so they never fired. Each names one stage, so each now targets that stage directly (`sh:targetNode`), and a test shows one rejecting a stage with a process it does not have. The plain target is slightly stricter: a SPARQL target chose a stage only when it had a link, so a stage whose links were all removed passed, and now it fails. 1.2's prefix declaration served only the SPARQL targets, so it is not copied.

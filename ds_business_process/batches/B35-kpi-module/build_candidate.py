@@ -289,6 +289,11 @@ HC6_LINK_ONLY = {"B33", "WE29", "WE30", "WE32", "WG33"}
 # EM-RM-520a.1 asks for monetary losses, price gouging included.
 LOADING_MASS_FORMULA = "E = K * sum(V_esi * C_ei) / (L * 1000000)"
 DEFINITION_FIXES = {
+    "futures-open-interest": (
+        "The number of outstanding contracts in a commodity futures market at the report date, by trader category. "
+        "The CFTC publishes futures-only and futures-and-options combined figures. Its disaggregated reports use "
+        "four categories: producer/merchant/processor/user, swap dealers, managed money, and other reportables."
+    ),
     "crude-unit-operable-capacity": (
         "The processing capacity of atmospheric crude oil distillation units that qualifies as operating or idle "
         "at the start of the reporting period, expressed on a calendar-day basis. Scope: Include capacity in "
