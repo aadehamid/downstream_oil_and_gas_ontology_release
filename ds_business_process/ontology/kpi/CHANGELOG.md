@@ -4,7 +4,7 @@ Predecessor: the kpi module of KPI Store 1.2, release 1.3.0 (`business_architect
 
 ## 1.0.0 (candidate, not released)
 
-- The candidate has 172 measure definitions. Each has one nature, one or more roles and a reason for each. Fourteen have the typical-KPI role.
+- The candidate has 174 measure definitions. Each has one nature, one or more roles and a reason for each. Fourteen have the typical-KPI role.
 - Each measure is a measure of one process of the core; 0 measures have 0 links that await re-pointing (decision pack 4, K-1).
 - 1.2's measure kinds, planning personas, KPI-candidate flag and company measure codes leave the module.
 - The population profile records published inclusions and exclusions (DSBP-DEC-0151).

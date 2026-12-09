@@ -1,12 +1,13 @@
 """Verify the named water-consumption denominator and its file-only replay."""
 
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 from ds_business_process.validation.packaged_core import kpi_catalogue_findings
 from ds_business_process.validation.replay_structural_annotations import predecessor_outputs, replay
@@ -68,3 +69,11 @@ def test_named_total_uses_the_matching_reporting_basis_and_pinned_unit():
     assert manifest["triples"] == len(after)
     assert manifest["files"][TURTLE.name] == sha256(current[TURTLE]).hexdigest()
     assert "DSBP-DEC-0359" in manifest["decisions"]
+
+    measures = set(after.subjects(RDF.type, DS.MeasureDefinition))
+    assert manifest["measures"]["ready"] == len(measures)
+    nature_counts = Counter(
+        "nature_" + str(after.value(term, DS.measureNature, any=False)).rsplit("/", 1)[-1]
+        for term in measures
+    )
+    assert {key: value for key, value in manifest["measures"].items() if key.startswith("nature_")} == nature_counts

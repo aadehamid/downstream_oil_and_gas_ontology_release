@@ -78,7 +78,7 @@ index cd87ec44..3d29955a 100644
      dcterms:hasVersion "GRI 303: Water and Effluents 2018, publisher copy with copyright 2025"@en ;
      dcterms:publisher "Global Reporting Initiative"@en ;
 diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
-index 80e21feb..d8389301 100644
+index 80e21feb..cb7294dd 100644
 --- a/ontology/kpi/manifest.json
 +++ b/ontology/kpi/manifest.json
 @@ -51,7 +51,8 @@
@@ -96,10 +96,11 @@ index 80e21feb..d8389301 100644
      "nature_market": 12,
      "nature_observation": 13,
 -    "nature_operational": 121,
-+    "nature_operational": 122,
-     "nature_risk": 6,
+-    "nature_risk": 6,
 -    "ready": 172,
-+    "ready": 173,
++    "nature_operational": 122,
++    "nature_risk": 7,
++    "ready": 174,
      "typical_kpi": 14,
      "waiting_links": 0
    },
