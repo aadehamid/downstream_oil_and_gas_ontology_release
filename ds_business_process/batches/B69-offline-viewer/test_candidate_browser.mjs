@@ -181,6 +181,17 @@ try {
     assert.equal(await page.locator("#overview").getAttribute("data-view"), second);
   }
 
+  await page.locator("#global-search-open").click();
+  await page.locator("#global-query").fill("Finance");
+  const financeDomain = namespace + "business-domain/finance";
+  const financeProcess = namespace + "process/DSBP-P-000679";
+  const domainResult = page.locator(`#global-results [data-result="${financeDomain}"]`);
+  const processResult = page.locator(`#global-results [data-result="${financeProcess}"]`);
+  assert.match(await domainResult.locator("small").textContent(), /Business domain/);
+  assert.notEqual(await domainResult.locator("small").textContent(), await processResult.locator("small").textContent());
+  await processResult.click();
+  assert.equal(await page.locator("#iri").textContent(), financeProcess);
+
   const hasValueStream = await page.locator('#module option[value="value-stream"]').count();
   assert.ok(hasValueStream || allowedPreview, "Release inputs include the Value Stream module");
   if (hasValueStream) {

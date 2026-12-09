@@ -1712,7 +1712,20 @@
           const rank = n => n.label.toLowerCase() === query || iris.includes(n.id.toLowerCase()) ? 0 : n.label.toLowerCase().startsWith(query) ? 1 : 2;
           return rank(a)-rank(b) || a.label.localeCompare(b.label) || a.id.localeCompare(b.id);
         });
-        group("Terms", found.slice(0, globalLimit).map(n => ({id:n.id,label:n.label,detail:n.kind+" · "+n.modules.map(m=>m.name).join(", ")})), id => {
+        const labelCounts = new Map();
+        for (const node of found) {
+          const label = node.label.toLowerCase();
+          labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+        }
+        const termResults = found.slice(0, globalLimit).map(node => {
+          const detail = [node.kind, node.modules.map(module => module.name).join(", ")];
+          if (labelCounts.get(node.label.toLowerCase()) > 1) {
+            const schemeLabels = linked(node, SKOS + "inScheme").map(scheme => scheme.label);
+            detail.push(...new Set(schemeLabels));
+          }
+          return {id: node.id, label: node.label, detail: detail.join(" · ")};
+        });
+        group("Terms", termResults, id => {
           trail = []; overviewReturn = null; select(id, true);
         });
         $("global-count").textContent = query ? Math.min(globalLimit,found.length)+" of "+found.length+" matching terms" : "Enter a label, definition or IRI to search terms.";
