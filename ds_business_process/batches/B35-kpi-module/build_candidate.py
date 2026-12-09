@@ -83,7 +83,7 @@ def checked_passage(row: dict) -> bool:
     method = row["read_method"]
     return (row["verdict"] in QUOTED and d._is_date(row["access_date"]) and bool(row["passage"].strip())
             and (method in {"tinyfish-markdown", "chrome-fetch", "firecrawl-directQuote", "firecrawl-markdown",
-                            "curl-pdftotext", "perplexity-context-markdown"}
+                            "curl-pdftotext", "perplexity-context-markdown", "Publisher dataset metadata API"}
                  or method.startswith(("TinyFish fetch_content, ", "opened PDF, ", "opened XLSX, "))))
 
 
@@ -128,6 +128,7 @@ RIGHTS = "Pre-release working copy. On release this module is licensed under CC 
 # companies, and the batch opened three refiners' releases (B35-R1 to R4, B35-U2). The current text asks for a fatality
 # rate, not a count, so the fatality count rests on BLS's census instead (WC32).
 ADDED_EVIDENCE = {
+    "futures-open-interest": ["CFTC-D1", "CFTC-D2"],
     "advanced-biofuels-revenue": ["B35-S1", "B35-S10"],
     "advanced-biofuels-market-share": ["B35-S1", "B35-S10"],
     "work-related-fatalities": ["WC32"],

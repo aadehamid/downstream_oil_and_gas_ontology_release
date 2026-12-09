@@ -3259,7 +3259,9 @@ m:DSBP-M-000156 a skos:Concept,
 
 m:DSBP-M-000159 a skos:Concept,
         dsbp:MeasureDefinition ;
-    dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
+    dcterms:source <https://publicreporting.cftc.gov/api/views/72hh-3qpy.json>,
+        <https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json>,
+        <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
         <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
     skos:definition "The number of outstanding contracts in a commodity futures market at the report date, by trader category. The CFTC publishes futures-only and futures-and-options combined figures. Its disaggregated reports use four categories: producer/merchant/processor/user, swap dealers, managed money, and other reportables."@en ;
     skos:inScheme dsbp:Measures ;
@@ -6434,3 +6436,15 @@ m:DSBP-M-000181 a skos:Concept,
     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
     dcterms:title "NPDES Permit Writers' Manual, Chapter 6: Water Quality-Based Effluent Limitations"@en ;
     dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://publicreporting.cftc.gov/api/views/72hh-3qpy.json> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Dataset metadata modified 2022-09-21"@en ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Disaggregated - Futures Only"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Dataset metadata modified 2022-09-21"@en ;
+    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
+    dcterms:title "Disaggregated - Combined"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .

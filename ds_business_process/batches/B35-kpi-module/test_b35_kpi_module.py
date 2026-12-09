@@ -1224,8 +1224,9 @@ def test_futures_open_interest_cites_the_opened_cftc_pages(module, ids):
     sources = {URIRef(quotes[key]["url"]) for key in ("WH1", "WH3")}
     assert all(str(source).startswith("https://www.cftc.gov/") for source in sources)
     assert all(str(source).endswith("/index.htm") for source in sources)
-    assert set(module.objects(measure, DCTERMS.source)) == sources
-    assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3"))
+    datasets = {URIRef(quotes[key]["url"]) for key in ("CFTC-D1", "CFTC-D2")}
+    assert set(module.objects(measure, DCTERMS.source)) == sources | datasets
+    assert all(b35.checked_passage(quotes[key]) for key in ("WH1", "WH3", "CFTC-D1", "CFTC-D2"))
     nature = DS["measure-nature/market"]
     assert (nature, DCTERMS.source, URIRef(quotes["WH1"]["url"])) in module
     assert all("search-result" not in str(note) for note in module.objects(nature, SKOS.editorialNote))
@@ -1641,8 +1642,8 @@ B35_PRE_REPOINT_HASHES = {
     "answer:q33c-waiting-links": "bfb798353fd837aef060b7a8dfc63e87702aff30c284da261a240740a9dda28c",
     "changelog": "556fab5aadbaf4f83cf21564027b9e2d55d9635ae6220d838596f1028aed69ff",
     "links": "80cedeae4c16dc3f5f9abd9608859c10dccb9e459d51b7b1563f5cadf0af91f3",
-    "manifest": "27c398ad7184b528624ba9ff540410706c81c6df34dd994c2043c7e8c814af42",
-    "module": "678d755ea45e4136a72f83011ec855e7561646f0183f7b0da2b79bf0c7c99443",
+    "manifest": "0dabfe43c12febaa010c6035a61f0be4457ce3e9659e3b6425d20f2f54cf0f91",
+    "module": "3d32c34077ffe1eb0a3642c06dc915c4f745fad4735bc0abfe36797a49db86dd",
     "pending": "f6912a43aa87e35662be50e4f19080a244ede21de4ab2dab02d3dd042f2a036e",
     "answer:q34b-measure-components": "e42527aeab3263150773db689d99a71e5ea94324d284485ecfd360ce02a064a9",
     "answer:q28-measure-population": "b1e194f4e43e36223951f8a83fb99583139a9c2359ef2caaec5fc7e6034d8255",

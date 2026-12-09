@@ -482,7 +482,7 @@ dsbp:seriesOf a owl:ObjectProperty ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR up to date as of 2026-11-30; section last amended 91 FR 16489, 2026-04-01"@en ;
+    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
     dcterms:publisher "Office of the Federal Register, National Archives (eCFR)"@en ;
     dcterms:title "40 CFR 80.1425 Renewable Identification Numbers (RINs)"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
@@ -676,7 +676,7 @@ dsbp:PriceSpread a owl:Class ;
     skos:topConceptOf dsbp:MarketRegions .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR up to date as of 2026-11-30"@en ;
+    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
     dcterms:publisher "Office of the Federal Register, National Archives (eCFR)"@en ;
     dcterms:title "40 CFR 80.2 Definitions"@en ;
     dsbp:accessDate "2026-12-01"^^xsd:date .
