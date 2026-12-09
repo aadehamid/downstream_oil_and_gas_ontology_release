@@ -1,0 +1,147 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index 4ab945b3..4b5c98d4 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -438,3 +438,4 @@ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179
+ https://globalreporting.org/pdf.ashx?id=12488
+ https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000180
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 792b5848..cd87ec44 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -2543,10 +2543,11 @@ m:DSBP-M-000120 a skos:Concept,
+         dsbp:MeasureDefinition ;
+     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf> ;
+-    skos:definition "Water withdrawn and not returned: withdrawn less discharged."@en ;
++    skos:definition "Volume of freshwater withdrawn less the freshwater returned under the Ipieca reporting method in the same reporting period."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000120" ;
+     skos:prefLabel "Water consumed"@en ;
++    skos:scopeNote "Select freshwater withdrawals for the reporting boundary and match them with returns eligible under the same Ipieca method. Apply the method’s location and exclusions when determining eligible returns. A total-water consumption share uses the total defined by its own reporting method."@en ;
+     skos:topConceptOf dsbp:Measures ;
+     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
+     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
+@@ -2556,7 +2557,7 @@ m:DSBP-M-000120 a skos:Concept,
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
+     dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000119 ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/minuend> ],
+-        [ dsbp:componentLabel "water discharged" ;
++        [ dsbp:componentLabel "freshwater returned (Ipieca)" ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/subtrahend> ] ;
+     dsbp:hasComponentMeasure m:DSBP-M-000119 ;
+     dsbp:isMeasureOf process:DSBP-P-000732 ;
+@@ -2568,19 +2569,18 @@ m:DSBP-M-000120 a skos:Concept,
+ 
+ m:DSBP-M-000121 a skos:Concept,
+         dsbp:MeasureDefinition ;
+-    dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
+-        <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
+-        <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
+-    skos:definition "Water withdrawn or consumed in water-stressed locations as a share of the total."@en ;
++    dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf> ;
++    skos:definition "Percentage of water withdrawn during a reporting period from locations the reporting method classifies as water-stressed."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000121" ;
+     skos:prefLabel "Water withdrawn in water-stressed areas"@en ;
++    skos:scopeNote "Divide withdrawals in the stressed locations by total withdrawals. Use Water withdrawn as the denominator when the observation covers the matching total. Use the same reporting boundary, water category and period for both operands. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
+     skos:topConceptOf dsbp:Measures ;
+     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
+     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
+     dsbp:hasClassification [ dsbp:classificationReason "It states exposure of operations to water scarcity (SASB)."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/risk> ],
+-        [ dsbp:classificationReason "SASB and Ipieca ask for it."@en ;
++        [ dsbp:classificationReason "Issued SASB EM-RM-140a.1 paragraph 5 requests this percentage."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
+     dsbp:hasComponent [ dsbp:componentLabel "water withdrawn in stressed areas" ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
+@@ -5717,12 +5717,15 @@ m:DSBP-M-000026 a skos:Concept,
+ m:DSBP-M-000119 a skos:Concept,
+         dsbp:MeasureDefinition ;
+     dcterms:source <https://api.org/-/media/files/ehs/climate-change/ipieca_sustainability-guide-2020.pdf>,
++        <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf>,
++        <https://globalreporting.org/pdf.ashx?id=12488>,
+         <https://ifrs.org/content/dam/ifrs/project/enhancing-the-sasb-standards/industry/sasb-ed-2025-1-oil-and-gas-refining-and-marketing.pdf>,
+         <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf> ;
+-    skos:definition "Water drawn from surface water, groundwater, seawater and third parties in a period."@en ;
++    skos:definition "Volume of water drawn from sources that the reporting method counts as withdrawals during the reporting period."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000119" ;
+     skos:prefLabel "Water withdrawn"@en ;
++    skos:scopeNote "Record the reporting boundary, period, water category, source and reporting method. For a total, include every source in the applicable scope. GRI identifies produced water as a source category. Issued SASB includes directly collected and stored rainwater. Select freshwater records when applying a freshwater method. Under Ipieca, apply the exclusions in ENV-1 Figure 4.1."@en ;
+     skos:topConceptOf dsbp:Measures ;
+     dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
+     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
+@@ -6286,7 +6289,8 @@ dsbp:Measures a skos:ConceptScheme ;
+         m:DSBP-M-000176,
+         m:DSBP-M-000177,
+         m:DSBP-M-000178,
+-        m:DSBP-M-000179 ;
++        m:DSBP-M-000179,
++        m:DSBP-M-000180 ;
+     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
+ 
+ <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
+@@ -6371,6 +6375,31 @@ m:DSBP-M-000179 a skos:Concept, dsbp:MeasureDefinition ;
+     dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
+     dsbp:unitOfMeasure "kg" .
+ 
++m:DSBP-M-000180 a skos:Concept,
++        dsbp:MeasureDefinition ;
++    dcterms:source <https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf> ;
++    skos:definition "Percentage of water consumed during a reporting period at locations the reporting method classifies as water-stressed."@en ;
++    skos:inScheme dsbp:Measures ;
++    skos:notation "DSBP-M-000180" ;
++    skos:prefLabel "Water consumed in water-stressed areas"@en ;
++    skos:scopeNote "Divide consumption in the stressed locations by total consumption under the same accounting method. Select the matching total consumption observation for the calculation. Use the same reporting boundary, water category and period for both operands. Record the stress assessment method and any dataset version and threshold. For issued SASB EM-RM-140a.1, use WRI Aqueduct High or Extremely High Baseline Water Stress and the applicable all-water total. Sum compatible numerators and denominators before dividing. A zero denominator leaves the share undefined."@en ;
++    skos:topConceptOf dsbp:Measures ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/ratio> ;
++    dsbp:hasClassification [ dsbp:classificationReason "It states exposure of operations to water scarcity (SASB)."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/risk> ],
++        [ dsbp:classificationReason "Issued SASB EM-RM-140a.1 paragraph 6 requests this percentage."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
++    dsbp:hasComponent [ dsbp:componentLabel "water consumed in stressed areas under the reporting method" ;
++            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/numerator> ],
++        [ dsbp:componentLabel "total water consumed under the same reporting method" ;
++            dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/denominator> ] ;
++    dsbp:informsProcess process:DSBP-P-000146 ;
++    dsbp:isMeasureOf process:DSBP-P-000732 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/risk> ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++    dsbp:unitOfMeasure "percent" .
++
+ <https://globalreporting.org/pdf.ashx?id=12488> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "GRI 303: Water and Effluents 2018, publisher copy with copyright 2025"@en ;
+     dcterms:publisher "Global Reporting Initiative"@en ;
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index effe94c8..80e21feb 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -48,7 +48,10 @@
+     "DSBP-DEC-0339",
+     "DSBP-DEC-0347",
+     "DSBP-DEC-0348",
+-    "DSBP-DEC-0349"
++    "DSBP-DEC-0349",
++    "DSBP-DEC-0353",
++    "DSBP-DEC-0354",
++    "DSBP-DEC-0355"
+   ],
+   "questions": {
+     "13": [
+@@ -94,10 +97,10 @@
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6509,
++  "triples": 6541,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "5a0fa83dc6d382b0013cce77f7d880ad8f5f0c85e01a3e9a0053bdd30b7a7810"
++    "kpi.ttl": "5cd8366ef26aecf0e430139b83b73bb0494000a1869205541725a4ed3fefa153"
+   }
+ }

@@ -48,7 +48,10 @@
     "DSBP-DEC-0339",
     "DSBP-DEC-0347",
     "DSBP-DEC-0348",
-    "DSBP-DEC-0349"
+    "DSBP-DEC-0349",
+    "DSBP-DEC-0353",
+    "DSBP-DEC-0354",
+    "DSBP-DEC-0355"
   ],
   "questions": {
     "13": [
@@ -94,10 +97,10 @@
   },
   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
-  "triples": 6509,
+  "triples": 6541,
   "approved_by": null,
   "files": {
     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
-    "kpi.ttl": "5a0fa83dc6d382b0013cce77f7d880ad8f5f0c85e01a3e9a0053bdd30b7a7810"
+    "kpi.ttl": "5cd8366ef26aecf0e430139b83b73bb0494000a1869205541725a4ed3fefa153"
   }
 }
