@@ -861,6 +861,21 @@ Before DSBP-DEC-0313, the KPI graph used Total work hours (DSBP-M-000022) as the
 
 Competency question Q106. For the same reporting period and site, which denominator and scheme apply to a U.S. occupational injury-and-illness rate, an API Tier 1 or Tier 2 event rate and a GRI injury rate? Use a site fixture with host-supervised temporary workers, contractor-supervised workers and major-construction hours. Verify OSHA log assignment and no double counting. Verify the API exclusion and the two GRI reporting populations. Include a retail site where use of the informative adaptation is unknown. Confirm that the query cannot infer adoption, carry hours between different populations, or compare rates merely because both use 200,000 hours. Keep the synthetic values and worker records in fixtures.
 
+### Environment, Health & Safety measure coverage
+
+The `8f6fc2f8` package connects 50 measure definitions to the six Environment, Health & Safety processes at Level 2 or their descendants. The count follows each KPI `isMeasureOf` link to the Core process tree. Each row counts distinct measure IDs for that process and its children. [EHS process scope](../batches/B206-international-air-water-waste/README.md) · [Safety and spill scope](../batches/B207-international-safety-and-spills/README.md)
+
+| Process | Definitions | Examples |
+| --- | ---: | --- |
+| Regulatory Reporting | 4 | Toxic chemical releases, gasoline sulfur and benzene compliance averages and compliance sulfur value |
+| Manage Process Safety | 12 | Tier 1 and Tier 2 event counts and rates, safety-system demands, safety-critical inspections and API process safety work hours |
+| Manage Occupational Health and Safety | 8 | Total work hours, recordable cases, recordable incident and DART rates, fatalities and near misses |
+| Manage Air Emissions and Greenhouse Gases | 13 | Scope 1 and 2 emissions, greenhouse gas intensity, methane and flare measures and fenceline benzene |
+| Prevent and Respond to Spills and Releases | 6 | Oil discharge counts and volume, hydrocarbon spills and volume recovered, and tank releases requiring cleanup |
+| Manage Water and Waste | 7 | Water withdrawn and consumed, withdrawals in water-stressed areas, water recycling rate, waste generated and hazardous waste recycling |
+
+Review effluent measurement separately. The process definition covers water discharge and treatment. The current KPI definitions cover water withdrawal, consumption and recycling. Facility and reporting use cases may require discharge volume, pollutant concentration or pollutant load, each at its own measurement grain. The occupational and process safety checks above keep worker populations, eligible hours and reporting periods tied to the applicable schemes. [Water and waste evidence](../batches/B206-international-air-water-waste/README.md) · [Safety reporting boundaries](../batches/B182-safety-reporting-boundaries/README.md)
+
 ### Human Resources and contractor responsibilities
 
 Human Resources covers recruiting, employee development and succession, pay and benefits, employee and labor relations, and workforce reporting. B41 added five children. B168 adds employee and labor relations to the Level 1 definition. Its scope note sends authorized employee and time data to Finance or the designated payroll service for payroll execution. It sends workforce information to Finance for statutory filings. [HR definitions and evidence](../batches/B41-hr-it-additions/README.md)

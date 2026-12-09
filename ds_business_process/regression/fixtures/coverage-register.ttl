@@ -21,7 +21,9 @@ review:DSBP-P-000678 a review:CoverageRow ;
     dcterms:subject proc:DSBP-P-000678 ;
     review:areaLabel "Environment, Health & Safety" ;
     review:evidenceReference <https://example.org/dsbp/coverage-review/evidence/batches/B181-safety-reporting/README.md>,
-        <https://example.org/dsbp/coverage-review/evidence/batches/B36-ehs-processes/README.md> ;
+        <https://example.org/dsbp/coverage-review/evidence/batches/B206-international-air-water-waste/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/batches/B207-international-safety-and-spills/README.md>,
+        <https://example.org/dsbp/coverage-review/evidence/research/module-coverage-review.md#environment-health--safety-measure-coverage> ;
     review:status "Open" .
 
 review:DSBP-P-000679 a review:CoverageRow ;
