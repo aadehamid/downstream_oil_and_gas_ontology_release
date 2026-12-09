@@ -143,7 +143,8 @@ dsbp:factObject a owl:ObjectProperty ;
         <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range skos:Concept ;
-    skos:definition "Links a canonical fact to the process that is the object of its asserted relationship triple."@en .
+    skos:changeNote "B261 clarifies the definition under DSBP-DEC-0400."@en ;
+    skos:definition "An object property that relates a canonical relationship fact to the Core process in the object position of the recorded triple."@en .
 
 dsbp:factPredicate a owl:ObjectProperty ;
     rdfs:label "fact predicate"@en ;
@@ -152,7 +153,8 @@ dsbp:factPredicate a owl:ObjectProperty ;
         <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range rdf:Property ;
-    skos:definition "Links a canonical fact to the predicate of its asserted relationship triple."@en ;
+    skos:changeNote "B261 clarifies the definition under DSBP-DEC-0400."@en ;
+    skos:definition "An object property that relates a canonical relationship fact to the canonical predicate in the recorded triple."@en ;
     skos:scopeNote "The predicate comes from the local list of nine canonical relationships."@en .
 
 dsbp:factSubject a owl:ObjectProperty ;
@@ -162,7 +164,8 @@ dsbp:factSubject a owl:ObjectProperty ;
         <https://www.w3.org/TR/rdf11-mt/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range skos:Concept ;
-    skos:definition "Links a canonical fact to the process that is the subject of its asserted relationship triple."@en ;
+    skos:changeNote "B261 clarifies the definition under DSBP-DEC-0400."@en ;
+    skos:definition "An object property that relates a canonical relationship fact to the Core process in the subject position of the recorded triple."@en ;
     skos:scopeNote "Use a process in the Core scheme. The direct relationship and its evidence record are represented separately."@en .
 
 dsbp:governanceStatus a owl:ObjectProperty ;
@@ -228,8 +231,9 @@ dsbp:linksToAncestor a owl:DatatypeProperty,
     dcterms:source <https://www.w3.org/TR/skos-reference/> ;
     rdfs:domain dsbp:CanonicalFact ;
     rdfs:range xsd:boolean ;
-    skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "True when one end of the relationship fact is an ancestor of the other in the process taxonomy. Allowed only where public evidence of a kind the evidence-basis list names states that link explicitly."@en .
+    skos:changeNote "B261 clarifies the definition under DSBP-DEC-0400."@en,
+        "Revised by batch B26 under DSBP-DEC-0097."@en ;
+    skos:definition "A functional datatype property that flags a canonical relationship fact when either endpoint is an ancestor of the other in the process taxonomy. A true value requires public evidence of a kind in the evidence-basis list that explicitly states the recorded relationship."@en .
 
 dsbp:operatingMode a owl:ObjectProperty ;
     rdfs:label "operating mode"@en ;
@@ -19397,8 +19401,9 @@ Since 2026-12-02, the owner's approval of that date, which added Manage Equipmen
 dsbp:CanonicalFact a owl:Class ;
     rdfs:label "canonical fact"@en ;
     dcterms:source <https://www.w3.org/TR/swbp-n-aryRelations/> ;
-    skos:changeNote "Revised by batch B26 under DSBP-DEC-0097."@en ;
-    skos:definition "One relationship fact between two processes, as a node that names its subject, predicate and object and the public sources that support it. The direct triple stays; the node is its evidence record."@en .
+    skos:changeNote "B261 clarifies the definition under DSBP-DEC-0400."@en,
+        "Revised by batch B26 under DSBP-DEC-0097."@en ;
+    skos:definition "An evidence record for one asserted canonical relationship between two Core processes. It identifies the subject, predicate and object of the relationship and the public sources that support it. The graph holds the direct triple separately."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16463> ;
