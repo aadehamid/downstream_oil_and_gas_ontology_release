@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B257-petroleum-specialty-manufacturing/test_specialty_manufacturing.py"))
 B258_FILES = HISTORY["B257_FILES"]
+replay_snapshot = HISTORY["replay_snapshot"]
 AT_REVISION = HISTORY["AT_REVISION"]
 B258_REVISION = "a34acafa989a08a13ba4d905bebd42385268dc49"
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
@@ -23,7 +24,7 @@ def test_build_reproduces_the_petrochemicals_snapshot(tmp_path):
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == AT_REVISION(B258_REVISION, B258_FILES[flag]), path.name
+        assert path.read_bytes() == replay_snapshot(B258_REVISION, B258_FILES[flag]), path.name
 
 
 def test_query_separates_sourcing_sales_and_internal_movements():

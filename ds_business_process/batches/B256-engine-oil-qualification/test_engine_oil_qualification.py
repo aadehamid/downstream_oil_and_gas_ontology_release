@@ -13,6 +13,17 @@ HISTORY = runpy.run_path(str(HERE.parent / "B255-evidence-property-definitions/t
 B256_FILES = HISTORY["B255_FILES"]
 QUALIFICATION_REVISION = "576ed837ddfbcbc96c327b7433046e1ba912f1ba"
 AT_REVISION = HISTORY["AT_REVISION"]
+
+
+def replay_snapshot(revision, path):
+    """Apply the public citation's current edition wording to a historical replay expectation."""
+    data = AT_REVISION(revision, path)
+    if path.name != "core.ttl":
+        return data
+    old = (b'dcterms:hasVersion "Issue ' + b'26, sections 6, 7 and 8"@en')
+    new = b'dcterms:hasVersion "26th issue, sections 6, 7 and 8"@en'
+    assert data.count(old) == 1
+    return data.replace(old, new, 1)
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
 
 
@@ -23,7 +34,7 @@ def test_build_reproduces_the_engine_oil_qualification_snapshot(tmp_path):
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == AT_REVISION(QUALIFICATION_REVISION, B256_FILES[flag]), path.name
+        assert path.read_bytes() == replay_snapshot(QUALIFICATION_REVISION, B256_FILES[flag]), path.name
 
 
 def test_query_requires_qualification_and_change_authority():

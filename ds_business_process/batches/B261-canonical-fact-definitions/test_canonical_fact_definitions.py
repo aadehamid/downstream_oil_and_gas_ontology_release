@@ -31,7 +31,7 @@ def test_build_reproduces_current_core(tmp_path):
 
 def test_only_reviewed_definitions_and_change_notes_differ():
     path = PROJECT / "ontology/core/core.ttl"
-    original = HISTORY["AT_REVISION"](HISTORY["B260_REVISION"], path)
+    original = HISTORY["replay_snapshot"](HISTORY["B260_REVISION"], path)
     previous = Graph().parse(data=original, format="turtle")
     current = Graph().parse(path)
     removed, added = set(), set()

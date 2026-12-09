@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(str(HERE.parent / "B256-engine-oil-qualification/test_engine_oil_qualification.py"))
 B257_FILES = HISTORY["B256_FILES"]
+replay_snapshot = HISTORY["replay_snapshot"]
 SPECIALTIES_REVISION = "681692a641fbcfa3d7bea35fb2a55248a7cc2740"
 AT_REVISION = HISTORY["AT_REVISION"]
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
@@ -23,7 +24,7 @@ def test_build_reproduces_the_specialty_snapshot(tmp_path):
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     builder["WRITER"]["write_outputs"](result, SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == AT_REVISION(SPECIALTIES_REVISION, B257_FILES[flag]), path.name
+        assert path.read_bytes() == replay_snapshot(SPECIALTIES_REVISION, B257_FILES[flag]), path.name
 
 
 def test_q88_covers_specialty_manufacturing_beside_the_existing_processes():

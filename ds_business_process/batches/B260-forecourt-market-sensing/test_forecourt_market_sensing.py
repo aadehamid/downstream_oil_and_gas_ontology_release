@@ -15,6 +15,7 @@ HISTORY = runpy.run_path(
     str(HERE.parent / "B259-it-data-governance/test_it_data_governance.py")
 )
 B260_FILES = HISTORY["B259_FILES"]
+replay_snapshot = HISTORY["replay_snapshot"]
 AT_REVISION = HISTORY["AT_REVISION"]
 B260_REVISION = "87ce43fa52b5380d9ac03bf0819933230c0a47aa"
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
@@ -25,7 +26,7 @@ def test_build_reproduces_the_forecourt_snapshot(tmp_path):
     arguments = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**arguments), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == AT_REVISION(B260_REVISION, B260_FILES[flag]), path.name
+        assert path.read_bytes() == replay_snapshot(B260_REVISION, B260_FILES[flag]), path.name
 
 
 def test_forecourt_citation_preserves_market_sensing_boundaries():

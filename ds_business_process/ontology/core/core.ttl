@@ -15461,7 +15461,7 @@ Out of scope: Tax positions, interpretations, rulings, and filings (Tax function
     dsbp:accessDate "2026-12-09"^^xsd:date .
 
 <https://atiel.eu/wp-content/uploads/2025/12/251219-ATIEL-Code-of-Practice_Issue-26-Final.pdf> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "Issue 26, sections 6, 7 and 8"@en ;
+    dcterms:hasVersion "26th issue, sections 6, 7 and 8"@en ;
     dcterms:issued "2025-12-19"^^xsd:date ;
     dcterms:publisher "ATIEL"@en ;
     dcterms:title "ATIEL Code of Practice"@en ;
