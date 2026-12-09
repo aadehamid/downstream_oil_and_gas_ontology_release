@@ -15,14 +15,14 @@ from ds_business_process.validation.dsbp_checks import answer_rows, read_answer,
 
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B230-enterprise-trading-risk/test_trading_risk_handoff.py"))
-OUTPUTS = HISTORY["RELEASE_FILES"]
+RELEASE_FILES = HISTORY["B230_OUTPUTS"]
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 PREPARE_CORE = HISTORY["PREPARE_CORE"]
 
 
 def test_tax_updates_scope_without_moving_or_removing_processes():
-    prior = Graph().parse(data=HISTORY["b230_output"](OUTPUTS["--out"]), format="turtle")
-    current = Graph().parse(OUTPUTS["--out"])
+    prior = Graph().parse(data=HISTORY["b230_output"](RELEASE_FILES["--out"]), format="turtle")
+    current = Graph().parse(RELEASE_FILES["--out"])
     enterprise, payroll, excise = (BUILDER[key] for key in ("ENTERPRISE", "PAY", "EXCISE"))
     changed = {enterprise, payroll} | set(BUILDER["SUPPORT_SCOPES"])
     rebuilt = Graph() + prior
@@ -52,8 +52,8 @@ def test_tax_updates_scope_without_moving_or_removing_processes():
     for _, _, source in expected:
         require_public_bibliography(current, source)
         assert current.value(source, DCTERMS.title, any=False)
-    prior_approvals = set(HISTORY["b230_output"](OUTPUTS["--approved-out"]).decode().splitlines())
-    assert set(OUTPUTS["--approved-out"].read_text().splitlines()) == prior_approvals | approved
+    prior_approvals = set(HISTORY["b230_output"](RELEASE_FILES["--approved-out"]).decode().splitlines())
+    assert set(RELEASE_FILES["--approved-out"].read_text().splitlines()) == prior_approvals | approved
 
 
 def test_question_detects_misassigned_payroll_and_duplicate_payment_authority():
@@ -61,7 +61,7 @@ def test_question_detects_misassigned_payroll_and_duplicate_payment_authority():
     question = "q110-enterprise-tax-handoffs"
     query = (regression / "queries" / f"{question}.rq").read_text()
     columns, expected = read_answer(regression / "answers" / f"{question}.csv")
-    graph = PREPARE_CORE(Graph().parse(OUTPUTS["--out"]))
+    graph = PREPARE_CORE(Graph().parse(RELEASE_FILES["--out"]))
     actual_columns, actual = answer_rows(graph, query)
     assert columns == actual_columns and Counter(expected) == Counter(actual)
     assert len(expected) == 8
@@ -79,8 +79,8 @@ def test_question_detects_misassigned_payroll_and_duplicate_payment_authority():
 
 
 def test_current_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in OUTPUTS.items()}
+    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == OUTPUTS[option].read_bytes(), output.name
+        assert output.read_bytes() == RELEASE_FILES[option].read_bytes(), output.name

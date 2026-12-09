@@ -15,7 +15,7 @@ from ds_business_process.validation.dsbp_checks import answer_rows, read_answer
 
 HERE = Path(__file__).resolve().parent
 HISTORY = runpy.run_path(str(HERE.parent / "B229-financial-reporting-scope/test_financial_reporting_scope.py"))
-RELEASE_FILES = HISTORY["B229_OUTPUTS"]
+B230_OUTPUTS = HISTORY["B229_OUTPUTS"]
 B230_COMMIT = "c7ab3deac7506e2f11d1b9eba41a01287f782d15"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 PREPARE_CORE = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
@@ -29,8 +29,8 @@ def b230_output(path):
 
 
 def test_scopes_preserve_hierarchy_and_existing_market_controls():
-    prior = Graph().parse(data=HISTORY["b229_output"](RELEASE_FILES["--out"]), format="turtle")
-    current = Graph().parse(data=b230_output(RELEASE_FILES["--out"]), format="turtle")
+    prior = Graph().parse(data=HISTORY["b229_output"](B230_OUTPUTS["--out"]), format="turtle")
+    current = Graph().parse(data=b230_output(B230_OUTPUTS["--out"]), format="turtle")
     rebuilt = Graph() + prior
     BUILDER["apply_scopes"](rebuilt)
     assert isomorphic(rebuilt, current)
@@ -47,7 +47,7 @@ def test_competency_query_catches_collapsed_responsibilities():
     name = "q89c-trading-risk-assurance"
     query = (regression / "queries" / f"{name}.rq").read_text()
     columns, expected = read_answer(regression / "answers" / f"{name}.csv")
-    graph = PREPARE_CORE(Graph().parse(data=b230_output(RELEASE_FILES["--out"]), format="turtle"))
+    graph = PREPARE_CORE(Graph().parse(data=b230_output(B230_OUTPUTS["--out"]), format="turtle"))
     observed_columns, observed = answer_rows(graph, query)
     assert columns == observed_columns and Counter(expected) == Counter(observed)
     assert len(expected) == 5
@@ -65,8 +65,8 @@ def test_competency_query_catches_collapsed_responsibilities():
 
 
 def test_historical_core_outputs_reproduce_the_batch(tmp_path):
-    outputs = {option: tmp_path / path.name for option, path in RELEASE_FILES.items()}
+    outputs = {option: tmp_path / path.name for option, path in B230_OUTPUTS.items()}
     args = [item for option, path in outputs.items() for item in (option, str(path))]
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, output in outputs.items():
-        assert output.read_bytes() == b230_output(RELEASE_FILES[option]), output.name
+        assert output.read_bytes() == b230_output(B230_OUTPUTS[option]), output.name
