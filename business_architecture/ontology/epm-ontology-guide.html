@@ -876,6 +876,7 @@ RETURN m.skos_prefLabel AS measure,
 <p class="note">The list comes from <code>competency-questions.md</code>, which holds the wording and sources, and each status from <code>regression/expected.csv</code>.</p>
 
 <h3>Four questions across two graphs</h3>
+<p class="note">The shared folder leaves these four questions out. Their code, <code>kpi_store/questions/</code>, is in the full release, and the commands below run there.</p>
 <p>Some questions need a second graph: the governance graph that the client keeps beside the KPI Store graph, as two members of one Neo4j composite database. A query cannot follow a relationship from one member to the other, so each question joins on values: a system code, or a table's qualified name. <code>kpi_store/questions/</code> holds four query templates:</p>
 <div class="tblwrap"><table class="stack"><thead><tr><th>Template</th><th>What it asks</th></tr></thead><tbody>
 <tr><td><code>q6</code></td><td data-k="What it asks">From a KPI to its source systems: the full chain, with the quality result where one is recorded</td></tr>

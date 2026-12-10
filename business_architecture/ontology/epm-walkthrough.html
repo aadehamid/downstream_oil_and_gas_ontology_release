@@ -1331,6 +1331,7 @@ WHERE { GRAPH ?g { ?s ?p ?o } FILTER(STRSTARTS(STR(?g), "https://w3id.org/mpc/on
   Crack Spreads Pricing | R&amp;M Margin per Barrel</code></pre>
   <p class="rise">With no query name, <code>ask.py</code> lists the 83 queries, each named for its question. <code>--limit</code> sets how many rows it prints.</p>
 <h3 class="rise" data-ss-id="ask-biz-1">Four questions across two graphs</h3>
+<p class="rise">The shared folder leaves these four questions out. Their code, <code>kpi_store/questions/</code>, is in the full release, and the commands below run there.</p>
 <p class="rise" data-ss-id="ask-biz-2">Some questions need a second graph: the governance graph that the client keeps beside the KPI Store graph, as two members of one Neo4j composite database. A query cannot follow a relationship from one member to the other, so each question joins on values: a system code, or a table's qualified name. <code>kpi_store/questions/</code> holds four query templates:</p>
 <div class="tbl rise"><table class="gapt"><thead><tr><th>Template</th><th>What it asks</th></tr></thead><tbody>
 <tr><td><code>q6</code></td><td data-k="What it asks">From a KPI to its source systems: the full chain, with the quality result where one is recorded</td></tr>

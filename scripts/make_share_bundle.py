@@ -2,9 +2,9 @@
 
 Usage: python scripts/make_share_bundle.py <release folder> <new folder>
 
-The new folder holds every file that KEEP names and DROP does not, unchanged, except two files written new: a
-scripts/check.sh without the checks whose files the folder does not hold, and a decisions index that lists only the
-records the folder holds. A zip of the folder is written beside it, under the folder's name. The folder is built
+The new folder holds every file that KEEP names and DROP does not, unchanged, except three files written new: a
+scripts/check.sh without the checks whose files the folder does not hold, a scripts/pinned-tests.txt without the tests
+whose files it does not hold, and a decisions index that lists only the records the folder holds. A zip of the folder is written beside it, under the folder's name. The folder is built
 under a temporary name and renamed at the end, so a run that fails leaves neither the folder nor the zip. Rehearsals on copies of 1.2 showed that
 the folder passes its check, takes a KPI change and a new module, and passes its check again (KPI-DEC-0007). The
 parts left out are the tests of the commands, scripts and skills, the CI, the work records and the viewer builders.
@@ -77,7 +77,8 @@ def wanted(path):
     return any(fnmatch.fnmatch(path, k) for k in KEEP) and not any(fnmatch.fnmatch(path, d) for d in DROP)
 
 
-REWRITTEN = {"scripts/check.sh", f"{DECISIONS}/README.md"}   # build() writes these two shortened
+PINNED = "scripts/pinned-tests.txt"
+REWRITTEN = {"scripts/check.sh", PINNED, f"{DECISIONS}/README.md"}   # build() writes these three shortened
 
 
 def compare(src, share):
@@ -131,6 +132,13 @@ def short_check(text, has):
     return "\n".join(out) + "\n"
 
 
+def short_pinned(text, has):
+    """The pinned-tests list without the lines of a test file the bundle does not hold (has(path) is False), so
+    scripts/check-pinned.sh runs in the folder. Comments and blank lines stay."""
+    keep = lambda line: line.startswith("#") or not line.strip() or has(line.split("::", 1)[0])  # noqa: E731
+    return "".join(line for line in text.splitlines(keepends=True) if keep(line))
+
+
 LINK_ROW = re.compile(r"^\| \[[^]]+\]\(([^)#]+)\)")
 
 
@@ -141,7 +149,7 @@ def short_index(text, has):
 
 
 def build(src, work):
-    """Copies the kept files of src into the empty folder work and writes the two shortened files. Returns the count
+    """Copies the kept files of src into the empty folder work and writes the three shortened files. Returns the count
     of files copied."""
     kept = [p for p in files(src) if wanted(p)]
     for rel in kept:
@@ -152,6 +160,9 @@ def build(src, work):
     check.parent.mkdir(parents=True, exist_ok=True)
     with open(check, "w", encoding="utf-8", newline="\n") as f:
         f.write(short_check((src / "scripts" / "check.sh").read_text(encoding="utf-8"), has))
+    if has(PINNED):
+        with open(work / PINNED, "w", encoding="utf-8", newline="\n") as f:
+            f.write(short_pinned((src / PINNED).read_text(encoding="utf-8"), has))
     index = work / DECISIONS / "README.md"
     if index.exists():
         with open(index, "w", encoding="utf-8", newline="\n") as f:
