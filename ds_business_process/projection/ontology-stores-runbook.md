@@ -19,7 +19,10 @@ stores. [Release acceptance criteria](../GOAL.md)
    [Skill staging](../batches/B71-skill-bundle/README.md)
 4. Obtain the pinned ROBOT jar, Java 21 or later, the pinned Fuseki jar and
    the Neo4j and plugin versions named in the projection guide. Install the
-   Python dependencies listed with each command.
+   Python dependencies listed with each command. For an offline rehearsal,
+   pre-stage the RDF store driver's Python dependencies in the uv cache. The
+   projection driver prepares this environment for the Fuseki comparison:
+   `uv run --no-project --with pyoxigraph --with databricks-sql-connector python3 -c 'import pyoxigraph, databricks.sql'`.
    [Projection prerequisites](README.md#build-the-projection-from-the-verified-package-selection)
    · [Fuseki prerequisites](README.md#rehearse-the-release-in-fuseki)
    · [Neo4j prerequisites](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
