@@ -638,6 +638,7 @@ prints those four cells for every skipped block. Write the last two cells yourse
 
 | Document | Heading | The block starts with | Reason | What is done instead | Who can run it |
 |---|---|---|---|---|---|
+| `CODE-WALKTHROUGH.md` | The map | `kpi-intake/ 1. A form, filled in and signed` | `illustration` | It is a sketch of the folders a change moves through. `scripts/test_make_share_bundle.py` tests that every folder it names ships. | Nobody. It is a sketch, not a command. |
 | `business_architecture/domain/decision-packages/2026-10-14/step9-walkthrough.md` | Question 1. Approve the controlled-value shapes | `Constraint Violation in HasValueConstraintComponent` | `illustration` | It is a shortened quote of a validation report in a dated decision record. `business_architecture/ontology/validation/test_controlled_values.py` tests that a value from the wrong list fails these shapes. | Nobody. It is a quote, not a command. |
 | `business_architecture/ontology/MODULES.md` | One walk across modules | `Gulf Coast 3-2-1 crack spread (market-data)` | `illustration` | It is a sketch. Each link in it is quoted earlier on the page in a Turtle block, and those blocks are parsed. | Nobody. It is a sketch. |
 | `business_architecture/ontology/build/r1/r1-consumer-inventory-checklist.md` | R1 Hierarchy-Consumer Inventory — Team Checklist | `Downstream Operations > Commercial & Marketing > Planning &` | `illustration` | Nothing. The block holds two texts to search for in tools outside this release. | The team that owns each tool, by hand. |

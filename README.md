@@ -56,7 +56,7 @@ Follow a guide for every run. This page gives no steps.
 | `business_architecture/domain/` | The business glossary and this release's decision records (`kpi-store-decisions/`). The full release also holds the data domains, the problem statement and the decision packages |
 | `skills/` | In the full release, six agent skills: `ontology` (the method), `ontology-to-lpg` (the projection into a property graph), `rdf-store` (triple stores), `ontology-visualization` (the viewer playbook), `ontology-change` (a change with a form, through this release's own commands, as `HANDOUT.md` says) and `clear-writing`. The shared folder holds only the parts that the commands and the AI help read |
 | `viewer/` and `horoi_viewer/` | Two pages that show the ontology in a browser, offline |
-| `kpi-intake/` | The KPI intake pack: the form for one new KPI as a page and as a workbook, its guide, two filled examples, and the question catalogue the forms are built from. `kpi_store/intake/` holds its code |
+| `kpi-intake/` | The intake pack: six change forms (a new KPI, a term change, a reference item, a domain activation, a process map request and a new module) as one page and as a workbook, their guide, filled examples, and the question catalogue the forms are built from. `kpi_store/intake/` holds its code |
 | `best-practices/` | The order of the build, read as six stages from a controlled vocabulary to a knowledge graph, with the reason for the order. Also a guide to the first stage, the controlled vocabulary, with a made-up example |
 | `scripts/` | `check.sh`, the one command that proves your copy is valid, and the tools it runs. In the full release, `DOC-SNIPPETS.md` says how the code blocks in the documents are tested, and `make_share_bundle.py` makes the shared folder |
 | `HOW-TO-UPDATE.md` | The guide for every update after the first run |
@@ -103,7 +103,7 @@ The runbook says when to run each command and what it prints. This table says on
 
 ## Run the checks
 
-`scripts/check.sh` is the one check of the release. It verifies that every released package equals a fresh build from its sources. It also runs the competency-question regression, every test file, the code blocks of the documents and the check that nothing here refers to anything outside this folder. Run it in Git Bash, from this folder. It takes several minutes and ends with "all checks passed".
+`scripts/check.sh` is the one check of the release. It verifies that every released package equals a fresh build from its sources. It also runs the competency-question regression, every test file, the code blocks of the documents and the check that nothing here refers to anything outside this folder. Run it in Git Bash, from this folder. It takes several minutes and ends with "all checks passed". In the shared folder it leaves out the checks of the files that folder does not hold: the tests of the commands, scripts and skills, and the checks of the documents' code blocks, links and wording. Its first lines say so.
 
 ```bash run=slow
 bash scripts/check.sh

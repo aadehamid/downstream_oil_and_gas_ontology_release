@@ -1,6 +1,6 @@
 # KPI intake pack
 
-Start here when the business wants a new KPI in the KPI Store. The pack holds the form that collects what the ontology needs for one KPI, a check that says whether a filled form is complete, and two filled examples.
+Start here when the business wants a new KPI in the KPI Store. The pack holds the form that collects what the ontology needs for one KPI, the five forms for the other changes, a check that says whether a filled form is complete, and filled examples.
 
 The pack does not change the ontology. A complete, signed KPI form goes through two commands, propose and apply, and nobody edits a file: "What happens after" below says how. A complete, signed term change, for a measure the ontology already holds, goes through the same two commands: "The term change" below says how. A complete, signed reference item, for a new system or a new table, goes through them too: "The reference item" below says how. So does a complete, signed new module, a vocabulary or a reference table: "The new module" below says how.
 
@@ -13,7 +13,7 @@ The pack does not change the ontology. A complete, signed KPI form goes through 
 | [`how-to-use-the-form.html`](how-to-use-the-form.html) | The guide for the people who fill the form: the shared folder, the three buttons, the draft, and what happens to a saved file. Read it first |
 | [`what-we-will-ask-you.md`](what-we-will-ask-you.md) | One page to send to the people you invite, before the interview |
 | [`for-the-architect.md`](for-the-architect.md) | What each question feeds in the ontology, and the facts that have no place there yet |
-| `examples/` | Two filled forms, each as an answers file and as a workbook: Crack Spreads Pricing and R&M Margin per Barrel |
+| `examples/` | Filled forms. Two KPI forms, each as an answers file and as a workbook: Crack Spreads Pricing and R&M Margin per Barrel. Answers files for a domain activation, two process map requests and two new modules |
 | `catalogue.toml` | Every question, with its section, its rule and its reason. The forms are built from it |
 | `settings.toml` | What belongs to your organization: the role titles and definitions, the domain list, who may see a KPI, the statuses, and what you hide from or add to the ontology's lists |
 | `pick-lists.json` | The lists the forms offer, read from the release packages |

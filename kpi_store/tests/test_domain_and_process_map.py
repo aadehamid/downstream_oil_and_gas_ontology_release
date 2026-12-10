@@ -490,6 +490,9 @@ def test_a_process_map_request_goes_from_the_form_to_a_committed_minor_release_o
     assert f"  organization {held['organization']} -> {new}" in said
     assert said[-1].startswith("Run the full check before you load: ")  # the line the ontology-change skill reads
     assert said[-2].startswith(f"Done. organization is now {new} (minor)")
+    # The organization module's tests are in two folders, and their step is still shown once.
+    steps = [line[4:] for line in said if line.startswith("... ")]
+    assert steps.count("run the organization module's tests") == 1 and len(steps) == len(set(steps))
     assert _versions(root)["organization"] == new and git(root, "status", "--porcelain") == ""
     assert git(root, "log", "-1", "--format=%s").strip() == f"Apply the process map request PM-1: organization {new}"
     assert set(git(root, "show", "--name-only", "--no-renames", "--format=", "HEAD").split()) == set(files)

@@ -21,6 +21,12 @@ The agent wrote this section. It is not the owner's words.
   `reference/`, the ontology's own tests or the Markdown source of each page, a step failed. Without the tests of the
   commands, scripts and skills, the CI, `kpi_store/questions/`, the viewer builders and the other decision records,
   every step passed. The set that passed holds 730 files, and its check took 7 minutes against 34 for the full 1.2.
+- A review of that set found guides in it that link to, or tell the reader to run, files it left out. The set
+  gained the eight files they point at: `scripts/epm_facts.py`, `scripts/check-pinned.sh`, four method pages of the
+  `ontology` skill, and the best-practices guide's README and Markdown. The script writes the decision records' index
+  with KPI-DEC-0001's row only, and the folder's check without the comments of the checks it leaves out. The other
+  left-out files (the open-items list, the document-test guide, the build team's questions) are named in some
+  guides, which the README's folder table explains.
 - The owner tested 1.1 on one work machine only. No colleague holds a 1.1 folder.
 
 ## Decision

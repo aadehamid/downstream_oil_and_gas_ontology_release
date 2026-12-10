@@ -354,6 +354,20 @@ def test_a_failing_step_and_a_builder_error_roll_everything_back(tmp_path):
     assert not approval.record_path(root, folder.name).exists()
 
 
+@pytest.mark.parametrize("folder, test", [("kpi", "test_measures"), ("population", "test_population")])
+def test_a_failing_test_in_either_folder_of_the_kpi_module_stops_apply(tmp_path, folder, test):
+    """The kpi module's tests are in two folders and run as one step: a failure in either one stops the apply."""
+    root = scratch_release(tmp_path, git_copy=False)
+    [proposal] = propose_cmd.propose([kpi_form(tmp_path)], tmp_path / "proposals", root, now=NOW, say=quiet)
+    path = root / cut.ONTOLOGY / folder / f"{test}.py"
+    path.write_text(path.read_text(encoding="utf-8") + "\n\nclass MadeUp(__import__('unittest').TestCase):\n"
+                    "    def test_fails(self):\n        self.fail('made-up failure')\n", encoding="utf-8")
+    before = digest(root)
+    with pytest.raises(cut.CutFailed, match=rf"(?s)the step 'run the kpi module's tests' failed \(-m unittest -q {test}\).*made-up failure"):
+        apply_cmd.apply([proposal], root, say=quiet, now=NOW)
+    assert digest(root) == before
+
+
 def test_the_round_trip_refuses_a_difference_that_neither_file_states(tmp_path):
     root = scratch_release(tmp_path, git_copy=False)
     before = Graph().parse(root / kpi_tables.MEASURES)

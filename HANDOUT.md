@@ -533,7 +533,7 @@ Your copy is the master of the ontology. A newer release from the release's team
 
 ## 9. Refresh what people use
 
-The change commands of sections 3 to 5 rebuild what they change, including the KPI intake pack's forms and the release's pages, and commit it. People still need the new forms. When the Architect changes the forms' own settings, `kpi-intake/settings.toml`, the pack also needs a rebuild and a commit by hand. The two parts below are separate: do the one that fits.
+The change commands of sections 3 to 5 rebuild what they change, including the KPI intake pack's forms, and commit it. A new module also rebuilds the release's pages. People still need the new forms. When the Architect changes the forms' own settings, `kpi-intake/settings.toml`, the pack also needs a rebuild and a commit by hand. The two parts below are separate: do the one that fits.
 
 ### After a change of sections 3 to 5: give people the new forms
 

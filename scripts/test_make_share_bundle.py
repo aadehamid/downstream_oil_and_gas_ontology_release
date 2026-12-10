@@ -10,8 +10,10 @@ Run: uv run --with pytest python -m pytest -q scripts/test_make_share_bundle.py
 import fnmatch
 import os
 import re
+import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -57,7 +59,8 @@ def test_every_pattern_names_a_file_of_the_release():
     f"{O}/releases/previous/core/2.3.0/manifest.json",       # most modules require core 2.3.0
     f"{O}/build/output/step2-identity-map.json",              # the organization builder reads it
     f"{O}/step4/scoped-sequence/shapes.ttl",                  # the projection manifest reads it
-    f"{O}/kpi/test_measures.py",                              # apply runs the module's tests
+    f"{O}/kpi/test_measures.py",                              # apply runs the module's tests, in two folders
+    f"{O}/population/test_population.py",
     f"{O}/validation/test_all_module_shapes.py",              # and the shapes check over the whole graph
     f"{O}/regression/expected.csv",                           # a new module is registered here
     "business_architecture/reference/APQC-PCF-Downstream-Petroleum-v7.2.2.xlsx",
@@ -82,6 +85,12 @@ def test_the_bundle_leaves_out_the_build_teams_tools_and_records(path):
     assert path in tracked() and not msb.wanted(path)
 
 
+@pytest.mark.parametrize("folder", ["kpi_store/tests/", "kpi_store/questions/", ".github/", f"{O}/viewer/",
+                                    "business_architecture/business_process/proposals/", "skills/ontology-visualization/"])
+def test_no_file_of_a_left_out_folder_ships(shipped, folder):
+    assert [p for p in shipped if p.startswith(folder)] == []
+
+
 def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped, tmp_path):
     text = (ROOT / "scripts" / "check.sh").read_text(encoding="utf-8")
     short = msb.short_check(text, holds(shipped))
@@ -94,7 +103,11 @@ def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped
     assert not any(line.startswith("(cd skills") for line in short.splitlines())
     assert 'echo "all checks passed"' in short
     # The ontology's tests still run, and no list ends on a backslash before a line that is not part of it.
-    assert f"{O}/kpi/test_measures.py" in short
+    assert f"{O}/kpi/test_measures.py" in short and f"{O}/population/test_population.py" in short
+    # No comment is left to describe a check that is gone, and the note says what is left out.
+    for gone in ("doc_snippets", "check_standalone", "bundled skills' own checks"):
+        assert gone not in short, f"the short check still mentions {gone}"
+    assert short.splitlines()[1] == msb.SHARED_NOTE.splitlines()[0]
     lines = short.splitlines()
     for here, after in zip(lines, lines[1:]):
         if here.rstrip().endswith("\\"):
@@ -104,6 +117,20 @@ def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped
 def test_short_check_hands_the_end_of_a_list_to_the_line_before():
     text = "run x \\\n  a.py \\\n  scripts/test_gone.py\necho done\n"
     assert msb.short_check(text, lambda p: False) == "run x \\\n  a.py\necho done\n"
+
+
+def test_short_check_drops_a_comment_with_its_commands_and_keeps_the_others():
+    text = ("# heading\n\n# about a\nrun scripts/a.py\n# about gone\nrun scripts/gone.py\n"
+            "# about both\nrun scripts/gone.py\nrun scripts/a.py\n# names scripts/gone.py\nrun scripts/a.py\n# trailing\n")
+    assert msb.short_check(text, lambda p: p == "scripts/a.py") == (
+        "# heading\n\n# about a\nrun scripts/a.py\n# about both\nrun scripts/a.py\nrun scripts/a.py\n# trailing\n")
+
+
+def test_short_index_keeps_only_the_rows_of_the_records_the_folder_holds():
+    text = ("| Record | Decision |\n|---|---|\n| [KPI-DEC-0001](KPI-DEC-0001.md) | one |\n"
+            "| [KPI-DEC-0002](KPI-DEC-0002.md) | two |\nA line after.\n")
+    assert msb.short_index(text, lambda p: p == "KPI-DEC-0001.md") == (
+        "| Record | Decision |\n|---|---|\n| [KPI-DEC-0001](KPI-DEC-0001.md) | one |\nA line after.\n")
 
 
 def test_main_copies_the_kept_files_and_refuses_a_folder_that_exists(tmp_path, capsys):
@@ -117,8 +144,56 @@ def test_main_copies_the_kept_files_and_refuses_a_folder_that_exists(tmp_path, c
     got = sorted(p.relative_to(dst).as_posix() for p in dst.rglob("*") if p.is_file())
     assert got == ["README.md", "kpi_store/runner.py", "scripts/check.sh"]
     assert (dst / "scripts" / "check.sh").read_bytes() == b"echo ok\n"
+    # The zip beside the folder unpacks to one folder of the same name and the same files.
+    with zipfile.ZipFile(tmp_path / "shared.zip") as z:
+        assert sorted(n for n in z.namelist() if not n.endswith("/")) == [f"shared/{p}" for p in got]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["release", "shared", "shared.zip"]
     with pytest.raises(SystemExit, match="exists already"):
         msb.main(src, dst)
+    shutil.rmtree(dst)
+    with pytest.raises(SystemExit, match="exists already"):   # the zip alone is enough to refuse
+        msb.main(src, dst)
+
+
+def test_a_failed_run_leaves_nothing_and_a_second_run_works(tmp_path, monkeypatch):
+    src, dst = tmp_path / "release", tmp_path / "out" / "shared"
+    for rel in ("README.md", "kpi_store/runner.py", "scripts/check.sh"):
+        (src / rel).parent.mkdir(parents=True, exist_ok=True)
+        (src / rel).write_text("x\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="not a release folder"):
+        msb.main(tmp_path / "nothing", dst)
+    real, copied = shutil.copy2, []
+    def fail_on_second(a, b):
+        if copied:
+            raise OSError("the disk is full")
+        copied.append(a)
+        return real(a, b)
+    monkeypatch.setattr(msb.shutil, "copy2", fail_on_second)
+    with pytest.raises(OSError, match="the disk is full"):
+        msb.main(src, dst)
+    assert list((tmp_path / "out").iterdir()) == []
+    monkeypatch.setattr(msb.shutil, "copy2", real)
+    msb.main(src, dst)
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["shared", "shared.zip"]
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    """The bundle of this release, made by the script."""
+    tracked()   # skips where the release is not a Git copy
+    dst = tmp_path_factory.mktemp("bundle") / "shared"
+    msb.main(ROOT, dst)
+    return dst
+
+
+def test_every_relative_link_of_the_bundle_points_at_a_file_it_holds(built):
+    from doc_snippets_parts.links import broken_links
+    assert broken_links(built) == []
+
+
+def test_the_bundles_decisions_index_lists_only_the_record_it_holds(built):
+    index = (built / msb.DECISIONS / "README.md").read_text(encoding="utf-8")
+    assert re.findall(r"^\| \[(KPI-DEC-\d+)\]", index, re.M) == ["KPI-DEC-0001"]
 
 
 def folders(shipped):
@@ -157,3 +232,42 @@ def test_the_walkthrough_names_only_commands_that_exist():
     for module in sorted(set(re.findall(r"python -m (kpi_store\.\w+)", WALKTHROUGH))):
         path = ROOT / Path(*module.split("."))
         assert path.with_suffix(".py").is_file() or (path / "__main__.py").is_file(), module
+
+
+def personal_marks():
+    """What would point at the person who makes the bundle: their name, email, home folder and code host account,
+    read from this machine and this copy at run time, so the test itself names no one."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    def git(*args):
+        try:
+            return subprocess.check_output(["git", "-C", str(ROOT), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
+        except (subprocess.CalledProcessError, OSError):
+            return ""
+    marks = {str(Path.home()), git("config", "user.email")}
+    marks |= {part for part in re.split(r"\W+", git("config", "user.name")) if len(part) >= 4}
+    owner = re.search(r"github\.com[:/]([^/]+)/", git("remote", "get-url", "origin"))
+    if owner:
+        marks.add(owner.group(1))
+    return sorted(m for m in marks if m and m != "/")
+
+
+# A home folder on macOS, Linux or Windows, and a synced folder. "/Workspace/Users/" is a Databricks folder, not one.
+PERSONAL_PATHS = re.compile(r"(?<![\w])/(?:Users|home)/[A-Za-z][\w.-]*/|\b[A-Za-z]:\\Users\\[A-Za-z]|dropbox", re.IGNORECASE)
+
+
+def test_the_bundle_holds_nothing_that_points_at_its_maker(built):
+    marks = personal_marks()
+    found = []
+    for path in msb.files(built):
+        data = (built / path).read_bytes()
+        if path.endswith(".xlsx"):     # a workbook keeps its author's name in docProps/core.xml
+            with zipfile.ZipFile(built / path) as z:
+                data = z.read("docProps/core.xml") if "docProps/core.xml" in z.namelist() else b""
+        elif b"\0" in data[:4096]:
+            continue
+        text = data.decode("utf-8", "replace")
+        hits = [m.group(0) for m in PERSONAL_PATHS.finditer(text)]
+        hits += [m for m in marks if re.search(r"(?<![\w])" + re.escape(m) + r"(?![\w])", text, re.IGNORECASE)]
+        if hits:
+            found.append(f"{path}: {sorted(set(hits))[:3]}")
+    assert not found, "files that point at a person or a machine:\n" + "\n".join(found)

@@ -2767,6 +2767,7 @@ The commands start in the top folder of the copy.
    would register in business_architecture/ontology/competency-questions.md
    would register in business_architecture/ontology/MODULES.md
    would register in scripts/build_docs_html.py
+   would register in CODE-WALKTHROUGH.md
    ```
 
 2. Write the module's folder and register the module.
@@ -2778,7 +2779,7 @@ The commands start in the top folder of the copy.
    ```text expect
    registered in business_architecture/ontology/sample-area/
    ...
-   registered in scripts/build_docs_html.py
+   registered in CODE-WALKTHROUGH.md
    Now build: cd ../sample-area, then build_sample_areas.py --write. HOW-TO-UPDATE.md has the steps after it.
    ```
 

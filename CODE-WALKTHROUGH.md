@@ -2,6 +2,8 @@
 
 This page explains each folder of the release: what it holds, what it does, which command uses it, and whether you ever edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps themselves are in the handout, [`HANDOUT.md`](HANDOUT.md). This page gives no steps.
 
+The page describes the shared folder of the release, the one `scripts/make_share_bundle.py` makes. The full release holds more, and the page says where.
+
 ## The map
 
 A change moves through the folders in one order. A business analyst fills a form. Two commands turn the signed form into a new release of the ontology. A check proves the release is valid, and the runner loads it into the stores.
@@ -15,7 +17,7 @@ kpi_store/  apply                 3. The proposal is applied in a temporary copy
    |           business_architecture/ontology/<module>/     the module's source tables change
    |           business_architecture/ontology/release/      the builders rebuild the module
    |           business_architecture/ontology/releases/     the new package is written
-   |           the module's tests and the shapes check run; then the copy replaces the release
+   |           the module's tests run; then the copy replaces the release
    |
 scripts/check.sh                  4. The full check proves the whole release is valid
    |
@@ -48,11 +50,11 @@ Most of the release is never opened by hand. Knowing which folders those are is 
 - `conftest.py`: tells the tests which of them to leave out after a change. Some tests compare the folder with the release as it was shipped, so they cannot pass once you have changed the ontology.
 - `.gitattributes` and `.gitignore`: tell Git how to store line ends on Windows and which files to leave out.
 
-The handout, the update guide and this page each have an `.html` copy beside them, for reading in a browser. `apply` rebuilds every `.html` copy from its `.md` file.
+The handout, the update guide and this page each have an `.html` copy beside them, for reading in a browser. When `apply` adds a module, it rebuilds every `.html` copy from its `.md` file.
 
 **Which command uses it:** none directly. The commands read `release.json` to name the release.
 
-**Do you edit it?** No. The release folder is kept in Git, so every change is a commit that a command makes.
+**Do you edit it?** No. The release folder is kept in Git. A change made through a form is a commit that `apply` makes. The one file you edit by hand, `kpi-intake/settings.toml`, you commit yourself, as the handout says.
 
 ## 2. `kpi-intake/`: the change forms
 
@@ -71,7 +73,7 @@ The handout, the update guide and this page each have an `.html` copy beside the
 
 **Which command uses it:** `python -m kpi_store.intake check <file>` says whether a filled form is complete and signed. `propose` reads the form. `apply` rebuilds the page, the workbook and the pick lists after every change, so the forms always offer what the ontology holds.
 
-**Do you edit it?** You fill the forms, and keep filled forms outside the release folder. You may change `settings.toml`, as the handout's section "Refresh what people use" says. The other files are built.
+**Do you edit it?** You fill the forms, and keep filled forms outside the release folder. You may change `settings.toml`, as the handout's section "Refresh what people use" says. The release's maintainers keep `catalogue.toml`, `README.md`, `how-to-use-the-form.html`, `answers.schema.json` and `examples/examples.toml`. The page, the workbook, the pick lists and the filled examples are built.
 
 ## 3. `kpi_store/`: the commands
 
@@ -94,6 +96,8 @@ Its folders:
 - `intake/`: the code of the forms: the check, and the builders of the page and the workbook.
 - `ai/`: the optional AI help of `propose`. It is off until your IT approves a provider.
 - `notebook/`: the Databricks notebook that loads the release on the Databricks side.
+
+The full release also holds the tests of these commands, in the folder `tests`, and the build team's own questions, in the folder `questions`.
 
 The other files are the steps the runner calls, such as `load_fuseki.py` and `load_neo4j.py`, and two settings examples: `kpi_store.example.toml` and `stores.example.toml`. Your own settings files live outside the release folder.
 
@@ -178,7 +182,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **What it does:** it proves that a change did not break what the ontology already answers. A new term that breaks a check in another module fails here.
 
-**Which command uses it:** `apply` runs the shapes check. The full check, `bash scripts/check.sh`, runs the regression and every test.
+**Which command uses it:** `apply` runs the shapes check when it adds a module. The full check, `bash scripts/check.sh`, runs the regression and every test.
 
 **Do you edit it?** No. `apply` adds a new module's questions and shapes when you add a module.
 
@@ -206,16 +210,16 @@ Beside the module folders are also the documents that explain the whole ontology
 - `build_docs_html.py` and `docs_template.html`: build each guide's `.html` page from its `.md` file.
 - `pinned-tests.txt`: the tests that `conftest.py` leaves out after a change.
 
-**Which command uses it:** you run `bash scripts/check.sh`. `apply` runs the page builder. The runner's `check` step runs `check.sh`.
+**Which command uses it:** you run `bash scripts/check.sh`. `apply` runs the page builder when it adds a module. The runner's `check` step runs `check.sh`.
 
 **Do you edit it?** No.
 
 ## 10. `skills/`: the rules the AI follows
 
-**What is in it:** the parts of five agent skills that this release uses. A skill is a set of written rules that an AI assistant follows for one kind of task.
+**What is in it:** in the shared folder, the parts of five agent skills that this release uses. The full release holds six skills, whole. A skill is a set of written rules that an AI assistant follows for one kind of task.
 
 - `ontology-change/`: how an AI assistant drives a change through these commands, from a form to loaded stores. Point your assistant at it when you ask it to make a change.
-- `ontology/` and `clear-writing/`: the modelling and writing rules that the AI help of `propose` reads.
+- `ontology/` and `clear-writing/`: the modelling and writing rules that the AI help of `propose` reads, and the method pages of `ontology/` that the guides send you to.
 - `ontology-to-lpg/` and `rdf-store/`: only their `scripts/` folders ship, with the code that the Neo4j and Fuseki loads run.
 
 **Do you edit it?** No.
@@ -227,7 +231,7 @@ Beside the module folders are also the documents that explain the whole ontology
 - `business_process/`: the process map, the two value streams, the office lanes and the data-product portfolio, as JSON. The core module is built from the process map.
 - `schema/`: the JSON schemas of those files.
 - `reference/`: the evidence behind the definitions: the company's public filings, the industry view, the APQC process framework and vendor descriptions.
-- `domain/`: the business glossary, and the decision record that this release was built under (`kpi-store-decisions/`).
+- `domain/`: the business glossary, and the decision record that this release was built under (`kpi-store-decisions/`). The full release holds every decision record.
 
 **What it does:** it is where the ontology's definitions come from. The builders and the tests read it.
 
