@@ -15,7 +15,7 @@ def test_q66_carries_exact_handoff_references():
             if row["evidence"].startswith(f"batches/{HERE.name}/")
         ]
     assert len(rows) == 3
-    assert {row["status"] for row in rows} == {"Open"}
+    assert {row["status"] for row in rows} == {"Complete"}
     assert {(row["area"].rsplit("/", 1)[-1], row["evidence"].split("#", 1)[-1]) for row in rows} == {
         ("DSBP-P-000001", "fuel-transfer-evidence"),
         ("DSBP-P-000682", "production-site-dispatch"),

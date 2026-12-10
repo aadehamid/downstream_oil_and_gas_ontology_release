@@ -41,6 +41,10 @@ These notes record how the checks read three lines. They change no line; the dec
 
 Note of 2026-11-29: since DSBP-DEC-0055 the independent review is given by Claude Fable 5.2 in the cloud thread. Line 16's "reviewed by Gemini Neon" and the Target's "Independent review runs on Mac-Studio-4" read as that review; reviews Gemini gave before then stand.
 
+Note of 2026-12-09. DSBP-DEC-0405 records the owner's coverage approval for all 16 Level 1 areas in preview `981187ef`. DSBP-DEC-0406 amends the qSKOS requirement in line 15. The owner accepted the 230 orphan concepts in flat code lists, 17 disconnected concept clusters and 19 missing out-links listed in the exception record. The owner deferred the Broken Links and Missing In-Links online checks. Any change to the recorded scope or findings needs review. [Decision register](registers/decision-register.md) · [qSKOS exception record](research/qskos-1.0-exceptions.json)
+
+DSBP-DEC-0407 advances shared skill revision `92493de` to final independent review. DSBP-DEC-0408 authorizes the load, query and reset rehearsal on disposable Neo4j and Fuseki targets once the prerequisites pass. This includes the regular and Enterprise Neo4j projections. Final release approval follows independent review, CI and the store rehearsal. [Owner answer](registers/owner-answers/DSBP-DEC-0405-to-0408.md)
+
 ## Owner's steps after the release
 
 - Following the runbook in the target environment, including the first Databricks load, which no test here can stand in for.

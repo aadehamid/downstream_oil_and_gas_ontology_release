@@ -119,7 +119,7 @@ def test_q66_leaves_status_blank_when_area_evidence_is_missing():
     graph.add((area, ontology.taxonomyLevel, Literal(1)))
     graph.add((area, SKOS.prefLabel, Literal("Finance", lang="en")))
     answers = list(graph.query(replay.read_text(encoding="utf-8")))
-    assert answers and all(record.status == Literal("Open") for record in answers)
+    assert answers and all(record.status == Literal("Complete") for record in answers)
     graph.remove((row, REVIEW.evidenceReference, None))
     (uncovered,) = graph.query(replay.read_text(encoding="utf-8"))
     assert uncovered.area == area
