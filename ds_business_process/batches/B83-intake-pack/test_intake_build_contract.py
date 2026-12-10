@@ -56,9 +56,9 @@ def test_pack_readmes_only_link_to_shipped_local_files(selection):
                 local = (document.parent / Path(path)).resolve()
                 assert local.is_relative_to(output) and local.exists(), (name, target)
 
-    main = (output / "README.md").read_text(encoding="utf-8")
+    intake_readme = (output / "README.md").read_text(encoding="utf-8")
     examples = (output / "examples/updates/README.md").read_text(encoding="utf-8")
-    assert "[offline guide](how-to-use-the-form.html)" in main
+    assert "[offline guide](how-to-use-the-form.html)" in intake_readme
     assert "[signed process-map procedure](../../README.md#" in examples
     render_pack.render(source, index, output, verify=True)
 
