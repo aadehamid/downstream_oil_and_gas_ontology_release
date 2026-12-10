@@ -1326,13 +1326,15 @@ function routeNotice(box, hit) {
 // A link to no question changes nothing.
 function revealLinked(fromLink) {
   if (!location.hash.startsWith("#q-")) return;
-  const q = BY_ID[decodeURIComponent(location.hash.slice(3))];
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(3)); } catch (error) { return; }   // a malformed link names no question
+  const q = Object.prototype.hasOwnProperty.call(BY_ID, id) ? BY_ID[id] : null;
   if (!q) return;
   if (view !== formOf(q)) {
     if (!fromLink) return;
     show(formOf(q));                  // drawForm calls this again, for that form
   }
-  const card = document.getElementById(location.hash.slice(1));
+  const card = document.getElementById("q-" + q.id);
   if (!card) return;
   const folded = card.hidden && card.classList.contains("was-folded");
   if (folded) { openOptional.add(card.closest("[data-section]").dataset.section); refresh(); }
@@ -1393,11 +1395,18 @@ function refresh() {
       }
       const box = card.querySelector(".q-notices");
       const hits = routesOf(q, answers);
-      let same = null;
+      let same = null, sameWhy = "";
       if (q.id === "2.1") {
+        // As the check decides (check.py, _derived): a shipped example passes while its name and its definition are
+        // still the measure's own; otherwise a measure with this name, or with this definition, stops the form.
         const name = norm(values(answers, "2.1")[0] || "");
-        same = name && DATA.lists.measures.find((m) => [m.label].concat(m.other_names || []).some((n) => norm(n) === name));
-        if (same && same.notation === held.example_of) same = null;
+        const definition = norm(values(answers, "2.2")[0] || "");
+        const own = (m) => definition && definition === norm(m.definition || "");
+        const example = held.example_of && DATA.lists.measures.find((m) => m.notation === held.example_of && name === norm(m.label) && own(m));
+        for (const m of example ? [] : DATA.lists.measures) {
+          if (name && [m.label].concat(m.other_names || []).some((n) => norm(n) === name)) { same = m; sameWhy = "has this name"; break; }
+          if (own(m)) { same = m; sameWhy = "has this definition"; break; }
+        }
         const term = TERM.get(name);
         elsewhere = term ? term.module : "";
         // The check finds a conflict only when both definitions are there and differ: the term's, and the answer to 2.2.
@@ -1411,7 +1420,7 @@ function refresh() {
       if (same) routed.push("Stopped: the ontology holds this measure");
       // The notices are drawn again only when they change, so a part a reader opened in one stays open.
       const there = q.id === "2.1" ? elsewhere : "";
-      const drawn = JSON.stringify([hits.map((hit) => [hit.route.outcome, hit.route.notice]), same ? same.label : "", there, added.map((o) => o.id)]);
+      const drawn = JSON.stringify([hits.map((hit) => [hit.route.outcome, hit.route.notice]), same ? same.label + sameWhy : "", there, added.map((o) => o.id)]);
       if (box.dataset.drawn !== drawn) {
         box.dataset.drawn = drawn;
         box.replaceChildren();
@@ -1422,7 +1431,7 @@ function refresh() {
             `"${name}" is available in this form but is not yet in the ontology. Continue filling in the KPI. The Architect must add this entry before adding the KPI.`, false,
             { analyst: `The Architect adds "${name}" to the ${module} module with HOW-TO-UPDATE.md. The check lists it under "To add to the ontology first".` });
         }
-        if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" has this name. Stop the form. The request becomes a change to that measure.`, true);
+        if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" ${sameWhy}. Stop the form. The request becomes a change to that measure.`, true);
         if (there) notice(box, "same-name", `This name exists in the ${there} module`,
           "The check will ask you to consult Enterprise Data Governance and to record the outcome in the sign-off block. If the two definitions differ, the Domain Owner decides between them and signs.",
           false, { open: "Go to the sign-off block", go: goToSignoff });

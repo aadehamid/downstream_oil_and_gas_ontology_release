@@ -49,13 +49,14 @@ Each proof starts from a fresh load of kpi-intake/kpi-intake-form.html, with emp
  25 fold bytes a file of each of the six forms saves again with the bytes that expected_bytes writes in Python,
                  folded and open
  26 offer        once the required answers are done, the form offers the optional ones, puts the focus in the first
-                 and remembers that choice; it offers nothing while a section routes the request or stops it, or
-                 before a consultation the check asks for has a date and an outcome
+                 and remembers that choice; it offers nothing while a section routes the request or stops it (a
+                 measure's name or definition, also in a changed example), or before a consultation the check asks
+                 for has a date and an outcome
  27 fold print   paper shows every question that applies and no button; on a phone a section's button stays above
                  the bar of file buttons
  28 fold links   a link to a question opens it in its own form, also when it is folded: on arrival, within the page,
-                 after a loaded file, after "Clear this form" and from a draft left on another form; a link to no
-                 question changes nothing
+                 after a loaded file, after "Clear this form" and from a draft left on another form, encoded or not;
+                 a link to no question, a malformed one or one named like a built-in changes nothing
 
 Proofs 3, 6, 14 and 19 work on optional questions, so they first tick "Show every optional question".
 
@@ -861,10 +862,15 @@ def required_first(s):
     before = counts(page)
     sections = [x["id"] for x in CAT.sections if x["form"] == "kpi-intake"]
     folded_any = []
+    # Written by hand: on a blank form every optional question of the KPI form applies, and the catalogue agrees.
+    blank = {"1": ["1.3", "1.6"], "2": ["2.3", "2.4"], "3": ["3.4", "3.6", "3.10", "3.11", "3.12"], "4": ["4.9"],
+             "5": ["5.1", "5.2"], "6": ["6.2", "6.3", "6.6"], "7": ["7.7", "7.8", "7.10"]}
+    same(sections, sorted(blank, key=int), "the sections of the KPI form")
     for section in sections:
         state = folding(page, section)
-        optional = [q["id"] for q in CAT.questions_of(section=section) if q.get("required") != "required"]
-        asked = [q for q in optional if q in state["folded"] or q in state["shown"]]
+        asked = blank[section]
+        same([q["id"] for q in CAT.questions_of(section=section) if q.get("required") != "required"], asked,
+             f"the optional questions of section {section} in the catalogue")
         same(state["folded"], asked, f"the folded questions of section {section}")
         same(state["hidden"], asked, f"the questions out of sight in section {section}")
         required = [q["id"] for q in CAT.questions_of(section=section) if q.get("required") == "required"]
@@ -984,6 +990,17 @@ def offer(s):
     card(page, "2.1").locator("input").fill("Additional Market Prices (Renewables, NGLs)")
     assert card(page, "2.1").locator('[data-notice="same-measure"]').is_visible(), "no notice for a name the ontology holds"
     assert done.is_hidden(), "the offer to sign off shows while the ontology holds the measure"
+    # The example passes as the example only while its name and its definition are the measure's own: with another
+    # definition it is a new request named like a measure the ontology holds. A new name with the definition of a
+    # measure the ontology holds stops the form too.
+    fresh()
+    card(page, "2.2").locator("textarea").fill("The margin of one barrel of crude refined into products, as the planners read it.")
+    holds(card(page, "2.1").locator('[data-notice="same-measure"]').inner_text(), '"Crack Spreads Pricing" has this name', "the notice for a changed example")
+    assert done.is_hidden(), "the offer to sign off shows for a changed example that keeps the measure's name"
+    fresh()
+    card(page, "2.1").locator("input").fill("Refining Spread Signal")
+    holds(card(page, "2.1").locator('[data-notice="same-measure"]').inner_text(), '"Crack Spreads Pricing" has this definition', "the notice for a copied definition")
+    assert done.is_hidden(), "the offer to sign off shows for a definition the ontology holds"
     # A restricted KPI routes nothing, but Privacy, Security, Compliance and Risk are consulted first: the offer waits
     # for the date and the outcome of that consultation, both.
     fresh()
@@ -995,8 +1012,10 @@ def offer(s):
     review.locator('[data-consult="outcome"]').fill("Approved for the planning team")
     assert done.is_visible(), "the offer does not show once the review has a date and an outcome"
     # A name another module holds as a term: Enterprise Data Governance is consulted first.
+    # It needs a definition of its own: with the example's, it would copy that measure's definition.
     fresh()
     card(page, "2.1").locator("input").fill("Process Business Renewal Request")
+    card(page, "2.2").locator("textarea").fill("How long a business renewal request takes from receipt to decision.")
     assert done.is_hidden(), "the offer to sign off shows before Enterprise Data Governance is consulted"
     governance = page.locator('[data-consulted="enterprise-data-governance"]')
     governance.locator('[data-consult="date"]').fill("2026-12-01")
@@ -1066,9 +1085,18 @@ def fold_links(s):
     linked.evaluate("location.hash = '#q-T1'")
     same(linked.locator('[data-view="term-change"]').get_attribute("aria-selected"), "true", "the view a link to T1 opens")
     linked.wait_for_function("(() => { const c = document.getElementById('q-T1'); const r = c && c.getBoundingClientRect(); return c && r.top >= 0 && r.top < innerHeight; })()")
-    # A link to no question changes nothing.
-    linked.evaluate("location.hash = '#q-Z9'")
-    same(linked.locator('[data-view="term-change"]').get_attribute("aria-selected"), "true", "the view after a link to no question")
+    # A link to no question changes nothing and raises no error: an unknown id, a malformed escape, a built-in name.
+    for wrong in ("#q-Z9", "#q-%", "#q-%E0%A4%A", "#q-constructor", "#q-__proto__", "#q-toString"):
+        linked.evaluate(f"location.hash = {json.dumps(wrong)}")
+        same(linked.locator('[data-view="term-change"]').get_attribute("aria-selected"), "true", f"the view after the link {wrong}")
+    # An encoded link names its question as the plain one does, a folded KPI question and a question of another form.
+    encoded = s.open(hash="#q-2%2E4")
+    assert card(encoded, "2.4").is_visible() and card(encoded, "1.3").is_hidden(), "the encoded link to 2.4 does not open it"
+    encoded.evaluate("location.hash = '#q-D%31'")
+    same(encoded.locator('[data-view="domain-activation"]').get_attribute("aria-selected"), "true", "the view the encoded link to D1 opens")
+    assert card(encoded, "D1").is_visible(), "the encoded link to D1 does not reach it"
+    broken = s.open(hash="#q-%")
+    assert card(broken, "2.1").is_visible(), "the form does not draw after arriving at a malformed link"
 
 PROOFS = [("1 load", load), ("2 fill", fill), ("3 narrow list", narrow_list), ("4 conditional", conditional),
           ("5 routing", routing), ("6 save", save), ("7 load file", load_file), ("8 draft", draft), ("9 phone", phone),
