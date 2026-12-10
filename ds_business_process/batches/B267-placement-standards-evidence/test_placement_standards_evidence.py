@@ -16,7 +16,14 @@ def test_formal_sources_remain_attached_to_the_four_placements():
     expected = {
         "DSBP-P-000864": ("iscc-eu-205-ghg-emissions-v42",),
         "DSBP-P-000730": ("gri-11-oil-gas-2021-v11", "ifc-refinery-ehs-2016"),
-        "DSBP-P-000731": ("api-2350-fifth-edition", "imo-oprc-1990-treaty", "ifc-refinery-ehs-2016"),
+        "DSBP-P-000731": (
+            "api-2350-fifth-edition",
+            "imo-oprc-1990-treaty",
+            "ifc-refinery-ehs-2016",
+            "ifc-petroleum-terminals-ehs-2007",
+            "ipieca-iogp-spill-contingency",
+            "gri-11-oil-gas-2021-v11",
+        ),
         "DSBP-P-000732": ("gri-11-oil-gas-2021-v11", "gri-306-waste-2020", "ifc-refinery-ehs-2016"),
     }
     for process, keys in expected.items():

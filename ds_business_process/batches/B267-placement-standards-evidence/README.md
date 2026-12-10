@@ -26,4 +26,4 @@ GRI 11 V1.1 Topic 11.5 references GRI 306: Waste 2020 and its disclosures on was
 
 ## Placement record
 
-The [hierarchy evidence register](../../research/peer-hierarchy-evidence.csv) records these sources alongside the applicable regulations. DSBP-DEC-0129 establishes the Renewable Fuels placement. DSBP-DEC-0111 establishes the three Environment, Health & Safety placements. Perplexity corroborated the activity boundaries and distinguished reporting from operational controls. Its ISO reference used the withdrawn 2015 edition. The section names and dates above follow the publishers' records.
+The [hierarchy evidence register](../../research/peer-hierarchy-evidence.csv) records sources that support each activity alongside the applicable regulations. DSBP-DEC-0129 establishes the Renewable Fuels placement. DSBP-DEC-0111 establishes the three Environment, Health & Safety placements. Perplexity corroborated the activity boundaries and distinguished reporting from operational controls. Its ISO reference used the withdrawn 2015 edition. The section names and dates above follow the publishers' records.
