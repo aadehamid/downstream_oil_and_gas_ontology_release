@@ -635,3 +635,16 @@ def test_an_example_named_to_land_outside_the_pack_is_refused(tmp_path, capsys):
     assert main(["build", "--pack", str(pack)]) == 2
     assert "is not inside the pack folder" in capsys.readouterr().err
     assert not (tmp_path / "escaped.json").exists() and not (tmp_path / "escaped.xlsx").exists()
+
+
+def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes():
+    """kpi-intake/README.md shows the browser check's output. Only a rehearsal of every document block runs that check,
+    so this test reads its list of proofs (browser_check.py imports playwright, which the check does not install) and
+    asks that the example print one line per proof and the count, as the check does when every proof passes."""
+    source = (ROOT / "kpi_store" / "intake" / "browser_check.py").read_text(encoding="utf-8")
+    proofs = re.findall(r'\("(\d+ [^"]+)", \w+\)', source.split("PROOFS = [", 1)[1].split("]", 1)[0])
+    printed = [f"intake  {name:13}  pass" for name in proofs] + [f"the intake form passed all {len(proofs)} proofs"]
+    readme = (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8")
+    shown = readme.split("python kpi_store/intake/browser_check.py\n```\n\n```text expect\n", 1)[1].split("\n```", 1)[0]
+    assert len(proofs) >= 28
+    assert shown.splitlines() == printed

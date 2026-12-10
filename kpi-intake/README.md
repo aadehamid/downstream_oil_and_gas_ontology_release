@@ -493,5 +493,12 @@ intake  18 added       pass
 intake  19 new fields  pass
 intake  20 guide       pass
 intake  21 alias       pass
-the intake form passed all 22 proofs
+intake  22 term change  pass
+intake  23 reference   pass
+intake  24 required    pass
+intake  25 fold bytes  pass
+intake  26 offer       pass
+intake  27 fold print  pass
+intake  28 fold links  pass
+the intake form passed all 28 proofs
 ```

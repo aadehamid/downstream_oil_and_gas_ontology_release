@@ -123,11 +123,12 @@ The other files are the steps the runner calls, such as `load_fuseki.py` and `lo
 | `technical-graph` | The kinds of thing built on the data platform: tables, views, pipelines, checks | `technical-graph/` |
 | `logical-model` | Logical data models and their links to the ontology | `logical-model/` |
 
-Three folders beside them hold no module of their own:
+These folders beside them hold no module of their own:
 
 - `apqc/`: the element list of the APQC process framework, which the core module's processes cite.
 - `provenance/`: the pattern that links a process to one run of it in a system that uses the ontology.
 - `discovery-runs/`: one record of each discovery report that was cut into the ontology. The cut writes it.
+- `approvals/`: the words that approved each release, one file per change. The release does not ship it. You make it at your first release (`HOW-TO-UPDATE.md`, step 3).
 
 Beside the module folders are also the documents that explain the whole ontology: `epm-ontology-guide.html` (what the ontology is for), `epm-walkthrough.html` (how it was built), `MODULES.md` and `competency-questions.md` (the questions the ontology must answer).
 
@@ -156,7 +157,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 ## 6. `business_architecture/ontology/releases/`: the packages
 
-**What is in it:** one folder per module, and in it one folder per version, such as `releases/kpi/1.3.0/`. Each version folder is one package:
+**What is in it:** one folder per module, and in it one folder per version, such as `releases/kpi/<version>/`. Each version folder is one package:
 
 - `<module>.ttl`: the module's terms, in Turtle. This is the file the stores load.
 - `<module>.jsonld`: the same terms, in JSON-LD.
