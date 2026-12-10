@@ -16,12 +16,13 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 PRIOR = "29cc98174c48d9b41e47961b6c08174f2fc92129"
+KPI_AFTER_B264 = "ce9e0825eedd5268fe1aa6ff8a5431c25f9e474d"
 CASES = json.loads((HERE / "definitions.json").read_text(encoding="utf-8"))
 
 
-def prior_bytes(relative):
+def revision_bytes(relative, revision=PRIOR):
     return subprocess.check_output(
-        ["git", "show", f"{PRIOR}:ds_business_process/{relative}"], cwd=REPO
+        ["git", "show", f"{revision}:ds_business_process/{relative}"], cwd=REPO
     )
 
 
@@ -31,20 +32,25 @@ def test_only_the_reviewed_definition_and_manifest_change(case, tmp_path):
     relative = Path("ontology") / module / f"{module}.ttl"
     manifest = relative.with_name("manifest.json")
     term = URIRef(case["class"])
-    before = Graph().parse(data=prior_bytes(relative).decode("utf-8"), format="turtle")
+    def reviewed_bytes(path):
+        if module == "kpi":
+            return revision_bytes(path, KPI_AFTER_B264)
+        return (PROJECT / path).read_bytes()
+
+    before = Graph().parse(data=revision_bytes(relative).decode("utf-8"), format="turtle")
     assert set(before.objects(term, SKOS.definition)) == {Literal(case["before"], lang="en")}
     before.set((term, SKOS.definition, Literal(case["approved_wording"], lang="en")))
-    assert isomorphic(before, Graph().parse(PROJECT / relative))
-    wanted = json.loads(prior_bytes(manifest))
-    wanted["files"][relative.name] = sha256((PROJECT / relative).read_bytes()).hexdigest()
+    assert isomorphic(before, Graph().parse(data=reviewed_bytes(relative).decode("utf-8"), format="turtle"))
+    wanted = json.loads(revision_bytes(manifest))
+    wanted["files"][relative.name] = sha256(reviewed_bytes(relative)).hexdigest()
     wanted["decisions"].append("DSBP-DEC-0404")
-    assert json.loads((PROJECT / manifest).read_bytes()) == wanted
+    assert json.loads(reviewed_bytes(manifest)) == wanted
 
     if module == "market-data":
         for path in (relative, manifest):
             target = tmp_path / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(prior_bytes(path))
+            target.write_bytes(revision_bytes(path))
         subprocess.run(
             ["git", "apply", "--whitespace=error-all", str(HERE / f"{module}-reviewed-edits.patch")],
             cwd=tmp_path,
@@ -52,5 +58,5 @@ def test_only_the_reviewed_definition_and_manifest_change(case, tmp_path):
         )
         files = {path: (tmp_path / path).read_bytes() for path in (relative, manifest)}
     else:
-        files = replay(module, *predecessor_outputs(module))
-    assert all((PROJECT / path).read_bytes() == data for path, data in files.items())
+        files = replay(module, *predecessor_outputs(module), through=HERE.name)
+    assert all(reviewed_bytes(path) == data for path, data in files.items())
