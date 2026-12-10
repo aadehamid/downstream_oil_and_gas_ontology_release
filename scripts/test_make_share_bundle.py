@@ -259,8 +259,10 @@ def personal_marks():
             return subprocess.check_output(["git", "-C", str(ROOT), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
         except (subprocess.CalledProcessError, OSError):
             return ""
-    # The whole name, not its words: a name such as "KPI Store test job" or "Mark Field" holds words every guide uses.
-    marks = {str(Path.home()), git("config", "user.email"), " ".join(git("config", "user.name").split())}
+    # The person's own name, from their global settings: a copy made for a test sets its own name ("Document test",
+    # "KPI Store test job"). The whole name, not its words: a name such as "Mark Field" holds words every guide uses.
+    marks = {str(Path.home()), git("config", "user.email"), git("config", "--global", "user.email"),
+             " ".join(git("config", "--global", "user.name").split())}
     owner = re.search(r"github\.com[:/]([^/]+)/", git("remote", "get-url", "origin"))
     if owner:
         marks.add(owner.group(1))
