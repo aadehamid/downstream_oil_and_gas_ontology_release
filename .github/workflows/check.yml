@@ -331,10 +331,11 @@ jobs:
       - name: Java and the Databricks command line, unpacked from their zips
         run: |
           cd "$LOCAL"
-          unzip -q dl/temurin-jdk-21.zip
+          # Python's zipfile, not unzip: some windows-2025 images ship Git Bash without it.
+          python -m zipfile -e dl/temurin-jdk-21.zip .
           mv jdk-21* jdk-21
           mkdir databricks-cli
-          unzip -q dl/databricks-cli.zip -d databricks-cli
+          python -m zipfile -e dl/databricks-cli.zip databricks-cli
           [ -f databricks-cli/databricks.exe ] || mv "$(find databricks-cli -name databricks.exe | head -n 1)" databricks-cli/databricks.exe
           jdk-21/bin/java.exe -version
           databricks-cli/databricks.exe --version
