@@ -107,6 +107,7 @@ def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped
     assert [p for p in msb.PATH.findall(short) if not has(p)] == []
     assert not any(line.startswith("(cd skills") for line in short.splitlines())
     assert 'echo "all checks passed"' in short
+    assert "test_check_script" not in short    # no comment claims the scripts' tests, which the folder leaves out
     # The ontology's tests still run, and no list ends on a backslash before a line that is not part of it.
     assert f"{O}/kpi/test_measures.py" in short and f"{O}/population/test_population.py" in short
     # No comment is left to describe a check that is gone, and the note says what is left out.
