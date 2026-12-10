@@ -17,12 +17,12 @@
   pass may change any style, add wrappers and classes, and reorder elements inside a template. It must keep
   each id, each data-* attribute and each class name that the templates carry today.
 
-  The look. The window is one tinted frame: the section list on the left and the row of views on top. The form
-  lies on a white sheet inside it. The words a person says aloud or signs (each question, each signer's
-  statement) are set in the serif face; everything the form itself says is in the sans face. The one hue is on
-  what was answered: the progress bars, the chosen options and the question numbers. The page is read from a
-  projector, so no text of the interview is under 16px. The page loads no font, image or style from anywhere,
-  so both faces are system faces.
+  The look. The window is one near-white frame: the section list on the left and the row of views on top. The form
+  lies on a white sheet inside it, with no outline: a step in tone separates the two. One face, the system's sans,
+  sets everything; a question is set larger and heavier than the text around it. Lines are faint, and only a control
+  (a field, a button) has a line strong enough to find. An option is a flat tile, not a box. The one hue is on what
+  was answered: the progress bars, the chosen options and the question numbers. The page is read from a projector,
+  so no text of the interview is under 16px. The page loads no font, image or style from anywhere.
 
   The theme. Both palettes are tokens: the light one on :root, the dark one on :root[data-theme="dark"]. The
   script sets data-theme from the Theme selector (Light, Dark or System). Print is always light.
@@ -31,14 +31,14 @@
 :root {
   color-scheme: light;
 
-  /* Colour. The frame is one low step of the accent's hue; the sheet is white. */
-  --frame: #eef2f3;
+  /* Colour. The frame is one low neutral step below the white sheet. */
+  --frame: #f5f6f6;
   --surface: #ffffff;
-  --raised: #f0f3f5;
-  --active: #dde4e7;
-  --border: #c3ccd1;
-  --rule: #d6dde1;
-  --control: #76828b;
+  --raised: #f2f4f5;
+  --active: #e6e9eb;
+  --border: #e1e5e7;
+  --rule: #eaedef;
+  --control: #8a949c;
   --ink: #14181b;
   --muted: #47515a;
   --accent: #1b6c80;
@@ -54,10 +54,10 @@
 
   /* Type. */
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-said: "Iowan Old Style", "Sitka Text", Charter, Cambria, Georgia, serif;
+  --font-said: var(--font);
   --fs-body: 16px;
   --fs-answer: 18px;
-  --fs-said: 24px;
+  --fs-said: 20px;
   --fs-section: 26px;
   --fs-title: 30px;
 
@@ -74,17 +74,17 @@
   --measure: 1120px;
   --control-height: 44px;
   --radius-sheet: 16px;
-  --radius-card: 10px;
+  --radius-card: 8px;
   --radius-control: 6px;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --frame: #0b0d0e;
-  --surface: #15191b;
-  --raised: #20262a;
-  --active: #2f383d;
-  --border: #46525a;
-  --rule: #343e44;
+  --frame: #0d0f10;
+  --surface: #15181a;
+  --raised: #1e2225;
+  --active: #2a3034;
+  --border: #2b3236;
+  --rule: #23292c;
   --control: #8b96a0;
   --ink: #f2f4f5;
   --muted: #b6bfc5;
@@ -197,7 +197,7 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .tabs [data-view="domain-activation"], .tabs [data-view="term-change"], .tabs [data-view="roles"] { margin-left: 21px; }
 .tabs [data-view="domain-activation"]::before, .tabs [data-view="term-change"]::before, .tabs [data-view="roles"]::before { content: ""; position: absolute; left: -11px; top: 12px; bottom: 12px; width: 1px; background: var(--control); }
 
-.view { min-width: 0; min-height: calc(100vh - var(--bar) - var(--inset)); padding: 32px var(--pad) 56px; border: 1px solid var(--border); border-radius: var(--radius-sheet); background: var(--surface); }
+.view { min-width: 0; min-height: calc(100vh - var(--bar) - var(--inset)); padding: 32px var(--pad) 56px; border-radius: var(--radius-sheet); background: var(--surface); }
 .view > * { max-width: var(--measure); margin-inline: auto; }
 .view:focus { outline: none; }
 
@@ -215,8 +215,8 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .intro-follow { max-width: 72ch; margin: 4px 0 0; color: var(--muted); }
 /* A smaller form says first, in a panel, that it is filled in only when the KPI form sends you to it. */
 .layout:has(.tabs [data-view="domain-activation"][aria-selected="true"]) .intro-text,
-.layout:has(.tabs [data-view="process-map-request"][aria-selected="true"]) .intro-text { max-width: none; margin: 12px 0 8px; padding: 12px 14px; border: 1px solid var(--accent-line); border-radius: var(--radius-card); background: var(--accent-tint); }
-.request { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+.layout:has(.tabs [data-view="process-map-request"][aria-selected="true"]) .intro-text { max-width: none; margin: 12px 0 8px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--accent-tint); }
+.request { margin-top: 14px; border-radius: var(--radius-card); background: var(--raised); }
 .request > summary { display: flex; min-height: 52px; padding: 4px 16px 4px 12px; border-radius: var(--radius-card); }
 .request-word { flex: none; }
 .request-summary { min-width: 0; overflow: hidden; color: var(--muted); font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
@@ -231,7 +231,7 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .hint { margin: 6px 0 0; color: var(--muted); }
 
 /* ---- A section ------------------------------------------------------------------------------------------------ */
-.section { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.section { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
 .section-head { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr) var(--aside); column-gap: var(--aside-gap); row-gap: 4px; align-items: start; }
 .section-lead { grid-column: 1; }
 .section-progress { margin: 6px 0 0; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -250,10 +250,18 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .kind { background: var(--raised); font-weight: 600; }
 .questions { margin-top: 16px; }
 .section-skipped { margin: 0; padding: 16px 0 4px; border-top: 1px solid var(--rule); color: var(--muted); }
+/* Required questions first: an optional question with no answer folds away until its section's button opens it. */
+.focus-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; max-width: 72ch; margin: 12px 0 0; }
+.focus-pick label { display: inline-flex; align-items: center; gap: 8px; min-height: var(--control-height); font-weight: 600; cursor: pointer; }
+.focus-pick input { width: 20px; height: 20px; margin: 0; }
+.focus-note { margin: 0; color: var(--muted); }
+.optional-toggle { margin: 12px 0 4px; scroll-margin-block: 24px; }
+.required-done { margin: 32px 0 0; padding: 16px 18px; border-radius: var(--radius-card); background: var(--accent-tint); }
+.required-done p { margin: 0 0 12px; font-weight: 600; }
 
 /* The IT section is a panel of its own: the business does not fill it in. */
-[data-section="7"] { margin-top: 40px; padding: 28px 32px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--raised); }
-[data-section="7"] .question, [data-section="7"] .section-skipped { border-top-color: var(--border); }
+[data-section="7"] { margin-top: 40px; padding: 28px 32px; border-radius: var(--radius-card); background: var(--raised); }
+[data-section="7"] .question, [data-section="7"] .section-skipped { border-top-color: var(--active); }
 [data-section="7"] .q-example p, [data-section="7"] summary:hover { background: var(--active); }
 
 /* ---- A question: what is asked aloud and who answers it; why we ask and an example; then the answer ----------------- */
@@ -263,7 +271,7 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .q-side { grid-column: 2; grid-row: 1 / span 2; min-width: 0; padding-top: 6px; }
 .q-head { display: grid; grid-template-columns: var(--hang) minmax(0, 1fr); align-items: baseline; margin-left: calc(-1 * var(--hang)); }
 .q-number { color: var(--accent); font-size: 1.0625rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.q-text { font-family: var(--font-said); font-size: var(--fs-said); font-weight: 400; line-height: 1.3; letter-spacing: 0; }
+.q-text { font-family: var(--font-said); font-size: var(--fs-said); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .q-meta { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 14px; margin: 12px 0 0; }
 .q-who { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 8px; align-items: start; }
 .q-who svg { width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -271,13 +279,13 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .q-asked { font-weight: 650; }
 .q-asked-more { display: block; color: var(--muted); }
 .q-asked-more:empty { display: none; }
-.q-rule { margin-left: auto; padding: 1px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.q-rule { margin-left: auto; color: var(--muted); }
 .q-analyst { margin: -6px 0 8px -4px; }
 .q-analyst summary { font-weight: 500; color: var(--muted); }
 .q-note { margin: 0 0 8px 4px; color: var(--muted); }
 .q-detail { margin-top: 14px; }
 .q-detail label { display: inline-block; margin-right: 10px; }
-.q-detail-need { display: inline-block; margin-bottom: 6px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+.q-detail-need { display: inline-block; margin-bottom: 6px; color: var(--muted); }
 .q-why { margin: 0; color: var(--muted); line-height: 1.45; }
 .q-why-label { display: block; color: var(--ink); font-weight: 600; }
 .q-example { margin: 4px 0 0 -4px; }
@@ -287,7 +295,7 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .picker { font-size: var(--fs-answer); }
 .picker-chosen { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .picker-chosen:not(:empty) { margin-bottom: 10px; }
-.picker-chosen li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 2px 12px; border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-tint); font-weight: 500; }
+.picker-chosen li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 2px 12px; border-radius: var(--radius-control); background: var(--accent-tint); font-weight: 500; }
 .picker-chosen button { flex: none; padding: 2px 12px; border: 0; background: none; font-size: var(--fs-body); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .picker-chosen button:hover { background: none; color: var(--accent); }
 .picker-all { display: flex; align-items: center; gap: 10px; min-height: var(--control-height); font-size: var(--fs-body); cursor: pointer; }
@@ -299,19 +307,19 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .picker-list.short { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; max-height: none; margin: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; }
 /* Options that each carry a line of description read better as one column. */
 .picker-list.short:has(.option-about:not(:empty)) { grid-template-columns: minmax(0, 1fr); }
-.picker-list.short label { height: 100%; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); }
-.picker-list.short label:hover { border-color: var(--ink); background: var(--surface); }
-.picker-list.short label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); outline: 1px solid var(--accent); outline-offset: -2px; }
+.picker-list.short label { height: 100%; border-radius: var(--radius-control); background: var(--raised); }
+.picker-list.short label:hover { background: var(--active); }
+.picker-list.short label:has(input:checked) { background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent-line); } /* taste-skill-ignore: an inset line marks the chosen option */
 .option-about { display: block; margin-top: 1px; color: var(--muted); font-size: var(--fs-body); }
 .picker-more { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-body); }
 .per-row { margin-bottom: 12px; }
 
 /* ---- A notice: where an answer routes the request, or what a check found ------------------------------------------ */
-.notice { margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--accent-line); border-radius: var(--radius-card); background: var(--accent-tint); }
+.notice { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--radius-card); background: var(--accent-tint); }
 .notice[data-notice] { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-items: start; animation: arrive 0.18s ease-out; }
 .notice > svg { width: 24px; height: 24px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .notice .mark-stops { display: none; }
-.notice.blocks { border-color: var(--stop-line); background: var(--stop-bg); color: var(--stop-ink); }
+.notice.blocks { background: var(--stop-bg); color: var(--stop-ink); }
 .notice.blocks > svg { stroke: var(--stop-ink); }
 .notice.blocks .mark-stops { display: block; }
 .notice.blocks .mark-routes { display: none; }
@@ -327,15 +335,16 @@ a[data-state="routed"] progress::-moz-progress-bar { background: var(--stop-line
 .notice-analyst p { margin: 0 0 0 4px; }
 
 /* ---- The sign-off block: a page one signs ------------------------------------------------------------------------- */
-.signoff { margin-top: 40px; padding: 28px 32px 24px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+.signoff { margin-top: 40px; padding: 28px 32px 24px; border-radius: var(--radius-card); background: var(--raised); }
+.signoff .signer, .signoff .consulted-block { border-top-color: var(--active); }
 .signoff-intro { max-width: 72ch; margin: 8px 0 0; color: var(--muted); }
 .signoff-progress { margin: 10px 0 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .signer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: var(--aside-gap); row-gap: 12px; align-items: end; padding: 22px 0 24px; border-top: 1px solid var(--rule); break-inside: avoid; }
 .signer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .signer-label { color: var(--muted); font-size: var(--fs-body); font-weight: 500; }
 .signer-label:empty { display: none; }
-.signer-meaning { margin: 8px 0 0; font-family: var(--font-said); font-size: 1.25rem; line-height: 1.4; }
-.signer-status { display: inline-block; margin: 8px 0 0; padding: 3px 12px; border: 1px solid var(--border); border-radius: 14px; color: var(--muted); }
+.signer-meaning { margin: 8px 0 0; font-family: var(--font-said); font-size: 1.125rem; line-height: 1.45; }
+.signer-status { display: inline-block; margin: 8px 0 0; color: var(--muted); }
 .signer-lines { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; }
 .consulted-block { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); }
 .consulted-block > p { margin: 8px 0 4px; color: var(--muted); }
@@ -376,7 +385,7 @@ td:last-child, th:last-child { padding-right: 0; }
 
 /* ---- A phone, a narrow window or a zoomed page: the frame folds into a view selector and a Sections button ------------- */
 @media screen and (max-width: 999px) {
-  :root { --pad: 16px; --hang: 0px; --fs-said: 22px; --fs-title: 26px; --fs-section: 23px; }
+  :root { --pad: 16px; --hang: 0px; --fs-said: 18px; --fs-title: 26px; --fs-section: 23px; }
   html { scroll-padding-top: 68px; }
   body { padding-bottom: var(--dock-h); }
   .layout { display: flex; flex-direction: column; }
@@ -416,6 +425,12 @@ td:last-child, th:last-child { padding-right: 0; }
 }
 @media screen and (max-width: 599px) {
   .request .grid, .signer-lines { grid-template-columns: minmax(0, 1fr); }
+  .brand { padding-top: 8px; }
+  .brand-line { margin: 0; }
+  /* The bar of file buttons keeps its buttons and the status; the note on drafts is in the guide. */
+  .draft-note { display: none; }
+  .dock { gap: 6px; padding-top: 6px; }
+  .status { padding: 6px 10px; }
 }
 /* A narrow and short window, such as a laptop zoomed to 200%: the bar keeps only its buttons. */
 @media screen and (max-width: 999px) and (max-height: 520px) {
@@ -523,6 +538,10 @@ td:last-child, th:last-child { padding-right: 0; }
     <h2 class="intro-title"></h2>
     <p class="intro-text"></p>
     <p class="intro-follow">Follow-up questions appear when an answer needs them.</p>
+    <div class="focus-pick">
+      <label><input type="checkbox" data-part="show-optional"> Show every optional question</label>
+      <p class="focus-note">Optional questions without an answer are folded, so you can answer the required ones first. Each section's button opens its own.</p>
+    </div>
     <p class="notice" data-part="example-mark" hidden></p>
     <details class="request" data-part="request-details">
       <summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg><span class="request-word">Request details</span><span class="request-summary" data-part="request-summary"></span></summary>
@@ -554,8 +573,17 @@ td:last-child, th:last-child { padding-right: 0; }
     <p class="section-warning" hidden></p>
     <p class="kind" data-part="kind" hidden></p>
     <div class="questions"></div>
+    <button type="button" class="optional-toggle" data-part="optional-toggle" aria-expanded="false" hidden></button>
     <p class="section-skipped" hidden></p>
   </section>
+</template>
+
+<!-- Shown once every required question of the form is answered while optional ones are still folded. -->
+<template id="tpl-required-done">
+  <div class="required-done" data-part="required-done" role="status" hidden>
+    <p></p>
+    <button type="button">Show the optional questions</button>
+  </div>
 </template>
 
 <!-- One question, in reading order: the question as asked aloud and who answers it; why we ask and an example; the
@@ -683,6 +711,14 @@ function emptyForm(form) {
 }
 let state = Object.fromEntries(FORMS.map((f) => [f, emptyForm(f)]));
 let view = FORMS[0];
+// Which optional questions show, on the KPI form only: the other forms are short, and their optional questions are
+// often the substance of the request. An optional question with no answer is folded until the reader opens its section's
+// optional questions, or all of them. One that has an answer always shows, and stays shown after the answer is
+// removed, so it never vanishes while the reader edits it. Clearing or loading a form starts again.
+const OPTIONAL_KEY = "kpi-intake-optional";
+let showOptional = false;
+const openOptional = new Set(), kept = new Set();
+function restartFolding() { openOptional.clear(); kept.clear(); }
 const showAll = {};            // question id -> true when the reader asked for the whole list
 const narrow = matchMedia("(max-width: 999px)");   // the folded frame of a phone, a narrow window or a zoomed page
 // Each name of a term that a module other than the measures holds, as the check compares names, with its module and
@@ -1126,6 +1162,14 @@ function drawForm(form) {
   const comment = intro.querySelector('[data-field="comment"]');
   comment.value = held.comment || "";
   comment.addEventListener("input", () => { held.comment = comment.value; saveDraft(); });
+  const all = intro.querySelector('[data-part="show-optional"]');
+  intro.querySelector(".focus-pick").hidden = form !== FORMS[0];
+  all.checked = showOptional;
+  all.addEventListener("change", () => {
+    showOptional = all.checked;
+    try { localStorage.setItem(OPTIONAL_KEY, showOptional ? "all" : "required"); } catch (e) { /* the choice lasts for this visit */ }
+    refresh();
+  });
   const mark = intro.querySelector('[data-part="example-mark"]');
   if (held.example_of) { mark.hidden = false; mark.textContent = `This file is a shipped example. It copies the measure "${held.example_of}", which the ontology already holds, as if it were new.`; }
   main.append(intro);
@@ -1143,6 +1187,20 @@ function drawForm(form) {
     if (section.warning) { const w = node.querySelector(".section-warning"); w.hidden = false; w.textContent = "Warning for IT. " + section.warning; }
     const box = node.querySelector(".questions");
     for (const q of DATA.questions.filter((x) => x.section === section.id)) box.append(drawQuestion(q));
+    const fold = node.querySelector('[data-part="optional-toggle"]');
+    fold.setAttribute("aria-controls", "section-" + section.id);
+    fold.addEventListener("click", () => {
+      if (openOptional.has(section.id)) {
+        openOptional.delete(section.id);
+        // An optional question whose answer was taken away folds again with the others.
+        const answers = current().answers;
+        for (const q of DATA.questions.filter((x) => x.section === section.id)) {
+          if (!values(answers, q.id).length && !values(answers, q.id + ".detail").length) kept.delete(q.id);
+        }
+      } else openOptional.add(section.id);
+      refresh();
+      fold.scrollIntoView({ block: "nearest" });
+    });
     main.append(node);
     const line = clone("tpl-nav");
     const link = line.querySelector("a");
@@ -1195,7 +1253,22 @@ function drawForm(form) {
     });
     consulted.append(node);
   }
-  main.append(block);
+  const done = clone("tpl-required-done");
+  done.querySelector("button").addEventListener("click", () => {
+    showOptional = true;
+    try { localStorage.setItem(OPTIONAL_KEY, "all"); } catch (e) { /* the choice lasts for this visit */ }
+    const all = document.querySelector('[data-part="show-optional"]');
+    if (all) all.checked = true;
+    refresh();
+    const first = document.querySelector(".question.was-folded:not([hidden])");
+    if (first) {
+      first.scrollIntoView();
+      // A pick list's search box is hidden while the list is short: take the first field that shows.
+      const field = [...first.querySelectorAll("input, textarea, select")].find((f) => f.offsetParent !== null);
+      if (field) field.focus({ preventScroll: true });
+    }
+  });
+  main.append(done, block);
   const line = clone("tpl-nav");
   line.querySelector("a").href = "#signoff";
   line.querySelector("a").dataset.nav = "signoff";
@@ -1241,6 +1314,14 @@ function routeNotice(box, hit) {
   notice(box, id, outcome.title, hit.route.notice + next, outcome.blocks,
     consult ? { reviewers: consult.who.split(/,\s*|\s+and\s+/).filter(Boolean), open: "Go to the sign-off block", go: goToSignoff } : {});
 }
+// A link to a question, such as the guide's links, reaches it even when the question is folded.
+function revealLinked() {
+  const card = location.hash.startsWith("#q-") ? document.getElementById(location.hash.slice(1)) : null;
+  if (!card || !card.hidden || !card.classList.contains("was-folded")) return;
+  openOptional.add(card.closest("[data-section]").dataset.section);
+  refresh();
+  card.scrollIntoView();
+}
 function goToSignoff() { $("signoff").scrollIntoView(); $("signoff").querySelector("[data-consult]").focus({ preventScroll: true }); }
 // A signature is needed for every KPI, or only when the check finds a conflict. A smaller form needs each of its
 // own, except one that only an answer calls for: the Ontology Owner signs a term change only when it is major.
@@ -1260,19 +1341,27 @@ function refresh() {
   if (!FORMS.includes(view)) return;
   const held = current();
   const answers = held.answers;
-  let formLeft = 0;
+  let formLeft = 0, formFolded = 0;
   let elsewhere = "";            // the module that already holds the KPI's name as a term, when one does
   let mayConflict = false;       // true when that term and the KPI both have a definition, so the two may differ
   for (const section of DATA.sections.filter((s) => s.form === view)) {
     const node = document.querySelector(`[data-section="${section.id}"]`);
     if (!node) continue;
-    let required = 0, missing = 0, optional = 0, skipped = 0;
+    let required = 0, missing = 0, optional = 0, skipped = 0, folded = 0, foldable = 0;
+    const foldedIds = [];
     const routed = [];
     for (const q of DATA.questions.filter((x) => x.section === section.id)) {
       const card = node.querySelector(`[data-question="${q.id}"]`);
       const on = isAsked(q, answers);
-      card.hidden = !on;
+      const isOptional = q.required !== "required";
+      if (isOptional && (values(answers, q.id).length || values(answers, q.id + ".detail").length)) kept.add(q.id);
+      const fold = on && isOptional && view === FORMS[0] && !kept.has(q.id);
+      const hide = fold && !showOptional && !openOptional.has(section.id);
+      card.hidden = !on || hide;
+      card.classList.toggle("was-folded", fold);
       if (!on) { skipped += 1; continue; }
+      if (fold) foldable += 1;
+      if (hide) { folded += 1; foldedIds.push(q.id); }
       // The count follows the check: a required question that is not complete is left, and so is an answered
       // question, required or not, whose answer makes its extra text required while that text is missing.
       const owesDetail = detailRequired(q, answers) && values(answers, q.id).length > 0;
@@ -1326,6 +1415,13 @@ function refresh() {
     const routes = [...new Set(routed)].join(" · ");
     const text = (routed.length ? routes + (missing ? " · " + left(missing) : "") : left(missing)) + (optional ? ` · ${optional} optional unanswered` : "");
     formLeft += missing;
+    formFolded += folded;
+    const toggle = node.querySelector('[data-part="optional-toggle"]');
+    const isOpen = openOptional.has(section.id);
+    toggle.hidden = showOptional || !foldable;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.textContent = isOpen ? "Hide the optional questions without an answer"
+      : `Show ${folded} optional ${folded === 1 ? "question" : "questions"} (${foldedIds.join(", ")})`;
     node.querySelector(".section-progress").textContent = text;
     node.querySelector(".section-progress").dataset.state = stage;
     const skippedLine = node.querySelector(".section-skipped");
@@ -1347,6 +1443,11 @@ function refresh() {
     }
   }
   $("sections-now").dataset.form = left(formLeft);
+  const done = document.querySelector('[data-part="required-done"]');
+  if (done) {
+    done.hidden = formLeft > 0 || !formFolded;
+    done.querySelector("p").textContent = `All required questions are answered. You can sign off now, or answer the ${formFolded} optional ${formFolded === 1 ? "question" : "questions"} that are folded.`;
+  }
   const signers = DATA.sign_off.signer.filter((s) => s.forms.includes(view));
   const isSigned = (s) => { const g = held.sign_offs[s.id] || {}; return !!((g.name || "").trim() && (g.date || "").trim()); };
   // Only the signatures that are needed count. The conflict signature is needed when the check finds that another
@@ -1483,6 +1584,7 @@ function readFile(text, name) {
     example_of: data.example_of || "", comment: data.comment || "",
   });
   const gained = readAliases(data.form);
+  restartFolding();
   show(data.form);
   say(`Loaded ${name}` + (elsewhere ? ` into the ${DATA.forms[data.form]} form.` : ".") + aliasLine(gained)
     + (data.catalogue_version && data.catalogue_version !== DATA.catalogue_version ? ` It was saved with catalogue ${data.catalogue_version}; this form is ${DATA.catalogue_version}.` : "")
@@ -1506,6 +1608,7 @@ $("clear-cancel").addEventListener("click", () => $("clear-dialog").close());
 $("clear-confirm").addEventListener("click", () => {
   $("clear-dialog").close();
   state[view] = emptyForm(view);
+  restartFolding();
   show(view);
   say("The form is empty.");
 });
@@ -1598,9 +1701,12 @@ for (const [name, title] of VIEWS) {
   $("view-select").append(new Option(title, name));
 }
 startFrame();
+try { showOptional = localStorage.getItem(OPTIONAL_KEY) === "all"; } catch (e) { /* folded, as for a first visit */ }
 const restored = loadDraft();
 const gainedInDraft = restored === "ok" ? FORMS.flatMap(readAliases) : [];
 show(view);
+revealLinked();
+window.addEventListener("hashchange", revealLinked);
 if (restored === "ok") say("Your unsaved draft was restored from this browser." + aliasLine(gainedInDraft));
 if (restored === "bad") say("The browser draft could not be read and was not restored.", "problem");
 </script>
