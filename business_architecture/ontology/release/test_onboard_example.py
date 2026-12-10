@@ -79,7 +79,9 @@ class Onboard(unittest.TestCase):
             self.assertIn(f"{N}. Which processes does each sample area cover?\n", text[f"{ONT}/competency-questions.md"])
             self.assertIn('MODULE_READMES = ["kpi", "lane", "sample-area",', text["scripts/build_docs_html.py"])
             self.assertIn("<!-- module: sample-area -->", text[f"{ONT}/MODULES.md"])
-            self.assertRegex(text["CODE-WALKTHROUGH.md"], r"\| `logical-model` \|.*\n\| `sample-area` \| .* \| `sample-area/` \|\n")
+            # The row closes the module table, after the last module that was there: logical-model in the release as
+            # shipped, or a module that a colleague added since.
+            self.assertRegex(text["CODE-WALKTHROUGH.md"], r"\n\| `[a-z0-9-]+` \|[^\n]*\n\| `sample-area` \| [^\n]* \| `sample-area/` \|\n\n")
 
     def test_a_release_that_holds_the_module_is_refused_and_nothing_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
