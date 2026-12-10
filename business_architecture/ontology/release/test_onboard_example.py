@@ -14,15 +14,19 @@ sys.path.insert(0, HERE)
 import onboard_example as oe  # noqa: E402
 
 ONT = "business_architecture/ontology"
+# The walkthrough's row for the new module closes the module table: it follows the table's header and the rows of
+# the modules already there (logical-model as shipped, or a module a colleague added since), and no row follows it.
+LAST_MODULE_ROW = (r"\| Module \| What it describes \| Its sources are in \|\n\|---\|---\|---\|\n"
+                   r"(?:\| `[a-z0-9-]+` \|[^\n]*\n)+\| `sample-area` \| [^\n]* \| `sample-area/` \|\n\n(?!\|)")
 PLACES = [f"{ONT}/sample-area/", f"{ONT}/approvals/sample-area-1.0.0.md", f"{ONT}/release/build_module.py",
           f"{ONT}/releases/sample-area/CHANGELOG.md", "scripts/check.sh", f"{ONT}/projection/pipeline.py",
           f"{ONT}/projection/skill-run/epm-config.json", f"{ONT}/regression/", f"{ONT}/validation/test_all_module_shapes.py",
-          f"{ONT}/competency-questions.md", f"{ONT}/MODULES.md", "scripts/build_docs_html.py"]
+          f"{ONT}/competency-questions.md", f"{ONT}/MODULES.md", "scripts/build_docs_html.py", "CODE-WALKTHROUGH.md"]
 # The files of this release that the example changes. A copy of them is all the tests below need.
 CHANGED = [f"{ONT}/release/build_module.py", "scripts/check.sh", f"{ONT}/projection/pipeline.py",
            f"{ONT}/projection/skill-run/epm-config.json", f"{ONT}/regression/expected.csv", f"{ONT}/regression/run.py",
            f"{ONT}/validation/test_all_module_shapes.py", f"{ONT}/competency-questions.md", f"{ONT}/MODULES.md",
-           "scripts/build_docs_html.py"]
+           "scripts/build_docs_html.py", "CODE-WALKTHROUGH.md"]
 HAS_MODULE = os.path.exists(os.path.join(oe.ROOT, ONT, "sample-area"))
 # The number the example's question takes: one after the highest, which is 58 in the release as shipped and higher
 # after the new-module form has added a module.
@@ -79,6 +83,17 @@ class Onboard(unittest.TestCase):
             self.assertIn(f"{N}. Which processes does each sample area cover?\n", text[f"{ONT}/competency-questions.md"])
             self.assertIn('MODULE_READMES = ["kpi", "lane", "sample-area",', text["scripts/build_docs_html.py"])
             self.assertIn("<!-- module: sample-area -->", text[f"{ONT}/MODULES.md"])
+            self.assertRegex(text["CODE-WALKTHROUGH.md"], LAST_MODULE_ROW)
+
+    def test_the_module_row_pattern_wants_the_row_last_in_the_module_table(self):
+        head = "| Module | What it describes | Its sources are in |\n|---|---|---|\n"
+        core, kpi = "| `core` | The process map | `core/` |\n", "| `kpi` | Measures | `kpi/` |\n"
+        row = "| `sample-area` | Sample areas | `sample-area/` |\n"
+        self.assertRegex(head + core + kpi + row + "\nText.\n", LAST_MODULE_ROW)
+        self.assertNotRegex(head + core + row + "\n" + kpi + "\nText.\n", LAST_MODULE_ROW)   # splits the table
+        self.assertNotRegex(head + core + row + kpi + "\nText.\n", LAST_MODULE_ROW)          # not the last row
+        other = "| Command | What it does | Where |\n|---|---|---|\n"
+        self.assertNotRegex(head + core + kpi + "\n" + other + core + row + "\nText.\n", LAST_MODULE_ROW)  # other table
 
     def test_a_release_that_holds_the_module_is_refused_and_nothing_changes(self):
         with tempfile.TemporaryDirectory() as tmp:

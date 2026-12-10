@@ -3,6 +3,8 @@
 #   encoding variable, so on Windows Python reads text as cp1252 unless the code names UTF-8, as on most machines.
 # check-plain-account: the same check script on Windows as an account without administrator rights meets it: no
 #   symbolic link can be made, and no py launcher is on PATH. It gets no secret.
+# share: the shared folder that scripts/make_share_bundle.py makes, unpacked from its zip on Linux and on Windows: its
+#   check, a new KPI, a new module and the check again.
 # sign-in: says whether this run has the three secrets of the rehearsal Databricks workspace.
 # stores: the whole chain of the stores runbook on Windows, as a person runs it, against servers the job starts on the
 #   runner and against the rehearsal Databricks workspace. It has three parts, which run side by side.
@@ -162,6 +164,97 @@ jobs:
           [ "$links" -ge 3 ] || { echo "::error::fewer than 3 skip lines name a link"; exit 1; }
           grep -q '^all checks passed$' "$RUNNER_TEMP/check.log" || { echo "::error::no line 'all checks passed'"; exit 1; }
 
+  # The shared folder: the smaller copy of the release that scripts/make_share_bundle.py makes for colleagues, as a
+  # folder and a zip. This job makes both and unpacks the zip where a colleague would, outside the checkout. The
+  # folder then gets what the handout gives a new machine: its Git repository and the packages of its install line,
+  # read from the folder's own HANDOUT.md. Then it runs the folder's check, the handout's two kinds of change (a new
+  # KPI and a new module) and the check again, each of which must pass. The stores job loads the stores from the full
+  # release; the step "the folder's code is the release's code" proves that the folder ships those same files.
+  share:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: make the shared folder and its zip, and unpack the zip
+        run: |
+          python scripts/make_share_bundle.py . "$RUNNER_TEMP/made/kpi-store-share"
+          mkdir "$RUNNER_TEMP/unpacked"
+          python -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" \
+            "$RUNNER_TEMP/made/kpi-store-share.zip" "$RUNNER_TEMP/unpacked"
+          diff -r "$RUNNER_TEMP/made/kpi-store-share" "$RUNNER_TEMP/unpacked/kpi-store-share"
+          echo "SHARE=$RUNNER_TEMP/unpacked/kpi-store-share" >> "$GITHUB_ENV"
+      - name: the folder's code is the release's code
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python - "$SHARE" <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          import make_share_bundle as msb
+          missing, extra, differ = msb.compare(".", sys.argv[1])
+          print(f"missing: {missing}\nextra: {extra}\ndiffer: {differ}")
+          sys.exit(1 if missing or extra or differ else 0)
+          PY
+      - name: the handout's install line, and the folder in Git
+        working-directory: ${{ env.SHARE }}
+        run: |
+          line="$(grep -m 1 -E '^ *python -m pip install ' HANDOUT.md)"
+          [ -n "$line" ] || { echo "::error::HANDOUT.md has no install line"; exit 1; }
+          echo "$line"
+          eval "$line"
+          git init -q && git add -A && git -c user.name=ci -c user.email=ci@example.invalid commit -qm "the shared folder, unpacked"
+          git config user.name "Share job"; git config user.email "share-job@example.invalid"
+      - name: the folder's check
+        working-directory: ${{ env.SHARE }}
+        run: bash scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/check-before.log"; grep -q '^all checks passed$' "$RUNNER_TEMP/check-before.log"
+      - name: the folder's pinned tests, which pass before any change
+        working-directory: ${{ env.SHARE }}
+        run: bash scripts/check-pinned.sh
+      - name: a new KPI, from a signed form to a commit
+        working-directory: ${{ env.SHARE }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path("../new-kpi"); folder.mkdir(exist_ok=True)
+          form = json.loads(Path("kpi-intake/examples/crack-spreads-pricing.json").read_text(encoding="utf-8"))
+          a = form["answers"]
+          a["2.1"] = form["kpi_name"] = "Sample Spread Margin"
+          a["2.2"] = "A made-up market margin: a product's price less the price of the crude it is made from."
+          a["5.1"] = ["sample spread"]
+          del a["3.6"]
+          form["example_of"], form["comment"] = "", ""
+          form["request"] = {"number": "NK-2026-001", "date": "2026-11-19", "requester_role": "Data Owner", "invited": ""}
+          form["sign_offs"] = {"data-owner": {"name": "A Data Owner", "date": "2026-11-19"},
+                               "domain-confirmation": {"name": "A Domain Owner", "date": "2026-11-19"},
+                               "architect": {"name": "An Architect", "date": "2026-11-19"}}
+          (folder / "sample-spread-margin.kpi-intake.json").write_text(json.dumps(form, indent=2) + "\n", encoding="utf-8")
+          PY
+          python -m kpi_store.intake check ../new-kpi/sample-spread-margin.kpi-intake.json
+          python -m kpi_store.propose ../new-kpi/sample-spread-margin.kpi-intake.json
+          python -m kpi_store.apply ../new-kpi/proposals/NK-2026-001
+          git log --oneline -1 | grep -q "NK-2026-001" || { echo "::error::apply made no commit for NK-2026-001"; exit 1; }
+      - name: a new module, from a signed form to a commit
+        working-directory: ${{ env.SHARE }}
+        run: |
+          mkdir -p ../new-module && cp kpi-intake/examples/sample-products.new-module.json ../new-module/
+          python -m kpi_store.intake check ../new-module/sample-products.new-module.json
+          python -m kpi_store.propose ../new-module/sample-products.new-module.json
+          before="$(git rev-parse HEAD)"
+          python -m kpi_store.apply "$(ls -d ../new-module/proposals/* | head -n 1)"
+          [ "$(git rev-parse HEAD)" != "$before" ] || { echo "::error::apply made no commit for the new module"; exit 1; }
+      - name: the folder's check after both changes
+        working-directory: ${{ env.SHARE }}
+        run: bash scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/check-after.log"; grep -q '^all checks passed$' "$RUNNER_TEMP/check-after.log"
+
   # The stores job signs in to a rehearsal Databricks workspace. The sign-in is three secrets of this repository's
   # settings: KPI_CI_DATABRICKS_TOKEN, KPI_CI_DATABRICKS_HOST and KPI_CI_DATABRICKS_WAREHOUSE. The release itself holds
   # no token, no workspace address and no warehouse id, and no step prints one. GitHub gives no secret to a pull
@@ -224,8 +317,7 @@ jobs:
   #   from11r the same move, with one decision changed: this release leaves one column-case row undecided, which 1.1
   #          accepted, so it builds a graph that differs from the one 1.1 copied to Enterprise. The second run must
   #          stop at Enterprise and change nothing there; the runner with --from enterprise --replace-enterprise must
-  #          then replace 1.1's nodes, and each store must read current. This is the handout's "Coming from KPI
-  #          Store 1.1", step 4. Part reset replaces a copy of this release's own graph made incomplete.
+  #          then replace 1.1's nodes, and each store must read current. This is KPI-DEC-0006, item 4b. Part reset replaces a copy of this release's own graph made incomplete.
   # What this job does not run is in scripts/DOC-SNIPPETS.md, "Blocks the test does not run".
   stores:
     needs: sign-in

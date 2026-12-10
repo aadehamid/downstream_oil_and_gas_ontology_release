@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Decided (the owner, 2026-11-22 and 2026-11-23) |
+| Status | Decided (the owner, 2026-11-22 and 2026-11-23). Item 4a narrowed by KPI-DEC-0007, 2026-12-10: the handout no longer has a path from 1.1 |
 | Date | 2026-11-23 |
 | Source | The owner's words, saved in `answers/2026-11-23-kpi-store-1.2-changes.md` |
 

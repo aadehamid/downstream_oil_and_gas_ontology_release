@@ -97,7 +97,7 @@ CORE_BUILDER="$(cd $ONT/release && "$PYTHON" -c 'import newest; print(newest.cor
 (cd $ONT/party && run with_deps python build_party.py --verify)
 # The projection's checked, serialised inputs must match the manifest.
 (cd $ONT/projection && run with_deps python pipeline.py build --verify)
-# Every test file of the ontology and the scripts, in parallel (test_check_script.py checks the list is complete).
+# Every test file of the ontology and the scripts, in parallel (scripts/test_check_script.py checks the list is complete).
 run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcutdir "$ROOT" -n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load \
   business_architecture/business_process/test_business_process.py \
   business_architecture/ontology/apqc/test_apqc_elements.py \
@@ -188,6 +188,7 @@ run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcu
   scripts/test_docs_html.py \
   scripts/test_epm_facts.py \
   scripts/test_modules_guide.py \
+  scripts/test_make_share_bundle.py \
   scripts/test_published_figures.py \
   scripts/test_rehearsal_workspace.py \
   scripts/test_skill_guides.py

@@ -18,7 +18,6 @@ Find your case in the table below, then follow what its row names line by line, 
 | Your case | How you know it | Follow |
 |---|---|---|
 | No KPI Store release was set up on this machine | `echo $env:KPI_STORE_LOCAL` prints an empty line | Section 1, then section 2. If an older release folder is there, rename it first, for example to `kpi-store-old`. If the folder `%USERPROFILE%\kpi-store-local` is there, or a release was set up before with a local folder of another name, ask the release's team before you run anything. |
-| A KPI Store 1.1 release was set up on this machine | It prints a path, and `release.json` reads `"release": "KPI Store 1.1"` | Section 8, "Coming from KPI Store 1.1". It covers a 1.1 folder whether or not the 1.1 runner loaded the stores. |
 | A KPI Store 1.2 release was set up, and you received a newer zip | It prints a path, and `release.json` reads `"release": "KPI Store 1.2"` or a later release | Section 8, steps 1 to 6. |
 | This release is set up, but the stores are not loaded, or not all current | It prints a path, and the sync check of section 2, step 5, does not read `current` on every line | Do what the table in the runbook's "The sync check" says for the status of each line that does not read `current`. Where it says to run the runner again, follow section 2. If the sync check stops with an error and prints no lines: when the message names your local settings file or one of its settings, correct it as section 1, step 7, says, then run the sync check again; otherwise send the message to the release's team. |
 | This release is set up and loaded, and you want to change the ontology | The sync check of section 2, step 5, reads `current` on every line | The section for your change, from 3 to 5. Its last step sends you to section 6, "After every change". Then section 9. |
@@ -38,8 +37,8 @@ You are done when you know which row is yours. If none fits, or two seem to fit,
 
 ## The conventions
 
-- The commands run on Windows, in PowerShell, unless a step says Git Bash. On a machine set up without administrator rights, run every `git` command in Git Bash, as section 1, step 2 says.
-- Start every command in the release folder, `%USERPROFILE%\kpi-store`, unless a step says otherwise. If you already have a release folder from KPI Store 1.1, such as `%USERPROFILE%\kpi-store-1.1`, keep it: wherever this handout writes `kpi-store`, write the name of your folder.
+- The commands run on Windows, in PowerShell, unless a step says Git Bash. On macOS or Linux, run the `python`, `git` and `bash` commands in a terminal as written, and open a file that a step opens in Notepad in any text editor. On a machine set up without administrator rights, run every `git` command in Git Bash, as section 1, step 2 says.
+- Start every command in the release folder, `%USERPROFILE%\kpi-store`, unless a step says otherwise.
 - Write your own value where a command shows text in angle brackets, such as `<your workspace URL>`.
 - The commands of sections 3 to 5 and 8 show the file names of the detailed guides' made-up examples, such as `../new-kpi/sample-spread-margin.kpi-intake.json`. Write the path of your own file in their place.
 - Keep passwords, settings files and filled forms outside the release folder. The release folder is zipped and uploaded.
@@ -229,7 +228,7 @@ A KPI form can wait on another form. When its answer names a domain that is not 
 
    You are done when it has named the proposal folder it wrote. Your proposal has its own number.
 
-3. Open the proposal's `summary.txt` in Notepad, and have the Architect read it too. It says what the change adds, which modules it reaches, the route, who signed, and what the Architect must still do outside the form.
+3. Open the proposal's `summary.txt` in Notepad, or show it with `cat` in Git Bash, and have the Architect read it too. It says what the change adds, which modules it reaches, the route, who signed, and what the Architect must still do outside the form.
 
    You are done when the summary says what the form asked for.
 
@@ -390,6 +389,10 @@ Do these steps, in this order, after a change of sections 3 to 5 or 9. Sections 
 
    You are done when its last line reads `all checks passed`. A line that starts `FAIL a store request` comes from a test that fails a write on purpose, and is expected.
 
+   After a change, this note can come before that line: `note: projection-report.json describes an earlier build.` It does not fail the check. The release keeps a record of the last Neo4j load, and that record still describes the release before your change. You may leave it. It goes away once step 2 has loaded the stores and you record that load in the release, as the runbook's section "Record the load's report in the release folder" shows. Recording changes three files in `business_architecture/ontology/projection/`: `inferred.nt`, `projection-manifest.json` and `projection-report.json`. Commit them before your next change, because the apply command refuses a folder with changes that are not committed.
+
+   In the full release, not the shared folder, the check can also print `note: the release changed since the documents were written, so this check ran no block.` The guides' examples then show the release before your change. Bringing them up to date is the maintainers' job, and the note names the file that says how.
+
 2. Load the stores. Go back to PowerShell, in the release folder.
 
    ```powershell excerpt=business_architecture/ontology/projection/ontology-stores-runbook.md
@@ -527,35 +530,9 @@ Your copy is the master of the ontology. A newer release from the release's team
 
    You are done when the sync check reads `current` on every line.
 
-### Coming from KPI Store 1.1
-
-This part is for a KPI Store 1.1 release folder set up on this machine, whose only changes are the runner's cuts: one that the 1.1 runner loaded the stores from, or one it never ran in. A cut changes the tables of `data-product/pricing`, and this release adds a column to two of them, `agents.csv` and `tables.csv`. When a correction changed one of them, the upgrade above refuses the folder and changes nothing, as it did on a rehearsal with the 1.1 zip and one correction. Replace the folder instead, and let this release's runner cut the correction again.
-
-If you also changed the 1.1 folder by hand, the replace leaves those changes in the old folder only. List them before step 1, in the 1.1 folder: `git log` shows the committed ones, and `git status` the ones not committed. A folder not kept in Git has no such list: compare it with the 1.1 zip. Make each change again in the new folder with this release's forms, as sections 3 to 5 say, before step 3.
-
-1. Replace the release folder with this release's zip, as steps 1 to 4 of the runbook's "Replace the release with a newer zip" say. Leave out its step 5, the setup check and the run: steps 2 and 3 below do them. Keep the folder's name, such as `kpi-store-1.1`. Leave the local folder as it is. Its settings file may still name the zip `kpi-store-1.1.zip`: the runner builds this release's zip under that name, so you can keep it.
-
-   You are done when `git log` in the new folder shows one commit, the release as unpacked.
-
-2. Run the setup check, as step 5 above says.
-
-   You are done when its last line reads `<count> of <count> checks passed`, with the same number twice.
-
-3. Load the stores as section 2, steps 2 to 4, says. The first run stops on a new report. Decide its rows again: the decisions of 1.1's report do not carry over.
-
-   You are done when the second run ends, with or without a stop at the Enterprise copy.
-
-4. If the second run stopped with a line that starts `enterprise: FAILED` and says `Run the runner again with --from enterprise --replace-enterprise`, Neo4j Enterprise holds a KPI Store copy that is not current with this release, such as the one 1.1 loaded. Replace it as section 7, "Replace what Neo4j Enterprise holds", says, with its written authorization. If the second run's last line reads `every step passed`, Enterprise is current: the run copied the graph, or Enterprise already held it.
-
-   You are done when the run's last line reads `every step passed`, or the replace is done.
-
-5. Check the stores, as section 2, step 5, says.
-
-   You are done when every line reads `current`.
-
 ## 9. Refresh what people use
 
-The change commands of sections 3 to 5 rebuild what they change, including the KPI intake pack's forms and the release's pages, and commit it. People still need the new forms. When the Architect changes the forms' own settings, `kpi-intake/settings.toml`, the pack also needs a rebuild and a commit by hand. The two parts below are separate: do the one that fits.
+The change commands of sections 3 to 5 rebuild what they change, including the KPI intake pack's forms, and commit it. A new module also rebuilds the release's pages. People still need the new forms. When the Architect changes the forms' own settings, `kpi-intake/settings.toml`, the pack also needs a rebuild and a commit by hand. The two parts below are separate: do the one that fits.
 
 ### After a change of sections 3 to 5: give people the new forms
 

@@ -281,8 +281,17 @@ def pages(tree, m, date):
     return "scripts/build_docs_html.py"
 
 
+def walkthrough(tree, m, date):
+    """A row in the module table of CODE-WALKTHROUGH.md, after the last row, when the release holds the page."""
+    path = "CODE-WALKTHROUGH.md"
+    if not os.path.exists(os.path.join(tree.root, path)):
+        return None
+    tree.after(path, r"^\| `logical-model` \|.*\n(?:\| `[\w-]+` \|.*\n)*", f"| `{m.name}` | {m.purpose} | `{m.name}/` |\n")
+    return path
+
+
 PLACES = (module_folder, approval_file, release_builder, changelog, check_script, projection_lists, projection_config,
-          regression, shape_list, questions, modules_guide, pages)
+          regression, shape_list, questions, modules_guide, pages, walkthrough)
 
 
 # ---- the edits, read back ---------------------------------------------------------------------------
@@ -343,6 +352,10 @@ def check_places(tree, m, date):
     path = "scripts/build_docs_html.py"
     if m.name not in ast.literal_eval(_assigned(tree.read(path), "MODULE_READMES", path)):
         wrong(path, "MODULE_READMES lacks it")
+    path = "CODE-WALKTHROUGH.md"
+    if os.path.exists(os.path.join(tree.root, path)) and \
+            len(re.findall(rf"^\| `{re.escape(m.name)}` \|", tree.read(path), re.M)) != 1:
+        wrong(path, "the module table does not hold its row once")
     path = f"{ONT}/regression/run.py"
     try:
         ast.parse(tree.read(path))

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>A walk through the release folder</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">A walk through the release folder</span>
+  <span class="scope">This release</span>
+  <nav aria-label="Documents">
+    <a href="business_architecture/ontology/epm-ontology-guide.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>A walk through the release folder</h1>
+    <p class="lead">A walk through the release folder: what each folder holds and does, and who edits it.</p>
+    <p class="from-line">Built from <code>CODE-WALKTHROUGH.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#the-map">The map</a></li>
+<li class="l2"><a href="#three-kinds-of-folder">Three kinds of folder</a></li>
+<li class="l2"><a href="#1-the-top-of-the-folder">1. The top of the folder</a></li>
+<li class="l2"><a href="#2-kpi-intake-the-change-forms">2. kpi-intake/: the change forms</a></li>
+<li class="l2"><a href="#3-kpistore-the-commands">3. kpi_store/: the commands</a></li>
+<li class="l2"><a href="#4-businessarchitecture-ontology-the-modules">4. business_architecture/ontology/: the modules</a></li>
+<li class="l2"><a href="#5-businessarchitecture-ontology-release-the-builders">5. business_architecture/ontology/release/: the builders</a></li>
+<li class="l2"><a href="#6-businessarchitecture-ontology-releases-the-packages">6. business_architecture/ontology/releases/: the packages</a></li>
+<li class="l2"><a href="#7-the-checks-regression-validation-build-and-step4">7. The checks: regression/, validation/, build/ and step4/</a></li>
+<li class="l2"><a href="#8-businessarchitecture-ontology-projection-loading-the-stores">8. business_architecture/ontology/projection/: loading the stores</a></li>
+<li class="l2"><a href="#9-scripts-the-full-check-and-the-page-builder">9. scripts/: the full check and the page builder</a></li>
+<li class="l2"><a href="#10-skills-the-rules-the-ai-follows">10. skills/: the rules the AI follows</a></li>
+<li class="l2"><a href="#11-the-rest-of-businessarchitecture-the-sources-and-the-evidence">11. The rest of business_architecture/: the sources and the evidence</a></li>
+<li class="l2"><a href="#12-viewer-horoiviewer-and-best-practices-looking-at-the-ontology">12. viewer/, horoi_viewer/ and best-practices/: looking at the ontology</a></li>
+<li class="l2"><a href="#where-to-go-next">Where to go next</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>This page explains each folder of the release: what it holds, what it does, which command uses it, and whether you ever edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps themselves are in the handout, <a href="HANDOUT.html"><code>HANDOUT.md</code></a>. This page gives no steps.</p>
+<p>The page describes the shared folder of the release: a smaller copy that the release's maintainers make from the full release. The full release holds more, and the page says where.</p>
+<h2 id="the-map">The map<a class="hl" href="#the-map" aria-label="Link to this section">#</a></h2>
+<p>A change moves through the folders in one order. A business analyst fills a form. Two commands turn the signed form into a new release of the ontology. A check proves the release is valid, and the runner loads it into the stores.</p>
+<pre><code class="lang-text">kpi-intake/                       1. A form, filled in and signed
+   |
+kpi_store/  propose               2. The form becomes a proposal: the change, in plain lines
+   |
+kpi_store/  apply                 3. The proposal is applied in a temporary copy:
+   |           business_architecture/ontology/&lt;module&gt;/     the module's source tables change
+   |           business_architecture/ontology/release/      the builders rebuild the module
+   |           business_architecture/ontology/releases/     the new package is written
+   |           the module's tests run; then the copy replaces the release
+   |
+scripts/check.sh                  4. The full check proves the whole release is valid
+   |
+kpi_store/  runner                5. The runner loads the release into Databricks, Fuseki and Neo4j
+   |
+kpi_store/  sync_check            6. The sync check says whether each store is current</code></pre>
+<p>Each section below is one stop on this map, or a folder beside it.</p>
+<h2 id="three-kinds-of-folder">Three kinds of folder<a class="hl" href="#three-kinds-of-folder" aria-label="Link to this section">#</a></h2>
+<p>Most of the release is never opened by hand. Knowing which folders those are is most of what a new team member needs.</p>
+<div class="tblwrap"><table><thead><tr><th>Kind</th><th>Folders</th><th>What you do with them</th></tr></thead><tbody><tr><td>Folders you work in</td><td><code>kpi-intake/</code>, the guides at the top of the folder, the viewers</td><td>You fill forms, read the guides and look at the ontology</td></tr><tr><td>Folders the commands work in for you</td><td><code>kpi_store/</code>, <code>business_architecture/ontology/</code> and its module folders, <code>release/</code>, <code>releases/</code>, <code>regression/</code>, <code>validation/</code>, <code>projection/</code>, <code>scripts/</code></td><td>You run the commands. They read and write these folders, and they refuse a change that breaks a check</td></tr><tr><td>Folders you never touch</td><td><code>releases/previous/</code>, <code>build/</code>, <code>step4/</code>, <code>business_architecture/reference/</code>, <code>business_architecture/domain/</code>, <code>skills/</code></td><td>Nothing. The builders and the checks read them</td></tr></tbody></table></div>
+<h2 id="1-the-top-of-the-folder">1. The top of the folder<a class="hl" href="#1-the-top-of-the-folder" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>README.md</code>: what the release is and what each store holds.</li><li><code>HANDOUT.md</code>: every step, from the zip to loaded stores, and every kind of change. Start there.</li><li><code>HOW-TO-UPDATE.md</code>: the detail of each kind of change. The handout sends you to its sections.</li><li><code>CODE-WALKTHROUGH.md</code>: this page.</li><li><code>release.json</code>: the release's name, such as <code>"release": "KPI Store 1.2"</code>, and its build date.</li><li><code>conftest.py</code>: tells the tests which of them to leave out after a change. Some tests compare the folder with the release as it was shipped, so they cannot pass once you have changed the ontology.</li><li><code>.gitattributes</code> and <code>.gitignore</code>: tell Git how to store line ends on Windows and which files to leave out.</li></ul>
+<p>The handout, the update guide and this page each have an <code>.html</code> copy beside them, for reading in a browser. When <code>apply</code> adds a module, it rebuilds every <code>.html</code> copy from its <code>.md</code> file.</p>
+<p><strong>Which command uses it:</strong> none directly. The commands read <code>release.json</code> to name the release.</p>
+<p><strong>Do you edit it?</strong> No. The release folder is kept in Git. A change made through a form is a commit that <code>apply</code> makes. The one file you edit by hand, <code>kpi-intake/settings.toml</code>, you commit yourself, as the handout says.</p>
+<h2 id="2-kpi-intake-the-change-forms">2. <code>kpi-intake/</code>: the change forms<a class="hl" href="#2-kpi-intake-the-change-forms" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>kpi-intake-form.html</code>: the forms, as one page that works offline in a browser. It has a tab for each of the six forms: a new KPI, a domain activation, a process map request, a term change, a reference item and a new module. Two more tabs are for reading: the roles, and the questions the forms ask.</li><li><code>kpi-intake-form.xlsx</code>: the same forms as an Excel workbook, for people who prefer Excel.</li><li><code>examples/</code>: filled examples of four of the forms: two new KPIs, a domain activation, two process map requests and two new modules. The guides use them, and you can load one into the page to see a finished form.</li><li><code>README.md</code> and <code>how-to-use-the-form.html</code>: what each form asks and how to fill it in.</li><li><code>catalogue.toml</code>: the questions, as data. The page and the workbook are built from it.</li><li><code>settings.toml</code>: your organization's choices, such as which data domains are active.</li><li><code>pick-lists.json</code>: the lists the forms offer, read from the released ontology.</li><li><code>answers.schema.json</code>: the shape of a saved answers file.</li></ul>
+<p><strong>What it does:</strong> it collects a change request in a form that the commands can read. The page saves a JSON answers file, and the workbook is saved as it is.</p>
+<p><strong>Which command uses it:</strong> <code>python -m kpi_store.intake check &lt;file&gt;</code> says whether a filled form is complete and signed. <code>propose</code> reads the form. <code>apply</code> rebuilds the page, the workbook and the pick lists after every change, so the forms always offer what the ontology holds.</p>
+<p><strong>Do you edit it?</strong> You fill the forms, and keep filled forms outside the release folder. You may change <code>settings.toml</code>, as the handout's section "Refresh what people use" says. The release's maintainers keep <code>catalogue.toml</code>, <code>README.md</code>, <code>how-to-use-the-form.html</code>, <code>answers.schema.json</code> and <code>examples/examples.toml</code>. The page, the workbook, the pick lists and the filled examples are built.</p>
+<h2 id="3-kpistore-the-commands">3. <code>kpi_store/</code>: the commands<a class="hl" href="#3-kpistore-the-commands" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> the Python code of every command you run, one file per command. The ones you meet in the handout:</p>
+<div class="tblwrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>python -m kpi_store.setup_check</code></td><td>Checks the machine's one-time setup, and prints the fix for each item that fails</td></tr><tr><td><code>python -m kpi_store.intake</code></td><td>Checks a filled form, and builds the forms</td></tr><tr><td><code>python -m kpi_store.propose</code></td><td>Turns a signed form into a proposal folder: the change as KGCL lines (<code>change.kgcl</code>), its facts and a <code>summary.txt</code> to read</td></tr><tr><td><code>python -m kpi_store.apply</code></td><td>Applies a proposal in a temporary copy, rebuilds and tests the changed modules, and writes and commits the release only when every step passed</td></tr><tr><td><code>python -m kpi_store.runner</code></td><td>Runs the whole chain, step by step: the full check, the zip, the Databricks load, the Fuseki load, the Neo4j load, the copy to Neo4j Enterprise and the sync check</td></tr><tr><td><code>python -m kpi_store.sync_check</code></td><td>Says whether each store holds this release: <code>current</code> or <code>behind</code></td></tr><tr><td><code>python -m kpi_store.reset</code></td><td>Empties the stores, so the next run loads them from nothing</td></tr><tr><td><code>python -m kpi_store.upgrade</code></td><td>Brings a newer release's tools into your folder and keeps your changes</td></tr></tbody></table></div>
+<p>Its folders:</p>
+<ul><li><code>change/</code>: what each kind of change does to the ontology's tables. <code>propose</code> and <code>apply</code> call it.</li><li><code>intake/</code>: the code of the forms: the check, and the builders of the page and the workbook.</li><li><code>ai/</code>: the optional AI help of <code>propose</code>. It is off until your IT approves a provider.</li><li><code>notebook/</code>: the Databricks notebook that loads the release on the Databricks side.</li></ul>
+<p>The full release also holds the tests of these commands, in the folder <code>tests</code>, and the build team's own questions, in the folder <code>questions</code>.</p>
+<p>The other files are the steps the runner calls, such as <code>load_fuseki.py</code> and <code>load_neo4j.py</code>, and two settings examples: <code>kpi_store.example.toml</code> and <code>stores.example.toml</code>. Your own settings files live outside the release folder.</p>
+<p><strong>Do you edit it?</strong> No. You run it.</p>
+<h2 id="4-businessarchitecture-ontology-the-modules">4. <code>business_architecture/ontology/</code>: the modules<a class="hl" href="#4-businessarchitecture-ontology-the-modules" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> one folder per module, holding the module's source tables and vocabulary, the script that builds it, its shapes and its tests. The ontology is split into modules so that each one can change and be released on its own. Read <a href="business_architecture/ontology/MODULES.html"><code>MODULES.md</code></a> for the full account.</p>
+<div class="tblwrap"><table><thead><tr><th>Module</th><th>What it describes</th><th>Its sources are in</th></tr></thead><tbody><tr><td><code>core</code></td><td>The process map: business areas, processes and steps</td><td><code>business_architecture/business_process/</code>, through the core builders in <code>release/</code></td></tr><tr><td><code>organization</code></td><td>Who does what: roles and RACI assignments</td><td><code>organization/</code></td></tr><tr><td><code>ref-mpc</code></td><td>The company's own facts: its entities, their control and its brands</td><td><code>ref-mpc/</code></td></tr><tr><td><code>party</code></td><td>The customer domain: parties, their roles and their lifecycle</td><td><code>party/</code></td></tr><tr><td><code>kpi</code></td><td>What each measure means, and what it counts</td><td><code>kpi/</code> and <code>population/</code></td></tr><tr><td><code>market-data</code></td><td>The crack-spread recipes</td><td><code>market-data/</code></td></tr><tr><td><code>data-product</code></td><td>The data-product portfolio</td><td><code>data-product/</code></td></tr><tr><td><code>value-stream</code></td><td>How value flows, step by step</td><td><code>value-stream/</code></td></tr><tr><td><code>system</code></td><td>Which system each process uses</td><td><code>system/</code></td></tr><tr><td><code>lane</code></td><td>Where a trading process sits</td><td><code>lane/</code></td></tr><tr><td><code>integration</code></td><td>Rules that apply across modules: which source wins, what a placement claims, what a reader may answer</td><td><code>authority/</code>, <code>placement/</code> and <code>consumer/</code></td></tr><tr><td><code>technical-graph</code></td><td>The kinds of thing built on the data platform: tables, views, pipelines, checks</td><td><code>technical-graph/</code></td></tr><tr><td><code>logical-model</code></td><td>Logical data models and their links to the ontology</td><td><code>logical-model/</code></td></tr></tbody></table></div>
+<p>Three folders beside them hold no module of their own:</p>
+<ul><li><code>apqc/</code>: the element list of the APQC process framework, which the core module's processes cite.</li><li><code>provenance/</code>: the pattern that links a process to one run of it in a system that uses the ontology.</li><li><code>discovery-runs/</code>: one record of each discovery report that was cut into the ontology. The cut writes it.</li></ul>
+<p>Beside the module folders are also the documents that explain the whole ontology: <code>epm-ontology-guide.html</code> (what the ontology is for), <code>epm-walkthrough.html</code> (how it was built), <code>MODULES.md</code> and <code>competency-questions.md</code> (the questions the ontology must answer).</p>
+<p><strong>What it does:</strong> it holds the source of every module. The released packages are built from it.</p>
+<p><strong>Which command uses it:</strong> <code>apply</code> changes a module's tables and rebuilds it. The full check runs every module's tests.</p>
+<p><strong>Do you edit it?</strong> No. A form and <code>apply</code> make each change, so every change is checked, versioned and recorded.</p>
+<h2 id="5-businessarchitecture-ontology-release-the-builders">5. <code>business_architecture/ontology/release/</code>: the builders<a class="hl" href="#5-businessarchitecture-ontology-release-the-builders" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> the scripts that turn a module's sources into a released package, and the shared files they all use:</p>
+<ul><li><code>build_module.py</code> writes a module's package. <code>build_core*.py</code> build the core module, one script per core version.</li><li><code>next_version.py</code> works out a module's next version, and moves the old package to <code>releases/previous/</code>.</li><li><code>register_module.py</code> adds a new module to every place that lists the modules.</li><li><code>build_catalog.py</code> writes <code>releases/catalog.ttl</code>, the list of every package.</li><li><code>core-vocabulary.ttl</code> and <code>shapes.ttl</code>: the core terms and the checks every module uses.</li><li><code>CHANGELOG.md</code>: the release's history.</li></ul>
+<p><strong>What it does:</strong> it is the factory. It builds the packages that <code>releases/</code> holds.</p>
+<p><strong>Which command uses it:</strong> <code>apply</code> runs these scripts for you, in its temporary copy.</p>
+<p><strong>Do you edit it?</strong> No.</p>
+<h2 id="6-businessarchitecture-ontology-releases-the-packages">6. <code>business_architecture/ontology/releases/</code>: the packages<a class="hl" href="#6-businessarchitecture-ontology-releases-the-packages" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> one folder per module, and in it one folder per version, such as <code>releases/kpi/1.3.0/</code>. Each version folder is one package:</p>
+<ul><li><code>&lt;module&gt;.ttl</code>: the module's terms, in Turtle. This is the file the stores load.</li><li><code>&lt;module&gt;.jsonld</code>: the same terms, in JSON-LD.</li><li><code>shapes.ttl</code>: the checks that the module's data must pass.</li><li><code>manifest.json</code>: the package's files, with a checksum of each.</li><li><code>catalog.ttl</code> and <code>CHANGELOG.md</code>: what the package holds, and what changed in it.</li></ul>
+<p><code>releases/catalog.ttl</code> lists every current package. <code>releases/previous/</code> holds the packages that newer versions replaced. It ships because the builders read the earlier packages that the current ones were built against, such as core 2.3.0, which the <code>system</code> package still names. A build fails without them.</p>
+<p><strong>What it does:</strong> it is the warehouse. These are the files that are loaded into Databricks, Fuseki and Neo4j.</p>
+<p><strong>Which command uses it:</strong> <code>apply</code> writes a new version folder here. The runner loads the current ones. The sync check compares the stores with them.</p>
+<p><strong>Do you edit it?</strong> Never. A package is written once, by <code>apply</code>.</p>
+<h2 id="7-the-checks-regression-validation-build-and-step4">7. The checks: <code>regression/</code>, <code>validation/</code>, <code>build/</code> and <code>step4/</code><a class="hl" href="#7-the-checks-regression-validation-build-and-step4" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>regression/</code>: the competency questions, as SPARQL queries, with the answer each must give (<code>expected.csv</code>). <code>run.py</code> runs them all.</li><li><code>validation/</code>: the shapes check over the whole graph. Every module's shapes run together and must find no violation.</li><li><code>build/</code> and <code>step4/</code>: files from the first build of the ontology that are still read, such as the identity map that the organization module's builder reads and the shapes that the projection manifest reads.</li></ul>
+<p><strong>What it does:</strong> it proves that a change did not break what the ontology already answers. A new term that breaks a check in another module fails here.</p>
+<p><strong>Which command uses it:</strong> <code>apply</code> runs the shapes check when it adds a module. The full check, <code>bash scripts/check.sh</code>, runs the regression and every test.</p>
+<p><strong>Do you edit it?</strong> No. <code>apply</code> adds a new module's questions and shapes when you add a module.</p>
+<h2 id="8-businessarchitecture-ontology-projection-loading-the-stores">8. <code>business_architecture/ontology/projection/</code>: loading the stores<a class="hl" href="#8-businessarchitecture-ontology-projection-loading-the-stores" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>ontology-stores-runbook.md</code>: every detail of setting up, loading and recovering the stores. The handout sends you to its sections.</li><li><code>pipeline.py</code> and <code>projection-manifest.json</code>: how the ontology becomes a property graph in Neo4j, and which files go in.</li><li><code>sync_stores.py</code>: what a current store holds. The loads and the sync check read it.</li><li><code>empty_stores.py</code>: a tool to run by hand, for a store that must start empty. The runner never calls it.</li><li><code>projection-report.json</code>: the record of the last projection into Neo4j that the release itself holds.</li></ul>
+<p><strong>What it does:</strong> it turns the packages into what each store holds, and proves each load lost nothing.</p>
+<p><strong>Which command uses it:</strong> the runner's load steps, the sync check and the reset.</p>
+<p><strong>Do you edit it?</strong> No. Read the runbook when the handout sends you there.</p>
+<h2 id="9-scripts-the-full-check-and-the-page-builder">9. <code>scripts/</code>: the full check and the page builder<a class="hl" href="#9-scripts-the-full-check-and-the-page-builder" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>check.sh</code>: the full check. Run it in Git Bash after every change. Its last line must read <code>all checks passed</code>.</li><li><code>build_docs_html.py</code> and <code>docs_template.html</code>: build each guide's <code>.html</code> page from its <code>.md</code> file.</li><li><code>pinned-tests.txt</code>: the tests that <code>conftest.py</code> leaves out after a change.</li></ul>
+<p><strong>Which command uses it:</strong> you run <code>bash scripts/check.sh</code>. <code>apply</code> runs the page builder when it adds a module. The runner's <code>check</code> step runs <code>check.sh</code>.</p>
+<p><strong>Do you edit it?</strong> No.</p>
+<h2 id="10-skills-the-rules-the-ai-follows">10. <code>skills/</code>: the rules the AI follows<a class="hl" href="#10-skills-the-rules-the-ai-follows" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> in the shared folder, the parts of five agent skills that this release uses. The full release holds six skills, whole. A skill is a set of written rules that an AI assistant follows for one kind of task.</p>
+<ul><li><code>ontology-change/</code>: how an AI assistant drives a change through these commands, from a form to loaded stores. Point your assistant at it when you ask it to make a change.</li><li><code>ontology/</code> and <code>clear-writing/</code>: the modelling and writing rules that the AI help of <code>propose</code> reads, and the method pages of <code>ontology/</code> that the guides send you to.</li><li><code>ontology-to-lpg/</code> and <code>rdf-store/</code>: only their <code>scripts/</code> folders ship, with the code that the Neo4j and Fuseki loads run.</li></ul>
+<p><strong>Do you edit it?</strong> No.</p>
+<h2 id="11-the-rest-of-businessarchitecture-the-sources-and-the-evidence">11. The rest of <code>business_architecture/</code>: the sources and the evidence<a class="hl" href="#11-the-rest-of-businessarchitecture-the-sources-and-the-evidence" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>business_process/</code>: the process map, the two value streams, the office lanes and the data-product portfolio, as JSON. The core module is built from the process map.</li><li><code>schema/</code>: the JSON schemas of those files.</li><li><code>reference/</code>: the evidence behind the definitions: the company's public filings, the industry view, the APQC process framework and vendor descriptions.</li><li><code>domain/</code>: the business glossary, and the decision record that this release was built under (<code>kpi-store-decisions/</code>). The full release holds every decision record.</li></ul>
+<p><strong>What it does:</strong> it is where the ontology's definitions come from. The builders and the tests read it.</p>
+<p><strong>Do you edit it?</strong> No. A process map request changes the process map through <code>apply</code>.</p>
+<h2 id="12-viewer-horoiviewer-and-best-practices-looking-at-the-ontology">12. <code>viewer/</code>, <code>horoi_viewer/</code> and <code>best-practices/</code>: looking at the ontology<a class="hl" href="#12-viewer-horoiviewer-and-best-practices-looking-at-the-ontology" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>viewer/index.html</code>: the ontology viewer. Open it in a browser to explore the modules, their terms and how they connect. It works offline.</li><li><code>horoi_viewer/index.html</code>: a reference guide to the same release: its concepts, how the modules connect, the value streams, and a page for each module.</li><li><code>best-practices/controlled-vocabulary.html</code>: a guide to the first stage of the build, the controlled vocabulary, with a made-up example.</li></ul>
+<p><strong>What it does:</strong> it lets anyone see what the ontology holds, without loading a store.</p>
+<p><strong>Do you edit it?</strong> No. The viewers show the release as you received it. They do not change when you apply a change.</p>
+<h2 id="where-to-go-next">Where to go next<a class="hl" href="#where-to-go-next" aria-label="Link to this section">#</a></h2>
+<p>Open <a href="HANDOUT.html"><code>HANDOUT.md</code></a>, section "Start here", and find your case.</p>
+      <p class="end">Generated from <code>CODE-WALKTHROUGH.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="business_architecture/ontology/epm-ontology-guide.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>
