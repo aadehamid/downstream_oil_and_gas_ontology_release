@@ -10,4 +10,4 @@ After the correction passed review and checks, the owner was asked whether to ma
 
 > please go ahead. why did you need me for all these decsions?
 
-GitHub merged the reviewed guidance at `016f92c000ede8f4f225284486719f7e3ebfac35`. The downstream preview stages that commit. The approval sequence in the release goal applies to the preview, target-store operations and publication. [Shared PR #166](https://github.com/aadehamid/personal-agent-skills/pull/166) · [Release approval sequence](../../GOAL.md#approval-sequence)
+GitHub merged the reviewed guidance at `016f92c000ede8f4f225284486719f7e3ebfac35`. The downstream preview stages that commit. The approval sequence in the release goal applies to the preview, target-store operations and publication. [Release approval sequence](../../GOAL.md#approval-sequence)
