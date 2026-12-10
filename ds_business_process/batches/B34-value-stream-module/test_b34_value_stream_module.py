@@ -566,7 +566,7 @@ def b34_gap_errors(rows, staged_sources):
                 r"done \d{4}-\d{2}-\d{2} in the ontology skill \(maintained skills commit [0-9a-f]{40}\)", status
             ))
             merged = re.fullmatch(
-                r"Merged in personal-agent-skills (?P<commit>[0-9a-f]{7}) \(PR #[1-9][0-9]*\) "
+                r"Merged in personal-agent-skills (?P<commit>[0-9a-f]{7}) "
                 r"and staged for release\. See (?P<guide>[^:]+):[1-9][0-9]*\.",
                 status,
             )

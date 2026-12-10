@@ -49,7 +49,7 @@ GITHUB_OWNERS = {
     "hydra-db", "kvistgaard", "mattpocock", "monarch-initiative", "neo4j", "neo4j-contrib", "neo4j-labs", "ontodev", "rdflib",
     "stevehedden",
     # Public standards projects that DS_Business_Process's survey register cites (Step 0).
-    "edmcouncil", "gs1", "iofoundry", "kdmg", "qudt",
+    "edmcouncil", "gs1", "iofoundry", "kdmg", "nandana", "qudt",
 }
 
 # A colour written in digits alone (#000, #333333) looks like a reference number. It is a colour when it has a

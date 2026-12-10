@@ -20,13 +20,13 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 | Path | Contents |
 | --- | --- |
 | `releases/` | Versioned RDF packages, shapes, module catalogs and the collection catalog. Each package manifest names its files, hashes and dependencies. |
-| `preview-index.json` | The file inventory and source commit for a preview. The release process uses a reviewed `package-index.json` for a candidate. |
+| `preview-index.json` | The file inventory and source commit for a preview. An issued package uses `package-index.json`. |
 | `viewer/` and `horoi_viewer/` | The two offline viewers. Horoi's licence and notice sit beside its page. |
 | `intake/` | The browser form, workbook, answer schema, and guides for users and architects. |
 | `projection/offline/` | The retained inference output and its build receipt from the file-only projection run. |
 | `projection/neo4j-spec.json` | The advisory graph design generated from the selected packages and their shapes. |
 | `skills/` | The reusable method, review and operator files selected by the skill-bundle receipt. |
-| Skills source receipt in the migration folder | The pinned source commit, file hashes and modes for the staged skills. The current receipt is marked as a preview. |
+| `migration/skills-source.json` | The reviewed source commit, file hashes and modes for the staged skills. |
 | `APQC-NOTICE.txt` | Attribution and licence notice for the APQC process classification material. |
 
 The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers file-only RDF and property graph preparation and two local store rehearsals. The Neo4j rehearsal loads the projection, checks the copy and clears both databases. The Fuseki rehearsal loads the indexed RDF, compares it with the selection and clears its test dataset. Target-environment procedures still need migration and rehearsal. Use the working [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the supported preview steps. Use the [store runbook](projection/ontology-stores-runbook.md) for the ordered disposable rehearsal. The [known open items](KNOWN-OPEN-ITEMS.md) track release and deployment gaps. The release owner runs the first Databricks load in the target environment after release approval.
