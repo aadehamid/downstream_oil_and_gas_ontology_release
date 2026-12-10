@@ -1161,6 +1161,12 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     assert "| `example-table` |" in applied_guide.read_text(encoding="utf-8")
     assert "<!-- module: example-table -->" in applied_guide.read_text(encoding="utf-8")
     module = applied / "ds_business_process/ontology/example-table"
+    rendered = module / "README.html"
+    rendered.write_bytes(b"<!-- rendered guide -->")
+    with pytest.raises(ValueError, match="unexpected entries: README.html"):
+        registration.verify_registered(applied, *records)
+    registration.verify_registered(applied, *records, rendered_guide=True)
+    rendered.unlink()
     readme = module / "README.md"
     readme_bytes = readme.read_bytes()
     assert b"example-table-reference-table.rq" in readme_bytes
@@ -1289,7 +1295,8 @@ def test_module_registration_ignores_operator_git_configuration_and_logs_failure
 
 
 
-def test_module_registration_rehearsal_catches_model_drift_after_rendering(tmp_path, monkeypatch):
+@pytest.mark.parametrize("changed", ["model", "module-guide", "shared-guide"])
+def test_module_registration_rehearsal_catches_approved_file_drift_after_rendering(tmp_path, monkeypatch, changed):
     from contextlib import contextmanager
 
     from ds_business_process.intake import module_registration as registration
@@ -1298,7 +1305,11 @@ def test_module_registration_rehearsal_catches_model_drift_after_rendering(tmp_p
     module = registration.PROJECT / "ontology" / "example-module"
     model = module / "example-module.ttl"
     shapes = module / "example-module-shapes.ttl"
-    approved = {model: b"# approved model\n", shapes: b"# approved shapes\n"}
+    guide = module / "README.md"
+    shared = registration.PROJECT / "ontology" / "MODULES.md"
+    approved = {model: b"# approved model\n", shapes: b"# approved shapes\n",
+                guide: b"# approved module guide\n", shared: b"# approved shared guide\n"}
+    changed_path = {"model": model, "module-guide": guide, "shared-guide": shared}[changed]
 
     @contextmanager
     def approved_registration(*args, **kwargs):
@@ -1311,9 +1322,9 @@ def test_module_registration_rehearsal_catches_model_drift_after_rendering(tmp_p
                 (cwd / path).write_bytes(data)
         elif command[0] == sys.executable and str(command[1]).endswith("build_docs_html.py"):
             (cwd / module / "README.html").write_bytes(b"<!-- rendered guide -->")
-            (cwd / model).write_bytes(b"# unexpected change during rendering\n")
+            (cwd / changed_path).write_bytes(b"# unexpected change during rendering\n")
         elif command[:2] == ["git", "add"]:
-            pytest.fail("The rehearsal staged files after its approved model changed.")
+            pytest.fail("The rehearsal staged files after an approved file changed.")
 
     monkeypatch.setattr(registration, "registration", approved_registration)
     monkeypatch.setattr(registration, "build_patch", lambda *args, **kwargs: b"Approved patch.")
@@ -1323,7 +1334,7 @@ def test_module_registration_rehearsal_catches_model_drift_after_rendering(tmp_p
     with pytest.raises(ValueError, match="rehearsal failed. See"):
         registration.rehearse(work, None, None, document, b"plan", b"approval", "TRAINING-1")
     log = (work / "rehearsal.log").read_text(encoding="utf-8")
-    assert f"The registered file differs from the approved registration: {model}." in log
+    assert f"The registered file differs from the approved registration: {changed_path}." in log
 
 
 def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):

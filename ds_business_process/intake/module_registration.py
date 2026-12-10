@@ -371,8 +371,8 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
                 raise ValueError("Use a source commit whose guide builder renders new module README pages.")
             run([sys.executable, str(renderer), "--check"])
             verify_registered(checkout, bundle, index, document, plan_bytes, approval_bytes, decision,
-                              draft=draft, source_only=True)
-            log.write("Approved module sources and regression files verified after guide rendering.\n")
+                              draft=draft, rendered_guide=True)
+            log.write("Every approved registration file verified after guide rendering.\n")
             run(["git", "add", "--", str(PROJECT)])
             run(["git", "diff", "--cached", "--check"])
             date = subprocess.check_output(["git", "show", "-s", "--format=%cI", "HEAD"], cwd=checkout,
@@ -390,7 +390,7 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
 
 
 def verify_registered(target, bundle, index, document, plan_bytes, approval_bytes, decision, *,
-                      draft=None, source_only=False):
+                      draft=None, source_only=False, rendered_guide=False):
     """Check the installed registration files against values regenerated from the approval."""
     verifier = build_picklists.package_index()
     target = verifier.operator_directory(target)
@@ -409,12 +409,14 @@ def verify_registered(target, bundle, index, document, plan_bytes, approval_byte
             if verifier.read_package_file(target, path) != expected:
                 commit = document["selection"]["commit"]
                 message = f"The registered file differs from the approved registration: {path}."
-                if not source_only:
+                if not (source_only or rendered_guide):
                     message += f" Compare immediately after applying the patch to source commit {commit}."
                 raise ValueError(message)
         if source_only:
             return
         expected_paths = {path.name for path in changes if path.parent == module}
+        if rendered_guide:
+            expected_paths.add("README.html")
         actual_paths = {path.name for path in (target / module).iterdir()}
         if unexpected := sorted(actual_paths - expected_paths):
             raise ValueError(
