@@ -83,8 +83,8 @@ REWRITTEN = {"scripts/check.sh", PINNED, f"{DECISIONS}/README.md"}   # build() w
 
 def compare(src, share):
     """How the folder share differs from the bundle of the release src: the files it should ship and lacks, the files
-    it holds and should not, and the shipped files whose bytes differ from the release's, leaving out the two that
-    build() rewrites. Three empty lists mean the folder ships exactly the release's files."""
+    it holds and should not, and the shipped files whose bytes differ from the release's, leaving out the files in
+    REWRITTEN, which build() writes shortened. Three empty lists mean the folder ships exactly the release's files."""
     src, share = Path(src), Path(share)
     want = {p for p in files(src) if wanted(p)} | {"scripts/check.sh"}
     have = set(files(share))
@@ -134,10 +134,23 @@ def short_check(text, has):
 
 def short_pinned(text, has):
     """The pinned-tests list without the lines of a test file the bundle does not hold (has(path) is False), so
-    scripts/check-pinned.sh runs in the folder. Comments and blank lines stay."""
-    keep = lambda line: line.startswith("#") or not line.strip() or has(line.split("::", 1)[0])  # noqa: E731
-    return "".join(line for line in text.splitlines(keepends=True) if keep(line))
-
+    scripts/check-pinned.sh runs in the folder. The comment at the top stays. A later comment goes with the tests
+    under it, so it stays only when one of them does."""
+    out, comments, seen_test, after_test = [], [], False, False
+    for line in text.splitlines(keepends=True):
+        if line.startswith("#") or not line.strip():
+            if not seen_test:
+                out.append(line)
+                continue
+            if after_test:                # a comment after tests starts the next group
+                comments, after_test = [], False
+            comments.append(line)
+            continue
+        seen_test, after_test = True, True
+        if has(line.split("::", 1)[0]):
+            out += comments + [line]
+            comments = []
+    return "".join(out)
 
 LINK_ROW = re.compile(r"^\| \[[^]]+\]\(([^)#]+)\)")
 

@@ -198,6 +198,16 @@ def test_the_pinned_list_names_every_shipped_pinned_test_and_no_other(built):
     short = tests((built / msb.PINNED).read_text(encoding="utf-8"))
     assert short == [line for line in full if (built / line.split("::", 1)[0]).is_file()]
     assert short and len(short) < len(full)    # the folder leaves some pinned test files out, and keeps some
+    # A comment stays only with a test it describes: none of a group whose tests are all left out.
+    text = (built / msb.PINNED).read_text(encoding="utf-8")
+    assert "doc_snippets.py" not in text and "kpi_store.intake build" not in text
+    assert text.startswith((ROOT / msb.PINNED).read_text(encoding="utf-8").split("\n", 4)[0])
+
+
+def test_the_short_pinned_list_keeps_a_comment_with_its_tests_only():
+    text = "# top\na.py::t\n# about b\nb.py::t\n# about c and d\nc.py::t\nd.py::t\n# about e\ne.py::t\n"
+    has = lambda path: path in {"a.py", "d.py"}  # noqa: E731
+    assert msb.short_pinned(text, has) == "# top\na.py::t\n# about c and d\nd.py::t\n"
 
 
 def test_compare_names_a_missing_an_extra_and_a_changed_file(built, tmp_path):
