@@ -2,7 +2,7 @@
 
 This page explains each folder of the release: what it holds, what it does, which command uses it, and whether you ever edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps themselves are in the handout, [`HANDOUT.md`](HANDOUT.md). This page gives no steps.
 
-The page describes the shared folder of the release, the one `scripts/make_share_bundle.py` makes. The full release holds more, and the page says where.
+The page describes the shared folder of the release: a smaller copy that the release's maintainers make from the full release. The full release holds more, and the page says where.
 
 ## The map
 
@@ -60,9 +60,9 @@ The handout, the update guide and this page each have an `.html` copy beside the
 
 **What is in it:**
 
-- `kpi-intake-form.html`: the forms, as one page that works offline in a browser. It has six tabs: a new KPI, a term change, a reference item, a domain activation, a process map request and a new module.
+- `kpi-intake-form.html`: the forms, as one page that works offline in a browser. It has a tab for each of the six forms: a new KPI, a domain activation, a process map request, a term change, a reference item and a new module. Two more tabs are for reading: the roles, and the questions the forms ask.
 - `kpi-intake-form.xlsx`: the same forms as an Excel workbook, for people who prefer Excel.
-- `examples/`: filled examples of each form. The guides use them, and you can load one into the page to see a finished form.
+- `examples/`: filled examples of four of the forms: two new KPIs, a domain activation, two process map requests and two new modules. The guides use them, and you can load one into the page to see a finished form.
 - `README.md` and `how-to-use-the-form.html`: what each form asks and how to fill it in.
 - `catalogue.toml`: the questions, as data. The page and the workbook are built from it.
 - `settings.toml`: your organization's choices, such as which data domains are active.
@@ -164,7 +164,7 @@ Beside the module folders are also the documents that explain the whole ontology
 - `manifest.json`: the package's files, with a checksum of each.
 - `catalog.ttl` and `CHANGELOG.md`: what the package holds, and what changed in it.
 
-`releases/catalog.ttl` lists every current package. `releases/previous/` holds the packages that newer versions replaced. It ships because most modules still require core 2.3.0, which is in it, and the builders fail without it.
+`releases/catalog.ttl` lists every current package. `releases/previous/` holds the packages that newer versions replaced. It ships because the builders read the earlier packages that the current ones were built against, such as core 2.3.0, which the `system` package still names. A build fails without them.
 
 **What it does:** it is the warehouse. These are the files that are loaded into Databricks, Fuseki and Neo4j.
 
