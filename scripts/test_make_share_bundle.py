@@ -56,7 +56,7 @@ def test_every_pattern_names_a_file_of_the_release():
 
 @pytest.mark.parametrize("path", [
     # Each one is a file without which a rehearsal step failed (KPI-DEC-0007)
-    f"{O}/releases/previous/core/2.3.0/manifest.json",       # most modules require core 2.3.0
+    f"{O}/releases/previous/core/2.3.0/manifest.json",       # the builders read the earlier packages, such as core 2.3.0
     f"{O}/build/output/step2-identity-map.json",              # the organization builder reads it
     f"{O}/step4/scoped-sequence/shapes.ttl",                  # the projection manifest reads it
     f"{O}/kpi/test_measures.py",                              # apply runs the module's tests, in two folders
@@ -184,6 +184,16 @@ def built(tmp_path_factory):
     dst = tmp_path_factory.mktemp("bundle") / "shared"
     msb.main(ROOT, dst)
     return dst
+
+
+def test_compare_names_a_missing_an_extra_and_a_changed_file(built, tmp_path):
+    copy = tmp_path / "copy"
+    shutil.copytree(built, copy)
+    assert msb.compare(ROOT, copy) == ([], [], [])
+    (copy / "kpi_store" / "runner.py").unlink()
+    (copy / "stray.txt").write_text("not of the release\n", encoding="utf-8")
+    (copy / "HANDOUT.md").write_text("changed\n", encoding="utf-8")
+    assert msb.compare(ROOT, copy) == (["kpi_store/runner.py"], ["stray.txt"], ["HANDOUT.md"])
 
 
 def test_every_relative_link_of_the_bundle_points_at_a_file_it_holds(built):

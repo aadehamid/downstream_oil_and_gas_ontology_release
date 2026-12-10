@@ -195,16 +195,13 @@ jobs:
           echo "SHARE=$RUNNER_TEMP/unpacked/kpi-store-share" >> "$GITHUB_ENV"
       - name: the folder's code is the release's code
         run: |
-          python - "$SHARE" <<'PY'
+          PYTHONDONTWRITEBYTECODE=1 python - "$SHARE" <<'PY'
           import sys
-          from pathlib import Path
-          share = Path(sys.argv[1])
-          rewritten = {"scripts/check.sh", "business_architecture/domain/kpi-store-decisions/README.md"}
-          files = [p for p in share.rglob("*") if p.is_file()]
-          differ = [p.relative_to(share).as_posix() for p in files
-                    if p.relative_to(share).as_posix() not in rewritten and p.read_bytes() != Path(p.relative_to(share)).read_bytes()]
-          print(f"{len(files)} files, {len(rewritten)} rewritten on purpose, {len(differ)} that differ: {differ}")
-          sys.exit(1 if differ else 0)
+          sys.path.insert(0, "scripts")
+          import make_share_bundle as msb
+          missing, extra, differ = msb.compare(".", sys.argv[1])
+          print(f"missing: {missing}\nextra: {extra}\ndiffer: {differ}")
+          sys.exit(1 if missing or extra or differ else 0)
           PY
       - name: the handout's install line, and the folder in Git
         working-directory: ${{ env.SHARE }}

@@ -77,6 +77,20 @@ def wanted(path):
     return any(fnmatch.fnmatch(path, k) for k in KEEP) and not any(fnmatch.fnmatch(path, d) for d in DROP)
 
 
+REWRITTEN = {"scripts/check.sh", f"{DECISIONS}/README.md"}   # build() writes these two shortened
+
+
+def compare(src, share):
+    """How the folder share differs from the bundle of the release src: the files it should ship and lacks, the files
+    it holds and should not, and the shipped files whose bytes differ from the release's, leaving out the two that
+    build() rewrites. Three empty lists mean the folder ships exactly the release's files."""
+    src, share = Path(src), Path(share)
+    want = {p for p in files(src) if wanted(p)} | {"scripts/check.sh"}
+    have = set(files(share))
+    differ = sorted(p for p in want & have if p not in REWRITTEN and (src / p).read_bytes() != (share / p).read_bytes())
+    return sorted(want - have), sorted(have - want), differ
+
+
 SHARED_NOTE = ("# This is the shared folder's check: the release's check without the checks of the files the folder\n"
                "# leaves out. Those are the tests of the commands, scripts and skills, the skills' own checks, and the\n"
                "# checks of the documents' code blocks, links and stand-alone wording. The lines below describe the\n"
