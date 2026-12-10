@@ -47,6 +47,8 @@ DSBP-DEC-0407 advances shared skill revision `92493de` to final independent revi
 
 DSBP-DEC-0409 names Kimi 3.1 Pro for the shared review. DSBP-DEC-0410 records the approved shared pull request and maintained source pin. [Shared skills approval](registers/owner-answers/DSBP-DEC-0409-to-0410.md)
 
+DSBP-DEC-0412 approves Kimi 3.1 Pro for the downstream 1.0 release review. [Reviewer approval](registers/owner-answers/DSBP-DEC-0412.md)
+
 ## Owner's steps after the release
 
 - Following the runbook in the target environment, including the first Databricks load, which no test here can stand in for.

@@ -236,7 +236,10 @@ try {
     assert.equal(referenceData.terms, embedded.terms);
     assert.deepEqual([...referenceData.referenceModules].sort(), selectedModules);
     const record = JSON.parse(readFileSync(new URL("build.json", reference), "utf8"));
-    assert.equal(record.index_sha256, createHash("sha256").update(readFileSync(new URL(reference))).digest("hex"));
+    assert.equal(record.page_sha256, createHash("sha256").update(readFileSync(new URL(reference))).digest("hex"));
+    if (values.index) {
+      assert.equal(record.index_sha256, createHash("sha256").update(readFileSync(values.index)).digest("hex"));
+    }
     assert.equal(record.source_commit, embedded.sourceCommit);
     assert.deepEqual(record.inputs, embedded.inputs);
     assert.equal(record.release, embedded.release);

@@ -50,7 +50,7 @@ def test_published_figures_match_the_selected_graphs(tmp_path):
     concepts = set(source_graph.subjects(RDF.type, SKOS.Concept))
     assert len(source_graph) < sum(map(len, sources))
     assert [(info["name"], info["version"]) for info in data["moduleInfo"]] == list(versions.items())
-    reference_page, record_json = reference.render(index, tmp_path)
+    reference_page, record_json = reference.render(index, tmp_path, index_bytes=json.dumps(index).encode())
     record = json.loads(record_json)
     assert record["modules"] == [{"name": name, "version": version} for name, version in versions.items()]
     assert record["triples_available"] == len(source_graph)

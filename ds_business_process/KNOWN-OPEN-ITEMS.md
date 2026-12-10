@@ -1,10 +1,17 @@
 # Known open items
 
-Use this guide to check which operator steps and release decisions still need evidence. Review each report against its source commit and package index before using it for a release decision. [Operator handout](HANDOUT.md) · [Update guide](HOW-TO-UPDATE.md) · [Release acceptance criteria](GOAL.md)
+The release pull request carries the acceptance record for its candidate.
+Match the source commit and index SHA-256 to each package, design and
+rehearsal report. Use the source commit to match the repository checks and
+independent review. Record a requirement as met when its matching evidence
+passes. Keep missing, failed or differently bound results open. Resolve
+the review findings before requesting release approval. Record any owner
+exception against the affected requirement and the candidate it covers.
+[Operator handout](HANDOUT.md) · [Update guide](HOW-TO-UPDATE.md) · [Release acceptance criteria](GOAL.md)
 
 ## Release checks and rehearsals
 
-| Area | Evidence still needed |
+| Area | Release evidence to verify |
 | --- | --- |
 | File and package acceptance | Verify the approved list from DSBP-DEC-0365 against the final package, including the assembled successors. Retain the final file map with the V5 text scan results. Rebuild both viewers and the intake pack and retain the verified output and receipts for the same candidate. [Migration and approval checks](batches/B66-release-file-map/README.md) |
 | Repository and ontology checks | Run the full repository check and hosted CI on the candidate. Run the downstream store rehearsal against isolated Neo4j and Fuseki targets using the candidate's package and index. Execute the Enterprise composite fixture with its disposable read-only login. Retain the evidence for both the hosted checks and the release's live tests. The hosted `stores` job exercises the predecessor Windows procedures. Supply the Java prerequisites for V8 and retain the no-skip V1–V9 output, including Core V9 with its release question list. Packaged preview replay provides separate evidence. Keep the exact successful package, rights, shape, competency and taxonomy reports. [Release acceptance criteria](GOAL.md) · [Ontology checks](validation/README.md) |

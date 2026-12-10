@@ -32,11 +32,19 @@ def test_reference_records_the_selected_ontology_header_and_exact_page(tmp_path)
     index = {"inputs": [{"path": path.name, "module": "party", "version": "1.0.0",
                          "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}],
              "modules": ["party"], "commit": "2" * 40, "release": "Candidate", "preview": True}
-    page, text = reference.render(index, tmp_path)
-    record = json.loads(text)
+    index_bytes = json.dumps(index, indent=3).encode() + b"\n"
+    index_path = tmp_path / "preview-index.json"
+    index_path.write_bytes(index_bytes)
+    output = tmp_path / "reference"
+    assert reference.main(["--source", str(tmp_path), "--index", str(index_path),
+                           "--out", str(output), "--preview"]) == 0
+    page = (output / "index.html").read_text()
+    record = json.loads((output / "build.json").read_bytes())
     assert record["source_commit"] == index["commit"]
     assert record["preview"] is True
-    assert record["index_sha256"] == hashlib.sha256(page.encode()).hexdigest()
+    assert record["index_sha256"] == hashlib.sha256(index_bytes).hexdigest()
+    assert record["page_sha256"] == hashlib.sha256(page.encode()).hexdigest()
+    assert record["index_sha256"] != record["page_sha256"]
     assert json.dumps(root + "modules/core/1.0.0") in page
     assert json.dumps(header) in page
 

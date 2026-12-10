@@ -957,7 +957,9 @@ jobs:
 
   # One place that says whether the checks passed (DSBP-DEC-0103). GitHub reads a skipped job as passed, so when scope
   # failed, the jobs after it would be skipped and look green. This job fails unless scope, check, the plain account's
-  # check and sign-in succeeded, in the full lane every part of the suite, and the stores job succeeded or was skipped.
+  # check and sign-in succeeded, and every suite shard succeeded in the full lane.
+  # A requested predecessor stores job must succeed. A run with stores off must skip that job.
+  # The downstream release uses its indexed-package rehearsal as separate evidence.
   # A cancelled run, such as one a newer push replaced, skips it, so the run shows as cancelled, not failed; but when a
   # job before it failed, it runs and fails, also in a cancelled run.
   done:
@@ -974,9 +976,13 @@ jobs:
           SUITE: ${{ needs.check-suite.result }}
           PLAIN: ${{ needs.check-plain-account.result }}
           SIGNIN: ${{ needs.sign-in.result }}
+          STORES_REQUESTED: ${{ needs.sign-in.outputs.stores }}
           STORES: ${{ needs.stores.result }}
         run: |
           echo "lane=$LANE scope=$SCOPE check=$CHECK check-suite=$SUITE check-plain-account=$PLAIN sign-in=$SIGNIN stores=$STORES"
           [ "$SCOPE" = "success" ] && [ "$CHECK" = "success" ] && [ "$PLAIN" = "success" ] && [ "$SIGNIN" = "success" ] || exit 1
-          [ "$STORES" = "success" ] || [ "$STORES" = "skipped" ] || exit 1
+          case "$STORES_REQUESTED:$STORES" in
+            on:success|off:skipped) ;;
+            *) echo "::error::Store job result $STORES does not match selection $STORES_REQUESTED."; exit 1 ;;
+          esac
           if [ "$LANE" = "dsbp" ]; then [ "$SUITE" = "skipped" ] || exit 1; else [ "$SUITE" = "success" ] || exit 1; fi

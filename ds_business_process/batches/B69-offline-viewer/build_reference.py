@@ -14,7 +14,7 @@ viewer = candidate.viewer
 
 HOROI_VERSION = "0.3.2"
 HOROI_COMMIT = "57212c7edf35d1ee6016284010eee8e935754f5d"
-def render_data(data):
+def render_data(data, *, index_bytes: bytes):
     template = (viewer.ASSETS / "horoi_page.html.in").read_text(encoding="utf-8")
     if template.count("/* EMBEDDED_DATA */") != 1:
         raise ValueError("The reference template needs exactly one data placeholder.")
@@ -28,7 +28,8 @@ def render_data(data):
         "inputs": data["inputs"],
         "reference_terms": len(data["referenceTerms"]),
         "triples_available": data["triples"],
-        "index_sha256": hashlib.sha256(page.encode("utf-8")).hexdigest(),
+        "index_sha256": hashlib.sha256(index_bytes).hexdigest(),
+        "page_sha256": hashlib.sha256(page.encode("utf-8")).hexdigest(),
     }
     if "sourceCommit" in data:
         record["source_commit"] = data["sourceCommit"]
@@ -37,12 +38,12 @@ def render_data(data):
     return page, json.dumps(record, indent=2) + "\n"
 
 
-def render(index: dict, source: Path) -> tuple[str, str]:
+def render(index: dict, source: Path, *, index_bytes: bytes) -> tuple[str, str]:
     data = candidate.build_data(index, source)
     supporting = set(data["supportingKinds"])
     data["referenceModules"] = [module["name"] for module in data["moduleInfo"]]
     data["referenceTerms"] = [node["id"] for node in data["nodes"] if node["kind"] not in supporting]
-    return render_data(data)
+    return render_data(data, index_bytes=index_bytes)
 
 
 def main(argv=None) -> int:
@@ -53,8 +54,8 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true", help="compare the page and build record without writing")
     parser.add_argument("--preview", action="store_true", help="accept an index marked as a preview")
     args = parser.parse_args(argv)
-    index = candidate.read_index(args.index, args.preview, args.source)
-    page, record = render(index, args.source)
+    index, index_bytes = candidate.read_index_with_bytes(args.index, args.preview, args.source)
+    page, record = render(index, args.source, index_bytes=index_bytes)
     outputs = {args.out / "index.html": page, args.out / "build.json": record}
     for name in ("LICENSE.txt", "NOTICE.txt"):
         outputs[args.out / name] = (viewer.ASSETS / f"horoi-{name}").read_bytes().decode("utf-8")

@@ -241,7 +241,7 @@ def _aggregate(**results):
     _, done = _done_job()
     step = done["steps"][0]
     names = {"LANE": "full", "SCOPE": "success", "CHECK": "success", "SUITE": "success", "PLAIN": "success",
-             "SIGNIN": "success", "STORES": "skipped"}
+             "SIGNIN": "success", "STORES": "skipped", "STORES_REQUESTED": "off"}
     names.update(results)
     assert set(names) == set(step["env"]), sorted(step["env"])
     env = dict(os.environ, **names)
@@ -256,9 +256,17 @@ def test_the_done_job_fails_unless_every_needed_job_succeeded(bad):
     for job in ("SCOPE", "CHECK", "SUITE", "PLAIN", "SIGNIN"):
         assert _aggregate(**{job: bad}) == 1, job
     assert _aggregate(LANE="dsbp", SUITE="skipped", CHECK=bad) == 1
-    assert _aggregate(STORES="success") == 0
+    assert _aggregate(STORES_REQUESTED="on", STORES=bad) == 1
     if bad != "skipped":
         assert _aggregate(STORES=bad) == 1
+
+
+def test_done_requires_the_requested_store_job_and_skips_unrequested_loads():
+    _, done = _done_job()
+    step, = done["steps"]
+    assert step["env"]["STORES_REQUESTED"] == "${{ needs.sign-in.outputs.stores }}"
+    assert _aggregate(STORES_REQUESTED="on", STORES="success") == 0
+    assert _aggregate(STORES="success") == 1
 
 
 def test_a_wrong_shard_is_refused():

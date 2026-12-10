@@ -14,7 +14,7 @@ uv run --with rdflib python ds_business_process/batches/B69-offline-viewer/build
   --source "$bundle" --index "$bundle/package-index.json" --out "$bundle/horoi_viewer"
 ```
 
-The reference viewer build writes `LICENSE.txt` and `NOTICE.txt` beside the page. Repeat the build commands with `--check` to compare the pages, build record and notices without rewriting them.
+The reference viewer build writes `LICENSE.txt` and `NOTICE.txt` beside the page. Its `build.json` records the SHA-256 of the selected package index in `index_sha256` and the SHA-256 of the generated page in `page_sha256`. Repeat the build commands with `--check` to compare the pages, build record and notices without rewriting them.
 
 Use `test_candidate_browser.mjs` with local Chrome and playwright-core. Pass both page paths, `--source "$bundle"` and `--index "$bundle/package-index.json"`. The script checks the built files and notices before it opens Chrome. It checks search, direct links, keyboard navigation and cross-module links with network access blocked.
 

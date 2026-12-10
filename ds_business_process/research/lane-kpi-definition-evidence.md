@@ -23,3 +23,14 @@ Perplexity located an OECD example that distinguishes capital services from the 
 | SKOS Reference HTML | 2026-12-08 18:33:05 | `3aa00cd16ee4d86d3a19b75501bb317d0b0c134e1f4029e9f3098c4dd3669e4c` |
 
 DSBP-DEC-0325 records the delegated Lane decision on the reviewed wording and the application of both definitions. [Decision register](../registers/decision-register.md)
+
+
+## Physical operations across trading organizations
+
+A Perplexity search located two more primary sources. The December 9, 2026 review checked both publisher PDFs and Trafigura's prospectus.
+
+- Trafigura describes three offices. Its Middle Office includes operations and chartering. The Operations Department coordinates shipments from loading to discharge. [Trafigura EMTN Base Prospectus, printed page 126](https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf)
+- FERC's audit of Tenaska assigns Operations and Scheduling to the electricity Front Office. It also identifies Gas Scheduling within the gas Front Office. The audit covers power and natural gas. [FERC audit of Tenaska, PDF page 17 and the Natural Gas section](https://www.ferc.gov/sites/default/files/2020-06/tenaska-02-11-2015.pdf)
+- Central Coast Community Energy defines the Front Office as the function that executes trades and ensures physical delivery. Its policy applies to a power operator. [Revised Energy Risk Management Policy, February 2023, PDF page 23](https://3cenergy.org/wp-content/uploads/2023/02/Attachment__2_-_Revised_Energy_Risk_Management_Policy_Clean.pdf)
+
+These sources document physical execution alongside trading and show different office assignments. Evidence for an industry-wide four-office structure remains open. The reference map uses four labels as a modeling choice under DSBP-DEC-0327. The two power and gas comparisons describe adjacent markets and support the office-assignment comparison.

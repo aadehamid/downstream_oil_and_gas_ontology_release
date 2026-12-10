@@ -370,6 +370,9 @@ def rehearse(work, bundle, index, document, plan_bytes, approval_bytes, decision
             if not (checkout / PROJECT / "ontology" / module / "README.html").is_file():
                 raise ValueError("Use a source commit whose guide builder renders new module README pages.")
             run([sys.executable, str(renderer), "--check"])
+            verify_registered(checkout, bundle, index, document, plan_bytes, approval_bytes, decision,
+                              draft=draft, source_only=True)
+            log.write("Approved module sources and regression files verified after guide rendering.\n")
             run(["git", "add", "--", str(PROJECT)])
             run(["git", "diff", "--cached", "--check"])
             date = subprocess.check_output(["git", "show", "-s", "--format=%cI", "HEAD"], cwd=checkout,

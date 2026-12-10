@@ -1288,6 +1288,44 @@ def test_module_registration_ignores_operator_git_configuration_and_logs_failure
     assert log.endswith("Rehearsal failed. Test interruption.\n")
 
 
+
+def test_module_registration_rehearsal_catches_model_drift_after_rendering(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from ds_business_process.intake import module_registration as registration
+
+    work = tmp_path / "work"
+    module = registration.PROJECT / "ontology" / "example-module"
+    model = module / "example-module.ttl"
+    shapes = module / "example-module-shapes.ttl"
+    approved = {model: b"# approved model\n", shapes: b"# approved shapes\n"}
+
+    @contextmanager
+    def approved_registration(*args, **kwargs):
+        yield tmp_path, approved, b""
+
+    def run(command, *, cwd, stdout, env):
+        if command[:2] == ["git", "apply"] and "--check" not in command:
+            (cwd / module).mkdir(parents=True)
+            for path, data in approved.items():
+                (cwd / path).write_bytes(data)
+        elif command[0] == sys.executable and str(command[1]).endswith("build_docs_html.py"):
+            (cwd / module / "README.html").write_bytes(b"<!-- rendered guide -->")
+            (cwd / model).write_bytes(b"# unexpected change during rendering\n")
+        elif command[:2] == ["git", "add"]:
+            pytest.fail("The rehearsal staged files after its approved model changed.")
+
+    monkeypatch.setattr(registration, "registration", approved_registration)
+    monkeypatch.setattr(registration, "build_patch", lambda *args, **kwargs: b"Approved patch.")
+    monkeypatch.setattr(registration.source_patch, "command", run)
+    document = {"selection": {"preview": True, "commit": "a" * 40, "packageIndexSha256": "b" * 64},
+                "proposal": {"module": "example-module"}}
+    with pytest.raises(ValueError, match="rehearsal failed. See"):
+        registration.rehearse(work, None, None, document, b"plan", b"approval", "TRAINING-1")
+    log = (work / "rehearsal.log").read_text(encoding="utf-8")
+    assert f"The registered file differs from the approved registration: {model}." in log
+
+
 def test_registered_source_verification_refuses_a_registration_without_model_files(tmp_path, monkeypatch):
     from contextlib import contextmanager
 

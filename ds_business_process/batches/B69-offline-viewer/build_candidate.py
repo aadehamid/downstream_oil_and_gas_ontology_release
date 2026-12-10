@@ -252,7 +252,7 @@ def protect_outputs(paths, index_path, index, source):
             raise ValueError(f"Viewer output would replace a protected input: {path}")
 
 
-def read_index(path: Path, preview: bool, source: Path | None = None) -> dict:
+def read_index_with_bytes(path: Path, preview: bool, source: Path | None = None) -> tuple[dict, bytes]:
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"Expected a regular index file: {path}")
     raw = path.read_bytes()
@@ -262,7 +262,12 @@ def read_index(path: Path, preview: bool, source: Path | None = None) -> dict:
     if preview_marker(index) != preview:
         raise ValueError("Use --preview with a preview index and omit it for a release index.")
     if source is not None and "packageRecords" in index:
-        return package_index_builder().verify_index_bytes(source, raw, allow_preview=preview)
+        index = package_index_builder().verify_index_bytes(source, raw, allow_preview=preview)
+    return index, raw
+
+
+def read_index(path: Path, preview: bool, source: Path | None = None) -> dict:
+    index, _ = read_index_with_bytes(path, preview, source)
     return index
 
 
