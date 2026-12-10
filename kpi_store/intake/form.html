@@ -1254,7 +1254,7 @@ function drawForm(form) {
       input.id = `consult-${item.id}-${key}`;
       input.previousElementSibling.htmlFor = input.id;
       input.value = (held.consulted[item.id] || {})[key] || "";
-      input.addEventListener("input", () => { held.consulted[item.id] = Object.assign({ date: "", outcome: "" }, held.consulted[item.id], { [key]: input.value }); saveDraft(); });
+      input.addEventListener("input", () => { held.consulted[item.id] = Object.assign({ date: "", outcome: "" }, held.consulted[item.id], { [key]: input.value }); changed(); });   // the offer to sign off waits for a record
     });
     consulted.append(node);
   }
@@ -1282,7 +1282,7 @@ function drawForm(form) {
   $("signoff-nav").replaceChildren(line);
   placeSignoff();
   refresh();
-  if (form === FORMS[0]) revealLinked(false);
+  revealLinked(false);
 }
 
 // ---- What changes with every answer: which questions show, the notices, the progress -----------------------------
@@ -1321,13 +1321,16 @@ function routeNotice(box, hit) {
     consult ? { reviewers: consult.who.split(/,\s*|\s+and\s+/).filter(Boolean), open: "Go to the sign-off block", go: goToSignoff } : {});
 }
 // A link to a question, such as the guide's links, reaches it even when the question is folded. On arrival and on a
-// change of the link (fromLink), another view gives way to the KPI form; drawing the KPI form, after a restored
-// draft, a loaded file or "Clear this form", opens the linked question again without changing the view.
+// change of the link (fromLink), another view gives way to the form that holds the question; drawing that form, after
+// a restored draft, a loaded file or "Clear this form", opens the linked question again without changing the view.
+// A link to no question changes nothing.
 function revealLinked(fromLink) {
   if (!location.hash.startsWith("#q-")) return;
-  if (view !== FORMS[0]) {
+  const q = BY_ID[decodeURIComponent(location.hash.slice(3))];
+  if (!q) return;
+  if (view !== formOf(q)) {
     if (!fromLink) return;
-    show(FORMS[0]);                   // drawForm calls this again, for the KPI form
+    show(formOf(q));                  // drawForm calls this again, for that form
   }
   const card = document.getElementById(location.hash.slice(1));
   if (!card) return;
@@ -1355,6 +1358,7 @@ function refresh() {
   const held = current();
   const answers = held.answers;
   let formLeft = 0, formFolded = 0, formRouted = 0;
+  const consult = new Set();     // the consultations the sign-off block must record, as the check asks for them
   let elsewhere = "";            // the module that already holds the KPI's name as a term, when one does
   let mayConflict = false;       // true when that term and the KPI both have a definition, so the two may differ
   for (const section of DATA.sections.filter((s) => s.form === view)) {
@@ -1402,6 +1406,7 @@ function refresh() {
       // An answer that the organization's settings added: the ontology does not hold it yet.
       const module = isChoice(q) ? DATA.added_modules[q.source] : "";
       const added = module ? optionsOf(q, answers, false).filter((o) => o.added && values(answers, q.id).includes(o.id)) : [];
+      for (const hit of hits) if (DATA.outcomes[hit.route.outcome].consult) consult.add(DATA.outcomes[hit.route.outcome].consult);
       for (const hit of hits) if (DATA.outcomes[hit.route.outcome].blocks) routed.push(DATA.forms[hit.route.outcome] ? "Routed: " + DATA.forms[hit.route.outcome].toLowerCase() : DATA.outcomes[hit.route.outcome].title);
       if (same) routed.push("Stopped: the ontology holds this measure");
       // The notices are drawn again only when they change, so a part a reader opened in one stays open.
@@ -1460,10 +1465,14 @@ function refresh() {
     }
   }
   $("sections-now").dataset.form = left(formLeft);
+  if (elsewhere) for (const item of DATA.sign_off.consulted) if (item.when === "same-name") consult.add(item.id);
+  const recorded = (id) => { const g = held.consulted[id] || {}; return !!((g.date || "").trim() && (g.outcome || "").trim()); };
+  const toConsult = view === FORMS[0] ? [...consult].filter((id) => !recorded(id)).length : 0;
   const done = document.querySelector('[data-part="required-done"]');
   if (done) {
-    // A routed section says to stop, so the page offers no sign-off while one is routed.
-    done.hidden = formLeft > 0 || formRouted > 0 || !formFolded;
+    // A routed section says to stop, and a consultation comes before the signatures, so the page offers no sign-off
+    // while a section is routed or a consultation the check asks for has no date and outcome.
+    done.hidden = formLeft > 0 || formRouted > 0 || toConsult > 0 || !formFolded;
     done.querySelector("p").textContent = `All required questions are answered. You can sign off now, or answer the ${formFolded} optional ${formFolded === 1 ? "question" : "questions"} that are folded.`;
   }
   const signers = DATA.sign_off.signer.filter((s) => s.forms.includes(view));
