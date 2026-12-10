@@ -540,13 +540,18 @@ B34_GAPS = {
     "SG-58": "Migrate a module whose links point at terms of modules not yet built",
     "SG-59": "Make the migration checks fail, for a module, on a dropped link",
 }
+B34_STAGED_GUIDES = {
+    "SG-56": "ontology/references/new-module.md",
+    "SG-58": "ontology/references/new-module.md",
+    "SG-59": "ontology/references/quality.md",
+}
 SG57_COMPLETION = (
     "done 2026-12-04 in the ontology skill "
     "(maintained skills commit a7c70ad0329c133c7a718b25d519aef87074a225)"
 )
 
 
-def b34_gap_errors(rows):
+def b34_gap_errors(rows, staged_sources):
     errors = []
     for ident, need in B34_GAPS.items():
         row = rows.get(ident, {})
@@ -560,6 +565,14 @@ def b34_gap_errors(rows):
             valid_status = status == "open" or bool(re.fullmatch(
                 r"done \d{4}-\d{2}-\d{2} in the ontology skill \(maintained skills commit [0-9a-f]{40}\)", status
             ))
+            merged = re.fullmatch(
+                r"Merged in personal-agent-skills (?P<commit>[0-9a-f]{7}) \(PR #[1-9][0-9]*\) "
+                r"and staged for release\. See (?P<guide>[^:]+):[1-9][0-9]*\.",
+                status,
+            )
+            if merged and merged["guide"] == B34_STAGED_GUIDES[ident]:
+                pinned = staged_sources.get(f"skills/{merged['guide']}", "")
+                valid_status = pinned.startswith(merged["commit"])
         if not valid_status:
             errors.append((ident, "status"))
     return errors
@@ -571,15 +584,24 @@ def recorded_skill_gaps():
         return {row["id"]: row for row in csv.DictReader(stream)}
 
 
-def test_the_batch_skill_gaps_remain_traceable(recorded_skill_gaps):
-    assert b34_gap_errors(recorded_skill_gaps) == []
+@pytest.fixture(scope="module")
+def staged_skill_sources():
+    receipt = json.loads((MIGRATION / "skills-source.json").read_bytes())
+    return {entry["path"]: entry["source_commit"] for entry in receipt["files"]}
 
 
-def test_the_skill_gap_check_rejects_a_shifted_row_and_unverified_completion(recorded_skill_gaps):
+def test_the_batch_skill_gaps_remain_traceable(recorded_skill_gaps, staged_skill_sources):
+    assert b34_gap_errors(recorded_skill_gaps, staged_skill_sources) == []
+
+
+def test_the_skill_gap_check_rejects_a_shifted_row_and_unverified_completion(recorded_skill_gaps, staged_skill_sources):
     broken = recorded_skill_gaps.copy()
     broken["SG-57"] = recorded_skill_gaps["SG-66"]
     broken["SG-58"] = {**broken["SG-58"], "status": "closed"}
-    assert b34_gap_errors(broken) == [("SG-57", "origin"), ("SG-58", "status")]
+    assert b34_gap_errors(broken, staged_skill_sources) == [("SG-57", "origin"), ("SG-58", "status")]
+    assert b34_gap_errors(recorded_skill_gaps, {"skills/ontology/references/quality.md": "0" * 40}) == [
+        ("SG-56", "status"), ("SG-58", "status"), ("SG-59", "status"),
+    ]
 
 
 def test_the_citations_name_no_working_file(module):
