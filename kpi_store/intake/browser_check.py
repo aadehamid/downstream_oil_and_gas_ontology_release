@@ -14,7 +14,8 @@ Each proof starts from a fresh load of kpi-intake/kpi-intake-form.html, with emp
   5 routing      an inactive domain and a missing process each show their own notice, and the section says "Routed"
   6 save         "Save answers to file" downloads the answers as a JSON file of the documented shape
   7 load file    "Load answers file" fills the form from the shipped Crack Spreads Pricing example, closes the
-                 request details to one line, and counts only the signatures that are needed
+                 request details to one line, counts only the signatures that are needed, and saves it again with the
+                 bytes that expected_bytes writes in Python
   8 draft        an unsaved draft survives a reload, and "Clear this form" asks before it empties the form
   9 phone        at 390 px wide the page has no sideways scroll, a selector changes the view, the Sections
                  button opens the section list, and the page clears the bar of file buttons
@@ -40,12 +41,16 @@ Each proof starts from a fresh load of kpi-intake/kpi-intake-form.html, with emp
                  and saves its file under the measure's name with the measure's id as the answer to T1
  23 reference    the Reference item form says that a role needs a specialist, asks a system's questions only for a
                  system, and saves its file under the item's name
- 24 required     the KPI form folds its optional questions with no answer: each section's button names them, opens
-                 and closes its own by mouse or keyboard, and stays in sight; an answered one stays in sight, and folds
-                 again once its answer is gone and the section closes; "Show every optional question" opens them all
-                 and is remembered; once the required answers are done, the form offers the optional ones and
-                 remembers that choice; a link to a folded question opens it; the other forms fold nothing; and
-                 folding changes no saved file
+ 24 required   the KPI form folds exactly its optional questions that apply, in every section, and each button
+                 names them and opens and closes its own section, by mouse or keyboard, with every count unchanged; the
+                 button stays in sight, above the bar of file buttons on a phone; an answered question stays in sight,
+                 and once its answer is gone and the section closes it folds again, also when every one of them had an
+                 answer; "Show every optional question" opens them all and is remembered; once the required answers are
+                 done, the form offers the optional ones, puts the focus in the first, and remembers that choice; a link
+                 to a folded question opens it, on arrival, within the page, after a loaded file, after "Clear this
+                 form" and from a draft left on another form; paper shows every question that applies and no button;
+                 the other forms fold nothing; and a file of each of the six forms saves again with the bytes that
+                 expected_bytes writes in Python, folded and open
 
 Proofs 3, 6, 14 and 19 work on optional questions, so they first tick "Show every optional question".
 
@@ -62,6 +67,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from kpi_store.intake import answers as answers_file, catalogue  # noqa: E402  (standard library only)
+
+CAT = catalogue.load(ROOT / "kpi-intake")
 PAGE = ROOT / "kpi-intake" / "kpi-intake-form.html"
 GUIDE = "how-to-use-the-form.html"
 BLACK_OIL = "https://w3id.org/mpc/ontology/modules/organization/role/black-oil-manager"
@@ -71,6 +80,16 @@ COMMERCIAL = "https://w3id.org/mpc/ontology/modules/core/business-domain/commerc
 REFINERY_OPTIMIZATION = "https://w3id.org/mpc/ontology/process/CM-1-1-4-7"
 UNIT_UTILIZATION = "https://w3id.org/mpc/ontology/modules/kpi/measure/unit-utilization"
 PRICE_STEP = "https://w3id.org/mpc/ontology/process/CM-1-1-4-7-4"
+
+
+def expected_bytes(data):
+    """The bytes the form must save for the answers in data, written here in Python: the keys in the order of
+    answers.py's as_dict, the answers in the catalogue's order of questions with each detail after its question,
+    two spaces of indent, no ASCII escapes and a final newline."""
+    whole = answers_file.from_dict(data).as_dict()
+    order = [key for q in CAT.questions_of(whole["form"]) for key in (q["id"], q["id"] + ".detail")]
+    whole["answers"] = {key: whole["answers"][key] for key in order if key in whole["answers"]}
+    return (json.dumps(whole, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def same(found, expected, what):
@@ -257,8 +276,9 @@ def load_file(s):
     same(page.locator('[data-section="1"] .section-progress').inner_text(), "Required answers complete · 1 optional unanswered", "section 1 of the example")
     with page.expect_download() as download:
         page.locator("#save").click()
-    saved = json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
-    same(saved, json.loads(EXAMPLE.read_text(encoding="utf-8")), "the example saved again")
+    saved = Path(download.value.path()).read_bytes()
+    same(json.loads(saved), json.loads(EXAMPLE.read_text(encoding="utf-8")), "the example saved again")
+    same(saved, expected_bytes(json.loads(EXAMPLE.read_text(encoding="utf-8"))), "the bytes of the example saved again")
     s.shot(page, "7-load")
 
 
@@ -783,26 +803,94 @@ def reference_item(s):
     s.shot(page, "23-reference-item")
 
 
+# Two answers files of the smaller forms that ship no example, written by hand with the release's own entries.
+TERM_FILE = {"format": 1, "form": "term-change", "catalogue_version": "1.2", "kpi_name": "Unit Utilization",
+             "request": {"number": "TC-2026-001", "date": "2026-11-21", "requester_role": "Domain Owner", "invited": "Ontology Owner"},
+             "answers": {"T1": UNIT_UTILIZATION, "T2": "Unit Capacity Utilization", "T3": "The share of a unit's capacity used in the period.",
+                         "T4": ["unit capacity utilization", "UCU"], "T6": [REFINERY_OPTIMIZATION], "T8": "no"},
+             "sign_offs": {"data-owner": {"name": "A name", "date": "2026-11-21"}, "ontology-owner": {"name": "B name", "date": "2026-11-22"}},
+             "consulted": {}, "example_of": "", "comment": "A made-up change, with a – dash."}
+REFERENCE_FILE = {"format": 1, "form": "reference-item", "catalogue_version": "1.2", "kpi_name": "Acme Scheduler",
+                  "request": {"number": "RI-2026-001", "date": "2026-11-21", "requester_role": "Architect", "invited": "Data Owner"},
+                  "answers": {"R1": "Acme Scheduler", "R2": "system", "R3": "A made-up application that schedules the made-up work.",
+                              "R4": ["Scheduler"], "R5": "https://w3id.org/mpc/ontology/modules/system/kind/application"},
+                  "sign_offs": {"data-owner": {"name": "A name", "date": "2026-11-21"}, "architect": {"name": "C name", "date": "2026-11-23"}},
+                  "consulted": {}, "example_of": "", "comment": ""}
+SIX_FORMS = ["kpi-intake", "domain-activation", "process-map-request", "term-change", "reference-item", "new-module"]
+
+
+def load_answers(page, name, data):
+    page.locator("#load-file").set_input_files({"name": name, "mimeType": "application/json", "buffer": json.dumps(data).encode("utf-8")})
+    page.wait_for_function(f"document.getElementById('status').textContent.startsWith({json.dumps('Loaded ' + name)})")
+
+
+def counts(page):
+    """Every count the folding must leave alone: each section's line, each line of the section list, the form's."""
+    return page.evaluate("""() => [[...document.querySelectorAll('.section-progress')].map((n) => n.textContent),
+                                   [...document.querySelectorAll('[data-nav] .nav-count')].map((n) => n.textContent),
+                                   document.getElementById('sections-now').dataset.form]""")
+
+
+def folding(page, section):
+    """The ids of a section's folded questions in sight and out of it, its asked required questions, and its button."""
+    return page.evaluate("""id => { const node = document.querySelector(`[data-section="${id}"]`);
+        const cards = [...node.querySelectorAll('.question')];
+        const toggle = node.querySelector('[data-part="optional-toggle"]');
+        return {folded: cards.filter((c) => c.classList.contains('was-folded')).map((c) => c.dataset.question),
+                hidden: cards.filter((c) => c.classList.contains('was-folded') && c.hidden).map((c) => c.dataset.question),
+                shown: cards.filter((c) => !c.hidden).map((c) => c.dataset.question),
+                button: toggle.hidden ? null : toggle.textContent}; }""", section)
+
+
+def label(ids):
+    return f"Show {len(ids)} optional {'question' if len(ids) == 1 else 'questions'} ({', '.join(ids)})"
+
+
 def required_first(s):
     page = s.open()
+    done = page.locator('[data-part="required-done"]')
+    assert not page.locator('[data-part="show-optional"]').is_checked(), "the switch for every optional question starts ticked"
+    assert done.is_hidden(), "the offer shows while required answers are left"
+    # Every section of the KPI form folds exactly its optional questions that apply, and its button names them. Each
+    # button opens and closes its own section only, and no count changes.
+    before = counts(page)
+    sections = [x["id"] for x in CAT.sections if x["form"] == "kpi-intake"]
+    folded_any = []
+    for section in sections:
+        state = folding(page, section)
+        optional = [q["id"] for q in CAT.questions_of(section=section) if q.get("required") != "required"]
+        asked = [q for q in optional if q in state["folded"] or q in state["shown"]]
+        same(state["folded"], asked, f"the folded questions of section {section}")
+        same(state["hidden"], asked, f"the questions out of sight in section {section}")
+        required = [q["id"] for q in CAT.questions_of(section=section) if q.get("required") == "required"]
+        assert not set(state["folded"]) & set(required), f"section {section} folds a required question"
+        same(state["button"], label(asked) if asked else None, f"the button of section {section}")
+        if asked:
+            folded_any.append((section, asked))
+    for section, asked in folded_any:
+        fold = page.locator(f'[data-section="{section}"] [data-part="optional-toggle"]')
+        fold.click()
+        same(folding(page, section)["hidden"], [], f"questions still folded in the open section {section}")
+        same(fold.get_attribute("aria-expanded"), "true", f"aria-expanded of the open button of section {section}")
+        same(fold.inner_text(), "Hide the optional questions without an answer", f"the button of the open section {section}")
+        for other, other_asked in folded_any:
+            if other != section:
+                same(folding(page, other)["hidden"], other_asked, f"section {other} while section {section} is open")
+        same(counts(page), before, f"the counts with section {section} open")
+        fold.click()
+        same(folding(page, section)["hidden"], asked, f"section {section} closed again")
+        same(fold.get_attribute("aria-expanded"), "false", f"aria-expanded of the closed button of section {section}")
+    same(counts(page), before, "the counts after every section opened and closed")
+    # By keyboard: the button takes the focus, Enter opens the section, and the button stays in sight.
     two = page.locator('[data-section="2"]')
     fold = two.locator('[data-part="optional-toggle"]')
-    assert not page.locator('[data-part="show-optional"]').is_checked(), "the form starts with every optional question in sight"
-    assert card(page, "2.1").is_visible() and card(page, "2.3").is_hidden() and card(page, "2.4").is_hidden(), "section 2 does not fold 2.3 and 2.4"
-    same(fold.inner_text(), "Show 2 optional questions (2.3, 2.4)", "the button of section 2")
-    same(fold.get_attribute("aria-expanded"), "false", "aria-expanded of the closed button")
-    # The count of what is left does not change with the folding.
-    same(two.locator(".section-progress").inner_text(), "3 required answers left · 2 optional unanswered", "section 2 folded")
-    # By keyboard: the button takes the focus and Enter opens the section's optional questions.
     fold.focus()
     page.keyboard.press("Enter")
     assert card(page, "2.3").is_visible() and card(page, "2.4").is_visible(), "Enter does not open section 2's optional questions"
     page.wait_for_function("(() => { const r = document.querySelector('[data-section=\"2\"] [data-part=\"optional-toggle\"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()")
-    same(fold.get_attribute("aria-expanded"), "true", "aria-expanded of the open button")
-    same(fold.inner_text(), "Hide the optional questions without an answer", "the button of the open section")
-    assert card(page, "1.3").is_hidden(), "opening section 2 opens section 1 too"
     # An answered optional question stays in sight when its section closes, and after its answer is removed.
     card(page, "2.3").locator("textarea").fill("Days of cover")
+    same(counts(page)[0][1], "3 required answers left · 1 optional unanswered", "section 2 with 2.3 answered")
     fold.click()
     assert card(page, "2.3").is_visible() and card(page, "2.4").is_hidden(), "closing section 2 hides the answered 2.3, or keeps 2.4"
     same(fold.inner_text(), "Show 1 optional question (2.4)", "the button with one question folded")
@@ -813,51 +901,104 @@ def required_first(s):
     fold.click()
     assert card(page, "2.3").is_hidden(), "the emptied 2.3 stays in sight after the section closes"
     same(fold.inner_text(), "Show 2 optional questions (2.3, 2.4)", "the button after 2.3 folds again")
+    # Section 2 open, both its optional questions answered and then emptied: its button is back, and closing the
+    # section folds both again.
+    fold.click()
+    card(page, "2.3").locator("textarea").fill("Days of cover")
+    card(page, "2.4").locator("textarea").fill("Never empty a tank.")
+    card(page, "2.3").locator("textarea").fill("")
+    card(page, "2.4").locator("textarea").fill("")
+    same(counts(page), before, "the counts once both answers are gone")
+    assert fold.is_visible(), "the open section 2 has no button to fold its emptied 2.3 and 2.4"
+    fold.click()
+    assert card(page, "2.3").is_hidden() and card(page, "2.4").is_hidden(), "the emptied 2.3 and 2.4 do not fold again"
+    same(fold.inner_text(), "Show 2 optional questions (2.3, 2.4)", "the button once both fold again")
     # The switch opens every section's optional questions, hides the buttons, and is remembered.
     show_optional(page)
-    assert card(page, "1.3").is_visible() and card(page, "2.4").is_visible() and card(page, "7.10").is_visible(), "the switch leaves questions folded"
+    for section, asked in folded_any:
+        same(folding(page, section)["hidden"], [], f"questions still folded in section {section} with the switch on")
     same(page.locator('[data-part="optional-toggle"]:visible').count(), 0, "section buttons with every question in sight")
+    same(counts(page), before, "the counts with the switch on")
+    assert done.is_hidden(), "the offer shows while required answers are left, with the switch on"
     page.reload()
     assert page.locator('[data-part="show-optional"]').is_checked() and card(page, "1.3").is_visible(), "the switch is forgotten after a reload"
     page.locator('[data-part="show-optional"]').uncheck()
     assert card(page, "1.3").is_hidden(), "unticking the switch does not fold 1.3"
     # The other forms are short, and their optional questions are the request: nothing is folded there.
-    page.locator('[data-view="term-change"]').click()
-    assert page.locator(".focus-pick").is_hidden() and card(page, "T4").is_visible(), "the term change form folds its questions"
+    for form in SIX_FORMS[1:]:
+        page.locator(f'[data-view="{form}"]').click()
+        assert page.locator(".focus-pick").is_hidden(), f"the {form} form offers the switch"
+        same(page.locator(".question.was-folded").count(), 0, f"folded questions of the {form} form")
+        same(page.locator('[data-part="optional-toggle"]:visible').count(), 0, f"section buttons of the {form} form")
     page.locator('[data-view="kpi-intake"]').click()
-    # Folding changes no saved file: each KPI example saves the same, folded and open, and the same as the file.
-    for example in ("crack-spreads-pricing.json", "rm-margin-per-barrel.json"):
-        path = EXAMPLE.parent / example
-        saved = []
-        for everything in (False, True):
+    # Folding changes no saved file. Each form's file is loaded and saved again, and the bytes are those that
+    # expected_bytes writes in Python; the KPI form's files are saved folded and open.
+    files = [(p.name, json.loads(p.read_text(encoding="utf-8"))) for p in sorted((EXAMPLE.parent).glob("*.json"))]
+    files += [("unit-utilization.term-change.json", TERM_FILE), ("acme-scheduler.reference-item.json", REFERENCE_FILE)]
+    same(sorted({data["form"] for _, data in files}), sorted(SIX_FORMS), "the forms that the saved files cover")
+    for name, data in files:
+        for everything in ((False, True) if data["form"] == "kpi-intake" else (False,)):
+            page.locator('[data-view="kpi-intake"]').click()
             page.locator('[data-part="show-optional"]').set_checked(everything)
-            page.locator("#load-file").set_input_files(str(path))
+            load_answers(page, name, data)
             with page.expect_download() as download:
                 page.locator("#save").click()
-            saved.append(Path(download.value.path()).read_bytes())
-        same(saved[0], saved[1], f"{example} saved folded and open")
-        same(json.loads(saved[0]), json.loads(path.read_text(encoding="utf-8")), f"{example} saved again")
+            same(Path(download.value.path()).read_bytes(), expected_bytes(data), f"the bytes of {name} saved again" + (", open" if everything else ""))
     # The example answers every required question. Its optional questions with an answer are in sight, those
     # without one are folded, and the form offers them.
+    page.locator('[data-view="kpi-intake"]').click()
     page.locator('[data-part="show-optional"]').uncheck()
     page.locator("#load-file").set_input_files(str(EXAMPLE))
     assert card(page, "1.3").is_visible(), "the example's answered 1.3 is folded"
     assert card(page, "1.6").is_hidden(), "the example's unanswered 1.6 is in sight"
-    done = page.locator('[data-part="required-done"]')
     holds(done.inner_text(), "All required questions are answered", "the offer once the required answers are done")
     done.locator("button").click()
     assert page.locator('[data-part="show-optional"]').is_checked() and card(page, "1.6").is_visible(), "the offer does not open the optional questions"
     assert done.is_hidden(), "the offer stays after the optional questions are open"
-    assert page.evaluate("!!document.activeElement.closest('.question.was-folded')"), "the focus is not in the first question that was folded"
+    # The focus is in the first question that was folded, in its first field in sight.
+    assert page.evaluate("""() => { const first = document.querySelector('.question.was-folded:not([hidden])');
+        const field = [...first.querySelectorAll('input, textarea, select')].find((f) => f.offsetParent !== null);
+        return document.activeElement === field; }"""), "the focus is not in the first field of the first question that was folded"
     s.shot(page, "24-required-first")
     page.reload()
     assert page.locator('[data-part="show-optional"]').is_checked(), "the offer's choice is forgotten after a reload"
+    # Printed, the page shows every question that applies and none of the buttons that fold them.
+    printed = s.open()
+    printed.emulate_media(media="print")
+    assert card(printed, "2.4").is_visible() and card(printed, "7.10").is_visible(), "a folded question does not print"
+    assert card(printed, "4.2").is_hidden(), "a question that does not apply prints"
+    same(printed.locator('[data-part="optional-toggle"]:visible, .focus-pick:visible, [data-part="required-done"]:visible').count(), 0,
+         "folding controls on paper")
+    # On a phone, a section's button stays above the bar of file buttons after Enter opens the section.
+    small = s.open(width=390, height=844)
+    for section in ("1", "3", "7"):
+        button = small.locator(f'[data-section="{section}"] [data-part="optional-toggle"]')
+        button.focus()
+        small.keyboard.press("Enter")
+        same(button.get_attribute("aria-expanded"), "true", f"section {section} opened on the phone")
+        small.wait_for_function(f"""(() => {{ const r = document.querySelector('[data-section="{section}"] [data-part="optional-toggle"]').getBoundingClientRect();
+            const dock = document.getElementById('dock').getBoundingClientRect(); return r.top >= 0 && r.bottom <= dock.top; }})()""")
     # A link to a folded question, such as the guide's link to 2.4, opens it: on arrival and within the page.
     linked = s.open(hash="#q-2.4")
     assert card(linked, "2.4").is_visible() and card(linked, "1.3").is_hidden(), "the link to 2.4 does not open it alone"
     linked.wait_for_function("(() => { const r = document.getElementById('q-2.4').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; })()")
     linked.evaluate("location.hash = '#q-3.12'")
     linked.wait_for_function("(() => { const c = document.getElementById('q-3.12'); const r = c.getBoundingClientRect(); return !c.hidden && r.top >= 0 && r.top < innerHeight; })()")
+    # The link still opens its question after a file is loaded and after "Clear this form".
+    linked.evaluate("location.hash = '#q-7.10'")
+    linked.wait_for_function("!document.getElementById('q-7.10').hidden")
+    linked.locator("#load-file").set_input_files(str(EXAMPLE))
+    linked.wait_for_function("document.getElementById('status').textContent.startsWith('Loaded crack-spreads-pricing.json')")
+    assert card(linked, "7.10").is_visible(), "the linked 7.10 folds when a file is loaded"
+    linked.locator("#clear").click()
+    linked.locator("#clear-confirm").click()
+    assert card(linked, "7.10").is_visible(), "the linked 7.10 folds after Clear this form"
+    # A draft that was left on another form: the link opens the KPI form at its question.
+    linked.locator('[data-view="term-change"]').click()
+    linked.goto("about:blank")
+    linked.goto(s.url + "#q-2.4")
+    same(linked.locator('[data-view="kpi-intake"]').get_attribute("aria-selected"), "true", "the view a link to a KPI question opens")
+    assert card(linked, "2.4").is_visible(), "the link to 2.4 does not open it after a draft on the term change form"
 
 
 PROOFS = [("1 load", load), ("2 fill", fill), ("3 narrow list", narrow_list), ("4 conditional", conditional),
