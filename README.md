@@ -49,18 +49,19 @@ Follow a guide for every run. This page gives no steps.
 | Path | What it holds |
 |---|---|
 | `kpi_store/` | The code that reads the workspace, compares it with the ontology, writes the report and loads the stores. `kpi_store/kpi_store.example.toml` is the settings example, and `kpi_store/notebook/kpi_store_load.py` is the Databricks notebook |
-| `kpi_store/questions/` | Four questions that join the KPI Store graph to a governance graph in one Neo4j composite database, as query templates |
+| `kpi_store/questions/` | Four questions that join the KPI Store graph to a governance graph in one Neo4j composite database, as query templates. The shared folder leaves it out |
 | `business_architecture/ontology/` | The ontology: each module's sources and builder, the released packages (`releases/`), the projection into Neo4j (`projection/`), the competency questions and their regression, the validation shapes and the documents |
 | `business_architecture/business_process/` | The process authority: the downstream process map, the two value streams, the office lanes and the data-product portfolio, as JSON, with their tests. Their schemas are in `business_architecture/schema/` |
 | `business_architecture/reference/` | The evidence behind the definitions: MPC's public filings, the industry view, the APQC framework and vendor descriptions |
-| `business_architecture/domain/` | The business glossary, the data domains, the problem statement, the decision packages and this release's decision records (`kpi-store-decisions/`) |
-| `skills/` | Six agent skills: `ontology` (the method), `ontology-to-lpg` (the projection into a property graph), `rdf-store` (triple stores), `ontology-visualization` (the viewer playbook), `ontology-change` (a change with a form, through this release's own commands, as `HANDOUT.md` says) and `clear-writing` |
+| `business_architecture/domain/` | The business glossary and this release's decision records (`kpi-store-decisions/`). The full release also holds the data domains, the problem statement and the decision packages |
+| `skills/` | In the full release, six agent skills: `ontology` (the method), `ontology-to-lpg` (the projection into a property graph), `rdf-store` (triple stores), `ontology-visualization` (the viewer playbook), `ontology-change` (a change with a form, through this release's own commands, as `HANDOUT.md` says) and `clear-writing`. The shared folder holds only the parts that the commands and the AI help read |
 | `viewer/` and `horoi_viewer/` | Two pages that show the ontology in a browser, offline |
 | `kpi-intake/` | The KPI intake pack: the form for one new KPI as a page and as a workbook, its guide, two filled examples, and the question catalogue the forms are built from. `kpi_store/intake/` holds its code |
 | `best-practices/` | The order of the build, read as six stages from a controlled vocabulary to a knowledge graph, with the reason for the order. Also a guide to the first stage, the controlled vocabulary, with a made-up example |
-| `scripts/` | `check.sh`, the one command that proves your copy is valid, and the tools it runs. `DOC-SNIPPETS.md` says how the code blocks in the documents are tested |
+| `scripts/` | `check.sh`, the one command that proves your copy is valid, and the tools it runs. In the full release, `DOC-SNIPPETS.md` says how the code blocks in the documents are tested, and `make_share_bundle.py` makes the shared folder |
 | `HOW-TO-UPDATE.md` | The guide for every update after the first run |
-| `KNOWN-OPEN-ITEMS.md` | What is open, and what has not run yet |
+| `CODE-WALKTHROUGH.md` | What each folder holds and does, and whether you edit it |
+| `KNOWN-OPEN-ITEMS.md` | What is open, and what has not run yet. The shared folder leaves it out |
 | `release.json` | The release's name and build date, and the files the logical models were built from |
 
 To understand the ontology, open `business_architecture/ontology/epm-ontology-guide.html` in a browser. It explains what the ontology is for, why it is split into modules and what each module holds. `business_architecture/ontology/epm-walkthrough.html` is the longer account of how the ontology was built.
@@ -75,8 +76,8 @@ The loads run on a Windows machine. Set these up once. The runbook gives the ste
 | Java 21 | Fuseki 6.2.0 and ROBOT, the reasoner, run on Java. This release was tested with Java 21 |
 | Git for Windows, for Git Bash, and [uv](https://docs.astral.sh/uv/) | The full check, `scripts/check.sh`, is a bash script. It runs each check through uv, which fetches the test packages. The script takes the first of `python3`, `python` and `py` that is Python 3.11 or later. Run it from Git Bash or through the runner: in PowerShell, the plain word `bash` starts the launcher of the Linux subsystem |
 | The Databricks command line, signed in with OAuth (`databricks auth login`) | The commands on Windows upload the release and start the notebook with this sign-in |
-| `jena-fuseki-server-6.2.0.jar` | The Fuseki server. `skills/rdf-store/references/stores.md` gives the download address and the SHA-256 |
-| `robot.jar`, ROBOT 1.9.10 | The reasoner that runs before the Neo4j load. `skills/ontology-to-lpg/references/running.md` gives the download address and the SHA-256 |
+| `jena-fuseki-server-6.2.0.jar` | The Fuseki server. The runbook's "Make the local folder and fetch three files" gives the download address and the SHA-256 |
+| `robot.jar`, ROBOT 1.9.10 | The reasoner that runs before the Neo4j load. The runbook's "Make the local folder and fetch three files" gives the download address and the SHA-256 |
 | Neo4j Desktop, with a Neo4j 2025.06.2 database that has the APOC and n10s plugins | The local database, where the graph is loaded and checked |
 | The name of the database on Neo4j Enterprise, your user name and your password | The copy writes to this one database |
 

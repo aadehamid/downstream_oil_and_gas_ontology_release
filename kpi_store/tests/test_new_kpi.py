@@ -296,6 +296,9 @@ def test_a_new_kpi_goes_from_the_form_to_a_committed_minor_release(tmp_path, no_
     assert f"    fact {','.join(FACTS[0])}" in said and f"  kpi {held['kpi']} -> {new}" in said
     assert said[-1].startswith("Run the full check before you load: ")  # the line the ontology-change skill reads
     assert said[-2].startswith(f"Done. kpi is now {new} (minor)")
+    # The kpi module's tests are in two folders, and their step is still shown once.
+    steps = [line[4:] for line in said if line.startswith("... ")]
+    assert steps.count("run the kpi module's tests") == 1 and len(steps) == len(set(steps))
     assert _versions(root)["kpi"] == new and git(root, "status", "--porcelain") == ""
     assert git(root, "log", "-1", "--format=%s").strip() == f"Apply the new KPI NK-1: kpi {new}"
     body = git(root, "log", "-1", "--format=%b")

@@ -421,9 +421,11 @@ def apply(folders, release_root=".", say=print, now=None, before_step=None):
                                                                   release))
         verify = [(f"the Turtle of {b}", [b, "--verify"], staging / f) for f, b in target.builders]
         cut._outputs(staging, modules, cut._has_intake(staging), step, verify)
-        for m, f, t in target.tests:
-            step(f"run the {m} module's tests", lambda m=m, f=f, t=t: cut._run(f"run the {m} module's tests",
-                                                                               ["-m", "unittest", "-q", t], staging / f))
+        # One step per module, so a module with tests in two folders (kpi, organization) shows its line once.
+        for m in dict.fromkeys(m for m, _, _ in target.tests):
+            runs = [(f, t) for mod, f, t in target.tests if mod == m]
+            step(f"run the {m} module's tests", lambda m=m, runs=runs: [
+                cut._run(f"run the {m} module's tests", ["-m", "unittest", "-q", t], staging / f) for f, t in runs])
         step("check that the release agrees with itself", lambda: cut._versions_agree(staging, modules))
         files = cut._difference(root, staging)
         step("write the release", lambda: cut._apply(root, staging, files, backup))

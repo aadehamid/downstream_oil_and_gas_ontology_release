@@ -188,6 +188,7 @@ run with_deps python -m pytest -q -p no:cacheprovider --rootdir "$ROOT" --confcu
   scripts/test_docs_html.py \
   scripts/test_epm_facts.py \
   scripts/test_modules_guide.py \
+  scripts/test_make_share_bundle.py \
   scripts/test_published_figures.py \
   scripts/test_rehearsal_workspace.py \
   scripts/test_skill_guides.py
