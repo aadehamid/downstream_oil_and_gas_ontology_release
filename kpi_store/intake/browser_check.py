@@ -65,6 +65,7 @@ when a proof fails and names it. scripts/check.sh does not run it, because it ne
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -825,6 +826,20 @@ REFERENCE_FILE = {"format": 1, "form": "reference-item", "catalogue_version": "1
 SIX_FORMS = ["kpi-intake", "domain-activation", "process-map-request", "term-change", "reference-item", "new-module"]
 
 
+# The measures of the pack's pick lists, with their definitions, as the check reads them.
+MEASURES = json.loads((ROOT / "kpi-intake" / "pick-lists.json").read_text(encoding="utf-8"))["lists"]["measures"]
+
+
+def checked(data):
+    """What the check (kpi_store/intake/check.py) blocks for these answers about a measure the ontology holds."""
+    from kpi_store.intake import check
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "answers.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        report = check.run(path, ROOT / "kpi-intake")
+    return sorted(text for text in report.blocking if text.startswith("the measure "))
+
+
 def load_answers(page, name, data):
     page.locator("#load-file").set_input_files({"name": name, "mimeType": "application/json", "buffer": json.dumps(data).encode("utf-8")})
     page.wait_for_function(f"document.getElementById('status').textContent.startsWith({json.dumps('Loaded ' + name)})")
@@ -985,11 +1000,22 @@ def offer(s):
     choose(page, "1.2", "@not-in-list")
     card(page, "1.2").locator(".q-detail input, .q-detail textarea").first.fill("Blend the gasoline pool")
     assert done.is_hidden(), "the offer to sign off shows while a missing process routes the request"
-    # A name the ontology holds as a measure stops the form.
-    fresh()
-    card(page, "2.1").locator("input").fill("Additional Market Prices (Renewables, NGLs)")
-    assert card(page, "2.1").locator('[data-notice="same-measure"]').is_visible(), "no notice for a name the ontology holds"
-    assert done.is_hidden(), "the offer to sign off shows while the ontology holds the measure"
+    # A measure with the name, or the definition, stops the form, and the page names every such measure, as the
+    # check does on the same answers. Here the example's definition stays, so its own measure stops the form too.
+    def stops(name, definition):
+        fresh()
+        card(page, "2.1").locator("input").fill(name)
+        card(page, "2.2").locator("textarea").fill(definition)
+        shown = sorted("the measure " + re.sub(r'^"(.*)" (has this \w+)\..*$', r'"\1" already \2', text, flags=re.S)
+                       for text in card(page, "2.1").locator('[data-notice="same-measure"] .notice-text').all_inner_texts())
+        same(shown, checked(dict(example, answers={**example["answers"], "2.1": name, "2.2": definition})),
+             f"the measures that stop the form for {name!r}, against the check")
+        assert done.is_hidden(), "the offer to sign off shows while the ontology holds the measure"
+        return shown
+    other = next(m for m in MEASURES if m["label"].startswith("Additional Market Prices"))
+    crack = next(m for m in MEASURES if m["notation"] == example["example_of"])
+    same(len(stops(other["label"], crack["definition"])), 2, "the measures named for another measure's name and the example's definition")
+    same(len(stops(crack["label"], other["definition"])), 2, "the measures named for the example's name and another measure's definition")
     # The example passes as the example only while its name and its definition are the measure's own: with another
     # definition it is a new request named like a measure the ontology holds. A new name with the definition of a
     # measure the ontology holds stops the form too.
@@ -1032,6 +1058,17 @@ def offer(s):
     s.shot(page, "26-offer")
     page.reload()
     assert page.locator('[data-part="show-optional"]').is_checked(), "the offer's choice is forgotten after a reload"
+    # The unchanged example still stops for any other measure with its name or its definition (a release may hold
+    # one): only the measure it copies is let pass. Each list is changed in the page alone.
+    for change, why in ((f"m.other_names = (m.other_names || []).concat([{json.dumps(crack['label'])}])", "has this name"),
+                        (f"m.definition = {json.dumps(crack['definition'])}", "has this definition")):
+        page.reload()
+        page.evaluate(f"() => {{ const m = DATA.lists.measures.find((x) => x.label === {json.dumps(other['label'])}); {change}; }}")
+        load_answers(page, EXAMPLE.name, example)
+        same(card(page, "2.1").locator('[data-notice="same-measure"] .notice-text').all_inner_texts(),
+             [f'"{other["label"]}" {why}. Stop the form. The request becomes a change to that measure.'],
+             f"the notice for the unchanged example when another measure {why}")
+        assert done.is_hidden(), f"the offer to sign off shows for the unchanged example when another measure {why}"
 
 
 def fold_print(s):
