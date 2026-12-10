@@ -13,7 +13,7 @@ Status: approved by the decision owner on 2026-11-24 ("goal yes"), recorded in `
 
 Each line ends **Met**, with the command or file that shows it, run against the final release commit, or **Blocked**, with the open question that stops it. A line that is neither is not done.
 
-1. **The baseline is untouched.** Branch `kpi-store/1.2` still points at `ddf6b68`, and check V1 passes (every 1.2 file matches the hash in its manifest).
+1. **The audited baseline is intact.** The 1,004-file migration snapshot is commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`, as confirmed in DSBP-DEC-0414. Check V1 verifies the pinned predecessor package hashes. The migration audit accounts for every tracked file in that snapshot.
 2. **All nine release checks pass.** `dsbp_checks.py` prints `pass` for V1 to V9 and exits 0 on the release candidate, with no check skipped. The test file shows each check failing on a deliberately broken copy.
 3. **Nothing is lost.** The migration map has exactly one row for each of the 707 baseline process IRIs, each with one status (retained, relabeled, modified, deprecated or excluded), and the counts add to 707 (check V2). The same holds for every term of the other 11 migrated modules, in that module's own map.
 4. **No company is left in the reference layer.** Check V5 passes against `registers/company-terms.csv`, in every migrated module. No concept is an MPC-built system, an MPC org unit or an MPC role title. Exceptions: none. A company name may appear only in `skos:example` or in the migration map.
@@ -47,7 +47,7 @@ DSBP-DEC-0407 advances shared skill revision `92493de` to final independent revi
 
 DSBP-DEC-0409 names Kimi 3.1 Pro for the shared review. DSBP-DEC-0410 records the approved shared pull request and maintained source pin. [Shared skills approval](registers/owner-answers/DSBP-DEC-0409-to-0410.md)
 
-DSBP-DEC-0412 approves Kimi 3.1 Pro for the downstream 1.0 release review. [Reviewer approval](registers/owner-answers/DSBP-DEC-0412.md)
+DSBP-DEC-0412 recorded Kimi 3.1 Pro as the downstream release reviewer. DSBP-DEC-0415 supersedes that designation with Claude Opus 5.5. DSBP-DEC-0414 confirms the audited 1,004-file migration snapshot after the 1.2 maintenance branch advanced. [Owner answers](registers/owner-answers/DSBP-DEC-0414-to-0415.md)
 
 ## Approval sequence
 
