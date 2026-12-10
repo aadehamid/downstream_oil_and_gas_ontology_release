@@ -22,7 +22,8 @@ structure silently: an image, inline HTML (also across lines), a comment inside 
 a reference-style link, a link with a title, a backslash escape, a code span opened with two backticks, a
 nested block quote, a tilde fence, a fence never closed, an indented code block and a Setext heading
 (unsupported()). The renderer started as
-the skills folder' scripts/build_playbook_html.py; the look is the stores runbook's (framed-sheet).
+the skills folder' scripts/build_playbook_html.py; the look is scripts/docs_template.html's
+one quiet reading page.
 """
 import glob
 import html
