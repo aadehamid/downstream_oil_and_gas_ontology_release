@@ -2,9 +2,9 @@
 
 Usage: python scripts/make_share_bundle.py <release folder> <new folder>
 
-The new folder holds every file that KEEP names and DROP does not, unchanged, except two files written new: a
-scripts/check.sh without the checks whose files the folder does not hold, and a decisions index that lists only the
-records the folder holds. A zip of the folder is written beside it, under the folder's name. The folder is built
+The new folder holds every file that KEEP names and DROP does not, unchanged, except three files written new: a
+scripts/check.sh without the checks whose files the folder does not hold, a scripts/pinned-tests.txt without the tests
+whose files it does not hold, and a decisions index that lists only the records the folder holds. A zip of the folder is written beside it, under the folder's name. The folder is built
 under a temporary name and renamed at the end, so a run that fails leaves neither the folder nor the zip. Rehearsals on copies of 1.2 showed that
 the folder passes its check, takes a KPI change and a new module, and passes its check again (KPI-DEC-0007). The
 parts left out are the tests of the commands, scripts and skills, the CI, the work records and the viewer builders.
@@ -77,6 +77,21 @@ def wanted(path):
     return any(fnmatch.fnmatch(path, k) for k in KEEP) and not any(fnmatch.fnmatch(path, d) for d in DROP)
 
 
+PINNED = "scripts/pinned-tests.txt"
+REWRITTEN = {"scripts/check.sh", PINNED, f"{DECISIONS}/README.md"}   # build() writes these three shortened
+
+
+def compare(src, share):
+    """How the folder share differs from the bundle of the release src: the files it should ship and lacks, the files
+    it holds and should not, and the shipped files whose bytes differ from the release's, leaving out the files in
+    REWRITTEN, which build() writes shortened. Three empty lists mean the folder ships exactly the release's files."""
+    src, share = Path(src), Path(share)
+    want = {p for p in files(src) if wanted(p)} | {"scripts/check.sh"}
+    have = set(files(share))
+    differ = sorted(p for p in want & have if p not in REWRITTEN and (src / p).read_bytes() != (share / p).read_bytes())
+    return sorted(want - have), sorted(have - want), differ
+
+
 SHARED_NOTE = ("# This is the shared folder's check: the release's check without the checks of the files the folder\n"
                "# leaves out. Those are the tests of the commands, scripts and skills, the skills' own checks, and the\n"
                "# checks of the documents' code blocks, links and stand-alone wording. The lines below describe the\n"
@@ -117,6 +132,26 @@ def short_check(text, has):
     return "\n".join(out) + "\n"
 
 
+def short_pinned(text, has):
+    """The pinned-tests list without the lines of a test file the bundle does not hold (has(path) is False), so
+    scripts/check-pinned.sh runs in the folder. The comment at the top stays. A later comment goes with the tests
+    under it, so it stays only when one of them does."""
+    out, comments, seen_test, after_test = [], [], False, False
+    for line in text.splitlines(keepends=True):
+        if line.startswith("#") or not line.strip():
+            if not seen_test:
+                out.append(line)
+                continue
+            if after_test:                # a comment after tests starts the next group
+                comments, after_test = [], False
+            comments.append(line)
+            continue
+        seen_test, after_test = True, True
+        if has(line.split("::", 1)[0]):
+            out += comments + [line]
+            comments = []
+    return "".join(out)
+
 LINK_ROW = re.compile(r"^\| \[[^]]+\]\(([^)#]+)\)")
 
 
@@ -127,7 +162,7 @@ def short_index(text, has):
 
 
 def build(src, work):
-    """Copies the kept files of src into the empty folder work and writes the two shortened files. Returns the count
+    """Copies the kept files of src into the empty folder work and writes the three shortened files. Returns the count
     of files copied."""
     kept = [p for p in files(src) if wanted(p)]
     for rel in kept:
@@ -138,6 +173,9 @@ def build(src, work):
     check.parent.mkdir(parents=True, exist_ok=True)
     with open(check, "w", encoding="utf-8", newline="\n") as f:
         f.write(short_check((src / "scripts" / "check.sh").read_text(encoding="utf-8"), has))
+    if has(PINNED):
+        with open(work / PINNED, "w", encoding="utf-8", newline="\n") as f:
+            f.write(short_pinned((src / PINNED).read_text(encoding="utf-8"), has))
     index = work / DECISIONS / "README.md"
     if index.exists():
         with open(index, "w", encoding="utf-8", newline="\n") as f:

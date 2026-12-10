@@ -23,6 +23,11 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import make_share_bundle as msb  # noqa: E402
 
+sys.path.insert(0, str(ROOT))
+from kpi_store.setup_check import find_bash  # noqa: E402  (Git Bash on Windows, not the Linux subsystem's launcher)
+
+BASH = find_bash()
+
 O = "business_architecture/ontology"
 
 
@@ -56,7 +61,7 @@ def test_every_pattern_names_a_file_of_the_release():
 
 @pytest.mark.parametrize("path", [
     # Each one is a file without which a rehearsal step failed (KPI-DEC-0007)
-    f"{O}/releases/previous/core/2.3.0/manifest.json",       # most modules require core 2.3.0
+    f"{O}/releases/previous/core/2.3.0/manifest.json",       # the builders read the earlier packages, such as core 2.3.0
     f"{O}/build/output/step2-identity-map.json",              # the organization builder reads it
     f"{O}/step4/scoped-sequence/shapes.ttl",                  # the projection manifest reads it
     f"{O}/kpi/test_measures.py",                              # apply runs the module's tests, in two folders
@@ -96,12 +101,13 @@ def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped
     short = msb.short_check(text, holds(shipped))
     script = tmp_path / "check.sh"
     script.write_text(short, encoding="utf-8", newline="\n")
-    done = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+    done = subprocess.run([BASH, "-n", str(script)], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     has = holds(shipped)
     assert [p for p in msb.PATH.findall(short) if not has(p)] == []
     assert not any(line.startswith("(cd skills") for line in short.splitlines())
     assert 'echo "all checks passed"' in short
+    assert "test_check_script" not in short    # no comment claims the scripts' tests, which the folder leaves out
     # The ontology's tests still run, and no list ends on a backslash before a line that is not part of it.
     assert f"{O}/kpi/test_measures.py" in short and f"{O}/population/test_population.py" in short
     # No comment is left to describe a check that is gone, and the note says what is left out.
@@ -186,6 +192,34 @@ def built(tmp_path_factory):
     return dst
 
 
+def test_the_pinned_list_names_every_shipped_pinned_test_and_no_other(built):
+    tests = lambda text: [line for line in text.splitlines() if line.strip() and not line.startswith("#")]  # noqa: E731
+    full = tests((ROOT / msb.PINNED).read_text(encoding="utf-8"))
+    short = tests((built / msb.PINNED).read_text(encoding="utf-8"))
+    assert short == [line for line in full if (built / line.split("::", 1)[0]).is_file()]
+    assert short and len(short) < len(full)    # the folder leaves some pinned test files out, and keeps some
+    # A comment stays only with a test it describes: none of a group whose tests are all left out.
+    text = (built / msb.PINNED).read_text(encoding="utf-8")
+    assert "doc_snippets.py" not in text and "kpi_store.intake build" not in text
+    assert text.startswith((ROOT / msb.PINNED).read_text(encoding="utf-8").split("\n", 4)[0])
+
+
+def test_the_short_pinned_list_keeps_a_comment_with_its_tests_only():
+    text = "# top\na.py::t\n# about b\nb.py::t\n# about c and d\nc.py::t\nd.py::t\n# about e\ne.py::t\n"
+    has = lambda path: path in {"a.py", "d.py"}  # noqa: E731
+    assert msb.short_pinned(text, has) == "# top\na.py::t\n# about c and d\nd.py::t\n"
+
+
+def test_compare_names_a_missing_an_extra_and_a_changed_file(built, tmp_path):
+    copy = tmp_path / "copy"
+    shutil.copytree(built, copy)
+    assert msb.compare(ROOT, copy) == ([], [], [])
+    (copy / "kpi_store" / "runner.py").unlink()
+    (copy / "stray.txt").write_text("not of the release\n", encoding="utf-8")
+    (copy / "HANDOUT.md").write_text("changed\n", encoding="utf-8")
+    assert msb.compare(ROOT, copy) == (["kpi_store/runner.py"], ["stray.txt"], ["HANDOUT.md"])
+
+
 def test_every_relative_link_of_the_bundle_points_at_a_file_it_holds(built):
     from doc_snippets_parts.links import broken_links
     assert broken_links(built) == []
@@ -234,17 +268,25 @@ def test_the_walkthrough_names_only_commands_that_exist():
         assert path.with_suffix(".py").is_file() or (path / "__main__.py").is_file(), module
 
 
-def personal_marks():
+# The names that a copy made for a test gives itself in its own Git settings: scripts/doc_snippets_parts/run.py's and
+# the CI jobs'. They are no person's, and "Document test" is a phrase the guides use.
+TEST_COPY_NAMES = {"Document test", "KPI Store test job", "Share job"}
+
+
+def personal_marks(root=ROOT):
     """What would point at the person who makes the bundle: their name, email, home folder and code host account,
     read from this machine and this copy at run time, so the test itself names no one."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     def git(*args):
         try:
-            return subprocess.check_output(["git", "-C", str(ROOT), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
+            return subprocess.check_output(["git", "-C", str(root), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
         except (subprocess.CalledProcessError, OSError):
             return ""
-    marks = {str(Path.home()), git("config", "user.email")}
-    marks |= {part for part in re.split(r"\W+", git("config", "user.name")) if len(part) >= 4}
+    # The whole name, not its words: a name such as "Mark Field" holds words every guide uses. Both the name this copy
+    # uses and the global one, since a copy made for a test sets a name of its own.
+    names = {" ".join(git("config", *scope, "user.name").split()) for scope in ((), ("--global",))}
+    marks = {str(Path.home()), git("config", "user.email"), git("config", "--global", "user.email")}
+    marks |= names - TEST_COPY_NAMES
     owner = re.search(r"github\.com[:/]([^/]+)/", git("remote", "get-url", "origin"))
     if owner:
         marks.add(owner.group(1))
@@ -255,19 +297,57 @@ def personal_marks():
 PERSONAL_PATHS = re.compile(r"(?<![\w])/(?:Users|home)/[A-Za-z][\w.-]*/|\b[A-Za-z]:\\Users\\[A-Za-z]|dropbox", re.IGNORECASE)
 
 
+def readable_text(path):
+    """The text of a file as a reader or a program could find it: every part of a workbook (its cells, shared strings,
+    comments and properties), the file itself when it is text, and None for another binary file."""
+    data = Path(path).read_bytes()
+    if str(path).endswith(".xlsx"):
+        with zipfile.ZipFile(path) as z:
+            data = b"\n".join(z.read(name) for name in z.namelist())
+    elif b"\0" in data[:4096]:
+        return None
+    return data.decode("utf-8", "replace")
+
+
+def marks_in(text, marks):
+    hits = [m.group(0) for m in PERSONAL_PATHS.finditer(text)]
+    hits += [m for m in marks if re.search(r"(?<![\w])" + re.escape(m) + r"(?![\w])", text, re.IGNORECASE)]
+    return sorted(set(hits))
+
+
 def test_the_bundle_holds_nothing_that_points_at_its_maker(built):
     marks = personal_marks()
     found = []
     for path in msb.files(built):
-        data = (built / path).read_bytes()
-        if path.endswith(".xlsx"):     # a workbook keeps its author's name in docProps/core.xml
-            with zipfile.ZipFile(built / path) as z:
-                data = z.read("docProps/core.xml") if "docProps/core.xml" in z.namelist() else b""
-        elif b"\0" in data[:4096]:
-            continue
-        text = data.decode("utf-8", "replace")
-        hits = [m.group(0) for m in PERSONAL_PATHS.finditer(text)]
-        hits += [m for m in marks if re.search(r"(?<![\w])" + re.escape(m) + r"(?![\w])", text, re.IGNORECASE)]
+        text = readable_text(built / path)
+        hits = marks_in(text, marks) if text is not None else []
         if hits:
-            found.append(f"{path}: {sorted(set(hits))[:3]}")
+            found.append(f"{path}: {hits[:3]}")
     assert not found, "files that point at a person or a machine:\n" + "\n".join(found)
+
+
+def test_the_maker_marks_hold_this_copys_own_name_but_not_a_test_copys(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    def named(name):
+        subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", name], check=True)
+        return personal_marks(tmp_path)
+    assert "Local Person" in named("Local  Person")
+    for name in TEST_COPY_NAMES:
+        assert name not in named(name)
+
+
+def test_a_name_in_a_workbook_cell_is_found(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    for where in ("cell", "comment"):
+        book = openpyxl.Workbook()
+        if where == "cell":
+            book.active["B2"] = "Prepared by Local Person"
+        else:
+            book.active["A1"] = "a figure"
+            book.active["A1"].comment = openpyxl.comments.Comment("checked", "Local Person")
+        book.save(tmp_path / f"{where}.xlsx")
+        assert marks_in(readable_text(tmp_path / f"{where}.xlsx"), ["Local Person"]) == ["Local Person"], where
+    clean = openpyxl.Workbook()
+    clean.active["A1"] = "Crack spread"
+    clean.save(tmp_path / "clean.xlsx")
+    assert marks_in(readable_text(tmp_path / "clean.xlsx"), ["Local Person"]) == []

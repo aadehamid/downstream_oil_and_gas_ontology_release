@@ -389,10 +389,9 @@ Do these steps, in this order, after a change of sections 3 to 5 or 9. Sections 
 
    You are done when its last line reads `all checks passed`. A line that starts `FAIL a store request` comes from a test that fails a write on purpose, and is expected.
 
-   Two notes can come before that line after a change. Neither asks you to do anything:
+   After a change, this note can come before that line: `note: projection-report.json describes an earlier build.` It does not fail the check. The release keeps a record of the last Neo4j load, and that record still describes the release before your change. You may leave it. It goes away once step 2 has loaded the stores and you record that load in the release, as the runbook's section "Record the load's report in the release folder" shows. Recording changes three files in `business_architecture/ontology/projection/`: `inferred.nt`, `projection-manifest.json` and `projection-report.json`. Commit them before your next change, because the apply command refuses a folder with changes that are not committed.
 
-   - `note: the release changed since the documents were written, so this check ran no block.` The guides' examples show the release before your change, so the check leaves them out.
-   - `note: projection-report.json describes an earlier build.` The release's record of a Neo4j load describes the release before your change. Step 2 loads the stores, and step 3 says whether they are current. The note can show again on later checks: the runner writes its own record in the local folder, not in the release.
+   In the full release, not the shared folder, the check can also print `note: the release changed since the documents were written, so this check ran no block.` The guides' examples then show the release before your change. Bringing them up to date is the maintainers' job, and the note names the file that says how.
 
 2. Load the stores. Go back to PowerShell, in the release folder.
 

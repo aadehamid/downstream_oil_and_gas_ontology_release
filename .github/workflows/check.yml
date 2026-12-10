@@ -195,16 +195,13 @@ jobs:
           echo "SHARE=$RUNNER_TEMP/unpacked/kpi-store-share" >> "$GITHUB_ENV"
       - name: the folder's code is the release's code
         run: |
-          python - "$SHARE" <<'PY'
+          PYTHONDONTWRITEBYTECODE=1 python - "$SHARE" <<'PY'
           import sys
-          from pathlib import Path
-          share = Path(sys.argv[1])
-          rewritten = {"scripts/check.sh", "business_architecture/domain/kpi-store-decisions/README.md"}
-          files = [p for p in share.rglob("*") if p.is_file()]
-          differ = [p.relative_to(share).as_posix() for p in files
-                    if p.relative_to(share).as_posix() not in rewritten and p.read_bytes() != Path(p.relative_to(share)).read_bytes()]
-          print(f"{len(files)} files, {len(rewritten)} rewritten on purpose, {len(differ)} that differ: {differ}")
-          sys.exit(1 if differ else 0)
+          sys.path.insert(0, "scripts")
+          import make_share_bundle as msb
+          missing, extra, differ = msb.compare(".", sys.argv[1])
+          print(f"missing: {missing}\nextra: {extra}\ndiffer: {differ}")
+          sys.exit(1 if missing or extra or differ else 0)
           PY
       - name: the handout's install line, and the folder in Git
         working-directory: ${{ env.SHARE }}
@@ -218,6 +215,9 @@ jobs:
       - name: the folder's check
         working-directory: ${{ env.SHARE }}
         run: bash scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/check-before.log"; grep -q '^all checks passed$' "$RUNNER_TEMP/check-before.log"
+      - name: the folder's pinned tests, which pass before any change
+        working-directory: ${{ env.SHARE }}
+        run: bash scripts/check-pinned.sh
       - name: a new KPI, from a signed form to a commit
         working-directory: ${{ env.SHARE }}
         run: |
@@ -317,8 +317,7 @@ jobs:
   #   from11r the same move, with one decision changed: this release leaves one column-case row undecided, which 1.1
   #          accepted, so it builds a graph that differs from the one 1.1 copied to Enterprise. The second run must
   #          stop at Enterprise and change nothing there; the runner with --from enterprise --replace-enterprise must
-  #          then replace 1.1's nodes, and each store must read current. This is the handout's "Coming from KPI
-  #          Store 1.1", step 4. Part reset replaces a copy of this release's own graph made incomplete.
+  #          then replace 1.1's nodes, and each store must read current. This is KPI-DEC-0006, item 4b. Part reset replaces a copy of this release's own graph made incomplete.
   # What this job does not run is in scripts/DOC-SNIPPETS.md, "Blocks the test does not run".
   stores:
     needs: sign-in
@@ -424,10 +423,11 @@ jobs:
       - name: Java and the Databricks command line, unpacked from their zips
         run: |
           cd "$LOCAL"
-          unzip -q dl/temurin-jdk-21.zip
+          # Python's zipfile, not unzip: some windows-2025 images ship Git Bash without it.
+          python -m zipfile -e dl/temurin-jdk-21.zip .
           mv jdk-21* jdk-21
           mkdir databricks-cli
-          unzip -q dl/databricks-cli.zip -d databricks-cli
+          python -m zipfile -e dl/databricks-cli.zip databricks-cli
           [ -f databricks-cli/databricks.exe ] || mv "$(find databricks-cli -name databricks.exe | head -n 1)" databricks-cli/databricks.exe
           jdk-21/bin/java.exe -version
           databricks-cli/databricks.exe --version

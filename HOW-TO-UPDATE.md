@@ -2698,6 +2698,7 @@ A place you miss fails a check, or leaves the module out of a store without a wo
 | `business_architecture/ontology/competency-questions.md` | The new question, numbered after the last one. |
 | `business_architecture/ontology/MODULES.md` | A row in the table of what each package is built from, and a section with an example that starts with a `module:` comment line. The example's triples must be in the released package. |
 | `scripts/build_docs_html.py` | The module's folder in `MODULE_READMES`, so that its README gets a page. |
+| `CODE-WALKTHROUGH.md` | A row at the end of the module table: the module's name, what it describes, and its folder. |
 
 Two more places apply to some modules only. Add a row to `scripts/epm_facts.py`, in the `coverage` table, when processes link to the module and you want them counted. Add the module to `depends_on` of `integration` at the next release of `integration`, if `integration` links to it.
 
