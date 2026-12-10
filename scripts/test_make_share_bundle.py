@@ -23,6 +23,11 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import make_share_bundle as msb  # noqa: E402
 
+sys.path.insert(0, str(ROOT))
+from kpi_store.setup_check import find_bash  # noqa: E402  (Git Bash on Windows, not the Linux subsystem's launcher)
+
+BASH = find_bash()
+
 O = "business_architecture/ontology"
 
 
@@ -96,7 +101,7 @@ def test_the_short_check_is_a_valid_script_that_names_only_shipped_files(shipped
     short = msb.short_check(text, holds(shipped))
     script = tmp_path / "check.sh"
     script.write_text(short, encoding="utf-8", newline="\n")
-    done = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+    done = subprocess.run([BASH, "-n", str(script)], capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
     has = holds(shipped)
     assert [p for p in msb.PATH.findall(short) if not has(p)] == []
@@ -253,8 +258,8 @@ def personal_marks():
             return subprocess.check_output(["git", "-C", str(ROOT), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
         except (subprocess.CalledProcessError, OSError):
             return ""
-    marks = {str(Path.home()), git("config", "user.email")}
-    marks |= {part for part in re.split(r"\W+", git("config", "user.name")) if len(part) >= 4}
+    # The whole name, not its words: a name such as "KPI Store test job" or "Mark Field" holds words every guide uses.
+    marks = {str(Path.home()), git("config", "user.email"), " ".join(git("config", "user.name").split())}
     owner = re.search(r"github\.com[:/]([^/]+)/", git("remote", "get-url", "origin"))
     if owner:
         marks.add(owner.group(1))
