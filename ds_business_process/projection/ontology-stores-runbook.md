@@ -3,8 +3,8 @@
 Use this runbook to rehearse a release against disposable stores. Record the
 evidence under the same source commit and package index throughout the run.
 Obtain approval of the exact preview for the issued cut and authorization
-for the target rehearsal before writing to the owner's stores. Use the
-rehearsal results for final publication approval. [Approval sequence](../GOAL.md#approval-sequence)
+for the target rehearsal before writing to the owner's stores. Record
+the required rehearsal results before final publication approval. [Approval sequence](../GOAL.md#approval-sequence)
 
 ## Prepare the checkout and operator workspace
 
@@ -169,7 +169,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 Use the owner's authorization for the selected package, target identities
 and permitted writes before following this section in the target
-environment. Retain the required rehearsal evidence for final
+environment. Record the required rehearsal evidence before final
 publication approval. [Approval sequence](../GOAL.md#approval-sequence)
 
 If the target operator uses the Databricks CLI, install it on the approved
