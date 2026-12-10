@@ -1354,7 +1354,7 @@ function refresh() {
   if (!FORMS.includes(view)) return;
   const held = current();
   const answers = held.answers;
-  let formLeft = 0, formFolded = 0;
+  let formLeft = 0, formFolded = 0, formRouted = 0;
   let elsewhere = "";            // the module that already holds the KPI's name as a term, when one does
   let mayConflict = false;       // true when that term and the KPI both have a definition, so the two may differ
   for (const section of DATA.sections.filter((s) => s.form === view)) {
@@ -1430,6 +1430,7 @@ function refresh() {
     const text = (routed.length ? routes + (missing ? " · " + left(missing) : "") : left(missing)) + (optional ? ` · ${optional} optional unanswered` : "");
     formLeft += missing;
     formFolded += folded;
+    formRouted += routed.length;
     const toggle = node.querySelector('[data-part="optional-toggle"]');
     const isOpen = openOptional.has(section.id);
     // An open section keeps its button while it has optional questions without an answer, so that closing it folds
@@ -1461,7 +1462,8 @@ function refresh() {
   $("sections-now").dataset.form = left(formLeft);
   const done = document.querySelector('[data-part="required-done"]');
   if (done) {
-    done.hidden = formLeft > 0 || !formFolded;
+    // A routed section says to stop, so the page offers no sign-off while one is routed.
+    done.hidden = formLeft > 0 || formRouted > 0 || !formFolded;
     done.querySelector("p").textContent = `All required questions are answered. You can sign off now, or answer the ${formFolded} optional ${formFolded === 1 ? "question" : "questions"} that are folded.`;
   }
   const signers = DATA.sign_off.signer.filter((s) => s.forms.includes(view));

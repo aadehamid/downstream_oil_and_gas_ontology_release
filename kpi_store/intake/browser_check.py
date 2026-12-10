@@ -952,6 +952,11 @@ def required_first(s):
     assert card(page, "1.3").is_visible(), "the example's answered 1.3 is folded"
     assert card(page, "1.6").is_hidden(), "the example's unanswered 1.6 is in sight"
     holds(done.inner_text(), "All required questions are answered", "the offer once the required answers are done")
+    # A section that routes the request says to stop, so the offer goes while it is routed.
+    choose(page, "1.5", "customer")
+    assert done.is_hidden(), "the offer to sign off shows while section 1 routes the request"
+    choose(page, "1.5", "market-price")
+    assert done.is_visible(), "the offer does not come back once section 1 no longer routes the request"
     done.locator("button").click()
     assert page.locator('[data-part="show-optional"]').is_checked() and card(page, "1.6").is_visible(), "the offer does not open the optional questions"
     assert done.is_hidden(), "the offer stays after the optional questions are open"
