@@ -166,6 +166,11 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigrap
 
 ## After approval
 
+Use the owner's authorization for the selected package, target identities
+and permitted writes before following this section in the target
+environment. Retain the required rehearsal evidence for final
+publication approval. [Approval sequence](../GOAL.md#approval-sequence)
+
 If the target operator uses the Databricks CLI, install it on the approved
 workstation. On Windows, use the Databricks WinGet package or an approved
 CLI binary. Check the CLI version before using the workspace profile.
@@ -185,7 +190,8 @@ workspace, approved target and result of the permissions check in the run eviden
 
 Use the approved selection and the owner's recorded target identities.
 Run the read-only checks and resolve any discrepancy before an approved
-write. The owner runs the first Databricks load from the indexed notebook.
+write. After publication, the owner runs the first live Databricks load
+from the indexed notebook.
 [Neo4j content check](README.md#check-the-neo4j-projection-without-writing)
 · [Fuseki content check](README.md#check-a-dedicated-local-dataset)
 · [Databricks content check](README.md#check-replace-or-reset-the-databricks-table)

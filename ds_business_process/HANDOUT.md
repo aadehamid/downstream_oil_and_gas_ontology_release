@@ -44,7 +44,7 @@ Use one verified package selection throughout. Start from the clean checkout tha
 
 For an already running local Fuseki dataset, verify its URL and reserve it for this operation before any write. A reset drops the matching named graphs. Get authorization for that dataset and stop other writers before reset. [Dedicated dataset instructions](projection/README.md#check-a-dedicated-local-dataset)
 
-Load the target stores after release approval. The release owner runs the first Databricks load. Check which target setup and recovery procedures still need verification. [Open store procedures](KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
+Obtain authorization for the selected package and target operations before rehearsing on the owner's stores. Keep the results for final publication approval. The owner runs the first live Databricks load after publication. [Approval sequence](GOAL.md#approval-sequence) [Open store procedures](KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps)
 
 ## Refresh the files people use
 

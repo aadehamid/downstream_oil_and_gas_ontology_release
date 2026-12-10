@@ -111,8 +111,10 @@ commit in the release pull request. Record the disposable Neo4j and Fuseki
 results separately, with the same source commit and preview-index hash.
 Use the indexed-package [store runbook](../../projection/ontology-stores-runbook.md)
 for that rehearsal. The optional hosted stores job exercises predecessor
-procedures. Its result applies to those procedures. Release approval
-precedes any load into the owner's target stores.
+procedures. Its result applies to those procedures. Before target
+rehearsal, obtain authorization for the selected package, target stores
+and permitted operations. Submit the rehearsal results for the owner's
+final publication approval. [Approval sequence](../../GOAL.md#approval-sequence)
 
 Save the approval as a JSON cut plan. Include `format` with value `1`,
 `sourceCommit` from the approved index, `previewIndexSha256` for the exact

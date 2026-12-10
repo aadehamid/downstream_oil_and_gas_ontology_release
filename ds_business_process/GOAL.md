@@ -49,6 +49,18 @@ DSBP-DEC-0409 names Kimi 3.1 Pro for the shared review. DSBP-DEC-0410 records th
 
 DSBP-DEC-0412 approves Kimi 3.1 Pro for the downstream 1.0 release review. [Reviewer approval](registers/owner-answers/DSBP-DEC-0412.md)
 
+## Approval sequence
+
+1. Obtain the owner's approval of the exact preview before cutting the
+   issued selection. Obtain authorization for the specific target
+   rehearsal and its permitted writes and reset scope before using the
+   owner's stores.
+2. Record the authorized target rehearsal results required by line 11.
+   Verify Databricks through tests and an offline dry run for this gate.
+3. Obtain the owner's final publication approval under line 13 once the
+   release evidence is complete. The owner runs the first live Databricks
+   load after publication.
+
 ## Owner's steps after the release
 
 - Following the runbook in the target environment, including the first Databricks load, which no test here can stand in for.
