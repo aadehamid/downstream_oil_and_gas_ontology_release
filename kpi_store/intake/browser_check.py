@@ -1016,6 +1016,7 @@ def offer(s):
     crack = next(m for m in MEASURES if m["notation"] == example["example_of"])
     same(len(stops(other["label"], crack["definition"])), 2, "the measures named for another measure's name and the example's definition")
     same(len(stops(crack["label"], other["definition"])), 2, "the measures named for the example's name and another measure's definition")
+    same(len(stops("---", crack["definition"])), 1, "the measures named for a name of punctuation alone and the example's definition")
     # The example passes as the example only while its name and its definition are the measure's own: with another
     # definition it is a new request named like a measure the ontology holds. A new name with the definition of a
     # measure the ontology holds stops the form too.

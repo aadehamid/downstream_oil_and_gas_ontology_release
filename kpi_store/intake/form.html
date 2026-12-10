@@ -1399,11 +1399,12 @@ function refresh() {
       if (q.id === "2.1") {
         // As the check decides (check.py, _derived): every measure with this name or this definition stops the form,
         // except the measure that a shipped example copies, while its name and its definition are still that measure's.
-        const name = norm(values(answers, "2.1")[0] || "");
+        const given = values(answers, "2.1")[0] || "";   // the check scans for any answer, even one like "---"
+        const name = norm(given);
         const definition = norm(values(answers, "2.2")[0] || "");
         const own = (m) => definition && definition === norm(m.definition || "");
         const example = held.example_of && DATA.lists.measures.find((m) => m.notation === held.example_of && name === norm(m.label) && own(m));
-        for (const m of name ? DATA.lists.measures : []) {
+        for (const m of given ? DATA.lists.measures : []) {
           if (m === example) continue;
           if ([m.label].concat(m.other_names || []).some((n) => norm(n) === name)) same.push([m, "has this name"]);
           else if (own(m)) same.push([m, "has this definition"]);
