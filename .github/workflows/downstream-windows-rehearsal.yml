@@ -90,7 +90,7 @@ jobs:
             ${{ runner.temp }}/dsbp-win/evidence/neo4j/rehearsal.json
             ${{ runner.temp }}/dsbp-win/evidence/neo4j/neo4j-*-check.json
             ${{ runner.temp }}/dsbp-win/evidence/neo4j/projection/projection-report.json
-            ${{ runner.temp }}/dsbp-win/evidence/neo4j/explore-report*.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/projection/explore-report*.json
             ${{ runner.temp }}/dsbp-win/evidence/neo4j/walks.json
             ${{ runner.temp }}/dsbp-win/evidence/projection/indexed-projection.json
             ${{ runner.temp }}/dsbp-win/evidence/fuseki/*-load.json
