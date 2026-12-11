@@ -24,8 +24,8 @@ STEPS = {
     "rehearse_databricks.py": 0,
     "sync_store_reports.py": 1,
 }
-PREVIEW_INDEX_SHA256 = "eb4a765eb40776ee2f5e491f415fc5abe8d0e60dfe6f3bba742e444f2bacb837"
-ISSUED_INDEX_SHA256 = "bff7482733492397cf59cdccbe4a52835d0d1a80d2cbe73f0df362a3db24621a"
+PREVIEW_INDEX_SHA256 = "26f3a8b7775433447fb53f89ecaf5669fb7f9cab734de5afcc61eac9529a1b52"
+ISSUED_INDEX_SHA256 = "76f5edd0fe4288f203c1d088e19534ab98b141180d9189066e638c442c4b7d76"
 EXPECTED_QUADS = 35615
 REQUIRED_REPORTS = (
     "projection/indexed-projection.json",

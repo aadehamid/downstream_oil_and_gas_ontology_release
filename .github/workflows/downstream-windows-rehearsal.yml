@@ -16,7 +16,7 @@ jobs:
       run:
         shell: bash
     env:
-      RELEASE_SOURCE: 35a4cd40fcec586d9123677ae6de1900bc898323
+      RELEASE_SOURCE: 8faef34e4a285d864e3bb6526e8ba7df571886f7
       SKILL_SOURCE: 1e0d13aa7309e1c756444738d888ef0d33e3b7b0
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONIOENCODING: utf-8
