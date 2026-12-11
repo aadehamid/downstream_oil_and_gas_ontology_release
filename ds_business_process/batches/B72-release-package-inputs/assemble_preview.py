@@ -162,7 +162,7 @@ def assemble_selection(out, versions, *, issue=None, approval_bytes=None, verify
                 "sources": [str(selected_source)], "shapes": [str(shapes)],
                 "requires": requires,
                 "rights": PREVIEW_RIGHTS if preview else ISSUED_RIGHTS,
-                "notice": str(stage / NOTICE.name),
+                "notice": (stage / NOTICE.name).as_posix(),
             }
             if preview:
                 answers.update(changes=preview_change_lines(notes, module, version, requires), known_gaps=PREVIEW_GAPS)
