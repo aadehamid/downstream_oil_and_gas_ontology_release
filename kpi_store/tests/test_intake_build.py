@@ -660,5 +660,6 @@ def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes(
     assert check_module.main([]) == 0
     printed = capsys.readouterr().out
     readme = (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8")
-    shown = readme.split("python kpi_store/intake/browser_check.py\n```\n\n```text expect\n", 1)[1].split("\n```", 1)[0]
-    assert shown.splitlines() == printed.splitlines()
+    shown = re.search(r"python kpi_store/intake/browser_check\.py\n```\s*```text expect\n(.*?)\n```", readme, re.S)
+    assert shown, "the README no longer shows the browser check's command and its output"
+    assert shown.group(1).splitlines() == printed.splitlines()
