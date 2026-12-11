@@ -567,12 +567,12 @@ def b34_gap_errors(rows, staged_sources):
             ))
             merged = re.fullmatch(
                 r"Merged in personal-agent-skills (?P<commit>[0-9a-f]{7}) "
-                r"and staged for release\. See (?P<guide>[^:]+):[1-9][0-9]*\.",
+                r"and staged for release(?: from (?P<staged>[0-9a-f]{7}))?\. See (?P<guide>[^:]+):[1-9][0-9]*\.",
                 status,
             )
             if merged and merged["guide"] == B34_STAGED_GUIDES[ident]:
                 pinned = staged_sources.get(f"skills/{merged['guide']}", "")
-                valid_status = pinned.startswith(merged["commit"])
+                valid_status = pinned.startswith(merged["staged"] or merged["commit"])
         if not valid_status:
             errors.append((ident, "status"))
     return errors
@@ -599,6 +599,12 @@ def test_the_skill_gap_check_rejects_a_shifted_row_and_unverified_completion(rec
     broken["SG-57"] = recorded_skill_gaps["SG-66"]
     broken["SG-58"] = {**broken["SG-58"], "status": "closed"}
     assert b34_gap_errors(broken, staged_skill_sources) == [("SG-57", "origin"), ("SG-58", "status")]
+    stale_pin = recorded_skill_gaps.copy()
+    stale_pin["SG-56"] = {
+        **stale_pin["SG-56"],
+        "status": re.sub(r"(?<=for release from )[0-9a-f]{7}", "deadbee", stale_pin["SG-56"]["status"]),
+    }
+    assert b34_gap_errors(stale_pin, staged_skill_sources) == [("SG-56", "status")]
     assert b34_gap_errors(recorded_skill_gaps, {"skills/ontology/references/quality.md": "0" * 40}) == [
         ("SG-56", "status"), ("SG-58", "status"), ("SG-59", "status"),
     ]
