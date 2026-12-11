@@ -4,10 +4,14 @@ The tests that compare the committed files with the release packages as shipped 
 scripts/pinned-tests.txt, because a cut or a new module version makes them stale until the pack is rebuilt.
 Every expected value here is written by hand from the catalogue or from the release packages.
 """
+import contextlib
+import importlib.util
 import io
 import json
 import re
 import shutil
+import sys
+import types
 
 import jsonschema
 import pytest
@@ -635,3 +639,29 @@ def test_an_example_named_to_land_outside_the_pack_is_refused(tmp_path, capsys):
     assert main(["build", "--pack", str(pack)]) == 2
     assert "is not inside the pack folder" in capsys.readouterr().err
     assert not (tmp_path / "escaped.json").exists() and not (tmp_path / "escaped.xlsx").exists()
+
+
+def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes(monkeypatch, capsys):
+    """kpi-intake/README.md shows the browser check's output. scripts/check.sh does not run that check, because it needs
+    a browser; the document test runs it with DOC_SNIPPETS_SLOW=1. So this test runs the check's own main() with a
+    stand-in for the browser, in which every proof passes, and compares what it prints with the README's example. The
+    check does not install playwright, so a stand-in module takes its place."""
+    sync_api = types.ModuleType("playwright.sync_api")
+    sync_api.sync_playwright = contextlib.nullcontext
+    monkeypatch.setitem(sys.modules, "playwright", types.ModuleType("playwright"))
+    monkeypatch.setitem(sys.modules, "playwright.sync_api", sync_api)
+    spec = importlib.util.spec_from_file_location("browser_check", ROOT / "kpi_store" / "intake" / "browser_check.py")
+    check_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_module)
+    browser = types.SimpleNamespace(close=lambda: None)
+    monkeypatch.setattr(check_module, "launch", lambda playwright, channels: browser)
+    monkeypatch.setattr(check_module, "Session", lambda browser, page, shots: types.SimpleNamespace(errors=[], requests=[]))
+    monkeypatch.setattr(check_module, "PROOFS", [(name, lambda session: None) for name, _ in check_module.PROOFS])
+    assert check_module.main([]) == 0
+    printed = capsys.readouterr().out
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from doc_snippets_parts.extract import extract   # the document test's own reader of fenced blocks
+    blocks, _ = extract("kpi-intake/README.md", (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8"))
+    runs = [i for i, b in enumerate(blocks) if b.tag == "run" and "kpi_store/intake/browser_check.py" in b.body]
+    assert len(runs) == 1 and blocks[runs[0] + 1].tag == "expect", "the README no longer shows the check and its output"
+    assert blocks[runs[0] + 1].body.splitlines() == printed.splitlines()

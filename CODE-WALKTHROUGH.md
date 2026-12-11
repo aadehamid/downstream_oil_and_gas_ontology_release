@@ -123,11 +123,12 @@ The other files are the steps the runner calls, such as `load_fuseki.py` and `lo
 | `technical-graph` | The kinds of thing built on the data platform: tables, views, pipelines, checks | `technical-graph/` |
 | `logical-model` | Logical data models and their links to the ontology | `logical-model/` |
 
-Three folders beside them hold no module of their own:
+These folders beside them hold no module of their own:
 
 - `apqc/`: the element list of the APQC process framework, which the core module's processes cite.
 - `provenance/`: the pattern that links a process to one run of it in a system that uses the ontology.
 - `discovery-runs/`: one record of each discovery report that was cut into the ontology. The cut writes it.
+- `approvals/`: the approval of each change that `apply` makes and of each release made by hand. A correction cut records its approval in `discovery-runs/` instead. The release does not ship it. `apply` makes it when it writes a form's approval record there, and for a release you make by hand you make it yourself and write the approval in it (`HOW-TO-UPDATE.md`, "The release steps", step 3).
 
 Beside the module folders are also the documents that explain the whole ontology: `epm-ontology-guide.html` (what the ontology is for), `epm-walkthrough.html` (how it was built), `MODULES.md` and `competency-questions.md` (the questions the ontology must answer).
 
@@ -135,7 +136,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` changes a module's tables and rebuilds it. The full check runs every module's tests.
 
-**Do you edit it?** No. A form and `apply` make each change, so every change is checked, versioned and recorded.
+**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for, or new wording of a definition that the term-change form does not take, such as a lane's. For those, `HOW-TO-UPDATE.md` says which source to change by hand ("Change a concept's definition" for a definition) and how to release it ("The release steps").
 
 ## 5. `business_architecture/ontology/release/`: the builders
 
@@ -156,7 +157,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 ## 6. `business_architecture/ontology/releases/`: the packages
 
-**What is in it:** one folder per module, and in it one folder per version, such as `releases/kpi/1.3.0/`. Each version folder is one package:
+**What is in it:** one folder per module, and in it one folder per version, such as `releases/kpi/<version>/`. Each version folder is one package:
 
 - `<module>.ttl`: the module's terms, in Turtle. This is the file the stores load.
 - `<module>.jsonld`: the same terms, in JSON-LD.
@@ -170,7 +171,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` writes a new version folder here. The runner loads the current ones. The sync check compares the stores with them.
 
-**Do you edit it?** Never. A package is written once, by `apply`.
+**Do you edit it?** Never. A package is written once, by `apply` or by the builder that the release steps run.
 
 ## 7. The checks: `regression/`, `validation/`, `build/` and `step4/`
 

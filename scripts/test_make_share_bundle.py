@@ -248,11 +248,52 @@ def test_the_walkthrough_names_each_folder_a_reader_meets(shipped):
     assert missing == [], f"folders the walkthrough does not name: {missing}"
 
 
+# The folders the update guide tells the reader to make ("Make the folder `...`"), as paths from the top of the
+# release. The release does not ship them, and the walkthrough names them so that a reader who has one finds it
+# explained.
+UPDATE_GUIDE = (ROOT / "HOW-TO-UPDATE.md").read_text(encoding="utf-8")
+MADE_BY_THE_READER = {n.replace("\\", "/").rstrip("/") + "/" for n in re.findall(r"Make the folder `([^`]+)`", UPDATE_GUIDE)}
+
+
+def walkthrough_names():
+    """Every folder the walkthrough names, as (the name as written, the name as a path from the top of the release).
+    A heading's own names count. A section whose heading names one folder, such as
+    "## 4. `business_architecture/ontology/`: the modules", holds the short names of what is in that folder, so a
+    short name there is read under it; a name that is already a whole path is kept as written."""
+    names, base = [], ""
+    for line in WALKTHROUGH.splitlines():
+        if line.startswith("## "):
+            heading = re.findall(r"`([\w./<>-]+/)`", line)
+            names += [(name, name) for name in heading]
+            base = heading[0] if len(heading) == 1 else ""   # a heading that names several folders sets none
+            continue
+        for name in re.findall(r"`([\w./<>-]+/)`", line):
+            whole = name if name.startswith(("business_architecture/", "kpi_store/", "skills/", "scripts/")) else base + name
+            names.append((name, whole))
+    return names
+
+
 def test_every_folder_the_walkthrough_names_ships(shipped):
     have = folders(shipped)
-    gone = sorted(n for n in NAMED if "<" not in n and not any(f == n.rstrip("/") or f.endswith("/" + n.rstrip("/"))
-                                                               for f in have))
+    gone = sorted(n for n, whole in walkthrough_names()
+                  if "<" not in n and whole not in MADE_BY_THE_READER
+                  and not any(f == n.rstrip("/") or f.endswith("/" + n.rstrip("/")) for f in have))
     assert gone == [], f"the walkthrough names folders the bundle does not ship: {gone}"
+
+
+def test_the_walkthrough_names_each_folder_the_update_guide_makes():
+    """The test reads the guide's instruction "Make the folder `...`". If the guide words it otherwise, the first
+    assertion fails and says so, rather than the test passing with nothing to check."""
+    assert MADE_BY_THE_READER, "the update guide no longer says which folder to make; update this test"
+    assert sorted(MADE_BY_THE_READER - {whole for _, whole in walkthrough_names()}) == []
+
+
+def test_the_walkthrough_names_no_folder_that_a_release_moves():
+    """A version folder moves to releases/previous/ at the module's next release, so a name such as
+    releases/kpi/1.3.0/ or 1.3.0/ is wrong after the first change. Name it with a placeholder, such as <version>.
+    A folder already in releases/previous/ stays where it is."""
+    assert sorted(n for n, whole in walkthrough_names()
+                  if re.search(r"(^|/)\d+\.\d+\.\d+/", n) and "releases/previous/" not in whole) == []
 
 
 def test_the_module_table_lists_every_released_module():

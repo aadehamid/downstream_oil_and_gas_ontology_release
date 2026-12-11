@@ -1894,15 +1894,16 @@ all checks passed</code></pre></dd>
 <dl class="parts">
 <dt>Prerequisites</dt><dd>uv. No store and no Java for the check.</dd>
 <dt>Files to open, in this order</dt><dd><ol class="files"><li><code>business_architecture/ontology/projection/README.md</code>: the full procedure</li><li><code>business_architecture/ontology/projection/pipeline.py</code>: build and record</li><li><code>business_architecture/ontology/projection/projection-manifest.json, projection-report.json, inferred.nt</code>: the committed result</li><li><code>business_architecture/ontology/projection/test_pipeline.py</code>: the tests</li></ol></dd>
-<dt>Commands</dt><dd><pre data-snippet="bash run=slow"><code>(cd business_architecture/ontology/projection &amp;&amp; uv run -q --no-project --with rdflib --with pyshacl python pipeline.py build --verify)</code></pre><pre data-snippet="text expect"><code>...
-Step 1 passed; loadable.nt 37233 triples, inferred.nt 2
-projection-manifest.json is current</code></pre></dd>
+<dt>Commands</dt><dd><pre data-snippet="bash run=slow"><code>(cd business_architecture/ontology/projection &amp;&amp; uv run -q --no-project --with rdflib --with pyshacl --with jsonschema python pipeline.py build --verify)</code></pre><pre data-snippet="text expect"><code>...
+Step 1 passed; loadable.nt &lt;count&gt; triples, inferred.nt 2
+projection-manifest.json is current
+neo4j-spec.json is current and conforms to the specification's 1.1.0 schema</code></pre></dd>
 <dt>What you should see</dt><dd><code>projection-manifest.json</code> is current. After a driver run on this release, <code>pipeline.py record --run &lt;driver out&gt;</code> takes that run's figures into the projection folder; the last recorded load holds 4,237 nodes and 22,312 relationships.</dd>
 <dt>How to check it worked</dt><dd><code>pipeline.py build --verify</code> and <code>test_pipeline.py</code> in <code>scripts/check.sh</code>.</dd>
 <dt>What it enables next</dt><dd>Inputs the driver can load.</dd>
 <dt>Explained in</dt><dd><a href="#projections">Projections and stores</a></dd>
 <dt>Files in the File map</dt><dd><a href="#fm-projection">Projections and stores</a></dd>
-</dl><div class="ex"><p><strong>Try it: Check the inputs.</strong> <code>uv run --with rdflib --with pyshacl python pipeline.py build --verify</code>. Expect <code>projection-manifest.json is current</code>. Teaches: the checks that need no database.</p></div>
+</dl><div class="ex"><p><strong>Try it: Check the inputs.</strong> In <code>business_architecture/ontology/projection</code>, run <code>uv run --with rdflib --with pyshacl --with jsonschema python pipeline.py build --verify</code>. Expect <code>projection-manifest.json is current</code>. Teaches: the checks that need no database.</p></div>
 </li>
 <li class="stepcard rise" id="s-25">
 <h4>Load the local Neo4j with the skill driver</h4>
