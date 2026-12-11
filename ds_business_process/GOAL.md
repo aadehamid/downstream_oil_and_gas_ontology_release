@@ -49,6 +49,8 @@ DSBP-DEC-0409 names Kimi 3.1 Pro for the shared review. DSBP-DEC-0410 records th
 
 DSBP-DEC-0412 recorded Kimi 3.1 Pro as the downstream release reviewer. DSBP-DEC-0415 supersedes that designation with Claude Opus 5.5. DSBP-DEC-0414 confirms the audited 1,004-file migration snapshot after the 1.2 maintenance branch advanced. [Owner answers](registers/owner-answers/DSBP-DEC-0414-to-0415.md)
 
+DSBP-DEC-0417 changes the Windows target for lines 10 to 12. Run the Windows validation on GitHub with disposable stores. The owner will run the final load on a different Windows machine after publication. DSBP-DEC-0418 supplies the conditional publication approval in line 13. Record the release checks and independent review before publishing. [Owner direction](registers/owner-answers/DSBP-DEC-0417-to-0418.md)
+
 ## Approval sequence
 
 1. Obtain the owner's approval of the exact preview before cutting the

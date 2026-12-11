@@ -406,6 +406,8 @@ IDs are given in the order the decisions were recorded, so a decision can carry 
 | DSBP-DEC-0414 | Keep the audited migration baseline | Use the 1,004-file snapshot at `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` for downstream 1.0. | [Owner answer](owner-answers/DSBP-DEC-0414-to-0415.md) | 2026-12-10, project thread |
 | DSBP-DEC-0415 | Name Claude Opus 5.5 for the downstream release code review | Claude Opus 5.5 gives the independent downstream 1.0 code review under DSBP-DEC-0055. This supersedes the reviewer named in DSBP-DEC-0412 for this release. | [Owner answer](owner-answers/DSBP-DEC-0414-to-0415.md) | 2026-12-10, project thread |
 | DSBP-DEC-0416 | Approve the Market Data successor's issued version path | Accept the change from the approved preview path to the issued path for the same verified Market Data ontology graph. | [Owner approval](owner-answers/DSBP-DEC-0416.md) | 2026-12-10, project thread |
+| DSBP-DEC-0417 | Validate downstream 1.0 on GitHub Windows | Run the Windows validation on GitHub. The final Windows load follows publication on the owner's other machine. | [Owner direction](owner-answers/DSBP-DEC-0417-to-0418.md#windows-validation) | 2026-12-10, project thread |
+| DSBP-DEC-0418 | Publish downstream 1.0 when validation finishes | Approve publication once the ontology, documentation, and generalized skills satisfy the release criteria. | [Owner authorization](owner-answers/DSBP-DEC-0417-to-0418.md#publication) | 2026-12-10, project thread |
 
 Note of 2026-12-08. DSBP-DEC-0365 settles the exact exclusion and supersession list referenced by the earlier file-disposition decisions. It records the owner approval separately from the historical batch rulings and the final release approval.
 
