@@ -313,7 +313,9 @@ def test_manifest_normalization_uses_staged_projection_config_rules(tmp_path):
 
 
 @pytest.mark.parametrize("use_symlink", (False, True))
-def test_manifest_normalization_refuses_scratch_before_probing_the_evidence(tmp_path, monkeypatch, use_symlink):
+def test_manifest_normalization_refuses_scratch_before_probing_the_evidence(
+    tmp_path, monkeypatch, use_symlink, make_symlink,
+):
     run = tmp_path / "run"
     run.mkdir()
     target = run
@@ -321,7 +323,7 @@ def test_manifest_normalization_refuses_scratch_before_probing_the_evidence(tmp_
         outside = tmp_path / "outside"
         outside.mkdir()
         target = run / "scratch-alias"
-        target.symlink_to(outside, target_is_directory=True)
+        make_symlink(target, outside, target_is_directory=True)
     before = run.stat().st_mtime_ns
     monkeypatch.setenv("TMPDIR", str(target))
     with pytest.raises(ValueError, match="protected input"):
