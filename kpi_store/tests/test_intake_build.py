@@ -4,10 +4,14 @@ The tests that compare the committed files with the release packages as shipped 
 scripts/pinned-tests.txt, because a cut or a new module version makes them stale until the pack is rebuilt.
 Every expected value here is written by hand from the catalogue or from the release packages.
 """
+import contextlib
+import importlib.util
 import io
 import json
 import re
 import shutil
+import sys
+import types
 
 import jsonschema
 import pytest
@@ -637,14 +641,24 @@ def test_an_example_named_to_land_outside_the_pack_is_refused(tmp_path, capsys):
     assert not (tmp_path / "escaped.json").exists() and not (tmp_path / "escaped.xlsx").exists()
 
 
-def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes():
-    """kpi-intake/README.md shows the browser check's output. Only a rehearsal of every document block runs that check,
-    so this test reads its list of proofs (browser_check.py imports playwright, which the check does not install) and
-    asks that the example print one line per proof and the count, as the check does when every proof passes."""
-    source = (ROOT / "kpi_store" / "intake" / "browser_check.py").read_text(encoding="utf-8")
-    proofs = re.findall(r'\("(\d+ [^"]+)", \w+\)', source.split("PROOFS = [", 1)[1].split("]", 1)[0])
-    printed = [f"intake  {name:13}  pass" for name in proofs] + [f"the intake form passed all {len(proofs)} proofs"]
+def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes(monkeypatch, capsys):
+    """kpi-intake/README.md shows the browser check's output, and only a rehearsal of every document block runs that
+    check. So this test runs the check's own main() with a stand-in for the browser, in which every proof passes,
+    and compares what it prints with the README's example. The check does not install playwright, so a stand-in
+    module takes its place."""
+    sync_api = types.ModuleType("playwright.sync_api")
+    sync_api.sync_playwright = contextlib.nullcontext
+    monkeypatch.setitem(sys.modules, "playwright", types.ModuleType("playwright"))
+    monkeypatch.setitem(sys.modules, "playwright.sync_api", sync_api)
+    spec = importlib.util.spec_from_file_location("browser_check", ROOT / "kpi_store" / "intake" / "browser_check.py")
+    check_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_module)
+    browser = types.SimpleNamespace(close=lambda: None)
+    monkeypatch.setattr(check_module, "launch", lambda playwright, channels: browser)
+    monkeypatch.setattr(check_module, "Session", lambda browser, page, shots: types.SimpleNamespace(errors=[], requests=[]))
+    monkeypatch.setattr(check_module, "PROOFS", [(name, lambda session: None) for name, _ in check_module.PROOFS])
+    assert check_module.main([]) == 0
+    printed = capsys.readouterr().out
     readme = (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8")
     shown = readme.split("python kpi_store/intake/browser_check.py\n```\n\n```text expect\n", 1)[1].split("\n```", 1)[0]
-    assert len(proofs) >= 28
-    assert shown.splitlines() == printed
+    assert shown.splitlines() == printed.splitlines()

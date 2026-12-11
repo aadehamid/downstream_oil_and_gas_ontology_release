@@ -128,7 +128,7 @@ These folders beside them hold no module of their own:
 - `apqc/`: the element list of the APQC process framework, which the core module's processes cite.
 - `provenance/`: the pattern that links a process to one run of it in a system that uses the ontology.
 - `discovery-runs/`: one record of each discovery report that was cut into the ontology. The cut writes it.
-- `approvals/`: the words that approved each release, one file per change. The release does not ship it. You make it at your first release (`HOW-TO-UPDATE.md`, step 3).
+- `approvals/`: the approval of each change. The release does not ship it. `apply` makes it when it writes a form's approval record there, and for a release you make by hand you make it yourself and write the approval in it (`HOW-TO-UPDATE.md`, "The release steps", step 3).
 
 Beside the module folders are also the documents that explain the whole ontology: `epm-ontology-guide.html` (what the ontology is for), `epm-walkthrough.html` (how it was built), `MODULES.md` and `competency-questions.md` (the questions the ontology must answer).
 
