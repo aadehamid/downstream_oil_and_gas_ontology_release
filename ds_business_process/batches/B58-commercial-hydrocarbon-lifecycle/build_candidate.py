@@ -241,18 +241,19 @@ def build():
     manifest = json.loads(outputs["manifest"])
     for name in DEPENDENCIES:
         path = ROOT / "ontology" / name / f"{name}.ttl"
+        relative_path = path.relative_to(ROOT.parent).as_posix()
         if name == "party":
             # Rebuild the historical output before Party acquired this bibliography in B225.
             historical = subprocess.check_output(
                 ["git", "--no-replace-objects", "show",
-                 f"{PARTY_BEFORE_BIBLIOGRAPHY_MOVE}:{path.relative_to(ROOT.parent).as_posix()}"],
+                 f"{PARTY_BEFORE_BIBLIOGRAPHY_MOVE}:{relative_path}"],
                 cwd=ROOT.parent,
             )
             closure.parse(data=historical, format="turtle")
         else:
             closure.parse(path)
         manifest["requires"].setdefault(name, {
-            "path": str(path.relative_to(ROOT.parent)),
+            "path": relative_path,
             "version": "working module; pin the exact package at release",
             "purpose": "public source records",
         })

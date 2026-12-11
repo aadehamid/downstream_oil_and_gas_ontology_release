@@ -370,7 +370,11 @@ def test_each_approval_plan_route_reaches_the_retention_write(
     report = SimpleNamespace(text=lambda: "Complete request.\n", complete=True)
     monkeypatch.setattr(check_answers, "check_request", lambda *args, **kwargs: (report, document))
     plan = tmp_path / "plan.json"
-    plan.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    plan.write_text(
+        json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     record = approvals(plan.read_bytes(), preview=True)
     record["signatures"] = {role: {"name": "Fictional signer", "date": "2026-12-07", "words": "Training approval."}
                             for role in roles}
@@ -383,8 +387,9 @@ def test_each_approval_plan_route_reaches_the_retention_write(
     assert retained.read_bytes() == signed.read_bytes()
 
 
-def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, package):
-    cat, _, source, options = package
+@pytest.fixture
+def suggestion_term_change(tmp_path, package):
+    cat, _, _, options = package
     form = tmp_path / "form.json"
     request = filled(T2="Reviewed label")
     request.catalogue_version = cat.version
@@ -399,24 +404,19 @@ def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, p
                          "answer": "Reviewed label", "reason": "Private explanation", "accepted": True}],
     }
     evidence.write_text(json.dumps(data), encoding="utf-8")
-    original = evidence.read_bytes()
+    return form, evidence, ["check", str(form), *options], ["--suggestion-evidence", str(evidence)]
 
-    args = ["check", str(form), *options]
-    bind = ["--suggestion-evidence", str(evidence)]
+
+def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, package, suggestion_term_change):
+    form, evidence, args, bind = suggestion_term_change
+    _, _, source, _ = package
+    original = evidence.read_bytes()
     plan = tmp_path / "plan.json"
     assert intake_main([*args, *bind, "--propose-term-change", str(plan)]) == 0
     plan_bytes = plan.read_bytes()
     unbound = tmp_path / "without-suggestions.json"
     assert intake_main([*args, "--propose-term-change", str(unbound)]) == 0
     assert json.loads(plan_bytes)["request"] == json.loads(unbound.read_bytes())["request"]
-    alias = tmp_path / "evidence-alias.json"
-    alias.symlink_to(evidence)
-    with pytest.raises(SystemExit) as aliased:
-        intake_main([*args, *bind, "--propose-term-change", str(alias)])
-    assert aliased.value.code == 2
-    assert "protected input" in capsys.readouterr().err
-    assert alias.is_symlink() and evidence.read_bytes() == original
-
     summary = json.loads(plan_bytes)["suggestionEvidence"]
     assert summary["evidenceSha256"] == sha256(original).hexdigest()
     assert summary["formSha256"] == sha256(form.read_bytes()).hexdigest()
@@ -451,6 +451,18 @@ def test_bind_suggestion_evidence_to_an_approved_term_change(tmp_path, capsys, p
     assert not list(source.glob("approval*"))
 
 
+def test_suggestion_evidence_cannot_be_replaced_through_a_link(tmp_path, capsys, suggestion_term_change, make_symlink):
+    _, evidence, args, bind = suggestion_term_change
+    original = evidence.read_bytes()
+    alias = tmp_path / "evidence-alias.json"
+    make_symlink(alias, evidence)
+    with pytest.raises(SystemExit) as aliased:
+        intake_main([*args, *bind, "--propose-term-change", str(alias)])
+    assert aliased.value.code == 2
+    assert "protected input" in capsys.readouterr().err
+    assert alias.is_symlink() and evidence.read_bytes() == original
+
+
 @pytest.mark.parametrize(("selector", "output", "kind", "extra"), [
     ("--verify-term-change", "--retain-approval", "measure-term-change", ()),
     ("--verify-term-change", "--stage-source-patch", "measure-term-change", ()),
@@ -483,7 +495,11 @@ def test_approval_outputs_protect_the_suggestion_evidence_path(
     report = SimpleNamespace(text=lambda: "Complete request.\n", complete=True)
     monkeypatch.setattr(check_answers, "check_request", lambda *args, **kwargs: (report, document))
     plan = tmp_path / "plan.json"
-    plan.write_text(json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    plan.write_text(
+        json.dumps(document, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     signed = tmp_path / "approval.json"
     signed.write_text(json.dumps(approvals(plan.read_bytes(), major=major, preview=True)), encoding="utf-8")
     with pytest.raises(SystemExit) as refused:
