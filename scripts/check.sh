@@ -139,10 +139,11 @@ if runs all no-suite dsbp; then
   batch_list="$("$PYTHON" ds_business_process/batches/batch_suite.py tests | tr -d '\r')"
   [ -n "$batch_list" ] || { echo "ds_business_process/batches/batch_suite.py found no batch test" >&2; exit 1; }
   BATCH_TESTS=(); while IFS= read -r t; do BATCH_TESTS+=("$t"); done <<<"$batch_list"
-  # The scoped check spreads the tests over the processors (pytest-xdist); the full check runs them one at a time.
+  # The restricted Windows job uses the same parallel runner as the scoped check.
   uv_xdist=() pytest_xdist=()
-  if [ "$MODE" = dsbp ]; then
-    uv_xdist=(--with pytest-xdist==3.8.0) pytest_xdist=(-n "${CHECK_WORKERS:-auto}" --maxprocesses=8 --dist load)
+  if [ "$MODE" = dsbp ] || [ -n "${CHECK_DSBP_WORKERS:-}" ]; then
+    uv_xdist=(--with pytest-xdist==3.8.0)
+    pytest_xdist=(-n "${CHECK_DSBP_WORKERS:-${CHECK_WORKERS:-auto}}" --maxprocesses=8 --dist load)
   fi
   run uv run -q --no-project --with pytest==9.2.0 ${uv_xdist[@]+"${uv_xdist[@]}"} --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with openpyxl==3.1.5 --with tomlkit==0.14.0 --with jsonschema==4.26.0 --with pyyaml==6.0.3 --with sqlglot==30.31.0 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 \
     python -m pytest -q -p no:cacheprovider ${pytest_xdist[@]+"${pytest_xdist[@]}"} --rootdir "$ROOT" --confcutdir "$ROOT" ds_business_process/validation/test_dsbp_checks.py \

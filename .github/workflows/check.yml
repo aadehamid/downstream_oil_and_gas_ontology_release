@@ -251,6 +251,7 @@ jobs:
           KPI_CHECK_NO_LINKS: "1"
           PYTHONPATH: ${{ github.workspace }}/scripts/no-links
           PYTEST_ADDOPTS: -rs   # name each skipped test and why: the next step reads those lines
+          CHECK_DSBP_WORKERS: "4"
           LANE: ${{ needs.scope.outputs.lane }}
         run: |
           if [ "$LANE" = "dsbp" ]; then script=scripts/check-dsbp.sh; else script=scripts/check.sh; fi
