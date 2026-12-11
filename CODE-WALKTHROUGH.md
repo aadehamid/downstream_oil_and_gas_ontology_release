@@ -136,7 +136,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` changes a module's tables and rebuilds it. The full check runs every module's tests.
 
-**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for, or new wording of a definition that the term-change form does not take, such as a lane's. For those, `HOW-TO-UPDATE.md` ("The release steps") says which source to change by hand and how to release it.
+**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for, or new wording of a definition that the term-change form does not take, such as a lane's. For those, `HOW-TO-UPDATE.md` says which source to change by hand ("Change a concept's definition" for a definition) and how to release it ("The release steps").
 
 ## 5. `business_architecture/ontology/release/`: the builders
 
