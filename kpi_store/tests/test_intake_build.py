@@ -642,10 +642,10 @@ def test_an_example_named_to_land_outside_the_pack_is_refused(tmp_path, capsys):
 
 
 def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes(monkeypatch, capsys):
-    """kpi-intake/README.md shows the browser check's output, and only a rehearsal of every document block runs that
-    check. So this test runs the check's own main() with a stand-in for the browser, in which every proof passes,
-    and compares what it prints with the README's example. The check does not install playwright, so a stand-in
-    module takes its place."""
+    """kpi-intake/README.md shows the browser check's output. scripts/check.sh does not run that check, because it needs
+    a browser; the document test runs it with DOC_SNIPPETS_SLOW=1. So this test runs the check's own main() with a
+    stand-in for the browser, in which every proof passes, and compares what it prints with the README's example. The
+    check does not install playwright, so a stand-in module takes its place."""
     sync_api = types.ModuleType("playwright.sync_api")
     sync_api.sync_playwright = contextlib.nullcontext
     monkeypatch.setitem(sys.modules, "playwright", types.ModuleType("playwright"))
