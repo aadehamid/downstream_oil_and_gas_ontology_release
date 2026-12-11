@@ -659,7 +659,9 @@ def test_the_readme_shows_what_the_browser_check_prints_when_every_proof_passes(
     monkeypatch.setattr(check_module, "PROOFS", [(name, lambda session: None) for name, _ in check_module.PROOFS])
     assert check_module.main([]) == 0
     printed = capsys.readouterr().out
-    readme = (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8")
-    shown = re.search(r"python kpi_store/intake/browser_check\.py\n```\s*```text expect\n(.*?)\n```", readme, re.S)
-    assert shown, "the README no longer shows the browser check's command and its output"
-    assert shown.group(1).splitlines() == printed.splitlines()
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from doc_snippets_parts.extract import extract   # the document test's own reader of fenced blocks
+    blocks, _ = extract("kpi-intake/README.md", (ROOT / "kpi-intake" / "README.md").read_text(encoding="utf-8"))
+    runs = [i for i, b in enumerate(blocks) if b.tag == "run" and "kpi_store/intake/browser_check.py" in b.body]
+    assert len(runs) == 1 and blocks[runs[0] + 1].tag == "expect", "the README no longer shows the check and its output"
+    assert blocks[runs[0] + 1].body.splitlines() == printed.splitlines()

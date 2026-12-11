@@ -136,7 +136,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` changes a module's tables and rebuilds it. The full check runs every module's tests.
 
-**Do you edit it?** No. A form and `apply` make each change, so every change is checked, versioned and recorded.
+**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for or new wording of a definition. For those, `HOW-TO-UPDATE.md` ("The release steps") says which source to change by hand and how to release it.
 
 ## 5. `business_architecture/ontology/release/`: the builders
 
@@ -171,7 +171,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` writes a new version folder here. The runner loads the current ones. The sync check compares the stores with them.
 
-**Do you edit it?** Never. A package is written once, by `apply`.
+**Do you edit it?** Never. A package is written once, by `apply` or by the builder that the release steps run.
 
 ## 7. The checks: `regression/`, `validation/`, `build/` and `step4/`
 
