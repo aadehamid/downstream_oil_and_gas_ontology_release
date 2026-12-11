@@ -16,8 +16,8 @@ jobs:
       run:
         shell: bash
     env:
-      RELEASE_SOURCE: b4fd7d40b4c8d87d58ff74ce15a9194110e16ea3
-      SKILL_SOURCE: 21d8e178ec921d150ea0915a1c32cae64a6cb82c
+      RELEASE_SOURCE: a3feddacc1389859b22482862ca537f4c1b4a946
+      SKILL_SOURCE: 134e86f4a4aef5a2d1415b804eb9066e0955629b
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONIOENCODING: utf-8
     steps:
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/personal-agent-skills
-          ref: 21d8e178ec921d150ea0915a1c32cae64a6cb82c
+          ref: 134e86f4a4aef5a2d1415b804eb9066e0955629b
           fetch-depth: 0
           path: shared-skills
           persist-credentials: false
