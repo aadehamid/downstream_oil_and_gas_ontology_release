@@ -102,8 +102,8 @@ def test_every_batch_folder_s_test_is_listed_in_batch_order():
 # CI runs check.sh in parts (DSBP-DEC-0103): --no-suite, and the suite in --suite-shard parts. CHECK_DRY_RUN=1 makes
 # the script print each command it would start, so these tests compare the parts with the whole without running them.
 
-def _dry(*args):
-    env = dict(os.environ, CHECK_DRY_RUN="1")
+def _dry(*args, dsbp_workers=""):
+    env = dict(os.environ, CHECK_DRY_RUN="1", CHECK_DSBP_WORKERS=dsbp_workers)
     done = subprocess.run([BASH, CHECK, *args], env=env, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stderr
     return [line for line in done.stderr.splitlines() if line.startswith("DRY ")]
@@ -115,9 +115,9 @@ def _is_suite(line):
     return "--dist load" in command and "::" not in command and "ds_business_process/" not in command
 
 
-def _serial(line):
-    """A command without the scoped check's pytest-xdist options."""
-    workers = os.environ.get("CHECK_WORKERS") or "auto"
+def _serial(line, *, workers=None):
+    """A command without the DS Business Process pytest-xdist options."""
+    workers = workers or os.environ.get("CHECK_WORKERS") or "auto"
     for words in (" --with pytest-xdist==3.8.0", f" -n {workers} --maxprocesses=8 --dist load"):
         line = line.replace(words, "")
     return line
@@ -157,6 +157,18 @@ def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
     every = _suite_files(suite[0])
     flat = [f for part in parts for f in part]
     assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
+
+
+def test_parallel_dsbp_workers_preserve_every_command_in_the_full_check():
+    serial = _dry()
+    parallel = _dry(dsbp_workers="4")
+    changed = [(before, after) for before, after in zip(serial, parallel, strict=True) if before != after]
+    assert len(changed) == 1
+    before, after = changed[0]
+    assert "ds_business_process/validation/test_dsbp_checks.py" in before
+    assert " --with pytest-xdist==3.8.0" in after
+    assert " -n 4 --maxprocesses=8 --dist load" in after
+    assert _serial(after, workers="4") == before
 
 
 @pytest.mark.parametrize("workers", [None, "4"])
