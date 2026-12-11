@@ -405,8 +405,11 @@ IDs are given in the order the decisions were recorded, so a decision can carry 
 | DSBP-DEC-0413 | Advance the shared module-registration guidance | Open the public draft and advance it through merge review. Stage merged commit `016f92c000ede8f4f225284486719f7e3ebfac35` in the downstream preview. | [Owner answers](owner-answers/DSBP-DEC-0413.md) | 2026-12-10, project thread |
 | DSBP-DEC-0414 | Keep the audited migration baseline | Use the 1,004-file snapshot at `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` for downstream 1.0. | [Owner answer](owner-answers/DSBP-DEC-0414-to-0415.md) | 2026-12-10, project thread |
 | DSBP-DEC-0415 | Name Claude Opus 5.5 for the downstream release code review | Claude Opus 5.5 gives the independent downstream 1.0 code review under DSBP-DEC-0055. This supersedes the reviewer named in DSBP-DEC-0412 for this release. | [Owner answer](owner-answers/DSBP-DEC-0414-to-0415.md) | 2026-12-10, project thread |
+| DSBP-DEC-0416 | Approve the Market Data successor's issued version path | Accept the change from the approved preview path to the issued path for the same verified Market Data ontology graph. | [Owner approval](owner-answers/DSBP-DEC-0416.md) | 2026-12-10, project thread |
 
 Note of 2026-12-08. DSBP-DEC-0365 settles the exact exclusion and supersession list referenced by the earlier file-disposition decisions. It records the owner approval separately from the historical batch rulings and the final release approval.
+
+Note of 2026-12-10. DSBP-DEC-0416 amends DSBP-DEC-0365 for the verified Market Data version-path change. The original approved CSV remains the comparison record.
 
 B39 originally ran on B28. DSBP-DEC-0114 preserves the reviewed counts from that run. The working replay follows B56. Its current counts and evidence checks are in [the B39 README](../batches/B39-trading-additions/README.md).
 

@@ -39,6 +39,122 @@ def row(old, target, disposition="migrate-generalized", kind="generalized"):
     }
 
 
+def test_issued_ontology_path_preserves_exact_exclusion_approval(monkeypatch):
+    preview = "releases/core/1.0.0-rc.2/core.ttl"
+    issued = "releases/core/1.0.0/core.ttl"
+    exclusions = [
+        row("archived", "", "exclude", "excluded"),
+        row("predecessor.ttl", preview, "superseded", "excluded"),
+    ]
+    saved = builder.map_text(exclusions).encode()
+    monkeypatch.setattr(builder, "committed_blob", lambda *args: saved)
+    current = [exclusions[0], dict(exclusions[1], target_path=issued)]
+    source = (builder.REPO, "source-commit", {builder.APPROVED_EXCLUSIONS})
+
+    with pytest.raises(ValueError, match="approved exclusion list differs"):
+        builder.verify_owner_exclusions(current, *source)
+    builder.verify_owner_exclusions(current, *source, preview_targets={issued: preview})
+
+    for changed in (
+        [current[1]],
+        [*current, row("new", "", "exclude", "excluded")],
+        [current[0], dict(current[1], reason="Changed explanation.")],
+        [current[0], dict(current[1], target_path="releases/core/1.0.0/core-shapes.ttl")],
+    ):
+        with pytest.raises(ValueError, match="approved exclusion list differs"):
+            builder.verify_owner_exclusions(changed, *source, preview_targets={issued: preview})
+
+
+@pytest.mark.parametrize(("problem", "message"), [
+    (None, ""),
+    ("unmarked", "marked preview"),
+    ("wrong receipt", "bind the approved cut plan"),
+    ("wrong preview", "approve this exact preview index"),
+    ("wrong version", "versions must match the approved cut plan"),
+    ("wrong source", "versions must match the approved cut plan"),
+    ("changed graph", "differs from the approved preview graph"),
+    ("changed shapes", "shapes differ from the approved preview"),
+])
+def test_approved_preview_mapping_binds_the_cut_plan_and_graphs(tmp_path, monkeypatch, problem, message):
+    monkeypatch.syspath_prepend(str(HERE.parent / "B72-release-package-inputs"))
+    import assemble_issued
+
+    monkeypatch.setattr(assemble_issued.build_index, "MODULES", {"core"})
+    before, after = tmp_path / "preview", tmp_path / "issued"
+    commit = "a" * 40
+
+    def stage(root, version):
+        local = root / "releases/core" / version
+        local.mkdir(parents=True)
+        relative = local.relative_to(root).as_posix()
+        (local / "core.ttl").write_text("<urn:example:core> <urn:example:label> 'Core' .")
+        (local / "core-shapes.ttl").write_text("<urn:example:shape> <urn:example:label> 'Core shape' .")
+        (local / "manifest.json").write_text('{"files": {}, "depends_on": {}}')
+        return {
+            "commit": commit,
+            "inputs": [{"module": "core", "version": version, "path": relative + "/core.ttl"}],
+            "packageRecords": {"core": {
+                "shapes": {"path": relative + "/core-shapes.ttl"},
+                "manifest": {"path": relative + "/manifest.json"},
+            }},
+        }
+
+    prior = stage(before, "1.0.0-rc.2")
+    current = stage(after, "1.0.0")
+    prior_bytes = json.dumps(prior).encode()
+    receipt = {
+        "format": 1, "sourceCommit": commit, "issued": "2026-12-10",
+        "previewIndexSha256": hashlib.sha256(prior_bytes).hexdigest(),
+        "approval": {"who": "Fixture owner", "recorded_in": "Fixture", "words": "Approve fixture."},
+        "modules": {"core": {"version": "1.0.0", "requires": {}, "changes": [], "knownGaps": ""}},
+    }
+    if problem == "wrong preview":
+        receipt["previewIndexSha256"] = "b" * 64
+    receipt_bytes = json.dumps(receipt).encode()
+    (after / "release-approval.json").write_bytes(receipt_bytes)
+    current["bundleFiles"] = {"release-approval.json": hashlib.sha256(receipt_bytes).hexdigest()}
+    prior_graph = prior["inputs"][0]["path"]
+    issued_graph = current["inputs"][0]["path"]
+
+    if problem == "wrong receipt":
+        current["bundleFiles"]["release-approval.json"] = "b" * 64
+    elif problem == "wrong version":
+        current["inputs"][0]["version"] = "1.0.1"
+    elif problem == "wrong source":
+        current["commit"] = "b" * 40
+    elif problem == "changed graph":
+        (after / issued_graph).write_text("<urn:example:core> <urn:example:label> 'Changed' .")
+    elif problem == "changed shapes":
+        (after / current["packageRecords"]["core"]["shapes"]["path"]).write_text("")
+
+    def verified_preview(root, index, *, preview, expected_commit):
+        assert root == before and index == before / "preview-index.json"
+        assert preview is True and expected_commit == commit
+        return {"releases/core/core.ttl": prior_graph}, problem != "unmarked", prior_bytes
+
+    monkeypatch.setattr(builder, "indexed_targets", verified_preview)
+    current_bytes = json.dumps(current).encode()
+    if problem:
+        with pytest.raises(ValueError, match=message):
+            builder.approved_preview_targets(before, after, current_bytes, commit)
+    else:
+        assert builder.approved_preview_targets(before, after, current_bytes, commit) == {
+            issued_graph: prior_graph,
+        }
+
+
+@pytest.mark.parametrize("flags", [
+    ["--inventory"],
+    ["--inventory", "--preview", "--release-tree", "bundle", "--package-index", "index"],
+])
+def test_approved_preview_requires_a_final_audit(monkeypatch, capsys, flags):
+    monkeypatch.setattr(sys, "argv", ["build_files_map.py", "--approved-preview", "preview", *flags])
+    with pytest.raises(SystemExit) as failure:
+        builder.main()
+    assert failure.value.code == 2
+    assert "--approved-preview requires a final issued file map" in capsys.readouterr().err
+
+
 def test_known_tree_and_unique_working_dispositions():
     before = builder.baseline_paths(builder.REPO)
     rows = builder.collect(sorted((builder.PROJECT / "migration").glob("*-files.csv")))
@@ -951,6 +1067,56 @@ def test_audit_reads_only_the_bundle_snapshot(tmp_path, monkeypatch, scan_text, 
             None, {}, inventory=True, preview=True, scan_text=scan_text,
         )
     assert scanned == ([(versioned, b'{"definition": "XPIMS"}')] if scan_text else [])
+
+
+@pytest.mark.parametrize("changed", [None, "original", "snapshot"])
+def test_final_audit_keeps_the_approved_preview_receipt(tmp_path, monkeypatch, changed):
+    checkout, release, preview = (tmp_path / name for name in ("checkout", "release", "prior"))
+    for root in (checkout, release, preview):
+        root.mkdir()
+    index = release / "package-index.json"
+    index.write_bytes(b"issued index")
+    prior_index = preview / "preview-index.json"
+    prior_index.write_bytes(b"approved index")
+    prior_graph = "releases/core/1.0.0-rc.2/core.ttl"
+    issued_graph = "releases/core/1.0.0/core.ttl"
+    original = row("predecessor", prior_graph, "superseded", "excluded")
+    resolved = [dict(original, target_path=issued_graph)]
+    source_tree = {builder.APPROVED_EXCLUSIONS: object()}
+
+    def committed_blob(repo, commit, path):
+        assert (repo, commit) == (checkout, "commit")
+        return builder.map_text([original]).encode() if path == builder.APPROVED_EXCLUSIONS else b""
+
+    def paired_targets(selected_preview, selected_release, issued_index, commit):
+        assert selected_preview != preview and selected_release != release
+        assert issued_index == b"issued index" and commit == "commit"
+        snapshot = selected_preview / prior_index.name
+        assert snapshot.read_bytes() == b"approved index"
+        if changed:
+            target = prior_index if changed == "original" else snapshot
+            target.write_bytes(b"replacement")
+        return {issued_graph: prior_graph}
+
+    for name in ("verified_viewer_targets", "verified_intake_targets", "verified_skill_targets"):
+        monkeypatch.setattr(builder, name, lambda *args, **kwargs: {})
+    monkeypatch.setattr(builder, "committed_blob", committed_blob)
+    monkeypatch.setattr(builder, "migrated_text_scan", lambda *args: None)
+    monkeypatch.setattr(builder, "indexed_targets", lambda *args, **kwargs: ({}, False, b"issued index"))
+    monkeypatch.setattr(builder, "audit", lambda *args, **kwargs: (resolved, [], []))
+    monkeypatch.setattr(builder, "approved_preview_targets", paired_targets)
+
+    def run():
+        return builder.audit_selection(
+            [original], {"predecessor"}, checkout, release, index, "commit", source_tree, {},
+            approved_preview=preview,
+        )
+
+    if changed:
+        with pytest.raises(ValueError, match="approved preview changed"):
+            run()
+    else:
+        assert run() == (resolved, [], [])
 
 
 @pytest.mark.parametrize("inside", ["checkout", "aliased bundle"])

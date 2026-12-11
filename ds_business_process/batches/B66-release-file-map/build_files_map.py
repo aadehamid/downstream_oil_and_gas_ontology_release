@@ -592,15 +592,53 @@ def map_text(rows):
     return stream.getvalue()
 
 
-def verify_owner_exclusions(rows, repo, commit, tracked):
+def verify_owner_exclusions(rows, repo, commit, tracked, *, preview_targets=None):
     exclusions = excluded_rows(rows)
     if not exclusions and APPROVED_EXCLUSIONS not in tracked:
         return
     if APPROVED_EXCLUSIONS not in tracked:
         raise ValueError("The selected source commit needs the owner's approved exclusion list.")
     approved = committed_blob(repo, commit, APPROVED_EXCLUSIONS)
-    if approved != map_text(exclusions).encode("utf-8"):
-        raise ValueError("The owner's approved exclusion list differs from the current ledger rows.")
+    if approved == map_text(exclusions).encode("utf-8"):
+        return
+    if preview_targets:
+        previous = [dict(row, target_path=preview_targets.get(row["target_path"], row["target_path"]))
+                    for row in exclusions]
+        if approved == map_text(previous).encode("utf-8"):
+            return
+    raise ValueError("The owner's approved exclusion list differs from the current ledger rows.")
+
+
+def approved_preview_targets(preview, issued, issued_index_bytes, commit):
+    """Map equivalent issued ontology graphs back to their approved preview paths."""
+    indexer = package_index_builder()
+    _, marked, preview_bytes = indexed_targets(
+        preview, preview / PREVIEW_INDEX, preview=True, expected_commit=commit)
+    if not marked:
+        raise ValueError("Use the marked preview approved for the issued cut.")
+    before = json.loads(preview_bytes)
+    after = json.loads(issued_index_bytes)
+    approval_bytes = indexer.read_package_file(issued, "release-approval.json")
+    if after.get("bundleFiles", {}).get("release-approval.json") != sha256(approval_bytes).hexdigest():
+        raise ValueError("The issued index must bind the approved cut plan.")
+    scripts = str(HERE.parent / "B72-release-package-inputs")
+    sys.path.insert(0, scripts)
+    try:
+        from assemble_issued import cut_plan, verify_preview_graphs
+    finally:
+        sys.path.remove(scripts)
+    plan = cut_plan(approval_bytes, before, preview_bytes)
+    issued_versions = {entry["module"]: entry["version"] for entry in after["inputs"]}
+    planned_versions = {module: record["version"] for module, record in plan["modules"].items()}
+    if (after.get("preview") or after["commit"] != commit or issued_versions != planned_versions
+            or indexer.candidate_phase(issued_versions.values())):
+        raise ValueError("The issued package versions must match the approved cut plan.")
+    verify_preview_graphs(preview, before, issued, after)
+    return {
+        current["path"]: prior["path"]
+        for prior, current in zip(before["inputs"], after["inputs"], strict=True)
+        if current["path"] != prior["path"]
+    }
 
 
 def write_map(path, rows):
@@ -682,13 +720,27 @@ def bundle_receipt(root):
     return receipt
 
 
+def snapshot_bundle(root, snapshot):
+    receipt = bundle_receipt(root)
+    shutil.copytree(root, snapshot, symlinks=True)
+    if bundle_receipt(snapshot) != receipt:
+        raise ValueError("The assembled bundle changed while creating the audit snapshot.")
+    return receipt
+
+
 def audit_selection(rows, expected, repo, release, index, commit, source_tree, predecessor_modes,
-                    *, inventory=False, preview=False, scan_text=False):
+                    *, inventory=False, preview=False, scan_text=False, approved_preview=None):
     check_text = scan_text or not inventory
     indexer = package_index_builder()
+    if approved_preview is not None:
+        approved_preview = indexer.operator_directory(approved_preview)
+        if any(indexer.selector.path_uses_root(approved_preview, protected)
+               or indexer.selector.path_uses_root(protected, approved_preview)
+               for protected in (repo, release)):
+            raise ValueError("The approved preview must be separate from the checkout and issued release.")
     default_temp = Path.home() / "AppData/Local/Temp" if os.name == "nt" else Path("/tmp")
     parent = Path(os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or default_temp)
-    for protected in (repo, release):
+    for protected in (repo, release, approved_preview):
         if protected is not None and indexer.selector.path_uses_root(parent, protected):
             raise ValueError("The audit snapshot must be outside the checkout and release tree.")
     if release:
@@ -700,10 +752,7 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
             selected_release = scratch / "bundle"
             selected_index = scratch / "operator-index.json"
             # Keep verification and scanning on the same private bytes for all bundle artifact types.
-            receipt = bundle_receipt(release)
-            shutil.copytree(release, selected_release, symlinks=True)
-            if bundle_receipt(selected_release) != receipt:
-                raise ValueError("The assembled bundle changed while creating the audit snapshot.")
+            receipt = snapshot_bundle(release, selected_release)
             read_index = indexer.read_operator_file
             index_contents = read_index(index)
             selected_index.write_bytes(index_contents)
@@ -735,6 +784,14 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
         result = audit(
             rows, expected, repo, selected_release, aliases, source_tree=None if inventory else source_tree,
             predecessor_modes=predecessor_modes, skill_modes=skill_modes, text_scan=scan)
+        if approved_preview is not None and not result[1] and not result[2]:
+            selected_preview = scratch / "approved-preview"
+            preview_receipt = snapshot_bundle(approved_preview, selected_preview)
+            previous = approved_preview_targets(selected_preview, selected_release, index_bytes, commit)
+            verify_owner_exclusions(result[0], repo, commit, source_tree.keys(), preview_targets=previous)
+            if (bundle_receipt(selected_preview) != preview_receipt
+                    or bundle_receipt(approved_preview) != preview_receipt):
+                raise ValueError("The approved preview changed during the migration audit.")
         if release:
             if bundle_receipt(selected_release) != receipt or read_index(selected_index) != index_contents:
                 raise ValueError("The audit snapshot changed during verification.")
@@ -750,6 +807,7 @@ def main():
     parser.add_argument("--scan-text", action="store_true", help="scan available migrated text during an inventory")
     parser.add_argument("--release-tree", type=Path)
     parser.add_argument("--package-index", type=Path)
+    parser.add_argument("--approved-preview", type=Path, help="approved marked preview directory for the issued cut")
     parser.add_argument("--out", type=Path, default=PROJECT / "migration/files.csv")
     parser.add_argument("--exclusions-out", type=Path, help="export the complete exclusion list for owner review")
     args = parser.parse_args()
@@ -759,6 +817,8 @@ def main():
         parser.error("The final map requires an assembled release and its verified package index.")
     if args.exclusions_out and not args.inventory:
         parser.error("--exclusions-out requires --inventory.")
+    if args.approved_preview is not None and (args.inventory or args.preview or not args.release_tree):
+        parser.error("--approved-preview requires a final issued file map.")
     repo = REPO.resolve()
     release = args.release_tree.resolve() if args.release_tree else None
     shards = sorted((PROJECT / "migration").glob("*-files.csv"))
@@ -786,9 +846,12 @@ def main():
         output = args.exclusions_out if args.inventory else args.out
         protect_map_output(output, repo, release, args.package_index, tracked, rows, review=args.inventory,
                            git_dirs=git_metadata_dirs(repo) if output is not None else ())
+        if args.approved_preview is not None:
+            indexer = package_index_builder()
+            indexer.protect_output_paths([output], [], indexer.operator_directory(args.approved_preview))
         resolved, missing, findings = audit_selection(
             rows, expected, repo, release, args.package_index, commit, source_tree, predecessor_modes,
-            inventory=args.inventory, preview=args.preview, scan_text=args.scan_text)
+            inventory=args.inventory, preview=args.preview, scan_text=args.scan_text, approved_preview=args.approved_preview)
     except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{len(expected) - len(missing)} of {len(expected)} predecessor paths recorded.")
@@ -805,7 +868,8 @@ def main():
         if args.exclusions_out:
             write_map(args.exclusions_out, excluded_rows(resolved))
         if not args.inventory:
-            verify_owner_exclusions(resolved, repo, commit, tracked)
+            if args.approved_preview is None:
+                verify_owner_exclusions(resolved, repo, commit, tracked)
             write_map(args.out, resolved)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
