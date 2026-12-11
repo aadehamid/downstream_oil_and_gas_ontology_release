@@ -38,13 +38,13 @@ def test_build_reproduces_the_flare_snapshot_and_retains_us_scope(tmp_path):
 
 def test_query_requires_all_three_responsibilities():
     graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
-    query = (PROJECT / "regression/queries/q124-refinery-flare-responsibilities.rq").read_text()
+    query = (PROJECT / "regression/queries/q124-refinery-flare-responsibilities.rq").read_text(encoding="utf-8")
     row, = graph.query(query)
     assert [row.emissions, row.unit, row.reporting] == [
         PROCESS["DSBP-P-000730"], PROCESS["DSBP-P-000733"], PROCESS["DSBP-P-000715"]
     ]
-    assert str(row.emissionsScope) == (HERE / "emissions-scope.txt").read_text().strip()
-    assert str(row.unitScope) == (HERE / "refining-scope.txt").read_text().strip()
+    assert str(row.emissionsScope) == (HERE / "emissions-scope.txt").read_text(encoding="utf-8").strip()
+    assert str(row.unitScope) == (HERE / "refining-scope.txt").read_text(encoding="utf-8").strip()
     for process, note in (
         (row.emissions, row.emissionsScope), (row.emissions, row.emissionsGeneralScope),
         (row.unit, row.unitScope), (row.reporting, row.reportingScope),

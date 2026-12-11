@@ -37,7 +37,7 @@ def test_only_the_five_reviewed_scope_notes_change():
 def b200_output(path):
     relative_path = path.relative_to(PROJECT.parent)
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B200_COMMIT}:{relative_path}"], cwd=PROJECT.parent,
+        ["git", "--no-replace-objects", "show", f"{B200_COMMIT}:{relative_path.as_posix()}"], cwd=PROJECT.parent,
     )
 
 

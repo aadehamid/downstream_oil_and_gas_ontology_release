@@ -38,7 +38,7 @@ def test_reference_records_the_selected_ontology_header_and_exact_page(tmp_path)
     output = tmp_path / "reference"
     assert reference.main(["--source", str(tmp_path), "--index", str(index_path),
                            "--out", str(output), "--preview"]) == 0
-    page = (output / "index.html").read_text()
+    page = (output / "index.html").read_text(encoding="utf-8")
     record = json.loads((output / "build.json").read_bytes())
     assert record["source_commit"] == index["commit"]
     assert record["preview"] is True

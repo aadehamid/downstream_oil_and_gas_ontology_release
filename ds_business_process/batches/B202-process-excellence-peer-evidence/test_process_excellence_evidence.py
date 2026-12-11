@@ -8,14 +8,14 @@ PROJECT = BATCH.parents[1]
 
 
 def test_process_excellence_operator_sources_follow_the_reviewed_boundaries():
-    with (BATCH / "sources.csv").open(newline="") as stream:
+    with (BATCH / "sources.csv").open(encoding="utf-8", newline="") as stream:
         sources = {row["publisher"]: row["url"] for row in csv.DictReader(stream)}
     assert set(sources) == {"Neste", "Vopak", "Valero"}
-    with (PROJECT / "registers/sources.csv").open(newline="") as stream:
+    with (PROJECT / "registers/sources.csv").open(encoding="utf-8", newline="") as stream:
         registered = {row["address"]: row["publisher"] for row in csv.DictReader(stream)}
     assert {registered[url]: url for url in sources.values()} == sources
 
-    with (PROJECT / "research/peer-hierarchy-evidence.csv").open(newline="") as stream:
+    with (PROJECT / "research/peer-hierarchy-evidence.csv").open(encoding="utf-8", newline="") as stream:
         hierarchy = {row["process_id"]: row for row in csv.DictReader(stream)}
     parent = hierarchy["DSBP-P-000709"]
     design = hierarchy["DSBP-P-000893"]

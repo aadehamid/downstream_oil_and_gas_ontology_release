@@ -25,7 +25,7 @@ def b240_output(path):
     root = HERE.parents[2]
     commit = "7708bc66908764ad1e5eafbc90b487e499d72767"
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{commit}:{path.relative_to(root)}"],
+        ["git", "--no-replace-objects", "show", f"{commit}:{path.relative_to(root).as_posix()}"],
         cwd=root,
     )
 

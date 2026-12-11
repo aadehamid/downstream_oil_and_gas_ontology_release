@@ -74,7 +74,7 @@ def test_design_contributes_only_the_type_of_a_reviewed_product(tmp_path):
     text = (f"<{product}> a <https://www.omg.org/spec/DPROD/DataProduct> .\n"
             f"<{asset}> <http://www.w3.org/ns/prov#wasDerivedFrom> <{product}> .\n")
     path = tmp_path / "design.ttl"
-    path.write_text(text)
+    path.write_bytes(text.encode("utf-8"))
     digest = sha256(text.encode()).hexdigest()
     graph.add((name, DCTERMS.source, mapping))
     graph.add((mapping, DEPLOY["profile/designSha256"], Literal(digest)))

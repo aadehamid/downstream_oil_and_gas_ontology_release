@@ -245,7 +245,7 @@ def build():
             # Rebuild the historical output before Party acquired this bibliography in B225.
             historical = subprocess.check_output(
                 ["git", "--no-replace-objects", "show",
-                 f"{PARTY_BEFORE_BIBLIOGRAPHY_MOVE}:{path.relative_to(ROOT.parent)}"],
+                 f"{PARTY_BEFORE_BIBLIOGRAPHY_MOVE}:{path.relative_to(ROOT.parent).as_posix()}"],
                 cwd=ROOT.parent,
             )
             closure.parse(data=historical, format="turtle")

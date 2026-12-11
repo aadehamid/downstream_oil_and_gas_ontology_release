@@ -31,7 +31,7 @@ def test_office_tool_evidence_preserves_the_system_model():
     historical = replay("system", outputs, b30.OUT, through=HERE.name)
     for path, content in historical.items():
         expected = subprocess.check_output(
-            ["git", "--no-replace-objects", "show", f"ad8ac9aeec8aede9387324fb0f4c81f9bc581fe4:ds_business_process/{path}"],
+            ["git", "--no-replace-objects", "show", f"ad8ac9aeec8aede9387324fb0f4c81f9bc581fe4:ds_business_process/{path.as_posix()}"],
             cwd=PROJECT,
         )
         assert content == expected, path

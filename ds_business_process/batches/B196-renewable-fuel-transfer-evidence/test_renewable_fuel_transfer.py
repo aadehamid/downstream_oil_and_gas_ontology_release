@@ -89,6 +89,6 @@ def test_core_outputs_reproduce_b196_history(tmp_path):
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), *args], check=True)
     for option, built in outputs.items():
         expected_path = CORE_OUTPUTS[option].relative_to(PROJECT.parent)
-        expected = subprocess.check_output(["git", "--no-replace-objects", "show", f"4707cec42ebbd30ee46e585ed54b2eb6818a492a:{expected_path}"],
+        expected = subprocess.check_output(["git", "--no-replace-objects", "show", f"4707cec42ebbd30ee46e585ed54b2eb6818a492a:{expected_path.as_posix()}"],
                                            cwd=PROJECT.parent)
         assert built.read_bytes() == expected, built.name

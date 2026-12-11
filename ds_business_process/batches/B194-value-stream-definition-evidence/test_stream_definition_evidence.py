@@ -30,7 +30,7 @@ def test_value_stream_replay_withholds_only_the_reviewed_handoff():
     present = replay("value-stream", outputs, paths, through=HERE.name)
     for path, content in present.items():
         expected = subprocess.check_output([
-            "git", "--no-replace-objects", "show", f"{B194_COMMIT}:ds_business_process/{path}",
+            "git", "--no-replace-objects", "show", f"{B194_COMMIT}:ds_business_process/{path.as_posix()}",
         ], cwd=PROJECT)
         assert expected == content, path
     module = paths["module"].relative_to(PROJECT)

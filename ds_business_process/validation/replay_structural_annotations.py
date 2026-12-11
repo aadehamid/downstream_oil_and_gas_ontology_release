@@ -55,7 +55,10 @@ def replay(module, outputs, paths, *, through=None):
             directory = BATCHES / batch
             shared_patch = directory / f"{module}-reviewed-edits.patch"
             patch = shared_patch if shared_patch.is_file() else directory / "reviewed-edits.patch"
-            subprocess.run(["git", "apply", "--whitespace=error-all", str(patch)], cwd=staging, check=True)
+            subprocess.run(
+                ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error-all", str(patch)],
+                cwd=staging, check=True,
+            )
         staged = {path.relative_to(staging) for path in staging.rglob("*") if path.is_file()}
         if staged != files.keys():
             raise ValueError("The structural patch changed the expected file list.")

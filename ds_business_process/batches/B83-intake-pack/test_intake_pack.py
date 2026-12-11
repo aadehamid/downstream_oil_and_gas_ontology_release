@@ -605,7 +605,7 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
     source.mkdir()
     for filename in ("catalogue.toml", "settings.toml"):
         (pack / filename).write_bytes((render_pack.HERE / filename).read_bytes())
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(built).encode("utf-8"))
     answer = tmp_path / "form.json"
     example = render_pack.HERE / "examples" / "sample-equipment-terms.new-module.json"
     answer.write_bytes(example.read_bytes())
@@ -654,13 +654,13 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
         assert f"{option} is unavailable" in capsys.readouterr().err
 
     built["packageIndexSha256"] = "c" * 64
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(built).encode("utf-8"))
     with pytest.raises(SystemExit) as wrong_index:
         intake_main(verify)
     assert wrong_index.value.code == 2
     assert "differs from the saved vocabulary proposal" in capsys.readouterr().err
     built["packageIndexSha256"] = "b" * 64
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(built).encode("utf-8"))
 
     unsigned = json.loads(answer.read_bytes())
     del unsigned["sign_offs"]["ontology-owner"]
@@ -698,7 +698,7 @@ def test_signed_vocabulary_plan_matches_the_checked_input(tmp_path, monkeypatch,
     bibliography = source / "core.ttl"
     graph.serialize(bibliography, format="turtle")
     built["inputs"] = [{"module": "core", "path": bibliography.name, "sha256": sha256(bibliography.read_bytes()).hexdigest()}]
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(built), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(built).encode("utf-8"))
     evidence = tmp_path / "evidence.json"
     reviewed = {
         "format": 1,
@@ -825,7 +825,7 @@ def seed_module_guide(checkout, modules):
         f"<!-- module: {key} -->\n```turtle parse\n<urn:{key}> <urn:describes> <urn:example> .\n```"
         for key in modules
     ]
-    path.write_text("\n".join(rows) + "\n\n" + "\n\n".join(examples) + "\n", encoding="utf-8")
+    path.write_text("\n".join(rows) + "\n\n" + "\n\n".join(examples) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
@@ -920,8 +920,8 @@ def test_registration_new_file_patch_applies_to_empty_worktree(tmp_path):
     target = Path("ontology/example/manifest.json")
     subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
     patch = new_file_patch(target, b'{"module": "example"}\n')
-    subprocess.run(["git", "-C", str(tmp_path), "apply", "--check", "-"], input=patch, check=True)
-    subprocess.run(["git", "-C", str(tmp_path), "apply", "-"], input=patch, check=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "-C", str(tmp_path), "apply", "--check", "-"], input=patch, check=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "-C", str(tmp_path), "apply", "-"], input=patch, check=True)
     assert (tmp_path / target).read_bytes() == b'{"module": "example"}\n'
     with pytest.raises(ValueError, match="trailing newline"):
         new_file_patch(target, b'{}')
@@ -1152,7 +1152,7 @@ def test_reference_table_registers_rows_with_checked_sources_and_types(tmp_path,
     patch = registration.build_patch(*records)
     assert patch == registration.build_patch(*records)
     applied = copytree(checkout, tmp_path / "applied")
-    subprocess.run(["git", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "apply"], input=patch, cwd=applied, check=True, capture_output=True)
     registration.verify_registered(applied, *records)
     assert json.loads((applied / registration.PROJECTION_PROFILE).read_bytes())["prefixes"] == {
         "dsbp": str(DSBP), "dsbpExampleTable": str(DSBP["modules/example-table/"]),
@@ -1583,7 +1583,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     draft = tmp_path / "draft"
     draft.mkdir()
     for name, content in files.items():
-        (draft / name).write_text(content, encoding="utf-8")
+        (draft / name).write_bytes(content.encode("utf-8"))
     proposal = {
         "module": "example-draft", "title": "Example", "description": "A synthetic draft.",
         "draftFiles": {name: sha256(content.encode()).hexdigest() for name, content in files.items()},
@@ -1666,7 +1666,7 @@ def test_approved_draft_files_replay_ask_select_and_failed_shape(tmp_path, monke
     patch_bytes = module_registration.build_patch(*inputs, draft=draft)
     assert patch_bytes == module_registration.build_patch(*inputs, draft=draft)
     applied = copytree(checkout, tmp_path / "applied")
-    subprocess.run(["git", "apply"], input=patch_bytes, cwd=applied, check=True, capture_output=True)
+    subprocess.run(["git", "-c", "core.autocrlf=false", "apply"], input=patch_bytes, cwd=applied, check=True, capture_output=True)
     module_registration.verify_registered(applied, *inputs, draft=draft)
 
     module_path = applied / "ds_business_process/ontology/example-draft"
@@ -2022,7 +2022,7 @@ def test_specialist_proposal_and_registration_use_the_normal_approval_command(
         path.mkdir()
     for filename in ("catalogue.toml", "settings.toml"):
         (pack / filename).write_bytes((render_pack.HERE / filename).read_bytes())
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(data), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(data).encode("utf-8"))
     example = render_pack.HERE / "examples/onboarding/specialist/form.json"
     form = json.loads(example.read_bytes())
     answer = tmp_path / "answer.json"

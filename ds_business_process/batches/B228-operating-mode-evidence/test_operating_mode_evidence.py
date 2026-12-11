@@ -23,7 +23,7 @@ SOURCE = "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2
 def b228_output(path):
     root = HERE.parents[2]
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B228_COMMIT}:{path.relative_to(root)}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B228_COMMIT}:{path.relative_to(root).as_posix()}"], cwd=root,
     )
 
 

@@ -26,7 +26,7 @@ def test_agreement_replay_matches_the_reviewed_definitions_and_sources():
     current = replay("party", *generated, through=HERE.name)
     for path, data in current.items():
         historical = subprocess.check_output([
-            "git", "--no-replace-objects", "show", f"{B216_COMMIT}:ds_business_process/{path}",
+            "git", "--no-replace-objects", "show", f"{B216_COMMIT}:ds_business_process/{path.as_posix()}",
         ], cwd=PROJECT)
         assert historical == data, path
     shapes = MODULE.with_name("party-shapes.ttl")

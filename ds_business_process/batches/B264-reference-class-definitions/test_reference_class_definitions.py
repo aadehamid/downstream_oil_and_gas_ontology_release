@@ -22,7 +22,7 @@ CASES = json.loads((HERE / "definitions.json").read_text(encoding="utf-8"))
 
 def revision_bytes(relative, revision=PRIOR):
     return subprocess.check_output(
-        ["git", "show", f"{revision}:ds_business_process/{relative}"], cwd=REPO
+        ["git", "show", f"{revision}:ds_business_process/{relative.as_posix()}"], cwd=REPO
     )
 
 
@@ -52,7 +52,8 @@ def test_only_the_reviewed_definition_and_manifest_change(case, tmp_path):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(revision_bytes(path))
         subprocess.run(
-            ["git", "apply", "--whitespace=error-all", str(HERE / f"{module}-reviewed-edits.patch")],
+            ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=error-all",
+             str(HERE / f"{module}-reviewed-edits.patch")],
             cwd=tmp_path,
             check=True,
         )

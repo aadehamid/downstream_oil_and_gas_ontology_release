@@ -31,7 +31,7 @@ B223_COMMIT = "161dde975450e062c55aec3a015c0ad3549e1a14"
 def b223_output(path):
     root = HERE.parents[2]
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B223_COMMIT}:{path.relative_to(root)}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B223_COMMIT}:{path.relative_to(root).as_posix()}"], cwd=root,
     )
 
 
