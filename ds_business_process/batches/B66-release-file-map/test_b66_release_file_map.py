@@ -740,10 +740,12 @@ def test_authority_audit_checks_generator_inputs_against_the_indexed_commit(tmp_
         builder.verify_authority_generator_source("a" * 40)
 
 
-def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path):
+@pytest.mark.parametrize("use_symlink", [False, True])
+def test_reports_each_missing_duplicate_and_unexpected_path(tmp_path, use_symlink, make_symlink):
     target = tmp_path / "valid.txt"
     target.write_text("target")
-    (tmp_path / "copy.txt").symlink_to(target)
+    if use_symlink:
+        make_symlink(tmp_path / "copy.txt", target)
     rows = [row("one", "valid.txt"), row("one", "copy.txt"), row("unknown", "../outside.txt")]
     _, missing, findings = builder.audit(rows, {"one", "two"}, tmp_path)
     assert missing == ["two"]
@@ -1120,21 +1122,26 @@ def test_final_audit_keeps_the_approved_preview_receipt(tmp_path, monkeypatch, c
 
 
 @pytest.mark.parametrize("inside", ["checkout", "aliased bundle"])
-def test_audit_refuses_protected_scratch_without_creating_a_directory(tmp_path, monkeypatch, inside):
+def test_audit_refuses_protected_scratch_without_creating_a_directory(tmp_path, monkeypatch, inside, make_symlink):
     checkout = tmp_path / "checkout"
     release = tmp_path / "bundle"
     checkout.mkdir()
     release.mkdir()
-    alias = tmp_path / "bundle-alias"
-    alias.symlink_to(release, target_is_directory=True)
-    monkeypatch.setenv("TMPDIR", str(checkout if inside == "checkout" else alias))
+    if inside == "aliased bundle":
+        bundle = tmp_path / "bundle-alias"
+        make_symlink(bundle, release, target_is_directory=True)
+        scratch = bundle
+    else:
+        bundle = release
+        scratch = checkout
+    monkeypatch.setenv("TMPDIR", str(scratch))
 
     def no_directory(*args, **kwargs):
         pytest.fail("The audit must check the scratch root before making a directory.")
 
     monkeypatch.setattr(builder.tempfile, "TemporaryDirectory", no_directory)
     with pytest.raises(ValueError, match="outside the checkout and release tree"):
-        builder.audit_selection([], set(), checkout, alias, release / "index.json", "", None, {}, inventory=True)
+        builder.audit_selection([], set(), checkout, bundle, release / "index.json", "", None, {}, inventory=True)
 
 
 def test_projection_audit_requires_jsonschema_only_for_a_staged_spec(tmp_path, monkeypatch):

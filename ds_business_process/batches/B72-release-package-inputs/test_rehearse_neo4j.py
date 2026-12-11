@@ -159,11 +159,11 @@ def test_plan_refuses_login_arguments(rehearsal_args):
     assert not rehearsal_args.work.exists()
 
 
-def test_rehearsal_refuses_login_path_that_passes_through_bundle(rehearsal_args):
+def test_rehearsal_refuses_login_path_that_passes_through_bundle(rehearsal_args, make_symlink):
     args = rehearsal_args
     args.plan = False
     link = args.bundle / "login-directory"
-    link.symlink_to(args.source_env.parent, target_is_directory=True)
+    make_symlink(link, args.source_env.parent, target_is_directory=True)
     args.source_env = link / args.source_env.name
     with pytest.raises(ValueError, match="outside the release"):
         rehearsal.execute(args)

@@ -370,9 +370,9 @@ def test_staged_spec_requires_exact_package_export(tmp_path, monkeypatch):
     assert destination.read_bytes() == b"changed"
 
 
-def test_staging_refuses_projection_directory_symlink(tmp_path):
+def test_staging_refuses_projection_directory_symlink(tmp_path, make_symlink):
     release = tmp_path / "bundle"
     release.mkdir()
-    (release / "projection").symlink_to(tmp_path, target_is_directory=True)
+    make_symlink(release / "projection", tmp_path, target_is_directory=True)
     with pytest.raises(ValueError, match="inside the assembled bundle"):
         exporter.verified_staged(release, b"index")
