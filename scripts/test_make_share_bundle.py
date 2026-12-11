@@ -257,14 +257,15 @@ MADE_BY_THE_READER = {n.replace("\\", "/").rstrip("/") + "/" for n in re.findall
 
 def walkthrough_names():
     """Every folder the walkthrough names, as (the name as written, the name as a path from the top of the release).
-    A section whose heading names a folder, such as "## 4. `business_architecture/ontology/`: the modules", holds
-    the short names of what is in that folder, so a short name there is read under it; a name that is already a
-    whole path is kept as written."""
+    A heading's own names count. A section whose heading names one folder, such as
+    "## 4. `business_architecture/ontology/`: the modules", holds the short names of what is in that folder, so a
+    short name there is read under it; a name that is already a whole path is kept as written."""
     names, base = [], ""
     for line in WALKTHROUGH.splitlines():
         if line.startswith("## "):
-            heading = re.findall(r"`([\w./-]+/)`", line)
-            base = heading[0] if heading else ""
+            heading = re.findall(r"`([\w./<>-]+/)`", line)
+            names += [(name, name) for name in heading]
+            base = heading[0] if len(heading) == 1 else ""   # a heading that names several folders sets none
             continue
         for name in re.findall(r"`([\w./<>-]+/)`", line):
             whole = name if name.startswith(("business_architecture/", "kpi_store/", "skills/", "scripts/")) else base + name

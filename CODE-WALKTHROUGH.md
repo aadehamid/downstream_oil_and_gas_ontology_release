@@ -128,7 +128,7 @@ These folders beside them hold no module of their own:
 - `apqc/`: the element list of the APQC process framework, which the core module's processes cite.
 - `provenance/`: the pattern that links a process to one run of it in a system that uses the ontology.
 - `discovery-runs/`: one record of each discovery report that was cut into the ontology. The cut writes it.
-- `approvals/`: the approval of each change. The release does not ship it. `apply` makes it when it writes a form's approval record there, and for a release you make by hand you make it yourself and write the approval in it (`HOW-TO-UPDATE.md`, "The release steps", step 3).
+- `approvals/`: the approval of each change that `apply` makes and of each release made by hand. A correction cut records its approval in `discovery-runs/` instead. The release does not ship it. `apply` makes it when it writes a form's approval record there, and for a release you make by hand you make it yourself and write the approval in it (`HOW-TO-UPDATE.md`, "The release steps", step 3).
 
 Beside the module folders are also the documents that explain the whole ontology: `epm-ontology-guide.html` (what the ontology is for), `epm-walkthrough.html` (how it was built), `MODULES.md` and `competency-questions.md` (the questions the ontology must answer).
 
@@ -136,7 +136,7 @@ Beside the module folders are also the documents that explain the whole ontology
 
 **Which command uses it:** `apply` changes a module's tables and rebuilds it. The full check runs every module's tests.
 
-**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for or new wording of a definition. For those, `HOW-TO-UPDATE.md` ("The release steps") says which source to change by hand and how to release it.
+**Do you edit it?** Not for a change that a form covers: a form and `apply` make it, so it is checked, versioned and recorded. A few changes have no form, such as a minor version that a discovery report asks for, or new wording of a definition that the term-change form does not take, such as a lane's. For those, `HOW-TO-UPDATE.md` ("The release steps") says which source to change by hand and how to release it.
 
 ## 5. `business_architecture/ontology/release/`: the builders
 
