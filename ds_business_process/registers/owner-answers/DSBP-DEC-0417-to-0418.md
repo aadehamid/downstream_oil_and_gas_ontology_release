@@ -8,7 +8,7 @@ The owner wrote:
 
 > the final load on windows will be done on a different machine when we are done here. you juts need to make sure you validate all windows run using github so that we know everything runs on windows.
 
-The release uses GitHub Windows runners for the repository and downstream store rehearsals. The downstream rehearsal uses disposable Neo4j and Fuseki stores and tests the Databricks conversion offline. The final load on the other Windows machine follows publication. [Store runbook](../../projection/ontology-stores-runbook.md)
+Run the repository checks and the downstream store rehearsal on GitHub Windows runners. Use disposable Neo4j and Fuseki stores. Databricks coverage is limited to the offline conversion. Record the tested commit, workflow run IDs and results before publishing. The final load on the other Windows machine follows publication. [Store runbook](../../projection/ontology-stores-runbook.md)
 
 ## Publication
 
