@@ -1,0 +1,235 @@
+{
+  "format": 1,
+  "sourceCommit": "1247bf2d16f53038b89cfe2d8263aff1c1542b9a",
+  "previewIndexSha256": "b1cc02708a5f5c7c3e04367a860cfd4cdd87c9a7828dc88216c809a3855fceff",
+  "issued": "2026-12-10",
+  "approval": {
+    "who": "Decision owner",
+    "recorded_in": "DSBP-DEC-0418, ds_business_process/registers/owner-answers/DSBP-DEC-0417-to-0418.md",
+    "words": "if you fiish before I wake up you sgould publish. That is what I am saying you not have anything blocking you to complete the goal which is to make sure the o tology is gerenalized and validated, all documents are validated, the skills are generalized, and the genralized ontology is published"
+  },
+  "modules": {
+    "core": {
+      "version": "1.0.0",
+      "requires": {},
+      "changes": [
+        "Added the company-neutral core reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        },
+        {
+          "gap": "Deferred online qSKOS checks",
+          "reason": "DSBP-DEC-0406 defers Broken Links and Missing In-Links for this release.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "data-product": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral data product reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": "none"
+    },
+    "integration": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "kpi": "1.0.0",
+        "lane": "1.0.0",
+        "market-data": "1.0.0",
+        "value-stream": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral integration reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "kpi": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "party": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral KPI reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "lane": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral lane reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "logical-model": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "party": "1.0.0",
+        "system": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral logical model reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "market-data": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "kpi": "1.0.0",
+        "party": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral market data reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "organization": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral organization reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "party": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "organization": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral party reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "system": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral system reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "technical-graph": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "kpi": "1.0.0",
+        "system": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral technical graph reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "transport-mode": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "organization": "1.0.0",
+        "party": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral transport mode reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "value-stream": {
+      "version": "1.0.0",
+      "requires": {
+        "core": "1.0.0",
+        "data-product": "1.0.0",
+        "kpi": "1.0.0",
+        "party": "1.0.0"
+      },
+      "changes": [
+        "Added the company-neutral value stream reference package for downstream oil and gas 1.0."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    }
+  }
+}

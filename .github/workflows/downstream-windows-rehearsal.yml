@@ -1,0 +1,100 @@
+name: Downstream Windows rehearsal
+
+on:
+  push:
+    branches: [validation/downstream-windows]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_SOURCE: 1247bf2d16f53038b89cfe2d8263aff1c1542b9a
+      SKILL_SOURCE: 016f92c000ede8f4f225284486719f7e3ebfac35
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve source line endings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository_owner }}/personal-agent-skills
+          ref: 016f92c000ede8f4f225284486719f7e3ebfac35
+          fetch-depth: 0
+          path: shared-skills
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build the preview and issued package with pinned tools
+        run: |
+          run_root="$(cygpath -m "$RUNNER_TEMP")/dsbp-win"
+          mkdir "$run_root" "$run_root/evidence" "$run_root/plugins"
+          echo "RUN_ROOT=$run_root" >> "$GITHUB_ENV"
+          echo "DSBP_GIT_BASH=$(cygpath -m /usr/bin/bash.exe)" >> "$GITHUB_ENV"
+          git worktree add --detach "$run_root/source" "$RELEASE_SOURCE"
+          fetch() {
+            curl -fsSL --retry 3 -o "$run_root/$1" "$3"
+            echo "$2 *$run_root/$1" | sha256sum -c -
+          }
+          fetch robot.jar 16a73c074f3df359a7338a84b4e0788785fe06117f931bb9796e9619ea776105 https://github.com/ontodev/robot/releases/download/v1.9.10/robot.jar
+          fetch fuseki.jar 2c92c598e65ab69d99820052e05f4277ed1d77980a8845f87545ad35b71a76ee https://repo.maven.apache.org/maven2/org/apache/jena/jena-fuseki-server/6.2.0/jena-fuseki-server-6.2.0.jar
+          fetch plugins/apoc.jar 4df40cea7444ea193d08f8a679aa998c498196fe149c8c02badb998f1c9580fb https://github.com/neo4j/apoc/releases/download/2025.06.2/apoc-2025.06.2-core.jar
+          fetch plugins/neosemantics.jar 4c461087e08405c7cb472ecfefc043e9e8ed93628ed74988e4fda1f1bac54b3e https://github.com/neo4j-labs/neosemantics/releases/download/2025.06.1/neosemantics-2025.06.1.jar
+          fetch neo4j.zip a32450910dd3f27c27fc2bbe9b50fe366ee2b632708e30583a7875481293c977 https://dist.neo4j.org/neo4j-community-2025.06.2-windows.zip
+          shared="$(cygpath -m "$GITHUB_WORKSPACE")/shared-skills"
+          cut_plan="$(cygpath -m "$GITHUB_WORKSPACE")/.github/scripts/downstream-1.0-cut-plan.json"
+          cd "$run_root/source"
+          uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
+            ds_business_process/batches/B72-release-package-inputs/assemble_preview.py --out "$run_root/preview"
+          uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python \
+            ds_business_process/batches/B72-release-package-inputs/assemble_issued.py \
+              --preview "$run_root/preview" --index "$run_root/preview/preview-index.json" \
+              --approval "$cut_plan" --out "$run_root/bundle"
+          python ds_business_process/batches/B71-skill-bundle/stage_skills.py \
+            --source "$shared" --commit "$SKILL_SOURCE" --out "$run_root/staged-skills" --reviewed-source
+          mkdir "$run_root/bundle/migration"
+          cp -R "$run_root/staged-skills/skills" "$run_root/bundle/skills"
+          cp "$run_root/staged-skills/migration/skills-source.json" "$run_root/bundle/migration/skills-source.json"
+      - name: Load, query and reset disposable stores
+        run: python .github/scripts/downstream_windows_rehearsal.py "$RUN_ROOT" "$RELEASE_SOURCE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: downstream-windows-evidence
+          path: |
+            ${{ runner.temp }}/dsbp-win/evidence/*.sh
+            ${{ runner.temp }}/dsbp-win/evidence/*.stdout
+            ${{ runner.temp }}/dsbp-win/evidence/*.stderr
+            ${{ runner.temp }}/dsbp-win/evidence/*-console.log
+            ${{ runner.temp }}/dsbp-win/evidence/steps.json
+            ${{ runner.temp }}/dsbp-win/evidence/receipt.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/rehearsal.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/neo4j-*-check.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/projection/projection-report.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/explore-report*.json
+            ${{ runner.temp }}/dsbp-win/evidence/neo4j/walks.json
+            ${{ runner.temp }}/dsbp-win/evidence/projection/indexed-projection.json
+            ${{ runner.temp }}/dsbp-win/evidence/fuseki/*-load.json
+            ${{ runner.temp }}/dsbp-win/evidence/fuseki/check.json
+            ${{ runner.temp }}/dsbp-win/evidence/fuseki/reset.json
+          if-no-files-found: error
+          retention-days: 7
