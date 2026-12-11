@@ -102,8 +102,8 @@ def test_every_batch_folder_s_test_is_listed_in_batch_order():
 # CI runs check.sh in parts (DSBP-DEC-0103): --no-suite, and the suite in --suite-shard parts. CHECK_DRY_RUN=1 makes
 # the script print each command it would start, so these tests compare the parts with the whole without running them.
 
-def _dry(*args, dsbp_workers=""):
-    env = dict(os.environ, CHECK_DRY_RUN="1", CHECK_DSBP_WORKERS=dsbp_workers)
+def _dry(*args):
+    env = dict(os.environ, CHECK_DRY_RUN="1", CHECK_DSBP_WORKERS="")
     done = subprocess.run([BASH, CHECK, *args], env=env, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stderr
     return [line for line in done.stderr.splitlines() if line.startswith("DRY ")]
@@ -159,16 +159,37 @@ def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
     assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
 
 
-def test_parallel_dsbp_workers_preserve_every_command_in_the_full_check():
-    serial = _dry()
-    parallel = _dry(dsbp_workers="4")
-    changed = [(before, after) for before, after in zip(serial, parallel, strict=True) if before != after]
-    assert len(changed) == 1
-    before, after = changed[0]
-    assert "ds_business_process/validation/test_dsbp_checks.py" in before
-    assert " --with pytest-xdist==3.8.0" in after
-    assert " -n 4 --maxprocesses=8 --dist load" in after
-    assert _serial(after, workers="4") == before
+def test_restricted_windows_parts_cover_the_full_check_once():
+    import re
+    import yaml
+
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as file:
+        job = yaml.safe_load(file)["jobs"]["check-plain-account"]
+    matrix = job["strategy"]["matrix"]["part"]
+    assert "== 'dsbp' && '[0]'" in matrix
+    parts = [int(part) for part in re.search(r"'\[([0-9,]+)\]'\s*\)\s*}", matrix)[1].split(",")]
+    run = next(step["run"] for step in job["steps"] if step.get("name") == "run this part of the check")
+    total = int(re.search(r'--dsbp-shard "\$PART/(\d+)"', run)[1])
+    assert parts == list(range(total + 1))
+    assert 'command=(scripts/check.sh --without-dsbp-tests)' in run
+
+    whole = _dry()
+    remaining = _dry("--without-dsbp-tests")
+    removed = [line for line in whole if line not in remaining]
+    assert len(removed) == 1
+    command, files = removed[0].split(" ds_business_process/", 1)
+    expected = ("ds_business_process/" + files).split()
+    assert expected[0] == "ds_business_process/validation/test_dsbp_checks.py"
+    assert remaining == [line for line in whole if line != removed[0]]
+
+    selected = []
+    for part in parts[1:]:
+        lines = _dry("--dsbp-shard", f"{part}/{total}")
+        assert len(lines) == 1 and lines[0].startswith(command + " ds_business_process/")
+        selected.extend(lines[0][len(command):].split())
+    assert sorted(selected) == sorted(expected)
+    assert len(set(selected)) == len(expected)
 
 
 @pytest.mark.parametrize("workers", [None, "4"])
