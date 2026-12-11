@@ -25,7 +25,7 @@ STEPS = {
     "sync_store_reports.py": 1,
 }
 PREVIEW_INDEX_SHA256 = "b1cc02708a5f5c7c3e04367a860cfd4cdd87c9a7828dc88216c809a3855fceff"
-ISSUED_INDEX_SHA256 = "ed535288468f6fdafd93a57e1b369eeb151ed3eb9f375014f2f3a5090a4832ae"
+ISSUED_INDEX_SHA256 = "81d33f0bbe0015df4cc0ee6a790b9a45812b5bb6e52ea6f6dddd6d0e6a1b6d92"
 EXPECTED_QUADS = 35615
 REQUIRED_REPORTS = (
     "projection/indexed-projection.json",
