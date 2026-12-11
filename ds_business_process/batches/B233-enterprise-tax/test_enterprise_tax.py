@@ -24,7 +24,7 @@ PREPARE_CORE = HISTORY["PREPARE_CORE"]
 def b233_output(path):
     root = HERE.parents[2]
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B233_COMMIT}:{path.relative_to(root)}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B233_COMMIT}:{path.relative_to(root).as_posix()}"], cwd=root,
     )
 
 

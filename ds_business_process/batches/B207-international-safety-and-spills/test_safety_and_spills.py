@@ -53,7 +53,7 @@ def b207_output(path):
     root = HERE.parents[2]
     relative_path = path.relative_to(root)
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B207_COMMIT}:{relative_path}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B207_COMMIT}:{relative_path.as_posix()}"], cwd=root,
     )
 
 

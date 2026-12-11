@@ -22,7 +22,7 @@ BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
 def b229_output(path):
     root = HERE.parents[2]
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B229_COMMIT}:{path.relative_to(root)}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B229_COMMIT}:{path.relative_to(root).as_posix()}"], cwd=root,
     )
 
 

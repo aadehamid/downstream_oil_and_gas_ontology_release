@@ -32,7 +32,7 @@ def test_party_replay_preserves_compatibility_and_extends_only_the_allowed_type_
     after = replay("party", *inputs, through=HERE.name)
     for path, contents in after.items():
         expected = subprocess.check_output(
-            ["git", "--no-replace-objects", "show", f"58269f2b2f1048db3ed71122a3ccd68305a1d92a:ds_business_process/{path}"],
+            ["git", "--no-replace-objects", "show", f"58269f2b2f1048db3ed71122a3ccd68305a1d92a:ds_business_process/{path.as_posix()}"],
             cwd=PROJECT,
         )
         assert expected == contents, path

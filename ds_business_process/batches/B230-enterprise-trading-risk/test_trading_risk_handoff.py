@@ -24,7 +24,7 @@ PREPARE_CORE = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_c
 def b230_output(path):
     root = HERE.parents[2]
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{B230_COMMIT}:{path.relative_to(root)}"], cwd=root,
+        ["git", "--no-replace-objects", "show", f"{B230_COMMIT}:{path.relative_to(root).as_posix()}"], cwd=root,
     )
 
 

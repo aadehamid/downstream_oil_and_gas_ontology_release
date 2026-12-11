@@ -67,7 +67,7 @@ def package(tmp_path, monkeypatch):
     pack.mkdir()
     for filename in ("catalogue.toml", "settings.toml"):
         copyfile(render_pack.HERE / filename, pack / filename)
-    (pack / picklist_settings.FILE).write_text(picklist_settings.dumps(data), encoding="utf-8")
+    (pack / picklist_settings.FILE).write_bytes(picklist_settings.dumps(data).encode("utf-8"))
     return cat, data, source, ["--source", str(source), "--pack", str(pack), "--index", str(index)]
 
 

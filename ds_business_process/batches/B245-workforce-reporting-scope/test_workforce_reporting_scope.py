@@ -25,7 +25,7 @@ WORKFORCE = BUILDER["WORKFORCE"]
 
 def at_revision(revision, path):
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "show", f"{revision}:{path.relative_to(ROOT)}"],
+        ["git", "--no-replace-objects", "show", f"{revision}:{path.relative_to(ROOT).as_posix()}"],
         cwd=ROOT,
     )
 

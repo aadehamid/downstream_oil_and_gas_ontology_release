@@ -15,6 +15,6 @@ def test_reviewed_base_oil_batch_replays_to_its_approved_output():
     files = replay("kpi", *predecessor_outputs("kpi"), through=HERE.name)
     for path, content in files.items():
         expected = subprocess.check_output(
-            ["git", "show", f"{APPROVED_BATCH}:ds_business_process/{path}"], cwd=REPOSITORY
+            ["git", "show", f"{APPROVED_BATCH}:ds_business_process/{path.as_posix()}"], cwd=REPOSITORY
         )
         assert content == expected, path

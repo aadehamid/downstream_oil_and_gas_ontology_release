@@ -30,10 +30,10 @@ def test_build_reproduces_the_wastewater_scope_snapshot(tmp_path):
 
 def test_query_requires_both_boundary_notes():
     graph = Graph().parse(PROJECT / "ontology/core/core.ttl")
-    query = (PROJECT / "regression/queries/q123-wastewater-treatment-boundaries.rq").read_text()
+    query = (PROJECT / "regression/queries/q123-wastewater-treatment-boundaries.rq").read_text(encoding="utf-8")
     row, = graph.query(query)
     assert row.treatment == TREATMENT and row.utility == UTILITY
-    assert str(row.treatmentScope) == (HERE / "scope.txt").read_text().strip()
+    assert str(row.treatmentScope) == (HERE / "scope.txt").read_text(encoding="utf-8").strip()
     assert "separate provider" in row.treatmentScope
     assert "wastewater treatment" in row.utilityScope
     for process, note in ((TREATMENT, row.treatmentScope), (UTILITY, row.utilityScope)):

@@ -58,19 +58,19 @@ def test_industry_code_updates_only_its_definition_scope_and_sources():
 
 def test_industry_code_appears_in_each_affected_answer_file():
     answers = PROJECT / "regression/answers"
-    with (answers / "q44-sources.csv").open(newline="") as stream:
+    with (answers / "q44-sources.csv").open(encoding="utf-8", newline="") as stream:
         direct = {
             (URIRef(row["source"]), row["via"], row["title"])
             for row in csv.DictReader(stream) if row["term"] == str(TERM)
         }
-    with (HERE / "sources.csv").open(newline="") as stream:
+    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as stream:
         sources = {URIRef(row["url"]): row["title"] for row in csv.DictReader(stream)}
     assert sources.keys() == SOURCES
     assert direct == {(source, str(DCTERMS.source), title) for source, title in sources.items()}
-    with (answers / "q44b-evidence-priority.csv").open(newline="") as stream:
+    with (answers / "q44b-evidence-priority.csv").open(encoding="utf-8", newline="") as stream:
         assert {(row["source"], row["tier"], row["rank"]) for row in csv.DictReader(stream)
                 if URIRef(row["source"]) in SOURCES} == {(str(source), "", "") for source in SOURCES}
-    with (answers / "q44c-multiple-cited-sources.csv").open(newline="") as stream:
+    with (answers / "q44c-multiple-cited-sources.csv").open(encoding="utf-8", newline="") as stream:
         assert [row for row in csv.DictReader(stream) if row["term"] == str(TERM)] == [
             {"term": str(TERM), "sources": "2", "adopted": ""}
         ]

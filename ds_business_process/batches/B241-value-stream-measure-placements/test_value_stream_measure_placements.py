@@ -30,7 +30,7 @@ def test_replay_preserves_other_placements_and_registers_the_sources():
     after = replay("value-stream", *inputs, through=HERE.name)
     for path, content in after.items():
         recorded = subprocess.check_output(
-            ["git", "--no-replace-objects", "show", f"{B241_REVIEWED_COMMIT}:ds_business_process/{path}"],
+            ["git", "--no-replace-objects", "show", f"{B241_REVIEWED_COMMIT}:ds_business_process/{path.as_posix()}"],
             cwd=PROJECT,
         )
         assert recorded == content, path
