@@ -34,18 +34,18 @@ def test_legacy_identifier_keeps_its_identity_and_records_evidence():
     assert set(old - new) == {(LEGACY, SKOS.definition, old.value(LEGACY, SKOS.definition))}
     assert new.value(LEGACY, SKOS.notation, any=False) == Literal("legacy-identifier")
     assert set(new.subjects(RDF.type, DS.ExternalIdentifier)) == set(old.subjects(RDF.type, DS.ExternalIdentifier))
-    with (HERE / "sources.csv").open(newline="") as stream:
+    with (HERE / "sources.csv").open(encoding="utf-8", newline="") as stream:
         sources = {URIRef(row["url"]) for row in csv.DictReader(stream)}
     assert len(sources) == 3 and set(new.objects(LEGACY, DCTERMS.source)) == sources
     assert set((new - old).subjects()) == {LEGACY, *sources}
     for source in sources:
         require_public_bibliography(new, source)
 
-    with (PROJECT / "migration/party-term-map.csv").open(newline="") as stream:
+    with (PROJECT / "migration/party-term-map.csv").open(encoding="utf-8", newline="") as stream:
         matching = [row for row in csv.DictReader(stream) if row["new_iri"] == str(LEGACY)]
     row, = matching
     assert row["status"] == "modified" and "DSBP-DEC-0383" in row["note"]
-    decision = (PROJECT / "registers/decision-register.md").read_text()
+    decision = (PROJECT / "registers/decision-register.md").read_text(encoding="utf-8")
     record, = (line for line in decision.splitlines() if line.startswith("| DSBP-DEC-0383 |"))
     assert "Current UEIs and DUNS numbers" in record and "held for a separate decision" in record
 

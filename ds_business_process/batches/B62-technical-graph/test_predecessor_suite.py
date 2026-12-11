@@ -80,7 +80,7 @@ def test_frozen_example_identity_and_inventory():
     TOOLS["verify_commit"](TOOLS["REPO"], TOOLS["BASELINE"])
     source = frozen(EXAMPLE)
     for path, contents in ((EXAMPLE, source), (TESTS, frozen(TESTS))):
-        assert f"| `{path}` | `{sha256(contents).hexdigest()}` |" in (HERE / "README.md").read_text()
+        assert f"| `{path}` | `{sha256(contents).hexdigest()}` |" in (HERE / "README.md").read_text(encoding="utf-8")
     graph = Graph().parse(data=source, format="turtle")
     assert len(graph) == 422
     assert len(set(graph.subjects(RDF.type, OLD.Table))) == 21
