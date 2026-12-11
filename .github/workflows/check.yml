@@ -185,10 +185,14 @@ jobs:
   # that was never made plain. Nothing is skipped for the launcher: no command of the release starts py, and the
   # document test fails a block that does, so a passing check here means that nothing needed it. It gets no secret.
   check-plain-account:
-    name: check (no links, no py)
+    name: ${{ matrix.part == 0 && 'check (no links, no py)' || format('check downstream (no links, no py, part {0})', matrix.part) }}
     needs: scope
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.scope.outputs.lane == 'dsbp' && '[0]' || '[0,1,2,3,4,5,6,7,8]') }}
     runs-on: windows-2025
-    # This job took 43 to 63 minutes on recent runs, and 60 minutes once cancelled a run, so it gets the same limit.
+    # The full lane splits downstream tests across Windows runners. Multiple workers on one runner timed out.
     timeout-minutes: 180
     defaults:
       run:
@@ -246,27 +250,38 @@ jobs:
             echo "::error::the Python of uv run made a link, so the simulation is not on"; exit 1
           fi
           echo "no Python of this job makes a link"
-      - name: check.sh (full lane) or check-dsbp.sh (fast lane)
+      - name: run this part of the check
         env:
           KPI_CHECK_NO_LINKS: "1"
           PYTHONPATH: ${{ github.workspace }}/scripts/no-links
           PYTEST_ADDOPTS: -rs   # name each skipped test and why: the next step reads those lines
-          CHECK_DSBP_WORKERS: "4"
           LANE: ${{ needs.scope.outputs.lane }}
+          PART: ${{ matrix.part }}
         run: |
-          if [ "$LANE" = "dsbp" ]; then script=scripts/check-dsbp.sh; else script=scripts/check.sh; fi
-          bash "$script" 2>&1 | tee "$RUNNER_TEMP/check.log"
+          if [ "$LANE" = "dsbp" ]; then
+            command=(scripts/check-dsbp.sh)
+          elif [ "$PART" = "0" ]; then
+            command=(scripts/check.sh --without-dsbp-tests)
+          else
+            command=(scripts/check.sh --dsbp-shard "$PART/8")
+          fi
+          bash "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: the downstream test part passed
+        if: matrix.part != 0
+        env:
+          PART: ${{ matrix.part }}
+        run: grep -Fxq "part $PART of 8 of the downstream test suite passed" "$RUNNER_TEMP/check.log"
       # The fast lane runs none of the tests that make a link, so it reads only the last line.
       - name: the fast lane's log ends as it should
         if: needs.scope.outputs.lane == 'dsbp'
         run: grep -q '^the scoped DS_Business_Process checks passed' "$RUNNER_TEMP/check.log" || { echo "::error::no pass line"; exit 1; }
       - name: the log shows that tests were skipped for the link
-        if: needs.scope.outputs.lane != 'dsbp'
+        if: needs.scope.outputs.lane != 'dsbp' && matrix.part == 0
         run: |
           links="$(grep -c 'does not let the test make a link\|cannot make a symbolic link\|cannot make a link' "$RUNNER_TEMP/check.log" || true)"
           echo "skips for a link: $links"
           [ "$links" -ge 3 ] || { echo "::error::fewer than 3 skip lines name a link"; exit 1; }
-          grep -q '^all checks passed$' "$RUNNER_TEMP/check.log" || { echo "::error::no line 'all checks passed'"; exit 1; }
+          grep -Fxq "all checks outside the downstream pytest suite passed" "$RUNNER_TEMP/check.log"
 
   # The stores job signs in to a rehearsal Databricks workspace. The sign-in is three secrets of this repository's
   # settings: KPI_CI_DATABRICKS_TOKEN, KPI_CI_DATABRICKS_HOST and KPI_CI_DATABRICKS_WAREHOUSE. The release itself holds
