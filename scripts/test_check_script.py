@@ -1,14 +1,22 @@
 """Tests for scripts/check.sh itself: it clears inherited GIT_* variables before any check runs, so a test
 that builds a temporary repository cannot reach this one from the pre-push hook (the earlier change incident)."""
 import os
-import shutil
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "check.sh")
-# The bash on PATH. On Windows a program started by the bare name "bash" is looked for in the system folder first,
-# and the bash.exe there starts the Linux subsystem, not Git Bash.
-BASH = shutil.which("bash") or "bash"
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from kpi_store.setup_check import find_bash  # noqa: E402  (Git Bash on Windows, not the Linux subsystem's launcher)
+
+BASH = find_bash()
+# Falling back to the name "bash" would start, on Windows, the bash.exe in System32.
+assert BASH, "no bash to run check.sh with: on Windows, install Git for Windows; elsewhere, put bash on PATH"
+BASH = str(BASH)
+# The line the test script prints once run_tests has returned.
+AFTER = "run-tests-returned"
 
 
 def _lines():
@@ -86,20 +94,21 @@ def _run_tests_function():
 
 
 def _call_run_tests(command):
-    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests bash -c '{command}')\necho after\n"
+    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests \"$BASH\" -c '{command}')\necho {AFTER}\n"
     return subprocess.run([BASH, "-c", script], capture_output=True, text=True, encoding="utf-8")
 
 
 def test_a_failed_test_command_prints_its_output_and_stops_the_script():
     """The output was lost: the script ended at the failed command, before the line that prints it."""
     done = _call_run_tests("echo Ran 3 tests in 1s; echo the reason; exit 4")
-    assert done.returncode == 1 and "the reason" in done.stdout and "after" not in done.stdout
+    lines = done.stdout.splitlines()   # whole lines: the line run_tests echoes first holds the command's text
+    assert done.returncode == 1 and "the reason" in lines and AFTER not in lines
 
 
 def test_a_test_command_that_ran_no_test_fails_and_one_that_ran_some_passes():
     assert _call_run_tests("echo Ran 0 tests in 0s").returncode == 1
     done = _call_run_tests("echo Ran 3 tests in 1s")
-    assert done.returncode == 0 and done.stdout.endswith("after\n")
+    assert done.returncode == 0 and done.stdout.splitlines()[-1] == AFTER
 
 
 def _find_python(tmp_path, exits):

@@ -37,9 +37,39 @@ def remove_tree(path):
 
 
 TEMPLATES = os.path.join(HERE, "..", "templates")
-# The bash on PATH. On Windows a program started by the bare name "bash" is looked for in the system folder first,
-# and the bash.exe there starts the Linux subsystem, not Git Bash.
-BASH = shutil.which("bash") or "bash"
+# Where Git for Windows puts bash.exe, below the folders Windows names in these variables.
+GIT_BASH_FOLDERS = ("{PROGRAMFILES}/Git/bin", "{PROGRAMFILES(X86)}/Git/bin", "{LOCALAPPDATA}/Programs/Git/bin")
+
+
+def git_bash(which=shutil.which, environ=None, windows=None):
+    """The bash that runs scripts/check.sh. Elsewhere: the one on PATH. On Windows: Git Bash, from beside Git or
+    from Git's usual folders, and never the bash.exe in System32, which starts the Linux subsystem and may come
+    first on PATH. None when there is none. The skill stands alone, so this is its own copy of the choice that
+    kpi_store.setup_check.find_bash makes in the KPI Store."""
+    environ = os.environ if environ is None else environ
+    windows = os.name == "nt" if windows is None else windows
+    if not windows:
+        return which("bash")
+    candidates = []
+    git = which("git")
+    if git:   # <Git>/cmd/git.exe or <Git>/bin/git.exe; bash.exe is in <Git>/bin
+        candidates.append(os.path.join(os.path.dirname(os.path.dirname(os.path.normpath(git))), "bin", "bash.exe"))
+    named = {key.upper(): value for key, value in environ.items()}
+    for folder in GIT_BASH_FOLDERS:
+        try:
+            candidates.append(os.path.join(folder.format(**named), "bash.exe"))
+        except KeyError:
+            continue
+    found = which("bash")
+    if found and "system32" not in found.lower():
+        candidates.append(found)
+    return next((os.path.normpath(c) for c in candidates if os.path.isfile(c)), None)
+
+
+BASH = git_bash()
+# Why a test of check.sh fails when there is no bash to run it with. Falling back to the name "bash" would start,
+# on Windows, the bash.exe in System32.
+NO_BASH = "no bash to run check.sh with: on Windows, install Git for Windows; elsewhere, put bash on PATH"
 # Why two tests of the guard do not run on Windows. What they prove elsewhere, that the guard works with no git
 # and stops when git fails, is not proven on Windows.
 NO_PLAIN_BASH = ("on Windows bash comes with Git for Windows, which puts its own git first, so bash without git, or with a stand-in git, cannot be set up")
@@ -970,10 +1000,45 @@ class ShapesSkeleton(unittest.TestCase):
         self.assertIn("blank-node", {n for n, _ in fails})
 
 
+class GitBashOnWindows(unittest.TestCase):
+    """The tests run scripts/check.sh with git_bash(). On Windows, System32's bash.exe may come first on PATH, and it
+    starts the Linux subsystem, not Git Bash."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.git = os.path.join(self.tmp, "Git")
+        for folder in ("bin", "cmd"):
+            os.makedirs(os.path.join(self.git, folder))
+        self.git_bash = os.path.join(self.git, "bin", "bash.exe")
+        os.makedirs(os.path.join(self.tmp, "System32"))
+        self.wsl = os.path.join(self.tmp, "System32", "bash.exe")
+        for path in (self.git_bash, self.wsl):
+            open(path, "w").close()
+
+    def test_git_bash_beside_git_comes_before_system32s_bash_on_path(self):
+        on_path = {"git": os.path.join(self.git, "cmd", "git.exe"), "bash": self.wsl}
+        self.assertEqual(git_bash(on_path.get, {}, windows=True), self.git_bash)
+
+    def test_git_bash_beside_git_named_through_a_dot_folder(self):
+        on_path = {"git": os.path.join(self.git, "cmd", ".", "git.exe"), "bash": self.wsl}
+        self.assertEqual(git_bash(on_path.get, {}, windows=True), self.git_bash)
+
+    def test_git_bash_in_programs_folder_when_only_system32s_bash_is_on_path(self):
+        only_wsl = {"bash": self.wsl}.get
+        self.assertIsNone(git_bash(only_wsl, {}, windows=True))
+        for name in ("ProgramFiles", "PROGRAMFILES", "PROGRAMFILES(X86)"):
+            self.assertEqual(git_bash(only_wsl, {name: self.tmp}, windows=True), self.git_bash)
+
+    def test_elsewhere_the_bash_on_path(self):
+        self.assertEqual(git_bash({"bash": "/usr/bin/bash"}.get, {}, windows=False), "/usr/bin/bash")
+
+
 class CheckScriptSkeleton(unittest.TestCase):
     """templates/check.sh, copied into a fresh repository, behaves as its comments say."""
 
     def setUp(self):
+        self.assertIsNotNone(BASH, NO_BASH)
         self.tmp = tempfile.mkdtemp()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env.update(GIT_PAGER="cat", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
@@ -1118,6 +1183,7 @@ class CheckScriptWithoutGit(CheckScriptSkeleton):
     snapshots every file under the folder instead of git's listing. Every test above runs again here."""
 
     def setUp(self):
+        self.assertIsNotNone(BASH, NO_BASH)
         self.tmp = tempfile.mkdtemp()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         os.makedirs(os.path.join(self.tmp, "scripts"))
@@ -1140,11 +1206,12 @@ class CheckScriptWithoutGit(CheckScriptSkeleton):
         bin_dir = os.path.join(os.path.dirname(self.tmp), f"bin-{os.path.basename(self.tmp)}")
         os.makedirs(bin_dir, exist_ok=True)
         self.addCleanup(shutil.rmtree, bin_dir)
-        for tool in ("bash", "dirname", "grep", "python3", "uv", "find", "mkdir", "chmod"):
-            found = shutil.which(tool)
+        others = ("dirname", "grep", "python3", "uv", "find", "mkdir", "chmod")
+        found_tools = {"bash": BASH, **{other: shutil.which(other) for other in others}}
+        for name, found in found_tools.items():
             if found:
                 try:
-                    os.symlink(found, os.path.join(bin_dir, tool))
+                    os.symlink(found, os.path.join(bin_dir, name))
                 except (OSError, NotImplementedError):
                     self.skipTest("this system does not let the test make a link")
         return dict(self.env, PATH=bin_dir)
