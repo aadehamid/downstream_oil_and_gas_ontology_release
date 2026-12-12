@@ -159,14 +159,13 @@ def guide_module_names(doc, text):
     """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when a Python block names N1
     in a place this reads no plain string from, or when a block of another language names N1."""
     from doc_snippets_parts.extract import extract
-    names, quoted = [], 0
+    names = []
     blocks, problems = extract(doc, text)
     assert not problems, problems   # a block the document test cannot read is a block this cannot read
     for block in blocks:
         if block.lang != "python":
             assert not re.search(r"\bN1\b", block.body), f"{doc}:{block.line} names N1 outside a Python block"
             continue
-        quoted += block.body.count('"N1"') + block.body.count("'N1'")
         found = []
         for node in ast.walk(ast.parse(block.body)):
             if isinstance(node, ast.Dict):
@@ -178,7 +177,6 @@ def guide_module_names(doc, text):
                 found.append(node.value)
         assert len(found) == len(re.findall(r"\bN1\b", block.body)), f"{doc}:{block.line} names N1 in a place not read"
         names += [ast.literal_eval(value) for value in found]
-    assert quoted == text.count('"N1"') + text.count("'N1'"), f"{doc} names N1 outside a Python block"
     assert all(isinstance(name, str) for name in names), names
     return names
 
@@ -189,7 +187,7 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     pack = ROOT / "kpi-intake"
     lists, names = picklists.load(pack)["lists"], []
-    for path in sorted(EXAMPLES.iterdir()):   # a JSON form says which form it is; a workbook holds every form
+    for path in sorted(p for p in EXAMPLES.rglob("*") if p.is_file()):   # a JSON form says which form it is; a workbook holds every form
         if path.suffix.lower() == ".json" and answer_files.read_json(path).form == "new-module" or path.suffix.lower() in (
                 ".xlsx", ".xlsm"):
             names += rules.values(answer_files.read(path, catalogue.load(pack), lists, "new-module").answers, "N1")[:1]
@@ -198,6 +196,7 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
         text = (ROOT / guide).read_text(encoding="utf-8")
         names += guide_module_names(guide, text)
         keys |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", text))
+        keys |= set(re.findall(r"Done\. ([a-z0-9-]+) \S+ is a new module", text))   # what the apply says it added
     helper = (ROOT / cut.ONTOLOGY / "release" / "onboard_example.py").read_text(encoding="utf-8")
     keys |= set(re.findall(r'^MODULE = "([^"]+)"', helper, re.MULTILINE))
     keys |= {nm.module_key(name) for name in names}
@@ -215,6 +214,11 @@ def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     block = (f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n'
              f'form.update(N1={written})\n```\n')
     assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 3
+
+
+def test_a_guide_may_name_n1_in_its_prose(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    assert guide_module_names("guide.md", 'The JSON key "N1" holds the module\'s name, and N1 asks for it.\n') == []
 
 
 @pytest.mark.parametrize("text,message", [
