@@ -132,8 +132,9 @@ def _bash_lookups(node, names, function=None):
         if isinstance(child, ast.Call) and (getattr(child.func, "attr", None) == "which"
                                             or getattr(child.func, "id", None) in names):
             values = [*child.args, *(keyword.value for keyword in child.keywords)]
-            if any(isinstance(v, ast.Constant) and isinstance(v.value, str)
-                   and v.value.lower() in ("bash", "bash.exe") for v in values):
+            # every string in the arguments, so "bash.exe" if os.name == "nt" else "bash" counts too
+            if any(isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe")
+                   for value in values for v in ast.walk(value)):
                 yield child.lineno, function
         inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
         yield from _bash_lookups(child, names, inner)
@@ -178,6 +179,7 @@ def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
     assert found('shutil.which("bash")\nwhich(cmd="bash.exe")\nshutil.which("BASH", path=p)\n') == [1, 2, 3]
     assert found('from shutil import which as look\nlook("bash")\nlook("git")\n') == [2]
     assert found('lookup = shutil.which\nlookup("bash")\n') == [2]
+    assert found('shutil.which("bash.exe" if os.name == "nt" else "bash")\n') == [1]
     assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
 
 
