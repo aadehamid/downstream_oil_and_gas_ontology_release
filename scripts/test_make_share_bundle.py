@@ -313,7 +313,10 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
             super().__init__()
             self.text, self.attributes, self.part_2_starts = [], [], 0
 
-        INLINE = {"a", "abbr", "b", "code", "em", "i", "kbd", "small", "span", "strong", "sub", "sup", "var", "wbr"}
+        BLOCK = {"address", "article", "aside", "blockquote", "br", "caption", "dd", "details", "div", "dl", "dt",
+                 "figcaption", "figure", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
+                 "nav", "ol", "p", "pre", "section", "summary", "table", "tbody", "td", "text", "tfoot", "th", "thead",
+                 "title", "tr", "ul"}
 
         def handle_starttag(self, tag, attrs):
             if tag == "section" and dict(attrs).get("id") == "build":
@@ -325,7 +328,7 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
         handle_startendtag = handle_starttag
 
         def handle_endtag(self, tag):
-            if not self.part_2_starts and tag not in self.INLINE:
+            if not self.part_2_starts and tag in self.BLOCK:
                 self.text.append("\n")   # a paragraph or a cell ends a path; an inline tag, such as <wbr>, does not
 
         def handle_data(self, data):
@@ -336,7 +339,7 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     part_1.feed((ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8"))
     part_1.close()
     assert part_1.part_2_starts == 1, "the page must have one <section id=\"build\">, Part 2"
-    text = "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/")
+    text = re.sub(r"/+", "/", "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/"))
     # The version ends at a slash, a space, a quote or a full stop that ends a sentence, never inside a longer one.
     found = [m.group(0) for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w-]|\.\w)", text)
              if m.group(1) != "previous"]
