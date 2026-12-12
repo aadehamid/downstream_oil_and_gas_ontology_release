@@ -943,7 +943,7 @@ To run one store's load by itself, use `--only` and the step's name, as "What th
 
 ## Record the load's report in the release folder
 
-The release folder holds a summary of the last Neo4j load, `business_architecture\ontology\projection\projection-report.json`. After a cut it describes the release before the cut. The check script then prints a note that the report describes an earlier build. The note does not fail the check. This step replaces the summary with the one of your load.
+The release folder holds a summary of the last Neo4j load, `business_architecture\ontology\projection\projection-report.json`. After a cut it describes the release before the cut. The check script then prints a note that the report describes an earlier build. The note does not fail the check. These steps replace the summary with the one of your load and, in a Git copy, commit it.
 
 1. Go to the projection's folder.
 2. Take the load's result into the release folder. Write the folder that `[projection]` `out` names in your local settings in place of `<your Neo4j load folder>`.
@@ -965,6 +965,15 @@ The release folder holds a summary of the last Neo4j load, `business_architectur
    ```powershell run=first-run status-only
    python -m kpi_store.sync_check
    ```
+
+4. If the release folder is in Git, as "Keep the release folder in Git" says, commit the three files that the record changed: `inferred.nt`, `projection-manifest.json` and `projection-report.json`. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out.
+
+   ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
+   git add business_architecture/ontology/projection
+   git commit -m "Record the Neo4j load"
+   ```
+
+   `git status` then reports nothing to commit.
 
 The command refuses a load that read other files than this release folder's, and a load whose report did not pass.
 

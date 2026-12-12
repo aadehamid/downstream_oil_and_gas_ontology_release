@@ -63,7 +63,7 @@ Two commands of this folder need no database. Run them from this folder after an
    neo4j-spec.json is current and conforms to the specification's 1.1.0 schema
    ```
 
-2. After a Neo4j load, take the load's result into this folder: `inferred.nt`, a summary of its report, and the manifest. The runbook's section "Record the load's report in the release folder" runs the command, `python pipeline.py record`, on a real load. It refuses a load that read other inputs than this tree's, or whose report did not pass.
+2. After a Neo4j load, take the load's result into this folder: `inferred.nt`, a summary of its report, and the manifest. The runbook's section "Record the load's report in the release folder" runs the command, `python pipeline.py record --run <your Neo4j load folder>`, on a real load, and then commits the three files it changes. It refuses a load that read other inputs than this tree's, or whose report did not pass.
 
 The Databricks table is not loaded from here. The runner's `notebook` step loads `epm_triples` with the `rdf-store` skill's `rdfstore.py` and writes the table's marker row in `epm_store_markers`.
 

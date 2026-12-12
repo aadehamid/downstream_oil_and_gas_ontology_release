@@ -6,15 +6,22 @@ Run: python3 -m pytest test_pipeline.py (needs rdflib, pyshacl).
 """
 import json
 import os
+import re
+import shlex
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 import pipeline as pl
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
 DATA = pl.graph(pl.INPUTS)
 SHAPES = pl.graph(pl.SHAPES)
@@ -295,6 +302,84 @@ class Record(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, "cannot stand"):
                     pl.record(self.run_dir)
                 self.assertFalse(os.path.exists(pl.REPORT))
+
+
+# The commit after a record, as the stores runbook's section "Record the load's report in the release folder" gives
+# it in step 4. The runbook quotes these lines as an excerpt of this file, so the commands a reader types are the ones
+# RecordInGit runs. They start in the release folder.
+COMMIT_STEP = """\
+git add business_architecture/ontology/projection
+git commit -m "Record the Neo4j load"
+"""
+
+
+@unittest.skipUnless(shutil.which("git"), "needs Git")
+class RecordInGit(unittest.TestCase):
+    """In a Git copy, a record changes three committed files. The apply command and the cut refuse a copy with changes
+    that are not committed, so the runbook commits them after the record (issue #135). A stand-in run folder, as in
+    Record, with this folder's three files in a temporary Git copy laid out as the release is."""
+
+    FILES = ("INFERRED", "MANIFEST", "REPORT")
+
+    def setUp(self):
+        sys.path.insert(0, ROOT)
+        self.addCleanup(sys.path.remove, ROOT)
+        from kpi_store import cut
+        self.cut = cut
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.join(self.tmp.name, "release")
+        here = os.path.join(self.root, "business_architecture", "ontology", "projection")
+        os.makedirs(here)
+        for name in self.FILES:
+            path = os.path.join(here, os.path.basename(getattr(pl, name)))
+            shutil.copyfile(getattr(pl, name), path)
+            patcher = mock.patch.object(pl, name, path)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.env = {k: v for k, v in os.environ.items() if k not in cut.GIT_PLACE}
+        for line in ("git init -q", "git config user.name tester", "git config user.email tester@example.invalid",
+                     "git add -A", "git commit -q -m shipped"):
+            self.git(line)
+        self.run_dir = os.path.join(self.tmp.name, "run")
+        os.makedirs(self.run_dir)
+        files = [{"sha256": pl.sha(open(os.path.join(pl.ONTOLOGY, p), encoding="utf-8").read())} for p in pl.INPUTS + pl.SHAPES]
+        Record.write_run(self, files, Record.REPORT_OK, pl.sorted_nt(pl.graph(pl.INPUTS)))
+
+    def git(self, line):
+        return subprocess.run(shlex.split(line), cwd=self.root, env=self.env, capture_output=True, text=True,
+                              encoding="utf-8", check=True).stdout
+
+    def test_the_runbook_commit_after_a_record_leaves_a_copy_that_apply_takes(self):
+        with mock.patch("sys.stdout", new_callable=lambda: __import__("io").StringIO()):
+            pl.record(self.run_dir)
+        root = Path(self.root)
+        changed = sorted(line[3:] for line in self.git("git status --porcelain").splitlines())
+        self.assertEqual(changed, sorted(f"business_architecture/ontology/projection/{os.path.basename(getattr(pl, n))}"
+                                         for n in self.FILES))
+        with self.assertRaisesRegex(self.cut.CutRefused, "changes that are not committed"):
+            self.cut._git_ready(root, "", "the apply command")
+        for line in COMMIT_STEP.splitlines():
+            self.git(line)
+        self.assertEqual(self.git("git status --porcelain"), "")
+        self.assertEqual(self.cut._git_ready(root, "", "the apply command"), "ready")
+
+
+class TheRecordCommand(unittest.TestCase):
+    def test_every_document_that_names_the_record_command_gives_its_run_folder(self):
+        """A reader who types `pipeline.py record` without --run gets a usage error. Each Markdown document that names
+        the command names --run and the folder after it."""
+        missing = []
+        for folder, dirs, names in os.walk(ROOT):
+            dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "releases") and not d.startswith(".")]
+            for name in names:
+                if name.endswith(".md"):
+                    path = os.path.join(folder, name)
+                    with open(path, encoding="utf-8") as f:
+                        for number, line in enumerate(f, 1):
+                            for m in re.finditer(r"pipeline\.py record\b(?! --run <)", line):
+                                missing.append(f"{os.path.relpath(path, ROOT)}:{number}")
+        self.assertEqual(missing, [])
 
 
 if __name__ == "__main__":
