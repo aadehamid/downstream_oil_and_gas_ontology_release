@@ -18,8 +18,8 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
 # any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder.
 _NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`]""")
-# A second path in a value: after a space, a path that starts at the root of a disk, a drive or a share.
-_SECOND_PATH = {False: re.compile(r"\s/"), True: re.compile(r"\s(?:[A-Za-z]:)?[\\/]")}
+# A second item in a value: after a space, an option or a path that starts at the root of a disk, a drive or a share.
+_SECOND_PATH = {False: re.compile(r"\s[-/]"), True: re.compile(r"\s(?:-|(?:[A-Za-z]:)?[\\/])")}
 
 
 @dataclass
@@ -45,12 +45,12 @@ def no_git_env(environ) -> dict:
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
-    """True when the value is one plain path outside the trees: no list, option, quote, variable, second path, empty
-    part, . or .. On this machine's own kind of system the path must exist, and no folder of it, with its links
+    """True when the value is one plain path outside the trees: no list, quote, variable, option or second path after a
+    space, empty part, . or .. On this machine's own kind of system the path must exist, and no folder of it, with its links
     followed, may be a tree or lie in one on the disk. That covers links, another case and Windows short names."""
     flavour = ntpath if windows else posixpath
     if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%!" + ("" if windows else ":"))
-            or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2 if windows else 1:])
+            or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2:] if windows else value)
             or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
         return False
     if windows != (os.name == "nt"):
