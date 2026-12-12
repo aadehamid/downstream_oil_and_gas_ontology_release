@@ -10,8 +10,10 @@ Run: uv run --no-project --with pytest --with rdflib --with pyyaml --with sqlglo
 import hashlib
 import os
 import re
+import stat
 import sys
 import tempfile
+import types
 import uuid
 from pathlib import Path
 
@@ -779,8 +781,14 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work\kpi-store.old", True, False),
     (r"C:\work\kpi-store_2\x", True, False),
     (r"C:\work\kpi-store+local\stores.toml", True, False),
-    ("/work/kpi-store(2)/stores.toml", False, False),
-    (r"C:\work\kpi-store(2)\stores.toml", True, False),
+    ("/work/kpi-store(2)/stores.toml", False, True),
+    (r"C:\work\kpi-store(2)\stores.toml", True, True),
+    (r"C:\work\kpi-store+()\stores.toml", True, True),
+    (r"C:\work\kpi-store-local\$x", True, True),
+    (r"C:\work\kpi-store-local\a|b", True, True),
+    (r"C:\work.\kpi-store\stores.toml", True, True),
+    (r"C:\work .\kpi-store\stores.toml", True, True),
+    (r"C:\work\kpi-store .", True, True),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
     (r"C:\work\kpi-store", True, True),
     ("C:\\work\\kpi-store\\", True, True),
@@ -935,6 +943,45 @@ def test_a_file_beside_the_tree_that_is_also_in_it_names_the_tree(tmp_path):
     assert names_tree(str(tmp_path / "kpi-store-local" / "a.toml"), {tree})
     (tmp_path / "kpi-store-local" / "b.toml").touch()
     assert not names_tree(str(tmp_path / "kpi-store-local" / "b.toml"), {tree})
+
+
+def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypatch):
+    """Every value here passes the checks on its text, so only the one check on the disk that each case names can
+    turn it away; a plain folder beside the tree is the case that passes them all."""
+    from doc_snippets_parts import extract
+    tree = tmp_path / "kpi-store"
+    (tree / "inside").mkdir(parents=True)
+    (tmp_path / "kpi-store-local").mkdir()
+    trees = {str(tree)}
+    assert extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
+    # A folder in the tree, reached by no link: only the comparison with the tree's own folder finds it.
+    assert not extract._another_folder(str(tree / "inside"), trees, os.name == "nt")
+    # A folder that something is mounted on, as a bind mount of a folder of the tree would be.
+    monkeypatch.setattr(extract, "_mount_points", lambda: {str(tmp_path / "kpi-store-local")})
+    assert not extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
+    monkeypatch.undo()
+    # A folder that Windows reports as a reparse point, with or without a tag.
+    real = os.lstat
+    for marks in ({"st_reparse_tag": 0xA000000C}, {"st_file_attributes": stat.FILE_ATTRIBUTE_REPARSE_POINT}):
+        def marked(place, *args, marks=marks, **kwargs):
+            found = real(place, *args, **kwargs)
+            if not str(place).endswith("kpi-store-local"):
+                return found
+            fields = {name: getattr(found, name) for name in dir(found) if name.startswith("st_")}
+            return types.SimpleNamespace(**{**fields, **marks})
+        monkeypatch.setattr(extract.os, "lstat", marked)
+        assert not extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
+        monkeypatch.undo()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="a named pipe")
+def test_a_named_pipe_beside_the_tree_names_the_tree(tmp_path):
+    """Only a folder or a plain file is cleared: a pipe with one link passes every other check."""
+    from doc_snippets_parts.extract import names_tree
+    (tmp_path / "kpi-store").mkdir()
+    (tmp_path / "kpi-store-local").mkdir()
+    os.mkfifo(tmp_path / "kpi-store-local" / "pipe")
+    assert names_tree(str(tmp_path / "kpi-store-local" / "pipe"), {str(tmp_path / "kpi-store")})
 
 
 def test_a_folder_beside_the_tree_that_cannot_be_read_names_the_tree(tmp_path, monkeypatch):
