@@ -296,6 +296,65 @@ def test_the_walkthrough_names_no_folder_that_a_release_moves():
                   if re.search(r"(^|/)\d+\.\d+\.\d+/", n) and "releases/previous/" not in whole) == []
 
 
+def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves():
+    """Part 1 of epm-walkthrough.html explains the release a reader has, and its commands run on that release.
+    HOW-TO-UPDATE.md ("What you can ignore") leaves out only Part 2, so Part 1 must stay true after the reader's
+    first release, which moves the old version folder to releases/previous/. Name a version folder with a
+    placeholder, such as <version>, or with a * in a command. The test looks for a module's name followed by a
+    version, as releases/kpi/1.3.0/ or, after a cd into releases, kpi/1.3.0/, and for a version folder on its own,
+    1.3.0/, as after a cd into releases/kpi. A version IRI, such as .../modules/kpi/1.3.0, is a name and does not
+    move."""
+    from html.parser import HTMLParser
+
+    from doc_snippets_parts.links import link_path
+
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import VERSION_PATTERN
+    page = f"{O}/epm-walkthrough.html"
+
+    class Part1(HTMLParser):
+        """Part 1's text as a reader and the document test see it: entities decoded, tags such as <wbr> gone.
+        Attribute values, such as a link's address, are read apart from it. Reading stops at Part 2's section."""
+        def __init__(self):
+            super().__init__()
+            self.text, self.attributes, self.part_2_starts = [], [], 0
+
+        BLOCK = {"address", "article", "aside", "blockquote", "br", "caption", "dd", "details", "div", "dl", "dt",
+                 "figcaption", "figure", "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
+                 "nav", "ol", "p", "pre", "section", "summary", "table", "tbody", "td", "text", "tfoot", "th", "thead",
+                 "title", "tr", "ul"}
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "section" and dict(attrs).get("id") == "build":
+                self.part_2_starts += 1
+            elif not self.part_2_starts:
+                # A link's address is read as the path it names: ./, .. and %2E spellings resolved.
+                self.attributes += [(link_path(page, v) or v) if k in ("href", "src") else v for k, v in attrs if v]
+                self.handle_endtag(tag)
+
+        handle_startendtag = handle_starttag
+
+        def handle_endtag(self, tag):
+            if not self.part_2_starts and tag in self.BLOCK:
+                self.text.append("\n")   # a paragraph or a cell ends a path; an inline tag, such as <wbr>, does not
+
+        def handle_data(self, data):
+            if not self.part_2_starts:
+                self.text.append(data)
+
+    part_1 = Part1()
+    part_1.feed((ROOT / page).read_text(encoding="utf-8"))
+    part_1.close()
+    assert part_1.part_2_starts == 1, "the page must have one <section id=\"build\">, Part 2"
+    text = re.sub(r"/(?:\.?/)*", "/", "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/"))
+    modules = "|".join(sorted(p.name for p in (ROOT / O / "releases").iterdir() if p.is_dir() and p.name != "previous"))
+    # The version ends at a slash, a space, a quote or a full stop that ends a sentence, never inside a longer one.
+    folder = rf"(?<![\w-])(?:([\w-]+)/)?(?:{modules})/{VERSION_PATTERN}(?![\w-]|\.\w)"
+    found = [m.group(0) for m in re.finditer(folder, text) if m.group(1) not in ("previous", "modules")]
+    found += re.findall(rf"(?<![\w./-])(?:\./)?{VERSION_PATTERN}/", text)
+    assert found == []
+
+
 def test_the_module_table_lists_every_released_module():
     releases = ROOT / O / "releases"
     modules = sorted(p.name for p in releases.iterdir() if p.is_dir() and p.name != "previous")
