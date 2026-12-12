@@ -493,6 +493,18 @@ def test_an_attempt_listed_without_its_run_id_is_a_stop_that_says_so(setup):
     assert not [c for c in run.calls if c[2] == "get-run-output"]
 
 
+def test_when_the_run_failed_an_attempt_without_a_result_does_not_come_before_one_that_failed(setup):
+    # Attempt 0 met an internal error before it ran, so Databricks gave it no result; attempt 1 ran and failed.
+    first = {"run_id": 7002, "attempt_number": 0, "state": {"life_cycle_state": "INTERNAL_ERROR"}}
+    last = dict(RETRY, state={"life_cycle_state": "TERMINATED", "result_state": "FAILED"})
+    del last["start_time"]
+    run = databricks(None, result_state="FAILED", tasks=[last, first],
+                     outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {}, "error": "Stop: the main graph is not current"}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: Stop: the main graph is not current"):
+        runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
 def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
     run = databricks(LOADED, tasks=[])
     runner.step_notebook(setup.make(run))
