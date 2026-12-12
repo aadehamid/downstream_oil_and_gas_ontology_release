@@ -303,8 +303,11 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     placeholder, such as <version>, or with a * in a command."""
     from html.parser import HTMLParser
 
+    from doc_snippets_parts.links import link_path
+
     sys.path.insert(0, str(ROOT / O / "release"))
     from newest import VERSION_PATTERN
+    page = f"{O}/epm-walkthrough.html"
 
     class Part1(HTMLParser):
         """Part 1's text as a reader and the document test see it: entities decoded, tags such as <wbr> gone.
@@ -322,7 +325,8 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
             if tag == "section" and dict(attrs).get("id") == "build":
                 self.part_2_starts += 1
             elif not self.part_2_starts:
-                self.attributes += [v for _, v in attrs if v]
+                # A link's address is read as the path it names: ./, .. and %2E spellings resolved.
+                self.attributes += [(link_path(page, v) or v) if k in ("href", "src") else v for k, v in attrs if v]
                 self.handle_endtag(tag)
 
         handle_startendtag = handle_starttag
@@ -336,10 +340,10 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
                 self.text.append(data)
 
     part_1 = Part1()
-    part_1.feed((ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8"))
+    part_1.feed((ROOT / page).read_text(encoding="utf-8"))
     part_1.close()
     assert part_1.part_2_starts == 1, "the page must have one <section id=\"build\">, Part 2"
-    text = re.sub(r"/+", "/", "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/"))
+    text = re.sub(r"/(?:\.?/)*", "/", "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/"))
     # The version ends at a slash, a space, a quote or a full stop that ends a sentence, never inside a longer one.
     found = [m.group(0) for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w-]|\.\w)", text)
              if m.group(1) != "previous"]
