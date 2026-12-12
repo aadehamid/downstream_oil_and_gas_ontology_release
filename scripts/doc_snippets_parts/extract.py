@@ -56,7 +56,9 @@ def _with_path_start(items, windows: bool) -> list:
     """Each item, and also each item from every place where a path may start in it: a run of slashes, or on Windows a
     drive letter. So . and .. are resolved from that path's own start, as after a flag's letter in -I/usr/include or
     /I\\\\server\\share. Where the item holds no .., every start reads alike, so only the item itself is kept."""
-    start = re.compile(r"[A-Za-z]:[\\/]|(?<![\\/])[\\/]" if windows else r"(?<!/)/")
+    # A drive letter is matched without its slash, so a share's slashes after it, as in /LIBPATH:\\\\server, start a
+    # path of their own.
+    start = re.compile(r"[A-Za-z]:(?=[\\/])|(?<![\\/])[\\/]" if windows else r"(?<!/)/")
     return [cut for item in items if item
             for cut in [item, *(item[m.start():] for m in start.finditer(item) if m.start() and ".." in item)]]
 
