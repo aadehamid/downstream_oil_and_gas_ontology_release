@@ -456,11 +456,21 @@ def release_paths_in(lang, body, files, folders, cwd=""):
             modules.add(module)
             modules |= {f"{module}.{name}" for name in re.split(r"[\s,]+", names) if name}
         modules |= set(IMPORT.findall(line)) | set(MODULE.findall(line))
+        on_line = set()
         for word in words:
             for base in bases:
                 path = under(base, word)
                 if path and (path := named.get(path.rstrip("/.").lower())):
-                    found.add(path)
+                    on_line.add(path)
+        # Two commands read files the line does not name: pytest runs every test file of a folder it is given, and
+        # the regression folder's ask.py reads the question a line names from its queries/ folder.
+        if re.search(r"\bpytest\b", line):
+            on_line |= {f for folder in on_line if folder in folders for f in files
+                        if f.startswith(folder + "/") and re.fullmatch(r"test_\w*\.py|conftest\.py", f.rsplit("/", 1)[-1])}
+        for ask in [f for f in on_line if f.endswith("/ask.py")]:
+            on_line |= {named[q] for word in words
+                        if (q := f"{ask[:-len('ask.py')]}queries/{word}.rq".lower()) in named}
+        found |= on_line
     for module in modules:
         stem = module.replace(".", "/")
         for folder in {""} | {f for f in found if f in folders}:
@@ -524,6 +534,12 @@ def test_release_paths_in_reads_each_spelling_and_leaves_out_comments():
         "kpi_store/questions/run.py"}
     assert moved_to("powershell", "cd kpi_store\\questions", folders) == "kpi_store/questions"
     assert moved_to("bash", "cd kpi_store/questions", folders) == ""
+    files |= {"kpi_store/tests/test_a.py", "kpi_store/tests/conftest.py", "reg/ask.py", "reg/queries/q1-x.rq"}
+    folders |= {"reg", "reg/queries"}
+    assert release_paths_in("bash", "python -m pytest -q kpi_store/tests/", files, folders) == {
+        "kpi_store/tests", "kpi_store/tests/test_a.py", "kpi_store/tests/conftest.py"}
+    assert release_paths_in("bash", "(cd reg && python ask.py q1-x)", files, folders) == {
+        "reg", "reg/ask.py", "reg/queries/q1-x.rq"}
 
 
 def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
