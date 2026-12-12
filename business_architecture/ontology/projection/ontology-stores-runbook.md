@@ -966,7 +966,7 @@ The release folder holds a summary of the last Neo4j load, `business_architectur
    python -m kpi_store.sync_check
    ```
 
-4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. First list the changes of the three files that the record writes:
+4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. The step expects that your own changes were committed before the load, as "Keep the release folder in Git" asks, so that this commit holds the record only. First list the changes of the three files that the record writes:
 
    ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
    cd business_architecture/ontology/projection

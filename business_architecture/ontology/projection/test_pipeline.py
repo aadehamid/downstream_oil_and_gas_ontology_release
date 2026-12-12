@@ -323,7 +323,7 @@ SECTION = "## Record the load's report in the release folder"
 @unittest.skipUnless(shutil.which("git"), "needs Git")
 class RecordInGit(unittest.TestCase):
     """In a Git copy, a record changes committed files. The apply command and the cut refuse a copy with changes that
-    are not committed, so the runbook commits them after the record (issue #135). A stand-in run folder, as in Record,
+    are not committed, so the runbook commits them after the record. A stand-in run folder, as in Record,
     with this folder's three files in a temporary Git copy laid out as the release is, with the release's
     .gitattributes and no Git configuration but the copy's own."""
 
@@ -348,8 +348,8 @@ class RecordInGit(unittest.TestCase):
             patcher = mock.patch.object(pl, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
-        drop = cut.GIT_PLACE | {"GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"}
-        self.env = {k: v for k, v in os.environ.items() if k not in drop}
+        # No Git variable of the caller, such as GIT_DIR or GIT_CONFIG of a hook, reaches the copy.
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
         patcher = mock.patch.dict(os.environ, self.env, clear=True)   # cut._git reads os.environ
         patcher.start()
