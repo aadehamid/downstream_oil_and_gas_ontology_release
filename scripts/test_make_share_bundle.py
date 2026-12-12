@@ -308,18 +308,25 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
 
     class Part1(HTMLParser):
         """Part 1's text as a reader and the document test see it: entities decoded, tags such as <wbr> gone.
-        Attribute values, such as a link's address, count too. Reading stops at Part 2's section."""
+        Attribute values, such as a link's address, are read apart from it. Reading stops at Part 2's section."""
         def __init__(self):
             super().__init__()
-            self.text, self.part_2_starts = [], 0
+            self.text, self.attributes, self.part_2_starts = [], [], 0
+
+        INLINE = {"a", "abbr", "b", "code", "em", "i", "kbd", "small", "span", "strong", "sub", "sup", "var", "wbr"}
 
         def handle_starttag(self, tag, attrs):
             if tag == "section" and dict(attrs).get("id") == "build":
                 self.part_2_starts += 1
-            elif not self.part_2_starts and any(v for _, v in attrs):
-                self.text += ["\n", "\n".join(v for _, v in attrs if v), "\n"]
+            elif not self.part_2_starts:
+                self.attributes += [v for _, v in attrs if v]
+                self.handle_endtag(tag)
 
         handle_startendtag = handle_starttag
+
+        def handle_endtag(self, tag):
+            if not self.part_2_starts and tag not in self.INLINE:
+                self.text.append("\n")   # a paragraph or a cell ends a path; an inline tag, such as <wbr>, does not
 
         def handle_data(self, data):
             if not self.part_2_starts:
@@ -329,8 +336,9 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     part_1.feed((ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8"))
     part_1.close()
     assert part_1.part_2_starts == 1, "the page must have one <section id=\"build\">, Part 2"
-    text = "".join(part_1.text).replace("\\", "/")
-    found = [m.group(0) for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w.-])", text)
+    text = "\n".join(["".join(part_1.text), *part_1.attributes]).replace("\\", "/")
+    # The version ends at a slash, a space, a quote or a full stop that ends a sentence, never inside a longer one.
+    found = [m.group(0) for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w-]|\.\w)", text)
              if m.group(1) != "previous"]
     assert found == []
 
