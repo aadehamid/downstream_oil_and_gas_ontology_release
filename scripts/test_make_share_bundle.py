@@ -306,24 +306,32 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     sys.path.insert(0, str(ROOT / O / "release"))
     from newest import VERSION_PATTERN
 
-    class Part2Start(HTMLParser):
+    class Part1(HTMLParser):
+        """Part 1's text as a reader and the document test see it: entities decoded, tags such as <wbr> gone.
+        Attribute values, such as a link's address, count too. Reading stops at Part 2's section."""
         def __init__(self):
             super().__init__()
-            self.lines = []
+            self.text, self.part_2_starts = [], 0
 
         def handle_starttag(self, tag, attrs):
             if tag == "section" and dict(attrs).get("id") == "build":
-                self.lines.append(self.getpos()[0])
+                self.part_2_starts += 1
+            elif not self.part_2_starts and any(v for _, v in attrs):
+                self.text += ["\n", "\n".join(v for _, v in attrs if v), "\n"]
 
-    page = (ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8")
-    finder = Part2Start()
-    finder.feed(page)
-    assert len(finder.lines) == 1, "the page must have one <section id=\"build\">, Part 2"
-    found = []
-    for number, line in enumerate(page.splitlines()[:finder.lines[0] - 1], 1):
-        for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w.-])", line.replace("\\", "/")):
-            if m.group(1) != "previous":
-                found.append(f"line {number}: {m.group(0)}")
+        handle_startendtag = handle_starttag
+
+        def handle_data(self, data):
+            if not self.part_2_starts:
+                self.text.append(data)
+
+    part_1 = Part1()
+    part_1.feed((ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8"))
+    part_1.close()
+    assert part_1.part_2_starts == 1, "the page must have one <section id=\"build\">, Part 2"
+    text = "".join(part_1.text).replace("\\", "/")
+    found = [m.group(0) for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w.-])", text)
+             if m.group(1) != "previous"]
     assert found == []
 
 

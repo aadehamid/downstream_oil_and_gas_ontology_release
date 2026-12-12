@@ -905,10 +905,10 @@ MATCH (:Resource)-[r]-&gt;(:Resource) RETURN count(r) AS relationships;</code></
   "catalog_digest": "&lt;a digest&gt;",
   "input_fingerprint": "&lt;a fingerprint&gt;",
   "newest": [
-    "https://w3id.org/mpc/ontology/modules/core/2.4.0",
+    "https://w3id.org/mpc/ontology/modules/core/&lt;version&gt;",
 ...
-    "https://w3id.org/mpc/ontology/modules/technical-graph/1.1.0",
-    "https://w3id.org/mpc/ontology/modules/value-stream/1.2.0"
+    "https://w3id.org/mpc/ontology/modules/technical-graph/&lt;version&gt;",
+    "https://w3id.org/mpc/ontology/modules/value-stream/&lt;version&gt;"
   ]
 }</code></pre>
   <p class="rise"><code>sync_stores.py check</code> reads the Neo4j database and the Jena dataset your settings name and says whether each is current. <code>python -m kpi_store.sync_check</code> reports all three stores, Databricks included. <a href="#sync">Keeping every store in step</a> says what each reads.</p>
