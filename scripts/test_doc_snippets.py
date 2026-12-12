@@ -711,6 +711,48 @@ def test_a_block_cannot_find_the_tree_through_a_variable(tmp_path):
     assert sorted(p.name for p in root.iterdir()) == ["guide.md"]
 
 
+def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_path):
+    """The runbook's usual folders are kpi-store for the release and kpi-store-local for the settings. The value of
+    KPI_STORE_TEST_LOCAL_SETTINGS held the release folder's path as text, so the variable was kept from every block."""
+    root = tmp_path / "tree"
+    text = (fence("python run=scratch", "import os",
+                  "print('beside:', os.environ.get('SOME_SETTINGS', '').endswith('stores.toml'))",
+                  "print('inside:', os.environ.get('SOME_TOOL_HOME'))")
+            + fence("text expect", "beside: True", "inside: None"))
+    environ = {"SOME_SETTINGS": str(tmp_path / "tree-local" / "stores.toml"), "SOME_TOOL_HOME": str(root / "tools")}
+    result = check(tmp_path, text, environ=environ)
+    assert result.failures == []
+
+
+@pytest.mark.parametrize("value, windows, named", [
+    # The issue's two layouts: a folder beside the release whose name starts with the release folder's name.
+    (r"C:\Users\Ann\kpi-store-local\stores.toml", True, False),
+    ("/home/ann/kpi-store-local/stores.toml", False, False),
+    (r"C:\Users\Ann\kpi-store.old", True, False),
+    (r"C:\Users\Ann\kpi-store_2\x", True, False),
+    # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
+    (r"C:\Users\Ann\kpi-store", True, True),
+    ("C:\\Users\\Ann\\kpi-store\\", True, True),
+    (r"C:\Users\Ann\kpi-store\kpi_store\x.toml", True, True),
+    ("C:/Users/Ann/kpi-store/x.toml", True, True),
+    (r"c:\users\ann\KPI-STORE\x", True, True),
+    ("/home/ann/kpi-store", False, True),
+    ("/home/ann/kpi-store/scripts", False, True),
+    ("/home/ann/KPI-STORE/scripts", False, False),
+    # A list of paths, or other text, with the tree in it.
+    (r"C:\tools;C:\Users\Ann\kpi-store-local;C:\Users\Ann\kpi-store\bin", True, True),
+    (r"C:\tools;C:\Users\Ann\kpi-store-local", True, False),
+    ("/usr/bin:/home/ann/kpi-store:/opt", False, True),
+    ("/usr/bin:/home/ann/kpi-store-local:/opt", False, False),
+    ('--dir="/home/ann/kpi-store"', False, True),
+    ("/home/ann/kpi-store-local /home/ann/kpi-store", False, True),
+])
+def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
+    from doc_snippets_parts import run
+    tree = r"C:\Users\Ann\kpi-store" if windows else "/home/ann/kpi-store"
+    assert run.names_tree(value, {tree}, windows=windows) is named
+
+
 def _can_link():
     """True when this account may make a symbolic link. On Windows that takes administrator rights or Developer Mode."""
     with tempfile.TemporaryDirectory() as folder:
