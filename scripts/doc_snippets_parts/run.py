@@ -14,6 +14,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 from .extract import no_git_env, tree_entries
@@ -206,10 +207,21 @@ class Instance:
         self.fixture_up = False
         self.values: dict = {}                  # the placeholders the fixture gave a value
         self.fixture_env: dict = {}             # the variables the fixture gives the context's blocks
+        self.settings_read = False
         self.cwd = self.root
         self.defines: dict = {}
         self.failed_at = ""
         self.count = 0
+
+
+def _named_variables(table, path=""):
+    """Each (key, variable) of a settings file whose key ends in `_env`, at any depth: [neo4j.local]
+    password_env = "X" gives ("[neo4j.local] password_env", "X")."""
+    for key, value in table.items():
+        if isinstance(value, dict):
+            yield from _named_variables(value, f"{path}.{key}" if path else key)
+        elif key.endswith("_env") and isinstance(value, str):
+            yield (f"[{path}] {key}" if path else key), value
 
 
 def family(lang):
@@ -284,9 +296,7 @@ class Runner:
         where it is. PATH stays: the programs a block starts are found through it."""
         context = instance.context
         keep = set(context.needs_env) | set(context.pass_env)
-        # A variable that some context sets for its blocks reaches no block from outside: the reader's own
-        # KPI_STORE_LOCAL, for one, must never point a tested command at the reader's real stores.
-        gates = {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
+        gates = self._gates()
         tree = {str(self.root), str(self.root.resolve())}
         env = {k: v for k, v in no_git_env(self.environ).items()
                if (k not in gates or k in keep) and k not in ENCODING_VARIABLES
@@ -304,6 +314,42 @@ class Runner:
             for name in [k for k in env if k.startswith("XDG_")]:
                 del env[name]
         return env
+
+    def _gates(self) -> set:
+        """The variables some context needs, passes or sets. One reaches a block only when the block's own context
+        lists it: the reader's own KPI_STORE_LOCAL, for one, must never point a tested command at the reader's
+        real stores."""
+        return {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
+
+    def settings_problem(self, instance):
+        """Reads the settings file of the context's `settings_file` once, before its first block. Returns None, or
+        why its blocks cannot run: the file names, in a key that ends in `_env`, a variable that another context
+        lists and this one does not. env() keeps such a variable from the block, so every command that reads it
+        would fail. A file that cannot be read is left to the commands, which say so themselves."""
+        context = instance.context
+        if instance.settings_read or not context.settings_file:
+            return None
+        instance.settings_read = True
+        source = context.set_env[context.settings_file]
+        given = self.environ.get(source[4:], "") if source.startswith("env:") else source
+        try:
+            with open(given, "rb") as f:
+                settings = tomllib.load(f)
+        except (OSError, ValueError):
+            return None
+        mine = set(context.needs_env) | set(context.pass_env) | set(context.set_env)
+        for where, name in sorted(_named_variables(settings)):
+            if name in self._gates() and name not in mine:
+                others = sorted(c.name for c in self.registry.contexts.values()
+                                if name in (*c.needs_env, *c.pass_env, *c.set_env))
+                return (f"the settings file that {source[4:] if source.startswith('env:') else context.settings_file} "
+                        f"names gives {where} = \"{name}\", a variable of "
+                        + (f"the context `{others[0]}`" if len(others) == 1 else
+                           "the contexts " + ", ".join(f"`{o}`" for o in others)) + ". The "
+                        f"check keeps that variable from every block of `{context.name}`, so each command that reads it "
+                        "would fail. Name a variable that no context lists, such as KPI_REH_NEO4J_PASSWORD, set it "
+                        "to the same value, and run the check again")
+        return None
 
     def _fixture(self, instance, word):
         """Runs the context's fixture command with `up` or `down`. Returns (exit status, output)."""

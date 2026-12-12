@@ -59,6 +59,7 @@ home = "real"
 [contexts.settings]
 base = "empty"
 needs_env = ["DOC_TEST_SETTINGS_FILE"]
+settings_file = "DOC_TEST_LOCAL"
 [contexts.settings.set_env]
 DOC_TEST_LOCAL = "env:DOC_TEST_SETTINGS_FILE"
 DOC_TEST_FIXED = "fixed text"
@@ -305,6 +306,55 @@ def test_a_context_sets_variables_for_its_blocks_and_no_other_context_gets_them(
     # The reader's own value of the variable must not reach a block of another context.
     result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "prepared.toml", "DOC_TEST_LOCAL": "the-readers-own.toml"})
     assert result.failures == [] and result.ran == 2 and result.checked == 2
+
+
+SHOW_PASSWORD = "import os; print(os.environ.get('DOC_TEST_LOCAL') is not None, os.environ.get('DOC_TEST_PW'))"
+
+
+def settings_file(tmp_path, variable):
+    path = tmp_path / "settings.toml"
+    path.write_text(f'[neo4j.local]\nuri = "bolt://x"\npassword_env = "{variable}"\n', encoding="utf-8")
+    return str(path)
+
+
+def test_a_settings_file_that_names_another_contexts_variable_stops_its_context_before_the_first_block(tmp_path):
+    text = (fence("python run=settings", "print('ran')") + fence("text expect", "ran")
+            + fence("python run=settings", "print('ran')") + fence("text expect", "ran"))
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "DOC_TEST_GATE"),
+                                            "DOC_TEST_GATE": "secret"})
+    assert result.ran == 0
+    assert result.failures[0].startswith(
+        'guide.md:1: the settings file that DOC_TEST_SETTINGS_FILE names gives [neo4j.local] password_env = '
+        '"DOC_TEST_GATE", a variable of the context `gated`. The check keeps that variable from every block of '
+        '`settings`')
+    assert "such as KPI_REH_NEO4J_PASSWORD" in result.failures[0]
+    assert "secret" not in "".join(result.failures)
+    assert any(f.startswith("guide.md:7: not run: the block at line 1 of the same context failed")
+               for f in result.failures)
+
+
+def test_a_settings_file_that_names_a_variable_no_context_lists_runs_and_the_block_gets_it(tmp_path):
+    text = fence("python run=settings", SHOW_PASSWORD) + fence("text expect", "True pw")
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "DOC_TEST_PW"),
+                                            "DOC_TEST_PW": "pw"})
+    assert result.failures == [] and result.ran == 1
+
+
+def test_a_settings_file_needs_a_variable_its_context_sets(tmp_path):
+    registry = REGISTRY + '\n[contexts.unset]\nbase = "empty"\nsettings_file = "DOC_TEST_LOCAL"\n'
+    (tmp_path / "registry.toml").write_text(registry, encoding="utf-8")
+    with pytest.raises(d.RegistryError, match="context unset names settings_file DOC_TEST_LOCAL, which its set_env"):
+        d.load_registry(tmp_path / "registry.toml")
+
+
+def test_the_first_run_settings_file_is_read_and_ci_names_a_password_no_context_lists():
+    registry = d.load_registry()
+    first_run = registry.contexts["first-run"]
+    assert first_run.settings_file == "KPI_STORE_LOCAL" and first_run.settings_file in first_run.set_env
+    listed = {n for c in registry.contexts.values() for n in (*c.needs_env, *c.pass_env, *c.set_env)}
+    workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+    named = set(re.findall(r'^\s*password_env = "([A-Z_0-9]+)"', workflow, re.M))
+    assert named == {"KPI_CI_NEO4J_PASSWORD"} and not named & listed
 
 
 def test_a_check_started_by_a_block_runs_no_block_and_says_so(tmp_path):

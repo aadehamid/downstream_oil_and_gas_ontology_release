@@ -130,6 +130,7 @@ needs_env = ["KPI_STORE_TEST_LOCAL_SETTINGS", "KPI_STORE_TEST_LPG_OUT"]
 home = "real"
 timeout = 5400
 owner = "business_architecture/ontology/projection/ontology-stores-runbook.md"
+settings_file = "KPI_STORE_LOCAL"
 about = "A copy of the release as a plain folder, as an unpacked zip is, with a prepared local settings file that names test stores and the rehearsal workspace. For the runbook's chain, which other documents go on from. It keeps the real home folder."
 
 [contexts.first-run.set_env]

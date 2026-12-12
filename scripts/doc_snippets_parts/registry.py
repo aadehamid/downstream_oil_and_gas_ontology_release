@@ -54,6 +54,7 @@ class Context:
     owner: str = ""                             # the document whose chain this is; other documents continue it
     fixture: str = ""                           # a command line; `<it> up` before the first block, `<it> down` at the end
     runs: dict = field(default_factory=dict)    # language -> the command line that runs a block's text, given as a file
+    settings_file: str = ""                     # the set_env variable whose value is a settings file that names variables
 
     def missing(self, environ) -> list:
         return [name for name in self.needs_env if not environ.get(name)]
@@ -92,7 +93,8 @@ def load_registry(path: Path = REGISTRY) -> Registry:
     contexts = {}
     for name, raw in data.get("contexts", {}).items():
         raw = dict(raw)
-        extra = set(raw) - {"base", "git", "needs_env", "pass_env", "home", "timeout", "placeholders", "set_env", "about", "owner", "fixture", "runs"}
+        extra = set(raw) - {"base", "git", "needs_env", "pass_env", "home", "timeout", "placeholders", "set_env", "about", "owner", "fixture", "runs",
+                            "settings_file"}
         if extra:
             raise RegistryError(f"{path.name}: context {name} has unknown key {sorted(extra)}")
         if raw.get("base") not in ("empty", "release-copy"):
@@ -104,7 +106,11 @@ def load_registry(path: Path = REGISTRY) -> Registry:
                                  home=raw.get("home", "temporary"), timeout=int(raw.get("timeout", 120)),
                                  placeholders=dict(raw.get("placeholders", {})), set_env=dict(raw.get("set_env", {})),
                                  about=raw.get("about", ""), owner=raw.get("owner", ""),
-                                 fixture=raw.get("fixture", ""), runs=dict(raw.get("runs", {})))
+                                 fixture=raw.get("fixture", ""), runs=dict(raw.get("runs", {})),
+                                 settings_file=raw.get("settings_file", ""))
+        if contexts[name].settings_file and contexts[name].settings_file not in contexts[name].set_env:
+            raise RegistryError(f"{path.name}: context {name} names settings_file {contexts[name].settings_file}, "
+                                "which its set_env does not set")
         if contexts[name].owner and _not_inside(contexts[name].owner):
             raise RegistryError(f"{path.name}: context {name} needs owner as a document's path relative to the release's top folder")
         if (contexts[name].fixture or contexts[name].runs) and contexts[name].base != "release-copy":

@@ -460,6 +460,13 @@ The `first-run` context is for the runbook, whose commands find the local settin
 The file must name test stores and a rehearsal workspace, never the client's. `KPI_STORE_TEST_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
 `KPI_STORE_LOCAL`, also when your own terminal has it set.
 
+**The settings file must not name a variable that another context lists.** A block gets only the variables of its
+own context, so a `password_env` of the file that names `KPI_STORE_TEST_NEO4J_PASSWORD`, a variable of the
+`questions` context, reaches no command of `first-run`, and every store block would fail. The check reads the file
+before the first `first-run` block and stops the context there when any key that ends in `_env` names such a
+variable. Name a variable that no context lists, such as `KPI_REH_NEO4J_PASSWORD`, and set it to the same value.
+The registry's `settings_file` key tells the check which of the context's variables holds the file.
+
 The `first-run` context is one chain for the whole check, because the stores it loads are shared. The registry
 names the runbook as its `owner`. A block of another document that says `run=first-run` runs in the same folder,
 after the runbook's blocks, and finds the stores as the runbook left them. The check reads the runbook before
