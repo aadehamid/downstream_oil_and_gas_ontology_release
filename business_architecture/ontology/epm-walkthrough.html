@@ -1043,9 +1043,11 @@ spaces = []                        # space IDs to read; empty means every space 
 
   <h3 class="rise" data-ss-id="load-loop">Correct, cut, reload</h3>
   <p class="rise">The ontology changes to follow the platform only through this loop. The load stops and writes a report. A person clears it. The cut tool, <code>kpi_store/cut.py</code>, turns the cleared report into a correction version. The next run loads that version, and its comparison passes. Nobody edits a released package by hand.</p>
-  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read. The tool refuses a report of another release, or one that read another <code>data-product</code> version than the folder holds, because its rows describe the tables of that version. This script copies the made-up report to a folder of its own beside the release and gives the copy this folder's release and its newest version of each module the report names, as a discovery run on this folder would:</p>
-<pre data-snippet="python run=release-copy status-only"><code>import json
+  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read. The tool refuses a report of another release, or one that read another <code>data-product</code> version than the folder holds, because its rows describe the tables of that version. This script copies the made-up report to a folder of its own beside the release and gives the copy this folder's release and its newest version of each module the report names, as a discovery run on this folder would. It also gives the copy a run ID of its own, because a run is cut once: a folder that has cut the made-up report before, as <code>HOW-TO-UPDATE.md</code> does in a copy, refuses its run ID.</p>
+<pre data-snippet="python run=release-copy status-only"><code>import datetime
+import json
 import sys
+import uuid
 from pathlib import Path
 
 sys.path.insert(0, "business_architecture/ontology/release")
@@ -1054,6 +1056,7 @@ from newest import newest_version   # each module's newest package, in the relea
 report = json.loads(Path("kpi_store/examples/cut/discovery-report.json").read_text(encoding="utf-8"))
 report["release"] = json.loads(Path("release.json").read_text(encoding="utf-8"))["release"]
 report["ontology"] = {module: newest_version(module) for module in report["ontology"]}
+report["run"]["id"] = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
 Path("../made-up-report").mkdir(exist_ok=True)
 Path("../made-up-report/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
   <p class="rise">No row of the report has a decision yet, so the tool refuses it:</p>
@@ -1068,7 +1071,7 @@ for row in report["rows"]:
     if row["id"] == "R002":
         row["decision"], row["decided_by"] = "accept", "the ontology owner"
 Path("../made-up-report/cleared-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
-  <p class="rise">The plan now says what the cut does with each row, and the versions it would write. In the release as shipped, R002 is under "The cut applies", and the plan ends with <code>data-product 1.2.0 -&gt; 1.2.1-correction.1</code> and a correction version of <code>logical-model</code>, <code>technical-graph</code>, <code>value-stream</code> and <code>integration</code>. The versions are this folder's. After a cut, a module's newest version is a correction already, and the next one counts up to <code>-correction.2</code>. If that cut renamed <code>ChangeValue</code> already, as the runbook's first cut on the sandbox does, R002 is under "Already in the ontology", and the plan ends with <code>No row changes the ontology, so the cut writes no version.</code></p>
+  <p class="rise">The plan now says what the cut does with each row, and the versions it would write. In the release as shipped, R002 is under "The cut applies", and the plan ends with <code>data-product 1.2.0 -&gt; 1.2.1-correction.1</code> and a correction version of <code>logical-model</code>, <code>technical-graph</code>, <code>value-stream</code> and <code>integration</code>. The versions are this folder's. After a cut, a module's newest version is a correction already, and the next correction counts up by one: after <code>-correction.1</code> comes <code>-correction.2</code>. If that cut renamed <code>ChangeValue</code> already, as the runbook's first cut on the sandbox does, R002 is under "Already in the ontology", and the plan ends with <code>No row changes the ontology, so the cut writes no version.</code></p>
 <pre data-snippet="powershell run=release-copy"><code>python -m kpi_store.cut --report ../made-up-report/cleared-report.json --plan</code></pre>
 <pre data-snippet="text expect"><code>Discovery run &lt;run id&gt; of &lt;release&gt;: 28 rows.
 ...
@@ -1083,6 +1086,7 @@ Path("../made-up-report/cleared-report.json").write_text(json.dumps(report, inde
     <li>It writes the discovery-run record in <code>business_architecture/ontology/discovery-runs/</code>: the run, the versions written, every row with its decision, and each change with its value before and after. The record holds names only; evidence text and notes stay in the report.</li>
     <li>In a Git copy it commits and tags the cut. In a plain folder it writes the same files and needs no Git.</li>
   </ol>
+  <p class="rise">When no row changes the ontology, as when R002 is in the ontology already, the cut writes no version and rebuilds nothing. It writes the record of the decisions, and in a Git copy it commits the record with no tag.</p>
   <div class="tbl rise"><table class="gapt"><thead><tr><th>Decision</th><th>What the cut does</th></tr></thead><tbody>
 <tr><td><code>accept</code></td><td data-k="What the cut does">Applies the row's proposed fix: a renamed column, a spelling that differs in case, a renamed object, a second view that serves a measure, or the removal of a column, an object or a table edge</td></tr>
 <tr><td><code>accept</code>, when the fix adds a concept</td><td data-k="What the cut does">Nothing. A measure link with its filter, a new object or a new table edge needs a minor version, made with the release steps in <code>HOW-TO-UPDATE.md</code>. The tool lists the row</td></tr>

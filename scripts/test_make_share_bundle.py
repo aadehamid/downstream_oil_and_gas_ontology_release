@@ -373,30 +373,40 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
 
 def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
-    as shipped (correction.1), after a cut of another change (correction.2), and after a cut that renamed ChangeValue
-    already, as the runbook's first cut on the sandbox does (R002 already in the ontology, no version). The plans are
-    written by the cut tool's own describe."""
+    as shipped, after a cut of another change, whose versions are corrections already, and after a cut that renamed
+    ChangeValue already, as the runbook's first cut on the sandbox does. The first plan is the cut tool's own, on
+    this tree; the other two change only what those cuts change: the versions, and R002's outcome."""
     import json
 
     from doc_snippets_parts.match import output_matches
     from doc_snippets_parts.pages import extract_html
     from kpi_store import cut
 
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import correction_version, newest_version
+
     page = f"{O}/epm-walkthrough.html"
     blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
     plan = next(i for i, b in enumerate(blocks) if b.tag == "run" and "cleared-report.json --plan" in b.body)
     expected = blocks[plan + 1].body
     report = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
+    report["release"] = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
+    report["ontology"] = {module: newest_version(module) for module in report["ontology"]}
+    report["run"]["id"] = "20261212T120000Z-1a2b3c4d"
     r002 = next(r for r in report["rows"] if r["id"] == "R002")
     r002["decision"], r002["decided_by"] = "accept", "the ontology owner"
-    others = [cut.Item(r, "no decision", "no decision yet") for r in report["rows"] if r is not r002]
-    renamed = cut.Item(r002, "apply", "column ChangeValue of a table becomes Change_Value_Amount", True, "Change_Value_Amount")
-    held = cut.Item(r002, "already applied", "the ontology holds this change already")
-    first = {"data-product": ("1.2.0", "1.2.1-correction.1"), "integration": ("2.5.0", "2.5.1-correction.1")}
-    second = {"data-product": ("1.2.1-correction.1", "1.2.1-correction.2"), "integration": ("2.5.1-correction.1", "2.5.1-correction.2")}
-    for item, versions in ((renamed, first), (renamed, second), (held, {})):
-        text = "\n".join(cut.describe(cut.Plan(report, [item, *others], versions, None, intake=True))) + "\n"
+    shipped = cut.plan(report, ROOT)
+    assert shipped.versions, "the cut of the made-up report writes versions in this tree"
+    after_another = cut.Plan(report, shipped.items, {m: (new, correction_version(new)) for m, (_, new) in shipped.versions.items()},
+                             shipped.tables, intake=shipped.intake)
+    held = [cut.Item(i.row, "already applied", "the ontology holds this change already") if i.row is r002 else i
+            for i in shipped.items]
+    after_the_runbook = cut.Plan(report, held, {}, shipped.tables, intake=shipped.intake)
+    for made in (shipped, after_another, after_the_runbook):
+        text = "\n".join(cut.describe(made)) + "\n"
         assert output_matches(expected, text), text
+    assert "-correction.2" in "\n".join(cut.describe(after_another))
+    assert "No row changes the ontology" in "\n".join(cut.describe(after_the_runbook))
 
 
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
