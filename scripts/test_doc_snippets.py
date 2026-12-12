@@ -750,7 +750,7 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     assert result.failures == [] and result.ran == 1
 
 
-@pytest.mark.parametrize("value, windows, named", [
+NAMES_TREE_CASES = [
     # The issue's two layouts: a folder beside the release whose name starts with the release folder's name.
     (r"C:\work\kpi-store-local\stores.toml", True, False),
     ("/work/kpi-store-local/stores.toml", False, False),
@@ -817,7 +817,10 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     (r"C:\work\kpi-store-local;C:\work\.\kpi-store", True, True),
     (r"//C:/./work/kpi-store;C:\work\kpi-store-local", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
-])
+]
+
+
+@pytest.mark.parametrize("value, windows, named", NAMES_TREE_CASES)
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
     """Only the text is read, so a value of either kind of system is read the same on any machine."""
     from doc_snippets_parts.extract import names_tree
@@ -900,6 +903,22 @@ def test_a_long_run_of_slashes_is_read_at_once():
     started = time.monotonic()
     assert not names_tree("C:" + "\\a" * 5000 + r"\kpi-store-local", {r"C:\work\kpi-store"}, windows=True)
     assert time.monotonic() - started < 1
+
+
+def test_only_a_folder_beside_the_tree_is_let_through_where_the_plain_text_test_held_a_value_back():
+    """The test before #142 held back every value that held the tree's path as text. Of the values above that it
+    held back, the only ones now let through name a folder beside the tree, never the tree."""
+    from doc_snippets_parts.extract import names_tree
+    let_through = [value for value, windows, _ in NAMES_TREE_CASES
+                   if (r"C:\work\kpi-store" if windows else "/work/kpi-store") in value
+                   and not names_tree(value, {r"C:\work\kpi-store" if windows else "/work/kpi-store"}, windows=windows)]
+    assert let_through == [
+        r"C:\work\kpi-store-local\stores.toml", "/work/kpi-store-local/stores.toml", r"C:\work\kpi-store.old",
+        r"C:\work\kpi-store_2\x", r"C:\work\kpi-store+local\stores.toml", "/work/kpi-store(2)/stores.toml",
+        "/work/kpi-store-José/stores.toml", "/work/kpi-store-αβ٣/stores.toml", "/work/kpi-store-local/.../stores.toml",
+        r"C:\work\kpi-store-local\.\stores.toml", r"C:\tools;C:\work\kpi-store-local",
+        "/usr/bin:/work/kpi-store-local:/opt", "--cache=/work/kpi-store-local --dir=/work/kpi-store-old",
+        r"-IC:\work\kpi-store-local\include", r"C:\work\kpi-store-local C:\work\kpi-store-old"]
 
 
 def test_every_absolute_path_names_a_tree_at_the_root():
