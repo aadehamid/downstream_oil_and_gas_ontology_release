@@ -355,6 +355,52 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     assert found == []
 
 
+def ontology_guide_command(needle):
+    """The one run block of epm-ontology-guide.html whose text holds `needle`, as the document test reads it."""
+    from doc_snippets_parts.pages import extract_html
+    page = f"{O}/epm-ontology-guide.html"
+    blocks, problems = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
+    assert problems == []
+    found = [b.body for b in blocks if b.tag == "run" and needle in b.body]
+    assert len(found) == 1, f"{page} must have one run block that holds {needle!r}"
+    return found[0]
+
+
+def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path):
+    """A cut writes a correction version, such as 1.3.1-correction.1 after 1.3.0, and release/newest.py orders it
+    after the version it corrects. The guide's crack-spreads script and its manifest check must read it, not the
+    plain version before it. Each runs here in a small tree whose kpi module holds both versions; only the
+    correction's manifest matches its files."""
+    pytest.importorskip("rdflib")
+    import hashlib
+    import json
+    ontology = tmp_path / O
+    (ontology / "release").mkdir(parents=True)
+    shutil.copy(ROOT / O / "release" / "newest.py", ontology / "release" / "newest.py")
+    for version in ("1.3.0", "1.3.1-correction.1"):
+        folder = ontology / "releases" / "kpi" / version
+        folder.mkdir(parents=True)
+        (folder / "kpi.ttl").write_text(f'<urn:kpi> <urn:version> "{version}" .\n', encoding="utf-8")
+        digest = hashlib.sha256((folder / "kpi.ttl").read_bytes()).hexdigest()
+        (folder / "manifest.json").write_text(json.dumps(
+            {"files": {"kpi.ttl": digest if version != "1.3.0" else "0" * 64}}), encoding="utf-8")
+    (ontology / "releases" / "previous").mkdir()
+
+    script = ontology_guide_command("crack.rq <<'EOF'")
+    code = script.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
+    (tmp_path / "crack.rq").write_text('SELECT ?hop ?label WHERE { <urn:kpi> <urn:version> ?label . BIND("kpi" AS ?hop) }',
+                                       encoding="utf-8")
+    run = subprocess.run([sys.executable, "-", "crack.rq"], input=code, cwd=tmp_path, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    assert run.stdout.splitlines() == ["1 triples", "kpi | 1.3.1-correction.1"]
+
+    check = re.fullmatch(r'\(cd business_architecture/ontology && python3 -c "(.*)"\)\n?',
+                         ontology_guide_command("hashlib.sha256"), re.S)
+    assert check, "the manifest check must run from business_architecture/ontology"
+    run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
+    assert (run.returncode, run.stdout) == (0, "True\n"), run.stderr
+
+
 def test_the_module_table_lists_every_released_module():
     releases = ROOT / O / "releases"
     modules = sorted(p.name for p in releases.iterdir() if p.is_dir() and p.name != "previous")
