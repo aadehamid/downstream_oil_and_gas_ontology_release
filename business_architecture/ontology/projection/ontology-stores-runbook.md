@@ -952,7 +952,7 @@ In a Git copy, commit your own changes before the load, so that the commit of st
 
    ```powershell run=first-run
    cd business_architecture/ontology/projection
-   python pipeline.py record --run <your Neo4j load folder>
+   python pipeline.py record --run "<your Neo4j load folder>"
    cd ../../..
    ```
 

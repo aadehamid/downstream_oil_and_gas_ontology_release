@@ -641,7 +641,7 @@ the steps that ran passed; left out: &lt;the other steps&gt; (not run, so not ch
 <p>In a Git copy, commit your own changes before the load, so that the commit of step 4 holds the record only.</p>
 <ol><li>Go to the projection's folder.</li><li>Take the load's result into the release folder. Write the folder that <code>[projection]</code> <code>out</code> names in your local settings in place of <code>&lt;your Neo4j load folder&gt;</code>.
 <pre><code class="lang-powershell">cd business_architecture/ontology/projection
-python pipeline.py record --run &lt;your Neo4j load folder&gt;
+python pipeline.py record --run "&lt;your Neo4j load folder&gt;"
 cd ../../..</code></pre>
 <pre><code class="lang-text">...
 recorded: &lt;count&gt; nodes, &lt;count&gt; relationships, &lt;count&gt; triples and 2 inferred</code></pre></li></ol>
