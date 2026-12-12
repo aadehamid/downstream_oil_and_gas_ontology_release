@@ -390,6 +390,10 @@ class Checker:
             return self._fail(block, str(e))
         if instance.failed_at:
             return self._fail(block, f"not run: the block at line {instance.failed_at} of the same context failed")
+        problem = self.runner.settings_problem(instance)
+        if problem:
+            instance.failed_at = str(block.line)
+            return self._fail(block, problem)
         problem = self.runner.fixture_up(instance)
         if problem:
             instance.failed_at = str(block.line)

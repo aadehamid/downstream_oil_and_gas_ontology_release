@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .extract import no_git_env, tree_entries
 from .registry import NESTED, NESTED_FILE, Context, tree_module
+from .settings import settings_problem
 
 # After a block passes its time limit and is stopped, its output is read for this long at most. A process that
 # got away may still hold the pipe open, and the check must not wait for it.
@@ -212,6 +213,7 @@ class Instance:
         self.fixture_up = False
         self.values: dict = {}                  # the placeholders the fixture gave a value
         self.fixture_env: dict = {}             # the variables the fixture gives the context's blocks
+        self.settings_read = False
         self.cwd = self.root
         self.defines: dict = {}
         self.failed_at = ""
@@ -290,9 +292,7 @@ class Runner:
         where it is. PATH stays: the programs a block starts are found through it."""
         context = instance.context
         keep = set(context.needs_env) | set(context.pass_env)
-        # A variable that some context sets for its blocks reaches no block from outside: the reader's own
-        # KPI_STORE_LOCAL, for one, must never point a tested command at the reader's real stores.
-        gates = {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
+        gates = self._gates()
         tree = {str(self.root), str(self.root.resolve())}
         env = {k: v for k, v in no_git_env(self.environ).items()
                if (k not in gates or k in keep) and k not in ENCODING_VARIABLES
@@ -310,6 +310,19 @@ class Runner:
             for name in [k for k in env if k.startswith("XDG_")]:
                 del env[name]
         return env
+
+    def _gates(self) -> set:
+        """The variables some context needs, passes or sets. One reaches a block only when the block's own context
+        lists it: the reader's own KPI_STORE_LOCAL, for one, must never point a tested command at the reader's
+        real stores."""
+        return {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
+
+    def settings_problem(self, instance):
+        """Once, before the context's fixture and first block: None, or why its settings file stops it (settings.py)."""
+        if instance.settings_read:
+            return None
+        instance.settings_read = True
+        return settings_problem(self.registry, self.environ, instance)
 
     def _fixture(self, instance, word):
         """Runs the context's fixture command with `up` or `down`. Returns (exit status, output)."""
