@@ -739,7 +739,8 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a POSIX path read on the disk")
-@pytest.mark.parametrize("form", ["{path}//stores.toml", "/{path}", "{path}/./x", "{path} -q", "{path} {root}/x"])
+@pytest.mark.parametrize("form", ["{path}//stores.toml", "/{path}", "{path}/./x", "{path} -q", "{path} {root}/x",
+                                  "{path} cfg/x", "{path}/[ab].toml", "{path}/a*", "{path}/a?", "{path}&", "{path}/~x"])
 def test_a_file_beside_the_tree_with_a_second_item_or_an_empty_part_names_the_tree(tmp_path, form):
     """Each value is a file that exists, so only the rule for an empty part, or for a second item after a space, can
     turn it away."""
@@ -815,6 +816,18 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work\kpi-store-local\stores.toml=a", True, True),
     ('C:\\work\\kpi-store-local\\"stores.toml"', True, True),
     (r"C:\work\kpi-store-local\tool|C:\bin\cat", True, True),
+    (r"C:\work\kpi-store-local\tool&", True, True),
+    (r"C:\work\kpi-store-local\tool<", True, True),
+    (r"C:\work\kpi-store-local\tool>", True, True),
+    (r"C:\work\kpi-store-local\tool*", True, True),
+    (r"C:\work\kpi-store-local\tool?", True, True),
+    (r"C:\work\kpi-store-local\tool[ab].toml", True, True),
+    (r"C:\work\kpi-store-local\tool~1", True, True),
+    (r"C:\work\kpi-store-local\tool cfg\x", True, True),
+    (r"C:\work\kpi-store-local\tool{a,b}", True, True),
+    (r"C:\work\kpi-store-local\tool#x", True, True),
+    (r"C:\work\kpi-store-local\tool^x", True, True),
+    (r"C:\work\kpi-store-local\tool@x", True, True),
     (r"C:\work\kpi-store-local\tool ..\kpi-store", True, True),
     (r"C:\work\kpi-store-local\%X%\stores.toml", True, True),
     (r"C:\work\kpi-store-local\!X!\stores.toml", True, True),
@@ -899,6 +912,48 @@ def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path
     (tmp_path / "elsewhere.toml").write_text("", encoding="utf-8")
     (tmp_path / "kpi-store" / "config" / "out.toml").symlink_to(tmp_path / "elsewhere.toml")
     assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "out.toml"), {tree})
+    # A link beside the tree to a link in it that leads back out: what the block finds at the end is outside, but the
+    # way there passes through the tree.
+    (tmp_path / "kpi-store-chain").mkdir()
+    (tmp_path / "kpi-store-chain" / "x.toml").symlink_to(tmp_path / "kpi-store" / "config" / "out.toml")
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-chain" / "x.toml"), {tree})
+
+
+@pytest.mark.skipif(os.name == "nt", reason="a named pipe and a hard link of the system's own kind")
+def test_a_file_beside_the_tree_that_is_also_in_it_names_the_tree(tmp_path):
+    """A second hard link, or something other than a folder or a plain file, may be the tree's own file under another
+    name, so the value keeps the substring rule."""
+    from doc_snippets_parts.extract import names_tree
+    (tmp_path / "kpi-store").mkdir()
+    (tmp_path / "kpi-store-local").mkdir()
+    tree = str(tmp_path / "kpi-store")
+    os.mkfifo(tmp_path / "kpi-store" / "pipe")
+    os.link(tmp_path / "kpi-store" / "pipe", tmp_path / "kpi-store-local" / "pipe")
+    assert names_tree(str(tmp_path / "kpi-store-local" / "pipe"), {tree})
+    (tmp_path / "kpi-store" / "a.toml").touch()
+    os.link(tmp_path / "kpi-store" / "a.toml", tmp_path / "kpi-store-local" / "a.toml")
+    assert names_tree(str(tmp_path / "kpi-store-local" / "a.toml"), {tree})
+    (tmp_path / "kpi-store-local" / "b.toml").touch()
+    assert not names_tree(str(tmp_path / "kpi-store-local" / "b.toml"), {tree})
+
+
+def test_a_folder_beside_the_tree_that_cannot_be_read_names_the_tree(tmp_path, monkeypatch):
+    """When a folder on the way cannot be looked at, nothing shows the value is clear of the tree."""
+    from doc_snippets_parts import extract
+    (tmp_path / "kpi-store").mkdir()
+    (tmp_path / "kpi-store-local").mkdir()
+    (tmp_path / "kpi-store-local" / "a.toml").touch()
+    value, tree = str(tmp_path / "kpi-store-local" / "a.toml"), str(tmp_path / "kpi-store")
+    assert not extract.names_tree(value, {tree})
+    real = os.lstat
+
+    def refuse(place, *args, **kwargs):
+        if str(place).endswith("kpi-store-local"):
+            raise PermissionError(place)
+        return real(place, *args, **kwargs)
+
+    monkeypatch.setattr(extract.os, "lstat", refuse)
+    assert extract.names_tree(value, {tree})
 
 
 @needs_links

@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import ntpath
 import os
-import posixpath
 import re
 import shlex
+import stat
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,9 +18,8 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
 # any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder.
 _NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`]""")
-# A second item in a value: after a space, an option, a relative path, or a path from the root of a disk, a drive
-# or a share.
-_SECOND_PATH = {False: re.compile(r"\s[-/.]"), True: re.compile(r"\s(?:[-.]|(?:[A-Za-z]:)?[\\/])")}
+# A part of a plain path: letters, digits and . _ + ( ) -, so no space, quote, variable or shell mark.
+_PLAIN_PART = re.compile(r"[A-Za-z0-9._+()-]+")
 
 
 @dataclass
@@ -46,33 +45,28 @@ def no_git_env(environ) -> dict:
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
-    """True when the value is one plain path outside the trees: no list, quote, variable, shell mark, option or second
-    path after a space, empty part, . or .. On this machine's own kind of system the path must exist, must not be a
-    file with a second hard link, and no folder of it, with its links followed, may be a tree or lie in one on the
-    disk. That covers links, another case and Windows short names. A tree that cannot be read counts as a match."""
-    flavour = ntpath if windows else posixpath
-    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%!|&<>*?" + ("" if windows else ":"))
-            or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2:] if windows else value)
-            or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
+    """True when the value is one plain path outside the trees. Each part must be a plain name other than . or ..
+    On this machine's own kind of system the path must also exist as a folder, or as a file with no second hard link;
+    no folder on the way may be a link, and none may be a tree. Anything that cannot be read counts as a match."""
+    drive, rest = ntpath.splitdrive(value) if windows else ("", value)
+    parts = re.split(r"[\\/]" if windows else "/", rest)
+    if (windows and not re.fullmatch(r"[A-Za-z]:", drive)) or parts[0] != "" or not all(
+            _PLAIN_PART.fullmatch(part) and part.strip(".") for part in parts[1:]):
         return False
     if windows != (os.name == "nt"):
         return True
     try:
-        if not os.path.exists(value) or (os.path.isfile(value) and os.stat(value).st_nlink > 1):
-            return False
         places = {(found.st_dev, found.st_ino) for found in map(os.stat, trees)}
-    except OSError:
-        return False
-    for folder in (Path(value), *Path(value).parents):
-        real = Path(os.path.realpath(folder))
-        for place in (folder, real, *real.parents):
-            try:
-                found = place.stat()
-            except (OSError, ValueError):
-                continue
-            if (found.st_dev, found.st_ino) in places:
+        place = drive + os.sep
+        for part in ["", *parts[1:]]:
+            place = os.path.join(place, part) if part else place
+            found = os.lstat(place)
+            link = stat.S_ISLNK(found.st_mode) or getattr(found, "st_reparse_tag", 0)
+            if link or (found.st_dev, found.st_ino) in places:
                 return False
-    return True
+    except (OSError, ValueError):
+        return False
+    return stat.S_ISDIR(found.st_mode) or (stat.S_ISREG(found.st_mode) and found.st_nlink == 1)
 
 
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
