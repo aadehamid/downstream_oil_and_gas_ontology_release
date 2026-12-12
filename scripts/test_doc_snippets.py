@@ -745,6 +745,12 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     (r"C:\work\kpi-store-local\..\kpi-store\tools", True, True),
     (r"C:\work\kpi-store.", True, True),
     (r"C:\work\kpi-store. \x", True, True),
+    # A path inside other text: among options, after a flag's letter, in quotes, or after another path.
+    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-local/../kpi-store", False, True),
+    ("-I/work/kpi-store-local/../kpi-store/include", False, True),
+    ('--dir="C:\\work\\kpi-store." --verbose', True, True),
+    (r"C:\work\kpi-store-local;old\..\kpi-store\tools", True, True),
+    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, False),
     # A list of paths, or other text, with the tree in it.
     (r"C:\tools;C:\work\kpi-store-local;C:\work\kpi-store\bin", True, True),
     (r"C:\tools;C:\work\kpi-store-local", True, False),
@@ -763,7 +769,7 @@ def test_every_absolute_path_names_a_tree_at_the_root():
     from doc_snippets_parts.extract import names_tree
     assert names_tree("/usr/bin", {"/"}, windows=False)
     assert names_tree(r"C:\Windows", {"C:\\"}, windows=True)
-    assert not names_tree("relative/folder", {"/"}, windows=False)
+    assert names_tree("-I/usr/include", {"/"}, windows=False)
 
 
 def _can_link():
@@ -792,6 +798,17 @@ def test_a_path_that_reaches_the_tree_through_a_link_names_it(tmp_path):
     via_link = str(tmp_path / "link" / "kpi-store" / "scripts")
     assert names_tree(os.pathsep.join([str(real / "kpi-store-local"), via_link]), {tree})
     assert not names_tree(str(tmp_path / "link" / "kpi-store-local"), {tree})
+
+
+def test_a_path_in_another_case_names_the_tree_on_a_disk_that_ignores_case(tmp_path):
+    """macOS and Windows disks ignore case by default, so /tmp/KPI-STORE is the tree /tmp/kpi-store."""
+    from doc_snippets_parts.extract import names_tree
+    (tmp_path / "kpi-store").mkdir()
+    if not (tmp_path / "KPI-STORE").exists():
+        pytest.skip("this disk tells names apart by case")
+    tree = str(tmp_path / "kpi-store")
+    value = os.pathsep.join([str(tmp_path / "kpi-store-local"), str(tmp_path / "KPI-STORE" / "scripts")])
+    assert names_tree(value, {tree})
 
 
 @needs_links

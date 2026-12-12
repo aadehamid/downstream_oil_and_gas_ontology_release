@@ -18,8 +18,11 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that can go on a folder's name. The tree's path followed by one of these names another folder, such as
 # kpi-store-local beside kpi-store.
 _NAME_GOES_ON = re.compile(r"[\w.~-]")
-# Where an absolute path starts inside other text, such as --dir=/opt/x or "C:\x".
-_PATH_START = {False: re.compile(r"(?<![\w.~-])/"), True: re.compile(r"(?<![\w.~-])(?:[A-Za-z]:[\\/]|\\\\)")}
+# Where an absolute path may start inside other text, such as -I/opt/x, --dir="C:\x" or a list of paths. A start that
+# is not one only adds a path to compare, so the rule errs toward keeping a variable from a block.
+_PATH_START = {False: re.compile(r"/"), True: re.compile(r"[A-Za-z]:[\\/]|[\\/]{2}")}
+# Where a path that starts there may end: at the end of the value, or before a list separator, a space or a quote.
+_PATH_STOPS = {False: (":", r"\s", "['\"]"), True: (";", r"\s", "['\"]")}
 
 
 @dataclass
@@ -58,11 +61,37 @@ def _path_parts(text: str, windows: bool):
     return tuple(p for p in text.split(flavour.sep) if p)
 
 
+def _paths_in(value: str, windows: bool):
+    """Every absolute path the value may hold: from each place a path may start, to the end of the value and to the
+    first list separator, space and quote after it."""
+    for start in _PATH_START[windows].finditer(value):
+        rest = value[start.start():]
+        yield rest
+        for stop in _PATH_STOPS[windows]:
+            found = re.search(stop, rest)
+            if found:
+                yield rest[:found.start()]
+
+
+def _on_disk_in(path: str, trees: set) -> bool:
+    """True when the path, or a folder above it, is one of the trees on this machine's disk: reached through a link,
+    in another case on a disk that ignores case, or by a Windows short name."""
+    for place in (Path(path), *Path(path).parents):
+        try:
+            found = place.stat()
+        except (OSError, ValueError):
+            continue
+        if (found.st_dev, found.st_ino) in trees:
+            return True
+    return False
+
+
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
-    """True when the value names one of the trees or a path inside it: within any text, or as a path of a list of
-    paths once . and .. are taken out and, on this machine's own kind of system, links are followed. A tree's path that
-    goes on with a character of a name, as kpi-store goes on to kpi-store-local, names another folder. On Windows the
-    case and the kind of slash do not matter."""
+    """True when the value names one of the trees or a path inside it. It does when it holds a tree's path as text
+    that is not the start of a longer name, as kpi-store is the start of kpi-store-local; on Windows in any case and
+    with either slash. It does too when a path in it leads into a tree once . and .. are read and, on Windows, the
+    dots and spaces at the end of a name are dropped; and, on this machine's own kind of system, when a path in it
+    is a tree or a path inside one on the disk."""
     text = value.replace("\\", "/").casefold() if windows else value
     for tree in trees:
         tree = (tree.replace("\\", "/").casefold() if windows else tree).rstrip("/") or "/"
@@ -72,15 +101,20 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
                 return True
             start = text.find(tree, start + 1)
     tree_parts = [p for p in (_path_parts(t, windows) for t in trees) if p is not None]
-    for piece in value.split(";" if windows else ":"):
-        found = _PATH_START[windows].search(piece)
-        forms = {piece, piece[found.start():]} if found else {piece}
-        if windows == (os.name == "nt"):
-            forms |= {os.path.realpath(f.strip().strip("'\"")) for f in list(forms) if _path_parts(f, windows)}
-        for form in forms:
-            parts = _path_parts(form, windows)
-            if parts is not None and any(parts[:len(t)] == t for t in tree_parts):
-                return True
+    native = windows == (os.name == "nt")
+    on_disk = set()
+    for tree in trees if native else ():
+        try:
+            found = os.stat(tree)
+            on_disk.add((found.st_dev, found.st_ino))
+        except OSError:
+            pass
+    for path in _paths_in(value, windows):
+        parts = _path_parts(path, windows)
+        if parts is not None and any(parts[:len(t)] == t for t in tree_parts):
+            return True
+        if parts is not None and on_disk and _on_disk_in(path.strip().strip("'\""), on_disk):
+            return True
     return False
 
 
