@@ -301,11 +301,29 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     HOW-TO-UPDATE.md ("What you can ignore") leaves out only Part 2, so Part 1 must stay true after the reader's
     first release, which moves the old version folder to releases/previous/. Name a version folder with a
     placeholder, such as <version>, or with a * in a command."""
+    from html.parser import HTMLParser
+
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import VERSION_PATTERN
+
+    class Part2Start(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.lines = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "section" and dict(attrs).get("id") == "build":
+                self.lines.append(self.getpos()[0])
+
     page = (ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8")
-    part_1, found = page.split('<section id="build"', 1)[0], []
-    for m in re.finditer(r"releases/([\w-]+)/\d+\.\d+\.\d+/", part_1):
-        if m.group(1) != "previous":
-            found.append(f"line {part_1.count(chr(10), 0, m.start()) + 1}: {m.group(0)}")
+    finder = Part2Start()
+    finder.feed(page)
+    assert len(finder.lines) == 1, "the page must have one <section id=\"build\">, Part 2"
+    found = []
+    for number, line in enumerate(page.splitlines()[:finder.lines[0] - 1], 1):
+        for m in re.finditer(rf"releases/([\w-]+)/({VERSION_PATTERN})(?![\w.-])", line.replace("\\", "/")):
+            if m.group(1) != "previous":
+                found.append(f"line {number}: {m.group(0)}")
     assert found == []
 
 

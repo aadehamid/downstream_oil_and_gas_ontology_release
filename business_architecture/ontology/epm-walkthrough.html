@@ -797,10 +797,11 @@ src:cme-trading-crack-spreads-2024
   <h3 class="rise" data-ss-id="query-a-module-yourself">Query a module yourself</h3>
   <p class="rise">From the release's top folder, load a release with rdflib and run SPARQL. This lists every measure with its identifier and kind:</p>
 <pre class="rise" data-snippet="bash run=release-copy"><code>uv run -q --no-project --with rdflib python - &lt;&lt;'EOF'
-from pathlib import Path
+import sys
+sys.path.insert(0, "business_architecture/ontology/release")
+from newest import newest_version   # the newest kpi package, in the release scripts' one order of versions
 from rdflib import Graph
-release = next(Path("business_architecture/ontology/releases/kpi").glob("*/kpi.ttl"))  # the current version's file
-g = Graph().parse(release)
+g = Graph().parse(f"business_architecture/ontology/releases/kpi/{newest_version('kpi')}/kpi.ttl")
 q = """
 PREFIX skos: &lt;http://www.w3.org/2004/02/skos/core#&gt;
 PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
@@ -1281,7 +1282,7 @@ WHERE { GRAPH ?g { ?s ?p ?o } FILTER(STRSTARTS(STR(?g), "https://w3id.org/mpc/on
 </section>
 
 <section id="standards" data-ss-id="section-standards" data-ss-section>
-<h2 class="rise" data-ss-id="map-h-10">The standards and tools, and where to see each</h2><p class="section-lede rise" data-ss-id="map-p-11">Each row says what the standard or tool does in this build, and gives a command to see it. Shell commands run from <code>business_architecture/ontology</code>, or from the folder they change to, and each was run on this release on 2026-11-11. A <code>*</code> stands for a module's version folder, which a release replaces. The Cypher statements need a loaded Neo4j and were not run for this page.</p><h3 class="rise" data-ss-id="map-h-12">W3C and related standards</h3><div class="tbl rise" data-ss-id="map-t-13"><table class="gapt"><thead><tr><th>Standard</th><th>Its role here</th><th>Where</th><th>See it</th></tr></thead><tbody>
+<h2 class="rise" data-ss-id="map-h-10">The standards and tools, and where to see each</h2><p class="section-lede rise" data-ss-id="map-p-11">Each row says what the standard or tool does in this build, and gives a command to see it. Shell commands run from <code>business_architecture/ontology</code>, or from the folder they change to, and each was run on this release on 2026-11-11. A <code>*</code> stands for a module's version folder. A finished release leaves one per module and moves the old one to <code>releases/previous</code>. The Cypher statements need a loaded Neo4j and were not run for this page.</p><h3 class="rise" data-ss-id="map-h-12">W3C and related standards</h3><div class="tbl rise" data-ss-id="map-t-13"><table class="gapt"><thead><tr><th>Standard</th><th>Its role here</th><th>Where</th><th>See it</th></tr></thead><tbody>
 <tr><td>RDF, in Turtle</td><td data-k="Its role here">The grammar: every fact is a triple. The Turtle in the release's files is the master copy</td><td data-k="Where">Every <code>releases/&lt;module&gt;/&lt;version&gt;/*.ttl</code></td><td data-k="See it"><code>grep -A3 'measure:crack-spreads a' releases/kpi/*/kpi.ttl</code></td></tr>
 <tr><td>RDFS</td><td data-k="Its role here">Labels, domains and ranges of properties, and subclasses, such as a kind of party</td><td data-k="Where">Each module's vocabulary</td><td data-k="See it"><code>grep -c 'rdfs:domain' releases/kpi/*/kpi.ttl   # 16</code></td></tr>
 <tr><td>OWL</td><td data-k="Its role here">The schema layer, used sparingly: classes, object and datatype properties, and <code>owl:deprecated</code>. No <code>owl:imports</code>; public ontologies are mapped</td><td data-k="Where">Each module's vocabulary</td><td data-k="See it"><code>grep -c 'owl:imports' releases/core/*/core.ttl   # 0</code></td></tr>
