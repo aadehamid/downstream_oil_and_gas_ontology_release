@@ -305,19 +305,27 @@ class Record(unittest.TestCase):
 
 
 # The commit after a record, as the stores runbook's section "Record the load's report in the release folder" gives
-# it in step 4. The runbook quotes these lines as an excerpt of this file, so the commands a reader types are the ones
-# RecordInGit runs. They start in the release folder.
-COMMIT_STEP = """\
-git add business_architecture/ontology/projection
-git commit -m "Record the Neo4j load"
+# it in step 4: a list of what the record changed, then a commit of those files only. They start in the release
+# folder. The runbook quotes each as an excerpt of this file, and RecordInGit checks that the section holds both
+# blocks, so the commands a reader types are the ones the test runs.
+STATUS_STEP = """\
+cd business_architecture/ontology/projection
+git status --short inferred.nt projection-manifest.json projection-report.json
 """
+COMMIT_STEP = """\
+git commit -m "Record the Neo4j load" inferred.nt projection-manifest.json projection-report.json
+cd ../../..
+"""
+RUNBOOK = os.path.join(ROOT, "business_architecture", "ontology", "projection", "ontology-stores-runbook.md")
+SECTION = "## Record the load's report in the release folder"
 
 
 @unittest.skipUnless(shutil.which("git"), "needs Git")
 class RecordInGit(unittest.TestCase):
-    """In a Git copy, a record changes three committed files. The apply command and the cut refuse a copy with changes
-    that are not committed, so the runbook commits them after the record (issue #135). A stand-in run folder, as in
-    Record, with this folder's three files in a temporary Git copy laid out as the release is."""
+    """In a Git copy, a record changes committed files. The apply command and the cut refuse a copy with changes that
+    are not committed, so the runbook commits them after the record (issue #135). A stand-in run folder, as in Record,
+    with this folder's three files in a temporary Git copy laid out as the release is, with the release's
+    .gitattributes and no Git configuration but the copy's own."""
 
     FILES = ("INFERRED", "MANIFEST", "REPORT")
 
@@ -331,38 +339,84 @@ class RecordInGit(unittest.TestCase):
         self.root = os.path.join(self.tmp.name, "release")
         here = os.path.join(self.root, "business_architecture", "ontology", "projection")
         os.makedirs(here)
+        shutil.copyfile(os.path.join(ROOT, ".gitattributes"), os.path.join(self.root, ".gitattributes"))
+        with open(os.path.join(self.root, "README.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("the release\n")
         for name in self.FILES:
             path = os.path.join(here, os.path.basename(getattr(pl, name)))
             shutil.copyfile(getattr(pl, name), path)
             patcher = mock.patch.object(pl, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
-        self.env = {k: v for k, v in os.environ.items() if k not in cut.GIT_PLACE}
+        drop = cut.GIT_PLACE | {"GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"}
+        self.env = {k: v for k, v in os.environ.items() if k not in drop}
+        self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        patcher = mock.patch.dict(os.environ, self.env, clear=True)   # cut._git reads os.environ
+        patcher.start()
+        self.addCleanup(patcher.stop)
         for line in ("git init -q", "git config user.name tester", "git config user.email tester@example.invalid",
                      "git add -A", "git commit -q -m shipped"):
-            self.git(line)
+            self.run_lines(line)
         self.run_dir = os.path.join(self.tmp.name, "run")
         os.makedirs(self.run_dir)
         files = [{"sha256": pl.sha(open(os.path.join(pl.ONTOLOGY, p), encoding="utf-8").read())} for p in pl.INPUTS + pl.SHAPES]
         Record.write_run(self, files, Record.REPORT_OK, pl.sorted_nt(pl.graph(pl.INPUTS)))
 
-    def git(self, line):
-        return subprocess.run(shlex.split(line), cwd=self.root, env=self.env, capture_output=True, text=True,
-                              encoding="utf-8", check=True).stdout
+    def run_lines(self, block, cwd=None):
+        """Runs a block's lines as a reader types them, from `cwd` (the release folder by default). A `cd` line moves
+        the next lines' folder. Returns the output of all lines, and the folder the block ends in."""
+        cwd, out = cwd or self.root, ""
+        for line in block.splitlines():
+            words = shlex.split(line)
+            if words[0] == "cd":
+                cwd = os.path.normpath(os.path.join(cwd, words[1]))
+                continue
+            out += subprocess.run(words, cwd=cwd, env=self.env, capture_output=True, text=True, encoding="utf-8",
+                                  check=True).stdout
+        return out, cwd
 
-    def test_the_runbook_commit_after_a_record_leaves_a_copy_that_apply_takes(self):
+    def record(self):
         with mock.patch("sys.stdout", new_callable=lambda: __import__("io").StringIO()):
             pl.record(self.run_dir)
-        root = Path(self.root)
-        changed = sorted(line[3:] for line in self.git("git status --porcelain").splitlines())
-        self.assertEqual(changed, sorted(f"business_architecture/ontology/projection/{os.path.basename(getattr(pl, n))}"
-                                         for n in self.FILES))
+
+    def test_the_runbook_section_holds_the_two_blocks_that_this_test_runs(self):
+        with open(RUNBOOK, encoding="utf-8") as f:
+            text = f.read()
+        section = text[text.index(SECTION):]
+        section = section[:section.index("\n## ", len(SECTION))]
+        for block in (STATUS_STEP, COMMIT_STEP):
+            fenced = ("   ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py\n"
+                      + "".join(f"   {line}\n" for line in block.splitlines()) + "   ```\n")
+            self.assertIn(fenced, section)
+
+    def test_the_runbook_commit_after_a_record_leaves_a_copy_that_apply_takes(self):
+        # Another change, staged before the record, as the update guide's step 9 stages a release's change.
+        with open(os.path.join(self.root, "README.md"), "a", encoding="utf-8", newline="\n") as f:
+            f.write("a staged change\n")
+        self.run_lines("git add README.md")
+        self.record()
+        listed, there = self.run_lines(STATUS_STEP)
+        self.assertEqual(sorted(line[3:] for line in listed.splitlines()),
+                         sorted(os.path.basename(getattr(pl, n)) for n in self.FILES))
         with self.assertRaisesRegex(self.cut.CutRefused, "changes that are not committed"):
-            self.cut._git_ready(root, "", "the apply command")
-        for line in COMMIT_STEP.splitlines():
-            self.git(line)
-        self.assertEqual(self.git("git status --porcelain"), "")
-        self.assertEqual(self.cut._git_ready(root, "", "the apply command"), "ready")
+            self.cut._git_ready(Path(self.root), "", "the apply command")
+        _, back = self.run_lines(COMMIT_STEP, there)
+        self.assertEqual(back, self.root)
+        committed, _ = self.run_lines("git show --name-only --format= HEAD")
+        self.assertEqual(sorted(committed.split()), sorted(f"business_architecture/ontology/projection/"
+                                                           f"{os.path.basename(getattr(pl, n))}" for n in self.FILES))
+        self.assertEqual(self.run_lines("git status --short")[0], "M  README.md\n")   # the other change, still staged
+        self.run_lines("git commit -q -m other")
+        self.assertEqual(self.cut._git_ready(Path(self.root), "", "the apply command"), "ready")
+
+    def test_a_record_that_changes_nothing_lists_no_file_so_nothing_is_committed(self):
+        self.record()
+        _, there = self.run_lines(STATUS_STEP)
+        self.run_lines(COMMIT_STEP, there)
+        self.record()   # the same run again writes each file as it was
+        listed, _ = self.run_lines(STATUS_STEP)
+        self.assertEqual(listed, "")
+        self.assertEqual(self.cut._git_ready(Path(self.root), "", "the apply command"), "ready")
 
 
 class TheRecordCommand(unittest.TestCase):

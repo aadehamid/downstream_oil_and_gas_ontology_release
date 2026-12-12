@@ -966,14 +966,19 @@ The release folder holds a summary of the last Neo4j load, `business_architectur
    python -m kpi_store.sync_check
    ```
 
-4. If the release folder is in Git, as "Keep the release folder in Git" says, commit the three files that the record changed: `inferred.nt`, `projection-manifest.json` and `projection-report.json`. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out.
+4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. First list the changes of the three files that the record writes:
 
    ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
-   git add business_architecture/ontology/projection
-   git commit -m "Record the Neo4j load"
+   cd business_architecture/ontology/projection
+   git status --short inferred.nt projection-manifest.json projection-report.json
    ```
 
-   `git status` then reports nothing to commit.
+   If it lists no file, the record wrote each file as it was. Go back to the release folder with `cd ../../..`, and leave the commit out. Otherwise commit the files it lists. The command commits these three files only, and leaves any other change as it was.
+
+   ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
+   git commit -m "Record the Neo4j load" inferred.nt projection-manifest.json projection-report.json
+   cd ../../..
+   ```
 
 The command refuses a load that read other files than this release folder's, and a load whose report did not pass.
 

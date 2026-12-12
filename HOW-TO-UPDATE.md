@@ -345,7 +345,7 @@ The versions in the commands are those of the release as you received it. Read t
    all checks passed
    ```
 
-   After a change, the check prints a note: `projection-report.json describes an earlier build`. That file is the summary of the last Neo4j load, and it now describes the release before your change. The note does not fail the check, and it does not mean the ontology is wrong. It goes away when you have loaded the stores, recorded the new load's report with `python pipeline.py record --run <your Neo4j load folder>` in `business_architecture/ontology/projection`, and committed the three files that the record changes. The runbook's section "Record the load's report in the release folder" gives each command.
+   After a change, the check prints a note: `projection-report.json describes an earlier build`. That file is the summary of the last Neo4j load, and it now describes the release before your change. The note does not fail the check, and it does not mean the ontology is wrong. It goes away when you have loaded the stores and recorded the new load's report with `python pipeline.py record --run <your Neo4j load folder>` in `business_architecture/ontology/projection`. In a Git copy, then commit what the record changed. The runbook's section "Record the load's report in the release folder" gives each command.
 
 10. Search your copy for text that the change made stale, and update each document that holds it. No check catches a copy of a sentence.
 11. Load the stores with the runner, and read its last line. The release is done when the sync check reads `current` on every line.
