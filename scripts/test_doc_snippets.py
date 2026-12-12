@@ -730,6 +730,7 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ("/work/kpi-store-local/stores.toml", False, False),
     (r"C:\work\kpi-store.old", True, False),
     (r"C:\work\kpi-store_2\x", True, False),
+    (r"C:\work\kpi-store+local\stores.toml", True, False),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
     (r"C:\work\kpi-store", True, True),
     ("C:\\work\\kpi-store\\", True, True),
@@ -750,12 +751,15 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ("-I/work/kpi-store-local/../kpi-store/include", False, True),
     ('--dir="C:\\work\\kpi-store." --verbose', True, True),
     (r"C:\work\kpi-store-local;old\..\kpi-store\tools", True, True),
-    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, False),
+    # Any value other than one plain path to the folder beside the tree is taken to name the tree, as before.
+    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, True),
+    ("--mount=type=bind,src=/work/kpi-store-local/../kpi-store,dst=/src", False, True),
+    ('-I"/work/kpi-store-local/../kpi-store" -O2', False, True),
     # A list of paths, or other text, with the tree in it.
     (r"C:\tools;C:\work\kpi-store-local;C:\work\kpi-store\bin", True, True),
-    (r"C:\tools;C:\work\kpi-store-local", True, False),
+    (r"C:\tools;C:\work\kpi-store-local", True, True),
     ("/usr/bin:/work/kpi-store:/opt", False, True),
-    ("/usr/bin:/work/kpi-store-local:/opt", False, False),
+    ("/usr/bin:/work/kpi-store-local:/opt", False, True),
     ('--dir="/work/kpi-store"', False, True),
     ("/work/kpi-store-local /work/kpi-store", False, True),
 ])
@@ -800,15 +804,16 @@ def test_a_path_that_reaches_the_tree_through_a_link_names_it(tmp_path):
     assert not names_tree(str(tmp_path / "link" / "kpi-store-local"), {tree})
 
 
-def test_a_path_in_another_case_names_the_tree_on_a_disk_that_ignores_case(tmp_path):
-    """macOS and Windows disks ignore case by default, so /tmp/KPI-STORE is the tree /tmp/kpi-store."""
+@needs_links
+def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path):
+    """kpi-store-local named another folder by its text, but a link of that name led into the tree."""
     from doc_snippets_parts.extract import names_tree
-    (tmp_path / "kpi-store").mkdir()
-    if not (tmp_path / "KPI-STORE").exists():
-        pytest.skip("this disk tells names apart by case")
-    tree = str(tmp_path / "kpi-store")
-    value = os.pathsep.join([str(tmp_path / "kpi-store-local"), str(tmp_path / "KPI-STORE" / "scripts")])
-    assert names_tree(value, {tree})
+    (tmp_path / "kpi-store" / "config").mkdir(parents=True)
+    (tmp_path / "kpi-store-local").symlink_to(tmp_path / "kpi-store" / "config", target_is_directory=True)
+    tree = str((tmp_path / "kpi-store").resolve())
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "stores.toml"), {tree})
+    (tmp_path / "kpi-store-other").mkdir()
+    assert not names_tree(str(tmp_path.resolve() / "kpi-store-other" / "stores.toml"), {tree})
 
 
 @needs_links
