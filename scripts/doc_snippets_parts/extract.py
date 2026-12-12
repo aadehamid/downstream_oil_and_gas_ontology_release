@@ -48,16 +48,17 @@ def no_git_env(environ) -> dict:
 def _windows_item(item: str) -> str:
     """An item of a Windows value with each run of slashes made one backslash, except the two that start a share's
     path, so that normpath keeps the share and resolves . and .. inside it."""
-    share = re.match(r"[\\/]{2}(?=[^\\/])", item)
-    return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[2 if share else 0:])
+    share = re.match(r"[\\/]{2,}(?=[^\\/])", item)
+    return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[share.end() if share else 0:])
 
 
 def _with_path_start(items, windows: bool) -> list:
-    """Each item, and also each item from where an absolute path starts in it, as after a flag's letter in
-    -I/usr/include, so that . and .. are resolved from that path's own start."""
-    start = re.compile(r"[A-Za-z]:[\\/]|[\\/]" if windows else "/")
-    found = [(item, start.search(item)) for item in items if item]
-    return [*(item for item, _ in found), *(item[m.start():] for item, m in found if m and m.start())]
+    """Each item, and also each item from every place where a path may start in it: a run of slashes, or on Windows a
+    drive letter. So . and .. are resolved from that path's own start, as after a flag's letter in -I/usr/include or
+    /I\\\\server\\share. Where the item holds no .., every start reads alike, so only the item itself is kept."""
+    start = re.compile(r"[A-Za-z]:[\\/]|(?<![\\/])[\\/]" if windows else r"(?<!/)/")
+    return [cut for item in items if item
+            for cut in [item, *(item[m.start():] for m in start.finditer(item) if m.start() and ".." in item)]]
 
 
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:

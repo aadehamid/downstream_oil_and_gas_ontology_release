@@ -811,6 +811,7 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     (r"C:\work\kpi-store-local\..\kpi-store;C:\..\outside", True, True),
     ("/work/kpi-store-local;old/../kpi-store/tools", False, True),
     ("-I/../work/kpi-store-local/../kpi-store/include", False, True),
+    (r"C:\work\kpi-store-local -IC:/../work/./kpi-store", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
@@ -843,6 +844,8 @@ def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value()
     # .. inside a share, after a flag's letter or after a doubled slash, stays inside the share.
     assert names_tree(r"-I\\server\share\kpi-store-local\..\kpi-store\include", {share}, windows=True)
     assert names_tree(r"-I\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"/I\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"\\\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
     # Only the value as written, its slashes made one, finds the tree here: the space splits the items, and the
     # whole value resolves .. away from it.
     assert names_tree(r"C:\Program Files\\\kpi-store\..\outside", {r"C:\Program Files\kpi-store"}, windows=True)
