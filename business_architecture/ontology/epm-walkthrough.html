@@ -1068,19 +1068,12 @@ for row in report["rows"]:
     if row["id"] == "R002":
         row["decision"], row["decided_by"] = "accept", "the ontology owner"
 Path("../made-up-report/cleared-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
-  <p class="rise">The plan now names the change, the rows it leaves, and the versions it would write. The versions are this folder's: in the release as shipped, <code>data-product</code> 1.2.0 becomes <code>1.2.1-correction.1</code>, and in a folder that has had one cut, the next correction counts up to <code>-correction.2</code>.</p>
+  <p class="rise">The plan now says what the cut does with each row, and the versions it would write. In the release as shipped, R002 is under "The cut applies", and the plan ends with <code>data-product 1.2.0 -&gt; 1.2.1-correction.1</code> and a correction version of <code>logical-model</code>, <code>technical-graph</code>, <code>value-stream</code> and <code>integration</code>. The versions are this folder's. After a cut, a module's newest version is a correction already, and the next one counts up to <code>-correction.2</code>. If that cut renamed <code>ChangeValue</code> already, as the runbook's first cut on the sandbox does, R002 is under "Already in the ontology", and the plan ends with <code>No row changes the ontology, so the cut writes no version.</code></p>
 <pre data-snippet="powershell run=release-copy"><code>python -m kpi_store.cut --report ../made-up-report/cleared-report.json --plan</code></pre>
 <pre data-snippet="text expect"><code>Discovery run &lt;run id&gt; of &lt;release&gt;: 28 rows.
-The cut applies (1):
-  R002 column-renamed: column ChangeValue of idp_sbx.gold_commercial_core.mips_mpr_executive_summary_fact becomes Change_Value_Amount  BREAKING
 ...
-Versions the cut writes:
-  data-product &lt;version&gt; -&gt; &lt;correction version&gt;
-  logical-model &lt;version&gt; -&gt; &lt;correction version&gt;
-  technical-graph &lt;version&gt; -&gt; &lt;correction version&gt;
-  value-stream &lt;version&gt; -&gt; &lt;correction version&gt;
-  integration &lt;version&gt; -&gt; &lt;correction version&gt;
-The cut also rebuilds the KPI intake pack (kpi-intake/), whose pick lists come from these packages.</code></pre>
+  R002 column-renamed: &lt;what the cut does with the row&gt;
+...</code></pre>
   <p class="rise">Without <code>--plan</code>, the tool shows each row and what it will change, asks for a typed confirmation of each breaking change, and asks for a <code>yes</code>. Then, in a temporary copy of the release, it does all of this, and your folder changes only after every step has passed:</p>
   <ol class="rise">
     <li>It changes the <code>data-product</code> module's tables in <code>data-product/pricing/</code> and rebuilds the module.</li>

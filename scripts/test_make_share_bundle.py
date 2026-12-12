@@ -372,33 +372,31 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
 
 
 def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
-    """The walkthrough's cut example runs on this folder's newest versions. In a folder that has had a cut, they are
-    corrections already, and the plan writes the next one, -correction.2, so the expect block must not fix the count."""
+    """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
+    as shipped (correction.1), after a cut of another change (correction.2), and after a cut that renamed ChangeValue
+    already, as the runbook's first cut on the sandbox does (R002 already in the ontology, no version). The plans are
+    written by the cut tool's own describe."""
+    import json
+
     from doc_snippets_parts.match import output_matches
     from doc_snippets_parts.pages import extract_html
+    from kpi_store import cut
 
     page = f"{O}/epm-walkthrough.html"
     blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
     plan = next(i for i, b in enumerate(blocks) if b.tag == "run" and "cleared-report.json --plan" in b.body)
     expected = blocks[plan + 1].body
-    def output(count):
-        return "\n".join([
-            "Discovery run 20261111T120000Z-0a1b2c3d of KPI Store 1.2: 28 rows.",
-            "The cut applies (1):",
-            "  R002 column-renamed: column ChangeValue of idp_sbx.gold_commercial_core.mips_mpr_executive_summary_fact "
-            "becomes Change_Value_Amount  BREAKING",
-            "Waits, so the cut leaves it (1):",
-            "Versions the cut writes:",
-            *(f"  {module} {version} -> {stem}-correction.{count}" for module, version, stem in (
-                ("data-product", f"1.2.1-correction.{count - 1}" if count > 1 else "1.2.0", "1.2.1"),
-                ("logical-model", f"1.0.1-correction.{count - 1}" if count > 1 else "1.0.0", "1.0.1"),
-                ("technical-graph", f"1.1.1-correction.{count - 1}" if count > 1 else "1.1.0", "1.1.1"),
-                ("value-stream", f"1.2.1-correction.{count - 1}" if count > 1 else "1.2.0", "1.2.1"),
-                ("integration", f"2.5.1-correction.{count - 1}" if count > 1 else "2.5.0", "2.5.1"))),
-            "The cut also rebuilds the KPI intake pack (kpi-intake/), whose pick lists come from these packages.",
-        ]) + "\n"
-    assert output_matches(expected, output(1))
-    assert output_matches(expected, output(2))
+    report = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
+    r002 = next(r for r in report["rows"] if r["id"] == "R002")
+    r002["decision"], r002["decided_by"] = "accept", "the ontology owner"
+    others = [cut.Item(r, "no decision", "no decision yet") for r in report["rows"] if r is not r002]
+    renamed = cut.Item(r002, "apply", "column ChangeValue of a table becomes Change_Value_Amount", True, "Change_Value_Amount")
+    held = cut.Item(r002, "already applied", "the ontology holds this change already")
+    first = {"data-product": ("1.2.0", "1.2.1-correction.1"), "integration": ("2.5.0", "2.5.1-correction.1")}
+    second = {"data-product": ("1.2.1-correction.1", "1.2.1-correction.2"), "integration": ("2.5.1-correction.1", "2.5.1-correction.2")}
+    for item, versions in ((renamed, first), (renamed, second), (held, {})):
+        text = "\n".join(cut.describe(cut.Plan(report, [item, *others], versions, None, intake=True))) + "\n"
+        assert output_matches(expected, text), text
 
 
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
