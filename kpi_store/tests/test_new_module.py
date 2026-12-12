@@ -156,23 +156,26 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
 
 
 def guide_module_names(doc, text):
-    """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when the guide names N1 in
-    more places than its blocks give it a value that is a plain string."""
+    """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when a Python block names N1
+    in a place this reads no plain string from, or when a block of another language quotes N1."""
     from doc_snippets_parts.extract import extract
-    names = []
+    names, quoted = [], 0
     for block in extract(doc, text)[0]:
         if block.lang != "python":
             continue
+        quoted += block.body.count('"N1"') + block.body.count("'N1'")
+        found = []
         for node in ast.walk(ast.parse(block.body)):
             if isinstance(node, ast.Dict):
-                values = [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
+                found += [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
             elif isinstance(node, ast.Assign):
-                values = [node.value for target in node.targets if isinstance(target, ast.Subscript)
+                found += [node.value for target in node.targets if isinstance(target, ast.Subscript)
                           and isinstance(target.slice, ast.Constant) and target.slice.value == "N1"]
-            else:
-                values = []
-            names += [ast.literal_eval(value) for value in values]
-    assert len(names) == text.count('"N1"') + text.count("'N1'"), f"{doc} names N1 where no Python block sets it: {names}"
+            elif isinstance(node, ast.keyword) and node.arg == "N1":
+                found.append(node.value)
+        assert len(found) == len(re.findall(r"\bN1\b", block.body)), f"{doc}:{block.line} names N1 in a place not read"
+        names += [ast.literal_eval(value) for value in found]
+    assert quoted == text.count('"N1"') + text.count("'N1'"), f"{doc} quotes N1 outside a Python block"
     assert all(isinstance(name, str) for name in names), names
     return names
 
@@ -201,14 +204,20 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
 @pytest.mark.parametrize("written", ['"Sample Checked Terms"', '"Sample Checked " "Terms"', '("Sample Checked "\n "Terms")'])
 def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    block = f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n```\n'
-    assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 2
+    block = (f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n'
+             f'form.update(N1={written})\n```\n')
+    assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 3
 
 
-def test_a_guide_that_names_n1_outside_a_python_block_is_refused(monkeypatch):
+@pytest.mark.parametrize("text,message", [
+    ('```bash\necho \'{"N1": "Sample Checked Terms"}\' > form.json\n```\n', "quotes N1 outside a Python block"),
+    ('```python run=x\nN1 = "Sample Checked Terms"\nanswers = {"N1": N1}\n```\n', "names N1 in a place not read"),
+    ('```python run=x\nanswers = {"N1": "Sample " + "Checked Terms"}\n```\n', "malformed node"),
+])
+def test_a_guide_whose_n1_cannot_be_read_is_refused(monkeypatch, text, message):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    with pytest.raises(AssertionError, match="names N1 where no Python block sets it"):
-        guide_module_names("guide.md", 'Answer "N1" with the name.\n\n```bash\necho "N1"\n```\n')
+    with pytest.raises((AssertionError, ValueError), match=message):
+        guide_module_names("guide.md", text)
 
 
 def test_the_check_refuses_an_item_with_a_value_missing(tmp_path):
