@@ -161,7 +161,8 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
     keys = set()
     for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
         text = (ROOT / guide).read_text(encoding="utf-8")
-        names += re.findall(r'"N1"\s*:\s*"([^"]+)"', text)
+        for literals in re.findall(r'"N1"\s*:\s*((?:"[^"]*"\s*)+)', text):   # Python joins "a " "b" into one string
+            names.append("".join(re.findall(r'"([^"]*)"', literals)))
         keys |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", text))
     helper = (ROOT / cut.ONTOLOGY / "release" / "onboard_example.py").read_text(encoding="utf-8")
     keys |= set(re.findall(r'^MODULE = "([^"]+)"', helper, re.M))
