@@ -45,6 +45,13 @@ def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
 
 
+def _windows_item(item: str) -> str:
+    """An item of a Windows value with each run of slashes made one backslash, except the two that start a share's
+    path, so that normpath keeps the share and resolves . and .. inside it."""
+    share = re.match(r"[\\/]{2}(?=[^\\/])", item)
+    return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[2 if share else 0:])
+
+
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     """True when the value names one of the trees or a path inside it, by whole folder names: the tree's path, found
     anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
@@ -53,12 +60,17 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
     the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
     either."""
-    flavour = ntpath if windows else posixpath
-    items = [flavour.normpath(item) for item in [value, *_ITEM_ENDS[windows].split(value)] if item]
+    if windows:
+        items = [ntpath.normpath(_windows_item(item)) for item in [value, *_ITEM_ENDS[True].split(value)] if item]
+        # Each run of slashes, of either kind, becomes one /, in the texts and the tree alike.
+        texts = [re.sub(r"[\\/]+", "/", text) for text in [value, *items]]
+    else:
+        texts = [value, *(posixpath.normpath(item) for item in [value, *_ITEM_ENDS[False].split(value)] if item)]
     for tree in trees:
-        parts = tree.replace("\\", "/").rstrip("/").split("/") if windows else tree.rstrip("/").split("/")
-        found = r"[. ]*[\\/]+".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
-        for text in [value, *items]:
+        path = re.sub(r"[\\/]+", "/", tree) if windows else tree
+        parts = path.rstrip("/").split("/")
+        found = r"[. ]*/".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
+        for text in texts:
             # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
             for match in re.finditer(f"(?=({found}))", text, re.IGNORECASE if windows else 0):
                 rest = text[match.end(1):]

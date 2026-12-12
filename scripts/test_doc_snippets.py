@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -807,6 +808,7 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     # Each way of reading the value finds a case the others miss: as written, in each item, in the whole value.
     ("/work/kpi-store/../outside", False, True),
     ("/work/kpi-store-local/../kpi-store:/../opt", False, True),
+    (r"C:\work\kpi-store-local\..\kpi-store;C:\..\outside", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
@@ -818,9 +820,12 @@ def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows,
 
 @pytest.mark.parametrize("end", list(" \t/:;,=|&<>*?\"'`$"))
 def test_each_character_that_ends_a_folder_s_name_ends_the_tree_s(end):
+    """The tree's path holds a space, so splitting the value into items cannot find it: only the character that
+    follows the tree's name can."""
     from doc_snippets_parts.extract import names_tree
-    assert names_tree(f"/work/kpi-store{end}other", {"/work/kpi-store"}, windows=False)
-    assert names_tree(f"C:\\work\\kpi-store{end}other", {"C:\\work\\kpi-store"}, windows=True)
+    assert names_tree(f"/work/a b/kpi-store{end}other", {"/work/a b/kpi-store"}, windows=False)
+    assert names_tree(f"C:\\Program Files\\kpi-store{end}other", {"C:\\Program Files\\kpi-store"}, windows=True)
+    assert not names_tree(f"/work/a b/kpi-store-local{end}other", {"/work/a b/kpi-store"}, windows=False)
 
 
 def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value():
@@ -833,6 +838,18 @@ def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value()
     share = r"\\server\share\kpi-store"
     assert names_tree(r"\\server\share\kpi-store-local;\\server\\share\kpi-store\tools", {share}, windows=True)
     assert not names_tree(r"\\server\share\kpi-store-local", {share}, windows=True)
+    # .. inside a share, after a flag's letter or after a doubled slash, stays inside the share.
+    assert names_tree(r"-I\\server\share\kpi-store-local\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"\\server\share\kpi-store-local;\\server\\share\..\kpi-store", {share}, windows=True)
+
+
+def test_a_long_run_of_slashes_is_read_at_once():
+    """A run of slashes is made one before the tree is looked for, so a long run costs no more than one slash."""
+    from doc_snippets_parts.extract import names_tree
+    value = "\\" * 5000 + r"x\server\share\kpi-store-local"
+    started = time.monotonic()
+    assert not names_tree(value, {r"\\server\share\kpi-store"}, windows=True)
+    assert time.monotonic() - started < 1
 
 
 def test_every_absolute_path_names_a_tree_at_the_root():
