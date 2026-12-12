@@ -1043,7 +1043,7 @@ spaces = []                        # space IDs to read; empty means every space 
 
   <h3 class="rise" data-ss-id="load-loop">Correct, cut, reload</h3>
   <p class="rise">The ontology changes to follow the platform only through this loop. The load stops and writes a report. A person clears it. The cut tool, <code>kpi_store/cut.py</code>, turns the cleared report into a correction version. The next run loads that version, and its comparison passes. Nobody edits a released package by hand.</p>
-  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read, and the tool refuses a report that read other versions than the folder holds. This script copies the made-up report to a folder beside the release and gives it this folder's release and versions, as a discovery run on this folder would:</p>
+  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read. The tool refuses a report of another release, or one that read another <code>data-product</code> version than the folder holds, because its rows describe the tables of that version. This script copies the made-up report to a folder of its own beside the release and gives the copy this folder's release and versions, as a discovery run on this folder would:</p>
 <pre data-snippet="python run=release-copy status-only"><code>import json
 from pathlib import Path
 
@@ -1052,23 +1052,22 @@ report["release"] = json.loads(Path("release.json").read_text(encoding="utf-8"))
 # A module's folder in releases/ holds its newest package. A release moves the one before to releases/previous/.
 packages = Path("business_architecture/ontology/releases").glob("*/*/manifest.json")
 report["ontology"] = {manifest.parent.parent.name: manifest.parent.name for manifest in packages}
-Path("../report").mkdir(exist_ok=True)
-Path("../report/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
+Path("../made-up-report").mkdir(exist_ok=True)
+Path("../made-up-report/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
   <p class="rise">No row of the report has a decision yet, so the tool refuses it:</p>
-<pre data-snippet="powershell run=release-copy exit=1"><code>python -m kpi_store.cut --report ../report/discovery-report.json --plan</code></pre>
+<pre data-snippet="powershell run=release-copy exit=1"><code>python -m kpi_store.cut --report ../made-up-report/discovery-report.json --plan</code></pre>
 <pre data-snippet="text expect"><code>CutRefused: the report is not cleared. Rows that block the load and have no decision: R002</code></pre>
-  <p class="rise">This script clears the one row that blocks, as a person would, and saves the cleared copy in another folder beside the release:</p>
+  <p class="rise">This script clears the one row that blocks, as a person would, and saves the cleared copy in that folder under another name:</p>
 <pre data-snippet="python run=release-copy status-only"><code>import json
 from pathlib import Path
 
-report = json.loads(Path("../report/discovery-report.json").read_text(encoding="utf-8"))
+report = json.loads(Path("../made-up-report/discovery-report.json").read_text(encoding="utf-8"))
 for row in report["rows"]:
     if row["id"] == "R002":
         row["decision"], row["decided_by"] = "accept", "the ontology owner"
-Path("../cleared").mkdir(exist_ok=True)
-Path("../cleared/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
+Path("../made-up-report/cleared-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
   <p class="rise">The plan now names the change, the rows it leaves, and the versions it would write. The versions are this folder's: in the release as shipped, <code>data-product</code> 1.2.0 becomes <code>1.2.1-correction.1</code>.</p>
-<pre data-snippet="powershell run=release-copy"><code>python -m kpi_store.cut --report ../cleared/discovery-report.json --plan</code></pre>
+<pre data-snippet="powershell run=release-copy"><code>python -m kpi_store.cut --report ../made-up-report/cleared-report.json --plan</code></pre>
 <pre data-snippet="text expect"><code>Discovery run &lt;run id&gt; of &lt;release&gt;: 28 rows.
 The cut applies (1):
   R002 column-renamed: column ChangeValue of idp_sbx.gold_commercial_core.mips_mpr_executive_summary_fact becomes Change_Value_Amount  BREAKING

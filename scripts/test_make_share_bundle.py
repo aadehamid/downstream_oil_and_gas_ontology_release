@@ -363,17 +363,51 @@ RUNS_A_LEFT_OUT_TOOL = {
     ("viewer/README.md", f"{O}/viewer/build_horoi.py"),
     ("viewer/README.md", f"{O}/viewer/browser_check.py"),
 }
+# A word of a block with a slash or a backslash in it, such as kpi_store/examples/cut/x.json, ./kpi-intake/examples
+# or business_architecture\ontology.
+PATH_WORD = re.compile(r"[\w.-]*[\\/][\w.\\/-]*")
+
+
+def release_paths_in(body, files, folders):
+    """The files and folders of the release that a block's text names, read from each word with a slash in it. A
+    backslash counts as a slash, and a leading ./ is dropped. A line that is a comment in the block's languages,
+    starting with # or REM, is left out: it runs nothing."""
+    found = set()
+    for line in body.splitlines():
+        if line.lstrip().startswith("#") or line.lstrip().upper().startswith("REM "):
+            continue
+        for word in PATH_WORD.findall(line):
+            path = word.replace("\\", "/")
+            while path.startswith("./"):
+                path = path[2:]
+            path = path.rstrip("/.")
+            if path in files or path in folders:
+                found.add(path)
+    return found
+
+
+def test_release_paths_in_reads_each_spelling_and_leaves_out_comments():
+    files, folders = {"kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json"}, {"kpi_store/examples"}
+    body = ("python -m kpi_store.cut --report kpi_store\\examples\\cut\\r.json\n"
+            "Get-Content ./kpi-intake/examples/a.json\n"
+            "cd kpi_store/examples/\n"
+            "# python old.py --report kpi_store/tests/old.json\n"
+            "REM type kpi_store/tests/old.json\n")
+    assert release_paths_in(body, files | {"kpi_store/tests/old.json"}, folders) == {
+        "kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json", "kpi_store/examples"}
 
 
 def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
     """A colleague runs the shared folder's documents in the shared folder. A runnable block that names a file of
     the release, such as the made-up report the cut examples read, fails there when the bundle leaves that file
     out. The blocks are read as the document test reads them, from the Markdown documents and the pages written by
-    hand. A folder that a block names ships when the bundle ships a file in it."""
+    hand. A folder that a block names ships when the bundle ships a file in it. A path written relative to a folder
+    the block moved into with cd is not found, so the test can miss one, but it names no path that ships."""
     from doc_snippets_parts.extract import documents, extract
     from doc_snippets_parts.pages import extract_html, html_documents
 
     files = set(tracked())
+    folders = {"/".join(p.split("/")[:i]) for p in files for i in range(1, p.count("/") + 1)}
     has = holds(sorted(set(shipped) | msb.REWRITTEN))
     missing = set()
     for doc in documents(ROOT) + html_documents(ROOT):
@@ -382,13 +416,9 @@ def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
         reader = extract_html if doc.endswith(".html") else extract
         blocks, _ = reader(doc, (ROOT / doc).read_text(encoding="utf-8"))
         for block in blocks:
-            if block.tag != "run":
-                continue
-            for path in msb.PATH.findall(block.body):
-                path = path.rstrip("/.")
-                is_release_path = path in files or any(f.startswith(path + "/") for f in files)
-                if is_release_path and not has(path) and (doc, path) not in RUNS_A_LEFT_OUT_TOOL:
-                    missing.add(f"{block.where}: {path}")
+            if block.tag == "run":
+                missing |= {f"{block.where}: {path}" for path in release_paths_in(block.body, files, folders)
+                            if not has(path) and (doc, path) not in RUNS_A_LEFT_OUT_TOOL}
     assert sorted(missing) == []
 
 
