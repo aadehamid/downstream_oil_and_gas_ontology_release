@@ -8,6 +8,7 @@ import shlex
 import stat
 import subprocess
 import sys
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,9 +20,8 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
 # any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder.
 _NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`]""")
-# A part of a plain path: letters of any script, digits and . _ + -, so no space, quote, variable, bracket or
-# shell mark.
-_PLAIN_PART = re.compile(r"[\w.+-]+")
+# The kinds of character a plain name is made of besides . _ + -: letters and their marks of any script, and digits.
+_NAME_KINDS = ("L", "M", "Nd")
 
 
 @dataclass
@@ -63,15 +63,20 @@ def _mount_points():
     for line in filter(None, lines):
         # id, parent, device, root, mount point, options, optional fields, "-", kind, source, options.
         fields = line.split(b" ")
-        if len(fields) < 10 or b"-" not in fields[6:-3]:
+        if len(fields) < 10 or b"-" not in fields[6:] or fields.index(b"-", 6) != len(fields) - 4 or not all(fields):
             return None
         points.add(os.fsdecode(re.sub(rb"\\([0-7]{3})", lambda m: bytes([int(m.group(1), 8)]), fields[4])))
     return points or None
 
 
+def _plain_part(part: str) -> bool:
+    """A name with no space, quote, variable, bracket or shell mark in it, and not dots only."""
+    return bool(part.strip(".")) and all(c in "._+-" or unicodedata.category(c).startswith(_NAME_KINDS) for c in part)
+
+
 def _fold(path) -> str:
-    """A path as a folder that ignores case reads it."""
-    return os.path.normcase(str(path)).casefold()
+    """A path as a folder that ignores case, and the form its letters are written in, reads it."""
+    return unicodedata.normalize("NFC", os.path.normcase(str(path))).casefold()
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
@@ -83,14 +88,18 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
     drive, rest = ntpath.splitdrive(value) if windows else ("", value)
     parts = re.split(r"[\\/]" if windows else "/", rest)
     if (windows and not re.fullmatch(r"[A-Za-z]:", drive)) or parts[0] != "" or not all(
-            _PLAIN_PART.fullmatch(part) and part.strip(".") for part in parts[1:]):
+            _plain_part(part) for part in parts[1:]):
         return False
     if windows != (os.name == "nt"):
         return True
+    # Where a folder may be mounted a second time in a way that nothing below shows, as a BSD nullfs mount, the disk
+    # cannot clear the value. Linux lists its bind mounts; macOS has none; Windows marks its mounted folders.
+    if not sys.platform.startswith(("linux", "darwin", "win32")):
+        return False
     try:
         places = {(found.st_dev, found.st_ino) for found in map(os.stat, trees)}
         real = [Path(os.path.realpath(tree)) for tree in trees]
-        above = {_fold(folder) for tree in real for folder in (tree, *tree.parents)}
+        above = {os.path.normcase(folder) for tree in real for folder in (tree, *tree.parents)}
         mounts = _mount_points()
         if mounts is None:
             return False
@@ -104,7 +113,7 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
             found = os.lstat(place)
             link = stat.S_ISLNK(found.st_mode) or getattr(found, "st_reparse_tag", 0) or (
                 getattr(found, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
-            mount = _fold(place) not in above and (_fold(place) in mounts or os.path.ismount(place))
+            mount = os.path.normcase(place) not in above and (_fold(place) in mounts or os.path.ismount(place))
             if link or mount or (found.st_dev, found.st_ino) in places:
                 return False
     except (OSError, ValueError):

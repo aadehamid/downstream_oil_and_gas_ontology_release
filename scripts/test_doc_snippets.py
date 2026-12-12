@@ -802,6 +802,9 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work\kpi-store .", True, True),
     ("/work/kpi-store-José/stores.toml", False, False),
     (r"C:\work\kpi-store-José\stores.toml", True, False),
+    ("/work/kpi-store-Jose\u0301/stores.toml", False, False),
+    (r"C:\work\kpi-store-local\½", True, True),
+    (r"C:\work\kpi-store-local\Ⅷ", True, True),
     ("/work/kpi-store-local/.../stores.toml", False, True),
     (r"C:\work\kpi-store.\tools", True, True),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
@@ -990,7 +993,8 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
     table.write_bytes(root)
     assert extract._another_folder(sibling, trees, os.name == "nt")
     # A table that cannot be read whole, an empty one, one cut short in a line, or none on Linux, clears nothing.
-    for broken in (b"21 1 8:1 /\n", b"", b"36 21 8:1 / /wor", None, "missing"):
+    for broken in (b"21 1 8:1 /\n", b"", b"36 21 8:1 / /wor", b"36 21 8:1 / /x rw - ext4 /dev/sda1 ",
+                   b"36 21 8:1 / /x rw a b c d e\n", None, "missing"):
         if broken is None:
             monkeypatch.setattr(extract, "_MOUNT_TABLE", tmp_path)
         elif broken == "missing":
@@ -1000,6 +1004,18 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
             table.write_bytes(broken)
         assert extract._mount_points() is None, broken
         assert not extract._another_folder(sibling, trees, os.name == "nt")
+    monkeypatch.undo()
+    # A system where a folder may be mounted twice without a sign that this check reads.
+    monkeypatch.setattr(extract.sys, "platform", "freebsd14")
+    assert not extract._another_folder(sibling, trees, os.name == "nt")
+    monkeypatch.undo()
+    # The table spells a mount point in another form of the same letters than the value does.
+    decomposed = str(tmp_path / "kpi-store-Jose\u0301")
+    Path(decomposed).mkdir()
+    (tmp_path / "kpi-store-José").mkdir(exist_ok=True)
+    table.write_bytes(root + f"36 21 8:1 /x {escaped(decomposed)} rw - ext4 a rw\n".encode())
+    monkeypatch.setattr(extract, "_MOUNT_TABLE", table)
+    assert not extract._another_folder(str(tmp_path / "kpi-store-José"), trees, os.name == "nt")
     monkeypatch.undo()
     # A folder on another device, which the system's own mount test finds without the table.
     monkeypatch.setattr(extract, "_mount_points", set)
@@ -1019,6 +1035,19 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
         monkeypatch.setattr(extract.os, "lstat", marked)
         assert not extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
         monkeypatch.undo()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="Windows folds the case of a folder above the tree itself")
+def test_a_mount_spelled_like_a_folder_above_the_tree_in_other_capitals_is_still_a_mount(tmp_path, monkeypatch):
+    """Only the folders above the tree, spelled as they are, are let through as mount points: /WORK is not /work."""
+    from doc_snippets_parts import extract
+    (tmp_path / "w" / "kpi-store").mkdir(parents=True)
+    (tmp_path / "W" / "kpi-store-local").mkdir(parents=True, exist_ok=True)
+    table = tmp_path / "mountinfo"
+    table.write_bytes(f"21 1 8:1 / / rw - ext4 a rw\n36 21 8:1 /x {tmp_path / 'W'} rw - ext4 a rw\n".encode())
+    monkeypatch.setattr(extract, "_MOUNT_TABLE", table)
+    trees = {str(tmp_path / "w" / "kpi-store")}
+    assert not extract._another_folder(str(tmp_path / "W" / "kpi-store-local"), trees, False)
 
 
 @pytest.mark.skipif(os.name != "nt", reason="a drive letter")
