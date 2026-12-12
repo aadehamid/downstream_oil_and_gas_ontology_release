@@ -591,6 +591,33 @@ def wait_for_run(ctx, run_id):
         waited += POLL_SECONDS
 
 
+def attempt_result(task):
+    """Returns a task run's result: "SUCCESS", another word Databricks gives, or None when it gives none.
+
+    The runner checks status.termination_details.code first. If Databricks leaves the code out, the runner checks
+    state.result_state, then status.termination_details.type."""
+    details = (task.get("status") or {}).get("termination_details") or {}
+    return details.get("code") or (task.get("state") or {}).get("result_state") or details.get("type")
+
+
+def last_attempt(tasks, run_succeeded):
+    """Returns the task run of the notebook task's last attempt, or {} when the run lists none.
+
+    When Databricks retries a task by itself, the run lists one task run for each attempt, under the same task key.
+    The runner reads the last attempt's output: its summary if it succeeded, its error if it failed. Databricks stops
+    retrying after a success, so an attempt that succeeded is the last one. When the run succeeded and no attempt says
+    so, an attempt that gives no result comes before one that failed. Among the rest, the last attempt has the highest
+    attempt_number, then the latest start_time, then the last place in the list. Databricks may leave either field
+    out, so the runner compares a field only when every task run has it."""
+    fields = [f for f in ("attempt_number", "start_time") if all(isinstance(task.get(f), int) for task in tasks)]
+    def order(item):
+        index, task = item
+        result = attempt_result(task)
+        rank = 2 if result == "SUCCESS" else 1 if result is None and run_succeeded else 0
+        return (rank, *(task[f] for f in fields), index)
+    return max(enumerate(tasks), key=order, default=(0, {}))[1]
+
+
 def step_notebook(ctx):
     """Step 6. Imports the notebook into the workspace folder, submits it as a one-time serverless run, waits for
     it, and reads the JSON summary the notebook ends with.
@@ -632,13 +659,15 @@ def step_notebook(ctx):
     # The run ended, so a later call must submit a new one, whatever this one's result is.
     write_text(ctx.step_file("notebook"), json.dumps({"status": "ended", "databricks_run_id": run_id}, indent=2) + "\n")
     # The notebook's output belongs to the task's own run, which has another ID than the run that was submitted.
-    tasks = described.get("tasks") or [{}]
-    task_run = tasks[0].get("run_id") or run_id
+    tasks = described.get("tasks") or []
+    state = described.get("state") or {}
+    task_run = last_attempt(tasks, state.get("result_state") == "SUCCESS").get("run_id") if tasks else run_id
+    if not task_run:
+        raise StepFailed(f"the notebook run {run_id} lists its last attempt without the attempt's run ID, so its output cannot be read")
     code, out, err = ctx.call(ctx.cli("jobs", "get-run-output", str(task_run), "--output", "json"))
     if code != 0:
         raise StepFailed(f"the run's output could not be read ({last_lines(err, 1)})")
     output = _json(out, "jobs get-run-output")
-    state = described.get("state") or {}
     if state.get("result_state") != "SUCCESS":
         why = output.get("error") or state.get("state_message") or state.get("result_state") or "no reason given"
         raise StepFailed(f"the notebook run {run_id} did not succeed: {str(why).strip().splitlines()[0][:300]}")
