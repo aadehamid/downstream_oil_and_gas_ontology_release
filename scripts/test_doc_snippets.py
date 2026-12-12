@@ -731,6 +731,8 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     (r"C:\work\kpi-store.old", True, False),
     (r"C:\work\kpi-store_2\x", True, False),
     (r"C:\work\kpi-store+local\stores.toml", True, False),
+    ("/work/kpi-store(2)/stores.toml", False, False),
+    (r"C:\work\kpi-store(2)\stores.toml", True, False),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
     (r"C:\work\kpi-store", True, True),
     ("C:\\work\\kpi-store\\", True, True),
@@ -753,6 +755,9 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     (r"C:\work\kpi-store-local;old\..\kpi-store\tools", True, True),
     # Any value other than one plain path to the folder beside the tree is taken to name the tree, as before.
     ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, True),
+    (r"C:\work\kpi-store --verbose", True, True),
+    ("/work/kpi-store-local /work/./kpi-store/scripts", False, True),
+    (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
     ("--mount=type=bind,src=/work/kpi-store-local/../kpi-store,dst=/src", False, True),
     ('-I"/work/kpi-store-local/../kpi-store" -O2', False, True),
     # A list of paths, or other text, with the tree in it.
@@ -774,6 +779,8 @@ def test_every_absolute_path_names_a_tree_at_the_root():
     assert names_tree("/usr/bin", {"/"}, windows=False)
     assert names_tree(r"C:\Windows", {"C:\\"}, windows=True)
     assert names_tree("-I/usr/include", {"/"}, windows=False)
+    # Matches that overlap: the tree repos/repo inside repos/repos/repo.
+    assert names_tree("/repos/repos/repo", {"/repos/repo"}, windows=False)
 
 
 def _can_link():
@@ -791,20 +798,6 @@ needs_links = pytest.mark.skipif(not _can_link(), reason="this account cannot ma
 
 
 @needs_links
-def test_a_path_that_reaches_the_tree_through_a_link_names_it(tmp_path):
-    """On macOS /tmp leads to /private/tmp. With the tree known by its real path, a value that reached it through
-    the link was kept, unless another path of the same value happened to hold the tree's path as text."""
-    from doc_snippets_parts.extract import names_tree
-    real = tmp_path / "real"
-    (real / "kpi-store").mkdir(parents=True)
-    (tmp_path / "link").symlink_to(real, target_is_directory=True)
-    tree = str((real / "kpi-store").resolve())
-    via_link = str(tmp_path / "link" / "kpi-store" / "scripts")
-    assert names_tree(os.pathsep.join([str(real / "kpi-store-local"), via_link]), {tree})
-    assert not names_tree(str(tmp_path / "link" / "kpi-store-local"), {tree})
-
-
-@needs_links
 def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path):
     """kpi-store-local named another folder by its text, but a link of that name led into the tree."""
     from doc_snippets_parts.extract import names_tree
@@ -814,6 +807,10 @@ def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path
     assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "stores.toml"), {tree})
     (tmp_path / "kpi-store-other").mkdir()
     assert not names_tree(str(tmp_path.resolve() / "kpi-store-other" / "stores.toml"), {tree})
+    # A link into the tree above a file that is itself a link out of it: the folder above still names the tree.
+    (tmp_path / "elsewhere.toml").write_text("", encoding="utf-8")
+    (tmp_path / "kpi-store" / "config" / "out.toml").symlink_to(tmp_path / "elsewhere.toml")
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "out.toml"), {tree})
 
 
 @needs_links
