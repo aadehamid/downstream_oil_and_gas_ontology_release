@@ -374,7 +374,7 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
     for some modules and leaves the others; a release writes a plain one, such as 1.4.0 after 1.3.0. Both then
     move the old version to releases/previous/ (kpi_store/cut.py). The small tree here holds a corrected module,
     kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. Only
-    the newest kpi's manifest matches its files."""
+    the newest kpi's manifest matches its files, so the check proves it reads kpi's newest folder."""
     pytest.importorskip("rdflib")
     import hashlib
     import json
@@ -390,7 +390,7 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
             (folder / f"{module}.ttl").write_text(f'<urn:{module}> <urn:version> "{version}" .\n', encoding="utf-8")
             digest = hashlib.sha256((folder / f"{module}.ttl").read_bytes()).hexdigest()
             (folder / "manifest.json").write_text(json.dumps(
-                {"files": {f"{module}.ttl": digest if version == newest else "0" * 64}}), encoding="utf-8")
+                {"files": {f"{module}.ttl": digest if (module, version) == ("kpi", newest) else "0" * 64}}), encoding="utf-8")
             if version != newest and old_moved:
                 (ontology / "releases" / "previous" / module).mkdir(exist_ok=True)
                 shutil.move(folder, ontology / "releases" / "previous" / module / version)
