@@ -251,7 +251,7 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
 def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     block = (f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n'
-             f'form.update(N1={written})\nanswers.update(N12=["Equipment glossary #2"], N1={written})\n```\n')
+             f'form.update(N1={written})\nanswers.update(N12=["Equipment glossary #A"], N1={written})\n```\n')
     assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 4
 
 
