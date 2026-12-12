@@ -66,7 +66,10 @@ def git_bash(which=shutil.which, environ=None, windows=None):
     return next((os.path.normpath(c) for c in candidates if os.path.isfile(c)), None)
 
 
-BASH = git_bash() or "bash"
+BASH = git_bash()
+# Why a test of check.sh fails when there is no bash to run it with. Falling back to the name "bash" would start,
+# on Windows, the bash.exe in System32.
+NO_BASH = "no bash to run check.sh with: on Windows, install Git for Windows; elsewhere, put bash on PATH"
 # Why two tests of the guard do not run on Windows. What they prove elsewhere, that the guard works with no git
 # and stops when git fails, is not proven on Windows.
 NO_PLAIN_BASH = ("on Windows bash comes with Git for Windows, which puts its own git first, so bash without git, or with a stand-in git, cannot be set up")
@@ -1031,6 +1034,7 @@ class CheckScriptSkeleton(unittest.TestCase):
     """templates/check.sh, copied into a fresh repository, behaves as its comments say."""
 
     def setUp(self):
+        self.assertIsNotNone(BASH, NO_BASH)
         self.tmp = tempfile.mkdtemp()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env.update(GIT_PAGER="cat", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
@@ -1175,6 +1179,7 @@ class CheckScriptWithoutGit(CheckScriptSkeleton):
     snapshots every file under the folder instead of git's listing. Every test above runs again here."""
 
     def setUp(self):
+        self.assertIsNotNone(BASH, NO_BASH)
         self.tmp = tempfile.mkdtemp()
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         os.makedirs(os.path.join(self.tmp, "scripts"))

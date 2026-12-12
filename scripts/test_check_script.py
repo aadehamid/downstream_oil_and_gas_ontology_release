@@ -11,7 +11,13 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from kpi_store.setup_check import find_bash  # noqa: E402  (Git Bash on Windows, not the Linux subsystem's launcher)
 
-BASH = str(find_bash() or "bash")
+BASH = find_bash()
+# Falling back to the name "bash" would start, on Windows, the bash.exe in System32.
+assert BASH, "no bash to run check.sh with: on Windows, install Git for Windows; elsewhere, put bash on PATH"
+BASH = str(BASH)
+# What the test script prints once run_tests has returned. bash's own path is in its output, so a word that a path
+# may hold would not do.
+AFTER = "run-tests-returned"
 
 
 def _lines():
@@ -89,20 +95,20 @@ def _run_tests_function():
 
 
 def _call_run_tests(command):
-    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests \"$BASH\" -c '{command}')\necho after\n"
+    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests \"$BASH\" -c '{command}')\necho {AFTER}\n"
     return subprocess.run([BASH, "-c", script], capture_output=True, text=True, encoding="utf-8")
 
 
 def test_a_failed_test_command_prints_its_output_and_stops_the_script():
     """The output was lost: the script ended at the failed command, before the line that prints it."""
     done = _call_run_tests("echo Ran 3 tests in 1s; echo the reason; exit 4")
-    assert done.returncode == 1 and "the reason" in done.stdout and "after" not in done.stdout
+    assert done.returncode == 1 and "the reason" in done.stdout and AFTER not in done.stdout
 
 
 def test_a_test_command_that_ran_no_test_fails_and_one_that_ran_some_passes():
     assert _call_run_tests("echo Ran 0 tests in 0s").returncode == 1
     done = _call_run_tests("echo Ran 3 tests in 1s")
-    assert done.returncode == 0 and done.stdout.endswith("after\n")
+    assert done.returncode == 0 and done.stdout.endswith(AFTER + "\n")
 
 
 def _find_python(tmp_path, exits):

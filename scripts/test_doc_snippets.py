@@ -183,13 +183,21 @@ def test_a_bash_block_stops_at_its_first_failing_command(tmp_path):
 
 def test_a_bash_block_runs_in_the_bash_that_the_kpi_store_picks(tmp_path, monkeypatch):
     """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash.
-    kpi_store.setup_check.find_bash skips it; the check runs each bash block with the bash it picks."""
+    kpi_store.setup_check.find_bash skips it; the check runs each bash block with the bash it picks. Here it picks a
+    name of its own, and the program the block is started with is recorded before the real bash runs it."""
     monkeypatch.syspath_prepend(str(d.ROOT))
     from kpi_store import setup_check
-    real, asked = setup_check.find_bash(), []
-    monkeypatch.setattr(setup_check, "find_bash", lambda: asked.append(1) or real)
+    from doc_snippets_parts import run
+    real, picked, started = setup_check.find_bash(), tmp_path / "picked-bash", []
+    monkeypatch.setattr(setup_check, "find_bash", lambda: picked)
+    real_run_process = run.run_process
+
+    def record(args, *rest, **options):
+        started.append(args[0])
+        return real_run_process([str(real), *args[1:]], *rest, **options)
+    monkeypatch.setattr(run, "run_process", record)
     result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
-    assert result.failures == [] and asked == [1]
+    assert result.failures == [] and started == [str(picked)]
     monkeypatch.setattr(setup_check, "find_bash", lambda: None)
     result = check(tmp_path, fence("bash run=scratch status-only", "echo hello"))
     assert result.failures == ["guide.md:1: bash is not installed, so the block cannot run"]
