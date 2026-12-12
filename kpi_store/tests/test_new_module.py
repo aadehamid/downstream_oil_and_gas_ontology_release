@@ -155,12 +155,22 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
 
 
 def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_does_not_hold():
-    applied = {nm.module_key(answers_of(path)["N1"]) for path in EXAMPLES.glob("*.new-module.json")}
+    """OWN_NAME's key is none of the modules that the shipped examples, the guides and the onboarding helper add, and
+    none that the check finds in the release's pick lists, which is where the check looks."""
+    names = [answers_of(path)["N1"] for path in EXAMPLES.glob("*.new-module.json")]
+    keys = set()
     for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
-        applied |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", (ROOT / guide).read_text(encoding="utf-8")))
-    assert {"sample-equipment-terms", "sample-products", "sample-tank-inspections"} <= applied, applied
+        text = (ROOT / guide).read_text(encoding="utf-8")
+        names += re.findall(r'"N1"\s*:\s*"([^"]+)"', text)
+        keys |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", text))
+    helper = (ROOT / cut.ONTOLOGY / "release" / "onboard_example.py").read_text(encoding="utf-8")
+    keys |= set(re.findall(r'^MODULE = "([^"]+)"', helper, re.M))
+    keys |= {nm.module_key(name) for name in names}
+    assert {"sample-equipment-terms", "sample-products", "sample-tank-inspections", "sample-area"} <= keys, keys
+    held = {m["id"] for m in picklists.load(ROOT / "kpi-intake")["lists"]["modules"]}
+    assert {"core", "lane"} <= held, held
     key = nm.module_key(OWN_NAME)
-    assert key not in applied and not (ROOT / cut.ONTOLOGY / key).exists(), key
+    assert key not in keys | held, key
 
 
 def test_the_check_refuses_an_item_with_a_value_missing(tmp_path):
