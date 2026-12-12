@@ -367,11 +367,12 @@ def ontology_guide_command(needle):
 
 
 @pytest.mark.parametrize("old_moved", [False, True], ids=["old-versions-beside", "old-versions-in-previous"])
-@pytest.mark.parametrize("kpi_newest", ["1.4.0", "1.3.1-correction.1"])
+@pytest.mark.parametrize("kpi_newest", ["1.10.0", "1.9.1-correction.1"])
 def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, kpi_newest, old_moved):
     """Each module's newest version, by release/newest.py's order, is the one the guide's crack-spreads script
-    loads and its manifest check reads. A cut writes a correction version, such as 1.2.1-correction.1 after 1.2.0,
-    for some modules and leaves the others; a release writes a plain one, such as 1.4.0 after 1.3.0. Both then
+    loads and its manifest check reads. A cut writes a correction version, such as 1.2.1-correction.10 after
+    1.2.1-correction.9, for some modules and leaves the others; a release writes a plain one, such as 1.10.0 after
+    1.9.0. Each pair is in the wrong order as text, so a sort of the names fails. Both then
     move the old version to releases/previous/ (kpi_store/cut.py). The small tree here holds a corrected module,
     kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. Only
     the newest kpi's manifest matches its files, so the check proves it reads kpi's newest folder."""
@@ -381,7 +382,8 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
     ontology = tmp_path / O
     (ontology / "release").mkdir(parents=True)
     shutil.copy(ROOT / O / "release" / "newest.py", ontology / "release" / "newest.py")
-    versions = {"core": ["2.4.0"], "data-product": ["1.2.0", "1.2.1-correction.1"], "kpi": ["1.3.0", kpi_newest]}
+    versions = {"core": ["2.4.0"], "data-product": ["1.2.0", "1.2.1-correction.9", "1.2.1-correction.10"],
+                "kpi": ["1.9.0", kpi_newest]}
     (ontology / "releases" / "previous").mkdir(parents=True)
     for module, (*old, newest) in versions.items():
         for version in (*old, newest):
@@ -402,7 +404,7 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
         encoding="utf-8")
     run = subprocess.run([sys.executable, "-", "crack.rq"], input=code, cwd=tmp_path, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
-    assert run.stdout.splitlines() == ["3 triples", "core | 2.4.0", "data-product | 1.2.1-correction.1",
+    assert run.stdout.splitlines() == ["3 triples", "core | 2.4.0", "data-product | 1.2.1-correction.10",
                                        f"kpi | {kpi_newest}"]
 
     check = re.fullmatch(r'\(cd business_architecture/ontology && uv run -q --no-project python -c "(.*)"\)\n?',
@@ -410,6 +412,10 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
     assert check, "the manifest check must run from business_architecture/ontology"
     run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
     assert (run.returncode, run.stdout) == (0, "True\n"), run.stderr
+    # The same check on the same folder with one changed byte says False, so it read that manifest and its file.
+    (ontology / "releases" / "kpi" / kpi_newest / "kpi.ttl").write_text("changed\n", encoding="utf-8")
+    run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
+    assert (run.returncode, run.stdout) == (0, "False\n"), run.stderr
 
 
 def test_the_module_table_lists_every_released_module():
