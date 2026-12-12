@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -709,6 +710,224 @@ def test_a_block_cannot_find_the_tree_through_a_variable(tmp_path):
     result = check(tmp_path, text, environ=environ)
     assert result.failures == []
     assert sorted(p.name for p in root.iterdir()) == ["guide.md"]
+
+
+def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_path):
+    """The runbook's usual folders are kpi-store for the release and kpi-store-local for the settings. The value of
+    KPI_STORE_TEST_LOCAL_SETTINGS held the release folder's path as text, so the variable was kept from every block."""
+    root = tmp_path / "tree"
+    text = (fence("python run=scratch", "import os",
+                  "print('beside:', os.environ.get('SOME_SETTINGS', '').endswith('stores.toml'))",
+                  "print('inside:', os.environ.get('SOME_TOOL_HOME'))")
+            + fence("text expect", "beside: True", "inside: None"))
+    (tmp_path / "tree-local").mkdir()
+    (tmp_path / "tree-local" / "stores.toml").touch()
+    environ = {"SOME_SETTINGS": str(tmp_path / "tree-local" / "stores.toml"), "SOME_TOOL_HOME": str(root / "tools")}
+    result = check(tmp_path, text, environ=environ)
+    assert result.failures == []
+
+
+def test_a_file_beside_the_tree_reaches_the_fixture_of_the_context_that_passes_it(tmp_path):
+    """The fixture is started with the environment of its context, so a file beside the tree that a variable of the
+    context names must reach it too: here the fixture writes its log there."""
+    (tmp_path / "tree-local").mkdir()
+    log = tmp_path / "tree-local" / "log.txt"
+    log.touch()
+    text = fence("sql run=store", "DROP TABLE <the table>;") + fence("text expect", "ran: DROP TABLE made_up.rows;")
+    result = check(tmp_path, text, files=FIXTURE_FILES, registry=FIXTURE, environ={"DOC_TEST_LOG": str(log)})
+    assert result.failures == [] and log.read_text().split() == ["up", "down"]
+
+
+def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_needs_it(tmp_path):
+    """The context scratch-schemas needs KPI_STORE_TEST_LOCAL_SETTINGS and reads the file it names. With the file in
+    a folder beside the release whose name starts like the release folder's, the variable reached no block."""
+    (tmp_path / "tree-local").mkdir()
+    path = settings_file(tmp_path / "tree-local", "DOC_TEST_FREE")
+    text = (fence("python run=settings", "import os",
+                  "print('given:', os.path.isfile(os.environ.get('DOC_TEST_SETTINGS_FILE', '')))")
+            + fence("text expect", "given: True"))
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": path})
+    assert result.failures == [] and result.ran == 1
+
+
+NAMES_TREE_CASES = [
+    # The issue's two layouts: a folder beside the release whose name starts with the release folder's name.
+    (r"C:\work\kpi-store-local\stores.toml", True, False),
+    ("/work/kpi-store-local/stores.toml", False, False),
+    # Other folders beside the tree whose names start like it, in any script.
+    (r"C:\work\kpi-store.old", True, False),
+    (r"C:\work\kpi-store_2\x", True, False),
+    (r"C:\work\kpi-store+local\stores.toml", True, False),
+    ("/work/kpi-store(2)/stores.toml", False, False),
+    ("/work/kpi-store-José/stores.toml", False, False),
+    ("/work/kpi-store-αβ٣/stores.toml", False, False),
+    ("/work/kpi-store-local/.../stores.toml", False, False),
+    (r"C:\work\kpi-store-local\.\stores.toml", True, False),
+    # Such a folder in a list of paths, among options or beside a second folder: still not the tree.
+    (r"C:\tools;C:\work\kpi-store-local", True, False),
+    ("/usr/bin:/work/kpi-store-local:/opt", False, False),
+    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, False),
+    (r"-IC:\work\kpi-store-local\include", True, False),
+    (r"C:\work\kpi-store-local C:\work\kpi-store-old", True, False),
+    # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
+    (r"C:\work\kpi-store", True, True),
+    ("C:\\work\\kpi-store\\", True, True),
+    (r"C:\work\kpi-store\kpi_store\x.toml", True, True),
+    ("C:/work/kpi-store/x.toml", True, True),
+    (r"c:\WORK\KPI-STORE\x", True, True),
+    ("/work/kpi-store", False, True),
+    ("/work/kpi-store/scripts", False, True),
+    ("/work/KPI-STORE/scripts", False, False),
+    # Windows reads a name without its closing dots and spaces, in the tree's folder or a folder above it.
+    (r"C:\work\kpi-store.", True, True),
+    (r"C:\work\kpi-store .", True, True),
+    (r"C:\work\kpi-store.\tools", True, True),
+    (r"C:\work\kpi-store. \x", True, True),
+    (r"C:\work.\kpi-store\stores.toml", True, True),
+    (r"C:\work .\kpi-store\stores.toml", True, True),
+    # A path that reaches the tree once . and .. and doubled slashes are read.
+    ("/work/kpi-store-local/../kpi-store/tools", False, True),
+    ("--dir=/work/kpi-store-local/./../kpi-store", False, True),
+    (r"C:\work\kpi-store-local\..\kpi-store\tools", True, True),
+    (r"C:\work\kpi-store-local;old\..\kpi-store\tools", True, True),
+    ("/work/kpi-store-local /work//kpi-store/scripts", False, True),
+    ("/work/kpi-store-local/bin/cc -I/work//kpi-store/include", False, True),
+    # The tree inside other text: among options, after a flag's letter, in quotes, in a list, after another path.
+    ("--cache=/work/kpi-store-local --dir=/work/kpi-store-local/../kpi-store", False, True),
+    ("-I/work/kpi-store-local/../kpi-store/include", False, True),
+    ('--dir="C:\\work\\kpi-store." --verbose', True, True),
+    (r"C:\work\kpi-store. --verbose", True, True),
+    (r"C:\work\kpi-store --verbose", True, True),
+    ("--mount=type=bind,src=/work/kpi-store-local/../kpi-store,dst=/src", False, True),
+    ('-I"/work/kpi-store-local/../kpi-store" -O2', False, True),
+    (r"C:\tools;C:\work\kpi-store-local;C:\work\kpi-store\bin", True, True),
+    ("/usr/bin:/work/kpi-store:/opt", False, True),
+    ('--dir="/work/kpi-store"', False, True),
+    ("/work/kpi-store-local /work/kpi-store", False, True),
+    ("/work/kpi-store${EMPTY}/scripts", False, True),
+    # Each way of reading the value finds a case the others miss: as written, in each item, in the whole value.
+    ("/work/kpi-store/../outside", False, True),
+    ("/work/kpi-store-local/../kpi-store:/../opt", False, True),
+    (r"C:\work\kpi-store-local\..\kpi-store;C:\..\outside", True, True),
+    ("/work/kpi-store-local;old/../kpi-store/tools", False, True),
+    ("-I/../work/kpi-store-local/../kpi-store/include", False, True),
+    (r"C:\work\kpi-store-local -IC:/../work/./kpi-store", True, True),
+    (r"C:\work\kpi-store-local&-Ic:\..\work\.\kpi-store", True, True),
+    ("/work/kpi-store-local:/work/./kpi-store", False, True),
+    (r"C:\work\kpi-store-local;C:\work\.\kpi-store", True, True),
+    (r"//C:/./work/kpi-store;C:\work\kpi-store-local", True, True),
+    (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
+]
+
+
+@pytest.mark.parametrize("value, windows, named", NAMES_TREE_CASES)
+def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
+    """Only the text is read, so a value of either kind of system is read the same on any machine."""
+    from doc_snippets_parts.extract import names_tree
+    tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
+    assert names_tree(value, {tree}, windows=windows) is named
+
+
+@pytest.mark.parametrize("end", list(" \t\n\r\f\v/\\:;,=|&<>*?\"'`$"))
+def test_each_character_that_ends_a_folder_s_name_ends_the_tree_s(end):
+    """The tree's path holds a space, so splitting the value into items cannot find it: only the character that
+    follows the tree's name can."""
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree(f"/work/a b/kpi-store{end}other", {"/work/a b/kpi-store"}, windows=False)
+    assert names_tree(f"C:\\Program Files\\kpi-store{end}other", {"C:\\Program Files\\kpi-store"}, windows=True)
+    assert not names_tree(f"/work/a b/kpi-store-local{end}other", {"/work/a b/kpi-store"}, windows=False)
+
+
+def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value():
+    """A space in the tree's own path splits it across items, so the value as written must be read with the space
+    that follows the tree; a share's path keeps its doubled slashes when . and .. are resolved."""
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree(r"C:\Program Files\kpi-store --verbose", {r"C:\Program Files\kpi-store"}, windows=True)
+    assert names_tree(r"C:\Program Files\kpi-store. --verbose", {r"C:\Program Files\kpi-store"}, windows=True)
+    assert not names_tree(r"C:\Program Files\kpi-store-local", {r"C:\Program Files\kpi-store"}, windows=True)
+    share = r"\\server\share\kpi-store"
+    assert names_tree(r"\\server\share\kpi-store-local;\\server\\share\kpi-store\tools", {share}, windows=True)
+    assert not names_tree(r"\\server\share\kpi-store-local", {share}, windows=True)
+    # .. inside a share, after a flag's letter or after a doubled slash, stays inside the share.
+    assert names_tree(r"-I\\server\share\kpi-store-local\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"-I\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"/I\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"\\\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
+    assert names_tree(r"/LIBPATH:\\server\share\kpi-store-local\..\..\kpi-store\lib", {share}, windows=True)
+    # A device path stands for the share or drive after its prefix, so .. stops there too.
+    for device in (r"\\.\UNC\server\share\kpi-store", r"\\?\UNC\server\share\kpi-store"):
+        assert names_tree(device + r"-local\..\..\kpi-store\tools", {device}, windows=True)
+        assert names_tree(r"\\server\share\kpi-store\tools", {device}, windows=True)
+        assert not names_tree(device + r"-local\stores.toml", {device}, windows=True)
+    assert names_tree(r"\\?\C:\work\kpi-store-local\..\..\work\kpi-store\x", {r"\\?\C:\work\kpi-store"}, windows=True)
+    for device in (r"\\?\\UNC\server\share", r"\\.\\UNC\server\share", r"\\\?\UNC\\server\share"):
+        assert names_tree(r"\\server\share\kpi-store-local;" + device + r"\..\kpi-store\tools", {share}, windows=True)
+    for volume in (r"\\.\Volume{40102455-79aa-4f58-9bc6-257c83c1973b}", r"\\?\Volume{40102455-79aa-4f58-9bc6-257c83c1973b}"):
+        tree = volume + r"\kpi-store"
+        assert names_tree(tree + r"-local\..\..\kpi-store\tools", {tree}, windows=True)
+        assert not names_tree(tree + r"-local\stores.toml", {tree}, windows=True)
+    # Only the value as written, its slashes made one, finds the tree here: the space splits the items, and the
+    # whole value resolves .. away from it.
+    assert names_tree(r"C:\Program Files\\\kpi-store\..\outside", {r"C:\Program Files\kpi-store"}, windows=True)
+    assert names_tree(r"\\server\share\kpi-store-local;\\server\\share\..\kpi-store", {share}, windows=True)
+
+
+@pytest.mark.parametrize("windows, separator", [(False, c) for c in " \t:;,=|\"'`"] + [(True, c) for c in " \t;,=|\"'`"])
+def test_each_character_that_ends_an_item_splits_the_value(windows, separator):
+    """The whole value resolves .. away from the tree, so only the item before the separator shows it."""
+    from doc_snippets_parts.extract import names_tree
+    tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
+    value = rf"C:\work\kpi-store-local\..\kpi-store{separator}\..\opt" if windows else \
+        f"/work/kpi-store-local/../kpi-store{separator}/../opt"
+    assert names_tree(value, {tree}, windows=windows)
+
+
+def test_a_long_list_of_short_paths_is_read_one_path_at_a_time():
+    """The whole value is read once and each short item from its own path starts, so a list of thousands of paths
+    with .. in it is read in a moment, with or without the tree at its end."""
+    from doc_snippets_parts.extract import names_tree
+    started = time.monotonic()
+    assert not names_tree("/x/../opt:" + "/a:" * 40000, {"/work/kpi-store"}, windows=False)
+    assert names_tree("/x/../opt:" + "/a:" * 40000 + "/work/kpi-store-local/../kpi-store", {"/work/kpi-store"}, windows=False)
+    assert time.monotonic() - started < 1
+
+
+def test_a_long_run_of_slashes_is_read_at_once():
+    """A run of slashes is made one before the tree is looked for, so a long run costs no more than one slash."""
+    from doc_snippets_parts.extract import names_tree
+    value = "\\" * 5000 + r"x\server\share\kpi-store-local"
+    started = time.monotonic()
+    assert not names_tree(value, {r"\\server\share\kpi-store"}, windows=True)
+    assert time.monotonic() - started < 1
+    # Many folders in one item with no .. in it: the item is read once, not once from each folder.
+    started = time.monotonic()
+    assert not names_tree("C:" + "\\a" * 5000 + r"\kpi-store-local", {r"C:\work\kpi-store"}, windows=True)
+    assert time.monotonic() - started < 1
+
+
+def test_only_a_folder_beside_the_tree_is_let_through_where_the_plain_text_test_held_a_value_back():
+    """The plain text test used before held back every value that held the tree's path as text. Of the values above that it
+    held back, the only ones now let through name a folder beside the tree, never the tree."""
+    from doc_snippets_parts.extract import names_tree
+    let_through = [value for value, windows, _ in NAMES_TREE_CASES
+                   if (r"C:\work\kpi-store" if windows else "/work/kpi-store") in value
+                   and not names_tree(value, {r"C:\work\kpi-store" if windows else "/work/kpi-store"}, windows=windows)]
+    assert let_through == [
+        r"C:\work\kpi-store-local\stores.toml", "/work/kpi-store-local/stores.toml", r"C:\work\kpi-store.old",
+        r"C:\work\kpi-store_2\x", r"C:\work\kpi-store+local\stores.toml", "/work/kpi-store(2)/stores.toml",
+        "/work/kpi-store-José/stores.toml", "/work/kpi-store-αβ٣/stores.toml", "/work/kpi-store-local/.../stores.toml",
+        r"C:\work\kpi-store-local\.\stores.toml", r"C:\tools;C:\work\kpi-store-local",
+        "/usr/bin:/work/kpi-store-local:/opt", "--cache=/work/kpi-store-local --dir=/work/kpi-store-old",
+        r"-IC:\work\kpi-store-local\include", r"C:\work\kpi-store-local C:\work\kpi-store-old"]
+
+
+def test_every_absolute_path_names_a_tree_at_the_root():
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree("/usr/bin", {"/"}, windows=False)
+    assert names_tree(r"C:\Windows", {"C:\\"}, windows=True)
+    assert names_tree("-I/usr/include", {"/"}, windows=False)
+    # Matches that overlap: the tree repos/repo inside repos/repos/repo.
+    assert names_tree("/repos/repos/repo", {"/repos/repo"}, windows=False)
 
 
 def _can_link():
