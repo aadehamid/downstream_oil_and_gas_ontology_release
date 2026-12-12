@@ -125,19 +125,29 @@ def _which_names(tree):
     return names
 
 
-def _bash_lookups(node, names, function=None):
+def _names_bash(node):
+    """Whether node holds the string "bash" or "bash.exe" anywhere, as in "bash.exe" if os.name == "nt" else "bash"."""
+    return any(isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe")
+               for v in ast.walk(node))
+
+
+def _bash_names(tree):
+    """The names a module assigns a value that names bash: exe = "bash.exe" if os.name == "nt" else "bash"."""
+    return {target.id for node in ast.walk(tree) if isinstance(node, ast.Assign) and _names_bash(node.value)
+            for target in node.targets if isinstance(target, ast.Name)}
+
+
+def _bash_lookups(node, names, function=None, bash_names=frozenset()):
     """(line, enclosing function) of each call below node that looks bash up by name: which("bash"),
-    lookup(cmd="bash.exe") and the like."""
+    lookup(cmd="bash.exe"), which(exe) after exe = "bash", and the like."""
     for child in ast.iter_child_nodes(node):
         if isinstance(child, ast.Call) and (getattr(child.func, "attr", None) == "which"
                                             or getattr(child.func, "id", None) in names):
             values = [*child.args, *(keyword.value for keyword in child.keywords)]
-            # every string in the arguments, so "bash.exe" if os.name == "nt" else "bash" counts too
-            if any(isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe")
-                   for value in values for v in ast.walk(value)):
+            if any(_names_bash(value) or getattr(value, "id", None) in bash_names for value in values):
                 yield child.lineno, function
         inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
-        yield from _bash_lookups(child, names, inner)
+        yield from _bash_lookups(child, names, inner, bash_names)
 
 
 def _project_python_files(root):
@@ -158,7 +168,7 @@ def test_only_the_two_bash_finders_look_for_bash_on_path():
     """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash. So
     code that runs bash takes it from find_bash, or, in the ontology skill, which stands alone, from its own copy,
     git_bash in skills/ontology/scripts/test_checks.py. Any other lookup of bash by name is a place that can start
-    the wrong one (issue #134)."""
+    the wrong one."""
     root = Path(sc.__file__).resolve().parents[1]
     finders = {("kpi_store/setup_check.py", "find_bash"), ("skills/ontology/scripts/test_checks.py", "git_bash")}
     stray = []
@@ -167,7 +177,7 @@ def test_only_the_two_bash_finders_look_for_bash_on_path():
         with warnings.catch_warnings():   # a test file's odd escape is not this test's business
             warnings.simplefilter("ignore", SyntaxWarning)
             tree = ast.parse(path.read_text(encoding="utf-8-sig"), name)   # -sig: a Windows editor's byte-order mark
-        stray += [f"{name}:{line}" for line, function in _bash_lookups(tree, _which_names(tree))
+        stray += [f"{name}:{line}" for line, function in _bash_lookups(tree, _which_names(tree), bash_names=_bash_names(tree))
                   if (name, function) not in finders]
     assert stray == []
 
@@ -175,11 +185,12 @@ def test_only_the_two_bash_finders_look_for_bash_on_path():
 def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
     def found(source):
         tree = ast.parse(source)
-        return [line for line, _ in _bash_lookups(tree, _which_names(tree))]
+        return [line for line, _ in _bash_lookups(tree, _which_names(tree), bash_names=_bash_names(tree))]
     assert found('shutil.which("bash")\nwhich(cmd="bash.exe")\nshutil.which("BASH", path=p)\n') == [1, 2, 3]
     assert found('from shutil import which as look\nlook("bash")\nlook("git")\n') == [2]
     assert found('lookup = shutil.which\nlookup("bash")\n') == [2]
     assert found('shutil.which("bash.exe" if os.name == "nt" else "bash")\n') == [1]
+    assert found('exe = "bash.exe" if os.name == "nt" else "bash"\nBASH = shutil.which(exe)\n') == [2]
     assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
 
 
