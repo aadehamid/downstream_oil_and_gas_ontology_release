@@ -1046,11 +1046,12 @@ spaces = []                        # space IDs to read; empty means every space 
   <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read, and the tool refuses a report that read other versions than the folder holds. This script copies the made-up report to a folder beside the release and gives it this folder's release and versions, as a discovery run on this folder would:</p>
 <pre data-snippet="python run=release-copy status-only"><code>import json
 from pathlib import Path
-from kpi_store import ontology_view as ov
 
 report = json.loads(Path("kpi_store/examples/cut/discovery-report.json").read_text(encoding="utf-8"))
-report["release"] = ov.release_name(".")
-report["ontology"] = ov.newest_versions(ov.RELEASES)
+report["release"] = json.loads(Path("release.json").read_text(encoding="utf-8"))["release"]
+# A module's folder in releases/ holds its newest package. A release moves the one before to releases/previous/.
+packages = Path("business_architecture/ontology/releases").glob("*/*/manifest.json")
+report["ontology"] = {manifest.parent.parent.name: manifest.parent.name for manifest in packages}
 Path("../report").mkdir(exist_ok=True)
 Path("../report/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
   <p class="rise">No row of the report has a decision yet, so the tool refuses it:</p>
