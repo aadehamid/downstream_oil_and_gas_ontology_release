@@ -728,6 +728,17 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     assert result.failures == []
 
 
+def test_a_file_beside_the_tree_reaches_the_fixture_of_the_context_that_passes_it(tmp_path):
+    """The fixture is started with the environment of its context, so a file beside the tree that a variable of the
+    context names must reach it too: here the fixture writes its log there."""
+    (tmp_path / "tree-local").mkdir()
+    log = tmp_path / "tree-local" / "log.txt"
+    log.touch()
+    text = fence("sql run=store", "DROP TABLE <the table>;") + fence("text expect", "ran: DROP TABLE made_up.rows;")
+    result = check(tmp_path, text, files=FIXTURE_FILES, registry=FIXTURE, environ={"DOC_TEST_LOG": str(log)})
+    assert result.failures == [] and log.read_text().split() == ["up", "down"]
+
+
 def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_needs_it(tmp_path):
     """The context scratch-schemas needs KPI_STORE_TEST_LOCAL_SETTINGS and reads the file it names. With the file in
     a folder beside the release whose name starts like the release folder's, the variable reached no block."""
@@ -789,6 +800,9 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work.\kpi-store\stores.toml", True, True),
     (r"C:\work .\kpi-store\stores.toml", True, True),
     (r"C:\work\kpi-store .", True, True),
+    ("/work/kpi-store-José/stores.toml", False, False),
+    (r"C:\work\kpi-store-José\stores.toml", True, False),
+    ("/work/kpi-store-local/.../stores.toml", False, True),
     (r"C:\work\kpi-store.\tools", True, True),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
     (r"C:\work\kpi-store", True, True),
@@ -958,21 +972,33 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
     # A folder in the tree, reached by no link: only the comparison with the tree's own folder finds it.
     assert not extract._another_folder(str(tree / "inside"), trees, os.name == "nt")
     # A folder that the mount table lists, as a bind mount of a folder of the tree would be, though the source's
-    # name holds a no-break space, a vertical tab and an escaped space.
+    # name holds a no-break space, a vertical tab and an escaped space, and the table spells the folder in capitals.
+    def escaped(path):
+        return re.sub(r"[ \t\n\\]", lambda m: "\\%03o" % ord(m.group()), path)
+
     table = tmp_path / "mountinfo"
     sibling = str(tmp_path / "kpi-store-local")
-    table.write_bytes(b"21 1 8:1 / / rw - ext4 /dev/sda1 rw\n"
-                      + f"36 21 8:1 /a\u00a0b\x0bc\\040d {sibling} rw - ext4 /dev/sda1 rw\n".encode())
+    root = b"21 1 8:1 / / rw shared:1 - ext4 /dev/sda1 rw\n"
+    table.write_bytes(root + f"36 21 8:1 /a\u00a0b\x0bc\\040d {escaped(sibling.upper())} rw - ext4 /dev/sda1 rw\n"
+                             f"37 21 8:1 / /x\\040y rw - ext4 /dev/sda1 rw\n".encode())
     monkeypatch.setattr(extract, "_MOUNT_TABLE", table)
-    assert extract._mount_points() == {"/", sibling}
+    assert extract._mount_points() == {"/", sibling.upper(), "/x y"}
     assert not extract._another_folder(sibling, trees, os.name == "nt")
-    # A table that cannot be read whole clears nothing.
-    for broken in (b"21 1 8:1 /\n", None):
+    # Something mounted inside the tree, as the folder beside it would be when it is bound into the tree.
+    table.write_bytes(root + f"36 21 8:1 /x {escaped(str(tree / 'inside'))} rw - ext4 /dev/sda1 rw\n".encode())
+    assert not extract._another_folder(sibling, trees, os.name == "nt")
+    table.write_bytes(root)
+    assert extract._another_folder(sibling, trees, os.name == "nt")
+    # A table that cannot be read whole, an empty one, one cut short in a line, or none on Linux, clears nothing.
+    for broken in (b"21 1 8:1 /\n", b"", b"36 21 8:1 / /wor", None, "missing"):
         if broken is None:
             monkeypatch.setattr(extract, "_MOUNT_TABLE", tmp_path)
+        elif broken == "missing":
+            monkeypatch.setattr(extract, "_MOUNT_TABLE", tmp_path / "no-table")
+            monkeypatch.setattr(extract.sys, "platform", "linux")
         else:
             table.write_bytes(broken)
-        assert extract._mount_points() is None
+        assert extract._mount_points() is None, broken
         assert not extract._another_folder(sibling, trees, os.name == "nt")
     monkeypatch.undo()
     # A folder on another device, which the system's own mount test finds without the table.
