@@ -203,11 +203,14 @@ def test_a_bash_block_runs_in_the_bash_that_the_kpi_store_picks(tmp_path, monkey
     assert result.failures == ["guide.md:1: bash is not installed, so the block cannot run"]
 
 
-def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path, monkeypatch):
+@pytest.mark.parametrize("folder", ["gone", "beside"])
+def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path, monkeypatch, folder):
     # A test that unpacks the release zip leaves a package named kpi_store behind, loaded from a folder that is gone.
+    # One beside this tree, whose name starts with this tree's, is another copy too.
     import types
+    other = tmp_path / "gone" if folder == "gone" else Path(str(d.ROOT.resolve()) + "-old")
     gone = types.ModuleType("kpi_store")
-    gone.__file__, gone.__path__ = str(tmp_path / "gone" / "kpi_store" / "__init__.py"), [str(tmp_path / "gone" / "kpi_store")]
+    gone.__file__, gone.__path__ = str(other / "kpi_store" / "__init__.py"), [str(other / "kpi_store")]
     monkeypatch.setitem(sys.modules, "kpi_store", gone)
     for name in [n for n in sys.modules if n.startswith("kpi_store.")]:
         monkeypatch.delitem(sys.modules, name)

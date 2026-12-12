@@ -1207,11 +1207,11 @@ class CheckScriptWithoutGit(CheckScriptSkeleton):
         os.makedirs(bin_dir, exist_ok=True)
         self.addCleanup(shutil.rmtree, bin_dir)
         others = ("dirname", "grep", "python3", "uv", "find", "mkdir", "chmod")
-        found_tools = {"bash": BASH, **{tool: shutil.which(tool) for tool in others}}
-        for tool, found in found_tools.items():
+        found_tools = {"bash": BASH, **{other: shutil.which(other) for other in others}}
+        for name, found in found_tools.items():
             if found:
                 try:
-                    os.symlink(found, os.path.join(bin_dir, tool))
+                    os.symlink(found, os.path.join(bin_dir, name))
                 except (OSError, NotImplementedError):
                     self.skipTest("this system does not let the test make a link")
         return dict(self.env, PATH=bin_dir)

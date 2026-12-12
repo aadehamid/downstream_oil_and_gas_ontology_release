@@ -21,7 +21,7 @@ def tree_module(name):
     root = str(ROOT.resolve())
     ours = lambda n: n == "kpi_store" or n.startswith("kpi_store.")   # noqa: E731
     held = {n: m for n, m in sys.modules.items()
-            if ours(n) and not str(getattr(m, "__file__", "") or "").startswith(root)}
+            if ours(n) and not Path(getattr(m, "__file__", "") or "/").resolve().is_relative_to(root)}
     if "kpi_store" not in held:
         held = {}
     saved = {n: sys.modules.pop(n) for n in [n for n in sys.modules if ours(n)]} if held else {}

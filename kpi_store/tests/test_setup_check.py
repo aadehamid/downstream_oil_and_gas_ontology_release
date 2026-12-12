@@ -125,22 +125,27 @@ def _which_names(tree):
     return names
 
 
-def _names_bash(node):
-    """Whether node holds the string "bash" or "bash.exe" anywhere, as in "bash.exe" if os.name == "nt" else "bash"."""
-    return any(isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe")
-               for v in ast.walk(node))
+def _names_bash(node, names=frozenset()):
+    """Whether node holds the string "bash" or "bash.exe", or a name that holds one, anywhere: as in
+    "bash.exe" if os.name == "nt" else "bash", or ("git", exe)."""
+    return any((isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe"))
+               or (isinstance(v, ast.Name) and v.id in names) for v in ast.walk(node))
 
 
 def _bash_names(tree):
-    """The names a module gives a value that names bash: exe = "bash.exe" if os.name == "nt" else "bash", or the
-    loop name in for tool in ("git", "bash")."""
+    """The names a module gives a value that names bash, followed until no new one turns up:
+    exe = "bash.exe" if os.name == "nt" else "bash"; tools = ("git", "bash") and then for tool in tools."""
     names = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and _names_bash(node.value):
-            names |= {target.id for target in node.targets if isinstance(target, ast.Name)}
-        elif isinstance(node, (ast.For, ast.comprehension)) and _names_bash(node.iter):
-            names |= {name.id for name in ast.walk(node.target) if isinstance(name, ast.Name)}
-    return names
+    while True:
+        found = set(names)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign) and _names_bash(node.value, names):
+                found |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+            elif isinstance(node, (ast.For, ast.comprehension)) and _names_bash(node.iter, names):
+                found |= {name.id for name in ast.walk(node.target) if isinstance(name, ast.Name)}
+        if found == names:
+            return names
+        names = found
 
 
 def _bash_lookups(node, names, function=None, bash_names=frozenset()):
@@ -150,7 +155,7 @@ def _bash_lookups(node, names, function=None, bash_names=frozenset()):
         if isinstance(child, ast.Call) and (getattr(child.func, "attr", None) == "which"
                                             or getattr(child.func, "id", None) in names):
             values = [*child.args, *(keyword.value for keyword in child.keywords)]
-            if any(_names_bash(value) or getattr(value, "id", None) in bash_names for value in values):
+            if any(_names_bash(value, bash_names) for value in values):
                 yield child.lineno, function
         inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
         yield from _bash_lookups(child, names, inner, bash_names)
@@ -198,6 +203,7 @@ def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
     assert found('shutil.which("bash.exe" if os.name == "nt" else "bash")\n') == [1]
     assert found('exe = "bash.exe" if os.name == "nt" else "bash"\nBASH = shutil.which(exe)\n') == [2]
     assert found('for tool in ("git", "bash"):\n    tools[tool] = shutil.which(tool)\n') == [2]
+    assert found('tools = ("git", "bash")\n{tool: shutil.which(tool) for tool in tools}\n') == [2]
     assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
 
 
