@@ -157,7 +157,7 @@ Three rules keep the folder and the zip right:
 
 - **The runner zips what Git tracks.** In a Git folder the zip holds exactly the files that Git tracks. In a plain folder, one with no `.git` folder, it holds every file except caches. `scripts/check-git-copy.sh` proves on the release that both give the same zip, and the test job runs it on Linux and on Windows.
 - **Commit only the release's files and your changes to them.** Keep a Python virtual environment outside the release folder. Do not run `uv init` there, and do not commit the project files of a tool, such as `pyproject.toml`, `uv.lock` or `.python-version`: they would travel in the zip. On the first real run such files were committed in the release folder, and the zip held 928 files where the release had 926.
-- **Commit your changes before a run that cuts.** The cut refuses a Git folder that holds a change which is not committed, and names the files.
+- **Commit your changes before a run.** The cut refuses a Git folder that holds a change which is not committed, and names the files. A run that does not cut still loads what you changed, and the commit after its record ("Record the load's report in the release folder") should hold the record only.
 
 The release brings two files for Git. `.gitattributes` keeps the line ends of text files the same on every system, so keep it. `.gitignore` leaves out what Python leaves behind, such as `__pycache__` folders.
 
@@ -945,6 +945,8 @@ To run one store's load by itself, use `--only` and the step's name, as "What th
 
 The release folder holds a summary of the last Neo4j load, `business_architecture\ontology\projection\projection-report.json`. After a cut it describes the release before the cut. The check script then prints a note that the report describes an earlier build. The note does not fail the check. These steps replace the summary with the one of your load and, in a Git copy, commit it.
 
+In a Git copy, commit your own changes before the load, so that the commit of step 4 holds the record only.
+
 1. Go to the projection's folder.
 2. Take the load's result into the release folder. Write the folder that `[projection]` `out` names in your local settings in place of `<your Neo4j load folder>`.
 
@@ -966,7 +968,7 @@ The release folder holds a summary of the last Neo4j load, `business_architectur
    python -m kpi_store.sync_check
    ```
 
-4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. The step expects that your own changes were committed before the load, as "Keep the release folder in Git" asks, so that this commit holds the record only. First list the changes of the three files that the record writes:
+4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. First list the changes of the three files that the record writes:
 
    ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
    cd business_architecture/ontology/projection

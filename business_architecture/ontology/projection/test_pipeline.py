@@ -324,7 +324,7 @@ SECTION = "## Record the load's report in the release folder"
 class RecordInGit(unittest.TestCase):
     """In a Git copy, a record changes committed files. The apply command and the cut refuse a copy with changes that
     are not committed, so the runbook commits them after the record. A stand-in run folder, as in Record,
-    with this folder's three files in a temporary Git copy laid out as the release is, with the release's
+    with the three files of an earlier load in a temporary Git copy laid out as the release is, with the release's
     .gitattributes and no Git configuration but the copy's own."""
 
     FILES = ("INFERRED", "MANIFEST", "REPORT")
@@ -342,9 +342,10 @@ class RecordInGit(unittest.TestCase):
         shutil.copyfile(os.path.join(ROOT, ".gitattributes"), os.path.join(self.root, ".gitattributes"))
         with open(os.path.join(self.root, "README.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write("the release\n")
-        for name in self.FILES:
+        for name in self.FILES:   # an earlier record's files, which no record of the stand-in run writes again
             path = os.path.join(here, os.path.basename(getattr(pl, name)))
-            shutil.copyfile(getattr(pl, name), path)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write("an earlier load\n")
             patcher = mock.patch.object(pl, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
