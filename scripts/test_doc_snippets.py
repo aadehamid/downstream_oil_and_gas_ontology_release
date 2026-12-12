@@ -851,6 +851,12 @@ def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value()
     assert names_tree(r"/I\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
     assert names_tree(r"\\\\server\share\kpi-store-local\..\..\kpi-store\include", {share}, windows=True)
     assert names_tree(r"/LIBPATH:\\server\share\kpi-store-local\..\..\kpi-store\lib", {share}, windows=True)
+    # A device path stands for the share or drive after its prefix, so .. stops there too.
+    for device in (r"\\.\UNC\server\share\kpi-store", r"\\?\UNC\server\share\kpi-store"):
+        assert names_tree(device + r"-local\..\..\kpi-store\tools", {device}, windows=True)
+        assert names_tree(r"\\server\share\kpi-store\tools", {device}, windows=True)
+        assert not names_tree(device + r"-local\stores.toml", {device}, windows=True)
+    assert names_tree(r"\\?\C:\work\kpi-store-local\..\..\work\kpi-store\x", {r"\\?\C:\work\kpi-store"}, windows=True)
     # Only the value as written, its slashes made one, finds the tree here: the space splits the items, and the
     # whole value resolves .. away from it.
     assert names_tree(r"C:\Program Files\\\kpi-store\..\outside", {r"C:\Program Files\kpi-store"}, windows=True)

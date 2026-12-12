@@ -46,9 +46,19 @@ def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
 
 
+def _without_device(path: str) -> str:
+    r"""A Windows path with its device prefix read as the plain path it stands for: \\?\UNC\server\share or
+    \\.\UNC\server\share as \\server\share, and \\?\C:\ or \\.\C:\ as C:\, so that .. stops at the share or drive."""
+    device = re.match(r"[\\/]{2}[.?][\\/](UNC[\\/])?", path, re.IGNORECASE)
+    if not device:
+        return path
+    return ("\\\\" if device.group(1) else "") + path[device.end():]
+
+
 def _windows_item(item: str) -> str:
     """An item of a Windows value with each run of slashes made one backslash, except the two that start a share's
     path, so that normpath keeps the share and resolves . and .. inside it."""
+    item = _without_device(item)
     share = re.match(r"[\\/]{2,}(?=[^\\/])", item)
     return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[share.end() if share else 0:])
 
@@ -79,7 +89,7 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     either."""
     patterns = []
     for tree in trees:
-        parts = (re.sub(r"[\\/]+", "/", tree) if windows else tree).rstrip("/").split("/")
+        parts = (re.sub(r"[\\/]+", "/", _without_device(tree)) if windows else tree).rstrip("/").split("/")
         found = r"[. ]*/".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
         # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
         patterns.append(re.compile(f"(?=({found}))", re.IGNORECASE if windows else 0))
