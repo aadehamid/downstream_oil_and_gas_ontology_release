@@ -1,14 +1,12 @@
 """The documents of the tree and the code blocks of a document."""
 from __future__ import annotations
 
-import functools
 import ntpath
 import os
+import posixpath
 import re
 import shlex
-import stat
 import subprocess
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,10 +16,11 @@ FENCE = re.compile(r"^( *)(`{3,}|~{3,})(.*)$")
 LIST_ITEM = re.compile(r"^( *)([-*+]|\d{1,9}[.)])( +|$)")
 SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
-# any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder.
-_NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`]""")
-# The kinds of character a plain name is made of besides . _ + -: letters and their marks of any script, and digits.
-_NAME_KINDS = ("L", "M", "Nd")
+# any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder. A $
+# ends it too: in a shell, kpi-store${EMPTY} is the tree.
+_NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`$]""")
+# Where one item of a value ends and the next begins: a space, a list separator, = or a quote; on POSIX also :.
+_ITEM_ENDS = {False: re.compile(r"""[\s:;,=|"'`]"""), True: re.compile(r"""[\s;,=|"'`]""")}
 
 
 @dataclass
@@ -46,86 +45,26 @@ def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
 
 
-@functools.lru_cache(maxsize=8)
-def _tree_places(trees: frozenset):
-    """Every folder and file of the trees, the trees too, as (device, inode) pairs: each as it is and, for a link, as
-    what it leads to. A path that reaches one of these reaches the tree, by whatever mount, link or spelling it
-    takes. None when a tree cannot be read whole. Read once a run: a block works in a copy, never in the tree."""
-    places = set()
-    try:
-        for tree in {os.path.realpath(tree) for tree in trees}:
-            for folder, dirs, files in os.walk(tree, onerror=_raise):
-                for name in [None, *dirs, *files]:
-                    path = os.path.join(folder, name) if name else folder
-                    for read in (os.lstat, os.stat):
-                        try:
-                            found = read(path)
-                        except FileNotFoundError:
-                            continue
-                        places.add((found.st_dev, found.st_ino))
-    except OSError:
-        return None
-    return frozenset(places)
-
-
-def _raise(error):
-    raise error
-
-
-def _plain_part(part: str) -> bool:
-    """A name with no space, quote, variable, bracket or shell mark in it, and not dots only."""
-    return bool(part.strip(".")) and all(c in "._+-" or unicodedata.category(c).startswith(_NAME_KINDS) for c in part)
-
-
-def _another_folder(value: str, trees, windows: bool) -> bool:
-    """True when the value is one plain path outside the trees. Each part must be a plain name, and not dots only.
-    On this machine's own kind of system the path must also exist as a folder, or as a file with no second hard link;
-    no folder on the way may be a link or reparse point, and none may be a folder or file of a tree, which finds a
-    tree's folder mounted a second time beside it, or a folder beside it mounted again in the tree. Anything that cannot be read counts as a match."""
-    drive, rest = ntpath.splitdrive(value) if windows else ("", value)
-    parts = re.split(r"[\\/]" if windows else "/", rest)
-    if (windows and not re.fullmatch(r"[A-Za-z]:", drive)) or parts[0] != "" or not all(
-            _plain_part(part) for part in parts[1:]):
-        return False
-    if windows != (os.name == "nt"):
-        return True
-    places = _tree_places(frozenset(trees))
-    if places is None:
-        return False
-    try:
-        place = drive + os.sep
-        for part in ["", *parts[1:]]:
-            place = os.path.join(place, part) if part else place
-            found = os.lstat(place)
-            link = stat.S_ISLNK(found.st_mode) or getattr(found, "st_reparse_tag", 0) or (
-                getattr(found, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
-            if link or (found.st_dev, found.st_ino) in places:
-                return False
-    except (OSError, ValueError):
-        return False
-    return stat.S_ISDIR(found.st_mode) or (stat.S_ISREG(found.st_mode) and found.st_nlink == 1)
-
-
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
-    """True when the value names one of the trees or a path inside it, as text within any other text; on Windows in
-    any case, with either slash, and without the dots and spaces that Windows drops from the end of a name. A tree's
-    path that goes on into a longer name, as kpi-store does into kpi-store-local, names another folder, but only in
-    a value that is one plain path to that folder: any other value that holds the tree's path is taken to name it."""
-    plain = None
+    """True when the value names one of the trees or a path inside it, by whole folder names: the tree's path, found
+    anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's name
+    ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is the
+    tree. On Windows the path is found in any case, with either slash, and without the dots and spaces that Windows
+    drops from the end of a name. Only the text is read: a link, a mount or another name on the disk that leads
+    into a tree is not followed, as the plain text test before this one did not follow it either."""
+    flavour = ntpath if windows else posixpath
+    items = [flavour.normpath(item) for item in [value, *_ITEM_ENDS[windows].split(value)] if item]
     for tree in trees:
         parts = tree.replace("\\", "/").rstrip("/").split("/") if windows else tree.rstrip("/").split("/")
         found = r"[. ]*[\\/]".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
-        # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
-        for match in re.finditer(f"(?=({found}))", value, re.IGNORECASE if windows else 0):
-            rest = value[match.end(1):]
-            if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
-                return True
-            if windows and (not rest.lstrip(".") or _NAME_ENDS.match(rest.lstrip("."))):
-                return True
-            if plain is None:
-                plain = _another_folder(value, trees, windows)
-            if not plain:
-                return True
+        for text in [value, *items]:
+            # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
+            for match in re.finditer(f"(?=({found}))", text, re.IGNORECASE if windows else 0):
+                rest = text[match.end(1):]
+                if windows:
+                    rest = rest.lstrip(". ")
+                if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
+                    return True
     return False
 
 
