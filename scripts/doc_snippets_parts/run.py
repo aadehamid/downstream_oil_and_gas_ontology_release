@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .extract import no_git_env, tree_entries
+from .extract import names_tree, no_git_env, tree_entries
 from .registry import NESTED, NESTED_FILE, Context, tree_module
 from .settings import settings_problem
 
@@ -28,9 +28,6 @@ DRAIN_SECONDS = 5
 ENCODING_VARIABLES = ("PYTHONUTF8", "PYTHONIOENCODING")
 # A context's fixture and the programs that run its blocks find the fixture's own folder through this variable.
 FIXTURE_DIR = "DOC_SNIPPETS_FIXTURE_DIR"
-# A character that can go on a folder's name. The tree's path followed by one of these names another folder, such as
-# kpi-store-local beside kpi-store.
-_NAME_GOES_ON = re.compile(r"[\w.~-]")
 
 
 class CopyError(Exception):
@@ -44,24 +41,6 @@ class NotSimple(Exception):
 # Outside quotes these belong to the shell. Inside double quotes PowerShell still reads $ and `, and cmd reads %.
 _SHELL_MARKS = set("|&;<>$(){}*?%`^")
 _QUOTED_MARKS = set("$`%")
-
-
-def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
-    """True when the value names one of the trees or a path inside it, alone or within other text such as a list of
-    paths. A tree's path that goes on with a character of a name, as kpi-store goes on to kpi-store-local, names
-    another folder. On Windows the case and the kind of slash do not matter."""
-    if windows:
-        value = value.replace("\\", "/").casefold()
-        trees = {t.replace("\\", "/").casefold() for t in trees}
-    for tree in trees:
-        tree = tree.rstrip("/") or tree
-        start = value.find(tree)
-        while start != -1:
-            after = value[start + len(tree):start + len(tree) + 1]
-            if not _NAME_GOES_ON.fullmatch(after):
-                return True
-            start = value.find(tree, start + 1)
-    return False
 
 
 def find_bash():

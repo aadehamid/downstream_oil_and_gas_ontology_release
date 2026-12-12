@@ -1,7 +1,9 @@
 """The documents of the tree and the code blocks of a document."""
 from __future__ import annotations
 
+import ntpath
 import os
+import posixpath
 import re
 import shlex
 import subprocess
@@ -13,6 +15,11 @@ from .registry import TAGS
 FENCE = re.compile(r"^( *)(`{3,}|~{3,})(.*)$")
 LIST_ITEM = re.compile(r"^( *)([-*+]|\d{1,9}[.)])( +|$)")
 SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
+# A character that can go on a folder's name. The tree's path followed by one of these names another folder, such as
+# kpi-store-local beside kpi-store.
+_NAME_GOES_ON = re.compile(r"[\w.~-]")
+# Where an absolute path starts inside other text, such as --dir=/opt/x or "C:\x".
+_PATH_START = {False: re.compile(r"(?<![\w.~-])/"), True: re.compile(r"(?<![\w.~-])(?:[A-Za-z]:[\\/]|\\\\)")}
 
 
 @dataclass
@@ -35,6 +42,46 @@ class Block:
 
 def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
+
+
+def _path_parts(text: str, windows: bool):
+    """The folders of an absolute path as Windows or POSIX reads it, with . and .. taken out; on Windows without
+    regard to case, and without the dots and spaces that Windows drops from the end of a name. None when the text is
+    not an absolute path."""
+    flavour = ntpath if windows else posixpath
+    text = text.strip().strip("'\"")
+    if not text or not flavour.isabs(text):
+        return None
+    text = flavour.normpath(text)
+    if windows:
+        text = "\\".join(p.rstrip(". ") or p for p in text.split("\\")).casefold()
+    return tuple(p for p in text.split(flavour.sep) if p)
+
+
+def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
+    """True when the value names one of the trees or a path inside it: within any text, or as a path of a list of
+    paths once . and .. are taken out and, on this machine's own kind of system, links are followed. A tree's path that
+    goes on with a character of a name, as kpi-store goes on to kpi-store-local, names another folder. On Windows the
+    case and the kind of slash do not matter."""
+    text = value.replace("\\", "/").casefold() if windows else value
+    for tree in trees:
+        tree = (tree.replace("\\", "/").casefold() if windows else tree).rstrip("/") or "/"
+        start = text.find(tree)
+        while start != -1:
+            if not _NAME_GOES_ON.fullmatch(text[start + len(tree):start + len(tree) + 1]):
+                return True
+            start = text.find(tree, start + 1)
+    tree_parts = [p for p in (_path_parts(t, windows) for t in trees) if p is not None]
+    for piece in value.split(";" if windows else ":"):
+        found = _PATH_START[windows].search(piece)
+        forms = {piece, piece[found.start():]} if found else {piece}
+        if windows == (os.name == "nt"):
+            forms |= {os.path.realpath(f.strip().strip("'\"")) for f in list(forms) if _path_parts(f, windows)}
+        for form in forms:
+            parts = _path_parts(form, windows)
+            if parts is not None and any(parts[:len(t)] == t for t in tree_parts):
+                return True
+    return False
 
 
 def tree_entries(root: Path) -> list:

@@ -726,31 +726,44 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
 
 @pytest.mark.parametrize("value, windows, named", [
     # The issue's two layouts: a folder beside the release whose name starts with the release folder's name.
-    (r"C:\Users\Ann\kpi-store-local\stores.toml", True, False),
-    ("/home/ann/kpi-store-local/stores.toml", False, False),
-    (r"C:\Users\Ann\kpi-store.old", True, False),
-    (r"C:\Users\Ann\kpi-store_2\x", True, False),
+    (r"C:\work\kpi-store-local\stores.toml", True, False),
+    ("/work/kpi-store-local/stores.toml", False, False),
+    (r"C:\work\kpi-store.old", True, False),
+    (r"C:\work\kpi-store_2\x", True, False),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
-    (r"C:\Users\Ann\kpi-store", True, True),
-    ("C:\\Users\\Ann\\kpi-store\\", True, True),
-    (r"C:\Users\Ann\kpi-store\kpi_store\x.toml", True, True),
-    ("C:/Users/Ann/kpi-store/x.toml", True, True),
-    (r"c:\users\ann\KPI-STORE\x", True, True),
-    ("/home/ann/kpi-store", False, True),
-    ("/home/ann/kpi-store/scripts", False, True),
-    ("/home/ann/KPI-STORE/scripts", False, False),
+    (r"C:\work\kpi-store", True, True),
+    ("C:\\work\\kpi-store\\", True, True),
+    (r"C:\work\kpi-store\kpi_store\x.toml", True, True),
+    ("C:/work/kpi-store/x.toml", True, True),
+    (r"c:\WORK\KPI-STORE\x", True, True),
+    ("/work/kpi-store", False, True),
+    ("/work/kpi-store/scripts", False, True),
+    ("/work/KPI-STORE/scripts", False, False),
+    # A path that reaches the tree once . and .. are read, and a name that Windows reads without its closing dots.
+    ("/work/kpi-store-local/../kpi-store/tools", False, True),
+    ("--dir=/work/kpi-store-local/./../kpi-store", False, True),
+    (r"C:\work\kpi-store-local\..\kpi-store\tools", True, True),
+    (r"C:\work\kpi-store.", True, True),
+    (r"C:\work\kpi-store. \x", True, True),
     # A list of paths, or other text, with the tree in it.
-    (r"C:\tools;C:\Users\Ann\kpi-store-local;C:\Users\Ann\kpi-store\bin", True, True),
-    (r"C:\tools;C:\Users\Ann\kpi-store-local", True, False),
-    ("/usr/bin:/home/ann/kpi-store:/opt", False, True),
-    ("/usr/bin:/home/ann/kpi-store-local:/opt", False, False),
-    ('--dir="/home/ann/kpi-store"', False, True),
-    ("/home/ann/kpi-store-local /home/ann/kpi-store", False, True),
+    (r"C:\tools;C:\work\kpi-store-local;C:\work\kpi-store\bin", True, True),
+    (r"C:\tools;C:\work\kpi-store-local", True, False),
+    ("/usr/bin:/work/kpi-store:/opt", False, True),
+    ("/usr/bin:/work/kpi-store-local:/opt", False, False),
+    ('--dir="/work/kpi-store"', False, True),
+    ("/work/kpi-store-local /work/kpi-store", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
-    from doc_snippets_parts import run
-    tree = r"C:\Users\Ann\kpi-store" if windows else "/home/ann/kpi-store"
-    assert run.names_tree(value, {tree}, windows=windows) is named
+    from doc_snippets_parts.extract import names_tree
+    tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
+    assert names_tree(value, {tree}, windows=windows) is named
+
+
+def test_every_absolute_path_names_a_tree_at_the_root():
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree("/usr/bin", {"/"}, windows=False)
+    assert names_tree(r"C:\Windows", {"C:\\"}, windows=True)
+    assert not names_tree("relative/folder", {"/"}, windows=False)
 
 
 def _can_link():
@@ -765,6 +778,20 @@ def _can_link():
 
 # Without the right to make a link, how the copy treats a link in the tree is not proven on this machine.
 needs_links = pytest.mark.skipif(not _can_link(), reason="this account cannot make a symbolic link")
+
+
+@needs_links
+def test_a_path_that_reaches_the_tree_through_a_link_names_it(tmp_path):
+    """On macOS /tmp leads to /private/tmp. With the tree known by its real path, a value that reached it through
+    the link was kept, unless another path of the same value happened to hold the tree's path as text."""
+    from doc_snippets_parts.extract import names_tree
+    real = tmp_path / "real"
+    (real / "kpi-store").mkdir(parents=True)
+    (tmp_path / "link").symlink_to(real, target_is_directory=True)
+    tree = str((real / "kpi-store").resolve())
+    via_link = str(tmp_path / "link" / "kpi-store" / "scripts")
+    assert names_tree(os.pathsep.join([str(real / "kpi-store-local"), via_link]), {tree})
+    assert not names_tree(str(tmp_path / "link" / "kpi-store-local"), {tree})
 
 
 @needs_links
