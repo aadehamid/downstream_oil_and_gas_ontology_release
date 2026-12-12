@@ -739,7 +739,7 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a POSIX path read on the disk")
-@pytest.mark.parametrize("form", ["{path}//stores.toml", "/{path}", "{path} -q", "{path} {root}/x"])
+@pytest.mark.parametrize("form", ["{path}//stores.toml", "/{path}", "{path}/./x", "{path} -q", "{path} {root}/x"])
 def test_a_file_beside_the_tree_with_a_second_item_or_an_empty_part_names_the_tree(tmp_path, form):
     """Each value is a file that exists, so only the rule for an empty part, or for a second item after a space, can
     turn it away."""
@@ -749,6 +749,15 @@ def test_a_file_beside_the_tree_with_a_second_item_or_an_empty_part_names_the_tr
     Path(value).parent.mkdir(parents=True, exist_ok=True)
     Path(value).touch()
     assert names_tree(value, {str(tmp_path / "kpi-store")})
+
+
+def test_a_tree_that_cannot_be_read_counts_as_named(tmp_path):
+    """Without the tree's own folder to compare with, the disk check cannot clear a value, so the value is left out."""
+    from doc_snippets_parts.extract import names_tree
+    sibling = tmp_path / "kpi-store-local" / "stores.toml"
+    sibling.parent.mkdir()
+    sibling.touch()
+    assert names_tree(str(sibling), {str(tmp_path / "kpi-store")})
 
 
 def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_path):
@@ -802,6 +811,11 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work\kpi-store-local\.\stores.toml", True, True),
     (r"C:\work\kpi-store-local\\stores.toml", True, True),
     (r"C:\work\kpi-store-local\tests -q", True, True),
+    (r"-IC:\work\kpi-store-local\stores.toml", True, True),
+    (r"C:\work\kpi-store-local\stores.toml=a", True, True),
+    ('C:\\work\\kpi-store-local\\"stores.toml"', True, True),
+    (r"C:\work\kpi-store-local\tool|C:\bin\cat", True, True),
+    (r"C:\work\kpi-store-local\tool ..\kpi-store", True, True),
     (r"C:\work\kpi-store-local\%X%\stores.toml", True, True),
     (r"C:\work\kpi-store-local\!X!\stores.toml", True, True),
     ("C:\\work\\kpi-store-local\\`x`\\stores.toml", True, True),
@@ -870,6 +884,12 @@ def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path
     (tmp_path / "kpi-store-other").mkdir()
     (tmp_path / "kpi-store-other" / "stores.toml").touch()
     assert not names_tree(str(tmp_path.resolve() / "kpi-store-other" / "stores.toml"), {tree})
+    # A plain folder beside the tree that holds a link to a file of the tree, or a second hard link to one.
+    (tmp_path / "kpi-store-plain").mkdir()
+    (tmp_path / "kpi-store-plain" / "stores.toml").symlink_to(tmp_path / "kpi-store" / "config" / "stores.toml")
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-plain" / "stores.toml"), {tree})
+    os.link(tmp_path / "kpi-store" / "config" / "stores.toml", tmp_path / "kpi-store-plain" / "hard.toml")
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-plain" / "hard.toml"), {tree})
     # A link out of the tree below a link into it: a folder above still names the tree.
     (tmp_path / "outside").mkdir()
     (tmp_path / "outside" / "stores.toml").touch()

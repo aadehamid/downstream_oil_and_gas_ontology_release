@@ -18,8 +18,9 @@ SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
 # A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
 # any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder.
 _NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`]""")
-# A second item in a value: after a space, an option or a path that starts at the root of a disk, a drive or a share.
-_SECOND_PATH = {False: re.compile(r"\s[-/]"), True: re.compile(r"\s(?:-|(?:[A-Za-z]:)?[\\/])")}
+# A second item in a value: after a space, an option, a relative path, or a path from the root of a disk, a drive
+# or a share.
+_SECOND_PATH = {False: re.compile(r"\s[-/.]"), True: re.compile(r"\s(?:[-.]|(?:[A-Za-z]:)?[\\/])")}
 
 
 @dataclass
@@ -45,25 +46,23 @@ def no_git_env(environ) -> dict:
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
-    """True when the value is one plain path outside the trees: no list, quote, variable, option or second path after a
-    space, empty part, . or .. On this machine's own kind of system the path must exist, and no folder of it, with its links
-    followed, may be a tree or lie in one on the disk. That covers links, another case and Windows short names."""
+    """True when the value is one plain path outside the trees: no list, quote, variable, shell mark, option or second
+    path after a space, empty part, . or .. On this machine's own kind of system the path must exist, must not be a
+    file with a second hard link, and no folder of it, with its links followed, may be a tree or lie in one on the
+    disk. That covers links, another case and Windows short names. A tree that cannot be read counts as a match."""
     flavour = ntpath if windows else posixpath
-    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%!" + ("" if windows else ":"))
+    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%!|&<>*?" + ("" if windows else ":"))
             or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2:] if windows else value)
             or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
         return False
     if windows != (os.name == "nt"):
         return True
-    if not os.path.exists(value):
+    try:
+        if not os.path.exists(value) or (os.path.isfile(value) and os.stat(value).st_nlink > 1):
+            return False
+        places = {(found.st_dev, found.st_ino) for found in map(os.stat, trees)}
+    except OSError:
         return False
-    places = set()
-    for tree in trees:
-        try:
-            found = os.stat(tree)
-            places.add((found.st_dev, found.st_ino))
-        except OSError:
-            pass
     for folder in (Path(value), *Path(value).parents):
         real = Path(os.path.realpath(folder))
         for place in (folder, real, *real.parents):
