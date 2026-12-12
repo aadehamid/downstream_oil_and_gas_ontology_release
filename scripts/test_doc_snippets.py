@@ -340,13 +340,39 @@ def test_a_settings_file_that_names_a_variable_no_context_lists_runs_and_the_blo
     assert result.failures == [] and result.ran == 1
 
 
-def test_the_settings_file_may_start_with_the_home_folder_and_names_are_compared_without_case(tmp_path, monkeypatch):
+def test_the_settings_file_may_start_with_the_home_folder(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
-    settings_file(tmp_path, "doc_test_gate")
+    settings_file(tmp_path, "DOC_TEST_GATE")
     text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
     result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
-    assert result.ran == 0 and 'password_env = "doc_test_gate", a variable of the context `gated`' in result.failures[0]
+    assert result.ran == 0 and 'password_env = "DOC_TEST_GATE", a variable of the context `gated`' in result.failures[0]
+
+
+def test_a_relative_settings_path_is_read_from_the_folder_of_the_first_block(tmp_path, monkeypatch):
+    import doc_snippets_parts.run as run
+    real = run.Runner.settings_problem
+
+    def placing(self, instance):
+        # The file exists only beside the block's folder, which is made in the check's own temporary folder.
+        (Path(instance.cwd).parent / "settings.toml").write_text('[neo4j]\npassword_env = "DOC_TEST_GATE"\n',
+                                                                encoding="utf-8")
+        return real(self, instance)
+
+    monkeypatch.setattr(run.Runner, "settings_problem", placing)
+    text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "../settings.toml"})
+    assert result.ran == 0 and '[neo4j] password_env = "DOC_TEST_GATE"' in result.failures[0]
+
+
+@pytest.mark.parametrize("fold, refused", [(True, True), (False, False)])
+def test_names_are_compared_without_case_only_where_the_system_does(tmp_path, monkeypatch, fold, refused):
+    import doc_snippets_parts.run as run
+    monkeypatch.setattr(run, "FOLD_CASE", fold)
+    text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "doc_test_gate")})
+    assert (result.ran == 0) is refused
+    assert (bool(result.failures) and 'password_env = "doc_test_gate"' in result.failures[0]) is refused
 
 
 def test_a_settings_file_key_must_name_one_variable(tmp_path):
@@ -369,8 +395,9 @@ def test_the_first_run_settings_file_is_read_and_ci_names_a_password_no_context_
     assert first_run.settings_file == "KPI_STORE_LOCAL" and first_run.settings_file in first_run.set_env
     listed = {n for c in registry.contexts.values() for n in (*c.needs_env, *c.pass_env, *c.set_env)}
     workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
-    named = set(re.findall(r'password_env\s*=\s*"([^"]*)"', workflow))
-    assert named == {"KPI_CI_NEO4J_PASSWORD"} and not named & listed
+    values = re.findall(r'password_env\s*=\s*["\']([^"\']*)["\']', workflow)
+    assert len(values) == workflow.count("password_env"), "a password_env of the workflow is not read here"
+    assert set(values) == {"KPI_CI_NEO4J_PASSWORD"} and not set(values) & listed
 
 
 def test_a_check_started_by_a_block_runs_no_block_and_says_so(tmp_path):

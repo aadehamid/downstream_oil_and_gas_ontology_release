@@ -214,6 +214,9 @@ class Instance:
         self.count = 0
 
 
+FOLD_CASE = os.name == "nt"     # Windows reads the names of variables without case
+
+
 def _named_variables(table, path=""):
     """Each (key, variable) of a settings file whose key ends in `_env`, at any depth: [neo4j.local]
     password_env = "X" gives ("[neo4j.local] password_env", "X")."""
@@ -325,7 +328,8 @@ class Runner:
         """Reads the settings file of the context's `settings_file` once, before its first block. Returns None, or
         why its blocks cannot run: the file names, in a key that ends in `_env`, a variable that another context
         lists and this one does not. env() keeps such a variable from the block, so every command that reads it
-        would fail. The path may start with ~, as the commands allow. A file that cannot be read is left to the
+        would fail. The path may start with ~, or be relative to the folder of the first block, as the commands
+        allow. A file that cannot be read is left to the
         commands, which say so themselves."""
         context = instance.context
         if instance.settings_read or not context.settings_file:
@@ -334,17 +338,19 @@ class Runner:
         source = context.set_env[context.settings_file]
         given = self.environ.get(source[4:], "") if source.startswith("env:") else source
         try:
-            with open(os.path.expanduser(given), "rb") as f:
+            # A relative path is read from the folder where the context's first block starts, as its commands read it.
+            with open(Path(instance.cwd) / os.path.expanduser(given), "rb") as f:
                 settings = tomllib.load(f)
         except (OSError, ValueError):
             return None
-        # Names are compared without case: Windows reads KPI_X and kpi_x as one variable.
-        mine = {n.upper() for n in (*context.needs_env, *context.pass_env, *context.set_env)}
-        gates = {n.upper() for n in self._gates()}
+        # On Windows, KPI_X and kpi_x are one variable, so there the names are compared without case.
+        same = (lambda n: n.upper()) if FOLD_CASE else (lambda n: n)
+        mine = {same(n) for n in (*context.needs_env, *context.pass_env, *context.set_env)}
+        gates = {same(n) for n in self._gates()}
         for where, name in sorted(_named_variables(settings)):
-            if name.upper() in gates and name.upper() not in mine:
+            if same(name) in gates and same(name) not in mine:
                 others = sorted(c.name for c in self.registry.contexts.values()
-                                if name.upper() in {n.upper() for n in (*c.needs_env, *c.pass_env, *c.set_env)})
+                                if same(name) in {same(n) for n in (*c.needs_env, *c.pass_env, *c.set_env)})
                 return (f"the settings file that {source[4:] if source.startswith('env:') else context.settings_file} "
                         f"names gives {where} = \"{name}\", a variable of "
                         + (f"the context `{others[0]}`" if len(others) == 1 else
