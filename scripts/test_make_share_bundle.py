@@ -366,37 +366,44 @@ def ontology_guide_command(needle):
     return found[0]
 
 
-@pytest.mark.parametrize("old_moved", [False, True], ids=["old-version-beside", "old-version-in-previous"])
-def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, old_moved):
-    """A cut writes a correction version, such as 1.3.1-correction.1 after 1.3.0, and release/newest.py orders it
-    after the version it corrects. The cut then moves 1.3.0 to releases/previous/ (kpi_store/cut.py). The guide's
-    crack-spreads script and its manifest check must read the correction, with the old version beside it or moved.
-    Each runs here in a small tree; only the correction's manifest matches its files."""
+@pytest.mark.parametrize("old_moved", [False, True], ids=["old-versions-beside", "old-versions-in-previous"])
+@pytest.mark.parametrize("kpi_newest", ["1.4.0", "1.3.1-correction.1"])
+def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, kpi_newest, old_moved):
+    """Each module's newest version, by release/newest.py's order, is the one the guide's crack-spreads script
+    loads and its manifest check reads. A cut writes a correction version, such as 1.2.1-correction.1 after 1.2.0,
+    for some modules and leaves the others; a release writes a plain one, such as 1.4.0 after 1.3.0. Both then
+    move the old version to releases/previous/ (kpi_store/cut.py). The small tree here holds a corrected module,
+    kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. Only
+    the newest kpi's manifest matches its files."""
     pytest.importorskip("rdflib")
     import hashlib
     import json
     ontology = tmp_path / O
     (ontology / "release").mkdir(parents=True)
     shutil.copy(ROOT / O / "release" / "newest.py", ontology / "release" / "newest.py")
-    for version in ("1.3.0", "1.3.1-correction.1"):
-        folder = ontology / "releases" / "kpi" / version
-        folder.mkdir(parents=True)
-        (folder / "kpi.ttl").write_text(f'<urn:kpi> <urn:version> "{version}" .\n', encoding="utf-8")
-        digest = hashlib.sha256((folder / "kpi.ttl").read_bytes()).hexdigest()
-        (folder / "manifest.json").write_text(json.dumps(
-            {"files": {"kpi.ttl": digest if version != "1.3.0" else "0" * 64}}), encoding="utf-8")
-    (ontology / "releases" / "previous").mkdir()
-    if old_moved:
-        (ontology / "releases" / "previous" / "kpi").mkdir()
-        shutil.move(ontology / "releases" / "kpi" / "1.3.0", ontology / "releases" / "previous" / "kpi" / "1.3.0")
+    versions = {"core": ["2.4.0"], "data-product": ["1.2.0", "1.2.1-correction.1"], "kpi": ["1.3.0", kpi_newest]}
+    (ontology / "releases" / "previous").mkdir(parents=True)
+    for module, (*old, newest) in versions.items():
+        for version in (*old, newest):
+            folder = ontology / "releases" / module / version
+            folder.mkdir(parents=True)
+            (folder / f"{module}.ttl").write_text(f'<urn:{module}> <urn:version> "{version}" .\n', encoding="utf-8")
+            digest = hashlib.sha256((folder / f"{module}.ttl").read_bytes()).hexdigest()
+            (folder / "manifest.json").write_text(json.dumps(
+                {"files": {f"{module}.ttl": digest if version == newest else "0" * 64}}), encoding="utf-8")
+            if version != newest and old_moved:
+                (ontology / "releases" / "previous" / module).mkdir(exist_ok=True)
+                shutil.move(folder, ontology / "releases" / "previous" / module / version)
 
     script = ontology_guide_command("crack.rq <<'EOF'")
     code = script.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
-    (tmp_path / "crack.rq").write_text('SELECT ?hop ?label WHERE { <urn:kpi> <urn:version> ?label . BIND("kpi" AS ?hop) }',
-                                       encoding="utf-8")
+    (tmp_path / "crack.rq").write_text(
+        "SELECT ?hop ?label WHERE { ?m <urn:version> ?label . BIND(STRAFTER(STR(?m), 'urn:') AS ?hop) } ORDER BY ?hop",
+        encoding="utf-8")
     run = subprocess.run([sys.executable, "-", "crack.rq"], input=code, cwd=tmp_path, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
-    assert run.stdout.splitlines() == ["1 triples", "kpi | 1.3.1-correction.1"]
+    assert run.stdout.splitlines() == ["3 triples", "core | 2.4.0", "data-product | 1.2.1-correction.1",
+                                       f"kpi | {kpi_newest}"]
 
     check = re.fullmatch(r'\(cd business_architecture/ontology && uv run -q --no-project python -c "(.*)"\)\n?',
                          ontology_guide_command("hashlib.sha256"), re.S)
