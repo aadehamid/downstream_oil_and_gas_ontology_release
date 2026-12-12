@@ -155,18 +155,23 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
     assert any(message in b for b in found.blocking), found.blocking
 
 
-SHOWN = {"expect", "excerpt", "parse"}   # blocks that show text, which no reader runs or saves
+GUIDES = ("HOW-TO-UPDATE.md", "HANDOUT.md")   # the documents that walk a reader through applying a new module
 
 
 def python_n1_values(body, where):
-    """The values a Python block gives N1: in a dict, as a keyword, or by assignment to ["N1"]. Fails when the block
-    names N1 in any other way, except to read it."""
+    """The values a Python block gives N1: in a dict, as a keyword, by assignment to ["N1"], or in a JSON text the block
+    holds. Fails when the block names N1 in any other way, except to read it with ["N1"] or .get("N1")."""
     tree = ast.parse(body)
     assigned = {id(target): node.value for node in ast.walk(tree) if isinstance(node, ast.Assign) for target in node.targets}
-    found, accounted, named = [], 0, 0
+    found, texts, accounted, named = [], [], 0, 0
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and node.value == "N1" or isinstance(node, ast.Name) and node.id == "N1":
             named += 1
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and re.search(r"\bN1\b", node.value):
+            try:
+                texts += json_n1_values(json.loads(node.value))
+            except ValueError:
+                raise AssertionError(f"{where} names N1 inside a text that is no JSON") from None
         if isinstance(node, ast.Dict):
             given = [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
             found, accounted = found + given, accounted + len(given)
@@ -177,8 +182,11 @@ def python_n1_values(body, where):
             if isinstance(node.ctx, ast.Store):
                 assert id(node) in assigned, f"{where} changes N1 in a way not read"
                 found.append(assigned[id(node)])
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "get"
+              and node.args and isinstance(node.args[0], ast.Constant) and node.args[0].value == "N1"):
+            accounted += 1
     assert named == accounted, f"{where} names N1 in a place not read"
-    return [ast.literal_eval(value) for value in found]
+    return [ast.literal_eval(value) for value in found] + texts
 
 
 def json_n1_values(data):
@@ -189,15 +197,16 @@ def json_n1_values(data):
 
 
 def guide_module_names(doc, text):
-    """The N1 answers that a guide's code blocks give, read as Python or JSON reads them. Prose and blocks that only
-    show text (a command's output, an excerpt) may name N1; a block of another language that a reader runs or saves
-    may not, as the guard could not read the name."""
+    """The N1 answers that a guide's code blocks give, read as Python or JSON reads them. Prose, a command's output and
+    an excerpt of one of the two guides, whose own block this reads, may name N1. A block of another language may
+    not, as this could not read the name."""
     from doc_snippets_parts.extract import extract
     names = []
     blocks, problems = extract(doc, text)
     assert not problems, problems   # a block the document test cannot read is a block this cannot read
     for block in blocks:
-        if block.tag in SHOWN or not re.search(r"\bN1\b", block.body):
+        shown = block.tag == "expect" or block.tag == "excerpt" and block.value in GUIDES
+        if shown or not re.search(r"\bN1\b", block.body):
             continue   # a Python block may be an excerpt that is no whole program
         where = f"{doc}:{block.line}"
         if block.lang == "python":
@@ -222,7 +231,7 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
                 ".xlsx", ".xlsm"):
             names += rules.values(answer_files.read(path, catalogue.load(pack), lists, "new-module").answers, "N1")[:1]
     keys = set()
-    for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
+    for guide in GUIDES:
         text = (ROOT / guide).read_text(encoding="utf-8")
         names += guide_module_names(guide, text)
         keys |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", text))
@@ -253,9 +262,10 @@ def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(m
             '```python run=x\n# N1 gives the module its short key\nanswers = {"N1": "Sample Checked Terms"}\n```\n\n'
             '```text expect\nN1: the ontology has a module with the short key "lane" already.\n```\n\n'
             '```text excerpt=HOW-TO-UPDATE.md\nN1: the ontology has a module with the short key "lane" already.\n```\n\n'
-            '```python run=x\nprint("signed", form["answers"]["N1"])\n```\n\n'
+            '```python run=x\nprint("signed", form["answers"]["N1"], answers.get("N1", ""))\n```\n\n'
+            '```python run=x\nPath("f.json").write_text(\'{"answers": {"N1": "Sample Area"}}\')\n```\n\n'
             '```json file=form.json\n{"answers": {"N1": "Sample Products"}}\n```\n')
-    assert guide_module_names("guide.md", text) == ["Sample Checked Terms", "Sample Products"]
+    assert guide_module_names("guide.md", text) == ["Sample Checked Terms", "Sample Area", "Sample Products"]
 
 
 @pytest.mark.parametrize("text,message", [
@@ -264,6 +274,8 @@ def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(m
     ('```python run=x\nN1 = "Sample Checked Terms"\nanswers = {"N1": N1}\n```\n', "names N1 in a place not read"),
     ('```python run=x\nanswers = {"N1": "Sample " + "Checked Terms"}\n```\n', "malformed node"),
     ('```python run=x\nform["N1"] += " Terms"\n```\n', "changes N1 in a way not read"),
+    ("```python run=x\nPath('f.txt').write_text('N1 = Sample Checked Terms')\n```\n", "inside a text that is no JSON"),
+    ('```text excerpt=kpi-intake/examples/x.json\n"N1": "Sample Checked Terms"\n```\n', "names N1 outside a Python"),
 ])
 def test_a_guide_whose_n1_cannot_be_read_is_refused(monkeypatch, text, message):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
