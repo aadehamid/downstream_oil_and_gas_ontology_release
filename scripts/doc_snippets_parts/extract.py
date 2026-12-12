@@ -48,9 +48,10 @@ def no_git_env(environ) -> dict:
 
 def _without_device(path: str) -> str:
     r"""A Windows path with its device prefix read as the plain path it stands for: \\?\UNC\server\share or
-    \\.\UNC\server\share as \\server\share, and \\?\C:\ or \\.\C:\ as C:\, so that .. stops at the share or drive."""
+    \\.\UNC\server\share as \\server\share, and \\?\C:\ or \\.\C:\ as C:\, so that .. stops at the share or drive.
+    Any other device path, as \\.\Volume{...}\, is kept: normpath already stops .. at the device."""
     # A run of slashes counts as one anywhere in the prefix, as it does in the rest of the path.
-    device = re.match(r"[\\/]{2,}[.?][\\/]+(UNC[\\/]+)?", path, re.IGNORECASE)
+    device = re.match(r"[\\/]{2,}[.?][\\/]+(?:(UNC[\\/]+)|(?=[A-Za-z]:))", path, re.IGNORECASE)
     if not device:
         return path
     return ("\\\\" if device.group(1) else "") + path[device.end():]

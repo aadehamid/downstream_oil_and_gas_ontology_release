@@ -859,6 +859,10 @@ def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value()
     assert names_tree(r"\\?\C:\work\kpi-store-local\..\..\work\kpi-store\x", {r"\\?\C:\work\kpi-store"}, windows=True)
     for device in (r"\\?\\UNC\server\share", r"\\.\\UNC\server\share", r"\\\?\UNC\\server\share"):
         assert names_tree(r"\\server\share\kpi-store-local;" + device + r"\..\kpi-store\tools", {share}, windows=True)
+    for volume in (r"\\.\Volume{40102455-79aa-4f58-9bc6-257c83c1973b}", r"\\?\Volume{40102455-79aa-4f58-9bc6-257c83c1973b}"):
+        tree = volume + r"\kpi-store"
+        assert names_tree(tree + r"-local\..\..\kpi-store\tools", {tree}, windows=True)
+        assert not names_tree(tree + r"-local\stores.toml", {tree}, windows=True)
     # Only the value as written, its slashes made one, finds the tree here: the space splits the items, and the
     # whole value resolves .. away from it.
     assert names_tree(r"C:\Program Files\\\kpi-store\..\outside", {r"C:\Program Files\kpi-store"}, windows=True)
