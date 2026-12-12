@@ -52,6 +52,14 @@ def _windows_item(item: str) -> str:
     return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[2 if share else 0:])
 
 
+def _with_path_start(items, windows: bool) -> list:
+    """Each item, and also each item from where an absolute path starts in it, as after a flag's letter in
+    -I/usr/include, so that . and .. are resolved from that path's own start."""
+    start = re.compile(r"[A-Za-z]:[\\/]|[\\/]" if windows else "/")
+    found = [(item, start.search(item)) for item in items if item]
+    return [*(item for item, _ in found), *(item[m.start():] for item, m in found if m and m.start())]
+
+
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     """True when the value names one of the trees or a path inside it, by whole folder names: the tree's path, found
     anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
@@ -61,11 +69,13 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
     either."""
     if windows:
-        items = [ntpath.normpath(_windows_item(item)) for item in [value, *_ITEM_ENDS[True].split(value)] if item]
+        items = [ntpath.normpath(_windows_item(item))
+                 for item in _with_path_start([value, *_ITEM_ENDS[True].split(value)], True)]
         # Each run of slashes, of either kind, becomes one /, in the texts and the tree alike.
         texts = [re.sub(r"[\\/]+", "/", text) for text in [value, *items]]
     else:
-        texts = [value, *(posixpath.normpath(item) for item in [value, *_ITEM_ENDS[False].split(value)] if item)]
+        items = _with_path_start([value, *_ITEM_ENDS[False].split(value)], False)
+        texts = [value, *(posixpath.normpath(item) for item in items)]
     for tree in trees:
         path = re.sub(r"[\\/]+", "/", tree) if windows else tree
         parts = path.rstrip("/").split("/")
