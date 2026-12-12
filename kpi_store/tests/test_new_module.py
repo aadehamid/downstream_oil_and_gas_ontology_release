@@ -155,15 +155,21 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
     assert any(message in b for b in found.blocking), found.blocking
 
 
+def code_naming_n1(body):
+    """The lines of a block's code that name N1, comments left out."""
+    return [line for line in body.splitlines() if re.search(r"\bN1\b", line.split("#")[0])]
+
+
 def guide_module_names(doc, text):
     """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when a Python block names N1
-    in a place this reads no plain string from, or when a block of another language names N1."""
+    in a place this reads no plain string from, or when a command block of another language names N1. A block that
+    shows what a command prints, and a comment, may name N1."""
     from doc_snippets_parts.extract import extract
     names = []
     blocks, problems = extract(doc, text)
     assert not problems, problems   # a block the document test cannot read is a block this cannot read
     for block in blocks:
-        if not re.search(r"\bN1\b", block.body):
+        if block.tag == "expect" or not code_naming_n1(block.body):
             continue   # a Python block may be an excerpt that is no whole program
         assert block.lang == "python", f"{doc}:{block.line} names N1 outside a Python block"
         found = []
@@ -175,7 +181,8 @@ def guide_module_names(doc, text):
                           and isinstance(target.slice, ast.Constant) and target.slice.value == "N1"]
             elif isinstance(node, ast.keyword) and node.arg == "N1":
                 found.append(node.value)
-        assert len(found) == len(re.findall(r"\bN1\b", block.body)), f"{doc}:{block.line} names N1 in a place not read"
+        named = sum(len(re.findall(r"\bN1\b", line.split("#")[0])) for line in code_naming_n1(block.body))
+        assert len(found) == named, f"{doc}:{block.line} names N1 in a place not read"
         names += [ast.literal_eval(value) for value in found]
     assert all(isinstance(name, str) for name in names), names
     return names
@@ -217,11 +224,13 @@ def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 3
 
 
-def test_a_guide_may_name_n1_in_its_prose_and_quote_a_python_excerpt(monkeypatch):
+def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     text = ('The JSON key "N1" holds the module\'s name, and N1 asks for it.\n\n'
-            '```python run=x\n   "N13": "An inspection checks one tank "\n          "on one date."}\n```\n')
-    assert guide_module_names("guide.md", text) == []
+            '```python run=x\n   "N13": "An inspection checks one tank "\n          "on one date."}\n```\n\n'
+            '```python run=x\n# N1 gives the module its short key\nanswers = {"N1": "Sample Checked Terms"}\n```\n\n'
+            '```text expect\nN1: the ontology has a module with the short key "lane" already.\n```\n')
+    assert guide_module_names("guide.md", text) == ["Sample Checked Terms"]
 
 
 @pytest.mark.parametrize("text,message", [
