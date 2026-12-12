@@ -112,53 +112,81 @@ def test_each_jar_is_checked_by_checksum(tmp_path, monkeypatch):
     assert sc.robot_jar(ctx) == (True, f"{tmp_path / 'robot.jar'} has the pinned SHA-256", "")
 
 
-def _looks_for_bash(node):
-    """Whether node looks bash up by name: which("bash"), which(cmd="bash.exe") and the like, or an import of which
-    under another name, which this test could not follow."""
-    if isinstance(node, ast.ImportFrom) and node.module == "shutil":
-        return any(alias.name == "which" and alias.asname not in (None, "which") for alias in node.names)
-    if not (isinstance(node, ast.Call) and getattr(node.func, "attr", getattr(node.func, "id", None)) == "which"):
-        return False
-    values = [*node.args, *(keyword.value for keyword in node.keywords)]
-    return any(isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe")
-               for v in values)
+def _which_names(tree):
+    """The names that stand for shutil.which in a module: which, and any name it is imported or assigned as."""
+    names = {"which"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "shutil":
+            names |= {alias.asname for alias in node.names if alias.name == "which" and alias.asname}
+    for node in ast.walk(tree):   # lookup = shutil.which, or = which
+        if isinstance(node, ast.Assign) and (getattr(node.value, "attr", None) == "which"
+                                             or getattr(node.value, "id", None) in names):
+            names |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+    return names
 
 
-def _bash_lookups(node, function=None):
-    """(line, enclosing function) of each place below node that looks bash up by name."""
+def _bash_lookups(node, names, function=None):
+    """(line, enclosing function) of each call below node that looks bash up by name: which("bash"),
+    lookup(cmd="bash.exe") and the like."""
     for child in ast.iter_child_nodes(node):
-        if _looks_for_bash(child):
-            yield child.lineno, function
+        if isinstance(child, ast.Call) and (getattr(child.func, "attr", None) == "which"
+                                            or getattr(child.func, "id", None) in names):
+            values = [*child.args, *(keyword.value for keyword in child.keywords)]
+            if any(isinstance(v, ast.Constant) and isinstance(v.value, str)
+                   and v.value.lower() in ("bash", "bash.exe") for v in values):
+                yield child.lineno, function
         inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
-        yield from _bash_lookups(child, inner)
+        yield from _bash_lookups(child, names, inner)
+
+
+def _project_python_files(root):
+    """The Python files of kpi_store, scripts and skills, without the folders the project does not hold: hidden
+    ones, caches, and virtual environments, which hold a pyvenv.cfg or a site-packages folder."""
+    for folder in ("kpi_store", "scripts", "skills"):
+        for path in sorted((root / folder).rglob("*.py")):
+            parents = path.relative_to(root).parents
+            if any(part.startswith(".") or part in ("__pycache__", "node_modules", "site-packages")
+                   for part in path.relative_to(root).parts[:-1]):
+                continue
+            if any((root / parent / "pyvenv.cfg").is_file() for parent in parents):
+                continue
+            yield path
 
 
 def test_only_the_two_bash_finders_look_for_bash_on_path():
     """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash. So
     code that runs bash takes it from find_bash, or, in the ontology skill, which stands alone, from its own copy,
     git_bash in skills/ontology/scripts/test_checks.py. Any other lookup of bash by name is a place that can start
-    the wrong one (issue #134). Folders the project does not hold, such as a virtual environment, are left out."""
+    the wrong one (issue #134)."""
     root = Path(sc.__file__).resolve().parents[1]
     finders = {("kpi_store/setup_check.py", "find_bash"), ("skills/ontology/scripts/test_checks.py", "git_bash")}
     stray = []
-    for folder in ("kpi_store", "scripts", "skills"):
-        for path in sorted((root / folder).rglob("*.py")):
-            parts = path.relative_to(root).parts
-            if any(part.startswith(".") or part in ("venv", "node_modules", "__pycache__") for part in parts[:-1]):
-                continue
-            name = "/".join(parts)
-            with warnings.catch_warnings():   # a test file's odd escape is not this test's business
-                warnings.simplefilter("ignore", SyntaxWarning)
-                tree = ast.parse(path.read_text(encoding="utf-8"), name)
-            stray += [f"{name}:{line}" for line, function in _bash_lookups(tree) if (name, function) not in finders]
+    for path in _project_python_files(root):
+        name = path.relative_to(root).as_posix()
+        with warnings.catch_warnings():   # a test file's odd escape is not this test's business
+            warnings.simplefilter("ignore", SyntaxWarning)
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), name)   # -sig: a Windows editor's byte-order mark
+        stray += [f"{name}:{line}" for line, function in _bash_lookups(tree, _which_names(tree))
+                  if (name, function) not in finders]
     assert stray == []
 
 
 def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
-    found = lambda source: [line for line, _ in _bash_lookups(ast.parse(source))]   # noqa: E731
+    def found(source):
+        tree = ast.parse(source)
+        return [line for line, _ in _bash_lookups(tree, _which_names(tree))]
     assert found('shutil.which("bash")\nwhich(cmd="bash.exe")\nshutil.which("BASH", path=p)\n') == [1, 2, 3]
-    assert found("from shutil import which as look\n") == [1]
+    assert found('from shutil import which as look\nlook("bash")\nlook("git")\n') == [2]
+    assert found('lookup = shutil.which\nlookup("bash")\n') == [2]
     assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
+
+
+def test_the_bash_lookup_guard_leaves_out_folders_the_project_does_not_hold(tmp_path):
+    for name in ("scripts/a.py", "scripts/.venv/b.py", "scripts/env/c.py", "scripts/env/pyvenv.cfg",
+                 "skills/x/Lib/site-packages/d.py", "kpi_store/__pycache__/e.py"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("", encoding="utf-8")
+    assert [p.relative_to(tmp_path).as_posix() for p in _project_python_files(tmp_path)] == ["scripts/a.py"]
 
 
 def test_bash_on_windows_is_git_bash_and_never_the_linux_subsystems(tmp_path):

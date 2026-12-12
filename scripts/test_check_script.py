@@ -15,8 +15,7 @@ BASH = find_bash()
 # Falling back to the name "bash" would start, on Windows, the bash.exe in System32.
 assert BASH, "no bash to run check.sh with: on Windows, install Git for Windows; elsewhere, put bash on PATH"
 BASH = str(BASH)
-# What the test script prints once run_tests has returned. bash's own path is in its output, so a word that a path
-# may hold would not do.
+# The line the test script prints once run_tests has returned.
 AFTER = "run-tests-returned"
 
 
@@ -102,13 +101,14 @@ def _call_run_tests(command):
 def test_a_failed_test_command_prints_its_output_and_stops_the_script():
     """The output was lost: the script ended at the failed command, before the line that prints it."""
     done = _call_run_tests("echo Ran 3 tests in 1s; echo the reason; exit 4")
-    assert done.returncode == 1 and "the reason" in done.stdout and AFTER not in done.stdout
+    lines = done.stdout.splitlines()   # whole lines: the line run_tests echoes first holds the command's text
+    assert done.returncode == 1 and "the reason" in lines and AFTER not in lines
 
 
 def test_a_test_command_that_ran_no_test_fails_and_one_that_ran_some_passes():
     assert _call_run_tests("echo Ran 0 tests in 0s").returncode == 1
     done = _call_run_tests("echo Ran 3 tests in 1s")
-    assert done.returncode == 0 and done.stdout.endswith(AFTER + "\n")
+    assert done.returncode == 0 and done.stdout.splitlines()[-1] == AFTER
 
 
 def _find_python(tmp_path, exits):

@@ -53,7 +53,7 @@ def git_bash(which=shutil.which, environ=None, windows=None):
     candidates = []
     git = which("git")
     if git:   # <Git>/cmd/git.exe or <Git>/bin/git.exe; bash.exe is in <Git>/bin
-        candidates.append(os.path.join(os.path.dirname(os.path.dirname(git)), "bin", "bash.exe"))
+        candidates.append(os.path.join(os.path.dirname(os.path.dirname(os.path.normpath(git))), "bin", "bash.exe"))
     named = {key.upper(): value for key, value in environ.items()}
     for folder in GIT_BASH_FOLDERS:
         try:
@@ -1018,6 +1018,10 @@ class GitBashOnWindows(unittest.TestCase):
 
     def test_git_bash_beside_git_comes_before_system32s_bash_on_path(self):
         on_path = {"git": os.path.join(self.git, "cmd", "git.exe"), "bash": self.wsl}
+        self.assertEqual(git_bash(on_path.get, {}, windows=True), self.git_bash)
+
+    def test_git_bash_beside_git_named_through_a_dot_folder(self):
+        on_path = {"git": os.path.join(self.git, "cmd", ".", "git.exe"), "bash": self.wsl}
         self.assertEqual(git_bash(on_path.get, {}, windows=True), self.git_bash)
 
     def test_git_bash_in_programs_folder_when_only_system32s_bash_is_on_path(self):
