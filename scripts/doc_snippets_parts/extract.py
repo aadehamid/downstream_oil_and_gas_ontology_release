@@ -45,16 +45,19 @@ def no_git_env(environ) -> dict:
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
-    """True when the value is one plain path outside the trees: no list, option, quote, second path, . or .. On this
-    machine's own kind of system neither the path nor a folder above it may be a tree on the disk, as written, with
-    the links of the path followed, or with those of its folder followed. That covers links, another case and
+    """True when the value is one plain path outside the trees: no list, option, quote, variable, second path, empty
+    part, . or .. On this machine's own kind of system the path or the folder that holds it must exist, and no folder
+    of the path, with its links followed, may be a tree or lie in one on the disk. That covers links, another case and
     Windows short names."""
     flavour = ntpath if windows else posixpath
-    if (not flavour.isabs(value) or any(c in value for c in "\"'=;" + ("" if windows else ":"))
-            or _SECOND_PATH[windows].search(value) or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
+    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%" + ("" if windows else ":"))
+            or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2 if windows else 1:])
+            or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
         return False
     if windows != (os.name == "nt"):
         return True
+    if not (os.path.exists(value) or os.path.isdir(os.path.dirname(value))):
+        return False
     places = set()
     for tree in trees:
         try:
@@ -62,9 +65,9 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
             places.add((found.st_dev, found.st_ino))
         except OSError:
             pass
-    # The folder that holds the path, with its links followed, as well: the path itself may be a link out of the tree.
-    for path in {Path(value), Path(os.path.realpath(value)), Path(os.path.realpath(os.path.dirname(value)))}:
-        for place in (path, *path.parents):
+    for folder in (Path(value), *Path(value).parents):
+        real = Path(os.path.realpath(folder))
+        for place in (folder, real, *real.parents):
             try:
                 found = place.stat()
             except (OSError, ValueError):
@@ -76,7 +79,7 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
 
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     """True when the value names one of the trees or a path inside it, as text within any other text; on Windows in
-    any case, with either slash, and without the dots and spaces that Windows drops from the end of a name. A tree's
+    any case, with either slash, and without the dots that Windows drops from the end of a name. A tree's
     path that goes on into a longer name, as kpi-store does into kpi-store-local, names another folder, but only in
     a value that is one plain path to that folder: any other value that holds the tree's path is taken to name it."""
     plain = None
@@ -88,7 +91,7 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
             rest = value[match.end(1):]
             if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
                 return True
-            if windows and rest.lstrip(". ")[:1] in ("", "/", "\\"):
+            if windows and (not rest.lstrip(".") or _NAME_ENDS.match(rest.lstrip("."))):
                 return True
             if plain is None:
                 plain = _another_folder(value, trees, windows)

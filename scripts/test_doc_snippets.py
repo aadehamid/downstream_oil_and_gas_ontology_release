@@ -719,6 +719,7 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
                   "print('beside:', os.environ.get('SOME_SETTINGS', '').endswith('stores.toml'))",
                   "print('inside:', os.environ.get('SOME_TOOL_HOME'))")
             + fence("text expect", "beside: True", "inside: None"))
+    (tmp_path / "tree-local").mkdir()
     environ = {"SOME_SETTINGS": str(tmp_path / "tree-local" / "stores.toml"), "SOME_TOOL_HOME": str(root / "tools")}
     result = check(tmp_path, text, environ=environ)
     assert result.failures == []
@@ -757,6 +758,11 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ("--cache=/work/kpi-store-local --dir=/work/kpi-store-old", False, True),
     (r"C:\work\kpi-store --verbose", True, True),
     ("/work/kpi-store-local /work/./kpi-store/scripts", False, True),
+    ("/work/kpi-store-local /work//kpi-store/scripts", False, True),
+    ("/work/kpi-store-local/bin/cc -I/work//kpi-store/include", False, True),
+    ("/work/kpi-store${EMPTY}/scripts", False, True),
+    (r"C:\work\kpi-store. --verbose", True, True),
+    (r"C:\work\kpi-store-local C:\work\kpi-store-old", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
     ("--mount=type=bind,src=/work/kpi-store-local/../kpi-store,dst=/src", False, True),
     ('-I"/work/kpi-store-local/../kpi-store" -O2', False, True),
@@ -768,9 +774,15 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ('--dir="/work/kpi-store"', False, True),
     ("/work/kpi-store-local /work/kpi-store", False, True),
 ])
-def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
+def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named, tmp_path):
+    """POSIX values are read on this machine when it is one, so /work stands for a real folder whose release and
+    folders beside it exist, as a settings file's folder does."""
     from doc_snippets_parts.extract import names_tree
     tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
+    if not windows and os.name != "nt":
+        for name in ("kpi-store", "kpi-store-local", "kpi-store(2)", "kpi-store-old"):
+            (tmp_path / name).mkdir()
+        value, tree = value.replace("/work", tmp_path.as_posix()), tree.replace("/work", tmp_path.as_posix())
     assert names_tree(value, {tree}, windows=windows) is named
 
 
@@ -807,6 +819,10 @@ def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path
     assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "stores.toml"), {tree})
     (tmp_path / "kpi-store-other").mkdir()
     assert not names_tree(str(tmp_path.resolve() / "kpi-store-other" / "stores.toml"), {tree})
+    # A link out of the tree below a link into it: a folder above still names the tree.
+    (tmp_path / "outside").mkdir()
+    (tmp_path / "kpi-store" / "config" / "external").symlink_to(tmp_path / "outside", target_is_directory=True)
+    assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "external" / "stores.toml"), {tree})
     # A link into the tree above a file that is itself a link out of it: the folder above still names the tree.
     (tmp_path / "elsewhere.toml").write_text("", encoding="utf-8")
     (tmp_path / "kpi-store" / "config" / "out.toml").symlink_to(tmp_path / "elsewhere.toml")
