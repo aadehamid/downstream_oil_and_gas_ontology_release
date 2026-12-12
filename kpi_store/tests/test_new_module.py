@@ -18,7 +18,7 @@ from rdflib.namespace import SKOS
 
 from kpi_store import apply as apply_cmd, cut, propose as propose_cmd
 from kpi_store.change import ChangeRefused, approval, new_module as nm, proposal
-from kpi_store.intake import catalogue, check, picklists
+from kpi_store.intake import answers as answer_files, catalogue, check, picklists, rules
 from kpi_store.tests import support
 from kpi_store.tests.test_propose_apply import NOW, git, no_global_git, quiet  # noqa: F401
 
@@ -157,11 +157,14 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
 
 def guide_module_names(doc, text):
     """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when a Python block names N1
-    in a place this reads no plain string from, or when a block of another language quotes N1."""
+    in a place this reads no plain string from, or when a block of another language names N1."""
     from doc_snippets_parts.extract import extract
     names, quoted = [], 0
-    for block in extract(doc, text)[0]:
+    blocks, problems = extract(doc, text)
+    assert not problems, problems   # a block the document test cannot read is a block this cannot read
+    for block in blocks:
         if block.lang != "python":
+            assert not re.search(r"\bN1\b", block.body), f"{doc}:{block.line} names N1 outside a Python block"
             continue
         quoted += block.body.count('"N1"') + block.body.count("'N1'")
         found = []
@@ -175,7 +178,7 @@ def guide_module_names(doc, text):
                 found.append(node.value)
         assert len(found) == len(re.findall(r"\bN1\b", block.body)), f"{doc}:{block.line} names N1 in a place not read"
         names += [ast.literal_eval(value) for value in found]
-    assert quoted == text.count('"N1"') + text.count("'N1'"), f"{doc} quotes N1 outside a Python block"
+    assert quoted == text.count('"N1"') + text.count("'N1'"), f"{doc} names N1 outside a Python block"
     assert all(isinstance(name, str) for name in names), names
     return names
 
@@ -184,7 +187,12 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
     """OWN_NAME's key is none of the modules that the shipped examples, the guides and the onboarding helper add, and
     none that the check finds in the release's pick lists, which is where the check looks."""
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    names = [answers_of(path)["N1"] for path in EXAMPLES.glob("*.new-module.json")]
+    pack = ROOT / "kpi-intake"
+    lists, names = picklists.load(pack)["lists"], []
+    for path in sorted(EXAMPLES.iterdir()):   # a JSON form says which form it is; a workbook holds every form
+        if path.suffix.lower() == ".json" and answer_files.read_json(path).form == "new-module" or path.suffix.lower() in (
+                ".xlsx", ".xlsm"):
+            names += rules.values(answer_files.read(path, catalogue.load(pack), lists, "new-module").answers, "N1")[:1]
     keys = set()
     for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
         text = (ROOT / guide).read_text(encoding="utf-8")
@@ -195,7 +203,7 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
     keys |= {nm.module_key(name) for name in names}
     assert {"sample-equipment-terms", "sample-products", "sample-tank-inspections", "sample-area"} <= keys, keys
     assert "Sample Tank Inspections" in names, names
-    held = {m["id"] for m in picklists.load(ROOT / "kpi-intake")["lists"]["modules"]}
+    held = {m["id"] for m in lists["modules"]}
     assert {"core", "lane"} <= held, held
     key = nm.module_key(OWN_NAME)
     assert key not in keys | held, key
@@ -210,7 +218,8 @@ def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
 
 
 @pytest.mark.parametrize("text,message", [
-    ('```bash\necho \'{"N1": "Sample Checked Terms"}\' > form.json\n```\n', "quotes N1 outside a Python block"),
+    ('```bash run=x\necho \'{"N1": "Sample Checked Terms"}\' > form.json\n```\n', "names N1 outside a Python block"),
+    ("```powershell run=x\npython -c \"f['answers'].update(N1='Sample Checked Terms')\"\n```\n", "names N1 outside a Python"),
     ('```python run=x\nN1 = "Sample Checked Terms"\nanswers = {"N1": N1}\n```\n', "names N1 in a place not read"),
     ('```python run=x\nanswers = {"N1": "Sample " + "Checked Terms"}\n```\n', "malformed node"),
 ])
