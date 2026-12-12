@@ -6,6 +6,7 @@ only. The KGCL lines and facts they expect are written by hand from the shipped 
 temporary copy of the whole release; the tree itself is never written.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -97,6 +98,16 @@ def report(path):
     return check.run(path, pack)
 
 
+# The check refuses a module whose short key the release holds already, and then skips a vocabulary's own checks. A
+# reader who follows the guide applies its example modules, so the check's tests give the module a name of its own.
+OWN_NAME = "Sample Checked Terms"
+
+
+def checked(folder, example, answers=None, **given):
+    """The check's report on a shipped example's form, under OWN_NAME unless the answers name the module."""
+    return report(form(folder, example, {"N1": OWN_NAME, **(answers or {})}, **given))
+
+
 # ---------- the form and its check ----------
 
 def test_the_catalogue_has_the_new_module_form_and_the_ontology_owner_signs_it_always():
@@ -117,17 +128,17 @@ def test_each_shipped_example_is_complete_and_signed(example):
 
 def test_a_module_without_the_ontology_owners_signature_is_not_complete(tmp_path):
     signed = {k: v for k, v in SIGNED.items() if k != "ontology-owner"}
-    found = report(form(tmp_path, VOCABULARY, sign_offs=signed))
+    found = checked(tmp_path, VOCABULARY, sign_offs=signed)
     assert not found.complete
     assert any("Ontology Owner has not signed" in b for b in found.blocking)
 
 
 def test_new_modelling_asks_what_the_module_must_say_and_points_to_the_ai_draft(tmp_path):
-    found = report(form(tmp_path, VOCABULARY, {"N3": "new-modelling"}, drop=("N4", "N5", "N6", "N7")))
+    found = checked(tmp_path, VOCABULARY, {"N3": "new-modelling"}, drop=("N4", "N5", "N6", "N7"))
     assert not found.complete   # N13 is not answered
     assert any("New modelling: an AI draft or a specialist" in line for line in found.lines)
-    found = report(form(tmp_path, VOCABULARY, {"N3": "new-modelling", "N13": "Inspections of tanks, each on one date."},
-                        drop=("N4", "N5", "N6", "N7")))
+    found = checked(tmp_path, VOCABULARY, {"N3": "new-modelling", "N13": "Inspections of tanks, each on one date."},
+                    drop=("N4", "N5", "N6", "N7"))
     assert found.complete, found.blocking
     assert any("--ai-draft" in line for line in found.lines)
 
@@ -138,13 +149,22 @@ def test_new_modelling_asks_what_the_module_must_say_and_points_to_the_ai_draft(
     ({"N4": ["Rotating equipment", "Pump", "pump", "Static equipment", "Heat exchanger"]}, "has the short key pump"),
 ])
 def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answers, message):
-    found = report(form(tmp_path, VOCABULARY, answers))
+    found = checked(tmp_path, VOCABULARY, answers)
     assert not found.complete
     assert any(message in b for b in found.blocking), found.blocking
 
 
+def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_does_not_hold():
+    applied = {nm.module_key(answers_of(path)["N1"]) for path in EXAMPLES.glob("*.new-module.json")}
+    for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
+        applied |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", (ROOT / guide).read_text(encoding="utf-8")))
+    assert {"sample-equipment-terms", "sample-products", "sample-tank-inspections"} <= applied, applied
+    key = nm.module_key(OWN_NAME)
+    assert key not in applied and not (ROOT / cut.ONTOLOGY / key).exists(), key
+
+
 def test_the_check_refuses_an_item_with_a_value_missing(tmp_path):
-    found = report(form(tmp_path, TABLE, {"N11": ["A made-up fuel. | product", "A made-up blend. | product | F"]}))
+    found = checked(tmp_path, TABLE, {"N11": ["A made-up fuel. | product", "A made-up blend. | product | F"]})
     assert any('"Sample Marine Diesel" has 2 values, and N9 picks 3' in b for b in found.blocking), found.blocking
 
 
@@ -512,7 +532,7 @@ def test_a_closed_shape_refuses_a_citation_on_an_item_so_the_form_says_where_n12
     ({"N6": ["", "pump unit; Pump Unit", "gas compressor", "fixed equipment", "exchanger; HX"]}, "named twice"),
 ])
 def test_the_check_refuses_a_vocabulary_whose_hierarchy_or_other_names_do_not_reconcile(tmp_path, answers, message):
-    found = report(form(tmp_path, VOCABULARY, answers))
+    found = checked(tmp_path, VOCABULARY, answers)
     assert not found.complete
     assert any(message in b for b in found.blocking), found.blocking
 
@@ -523,7 +543,7 @@ def test_the_check_refuses_a_vocabulary_whose_hierarchy_or_other_names_do_not_re
     ({"N10": ["Marine Diesel", "--"]}, "no letter or digit"),
 ])
 def test_the_check_refuses_an_item_with_an_empty_value_or_a_short_key_that_does_not_fit(tmp_path, answers, message):
-    found = report(form(tmp_path, TABLE, answers))
+    found = checked(tmp_path, TABLE, answers)
     assert not found.complete
     assert any(message in b for b in found.blocking), found.blocking
 
