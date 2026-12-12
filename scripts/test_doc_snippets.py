@@ -906,7 +906,7 @@ def test_a_long_run_of_slashes_is_read_at_once():
 
 
 def test_only_a_folder_beside_the_tree_is_let_through_where_the_plain_text_test_held_a_value_back():
-    """The test before #142 held back every value that held the tree's path as text. Of the values above that it
+    """The plain text test used before held back every value that held the tree's path as text. Of the values above that it
     held back, the only ones now let through name a folder beside the tree, never the tree."""
     from doc_snippets_parts.extract import names_tree
     let_through = [value for value, windows, _ in NAMES_TREE_CASES
