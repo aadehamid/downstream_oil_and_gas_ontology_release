@@ -1,6 +1,7 @@
 """The documents of the tree and the code blocks of a document."""
 from __future__ import annotations
 
+import itertools
 import ntpath
 import os
 import posixpath
@@ -52,15 +53,20 @@ def _windows_item(item: str) -> str:
     return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[share.end() if share else 0:])
 
 
-def _with_path_start(items, windows: bool) -> list:
+def _with_path_start(items, windows: bool):
     """Each item, and also each item from every place where a path may start in it: a run of slashes, or on Windows a
     drive letter. So . and .. are resolved from that path's own start, as after a flag's letter in -I/usr/include or
-    /I\\\\server\\share. Where the item holds no .., every start reads alike, so only the item itself is kept."""
+    /I\\\\server\\share. Where the item holds no . or .. folder, every start reads alike, so only the item itself is
+    read. The readings are made one at a time, so a long value never holds them all at once."""
     # A drive letter is matched without its slash, so a share's slashes after it, as in /LIBPATH:\\\\server, start a
     # path of their own.
     start = re.compile(r"[A-Za-z]:(?=[\\/])|(?<![\\/])[\\/]" if windows else r"(?<!/)/")
-    return [cut for item in items if item
-            for cut in [item, *(item[m.start():] for m in start.finditer(item) if m.start() and ".." in item)]]
+    dots = re.compile(r"(?:^|[\\/])\.\.?(?=[\\/]|$)" if windows else r"(?:^|/)\.\.?(?=/|$)")
+    for item in items:
+        if item:
+            yield item
+            if dots.search(item):
+                yield from (item[m.start():] for m in start.finditer(item) if m.start())
 
 
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
@@ -71,21 +77,23 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
     the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
     either."""
-    if windows:
-        items = [ntpath.normpath(_windows_item(item))
-                 for item in _with_path_start([value, *_ITEM_ENDS[True].split(value)], True)]
-        # Each run of slashes, of either kind, becomes one /, in the texts and the tree alike.
-        texts = [re.sub(r"[\\/]+", "/", text) for text in [value, *items]]
-    else:
-        items = _with_path_start([value, *_ITEM_ENDS[False].split(value)], False)
-        texts = [value, *(posixpath.normpath(item) for item in items)]
+    patterns = []
     for tree in trees:
-        path = re.sub(r"[\\/]+", "/", tree) if windows else tree
-        parts = path.rstrip("/").split("/")
+        parts = (re.sub(r"[\\/]+", "/", tree) if windows else tree).rstrip("/").split("/")
         found = r"[. ]*/".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
-        for text in texts:
-            # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
-            for match in re.finditer(f"(?=({found}))", text, re.IGNORECASE if windows else 0):
+        # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
+        patterns.append(re.compile(f"(?=({found}))", re.IGNORECASE if windows else 0))
+    # The whole value is read once; each item of it is also read from every place a path may start in it.
+    items = itertools.chain([value], _with_path_start(_ITEM_ENDS[windows].split(value), windows))
+    if windows:
+        # Each run of slashes, of either kind, becomes one /, in the texts and the tree alike.
+        texts = (re.sub(r"[\\/]+", "/", text)
+                 for text in itertools.chain([value], (ntpath.normpath(_windows_item(item)) for item in items)))
+    else:
+        texts = itertools.chain([value], (posixpath.normpath(item) for item in items))
+    for text in texts:
+        for pattern in patterns:
+            for match in pattern.finditer(text):
                 rest = text[match.end(1):]
                 if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
                     return True

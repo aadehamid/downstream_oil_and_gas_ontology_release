@@ -815,6 +815,7 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     (r"C:\work\kpi-store-local&-Ic:\..\work\.\kpi-store", True, True),
     ("/work/kpi-store-local:/work/./kpi-store", False, True),
     (r"C:\work\kpi-store-local;C:\work\.\kpi-store", True, True),
+    (r"//C:/./work/kpi-store;C:\work\kpi-store-local", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
@@ -824,7 +825,7 @@ def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows,
     assert names_tree(value, {tree}, windows=windows) is named
 
 
-@pytest.mark.parametrize("end", list(" \t/:;,=|&<>*?\"'`$"))
+@pytest.mark.parametrize("end", list(" \t\n\r\f\v/\\:;,=|&<>*?\"'`$"))
 def test_each_character_that_ends_a_folder_s_name_ends_the_tree_s(end):
     """The tree's path holds a space, so splitting the value into items cannot find it: only the character that
     follows the tree's name can."""
@@ -864,6 +865,16 @@ def test_each_character_that_ends_an_item_splits_the_value(windows, separator):
     value = rf"C:\work\kpi-store-local\..\kpi-store{separator}\..\opt" if windows else \
         f"/work/kpi-store-local/../kpi-store{separator}/../opt"
     assert names_tree(value, {tree}, windows=windows)
+
+
+def test_a_long_list_of_short_paths_is_read_one_path_at_a_time():
+    """The whole value is read once and each short item from its own path starts, so a list of thousands of paths
+    with .. in it is read in a moment, with or without the tree at its end."""
+    from doc_snippets_parts.extract import names_tree
+    started = time.monotonic()
+    assert not names_tree("/x/../opt:" + "/a:" * 40000, {"/work/kpi-store"}, windows=False)
+    assert names_tree("/x/../opt:" + "/a:" * 40000 + "/work/kpi-store-local/../kpi-store", {"/work/kpi-store"}, windows=False)
+    assert time.monotonic() - started < 1
 
 
 def test_a_long_run_of_slashes_is_read_at_once():
