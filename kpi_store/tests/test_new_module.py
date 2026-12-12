@@ -5,6 +5,7 @@ The check and the propose command read this tree's own pack and packages, and wr
 only. The KGCL lines and facts they expect are written by hand from the shipped examples. The apply tests run on a
 temporary copy of the whole release; the tree itself is never written.
 """
+import ast
 import json
 import re
 import shutil
@@ -154,24 +155,60 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
     assert any(message in b for b in found.blocking), found.blocking
 
 
-def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_does_not_hold():
+def guide_module_names(doc, text):
+    """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when the guide names N1 in
+    more places than its blocks give it a value that is a plain string."""
+    from doc_snippets_parts.extract import extract
+    names = []
+    for block in extract(doc, text)[0]:
+        if block.lang != "python":
+            continue
+        for node in ast.walk(ast.parse(block.body)):
+            if isinstance(node, ast.Dict):
+                values = [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
+            elif isinstance(node, ast.Assign):
+                values = [node.value for target in node.targets if isinstance(target, ast.Subscript)
+                          and isinstance(target.slice, ast.Constant) and target.slice.value == "N1"]
+            else:
+                values = []
+            names += [ast.literal_eval(value) for value in values]
+    assert len(names) == text.count('"N1"') + text.count("'N1'"), f"{doc} names N1 where no Python block sets it: {names}"
+    assert all(isinstance(name, str) for name in names), names
+    return names
+
+
+def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_does_not_hold(monkeypatch):
     """OWN_NAME's key is none of the modules that the shipped examples, the guides and the onboarding helper add, and
     none that the check finds in the release's pick lists, which is where the check looks."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     names = [answers_of(path)["N1"] for path in EXAMPLES.glob("*.new-module.json")]
     keys = set()
     for guide in ("HOW-TO-UPDATE.md", "HANDOUT.md"):
         text = (ROOT / guide).read_text(encoding="utf-8")
-        for literals in re.findall(r'"N1"\s*:\s*((?:"[^"]*"\s*)+)', text):   # Python joins "a " "b" into one string
-            names.append("".join(re.findall(r'"([^"]*)"', literals)))
+        names += guide_module_names(guide, text)
         keys |= set(re.findall(r"([a-z0-9-]+)\.new-module\.json", text))
     helper = (ROOT / cut.ONTOLOGY / "release" / "onboard_example.py").read_text(encoding="utf-8")
-    keys |= set(re.findall(r'^MODULE = "([^"]+)"', helper, re.M))
+    keys |= set(re.findall(r'^MODULE = "([^"]+)"', helper, re.MULTILINE))
     keys |= {nm.module_key(name) for name in names}
     assert {"sample-equipment-terms", "sample-products", "sample-tank-inspections", "sample-area"} <= keys, keys
+    assert "Sample Tank Inspections" in names, names
     held = {m["id"] for m in picklists.load(ROOT / "kpi-intake")["lists"]["modules"]}
     assert {"core", "lane"} <= held, held
     key = nm.module_key(OWN_NAME)
     assert key not in keys | held, key
+
+
+@pytest.mark.parametrize("written", ['"Sample Checked Terms"', '"Sample Checked " "Terms"', '("Sample Checked "\n "Terms")'])
+def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    block = f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n```\n'
+    assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 2
+
+
+def test_a_guide_that_names_n1_outside_a_python_block_is_refused(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    with pytest.raises(AssertionError, match="names N1 where no Python block sets it"):
+        guide_module_names("guide.md", 'Answer "N1" with the name.\n\n```bash\necho "N1"\n```\n')
 
 
 def test_the_check_refuses_an_item_with_a_value_missing(tmp_path):
