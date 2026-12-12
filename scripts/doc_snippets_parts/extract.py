@@ -1,13 +1,13 @@
 """The documents of the tree and the code blocks of a document."""
 from __future__ import annotations
 
+import functools
 import ntpath
 import os
 import re
 import shlex
 import stat
 import subprocess
-import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -46,27 +46,30 @@ def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
 
 
-# Where Linux lists every mount, a bind mount of one folder onto another included.
-_MOUNT_TABLE = Path("/proc/self/mountinfo")
-
-
-def _mount_points():
-    """The folders that something is mounted on, as the kernel lists them; None when a list that should be there
-    cannot be read whole, so that nothing is cleared without it."""
-    if not _MOUNT_TABLE.exists() and not sys.platform.startswith("linux"):
-        return set()
+@functools.lru_cache(maxsize=8)
+def _tree_places(trees: frozenset):
+    """Every folder and file of the trees, the trees too, as (device, inode) pairs: each as it is and, for a link, as
+    what it leads to. A path that reaches one of these reaches the tree, by whatever mount, link or spelling it
+    takes. None when a tree cannot be read whole. Read once a run: a block works in a copy, never in the tree."""
+    places = set()
     try:
-        lines = _MOUNT_TABLE.read_bytes().split(b"\n")
+        for tree in {os.path.realpath(tree) for tree in trees}:
+            for folder, dirs, files in os.walk(tree, onerror=_raise):
+                for name in [None, *dirs, *files]:
+                    path = os.path.join(folder, name) if name else folder
+                    for read in (os.lstat, os.stat):
+                        try:
+                            found = read(path)
+                        except FileNotFoundError:
+                            continue
+                        places.add((found.st_dev, found.st_ino))
     except OSError:
         return None
-    points = set()
-    for line in filter(None, lines):
-        # id, parent, device, root, mount point, options, optional fields, "-", kind, source, options.
-        fields = line.split(b" ")
-        if len(fields) < 10 or b"-" not in fields[6:] or fields.index(b"-", 6) != len(fields) - 4 or not all(fields):
-            return None
-        points.add(os.fsdecode(re.sub(rb"\\([0-7]{3})", lambda m: bytes([int(m.group(1), 8)]), fields[4])))
-    return points or None
+    return frozenset(places)
+
+
+def _raise(error):
+    raise error
 
 
 def _plain_part(part: str) -> bool:
@@ -74,17 +77,11 @@ def _plain_part(part: str) -> bool:
     return bool(part.strip(".")) and all(c in "._+-" or unicodedata.category(c).startswith(_NAME_KINDS) for c in part)
 
 
-def _fold(path) -> str:
-    """A path as a folder that ignores case, and the form its letters are written in, reads it."""
-    return unicodedata.normalize("NFC", os.path.normcase(str(path))).casefold()
-
-
 def _another_folder(value: str, trees, windows: bool) -> bool:
     """True when the value is one plain path outside the trees. Each part must be a plain name, and not dots only.
     On this machine's own kind of system the path must also exist as a folder, or as a file with no second hard link;
-    no folder on the way may be a link or reparse point, a tree, or a mount point that is not above a tree, and
-    nothing may be mounted inside a tree. Anything that cannot be read counts as a match. Mount points are compared
-    without case, since a folder may ignore it."""
+    no folder on the way may be a link or reparse point, and none may be a folder or file of a tree, which finds a
+    tree's folder mounted a second time beside it, or a folder beside it mounted again in the tree. Anything that cannot be read counts as a match."""
     drive, rest = ntpath.splitdrive(value) if windows else ("", value)
     parts = re.split(r"[\\/]" if windows else "/", rest)
     if (windows and not re.fullmatch(r"[A-Za-z]:", drive)) or parts[0] != "" or not all(
@@ -92,29 +89,17 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
         return False
     if windows != (os.name == "nt"):
         return True
-    # Where a folder may be mounted a second time in a way that nothing below shows, as a BSD nullfs mount, the disk
-    # cannot clear the value. Linux lists its bind mounts; macOS has none; Windows marks its mounted folders.
-    if not sys.platform.startswith(("linux", "darwin", "win32")):
+    places = _tree_places(frozenset(trees))
+    if places is None:
         return False
     try:
-        places = {(found.st_dev, found.st_ino) for found in map(os.stat, trees)}
-        real = [Path(os.path.realpath(tree)) for tree in trees]
-        above = {os.path.normcase(folder) for tree in real for folder in (tree, *tree.parents)}
-        mounts = _mount_points()
-        if mounts is None:
-            return False
-        mounts = {_fold(point) for point in mounts}
-        inside = {_fold(tree) for tree in real}
-        if any(point == tree or point.startswith(tree.rstrip(os.sep) + os.sep) for point in mounts for tree in inside):
-            return False
         place = drive + os.sep
         for part in ["", *parts[1:]]:
             place = os.path.join(place, part) if part else place
             found = os.lstat(place)
             link = stat.S_ISLNK(found.st_mode) or getattr(found, "st_reparse_tag", 0) or (
                 getattr(found, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
-            mount = os.path.normcase(place) not in above and (_fold(place) in mounts or os.path.ismount(place))
-            if link or mount or (found.st_dev, found.st_ino) in places:
+            if link or (found.st_dev, found.st_ino) in places:
                 return False
     except (OSError, ValueError):
         return False
