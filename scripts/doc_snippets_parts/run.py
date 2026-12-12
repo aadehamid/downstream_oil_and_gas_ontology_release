@@ -325,7 +325,8 @@ class Runner:
         """Reads the settings file of the context's `settings_file` once, before its first block. Returns None, or
         why its blocks cannot run: the file names, in a key that ends in `_env`, a variable that another context
         lists and this one does not. env() keeps such a variable from the block, so every command that reads it
-        would fail. A file that cannot be read is left to the commands, which say so themselves."""
+        would fail. The path may start with ~, as the commands allow. A file that cannot be read is left to the
+        commands, which say so themselves."""
         context = instance.context
         if instance.settings_read or not context.settings_file:
             return None
@@ -333,15 +334,17 @@ class Runner:
         source = context.set_env[context.settings_file]
         given = self.environ.get(source[4:], "") if source.startswith("env:") else source
         try:
-            with open(given, "rb") as f:
+            with open(os.path.expanduser(given), "rb") as f:
                 settings = tomllib.load(f)
         except (OSError, ValueError):
             return None
-        mine = set(context.needs_env) | set(context.pass_env) | set(context.set_env)
+        # Names are compared without case: Windows reads KPI_X and kpi_x as one variable.
+        mine = {n.upper() for n in (*context.needs_env, *context.pass_env, *context.set_env)}
+        gates = {n.upper() for n in self._gates()}
         for where, name in sorted(_named_variables(settings)):
-            if name in self._gates() and name not in mine:
+            if name.upper() in gates and name.upper() not in mine:
                 others = sorted(c.name for c in self.registry.contexts.values()
-                                if name in (*c.needs_env, *c.pass_env, *c.set_env))
+                                if name.upper() in {n.upper() for n in (*c.needs_env, *c.pass_env, *c.set_env)})
                 return (f"the settings file that {source[4:] if source.startswith('env:') else context.settings_file} "
                         f"names gives {where} = \"{name}\", a variable of "
                         + (f"the context `{others[0]}`" if len(others) == 1 else

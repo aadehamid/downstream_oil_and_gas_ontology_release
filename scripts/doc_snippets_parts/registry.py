@@ -108,6 +108,8 @@ def load_registry(path: Path = REGISTRY) -> Registry:
                                  about=raw.get("about", ""), owner=raw.get("owner", ""),
                                  fixture=raw.get("fixture", ""), runs=dict(raw.get("runs", {})),
                                  settings_file=raw.get("settings_file", ""))
+        if not isinstance(contexts[name].settings_file, str):
+            raise RegistryError(f"{path.name}: context {name} needs settings_file as the name of one variable")
         if contexts[name].settings_file and contexts[name].settings_file not in contexts[name].set_env:
             raise RegistryError(f"{path.name}: context {name} names settings_file {contexts[name].settings_file}, "
                                 "which its set_env does not set")

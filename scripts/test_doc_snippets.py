@@ -340,6 +340,22 @@ def test_a_settings_file_that_names_a_variable_no_context_lists_runs_and_the_blo
     assert result.failures == [] and result.ran == 1
 
 
+def test_the_settings_file_may_start_with_the_home_folder_and_names_are_compared_without_case(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    settings_file(tmp_path, "doc_test_gate")
+    text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
+    assert result.ran == 0 and 'password_env = "doc_test_gate", a variable of the context `gated`' in result.failures[0]
+
+
+def test_a_settings_file_key_must_name_one_variable(tmp_path):
+    registry = REGISTRY.replace('settings_file = "DOC_TEST_LOCAL"', 'settings_file = ["DOC_TEST_LOCAL"]')
+    (tmp_path / "registry.toml").write_text(registry, encoding="utf-8")
+    with pytest.raises(d.RegistryError, match="context settings needs settings_file as the name of one variable"):
+        d.load_registry(tmp_path / "registry.toml")
+
+
 def test_a_settings_file_needs_a_variable_its_context_sets(tmp_path):
     registry = REGISTRY + '\n[contexts.unset]\nbase = "empty"\nsettings_file = "DOC_TEST_LOCAL"\n'
     (tmp_path / "registry.toml").write_text(registry, encoding="utf-8")
@@ -353,7 +369,7 @@ def test_the_first_run_settings_file_is_read_and_ci_names_a_password_no_context_
     assert first_run.settings_file == "KPI_STORE_LOCAL" and first_run.settings_file in first_run.set_env
     listed = {n for c in registry.contexts.values() for n in (*c.needs_env, *c.pass_env, *c.set_env)}
     workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
-    named = set(re.findall(r'^\s*password_env = "([A-Z_0-9]+)"', workflow, re.M))
+    named = set(re.findall(r'password_env\s*=\s*"([^"]*)"', workflow))
     assert named == {"KPI_CI_NEO4J_PASSWORD"} and not named & listed
 
 
