@@ -450,6 +450,32 @@ def test_an_attempt_that_succeeded_is_read_when_the_task_runs_give_no_order(setu
     assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
 
 
+def test_an_attempt_that_succeeded_is_read_from_its_status_when_it_has_no_state(setup):
+    # The Jobs API's newer status field, without the older state; no order fields, and the retry listed first.
+    retry = {"run_id": 7003, "status": {"state": "TERMINATED", "termination_details": {"code": "SUCCESS"}}}
+    failed = {"run_id": 7002, "status": {"state": "TERMINATED", "termination_details": {"code": "INTERNAL_ERROR"}}}
+    run = databricks(None, tasks=[retry, failed], outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+
+
+def test_when_every_attempt_failed_the_last_one_by_start_time_says_why(setup):
+    # Listed newest first, and one attempt has no attempt number: the start times decide.
+    tasks = [{"run_id": 7004, "start_time": 3}, {"run_id": 7003, "attempt_number": 1, "start_time": 2},
+             {"run_id": 7002, "attempt_number": 0, "start_time": 1}]
+    run = databricks(None, result_state="FAILED", tasks=tasks, outputs={
+        7002: {"notebook_output": {}, "error": "first"}, 7003: {"notebook_output": {}, "error": "second"},
+        7004: {"notebook_output": {}, "error": "third"}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: third"):
+        runner.step_notebook(setup.make(run))
+
+
+def test_an_attempt_listed_without_its_run_id_is_a_stop_that_says_so(setup):
+    run = databricks(LOADED, tasks=[{"attempt_number": 0}])
+    with pytest.raises(runner.StepFailed, match="lists its last attempt without the attempt's run ID"):
+        runner.step_notebook(setup.make(run))
+    assert not [c for c in run.calls if c[2] == "get-run-output"]
+
+
 def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
     run = databricks(LOADED, tasks=[])
     runner.step_notebook(setup.make(run))

@@ -596,13 +596,15 @@ def last_attempt(tasks):
 
     When Databricks retries a task by itself, the run lists one task run for each attempt, under the same task key.
     The runner reads the last attempt's output: its summary if it succeeded, its error if it failed. Databricks stops
-    retrying after a success, so an attempt that succeeded is the last one. Among the others, the last attempt is the
+    retrying after a success, so an attempt that succeeded is the last one; its success is read from status, or from
+    the older state where status is not given. Among the others, the last attempt is the
     one with the highest attempt_number, then the latest start_time, then the last listed. Databricks may leave either
     field out, so a field counts only when every task run has it."""
     fields = [f for f in ("attempt_number", "start_time") if all(isinstance(task.get(f), int) for task in tasks)]
     def order(item):
         index, task = item
-        succeeded = (task.get("state") or {}).get("result_state") == "SUCCESS"
+        code = ((task.get("status") or {}).get("termination_details") or {}).get("code")
+        succeeded = (code or (task.get("state") or {}).get("result_state")) == "SUCCESS"
         return (succeeded, *(task[f] for f in fields), index)
     return max(enumerate(tasks), key=order, default=(0, {}))[1]
 
@@ -648,7 +650,10 @@ def step_notebook(ctx):
     # The run ended, so a later call must submit a new one, whatever this one's result is.
     write_text(ctx.step_file("notebook"), json.dumps({"status": "ended", "databricks_run_id": run_id}, indent=2) + "\n")
     # The notebook's output belongs to the task's own run, which has another ID than the run that was submitted.
-    task_run = last_attempt(described.get("tasks") or []).get("run_id") or run_id
+    tasks = described.get("tasks") or []
+    task_run = last_attempt(tasks).get("run_id") if tasks else run_id
+    if not task_run:
+        raise StepFailed(f"the notebook run {run_id} lists its last attempt without the attempt's run ID, so its output cannot be read")
     code, out, err = ctx.call(ctx.cli("jobs", "get-run-output", str(task_run), "--output", "json"))
     if code != 0:
         raise StepFailed(f"the run's output could not be read ({last_lines(err, 1)})")
