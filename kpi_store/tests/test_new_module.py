@@ -163,9 +163,9 @@ def guide_module_names(doc, text):
     blocks, problems = extract(doc, text)
     assert not problems, problems   # a block the document test cannot read is a block this cannot read
     for block in blocks:
-        if block.lang != "python":
-            assert not re.search(r"\bN1\b", block.body), f"{doc}:{block.line} names N1 outside a Python block"
-            continue
+        if not re.search(r"\bN1\b", block.body):
+            continue   # a Python block may be an excerpt that is no whole program
+        assert block.lang == "python", f"{doc}:{block.line} names N1 outside a Python block"
         found = []
         for node in ast.walk(ast.parse(block.body)):
             if isinstance(node, ast.Dict):
@@ -187,7 +187,8 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     pack = ROOT / "kpi-intake"
     lists, names = picklists.load(pack)["lists"], []
-    for path in sorted(p for p in EXAMPLES.rglob("*") if p.is_file()):   # a JSON form says which form it is; a workbook holds every form
+    # A JSON form says which form it is; a workbook holds every form. Excel's lock file of an open workbook is no form.
+    for path in sorted(p for p in EXAMPLES.rglob("*") if p.is_file() and not p.name.startswith("~$")):
         if path.suffix.lower() == ".json" and answer_files.read_json(path).form == "new-module" or path.suffix.lower() in (
                 ".xlsx", ".xlsm"):
             names += rules.values(answer_files.read(path, catalogue.load(pack), lists, "new-module").answers, "N1")[:1]
@@ -216,9 +217,11 @@ def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 3
 
 
-def test_a_guide_may_name_n1_in_its_prose(monkeypatch):
+def test_a_guide_may_name_n1_in_its_prose_and_quote_a_python_excerpt(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    assert guide_module_names("guide.md", 'The JSON key "N1" holds the module\'s name, and N1 asks for it.\n') == []
+    text = ('The JSON key "N1" holds the module\'s name, and N1 asks for it.\n\n'
+            '```python run=x\n   "N13": "An inspection checks one tank "\n          "on one date."}\n```\n')
+    assert guide_module_names("guide.md", text) == []
 
 
 @pytest.mark.parametrize("text,message", [
