@@ -9,6 +9,7 @@ Run: uv run --with pytest python -m pytest -q scripts/test_make_share_bundle.py
 """
 import fnmatch
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -236,15 +237,30 @@ def folders(shipped):
 
 
 WALKTHROUGH = (ROOT / "CODE-WALKTHROUGH.md").read_text(encoding="utf-8")
-NAMED = set(re.findall(r"`([\w./<>-]+/)`", WALKTHROUGH))
 
 
 def test_the_walkthrough_names_each_folder_a_reader_meets(shipped):
-    meet = {f for f in folders(shipped) if f.count("/") == 0}                       # the top of the folder
-    meet |= {f for f in folders(shipped) if f.startswith(("business_architecture/", "kpi_store/", "skills/"))
-             and f.count("/") == 1}
-    meet |= {f for f in folders(shipped) if f.startswith(f"{O}/") and f.count("/") == 2}
-    missing = sorted(f for f in meet if not any(n.rstrip("/") == f or f.endswith("/" + n.rstrip("/")) for n in NAMED))
+    """A folder is named when the walkthrough names it or a folder in it as a path from the top of the release, or
+    names it by a short name that only it ends with. A short name such as `examples/` that two folders end with
+    (kpi_store/examples and kpi-intake/examples) names neither."""
+    have = folders(shipped)
+    meet = {f for f in have if f.count("/") == 0}                       # the top of the folder
+    meet |= {f for f in have if f.startswith(("business_architecture/", "kpi_store/", "skills/")) and f.count("/") == 1}
+    meet |= {f for f in have if f.startswith(f"{O}/") and f.count("/") == 2}
+
+    def ends(folder, name):
+        return folder == name or folder.endswith("/" + name)
+
+    def named(folder):
+        for name, whole in walkthrough_names():
+            name, whole = name.rstrip("/"), whole.rstrip("/")
+            if whole == folder or whole.startswith(folder + "/"):
+                return True
+            if ends(folder, name) and sum(ends(f, name) for f in have) == 1:
+                return True
+        return False
+
+    missing = sorted(f for f in meet if not named(f))
     assert missing == [], f"folders the walkthrough does not name: {missing}"
 
 
@@ -353,6 +369,236 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     found = [m.group(0) for m in re.finditer(folder, text) if m.group(1) not in ("previous", "modules")]
     found += re.findall(rf"(?<![\w./-])(?:\./)?{VERSION_PATTERN}/", text)
     assert found == []
+
+
+# Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
+# builders, the two browser checks and the build team's own questions. The folder's copies of these documents
+# still show the commands.
+RUNS_A_LEFT_OUT_TOOL = {
+    (f"{O}/epm-ontology-guide.html", "kpi_store/questions/run.py"),
+    (f"{O}/epm-walkthrough.html", "kpi_store/questions/run.py"),
+    ("kpi-intake/README.md", "kpi_store/intake/browser_check.py"),
+    ("viewer/README.md", f"{O}/viewer/build.py"),
+    ("viewer/README.md", f"{O}/viewer/build_horoi.py"),
+    ("viewer/README.md", f"{O}/viewer/browser_check.py"),
+}
+# A word of a block that can name a file: letters, digits and . _ - with / or \\ between them. A Python module that
+# a command runs with -m, or that a block imports, such as kpi_store.cut, is read as its file, and so is a module
+# that a block imports from a folder it names, as the walkthrough's cut example imports newest from the release
+# scripts' folder.
+WORD = re.compile(r"[\w.\\/-]+")
+MODULE = re.compile(r"(?<!\S)-m\s*[\"']?([A-Za-z_][\w.]*)")
+FROM_IMPORT = re.compile(r"\bfrom\s+([A-Za-z_][\w.]*)\s+import\s+\(?\s*([\w\s,]+)")
+IMPORT = re.compile(r"\bimport\s+([A-Za-z_][\w.]*)")
+CD = re.compile(r"(?:^|[;&|(]\s*)(?:cd|chdir|set-location|pushd)\s+[\"']?([^\s\"';&|)]+)", re.I)
+COMMENT = {"bash": ("#",), "sh": ("#",), "powershell": ("#",), "python": ("#",), "cmd": ("REM ", "::")}
+CONTINUED = {"bash": "\\", "sh": "\\", "powershell": "`", "cmd": "^"}
+
+
+def without_comment(lang, line):
+    """The line up to its comment. A # inside quotes is text. In a shell a # starts a comment only at the start of
+    a word; in Python it starts one anywhere else."""
+    if "#" not in COMMENT.get(lang, ()):
+        return line
+    quote, before = None, " "
+    for i, char in enumerate(line):
+        if quote:
+            quote = None if char == quote else quote
+        elif char in "\"'":
+            quote = char
+        elif char == "#" and (lang == "python" or before.isspace()):
+            return line[:i]
+        before = char
+    return line
+
+
+def logical_lines(lang, body):
+    """The block's lines as they run: comment lines left out, comments cut off, and a command continued on the
+    next line joined to it."""
+    starts = COMMENT.get(lang, ())
+    kept = []
+    for line in body.splitlines():
+        if line.strip().upper().startswith(starts) or line.strip().upper() == "REM":
+            continue
+        kept.append(without_comment(lang, line).rstrip())
+    mark, lines = CONTINUED.get(lang), []
+    for line in kept:
+        if lines and mark and lines[-1].endswith(mark):
+            lines[-1] = lines[-1][:-1] + " " + line.strip()
+        else:
+            lines.append(line)
+    return lines
+
+
+def under(folder, word):
+    """The path from the release's top folder that a word names from `folder`, or None when it leaves the
+    release."""
+    path = posixpath.normpath(posixpath.join(folder, re.sub(r"\\+", "/", word)))
+    return None if path == ".." or path.startswith("../") else path
+
+
+def release_paths_in(lang, body, files, folders, cwd=""):
+    """The files and folders of the release that a block's text names, read from the top folder, from `cwd` (where
+    an earlier block moved to) and from each folder the block moves into with cd. A backslash, or a doubled one as in
+    a Python string, counts as a slash; ./, // and .. are read as a path reads them; case does not count, as on
+    Windows. A word without a slash names a file or folder at the top, such as release.json. Comments run nothing
+    and are left out, as the document test leaves them out. A path built from parts is not found."""
+    named = {path.lower(): path for path in files | folders}
+    lines = logical_lines(lang, body)
+    bases = {"", cwd}
+    for line in lines:
+        for target in CD.findall(line):
+            bases |= {b for base in list(bases) if (b := under(base, target)) and b.lower() in named}
+    found, modules = set(), set()
+    for line in lines:
+        words = WORD.findall(line)
+        for module, names in FROM_IMPORT.findall(line):
+            modules.add(module)
+            modules |= {f"{module}.{name}" for name in re.split(r"[\s,]+", names) if name}
+        modules |= set(IMPORT.findall(line)) | set(MODULE.findall(line))
+        on_line = set()
+        for word in words:
+            for base in bases:
+                path = under(base, word)
+                if path and (path := named.get(path.rstrip("/.").lower())):
+                    on_line.add(path)
+        # Two commands read files the line does not name: pytest runs every test file of a folder it is given, and
+        # the regression folder's ask.py reads the question a line names from its queries/ folder.
+        if re.search(r"\bpytest\b", line):
+            on_line |= {f for folder in on_line if folder in folders for f in files
+                        if f.startswith(folder + "/") and re.fullmatch(r"test_\w*\.py|conftest\.py", f.rsplit("/", 1)[-1])}
+        for ask in [f for f in on_line if f.endswith("/ask.py")]:
+            on_line |= {named[q] for word in words
+                        if (q := f"{ask[:-len('ask.py')]}queries/{word}.rq".lower()) in named}
+        found |= on_line
+    for module in modules:
+        stem = module.replace(".", "/")
+        for folder in {""} | {f for f in found if f in folders}:
+            for end in (".py", "/__init__.py", "/__main__.py", ""):
+                path = named.get(posixpath.join(folder, stem + end).lower())
+                if path:
+                    found.add(path)
+    return found
+
+
+def moved_to(lang, body, folders, cwd=""):
+    """The folder a PowerShell or cmd block leaves the next block of its context in: the document test runs those
+    lines one by one and keeps a cd for the next block. A bash block's cd ends with the block."""
+    if lang not in ("powershell", "cmd"):
+        return cwd
+    lower = {f.lower() for f in folders}
+    for line in logical_lines(lang, body):
+        for target in CD.findall(line):
+            path = under(cwd, target)
+            cwd = path if path is not None and (path == "." or path.lower() in lower) else cwd
+    return "" if cwd == "." else cwd
+
+
+def test_release_paths_in_reads_each_spelling_and_leaves_out_comments():
+    files = {"kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json", "release.json", "kpi_store/cut.py",
+             "kpi_store/tests/old.json", "kpi_store/questions/run.py", "tools/newest.py"}
+    folders = {"kpi_store", "kpi_store/examples", "kpi_store/tests", "kpi_store/questions", "tools"}
+    shell = ("python -m kpi_store.cut --report kpi_store\\examples\\cut\\r.json\n"
+             "Get-Content ./kpi-intake/examples/a.json release.json\n"
+             "cd kpi_store/./examples/\n"
+             "# python old.py --report kpi_store/tests/old.json\n")
+    assert release_paths_in("powershell", shell, files, folders) == {
+        "kpi_store/cut.py", "kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json",
+        "release.json", "kpi_store/examples"}
+    assert release_paths_in("powershell", 'python -m "kpi_store.questions.run" --help', files, folders) == {
+        "kpi_store/questions/run.py"}
+    assert release_paths_in("powershell", "python -m `\n  kpi_store.questions.run", files, folders) == {
+        "kpi_store/questions/run.py"}
+    assert release_paths_in("powershell", "Get-Content KPI_Store\\Examples\\Cut\\R.json", files, folders) == {
+        "kpi_store/examples/cut/r.json"}
+    cmd = "REM type kpi_store/tests/old.json\n:: type kpi_store\\tests\\old.json\ntype release.json\n"
+    assert release_paths_in("cmd", cmd, files, folders) == {"release.json"}
+    python = ('open("kpi_store\\\\tests\\\\old.json")  # a doubled backslash in a Python string\n'
+              'print(1)  # kpi_store/cut.py\n'
+              'sys.path.insert(0, "tools")\nfrom newest import newest_version\n')
+    assert release_paths_in("python", python, files, folders) == {
+        "kpi_store/tests/old.json", "tools", "tools/newest.py"}
+    assert release_paths_in("python", 'print("row #", open("kpi_store/tests/old.json"))', files, folders) == {
+        "kpi_store/tests/old.json"}
+    assert release_paths_in("python", "print(1)# kpi_store/tests/old.json", files, folders) == set()
+    assert release_paths_in("bash", "echo a # b \\\nls release.json", files, folders) == {"release.json"}
+    assert release_paths_in("powershell", "python -mkpi_store.questions.run --help", files, folders) == {
+        "kpi_store/questions/run.py"}
+    assert release_paths_in("bash", "cat kpi_store//tests/../examples/cut/r.json", files, folders) == {
+        "kpi_store/examples/cut/r.json"}
+    assert release_paths_in("powershell", 'python -c "import kpi_store.cut; from kpi_store import questions"',
+                            files, folders) == {"kpi_store", "kpi_store/cut.py", "kpi_store/questions"}
+    assert release_paths_in("bash", "(cd kpi_store/questions && python run.py)", files, folders) == {
+        "kpi_store/questions", "kpi_store/questions/run.py"}
+    assert release_paths_in("powershell", "python run.py", files, folders, cwd="kpi_store/questions") == {
+        "kpi_store/questions/run.py"}
+    assert moved_to("powershell", "cd kpi_store\\questions", folders) == "kpi_store/questions"
+    assert moved_to("bash", "cd kpi_store/questions", folders) == ""
+    files |= {"kpi_store/tests/test_a.py", "kpi_store/tests/conftest.py", "reg/ask.py", "reg/queries/q1-x.rq"}
+    folders |= {"reg", "reg/queries"}
+    assert release_paths_in("bash", "python -m pytest -q kpi_store/tests/", files, folders) == {
+        "kpi_store/tests", "kpi_store/tests/test_a.py", "kpi_store/tests/conftest.py"}
+    assert release_paths_in("bash", "(cd reg && python ask.py q1-x)", files, folders) == {
+        "reg", "reg/ask.py", "reg/queries/q1-x.rq"}
+
+
+def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
+    """A colleague runs the shared folder's documents in the shared folder. A runnable block that names a file of
+    the release, such as the made-up report the cut examples read, fails there when the bundle leaves that file
+    out. The blocks are read as the document test reads them, from the Markdown documents and the pages written by
+    hand. A folder that a block names ships when the bundle ships a file in it. A path built from parts is not
+    found, so the test can miss one; what it names is a path of the release that the bundle leaves out."""
+    from doc_snippets_parts.extract import documents, extract
+    from doc_snippets_parts.pages import extract_html, html_documents, is_page
+
+    files = set(tracked())
+    folders = {"/".join(p.split("/")[:i]) for p in files for i in range(1, p.count("/") + 1)}
+    has = holds(sorted(set(shipped) | msb.REWRITTEN))
+    missing = set()
+    for doc in documents(ROOT) + html_documents(ROOT):
+        if doc not in shipped:
+            continue
+        reader = extract_html if is_page(doc) else extract
+        blocks, _ = reader(doc, (ROOT / doc).read_text(encoding="utf-8"))
+        where = {}                                  # the folder each context's last block left it in
+        for block in blocks:
+            if block.tag == "run":
+                context = (block.scope, block.value)
+                cwd = where.get(context, "")
+                missing |= {f"{block.where}: {path}" for path in release_paths_in(block.lang, block.body, files, folders, cwd)
+                            if not has(path) and (doc, path) not in RUNS_A_LEFT_OUT_TOOL}
+                where[context] = moved_to(block.lang, block.body, folders, cwd)
+    assert sorted(missing) == []
+
+
+# Files that a shipped document's runnable block reads through a path it builds from parts, which the test above
+# cannot see: (the document, the file, words of the block that build the path). The words keep the entry honest:
+# when the block stops building that path, the test fails and this list must change with it.
+READ_BY_A_BUILT_PATH = [
+    ("HOW-TO-UPDATE.md", f"{O}/kpi/measure-details.csv", ['ontology / "kpi" / "measure-details.csv"']),
+    ("HOW-TO-UPDATE.md", "kpi-intake/examples/rm-margin-per-barrel.json",
+     ['Path("kpi-intake/examples")', '(examples / "rm-margin-per-barrel.json")']),
+    ("HOW-TO-UPDATE.md", "kpi_store/upgrade-paths.txt", ['newer / "kpi_store" / "upgrade-paths.txt"']),
+]
+
+
+def test_each_file_a_block_reads_by_a_built_path_ships(shipped):
+    has = holds(sorted(set(shipped) | msb.REWRITTEN))
+    for doc, path, words in READ_BY_A_BUILT_PATH:
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert doc in shipped and all(w in text for w in words), f"{doc} no longer builds the path {path}; update this list"
+        assert has(path), f"{doc} reads {path}, which the bundle leaves out"
+
+
+def test_each_modules_newest_package_ships_whole(shipped):
+    """The guides read each module's newest package by a path they build from its version, as the walkthrough's
+    SPARQL example and the ontology guide's hop query and manifest check do."""
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import newest_version
+    modules = sorted(p.name for p in (ROOT / O / "releases").iterdir() if p.is_dir() and p.name != "previous")
+    newest = [f"{O}/releases/{m}/{newest_version(m)}/" for m in modules]
+    left_out = sorted(f for f in tracked() for folder in newest if f.startswith(folder) and f not in shipped)
+    assert left_out == []
 
 
 def test_the_module_table_lists_every_released_module():

@@ -20,7 +20,7 @@ The order is 1.2.0, 1.2.1-correction.1, 1.2.1-correction.2, 1.2.2. One function 
 Run the tool from the release's top folder. It needs Python 3.11 or later with `rdflib`, `pyshacl` and `openpyxl`. It needs no Java, no bash and no Git.
 
 ```powershell run=release-copy
-python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --decisions kpi_store/tests/fixtures/cut/cleared-decisions.csv --approver "the ontology owner" --plan
+python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --decisions kpi_store/examples/cut/cleared-decisions.csv --approver "the ontology owner" --plan
 ```
 
 ```text expect
@@ -31,7 +31,7 @@ The cut applies (4):
 The cut also rebuilds the KPI intake pack (kpi-intake/), whose pick lists come from these packages.
 ```
 
-The example names the made-up report and decisions that ship with the tests, and `--plan` changes nothing. For your report, name its two files and leave `--plan` out. `HOW-TO-UPDATE.md`, "See the cut by itself", runs the whole cut on the same report.
+The example names the made-up report and decisions in `kpi_store/examples/cut/`, and `--plan` changes nothing. For your report, name its two files and leave `--plan` out. `HOW-TO-UPDATE.md`, "See the cut by itself", runs the whole cut on the same report.
 
 - `--report` names the report's JSON file. To use decisions written in a CSV file, add `--decisions` and that file, or give the CSV file as `--report` when the JSON file of the same name lies beside it.
 - `--approver` is optional. Write the role or the initials of the person who cleared the report, such as "the ontology owner". The tool refuses anything else: it takes letters, digits, spaces, dots, hyphens and apostrophes, at most 60 characters, at least one letter, and no number of four digits or more. The same rule holds for the "decided by" of each row in the report. The record is committed, so it must hold no address and no phone number.

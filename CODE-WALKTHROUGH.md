@@ -96,6 +96,7 @@ Its folders:
 - `intake/`: the code of the forms: the check, and the builders of the page and the workbook.
 - `ai/`: the optional AI help of `propose`. It is off until your IT approves a provider.
 - `notebook/`: the Databricks notebook that loads the release on the Databricks side.
+- `examples/cut/`: a made-up discovery report and the decisions that clear it. The guides run the cut tool on them.
 
 The full release also holds the tests of these commands, in the folder `tests`, and the build team's own questions, in the folder `questions`.
 
