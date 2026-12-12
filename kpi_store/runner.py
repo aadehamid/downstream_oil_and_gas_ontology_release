@@ -595,11 +595,16 @@ def last_attempt(tasks):
     """Returns the task run of the notebook task's last attempt, or {} when the run lists none.
 
     When Databricks retries a task by itself, the run lists one task run for each attempt, under the same task key.
-    The runner reads the last attempt's output: its summary if it succeeded, its error if it failed. The last attempt
-    is the one with the highest attempt_number, then the latest start_time, then the last listed. A field counts only
-    when every task run has it, because Databricks may leave either out."""
+    The runner reads the last attempt's output: its summary if it succeeded, its error if it failed. Databricks stops
+    retrying after a success, so an attempt that succeeded is the last one. Among the others, the last attempt is the
+    one with the highest attempt_number, then the latest start_time, then the last listed. Databricks may leave either
+    field out, so a field counts only when every task run has it."""
     fields = [f for f in ("attempt_number", "start_time") if all(isinstance(task.get(f), int) for task in tasks)]
-    return max(enumerate(tasks), key=lambda item: (*(item[1][f] for f in fields), item[0]), default=(0, {}))[1]
+    def order(item):
+        index, task = item
+        succeeded = (task.get("state") or {}).get("result_state") == "SUCCESS"
+        return (succeeded, *(task[f] for f in fields), index)
+    return max(enumerate(tasks), key=order, default=(0, {}))[1]
 
 
 def step_notebook(ctx):

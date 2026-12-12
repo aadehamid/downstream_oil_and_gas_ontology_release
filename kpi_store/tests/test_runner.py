@@ -429,15 +429,25 @@ def test_a_task_that_databricks_retried_is_read_from_its_last_attempt(setup, tas
     ([{"run_id": 7002, "attempt_number": 1, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7002"),
     ([{"run_id": 7002, "attempt_number": 1, "start_time": 2}, {"run_id": 7003, "attempt_number": 1, "start_time": 1}], "7002"),
     # A field that one task run leaves out is not compared: here the retry has no attempt number, so its start decides.
-    ([{"run_id": 7002, "attempt_number": 0, "start_time": 1}, {"run_id": 7003, "start_time": 2}], "7003"),
+    ([{"run_id": 7003, "start_time": 2}, {"run_id": 7002, "attempt_number": 0, "start_time": 1}], "7003"),
     ([{"run_id": 7002, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7003"),
     ([{"run_id": 7003, "attempt_number": 1}, {"run_id": 7002, "attempt_number": 0, "start_time": 1}], "7003"),
+    ([{"run_id": 7002, "attempt_number": 1, "start_time": 5}, {"run_id": 7003, "attempt_number": 1}], "7003"),
 ], ids=["start time", "list order", "attempt before start time", "equal attempts, later start listed first",
-        "retry without attempt number", "first attempt without attempt number", "retry without start time"])
+        "retry without attempt number", "first attempt without attempt number", "retry without start time",
+        "equal attempts, one start time"])
 def test_the_last_attempt_is_the_highest_attempt_number_then_the_latest_start_then_the_last_listed(setup, tasks, read):
     run = databricks(LOADED, tasks=tasks)
     runner.step_notebook(setup.make(run))
     assert [c[3] for c in run.calls if c[2] == "get-run-output"] == [read]
+
+
+def test_an_attempt_that_succeeded_is_read_when_the_task_runs_give_no_order(setup):
+    # Both order fields left out, and the retry listed first: only the attempts' results tell them apart.
+    bare = [{k: v for k, v in task.items() if k not in ("attempt_number", "start_time")} for task in (RETRY, FAILED_ATTEMPT)]
+    run = databricks(None, tasks=bare, outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
 
 
 def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
