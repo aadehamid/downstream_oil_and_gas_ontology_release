@@ -390,9 +390,10 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
             folder = ontology / "releases" / module / version
             folder.mkdir(parents=True)
             (folder / f"{module}.ttl").write_text(f'<urn:{module}> <urn:version> "{version}" .\n', encoding="utf-8")
-            digest = hashlib.sha256((folder / f"{module}.ttl").read_bytes()).hexdigest()
-            (folder / "manifest.json").write_text(json.dumps(
-                {"files": {f"{module}.ttl": digest if (module, version) == ("kpi", newest) else "0" * 64}}), encoding="utf-8")
+            (folder / "CHANGELOG.md").write_text(f"# {module} {version}\n", encoding="utf-8")
+            files = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                     if (module, version) == ("kpi", newest) else "0" * 64 for name in (f"{module}.ttl", "CHANGELOG.md")}
+            (folder / "manifest.json").write_text(json.dumps({"files": files}), encoding="utf-8")
             if version != newest and old_moved:
                 (ontology / "releases" / "previous" / module).mkdir(exist_ok=True)
                 shutil.move(folder, ontology / "releases" / "previous" / module / version)
@@ -412,8 +413,9 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
     assert check, "the manifest check must run from business_architecture/ontology"
     run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
     assert (run.returncode, run.stdout) == (0, "True\n"), run.stderr
-    # The same check on the same folder with one changed byte says False, so it read that manifest and its file.
-    (ontology / "releases" / "kpi" / kpi_newest / "kpi.ttl").write_text("changed\n", encoding="utf-8")
+    # One changed byte in one of the folder's two files makes the check say False.
+    changed = ontology / "releases" / "kpi" / kpi_newest / "kpi.ttl"
+    changed.write_bytes(changed.read_bytes().replace(b"<urn:kpi>", b"<urn:kpj>"))
     run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
     assert (run.returncode, run.stdout) == (0, "False\n"), run.stderr
 
