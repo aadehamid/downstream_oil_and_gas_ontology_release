@@ -203,6 +203,18 @@ def test_a_bash_block_runs_in_the_bash_that_the_kpi_store_picks(tmp_path, monkey
     assert result.failures == ["guide.md:1: bash is not installed, so the block cannot run"]
 
 
+def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path, monkeypatch):
+    # A test that unpacks the release zip leaves a package named kpi_store behind, loaded from a folder that is gone.
+    import types
+    gone = types.ModuleType("kpi_store")
+    gone.__file__, gone.__path__ = str(tmp_path / "gone" / "kpi_store" / "__init__.py"), [str(tmp_path / "gone" / "kpi_store")]
+    monkeypatch.setitem(sys.modules, "kpi_store", gone)
+    for name in [n for n in sys.modules if n.startswith("kpi_store.")]:
+        monkeypatch.delitem(sys.modules, name)
+    result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
+    assert result.failures == [] and sys.modules["kpi_store"] is gone
+
+
 def test_a_run_block_may_expect_another_exit_status(tmp_path):
     good = check(tmp_path, fence("python run=scratch exit=2 status-only", "raise SystemExit(2)"))
     assert good.failures == []

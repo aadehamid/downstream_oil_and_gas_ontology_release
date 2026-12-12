@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .extract import no_git_env, tree_entries
-from .registry import NESTED, NESTED_FILE, ROOT, Context
+from .registry import NESTED, NESTED_FILE, Context, tree_module
 
 # After a block passes its time limit and is stopped, its output is read for this long at most. A process that
 # got away may still hold the pipe open, and the check must not wait for it.
@@ -45,10 +45,7 @@ _QUOTED_MARKS = set("$`%")
 def find_bash():
     """The bash a bash block runs in: kpi_store.setup_check's choice. On Windows that is Git Bash and never the
     bash.exe in System32, which starts the Linux subsystem and may come first on PATH. None when there is none."""
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
-    from kpi_store import setup_check
-    return setup_check.find_bash()
+    return tree_module("kpi_store.setup_check").find_bash()
 
 
 def command_lines(lang: str, body: str) -> list:

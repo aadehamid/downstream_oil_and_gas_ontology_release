@@ -1206,8 +1206,9 @@ class CheckScriptWithoutGit(CheckScriptSkeleton):
         bin_dir = os.path.join(os.path.dirname(self.tmp), f"bin-{os.path.basename(self.tmp)}")
         os.makedirs(bin_dir, exist_ok=True)
         self.addCleanup(shutil.rmtree, bin_dir)
-        for tool in ("bash", "dirname", "grep", "python3", "uv", "find", "mkdir", "chmod"):
-            found = shutil.which(tool)
+        others = ("dirname", "grep", "python3", "uv", "find", "mkdir", "chmod")
+        found_tools = {"bash": BASH, **{tool: shutil.which(tool) for tool in others}}
+        for tool, found in found_tools.items():
             if found:
                 try:
                     os.symlink(found, os.path.join(bin_dir, tool))

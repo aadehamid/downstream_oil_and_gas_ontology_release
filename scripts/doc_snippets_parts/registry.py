@@ -3,13 +3,37 @@ documents' examples describe."""
 from __future__ import annotations
 
 import hashlib
+import importlib
 import re
+import sys
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "scripts" / "doc_snippets.toml"
+
+
+def tree_module(name):
+    """A module of this tree's kpi_store package, such as kpi_store.setup_check. Another copy of the package may
+    already be loaded, from a folder that is gone: a test that unpacks the release zip leaves one behind. So a
+    package loaded from outside this tree is set aside while this one is imported, and put back afterwards."""
+    root = str(ROOT.resolve())
+    ours = lambda n: n == "kpi_store" or n.startswith("kpi_store.")   # noqa: E731
+    held = {n: m for n, m in sys.modules.items()
+            if ours(n) and not str(getattr(m, "__file__", "") or "").startswith(root)}
+    if "kpi_store" not in held:
+        held = {}
+    saved = {n: sys.modules.pop(n) for n in [n for n in sys.modules if ours(n)]} if held else {}
+    sys.path.insert(0, root)
+    try:
+        return importlib.import_module(name)
+    finally:
+        sys.path.remove(root)
+        if saved:
+            for n in [n for n in sys.modules if ours(n)]:
+                del sys.modules[n]
+            sys.modules.update(saved)
 
 TAGS = ("run", "expect", "skip", "file", "excerpt", "usage", "parse", "nested")
 RUN_LANGS = ("bash", "sh", "python", "powershell", "cmd")

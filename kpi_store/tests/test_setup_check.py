@@ -132,9 +132,15 @@ def _names_bash(node):
 
 
 def _bash_names(tree):
-    """The names a module assigns a value that names bash: exe = "bash.exe" if os.name == "nt" else "bash"."""
-    return {target.id for node in ast.walk(tree) if isinstance(node, ast.Assign) and _names_bash(node.value)
-            for target in node.targets if isinstance(target, ast.Name)}
+    """The names a module gives a value that names bash: exe = "bash.exe" if os.name == "nt" else "bash", or the
+    loop name in for tool in ("git", "bash")."""
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and _names_bash(node.value):
+            names |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+        elif isinstance(node, (ast.For, ast.comprehension)) and _names_bash(node.iter):
+            names |= {name.id for name in ast.walk(node.target) if isinstance(name, ast.Name)}
+    return names
 
 
 def _bash_lookups(node, names, function=None, bash_names=frozenset()):
@@ -191,6 +197,7 @@ def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
     assert found('lookup = shutil.which\nlookup("bash")\n') == [2]
     assert found('shutil.which("bash.exe" if os.name == "nt" else "bash")\n') == [1]
     assert found('exe = "bash.exe" if os.name == "nt" else "bash"\nBASH = shutil.which(exe)\n') == [2]
+    assert found('for tool in ("git", "bash"):\n    tools[tool] = shutil.which(tool)\n') == [2]
     assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
 
 
