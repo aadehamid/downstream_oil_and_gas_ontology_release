@@ -374,8 +374,9 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
 def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
     as shipped, after a cut of another change, whose versions are corrections already, and after a cut that renamed
-    ChangeValue already, as the runbook's first cut on the sandbox does. The first plan is the cut tool's own, on
-    this tree; the other two change only what those cuts change: the versions, and R002's outcome."""
+    ChangeValue already, as the runbook's first cut on the sandbox does. The plans are written by the cut tool's
+    describe, with each row's outcome from the cut's own _item on this tree's tables. The versions start from the
+    release as shipped, so the test holds in a copy that has had cuts of its own, where the full check runs it too."""
     import json
 
     from doc_snippets_parts.match import output_matches
@@ -383,30 +384,30 @@ def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     from kpi_store import cut
 
     sys.path.insert(0, str(ROOT / O / "release"))
-    from newest import correction_version, newest_version
+    from newest import correction_version
 
     page = f"{O}/epm-walkthrough.html"
     blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
     plan = next(i for i, b in enumerate(blocks) if b.tag == "run" and "cleared-report.json --plan" in b.body)
     expected = blocks[plan + 1].body
     report = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
-    report["release"] = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
-    report["ontology"] = {module: newest_version(module) for module in report["ontology"]}
     report["run"]["id"] = "20261212T120000Z-1a2b3c4d"
     r002 = next(r for r in report["rows"] if r["id"] == "R002")
     r002["decision"], r002["decided_by"] = "accept", "the ontology owner"
-    shipped = cut.plan(report, ROOT)
-    assert shipped.versions, "the cut of the made-up report writes versions in this tree"
-    after_another = cut.Plan(report, shipped.items, {m: (new, correction_version(new)) for m, (_, new) in shipped.versions.items()},
-                             shipped.tables, intake=shipped.intake)
-    held = [cut.Item(i.row, "already applied", "the ontology holds this change already") if i.row is r002 else i
-            for i in shipped.items]
-    after_the_runbook = cut.Plan(report, held, {}, shipped.tables, intake=shipped.intake)
-    for made in (shipped, after_another, after_the_runbook):
-        text = "\n".join(cut.describe(made)) + "\n"
-        assert output_matches(expected, text), text
-    assert "-correction.2" in "\n".join(cut.describe(after_another))
-    assert "No row changes the ontology" in "\n".join(cut.describe(after_the_runbook))
+    items = [cut._item(row, cut.Tables(ROOT)) for row in report["rows"]]
+    at = next(i for i, item in enumerate(items) if item.row is r002)
+    table = r002["object"]
+    applied = cut.Item(r002, "apply", f"column ChangeValue of {table} becomes Change_Value_Amount", True, "Change_Value_Amount")
+    held = cut.Item(r002, "already applied", "the ontology holds this change already")
+    assert items[at].outcome in ("apply", "already applied")
+    shipped = {"data-product": "1.2.0", "logical-model": "1.0.0", "technical-graph": "1.1.0", "value-stream": "1.2.0",
+               "integration": "2.5.0"}
+    first = {m: (v, correction_version(v)) for m, v in shipped.items()}
+    second = {m: (new, correction_version(new)) for m, (_, new) in first.items()}
+    for r002_item, versions in ((applied, first), (applied, second), (held, {})):
+        lines = cut.describe(cut.Plan(report, items[:at] + [r002_item] + items[at + 1:], versions, None, intake=True))
+        assert output_matches(expected, "\n".join(lines) + "\n"), lines
+        assert all(f"  {m} {old} -> {new}" in lines for m, (old, new) in versions.items())
 
 
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
