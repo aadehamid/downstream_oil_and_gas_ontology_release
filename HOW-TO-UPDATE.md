@@ -121,7 +121,7 @@ The second difference is the version. A second correction to the same module cou
 
 ### See the cut by itself
 
-The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report in `kpi_store/examples/cut/`. It is the report of a made-up workspace in the sandbox's shapes, and it reads the versions this release shipped with: after a release gives `data-product` a new version, the tool refuses it and names both versions. Do this in a copy of the release folder, never in the folder you load from.
+The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report in `kpi_store/examples/cut/`. It is the report of a made-up workspace in the sandbox's shapes, and it reads the versions this release shipped with. In a folder where the release steps have since given `data-product` a new version, the tool refuses it and names both versions. Do this in a copy of the release folder, never in the folder you load from.
 
 1. Ask for the plan of the report as the notebook wrote it, with no decision. The tool refuses it, because the row that blocks has no decision.
 

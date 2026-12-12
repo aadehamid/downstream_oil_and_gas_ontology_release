@@ -1043,15 +1043,17 @@ spaces = []                        # space IDs to read; empty means every space 
 
   <h3 class="rise" data-ss-id="load-loop">Correct, cut, reload</h3>
   <p class="rise">The ontology changes to follow the platform only through this loop. The load stops and writes a report. A person clears it. The cut tool, <code>kpi_store/cut.py</code>, turns the cleared report into a correction version. The next run loads that version, and its comparison passes. Nobody edits a released package by hand.</p>
-  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read. The tool refuses a report of another release, or one that read another <code>data-product</code> version than the folder holds, because its rows describe the tables of that version. This script copies the made-up report to a folder of its own beside the release and gives the copy this folder's release and versions, as a discovery run on this folder would:</p>
+  <p class="rise"><code>--plan</code> shows what a cut would do and changes nothing. The release holds a made-up report in the client platform's shapes, in <code>kpi_store/examples/cut/</code>. A report names the release and the module versions its discovery run read. The tool refuses a report of another release, or one that read another <code>data-product</code> version than the folder holds, because its rows describe the tables of that version. This script copies the made-up report to a folder of its own beside the release and gives the copy this folder's release and its newest version of each module the report names, as a discovery run on this folder would:</p>
 <pre data-snippet="python run=release-copy status-only"><code>import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, "business_architecture/ontology/release")
+from newest import newest_version   # each module's newest package, in the release scripts' one order of versions
 
 report = json.loads(Path("kpi_store/examples/cut/discovery-report.json").read_text(encoding="utf-8"))
 report["release"] = json.loads(Path("release.json").read_text(encoding="utf-8"))["release"]
-# A module's folder in releases/ holds its newest package. A release moves the one before to releases/previous/.
-packages = Path("business_architecture/ontology/releases").glob("*/*/manifest.json")
-report["ontology"] = {manifest.parent.parent.name: manifest.parent.name for manifest in packages}
+report["ontology"] = {module: newest_version(module) for module in report["ontology"]}
 Path("../made-up-report").mkdir(exist_ok=True)
 Path("../made-up-report/discovery-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
   <p class="rise">No row of the report has a decision yet, so the tool refuses it:</p>
