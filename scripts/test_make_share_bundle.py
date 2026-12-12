@@ -355,6 +355,43 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     assert found == []
 
 
+# Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
+# builders and the two browser checks. The folder's copies of these documents still show the commands.
+RUNS_A_LEFT_OUT_TOOL = {
+    ("kpi-intake/README.md", "kpi_store/intake/browser_check.py"),
+    ("viewer/README.md", f"{O}/viewer/build.py"),
+    ("viewer/README.md", f"{O}/viewer/build_horoi.py"),
+    ("viewer/README.md", f"{O}/viewer/browser_check.py"),
+}
+
+
+def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
+    """A colleague runs the shared folder's documents in the shared folder. A runnable block that names a file of
+    the release, such as the made-up report the cut examples read, fails there when the bundle leaves that file
+    out. The blocks are read as the document test reads them, from the Markdown documents and the pages written by
+    hand. A folder that a block names ships when the bundle ships a file in it."""
+    from doc_snippets_parts.extract import documents, extract
+    from doc_snippets_parts.pages import extract_html, html_documents
+
+    files = set(tracked())
+    has = holds(sorted(set(shipped) | msb.REWRITTEN))
+    missing = set()
+    for doc in documents(ROOT) + html_documents(ROOT):
+        if doc not in shipped:
+            continue
+        reader = extract_html if doc.endswith(".html") else extract
+        blocks, _ = reader(doc, (ROOT / doc).read_text(encoding="utf-8"))
+        for block in blocks:
+            if block.tag != "run":
+                continue
+            for path in msb.PATH.findall(block.body):
+                path = path.rstrip("/.")
+                is_release_path = path in files or any(f.startswith(path + "/") for f in files)
+                if is_release_path and not has(path) and (doc, path) not in RUNS_A_LEFT_OUT_TOOL:
+                    missing.add(f"{block.where}: {path}")
+    assert sorted(missing) == []
+
+
 def test_the_module_table_lists_every_released_module():
     releases = ROOT / O / "releases"
     modules = sorted(p.name for p in releases.iterdir() if p.is_dir() and p.name != "previous")

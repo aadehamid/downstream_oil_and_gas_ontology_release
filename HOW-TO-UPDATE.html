@@ -265,12 +265,12 @@ enterprise: &lt;what the copy did&gt;
 the steps that ran passed; left out: cut, check, zip, volume, upload, notebook, report, fuseki, neo4j (not run, so not checked)</code></pre></li></ol>
 <p>The second difference is the version. A second correction to the same module counts up: <code>1.2.1-correction.2</code>.</p>
 <h3 id="see-the-cut-by-itself">See the cut by itself<a class="hl" href="#see-the-cut-by-itself" aria-label="Link to this section">#</a></h3>
-<p>The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report that ships with the tests. It is the report of a made-up workspace in the sandbox's shapes. Do this in a copy of the release folder, never in the folder you load from.</p>
+<p>The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report in <code>kpi_store/examples/cut/</code>. It is the report of a made-up workspace in the sandbox's shapes, and it reads the versions this release shipped with: after a release gives <code>data-product</code> a new version, the tool refuses it and names both versions. Do this in a copy of the release folder, never in the folder you load from.</p>
 <ol><li>Ask for the plan of the report as the notebook wrote it, with no decision. The tool refuses it, because the row that blocks has no decision.
-<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --plan</code></pre>
+<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --plan</code></pre>
 <pre><code class="lang-text">CutRefused: the report is not cleared. Rows that block the load and have no decision: R002</code></pre></li></ol>
 <ol start="2"><li>Ask for the plan with the cleared decisions. <code>cleared-decisions.csv</code> accepts the renamed column, the two case-only spellings and the second source. <code>--plan</code> changes nothing.
-<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --decisions kpi_store/tests/fixtures/cut/cleared-decisions.csv --plan</code></pre>
+<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --decisions kpi_store/examples/cut/cleared-decisions.csv --plan</code></pre>
 <pre><code class="lang-text">Discovery run 20261111T120000Z-0a1b2c3d of KPI Store 1.2: 28 rows.
 The cut applies (4):
   R001 column-case: column assessment_amount of idp_sbx.gold_commercial_core.mips_mpr_executive_summary_fact becomes Assessment_Amount (case only)
@@ -293,7 +293,7 @@ Versions the cut writes:
   integration 2.5.0 -&gt; 2.5.1-correction.1
 The cut also rebuilds the KPI intake pack (kpi-intake/), whose pick lists come from these packages.</code></pre></li></ol>
 <ol start="3"><li>Cut. At the first prompt type <code>Change_Value_Amount</code>, which confirms the breaking change. At the second prompt type <code>yes</code>.
-<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --decisions kpi_store/tests/fixtures/cut/cleared-decisions.csv --approver "the ontology owner"</code></pre>
+<pre><code class="lang-powershell">python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --decisions kpi_store/examples/cut/cleared-decisions.csv --approver "the ontology owner"</code></pre>
 <pre><code class="lang-text">...
 Done. The record is business_architecture/ontology/discovery-runs/20261111T120000Z-0a1b2c3d.md; the cut changed &lt;count&gt; files.
 Run the full check before you load: bash scripts/check.sh (on Windows, in Git Bash; the runner does it).</code></pre></li></ol>
