@@ -555,6 +555,36 @@ def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
     assert sorted(missing) == []
 
 
+# Files that a shipped document's runnable block reads through a path it builds from parts, which the test above
+# cannot see: (the document, the file, words of the block that build the path). The words keep the entry honest:
+# when the block stops building that path, the test fails and this list must change with it.
+READ_BY_A_BUILT_PATH = [
+    ("HOW-TO-UPDATE.md", f"{O}/kpi/measure-details.csv", ['ontology / "kpi" / "measure-details.csv"']),
+    ("HOW-TO-UPDATE.md", "kpi-intake/examples/rm-margin-per-barrel.json",
+     ['Path("kpi-intake/examples")', '(examples / "rm-margin-per-barrel.json")']),
+    ("HOW-TO-UPDATE.md", "kpi_store/upgrade-paths.txt", ['newer / "kpi_store" / "upgrade-paths.txt"']),
+]
+
+
+def test_each_file_a_block_reads_by_a_built_path_ships(shipped):
+    has = holds(sorted(set(shipped) | msb.REWRITTEN))
+    for doc, path, words in READ_BY_A_BUILT_PATH:
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert doc in shipped and all(w in text for w in words), f"{doc} no longer builds the path {path}; update this list"
+        assert has(path), f"{doc} reads {path}, which the bundle leaves out"
+
+
+def test_each_modules_newest_package_ships_whole(shipped):
+    """The guides read each module's newest package by a path they build from its version, as the walkthrough's
+    SPARQL example and the ontology guide's hop query and manifest check do."""
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import newest_version
+    modules = sorted(p.name for p in (ROOT / O / "releases").iterdir() if p.is_dir() and p.name != "previous")
+    newest = [f"{O}/releases/{m}/{newest_version(m)}/" for m in modules]
+    left_out = sorted(f for f in tracked() for folder in newest if f.startswith(folder) and f not in shipped)
+    assert left_out == []
+
+
 def test_the_module_table_lists_every_released_module():
     releases = ROOT / O / "releases"
     modules = sorted(p.name for p in releases.iterdir() if p.is_dir() and p.name != "previous")
