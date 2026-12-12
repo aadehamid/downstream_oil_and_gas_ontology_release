@@ -121,12 +121,12 @@ The second difference is the version. A second correction to the same module cou
 
 ### See the cut by itself
 
-The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report that ships with the tests. It is the report of a made-up workspace in the sandbox's shapes. Do this in a copy of the release folder, never in the folder you load from.
+The runner calls the cut tool for you. To see what a cut does, run the tool on the made-up report in `kpi_store/examples/cut/`. It is the report of a made-up workspace in the sandbox's shapes, and it reads the versions this release shipped with. In a folder where the release steps have since given `data-product` a new version, the tool refuses it and names both versions. Do this in a copy of the release folder, never in the folder you load from.
 
 1. Ask for the plan of the report as the notebook wrote it, with no decision. The tool refuses it, because the row that blocks has no decision.
 
    ```powershell run=correction exit=1
-   python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --plan
+   python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --plan
    ```
 
    ```text expect
@@ -136,7 +136,7 @@ The runner calls the cut tool for you. To see what a cut does, run the tool on t
 2. Ask for the plan with the cleared decisions. `cleared-decisions.csv` accepts the renamed column, the two case-only spellings and the second source. `--plan` changes nothing.
 
    ```powershell run=correction
-   python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --decisions kpi_store/tests/fixtures/cut/cleared-decisions.csv --plan
+   python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --decisions kpi_store/examples/cut/cleared-decisions.csv --plan
    ```
 
    ```text expect
@@ -166,7 +166,7 @@ The runner calls the cut tool for you. To see what a cut does, run the tool on t
 3. Cut. At the first prompt type `Change_Value_Amount`, which confirms the breaking change. At the second prompt type `yes`.
 
    ```powershell run=correction types="Change_Value_Amount,yes"
-   python -m kpi_store.cut --report kpi_store/tests/fixtures/cut/discovery-report.json --decisions kpi_store/tests/fixtures/cut/cleared-decisions.csv --approver "the ontology owner"
+   python -m kpi_store.cut --report kpi_store/examples/cut/discovery-report.json --decisions kpi_store/examples/cut/cleared-decisions.csv --approver "the ontology owner"
    ```
 
    ```text expect
