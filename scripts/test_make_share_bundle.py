@@ -296,6 +296,19 @@ def test_the_walkthrough_names_no_folder_that_a_release_moves():
                   if re.search(r"(^|/)\d+\.\d+\.\d+/", n) and "releases/previous/" not in whole) == []
 
 
+def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves():
+    """Part 1 of epm-walkthrough.html explains the release a reader has, and its commands run on that release.
+    HOW-TO-UPDATE.md ("What you can ignore") leaves out only Part 2, so Part 1 must stay true after the reader's
+    first release, which moves the old version folder to releases/previous/. Name a version folder with a
+    placeholder, such as <version>, or with a * in a command."""
+    page = (ROOT / O / "epm-walkthrough.html").read_text(encoding="utf-8")
+    part_1, found = page.split('<section id="build"', 1)[0], []
+    for m in re.finditer(r"releases/([\w-]+)/\d+\.\d+\.\d+/", part_1):
+        if m.group(1) != "previous":
+            found.append(f"line {part_1.count(chr(10), 0, m.start()) + 1}: {m.group(0)}")
+    assert found == []
+
+
 def test_the_module_table_lists_every_released_module():
     releases = ROOT / O / "releases"
     modules = sorted(p.name for p in releases.iterdir() if p.is_dir() and p.name != "previous")
