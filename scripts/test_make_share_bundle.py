@@ -375,8 +375,10 @@ def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
     as shipped, after a cut of another change, whose versions are corrections already, and after a cut that renamed
     ChangeValue already, as the runbook's first cut on the sandbox does. The plans are written by the cut tool's
-    describe, with each row's outcome from the cut's own _item on this tree's tables. The versions start from the
-    release as shipped, so the test holds in a copy that has had cuts of its own, where the full check runs it too."""
+    describe. R002 is accepted, as the walkthrough's clearing block does (the next test checks that block); the other
+    rows have no decision, and the cut's own _item gives their outcome without reading any tables. R002's two outcomes
+    and the versions, from the release as shipped, are written here, so the test holds in a copy that has had cuts of
+    its own, where the full check runs it too."""
     import json
 
     from doc_snippets_parts.match import output_matches
@@ -414,8 +416,9 @@ def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
 def test_the_walkthroughs_cut_example_gives_its_copy_this_folders_release_and_a_run_of_its_own(tmp_path):
     """The walkthrough's first cut block copies the made-up report and stamps it as a discovery run on this folder
     would: this folder's release, its newest version of each module, and a run of its own, so that a folder that has
-    cut the made-up report before takes the copy as a new run. The block runs here as the document test runs it, from
-    the top folder, with its output folder moved into the test's own."""
+    cut the made-up report before takes the copy as a new run. Its next block accepts R002 in that copy and saves it
+    as the cleared report. The blocks run here as the document test runs them, from the top folder, with their
+    output folder moved into the test's own; the setup runs twice, and each run is a new one."""
     import json
     import re
 
@@ -427,19 +430,32 @@ def test_the_walkthroughs_cut_example_gives_its_copy_this_folders_release_and_a_
 
     page = f"{O}/epm-walkthrough.html"
     blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
-    setup = next(b for b in blocks if b.tag == "run" and b.lang == "python" and "../made-up-report/discovery-report.json" in b.body)
+    python = [b for b in blocks if b.tag == "run" and b.lang == "python" and "../made-up-report/" in b.body]
+    setup = next(b for b in python if "../made-up-report/discovery-report.json\").write_text" in b.body)
+    clear = next(b for b in python if "../made-up-report/cleared-report.json" in b.body)
     out = tmp_path / "made-up-report"
-    body = setup.body.replace("../made-up-report", out.as_posix())
-    assert body != setup.body
-    subprocess.run([sys.executable, "-c", body], cwd=ROOT, check=True)
-    made = json.loads((out / "discovery-report.json").read_text(encoding="utf-8"))
+    def run(block):
+        body = block.body.replace("../made-up-report", json.dumps(out.as_posix())[1:-1])
+        assert body != block.body
+        subprocess.run([sys.executable, "-c", body], cwd=ROOT, check=True)
     shipped = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
-    assert made["release"] == json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
-    assert made["ontology"] == {module: newest_version(module) for module in shipped["ontology"]}
-    assert made["run"]["id"] != shipped["run"]["id"] and cut.RUN_ID.fullmatch(made["run"]["id"])
-    stamp = re.fullmatch(r"(\d{8})T(\d{6})Z-[0-9a-f]{8}", made["run"]["id"])
-    assert stamp and made["run"]["at"].replace("-", "").replace(":", "") == f"{stamp[1]}T{stamp[2]}Z"
-    assert made["rows"] == shipped["rows"]
+    runs = set()
+    for _ in range(2):
+        run(setup)
+        made = json.loads((out / "discovery-report.json").read_text(encoding="utf-8"))
+        assert made["release"] == json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
+        assert made["ontology"] == {module: newest_version(module) for module in shipped["ontology"]}
+        assert made["rows"] == shipped["rows"]
+        stamp = re.fullmatch(r"(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z-[0-9a-f]{8}", made["run"]["id"])
+        assert stamp and cut.RUN_ID.fullmatch(made["run"]["id"])
+        assert made["run"]["at"] == "{}-{}-{}T{}:{}:{}Z".format(*stamp.groups())
+        runs.add(made["run"]["id"])
+    assert len(runs) == 2 and shipped["run"]["id"] not in runs
+    run(clear)
+    cleared = json.loads((out / "cleared-report.json").read_text(encoding="utf-8"))
+    assert cleared["run"] == made["run"] and cleared["ontology"] == made["ontology"]
+    decided = {r["id"]: r["decision"] for r in cleared["rows"] if r["decision"]}
+    assert decided == {"R002": "accept"}
 
 
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
