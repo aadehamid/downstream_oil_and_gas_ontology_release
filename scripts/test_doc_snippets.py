@@ -181,6 +181,59 @@ def test_a_bash_block_stops_at_its_first_failing_command(tmp_path):
     assert result.failures == ["guide.md:1: the block ended with exit status 1, not 0 (context scratch)\n    | one"]
 
 
+def test_a_bash_block_runs_in_the_bash_that_the_kpi_store_picks(tmp_path, monkeypatch):
+    """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash.
+    kpi_store.setup_check.find_bash skips it; the check runs each bash block with the bash it picks. Here it picks a
+    name of its own, and the program the block is started with is recorded before the real bash runs it."""
+    monkeypatch.syspath_prepend(str(d.ROOT))
+    from kpi_store import setup_check
+    from doc_snippets_parts import run
+    real, picked, started = setup_check.find_bash(), tmp_path / "picked-bash", []
+    monkeypatch.setattr(setup_check, "find_bash", lambda: picked)
+    real_run_process = run.run_process
+
+    def record(args, *rest, **options):
+        started.append(args[0])
+        return real_run_process([str(real), *args[1:]], *rest, **options)
+    monkeypatch.setattr(run, "run_process", record)
+    result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
+    assert result.failures == [] and started == [str(picked)]
+    monkeypatch.setattr(setup_check, "find_bash", lambda: None)
+    result = check(tmp_path, fence("bash run=scratch status-only", "echo hello"))
+    assert result.failures == ["guide.md:1: bash is not installed, so the block cannot run"]
+
+
+@pytest.mark.parametrize("folder", ["gone", "beside", "inside"])
+def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path, monkeypatch, folder):
+    # A test that unpacks the release zip leaves a package named kpi_store behind, loaded from a folder that is gone.
+    # One beside this tree, whose name starts with this tree's, is another copy too, and so is one inside it, as in
+    # a virtual environment.
+    import types
+    other = {"gone": tmp_path / "gone", "beside": Path(str(d.ROOT.resolve()) + "-old"),
+             "inside": d.ROOT / "kpi_store" / ".venv" / "lib" / "site-packages"}[folder]
+    gone = types.ModuleType("kpi_store")
+    gone.__file__, gone.__path__ = str(other / "kpi_store" / "__init__.py"), [str(other / "kpi_store")]
+    monkeypatch.setitem(sys.modules, "kpi_store", gone)
+    for name in [n for n in sys.modules if n.startswith("kpi_store.")]:
+        monkeypatch.delitem(sys.modules, name)
+    result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
+    assert result.failures == [] and sys.modules["kpi_store"] is gone
+
+
+def test_a_bash_block_runs_in_this_trees_bash_finder_when_another_copys_is_loaded(tmp_path, monkeypatch):
+    """This tree's kpi_store is loaded, but its setup_check came from another copy."""
+    import types
+    monkeypatch.syspath_prepend(str(d.ROOT))
+    import kpi_store
+    from kpi_store import setup_check
+    foreign = types.ModuleType("kpi_store.setup_check")
+    foreign.__file__, foreign.find_bash = str(tmp_path / "gone" / "kpi_store" / "setup_check.py"), lambda: None
+    monkeypatch.setitem(sys.modules, "kpi_store.setup_check", foreign)
+    monkeypatch.setattr(kpi_store, "setup_check", foreign, raising=False)
+    result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
+    assert result.failures == [] and sys.modules["kpi_store.setup_check"] is foreign and setup_check is not foreign
+
+
 def test_a_run_block_may_expect_another_exit_status(tmp_path):
     good = check(tmp_path, fence("python run=scratch exit=2 status-only", "raise SystemExit(2)"))
     assert good.failures == []

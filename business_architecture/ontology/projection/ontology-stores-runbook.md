@@ -157,7 +157,7 @@ Three rules keep the folder and the zip right:
 
 - **The runner zips what Git tracks.** In a Git folder the zip holds exactly the files that Git tracks. In a plain folder, one with no `.git` folder, it holds every file except caches. `scripts/check-git-copy.sh` proves on the release that both give the same zip, and the test job runs it on Linux and on Windows.
 - **Commit only the release's files and your changes to them.** Keep a Python virtual environment outside the release folder. Do not run `uv init` there, and do not commit the project files of a tool, such as `pyproject.toml`, `uv.lock` or `.python-version`: they would travel in the zip. On the first real run such files were committed in the release folder, and the zip held 928 files where the release had 926.
-- **Commit your changes before a run that cuts.** The cut refuses a Git folder that holds a change which is not committed, and names the files.
+- **Commit your changes before a run.** The cut refuses a Git folder that holds a change which is not committed, and names the files. A run that does not cut can still load what you changed, and the commit after its record ("Record the load's report in the release folder") should hold the record only.
 
 The release brings two files for Git. `.gitattributes` keeps the line ends of text files the same on every system, so keep it. `.gitignore` leaves out what Python leaves behind, such as `__pycache__` folders.
 
@@ -943,14 +943,16 @@ To run one store's load by itself, use `--only` and the step's name, as "What th
 
 ## Record the load's report in the release folder
 
-The release folder holds a summary of the last Neo4j load, `business_architecture\ontology\projection\projection-report.json`. After a cut it describes the release before the cut. The check script then prints a note that the report describes an earlier build. The note does not fail the check. This step replaces the summary with the one of your load.
+The release folder holds a summary of the last Neo4j load, `business_architecture\ontology\projection\projection-report.json`. After a cut it describes the release before the cut. The check script then prints a note that the report describes an earlier build. The note does not fail the check. These steps replace the summary with the one of your load and, in a Git copy, commit it.
+
+In a Git copy, commit your own changes before the load, so that the commit of step 4 holds the record only.
 
 1. Go to the projection's folder.
 2. Take the load's result into the release folder. Write the folder that `[projection]` `out` names in your local settings in place of `<your Neo4j load folder>`.
 
    ```powershell run=first-run
    cd business_architecture/ontology/projection
-   python pipeline.py record --run <your Neo4j load folder>
+   python pipeline.py record --run "<your Neo4j load folder>"
    cd ../../..
    ```
 
@@ -964,6 +966,20 @@ The release folder holds a summary of the last Neo4j load, `business_architectur
 
    ```powershell run=first-run status-only
    python -m kpi_store.sync_check
+   ```
+
+4. If the release folder is in Git, as "Keep the release folder in Git" says, commit what the record changed. The apply command and the cut refuse a Git copy with changes that are not committed. In a plain folder, leave this step out. First list the changes of the three files that the record writes:
+
+   ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
+   cd business_architecture/ontology/projection
+   git status --short inferred.nt projection-manifest.json projection-report.json
+   ```
+
+   If it lists no file, the record wrote each file as it was. Go back to the release folder with `cd ../../..`, and leave the commit out. Otherwise commit the files it lists. The command commits these three files only, and leaves any other change as it was.
+
+   ```powershell excerpt=business_architecture/ontology/projection/test_pipeline.py
+   git commit -m "Record the Neo4j load" inferred.nt projection-manifest.json projection-report.json
+   cd ../../..
    ```
 
 The command refuses a load that read other files than this release folder's, and a load whose report did not pass.
@@ -1297,6 +1313,7 @@ These points are not proven on Windows, or not on the client's own objects. Each
 | Clearing the report in Excel | The test edits the file with Python. The runner reads the CSV as UTF-8, with or without a byte-order mark, and reads only the columns `id`, `decision`, `decided_by` and `note`. | Edit the same three cells in Notepad instead. They are the last three values of each line. |
 | The SQL and the Cypher of "How to undo", on the objects they name | The document test runs the SQL on two throwaway schemas of the rehearsal workspace, and the delete on a throwaway database of the test server. No run used them on the sandbox or on `businessprocessarchitecturegraph`. | Do not improvise. Report it. |
 | `--replace-enterprise` on a database that holds an earlier release | The document test runs the command on a database that already holds this release, so nothing is replaced. The Windows job runs it on a copy that the job made incomplete by deleting 100 nodes. The copy stops there, and it passes with the replace allowed. A hand run on macOS did the same against the test server. | Report the line. |
+| The two Git commands of step 4 of "Record the load's report in the release folder" | The document test runs this guide's chain in a plain folder, with no Git, so it does not run them. `business_architecture/ontology/projection/test_pipeline.py` runs them in a Git copy after a stand-in record, as part of the check script, which the test job runs on Linux and on Windows, and the document test checks that the guide's two blocks are the lines that test runs. | Run step 4's first block again. Commit the files it lists with step 4's second block, which commits those three files only. Ask about any other change that `git status` lists. |
 | The rows of "The rows to expect on the sandbox" | They come from a comparison by hand. The rehearsal workspace gave the one blocking row and the two case-only rows. It has no Genie space, so no test produced the Genie rows. | Follow "When your report differs from the table". |
 
 The check script passes on Windows in the test job. Your machine is another machine, with its own antivirus and its own folders, so one fallback stays. If the step `check` fails, read the end of `check.log`. If the failing test is about the release's content, stop and report it. If it is about the machine, such as a file that another program holds open, report it and leave the step out of the run:
