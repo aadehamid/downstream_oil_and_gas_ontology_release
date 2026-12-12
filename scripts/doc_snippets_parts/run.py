@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .extract import no_git_env, tree_entries
-from .registry import NESTED, NESTED_FILE, Context
+from .registry import NESTED, NESTED_FILE, ROOT, Context
 
 # After a block passes its time limit and is stopped, its output is read for this long at most. A process that
 # got away may still hold the pipe open, and the check must not wait for it.
@@ -40,6 +40,15 @@ class NotSimple(Exception):
 # Outside quotes these belong to the shell. Inside double quotes PowerShell still reads $ and `, and cmd reads %.
 _SHELL_MARKS = set("|&;<>$(){}*?%`^")
 _QUOTED_MARKS = set("$`%")
+
+
+def find_bash():
+    """The bash a bash block runs in: kpi_store.setup_check's choice. On Windows that is Git Bash and never the
+    bash.exe in System32, which starts the Linux subsystem and may come first on PATH. None when there is none."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from kpi_store import setup_check
+    return setup_check.find_bash()
 
 
 def command_lines(lang: str, body: str) -> list:
@@ -374,7 +383,7 @@ class Runner:
             status, output = run_process(command, instance.cwd, env, timeout, typed)
             return status, output, None
         if family(block.lang) == "bash":
-            bash = shutil.which("bash")
+            bash = find_bash()
             if not bash:
                 return None, None, "bash is not installed, so the block cannot run"
             state = instance.private / "cwd"
@@ -385,7 +394,7 @@ class Runner:
             script.write_text("set -euo pipefail\n"
                               "trap '{ pwd -W 2>/dev/null || pwd -P; } > \"$DOC_SNIPPETS_CWD_FILE\"' EXIT\n"
                               f"{prelude}\n{body}\n", encoding="utf-8", newline="\n")
-            status, output = run_process([bash, str(script)], instance.cwd, env, timeout, typed)
+            status, output = run_process([str(bash), str(script)], instance.cwd, env, timeout, typed)
             if state.is_file() and status is not None:
                 left = Path(state.read_text(encoding="utf-8").strip())
                 if left.is_dir():

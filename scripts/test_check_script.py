@@ -1,14 +1,17 @@
 """Tests for scripts/check.sh itself: it clears inherited GIT_* variables before any check runs, so a test
 that builds a temporary repository cannot reach this one from the pre-push hook (the earlier change incident)."""
 import os
-import shutil
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "check.sh")
-# The bash on PATH. On Windows a program started by the bare name "bash" is looked for in the system folder first,
-# and the bash.exe there starts the Linux subsystem, not Git Bash.
-BASH = shutil.which("bash") or "bash"
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from kpi_store.setup_check import find_bash  # noqa: E402  (Git Bash on Windows, not the Linux subsystem's launcher)
+
+BASH = str(find_bash() or "bash")
 
 
 def _lines():
@@ -86,7 +89,7 @@ def _run_tests_function():
 
 
 def _call_run_tests(command):
-    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests bash -c '{command}')\necho after\n"
+    script = "set -euo pipefail\n" + _run_tests_function() + f"\n(run_tests \"$BASH\" -c '{command}')\necho after\n"
     return subprocess.run([BASH, "-c", script], capture_output=True, text=True, encoding="utf-8")
 
 

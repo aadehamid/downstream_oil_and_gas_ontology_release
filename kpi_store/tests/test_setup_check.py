@@ -1,8 +1,10 @@
 """The setup check: each check passes on a machine that is set up, and fails with one fix line on one that is not."""
+import ast
 import hashlib
 import importlib.metadata
 import importlib.util
 import sys
+import warnings
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -108,6 +110,34 @@ def test_each_jar_is_checked_by_checksum(tmp_path, monkeypatch):
     assert sc.ROBOT_SHA256 == "16a73c074f3df359a7338a84b4e0788785fe06117f931bb9796e9619ea776105"
     monkeypatch.setattr(sc, "ROBOT_SHA256", hashlib.sha256(b"not robot").hexdigest())
     assert sc.robot_jar(ctx) == (True, f"{tmp_path / 'robot.jar'} has the pinned SHA-256", "")
+
+
+def _which_bash_calls(node, function=None):
+    """(line, enclosing function) of each which("bash") below node."""
+    for child in ast.iter_child_nodes(node):
+        if (isinstance(child, ast.Call) and getattr(child.func, "attr", getattr(child.func, "id", None)) == "which"
+                and child.args and isinstance(child.args[0], ast.Constant) and child.args[0].value == "bash"):
+            yield child.lineno, function
+        inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
+        yield from _which_bash_calls(child, inner)
+
+
+def test_only_the_two_bash_finders_look_for_bash_on_path():
+    """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash. So
+    code that runs bash takes it from find_bash, or, in the ontology skill, which stands alone, from its own copy,
+    git_bash in skills/ontology/scripts/test_checks.py. Any other which("bash") is a place that can start the wrong
+    one (issue #134)."""
+    root = Path(sc.__file__).resolve().parents[1]
+    finders = {("kpi_store/setup_check.py", "find_bash"), ("skills/ontology/scripts/test_checks.py", "git_bash")}
+    stray = []
+    for folder in ("kpi_store", "scripts", "skills"):
+        for path in sorted((root / folder).rglob("*.py")):
+            name = path.relative_to(root).as_posix()
+            with warnings.catch_warnings():   # a test file's odd escape is not this test's business
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(path.read_text(encoding="utf-8"), name)
+            stray += [f"{name}:{line}" for line, function in _which_bash_calls(tree) if (name, function) not in finders]
+    assert stray == []
 
 
 def test_bash_on_windows_is_git_bash_and_never_the_linux_subsystems(tmp_path):
