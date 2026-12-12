@@ -426,6 +426,7 @@ def test_a_task_that_databricks_retried_is_read_from_its_last_attempt(setup, tas
 @pytest.mark.parametrize("tasks, read", [
     ([{"run_id": 7002, "start_time": 2}, {"run_id": 7003, "start_time": 1}], "7002"),   # no attempt numbers: the later start
     ([{"run_id": 7002}, {"run_id": 7003}], "7003"),                                      # neither: the last listed
+    ([{"run_id": 7003}, {"run_id": 7002}], "7002"),                                      # the place in the list, not the ID
     ([{"run_id": 7002, "attempt_number": 1, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7002"),
     ([{"run_id": 7002, "attempt_number": 1, "start_time": 2}, {"run_id": 7003, "attempt_number": 1, "start_time": 1}], "7002"),
     # A field that one task run leaves out is not compared: here the retry has no attempt number, so its start decides.
@@ -433,7 +434,7 @@ def test_a_task_that_databricks_retried_is_read_from_its_last_attempt(setup, tas
     ([{"run_id": 7002, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7003"),
     ([{"run_id": 7003, "attempt_number": 1}, {"run_id": 7002, "attempt_number": 0, "start_time": 1}], "7003"),
     ([{"run_id": 7002, "attempt_number": 1, "start_time": 5}, {"run_id": 7003, "attempt_number": 1}], "7003"),
-], ids=["start time", "list order", "attempt before start time", "equal attempts, later start listed first",
+], ids=["start time", "list order", "list order, not run ID", "attempt before start time", "equal attempts, later start listed first",
         "retry without attempt number", "first attempt without attempt number", "retry without start time",
         "equal attempts, one start time"])
 def test_the_last_attempt_is_the_highest_attempt_number_then_the_latest_start_then_the_last_listed(setup, tasks, read):
@@ -458,10 +459,26 @@ def test_an_attempt_that_succeeded_is_read_from_its_status_when_it_has_no_state(
     assert runner.step_notebook(setup.make(run))["status"] == "loaded"
 
 
+def test_an_attempt_that_succeeded_is_read_from_its_termination_type_when_it_gives_no_code(setup):
+    # Listed after it, an attempt that gives no result at all: only the type tells the two apart.
+    retry = {"run_id": 7003, "status": {"state": "TERMINATED", "termination_details": {"type": "SUCCESS"}}}
+    run = databricks(None, tasks=[retry, {"run_id": 7002}], outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
+def test_when_the_run_succeeded_an_attempt_without_a_result_comes_before_one_that_failed(setup):
+    run = databricks(None, tasks=[{"run_id": 7003}, dict(FAILED_ATTEMPT, start_time=None, attempt_number=None)],
+                     outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
 def test_when_every_attempt_failed_the_last_one_by_start_time_says_why(setup):
     # Listed newest first, and one attempt has no attempt number: the start times decide.
-    tasks = [{"run_id": 7004, "start_time": 3}, {"run_id": 7003, "attempt_number": 1, "start_time": 2},
-             {"run_id": 7002, "attempt_number": 0, "start_time": 1}]
+    failed = {"state": {"life_cycle_state": "TERMINATED", "result_state": "FAILED"}}
+    tasks = [{"run_id": 7004, "start_time": 3, **failed}, {"run_id": 7003, "attempt_number": 1, "start_time": 2, **failed},
+             {"run_id": 7002, "attempt_number": 0, "start_time": 1, **failed}]
     run = databricks(None, result_state="FAILED", tasks=tasks, outputs={
         7002: {"notebook_output": {}, "error": "first"}, 7003: {"notebook_output": {}, "error": "second"},
         7004: {"notebook_output": {}, "error": "third"}})
