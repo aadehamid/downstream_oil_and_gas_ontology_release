@@ -1068,18 +1068,18 @@ for row in report["rows"]:
     if row["id"] == "R002":
         row["decision"], row["decided_by"] = "accept", "the ontology owner"
 Path("../made-up-report/cleared-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")</code></pre>
-  <p class="rise">The plan now names the change, the rows it leaves, and the versions it would write. The versions are this folder's: in the release as shipped, <code>data-product</code> 1.2.0 becomes <code>1.2.1-correction.1</code>.</p>
+  <p class="rise">The plan now names the change, the rows it leaves, and the versions it would write. The versions are this folder's: in the release as shipped, <code>data-product</code> 1.2.0 becomes <code>1.2.1-correction.1</code>, and in a folder that has had one cut, the next correction counts up to <code>-correction.2</code>.</p>
 <pre data-snippet="powershell run=release-copy"><code>python -m kpi_store.cut --report ../made-up-report/cleared-report.json --plan</code></pre>
 <pre data-snippet="text expect"><code>Discovery run &lt;run id&gt; of &lt;release&gt;: 28 rows.
 The cut applies (1):
   R002 column-renamed: column ChangeValue of idp_sbx.gold_commercial_core.mips_mpr_executive_summary_fact becomes Change_Value_Amount  BREAKING
 ...
 Versions the cut writes:
-  data-product &lt;version&gt; -&gt; &lt;version&gt;-correction.1
-  logical-model &lt;version&gt; -&gt; &lt;version&gt;-correction.1
-  technical-graph &lt;version&gt; -&gt; &lt;version&gt;-correction.1
-  value-stream &lt;version&gt; -&gt; &lt;version&gt;-correction.1
-  integration &lt;version&gt; -&gt; &lt;version&gt;-correction.1
+  data-product &lt;version&gt; -&gt; &lt;correction version&gt;
+  logical-model &lt;version&gt; -&gt; &lt;correction version&gt;
+  technical-graph &lt;version&gt; -&gt; &lt;correction version&gt;
+  value-stream &lt;version&gt; -&gt; &lt;correction version&gt;
+  integration &lt;version&gt; -&gt; &lt;correction version&gt;
 The cut also rebuilds the KPI intake pack (kpi-intake/), whose pick lists come from these packages.</code></pre>
   <p class="rise">Without <code>--plan</code>, the tool shows each row and what it will change, asks for a typed confirmation of each breaking change, and asks for a <code>yes</code>. Then, in a temporary copy of the release, it does all of this, and your folder changes only after every step has passed:</p>
   <ol class="rise">
