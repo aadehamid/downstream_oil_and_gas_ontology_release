@@ -349,7 +349,9 @@ BLOCKED = {"status": "blocked", "blocking_rows": ["R001"], "report_json": "/Volu
            "report_csv": "/Volumes/idp_sbx/kpi_store/releases/reports/20261111T120300Z-0a1b2c3d/discovery-report.csv"}
 
 
-def databricks(summary, states=("RUNNING", "TERMINATED"), result_state="SUCCESS", error=None):
+def databricks(summary, states=("RUNNING", "TERMINATED"), result_state="SUCCESS", error=None, tasks=None, outputs=None):
+    """A stand-in for the Databricks command line. tasks is the run's task list, one task run by default; outputs
+    gives a task run's own output by its ID, and any other task run answers with summary and error."""
     polls = iter(states)
     def answer(cmd):
         if cmd[1:3] == ["jobs", "submit"]:
@@ -357,10 +359,21 @@ def databricks(summary, states=("RUNNING", "TERMINATED"), result_state="SUCCESS"
         if cmd[1:3] == ["jobs", "get-run"]:
             state = next(polls)
             return 0, json.dumps({"state": {"life_cycle_state": state, "result_state": result_state if state == "TERMINATED" else None},
-                                  "tasks": [{"run_id": 7002}]}), ""
+                                  "tasks": [{"run_id": 7002}] if tasks is None else tasks}), ""
         if cmd[1:3] == ["jobs", "get-run-output"]:
+            if outputs and int(cmd[3]) in outputs:
+                return 0, json.dumps(outputs[int(cmd[3])]), ""
             return 0, json.dumps({"notebook_output": {"result": json.dumps(summary)} if summary else {}, "error": error}), ""
     return Recorder(answer)
+
+
+# A task that Databricks retried by itself, as run 1034254118828999 listed it: attempt 0 ended with Databricks' own
+# INTERNAL_ERROR and holds no output; attempt 1 ran the notebook again and succeeded.
+FAILED_ATTEMPT = {"task_key": "kpi_store_load", "run_id": 7002, "attempt_number": 0, "start_time": 1797054586273,
+                  "state": {"life_cycle_state": "INTERNAL_ERROR", "result_state": "FAILED"}}
+RETRY = {"task_key": "kpi_store_load", "run_id": 7003, "attempt_number": 1, "start_time": 1797054649211,
+         "state": {"life_cycle_state": "TERMINATED", "result_state": "SUCCESS"}}
+NO_OUTPUT = {"notebook_output": {}, "error": "An unexpected error occurred."}
 
 
 def test_the_notebook_is_imported_submitted_serverless_and_its_result_read(setup):
@@ -400,6 +413,110 @@ def test_a_notebook_run_that_fails_says_why(setup):
         runner.step_notebook(setup.make(databricks({"status": "main-mismatch"})))
     with pytest.raises(runner.StepFailed, match=r"could not be submitted \(Error: not signed in\)"):
         runner.step_notebook(setup.make(Recorder(lambda cmd: (1, "", "Error: not signed in") if cmd[2] == "submit" else None)))
+
+
+@pytest.mark.parametrize("tasks", [[FAILED_ATTEMPT, RETRY], [RETRY, FAILED_ATTEMPT]], ids=["in order", "retry listed first"])
+def test_a_task_that_databricks_retried_is_read_from_its_last_attempt(setup, tasks):
+    run = databricks(None, tasks=tasks, outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    result = runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+    assert (result["status"], result["databricks_run_id"]) == ("loaded", 7001)
+
+
+@pytest.mark.parametrize("tasks, read", [
+    ([{"run_id": 7002, "start_time": 2}, {"run_id": 7003, "start_time": 1}], "7002"),   # no attempt numbers: the later start
+    ([{"run_id": 7002}, {"run_id": 7003}], "7003"),                                      # neither: the last listed
+    ([{"run_id": 7003}, {"run_id": 7002}], "7002"),                                      # the place in the list, not the ID
+    ([{"run_id": 7002, "attempt_number": 1, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7002"),
+    ([{"run_id": 7002, "attempt_number": 1, "start_time": 2}, {"run_id": 7003, "attempt_number": 1, "start_time": 1}], "7002"),
+    # A field that one task run leaves out is not compared: here the retry has no attempt number, so its start decides.
+    ([{"run_id": 7003, "start_time": 2}, {"run_id": 7002, "attempt_number": 0, "start_time": 1}], "7003"),
+    ([{"run_id": 7002, "start_time": 1}, {"run_id": 7003, "attempt_number": 0, "start_time": 2}], "7003"),
+    ([{"run_id": 7003, "attempt_number": 1}, {"run_id": 7002, "attempt_number": 0, "start_time": 1}], "7003"),
+    ([{"run_id": 7002, "attempt_number": 1, "start_time": 5}, {"run_id": 7003, "attempt_number": 1}], "7003"),
+], ids=["start time", "list order", "list order, not run ID", "attempt before start time", "equal attempts, later start listed first",
+        "retry without attempt number", "first attempt without attempt number", "retry without start time",
+        "equal attempts, one start time"])
+def test_the_last_attempt_is_the_highest_attempt_number_then_the_latest_start_then_the_last_listed(setup, tasks, read):
+    run = databricks(LOADED, tasks=tasks)
+    runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == [read]
+
+
+def test_an_attempt_that_succeeded_is_read_when_the_task_runs_give_no_order(setup):
+    # Both order fields left out, and the retry listed first: only the attempts' results tell them apart.
+    bare = [{k: v for k, v in task.items() if k not in ("attempt_number", "start_time")} for task in (RETRY, FAILED_ATTEMPT)]
+    run = databricks(None, tasks=bare, outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
+def test_an_attempt_that_succeeded_is_read_from_its_status_when_it_has_no_state(setup):
+    # The Jobs API's newer status field, without the older state; no order fields, and the retry listed first.
+    retry = {"run_id": 7003, "status": {"state": "TERMINATED", "termination_details": {"code": "SUCCESS"}}}
+    failed = {"run_id": 7002, "status": {"state": "TERMINATED", "termination_details": {"code": "INTERNAL_ERROR"}}}
+    run = databricks(None, tasks=[retry, failed], outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+
+
+def test_an_attempt_that_succeeded_is_read_from_its_termination_type_when_it_gives_no_code(setup):
+    # Listed after it, an attempt that gives no result at all: only the type tells the two apart.
+    retry = {"run_id": 7003, "status": {"state": "TERMINATED", "termination_details": {"type": "SUCCESS"}}}
+    run = databricks(None, tasks=[retry, {"run_id": 7002}], outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
+def test_when_the_run_succeeded_an_attempt_without_a_result_comes_before_one_that_failed(setup):
+    run = databricks(None, tasks=[{"run_id": 7003}, dict(FAILED_ATTEMPT, start_time=None, attempt_number=None)],
+                     outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {"result": json.dumps(LOADED)}}})
+    assert runner.step_notebook(setup.make(run))["status"] == "loaded"
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
+def test_when_every_attempt_failed_the_last_one_by_start_time_says_why(setup):
+    # Listed newest first, and one attempt has no attempt number: the start times decide.
+    failed = {"state": {"life_cycle_state": "TERMINATED", "result_state": "FAILED"}}
+    tasks = [{"run_id": 7004, "start_time": 3, **failed}, {"run_id": 7003, "attempt_number": 1, "start_time": 2, **failed},
+             {"run_id": 7002, "attempt_number": 0, "start_time": 1, **failed}]
+    run = databricks(None, result_state="FAILED", tasks=tasks, outputs={
+        7002: {"notebook_output": {}, "error": "first"}, 7003: {"notebook_output": {}, "error": "second"},
+        7004: {"notebook_output": {}, "error": "third"}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: third"):
+        runner.step_notebook(setup.make(run))
+
+
+def test_an_attempt_listed_without_its_run_id_is_a_stop_that_says_so(setup):
+    run = databricks(LOADED, tasks=[{"attempt_number": 0}])
+    with pytest.raises(runner.StepFailed, match="lists its last attempt without the attempt's run ID"):
+        runner.step_notebook(setup.make(run))
+    assert not [c for c in run.calls if c[2] == "get-run-output"]
+
+
+def test_when_the_run_failed_an_attempt_without_a_result_does_not_come_before_one_that_failed(setup):
+    # Attempt 0 met an internal error before it ran, so Databricks gave it no result; attempt 1 ran and failed.
+    first = {"run_id": 7002, "attempt_number": 0, "state": {"life_cycle_state": "INTERNAL_ERROR"}}
+    last = dict(RETRY, state={"life_cycle_state": "TERMINATED", "result_state": "FAILED"})
+    del last["start_time"]
+    run = databricks(None, result_state="FAILED", tasks=[last, first],
+                     outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {}, "error": "Stop: the main graph is not current"}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: Stop: the main graph is not current"):
+        runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
+
+
+def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
+    run = databricks(LOADED, tasks=[])
+    runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7001"]
+
+
+def test_a_run_whose_retry_failed_too_says_why_from_the_last_attempt(setup):
+    last = dict(RETRY, state={"life_cycle_state": "TERMINATED", "result_state": "FAILED"})
+    run = databricks(None, result_state="FAILED", tasks=[FAILED_ATTEMPT, last],
+                     outputs={7002: NO_OUTPUT, 7003: {"notebook_output": {}, "error": "Stop: the main graph is not current"}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: Stop: the main graph is not current"):
+        runner.step_notebook(setup.make(run))
 
 
 def test_a_run_that_outlasts_the_wait_is_waited_for_again_and_not_submitted_twice(setup):
