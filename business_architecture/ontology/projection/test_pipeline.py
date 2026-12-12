@@ -432,7 +432,7 @@ class TheRecordCommand(unittest.TestCase):
                     path = os.path.join(folder, name)
                     with open(path, encoding="utf-8") as f:
                         for number, line in enumerate(f, 1):
-                            for m in re.finditer(r"pipeline\.py record\b(?! --run <)", line):
+                            for m in re.finditer(r"pipeline\.py record\b(?! --run \"?<)", line):
                                 missing.append(f"{os.path.relpath(path, ROOT)}:{number}")
         self.assertEqual(missing, [])
 
