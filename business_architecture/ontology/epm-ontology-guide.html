@@ -1211,7 +1211,7 @@ WHERE { GRAPH ?g { ?s ?p ?o } FILTER(STRSTARTS(STR(?g), "https://w3id.org/mpc/on
 <tr><td>logical-model</td><td class="n" data-k="Newest">1.0.0</td><td data-k="Requires">party 2.1.0, system 1.5.0, data-product 1.2.0</td></tr>
 </tbody></table></div>
 <p>To check that a copied version folder is complete and unchanged, the teammate hashes its files and compares each hash with the <code>files</code> entry in that folder's <code>manifest.json</code>. For the newest kpi version, for example:</p>
-<pre data-snippet="bash run=release-copy"><code>(cd business_architecture/ontology &amp;&amp; python3 -c "import hashlib, json, sys; sys.path.insert(0, 'release'); from newest import newest_version; from pathlib import Path; d = Path('releases/kpi', newest_version('kpi')); m = json.load(open(d / 'manifest.json')); print(all(hashlib.sha256((d / f).read_bytes()).hexdigest() == h for f, h in m['files'].items()))")</code></pre>
+<pre data-snippet="bash run=release-copy"><code>(cd business_architecture/ontology &amp;&amp; uv run -q --no-project python -c "import hashlib, json, sys; sys.path.insert(0, 'release'); from newest import newest_version; from pathlib import Path; d = Path('releases/kpi', newest_version('kpi')); m = json.load(open(d / 'manifest.json')); print(all(hashlib.sha256((d / f).read_bytes()).hexdigest() == h for f, h in m['files'].items()))")</code></pre>
 <pre data-snippet="text expect"><code>True</code></pre>
 <p class="note">On 2026-10-26 this printed <code>01cacca9…</code> for <code>kpi.ttl</code> and <code>0041493b…</code> for <code>CHANGELOG.md</code>, the hashes kpi 1.2.0's manifest records.</p>
 

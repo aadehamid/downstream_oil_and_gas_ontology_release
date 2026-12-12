@@ -366,11 +366,12 @@ def ontology_guide_command(needle):
     return found[0]
 
 
-def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path):
+@pytest.mark.parametrize("old_moved", [False, True], ids=["old-version-beside", "old-version-in-previous"])
+def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, old_moved):
     """A cut writes a correction version, such as 1.3.1-correction.1 after 1.3.0, and release/newest.py orders it
-    after the version it corrects. The guide's crack-spreads script and its manifest check must read it, not the
-    plain version before it. Each runs here in a small tree whose kpi module holds both versions; only the
-    correction's manifest matches its files."""
+    after the version it corrects. The cut then moves 1.3.0 to releases/previous/ (kpi_store/cut.py). The guide's
+    crack-spreads script and its manifest check must read the correction, with the old version beside it or moved.
+    Each runs here in a small tree; only the correction's manifest matches its files."""
     pytest.importorskip("rdflib")
     import hashlib
     import json
@@ -385,6 +386,9 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
         (folder / "manifest.json").write_text(json.dumps(
             {"files": {"kpi.ttl": digest if version != "1.3.0" else "0" * 64}}), encoding="utf-8")
     (ontology / "releases" / "previous").mkdir()
+    if old_moved:
+        (ontology / "releases" / "previous" / "kpi").mkdir()
+        shutil.move(ontology / "releases" / "kpi" / "1.3.0", ontology / "releases" / "previous" / "kpi" / "1.3.0")
 
     script = ontology_guide_command("crack.rq <<'EOF'")
     code = script.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
@@ -394,7 +398,7 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
     assert run.returncode == 0, run.stderr
     assert run.stdout.splitlines() == ["1 triples", "kpi | 1.3.1-correction.1"]
 
-    check = re.fullmatch(r'\(cd business_architecture/ontology && python3 -c "(.*)"\)\n?',
+    check = re.fullmatch(r'\(cd business_architecture/ontology && uv run -q --no-project python -c "(.*)"\)\n?',
                          ontology_guide_command("hashlib.sha256"), re.S)
     assert check, "the manifest check must run from business_architecture/ontology"
     run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
