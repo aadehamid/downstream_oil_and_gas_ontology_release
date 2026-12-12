@@ -394,12 +394,13 @@ def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     report["run"]["id"] = "20261212T120000Z-1a2b3c4d"
     r002 = next(r for r in report["rows"] if r["id"] == "R002")
     r002["decision"], r002["decided_by"] = "accept", "the ontology owner"
-    items = [cut._item(row, cut.Tables(ROOT)) for row in report["rows"]]
-    at = next(i for i, item in enumerate(items) if item.row is r002)
-    table = r002["object"]
-    applied = cut.Item(r002, "apply", f"column ChangeValue of {table} becomes Change_Value_Amount", True, "Change_Value_Amount")
+    # The other rows have no decision, so _item gives their outcome without reading the tables; R002's two outcomes are
+    # written here, so the test holds whatever an earlier cut did to this tree's tables.
+    at = next(i for i, row in enumerate(report["rows"]) if row is r002)
+    items = [None if row is r002 else cut._item(row, None) for row in report["rows"]]
+    applied = cut.Item(r002, "apply", f"column ChangeValue of {r002['object']} becomes Change_Value_Amount", True,
+                       "Change_Value_Amount")
     held = cut.Item(r002, "already applied", "the ontology holds this change already")
-    assert items[at].outcome in ("apply", "already applied")
     shipped = {"data-product": "1.2.0", "logical-model": "1.0.0", "technical-graph": "1.1.0", "value-stream": "1.2.0",
                "integration": "2.5.0"}
     first = {m: (v, correction_version(v)) for m, v in shipped.items()}
@@ -408,6 +409,37 @@ def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
         lines = cut.describe(cut.Plan(report, items[:at] + [r002_item] + items[at + 1:], versions, None, intake=True))
         assert output_matches(expected, "\n".join(lines) + "\n"), lines
         assert all(f"  {m} {old} -> {new}" in lines for m, (old, new) in versions.items())
+
+
+def test_the_walkthroughs_cut_example_gives_its_copy_this_folders_release_and_a_run_of_its_own(tmp_path):
+    """The walkthrough's first cut block copies the made-up report and stamps it as a discovery run on this folder
+    would: this folder's release, its newest version of each module, and a run of its own, so that a folder that has
+    cut the made-up report before takes the copy as a new run. The block runs here as the document test runs it, from
+    the top folder, with its output folder moved into the test's own."""
+    import json
+    import re
+
+    from doc_snippets_parts.pages import extract_html
+    from kpi_store import cut
+
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import newest_version
+
+    page = f"{O}/epm-walkthrough.html"
+    blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
+    setup = next(b for b in blocks if b.tag == "run" and b.lang == "python" and "../made-up-report/discovery-report.json" in b.body)
+    out = tmp_path / "made-up-report"
+    body = setup.body.replace("../made-up-report", out.as_posix())
+    assert body != setup.body
+    subprocess.run([sys.executable, "-c", body], cwd=ROOT, check=True)
+    made = json.loads((out / "discovery-report.json").read_text(encoding="utf-8"))
+    shipped = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
+    assert made["release"] == json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
+    assert made["ontology"] == {module: newest_version(module) for module in shipped["ontology"]}
+    assert made["run"]["id"] != shipped["run"]["id"] and cut.RUN_ID.fullmatch(made["run"]["id"])
+    stamp = re.fullmatch(r"(\d{8})T(\d{6})Z-[0-9a-f]{8}", made["run"]["id"])
+    assert stamp and made["run"]["at"].replace("-", "").replace(":", "") == f"{stamp[1]}T{stamp[2]}Z"
+    assert made["rows"] == shipped["rows"]
 
 
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
