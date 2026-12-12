@@ -351,7 +351,7 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     # The version ends at a slash, a space, a quote or a full stop that ends a sentence, never inside a longer one.
     folder = rf"(?<![\w-])(?:([\w-]+)/)?(?:{modules})/{VERSION_PATTERN}(?![\w-]|\.\w)"
     found = [m.group(0) for m in re.finditer(folder, text) if m.group(1) not in ("previous", "modules")]
-    found += re.findall(rf"(?<![\w./-]){VERSION_PATTERN}/", text)
+    found += re.findall(rf"(?<![\w./-])(?:\./)?{VERSION_PATTERN}/", text)
     assert found == []
 
 
