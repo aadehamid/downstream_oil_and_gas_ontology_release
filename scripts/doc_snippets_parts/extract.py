@@ -46,17 +46,16 @@ def no_git_env(environ) -> dict:
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
     """True when the value is one plain path outside the trees: no list, option, quote, variable, second path, empty
-    part, . or .. On this machine's own kind of system the path or the folder that holds it must exist, and no folder
-    of the path, with its links followed, may be a tree or lie in one on the disk. That covers links, another case and
-    Windows short names."""
+    part, . or .. On this machine's own kind of system the path must exist, and no folder of it, with its links
+    followed, may be a tree or lie in one on the disk. That covers links, another case and Windows short names."""
     flavour = ntpath if windows else posixpath
-    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%" + ("" if windows else ":"))
+    if (not flavour.isabs(value) or any(c in value for c in "\"'=;$`%!" + ("" if windows else ":"))
             or _SECOND_PATH[windows].search(value) or re.search(r"[\\/]{2}", value[2 if windows else 1:])
             or {".", ".."} & set(re.split(r"[\\/]" if windows else "/", value))):
         return False
     if windows != (os.name == "nt"):
         return True
-    if not (os.path.exists(value) or os.path.isdir(os.path.dirname(value))):
+    if not os.path.exists(value):
         return False
     places = set()
     for tree in trees:

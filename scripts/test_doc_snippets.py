@@ -720,9 +720,32 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
                   "print('inside:', os.environ.get('SOME_TOOL_HOME'))")
             + fence("text expect", "beside: True", "inside: None"))
     (tmp_path / "tree-local").mkdir()
+    (tmp_path / "tree-local" / "stores.toml").touch()
     environ = {"SOME_SETTINGS": str(tmp_path / "tree-local" / "stores.toml"), "SOME_TOOL_HOME": str(root / "tools")}
     result = check(tmp_path, text, environ=environ)
     assert result.failures == []
+
+
+def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_needs_it(tmp_path):
+    """The context scratch-schemas needs KPI_STORE_TEST_LOCAL_SETTINGS and reads the file it names. With the file in
+    a folder beside the release whose name starts like the release folder's, the variable reached no block."""
+    (tmp_path / "tree-local").mkdir()
+    path = settings_file(tmp_path / "tree-local", "DOC_TEST_FREE")
+    text = (fence("python run=settings", "import os", "print('given:', os.environ.get('DOC_TEST_SETTINGS_FILE'))")
+            + fence("text expect", f"given: {path}"))
+    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": path})
+    assert result.failures == [] and result.ran == 1
+
+
+def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_path):
+    from doc_snippets_parts.extract import names_tree
+    (tmp_path / "kpi-store").mkdir()
+    sibling = tmp_path / "kpi-store-local" / "stores.toml"
+    sibling.parent.mkdir()
+    # A folder that exists is not enough: /usr/libexec --verbose is no plain path, though /usr exists.
+    assert names_tree(str(sibling), {str(tmp_path / "kpi-store")})
+    sibling.touch()
+    assert not names_tree(str(sibling), {str(tmp_path / "kpi-store")})
 
 
 @pytest.mark.parametrize("value, windows, named", [
@@ -762,6 +785,10 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ("/work/kpi-store-local/bin/cc -I/work//kpi-store/include", False, True),
     ("/work/kpi-store${EMPTY}/scripts", False, True),
     (r"C:\work\kpi-store. --verbose", True, True),
+    (r"C:\work\kpi-store-local\.\stores.toml", True, True),
+    (r"C:\work\kpi-store-local\%X%\stores.toml", True, True),
+    (r"C:\work\kpi-store-local\!X!\stores.toml", True, True),
+    ("C:\\work\\kpi-store-local\\`x`\\stores.toml", True, True),
     (r"C:\work\kpi-store-local C:\work\kpi-store-old", True, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
     ("--mount=type=bind,src=/work/kpi-store-local/../kpi-store,dst=/src", False, True),
@@ -775,14 +802,19 @@ def test_a_folder_beside_the_tree_whose_name_starts_like_it_reaches_a_block(tmp_
     ("/work/kpi-store-local /work/kpi-store", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named, tmp_path):
-    """POSIX values are read on this machine when it is one, so /work stands for a real folder whose release and
-    folders beside it exist, as a settings file's folder does."""
+    """Values of this machine's own kind of system are also read on the disk, so there the folder that stands for
+    C:\\work or /work is real, with the release in it and, for a value that names another folder, that file. Values
+    of the other kind are read as text only."""
     from doc_snippets_parts.extract import names_tree
     tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
-    if not windows and os.name != "nt":
-        for name in ("kpi-store", "kpi-store-local", "kpi-store(2)", "kpi-store-old"):
-            (tmp_path / name).mkdir()
-        value, tree = value.replace("/work", tmp_path.as_posix()), tree.replace("/work", tmp_path.as_posix())
+    if windows == (os.name == "nt"):
+        # Read on this machine: the release is a real folder, and a path that names another folder is a real file.
+        base = re.compile(r"(?i)c:[\\/]work") if windows else re.compile("/work")
+        value, tree = base.sub(lambda _: str(tmp_path), value), base.sub(lambda _: str(tmp_path), tree)
+        (tmp_path / "kpi-store").mkdir()
+        if not named:
+            Path(value).parent.mkdir(parents=True, exist_ok=True)
+            Path(value).touch()
     assert names_tree(value, {tree}, windows=windows) is named
 
 
@@ -791,7 +823,8 @@ def test_every_absolute_path_names_a_tree_at_the_root():
     assert names_tree("/usr/bin", {"/"}, windows=False)
     assert names_tree(r"C:\Windows", {"C:\\"}, windows=True)
     assert names_tree("-I/usr/include", {"/"}, windows=False)
-    # Matches that overlap: the tree repos/repo inside repos/repos/repo.
+    # Matches that overlap: the tree repos/repo inside repos/repos/repo. Read as text only where the tests run on
+    # Windows; on a POSIX machine the path does not exist, which names the tree as well.
     assert names_tree("/repos/repos/repo", {"/repos/repo"}, windows=False)
 
 
@@ -818,6 +851,7 @@ def test_a_folder_beside_the_tree_that_is_a_link_into_it_names_the_tree(tmp_path
     tree = str((tmp_path / "kpi-store").resolve())
     assert names_tree(str(tmp_path.resolve() / "kpi-store-local" / "stores.toml"), {tree})
     (tmp_path / "kpi-store-other").mkdir()
+    (tmp_path / "kpi-store-other" / "stores.toml").touch()
     assert not names_tree(str(tmp_path.resolve() / "kpi-store-other" / "stores.toml"), {tree})
     # A link out of the tree below a link into it: a folder above still names the tree.
     (tmp_path / "outside").mkdir()
