@@ -371,6 +371,93 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     assert found == []
 
 
+def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
+    """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
+    as shipped, after a cut of another change, whose versions are corrections already, and after a cut that renamed
+    ChangeValue already, as the runbook's first cut on the sandbox does. The plans are written by the cut tool's
+    describe. R002 is accepted, as the walkthrough's clearing block does (the next test checks that block); the other
+    rows have no decision, and the cut's own _item gives their outcome without reading any tables. R002's two outcomes
+    and the versions, from the release as shipped, are written here, so the test holds in a copy that has had cuts of
+    its own, where the full check runs it too."""
+    import json
+
+    from doc_snippets_parts.match import output_matches
+    from doc_snippets_parts.pages import extract_html
+    from kpi_store import cut
+
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import correction_version
+
+    page = f"{O}/epm-walkthrough.html"
+    blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
+    plan = next(i for i, b in enumerate(blocks) if b.tag == "run" and "cleared-report.json --plan" in b.body)
+    expected = blocks[plan + 1].body
+    report = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
+    report["run"]["id"] = "20261212T120000Z-1a2b3c4d"
+    r002 = next(r for r in report["rows"] if r["id"] == "R002")
+    r002["decision"], r002["decided_by"] = "accept", "the ontology owner"
+    # The other rows have no decision, so _item gives their outcome without reading the tables; R002's two outcomes are
+    # written here, so the test holds whatever an earlier cut did to this tree's tables.
+    at = next(i for i, row in enumerate(report["rows"]) if row is r002)
+    items = [None if row is r002 else cut._item(row, None) for row in report["rows"]]
+    applied = cut.Item(r002, "apply", f"column ChangeValue of {r002['object']} becomes Change_Value_Amount", True,
+                       "Change_Value_Amount")
+    held = cut.Item(r002, "already applied", "the ontology holds this change already")
+    shipped = {"data-product": "1.2.0", "logical-model": "1.0.0", "technical-graph": "1.1.0", "value-stream": "1.2.0",
+               "integration": "2.5.0"}
+    first = {m: (v, correction_version(v)) for m, v in shipped.items()}
+    second = {m: (new, correction_version(new)) for m, (_, new) in first.items()}
+    for r002_item, versions in ((applied, first), (applied, second), (held, {})):
+        lines = cut.describe(cut.Plan(report, items[:at] + [r002_item] + items[at + 1:], versions, None, intake=True))
+        assert output_matches(expected, "\n".join(lines) + "\n"), lines
+        assert all(f"  {m} {old} -> {new}" in lines for m, (old, new) in versions.items())
+
+
+def test_the_walkthroughs_cut_example_gives_its_copy_this_folders_release_and_a_run_of_its_own(tmp_path):
+    """The walkthrough's first cut block copies the made-up report and stamps it as a discovery run on this folder
+    would: this folder's release, its newest version of each module, and a run of its own, so that a folder that has
+    cut the made-up report before takes the copy as a new run. Its next block accepts R002 in that copy and saves it
+    as the cleared report. The blocks run here as the document test runs them, from the top folder, with their
+    output folder moved into the test's own; the setup runs twice, and each run is a new one."""
+    import json
+    import re
+
+    from doc_snippets_parts.pages import extract_html
+    from kpi_store import cut
+
+    sys.path.insert(0, str(ROOT / O / "release"))
+    from newest import newest_version
+
+    page = f"{O}/epm-walkthrough.html"
+    blocks, _ = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
+    python = [b for b in blocks if b.tag == "run" and b.lang == "python" and "../made-up-report/" in b.body]
+    setup = next(b for b in python if "../made-up-report/discovery-report.json\").write_text" in b.body)
+    clear = next(b for b in python if "../made-up-report/cleared-report.json" in b.body)
+    out = tmp_path / "made-up-report"
+    def run(block):
+        body = block.body.replace("../made-up-report", json.dumps(out.as_posix())[1:-1])
+        assert body != block.body
+        subprocess.run([sys.executable, "-c", body], cwd=ROOT, check=True)
+    shipped = json.loads((ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json").read_text(encoding="utf-8"))
+    runs = set()
+    for _ in range(2):
+        run(setup)
+        made = json.loads((out / "discovery-report.json").read_text(encoding="utf-8"))
+        assert made["release"] == json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["release"]
+        assert made["ontology"] == {module: newest_version(module) for module in shipped["ontology"]}
+        assert made["rows"] == shipped["rows"]
+        stamp = re.fullmatch(r"(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z-[0-9a-f]{8}", made["run"]["id"])
+        assert stamp and cut.RUN_ID.fullmatch(made["run"]["id"])
+        assert made["run"]["at"] == "{}-{}-{}T{}:{}:{}Z".format(*stamp.groups())
+        runs.add(made["run"]["id"])
+    assert len(runs) == 2 and shipped["run"]["id"] not in runs
+    run(clear)
+    cleared = json.loads((out / "cleared-report.json").read_text(encoding="utf-8"))
+    assert cleared["run"] == made["run"] and cleared["ontology"] == made["ontology"]
+    decided = {r["id"]: r["decision"] for r in cleared["rows"] if r["decision"]}
+    assert decided == {"R002": "accept"}
+
+
 # Runnable blocks of shipped documents that run a file the folder leaves out on purpose: the build team's viewer
 # builders, the two browser checks and the build team's own questions. The folder's copies of these documents
 # still show the commands.

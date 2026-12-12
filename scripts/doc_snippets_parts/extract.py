@@ -1,7 +1,10 @@
 """The documents of the tree and the code blocks of a document."""
 from __future__ import annotations
 
+import itertools
+import ntpath
 import os
+import posixpath
 import re
 import shlex
 import subprocess
@@ -13,6 +16,12 @@ from .registry import TAGS
 FENCE = re.compile(r"^( *)(`{3,}|~{3,})(.*)$")
 LIST_ITEM = re.compile(r"^( *)([-*+]|\d{1,9}[.)])( +|$)")
 SKIP_DIRS = {".git", "__pycache__", ".venv", ".pytest_cache", "node_modules"}
+# A character that ends a folder's name, in a path, a list of paths or a command line. The tree's path followed by
+# any other character, as kpi-store is followed by - in kpi-store-local, starts the name of another folder. A $
+# ends it too: in a shell, kpi-store${EMPTY} is the tree.
+_NAME_ENDS = re.compile(r"""[\s/\\:;,=|&<>*?"'`$]""")
+# Where one item of a value ends and the next begins: a space, a list separator, = or a quote; on POSIX also :.
+_ITEM_ENDS = {False: re.compile(r"""[\s:;,=|"'`]"""), True: re.compile(r"""[\s;,=|"'`]""")}
 
 
 @dataclass
@@ -35,6 +44,74 @@ class Block:
 
 def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
+
+
+def _without_device(path: str) -> str:
+    r"""A Windows path with its device prefix read as the plain path it stands for: \\?\UNC\server\share or
+    \\.\UNC\server\share as \\server\share, and \\?\C:\ or \\.\C:\ as C:\, so that .. stops at the share or drive.
+    Any other device path, as \\.\Volume{...}\, is kept: normpath already stops .. at the device."""
+    # A run of slashes counts as one anywhere in the prefix, as it does in the rest of the path.
+    device = re.match(r"[\\/]{2,}[.?][\\/]+(?:(UNC[\\/]+)|(?=[A-Za-z]:))", path, re.IGNORECASE)
+    if not device:
+        return path
+    return ("\\\\" if device.group(1) else "") + path[device.end():]
+
+
+def _windows_item(item: str) -> str:
+    """An item of a Windows value with each run of slashes made one backslash, except the two that start a share's
+    path, so that normpath keeps the share and resolves . and .. inside it."""
+    item = _without_device(item)
+    share = re.match(r"[\\/]{2,}(?=[^\\/])", item)
+    return ("\\\\" if share else "") + re.sub(r"[\\/]+", r"\\", item[share.end() if share else 0:])
+
+
+def _with_path_start(items, windows: bool):
+    """Each item, and also each item from every place where a path may start in it: a run of slashes, or on Windows a
+    drive letter. So . and .. are resolved from that path's own start, as after a flag's letter in -I/usr/include or
+    /I\\\\server\\share. Where the item holds no . or .. folder, every start reads alike, so only the item itself is
+    read. The readings are made one at a time, so a long value never holds them all at once."""
+    # A drive letter is matched without its slash, so a share's slashes after it, as in /LIBPATH:\\\\server, start a
+    # path of their own.
+    start = re.compile(r"[A-Za-z]:(?=[\\/])|(?<![\\/])[\\/]" if windows else r"(?<!/)/")
+    dots = re.compile(r"(?:^|[\\/])\.\.?(?=[\\/]|$)" if windows else r"(?:^|/)\.\.?(?=/|$)")
+    for item in items:
+        if item:
+            yield item
+            if dots.search(item):
+                yield from (item[m.start():] for m in start.finditer(item) if m.start())
+
+
+def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
+    """True when the value names one of the trees or a path inside it, by whole folder names: the tree's path, found
+    anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
+    name ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is
+    the tree. On Windows the path is found in any case, with either slash or a run of them, and without the dots
+    and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
+    the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
+    either."""
+    patterns = []
+    for tree in trees:
+        parts = (re.sub(r"[\\/]+", "/", _without_device(tree)) if windows else tree).rstrip("/").split("/")
+        found = r"[. ]*/".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
+        # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
+        patterns.append(re.compile(f"(?=({found}))", re.IGNORECASE if windows else 0))
+    # The whole value is read once; each item of it is also read from every place a path may start in it.
+    items = itertools.chain([value], _with_path_start(_ITEM_ENDS[windows].split(value), windows))
+    if windows:
+        # Each run of slashes, of either kind, becomes one /, in the texts and the tree alike.
+        texts = (re.sub(r"[\\/]+", "/", text)
+                 for text in itertools.chain([value], (ntpath.normpath(_windows_item(item)) for item in items)))
+    else:
+        texts = itertools.chain([value], (posixpath.normpath(item) for item in items))
+    for text in texts:
+        for pattern in patterns:
+            for match in pattern.finditer(text):
+                rest = text[match.end(1):]
+                if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
+                    return True
+                if windows and (not rest.lstrip(". ") or _NAME_ENDS.match(rest.lstrip("."))):
+                    return True
+    return False
 
 
 def tree_entries(root: Path) -> list:

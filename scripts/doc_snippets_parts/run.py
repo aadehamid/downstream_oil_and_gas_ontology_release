@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .extract import no_git_env, tree_entries
+from .extract import names_tree, no_git_env, tree_entries
 from .registry import NESTED, NESTED_FILE, Context, tree_module
 from .settings import settings_problem
 
@@ -296,7 +296,7 @@ class Runner:
         tree = {str(self.root), str(self.root.resolve())}
         env = {k: v for k, v in no_git_env(self.environ).items()
                if (k not in gates or k in keep) and k not in ENCODING_VARIABLES
-               and (k.upper() == "PATH" or not any(name in v for name in tree))}
+               and (k.upper() == "PATH" or not names_tree(v, tree))}
         for name, source in context.set_env.items():
             env[name] = self.environ.get(source[4:], "") if source.startswith("env:") else source
         env.update(_uv_environment())
