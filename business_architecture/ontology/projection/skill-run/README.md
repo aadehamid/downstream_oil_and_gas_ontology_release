@@ -1,6 +1,6 @@
 # Running the ontology-to-lpg skill on the KPI Store inputs
 
-The `ontology-to-lpg` skill's `run_projection.py` (version 2.3 of its method) runs the projection of the KPI Store release and every check, from the run configuration in this folder. It is the one loader (the decision of 2026-11-01). The driver writes nothing into the repository; `../pipeline.py record` takes its `inferred.nt` and a summary of its report into `../` afterwards, and `../pipeline.py build --verify` keeps checking the inputs in CI.
+The `ontology-to-lpg` skill's `run_projection.py` (version 2.3 of its method) runs the projection of the KPI Store release and every check, from the run configuration in this folder. It is the one loader (the decision of 2026-11-01). The driver writes nothing into the repository; `../pipeline.py record --run "<the driver's output folder>"` takes its `inferred.nt` and a summary of its report into `../` afterwards (the runbook's section "Record the load's report in the release folder" gives the commands, and the commit after them), and `../pipeline.py build --verify` keeps checking the inputs in CI.
 
 ## What is here
 
