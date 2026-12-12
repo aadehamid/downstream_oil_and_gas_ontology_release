@@ -1,8 +1,10 @@
 """The setup check: each check passes on a machine that is set up, and fails with one fix line on one that is not."""
+import ast
 import hashlib
 import importlib.metadata
 import importlib.util
 import sys
+import warnings
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -108,6 +110,109 @@ def test_each_jar_is_checked_by_checksum(tmp_path, monkeypatch):
     assert sc.ROBOT_SHA256 == "16a73c074f3df359a7338a84b4e0788785fe06117f931bb9796e9619ea776105"
     monkeypatch.setattr(sc, "ROBOT_SHA256", hashlib.sha256(b"not robot").hexdigest())
     assert sc.robot_jar(ctx) == (True, f"{tmp_path / 'robot.jar'} has the pinned SHA-256", "")
+
+
+def _which_names(tree):
+    """The names that stand for shutil.which in a module: which, and any name it is imported or assigned as."""
+    names = {"which"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "shutil":
+            names |= {alias.asname for alias in node.names if alias.name == "which" and alias.asname}
+    for node in ast.walk(tree):   # lookup = shutil.which, or = which
+        if isinstance(node, ast.Assign) and (getattr(node.value, "attr", None) == "which"
+                                             or getattr(node.value, "id", None) in names):
+            names |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+    return names
+
+
+def _names_bash(node, names=frozenset()):
+    """Whether node holds the string "bash" or "bash.exe", or a name that holds one, anywhere: as in
+    "bash.exe" if os.name == "nt" else "bash", or ("git", exe)."""
+    return any((isinstance(v, ast.Constant) and isinstance(v.value, str) and v.value.lower() in ("bash", "bash.exe"))
+               or (isinstance(v, ast.Name) and v.id in names) for v in ast.walk(node))
+
+
+def _bash_names(tree):
+    """The names a module gives a value that names bash, followed until no new one turns up:
+    exe = "bash.exe" if os.name == "nt" else "bash"; tools = ("git", "bash") and then for tool in tools."""
+    names = set()
+    while True:
+        found = set(names)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign) and _names_bash(node.value, names):
+                found |= {target.id for target in node.targets if isinstance(target, ast.Name)}
+            elif isinstance(node, (ast.For, ast.comprehension)) and _names_bash(node.iter, names):
+                found |= {name.id for name in ast.walk(node.target) if isinstance(name, ast.Name)}
+        if found == names:
+            return names
+        names = found
+
+
+def _bash_lookups(node, names, function=None, bash_names=frozenset()):
+    """(line, enclosing function) of each call below node that looks bash up by name: which("bash"),
+    lookup(cmd="bash.exe"), which(exe) after exe = "bash", and the like."""
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, ast.Call) and (getattr(child.func, "attr", None) == "which"
+                                            or getattr(child.func, "id", None) in names):
+            values = [*child.args, *(keyword.value for keyword in child.keywords)]
+            if any(_names_bash(value, bash_names) for value in values):
+                yield child.lineno, function
+        inner = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
+        yield from _bash_lookups(child, names, inner, bash_names)
+
+
+def _project_python_files(root):
+    """The Python files of kpi_store, scripts and skills, without the folders the project does not hold: hidden
+    ones, caches, and virtual environments, which hold a pyvenv.cfg or a site-packages folder."""
+    for folder in ("kpi_store", "scripts", "skills"):
+        for path in sorted((root / folder).rglob("*.py")):
+            parents = path.relative_to(root).parents
+            if any(part.startswith(".") or part in ("__pycache__", "node_modules", "site-packages")
+                   for part in path.relative_to(root).parts[:-1]):
+                continue
+            if any((root / parent / "pyvenv.cfg").is_file() for parent in parents):
+                continue
+            yield path
+
+
+def test_only_the_two_bash_finders_look_for_bash_on_path():
+    """On Windows, System32's bash.exe may come first on PATH, and it starts the Linux subsystem, not Git Bash. So
+    code that runs bash takes it from find_bash, or, in the ontology skill, which stands alone, from its own copy,
+    git_bash in skills/ontology/scripts/test_checks.py. Any other lookup of bash by name is a place that can start
+    the wrong one."""
+    root = Path(sc.__file__).resolve().parents[1]
+    finders = {("kpi_store/setup_check.py", "find_bash"), ("skills/ontology/scripts/test_checks.py", "git_bash")}
+    stray = []
+    for path in _project_python_files(root):
+        name = path.relative_to(root).as_posix()
+        with warnings.catch_warnings():   # a test file's odd escape is not this test's business
+            warnings.simplefilter("ignore", SyntaxWarning)
+            tree = ast.parse(path.read_text(encoding="utf-8-sig"), name)   # -sig: a Windows editor's byte-order mark
+        stray += [f"{name}:{line}" for line, function in _bash_lookups(tree, _which_names(tree), bash_names=_bash_names(tree))
+                  if (name, function) not in finders]
+    assert stray == []
+
+
+def test_the_bash_lookup_finder_sees_each_way_of_writing_one():
+    def found(source):
+        tree = ast.parse(source)
+        return [line for line, _ in _bash_lookups(tree, _which_names(tree), bash_names=_bash_names(tree))]
+    assert found('shutil.which("bash")\nwhich(cmd="bash.exe")\nshutil.which("BASH", path=p)\n') == [1, 2, 3]
+    assert found('from shutil import which as look\nlook("bash")\nlook("git")\n') == [2]
+    assert found('lookup = shutil.which\nlookup("bash")\n') == [2]
+    assert found('shutil.which("bash.exe" if os.name == "nt" else "bash")\n') == [1]
+    assert found('exe = "bash.exe" if os.name == "nt" else "bash"\nBASH = shutil.which(exe)\n') == [2]
+    assert found('for tool in ("git", "bash"):\n    tools[tool] = shutil.which(tool)\n') == [2]
+    assert found('tools = ("git", "bash")\n{tool: shutil.which(tool) for tool in tools}\n') == [2]
+    assert found('from shutil import which\nshutil.which("git")\nshutil.which(name)\n') == []
+
+
+def test_the_bash_lookup_guard_leaves_out_folders_the_project_does_not_hold(tmp_path):
+    for name in ("scripts/a.py", "scripts/.venv/b.py", "scripts/env/c.py", "scripts/env/pyvenv.cfg",
+                 "skills/x/Lib/site-packages/d.py", "kpi_store/__pycache__/e.py"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("", encoding="utf-8")
+    assert [p.relative_to(tmp_path).as_posix() for p in _project_python_files(tmp_path)] == ["scripts/a.py"]
 
 
 def test_bash_on_windows_is_git_bash_and_never_the_linux_subsystems(tmp_path):
