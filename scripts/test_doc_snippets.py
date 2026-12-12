@@ -349,11 +349,11 @@ def test_a_settings_path_with_a_tilde_is_read_from_the_blocks_home(tmp_path, mon
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
     settings_file(tmp_path, "DOC_TEST_GATE")
     text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
-    readers = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
+    readers = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": str(Path("~", "settings.toml"))})
     assert readers.failures == [] and readers.ran == 1
     # With the real home, as first-run has, the reader's file is the block's file, and it is refused.
     registry = REGISTRY.replace('[contexts.settings]\nbase = "empty"\n', '[contexts.settings]\nbase = "empty"\nhome = "real"\n')
-    real = check(tmp_path, text, registry=registry, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
+    real = check(tmp_path, text, registry=registry, environ={"DOC_TEST_SETTINGS_FILE": str(Path("~", "settings.toml"))})
     assert real.ran == 0 and 'password_env = "DOC_TEST_GATE", a variable of the context `gated`' in real.failures[0]
 
 

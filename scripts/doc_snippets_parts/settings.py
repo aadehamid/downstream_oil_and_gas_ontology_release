@@ -41,7 +41,8 @@ def settings_problem(registry, environ, instance):
         home = instance.home
     else:
         home = Path(environ.get("USERPROFILE" if os.name == "nt" else "HOME") or os.path.expanduser("~"))
-    path = home / given[2:] if given == "~" or given.startswith(("~/", "~\\")) else Path(given)
+    starts_at_home = given[:1] == "~" and given[1:2] in ("", "/", "\\")
+    path = home / given[2:] if starts_at_home else Path(given)
     try:
         with open(Path(instance.cwd) / path, "rb") as f:
             settings = tomllib.load(f)
