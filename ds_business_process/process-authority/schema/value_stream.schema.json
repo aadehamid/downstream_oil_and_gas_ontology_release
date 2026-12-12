@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/ds-bp/schema/value-stream",
+  "title": "Downstream Oil and Gas Value Stream",
+  "description": "A process-authority view of one stream in the downstream reference ontology.",
+  "type": "object",
+  "allOf": [{"$ref": "#/$defs/concept"}],
+  "required": ["meta", "trigger", "outcome", "capabilities", "stages", "flows"],
+  "unevaluatedProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^vs-[a-z0-9-]+$"},
+    "meta": {
+      "type": "object",
+      "required": ["ontology"],
+      "additionalProperties": false,
+      "properties": {
+        "ontology": {"const": "https://w3id.org/ds-bp/ontology/modules/value-stream"}
+      }
+    },
+    "trigger": {"$ref": "#/$defs/text"},
+    "outcome": {"$ref": "#/$defs/text"},
+    "capabilities": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/capability"}},
+    "stages": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stage"}},
+    "flows": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/flow"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "iris": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uri"}},
+    "capabilityId": {"type": "string", "pattern": "^cap-[a-z0-9-]+$"},
+    "stepId": {"type": "string", "pattern": "^p-[a-z0-9-]+$"},
+    "coreIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^DSBP-P-[0-9]{6}$"}
+    },
+    "concept": {
+      "type": "object",
+      "required": ["id", "iri", "name", "description", "sources"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "iri": {"type": "string", "format": "uri", "pattern": "^https://w3id\\.org/ds-bp/ontology/"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "scopeNote": {"$ref": "#/$defs/text"},
+        "sources": {"$ref": "#/$defs/iris"}
+      }
+    },
+    "capability": {
+      "allOf": [{"$ref": "#/$defs/concept"}],
+      "required": ["alignsToProcessGroups"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/capabilityId"},
+        "alignsToProcessGroups": {"$ref": "#/$defs/coreIds"}
+      }
+    },
+    "stage": {
+      "allOf": [{"$ref": "#/$defs/concept"}],
+      "required": ["sequence", "processes"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^stg-[a-z0-9-]+$"},
+        "sequence": {"type": "integer", "minimum": 1},
+        "processes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/process"}}
+      }
+    },
+    "process": {
+      "allOf": [{"$ref": "#/$defs/concept"}],
+      "required": ["capabilityId", "linkedProcessIds", "produces", "consumes", "measures"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/stepId"},
+        "capabilityId": {"$ref": "#/$defs/capabilityId"},
+        "linkedProcessIds": {"$ref": "#/$defs/coreIds"},
+        "produces": {"$ref": "#/$defs/iris"},
+        "consumes": {"$ref": "#/$defs/iris"},
+        "measures": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/measureLink"}}
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": ["from", "to", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"$ref": "#/$defs/stepId"},
+        "to": {"$ref": "#/$defs/stepId"},
+        "kind": {"enum": ["feeds", "informs", "loops_to"]}
+      }
+    },
+    "measureLink": {
+      "type": "object",
+      "required": ["measureId", "relationship", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "measureId": {"type": "string", "pattern": "^DSBP-M-[0-9]{6}$"},
+        "relationship": {"enum": ["informs", "benchmarks", "measures-performance"]},
+        "basis": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

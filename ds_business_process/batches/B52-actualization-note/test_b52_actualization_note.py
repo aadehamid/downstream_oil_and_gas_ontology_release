@@ -5,7 +5,9 @@ The owner kept DSBP-P-000295, Record Actual Quantities on Trades, in the operati
 change is a scope note on the operations lane, added by this batch's build step on top of batch B29's build, which is
 frozen. The tests:
 
-* N-1 the note is one skos:scopeNote on the operations lane, with the text below, and no other subject gains one.
+* N-1 the operations lane carries the exact skos:scopeNote in the B52 replay.
+  From 2026-12-08 the current-module check also allows the later B193 property
+  and B195 scheme scope notes.
 * N-2 the module is B29's build plus that one triple: no placement, label, definition or other note changes, and
   DSBP-P-000295 is still in the operations lane. Fails on a copy with the placement moved or a second triple added.
 * N-3 the note keeps to what the cited passages say: it names the paper's two sections, quotes nothing and attributes
@@ -20,6 +22,7 @@ frozen. The tests:
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import json
 import re
@@ -118,7 +121,12 @@ def test_n1_the_note_sits_on_the_operations_lane(module):
 
 
 def test_n1_the_lane_module_on_disk_holds_the_note():
-    assert n1(d.load(LANE_DIR / "lane.ttl")) == []
+    graph = d.load(LANE_DIR / "lane.ttl")
+    # Later decisions add scope notes to the property (B193) and the scheme (B195).
+    assert len(set(graph.objects(d.DSBP.OfficeLanes, SKOS.scopeNote))) == 1
+    graph.remove((d.DSBP.officeLane, SKOS.scopeNote, None))
+    graph.remove((d.DSBP.OfficeLanes, SKOS.scopeNote, None))
+    assert n1(graph) == []
 
 
 def test_n1_fails_on_a_copy_with_the_note_on_the_process(module):
@@ -283,11 +291,17 @@ def fresh(tmp_path_factory):
     return out
 
 
+HISTORICAL_HASHES = {
+    "module": "d6dbe4711126e001fdb7db4bb9a9398567af760e9b2a13b9632248fe8c41d264",
+    "manifest": "75787c1c49d9a961d0ccb9ecde47e678b44c476b5d74736db77d21bc35e71658",
+}
+
+
 @pytest.mark.parametrize("key", TAKEN_OVER)
-def test_n7_the_written_file_is_what_the_script_writes(b52, fresh, key):
-    path = b52.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
-    assert b"\r" not in path.read_bytes()
+def test_n7_the_builder_reproduces_the_merged_b52_snapshot(b52, fresh, key):
+    data = (fresh / b52.OUT[key].relative_to(DSBP_ROOT)).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == HISTORICAL_HASHES[key]
+    assert bytes([13]) not in data
 
 
 def test_n7_the_script_writes_only_the_module_and_the_manifest(b52, b29):

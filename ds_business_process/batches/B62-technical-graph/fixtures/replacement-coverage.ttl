@@ -1,0 +1,41 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/replacement-coverage/> .
+@prefix profile: <https://example.org/deployment-profile/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+profile:actualLayer a rdf:Property .
+profile:layers a skos:ConceptScheme .
+profile:curated a skos:Concept ; skos:inScheme profile:layers .
+profile:reported a skos:Concept ; skos:inScheme profile:layers .
+profile:serving a skos:Concept ; skos:inScheme profile:layers .
+profile:otherScheme a skos:ConceptScheme .
+profile:foreign a skos:Concept ; skos:inScheme profile:otherScheme .
+
+ex:meteringSystem a dsbp:System ;
+    skos:prefLabel "Metering system"@en ;
+    dsbp:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> .
+ex:planningSystem a dsbp:System ;
+    skos:prefLabel "Planning system"@en ;
+    dsbp:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> .
+ex:meteringDatabase a dsbp:SourceDatabase ; dsbp:standsFor ex:meteringSystem .
+ex:meteringArchive a dsbp:SourceDatabase ; dsbp:standsFor ex:meteringSystem .
+ex:planningDatabase a dsbp:SourceDatabase ; dsbp:standsFor ex:planningSystem .
+
+ex:quantitySource a dsbp:Table ; dcterms:isPartOf ex:meteringDatabase, ex:meteringArchive .
+ex:calendarSource a dsbp:Table ;
+    dcterms:isPartOf ex:meteringDatabase ;
+    dcterms:title "Calendar"@en .
+ex:curatedQuantity a dsbp:Table ;
+    dcterms:replaces ex:quantitySource ;
+    profile:actualLayer profile:curated, profile:reported .
+ex:curatedQuantityBackup a dsbp:Table ;
+    dcterms:replaces ex:quantitySource ;
+    profile:actualLayer profile:curated .
+ex:calendarWithSameName a dsbp:Table ;
+    dcterms:title "Calendar"@en ;
+    profile:actualLayer profile:curated .
+ex:calendarInOtherScheme a dsbp:Table ;
+    dcterms:replaces ex:calendarSource ;
+    profile:actualLayer profile:foreign .

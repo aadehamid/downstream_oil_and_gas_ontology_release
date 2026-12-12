@@ -1,0 +1,15 @@
+# Which named concepts cite multiple sources, and where is an adopted source recorded?
+# The replay validates adoption with the Integration shapes before running this query.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?term ?sources ?adopted WHERE {
+  {
+    SELECT ?term (COUNT(DISTINCT ?source) AS ?sources) WHERE {
+      ?term a skos:Concept ; dcterms:source ?source .
+      FILTER(isIRI(?term) && isIRI(?source))
+    } GROUP BY ?term HAVING (COUNT(DISTINCT ?source) > 1)
+  }
+  OPTIONAL { ?term dsbp:sourceDecision/dsbp:adoptedSource ?adopted }
+}

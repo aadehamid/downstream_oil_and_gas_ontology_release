@@ -1,0 +1,6 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/provenance/README.md,migrate-generalized,generalized,ds_business_process/profiles/process-run/README.md,Explain the deployment process-run pattern and legacy link migration.,DSBP-DEC-0187 and GOAL.md done line 5,,,,
+business_architecture/ontology/provenance/README.html,migrate-generalized,rebuilt,ds_business_process/profiles/process-run/README.html,Render the deployment profile guide for offline use.,GOAL.md done line 5,,,,
+business_architecture/ontology/provenance/run-shapes.ttl,migrate-generalized,generalized,ds_business_process/profiles/process-run/run-shapes.ttl,Validate selected deployment process runs and their plans against packaged Core.,DSBP-DEC-0187 and GOAL.md done line 5,,,,
+business_architecture/ontology/provenance/example-run.ttl,migrate-generalized,generalized,ds_business_process/profiles/process-run/example-run.ttl,Provide a synthetic authorization run against a neutral Core process.,DSBP-DEC-0187 and GOAL.md done line 5,,,,
+business_architecture/ontology/provenance/test_run_shapes.py,migrate-generalized,generalized,ds_business_process/batches/B86-deployment-process-runs/test_process_runs.py,Validate the example and exercise invalid activities and process definitions.,DSBP-DEC-0187 and GOAL.md done line 5,,,,

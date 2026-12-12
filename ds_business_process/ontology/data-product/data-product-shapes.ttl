@@ -1,0 +1,68 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dprod: <https://www.omg.org/spec/DPROD/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://w3id.org/ds-bp/ontology/modules/data-product/shapes/> .
+
+shapes:DeclaredDataProduct a sh:NodeShape ;
+    sh:targetClass dprod:DataProduct ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path dprod:inputDataset ;
+        sh:nodeKind sh:IRI ;
+        sh:class dcat:Dataset
+    ] ;
+    sh:property [
+        sh:path dprod:inputPort ;
+        sh:nodeKind sh:IRI ;
+        sh:class dcat:DataService
+    ] ;
+    sh:property [
+        sh:path dprod:outputDataset ;
+        sh:nodeKind sh:IRI ;
+        sh:class dcat:Dataset
+    ] ;
+    sh:property [
+        sh:path dprod:outputPort ;
+        sh:nodeKind sh:IRI ;
+        sh:class dcat:DataService
+    ] ;
+    sh:property [
+        sh:path dprod:lifecycleStatus ;
+        sh:nodeKind sh:IRI ;
+        sh:class dprod:DataProductLifecycleStatus
+    ] ;
+    sh:property [
+        sh:path dprod:domain ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shapes:ProcessDataProductLinks a sh:NodeShape ;
+    sh:targetSubjectsOf dsbp:produces, dsbp:consumes ;
+    sh:or (
+        [ sh:node shapes:LiveCoreProcess ]
+        [
+            sh:class dsbp:ValueStreamProcess ;
+            sh:not [ sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/" ] ;
+            sh:property [ sh:path dsbp:realizes ; sh:node shapes:LiveCoreProcess ]
+        ]
+    ) ;
+    sh:nodeKind sh:IRI ;
+    sh:not [ sh:property [ sh:path owl:deprecated ; sh:hasValue true ] ] ;
+    sh:property [ sh:path dsbp:produces ; sh:nodeKind sh:IRI ; sh:class dprod:DataProduct ] ;
+    sh:property [ sh:path dsbp:consumes ; sh:nodeKind sh:IRI ; sh:class dprod:DataProduct ] .
+
+shapes:LiveCoreProcess a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:class skos:Concept ;
+    sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" ;
+    sh:property [ sh:path dsbp:taxonomyLevel ; sh:minCount 1 ] ;
+    sh:not [
+        sh:or (
+            [ sh:property [ sh:path owl:deprecated ; sh:hasValue true ] ]
+            [ sh:property [ sh:path dsbp:conceptKind ; sh:hasValue kind:structural-anchor ] ]
+        )
+    ] .

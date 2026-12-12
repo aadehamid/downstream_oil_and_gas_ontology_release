@@ -1,0 +1,4 @@
+measure,relation,target,form
+https://example.org/dsbp/placement-regression/direct,https://w3id.org/ds-bp/ontology/produces,https://example.org/dsbp/placement-regression/directTarget,direct
+https://example.org/dsbp/placement-regression/reified,https://example.org/dsbp/placement-regression/owningPlacement,https://example.org/dsbp/placement-regression/reifiedTarget,link-node
+https://example.org/dsbp/placement-regression/reverse,https://example.org/dsbp/placement-regression/certifiedPlacement,https://example.org/dsbp/placement-regression/reverseTarget,reverse

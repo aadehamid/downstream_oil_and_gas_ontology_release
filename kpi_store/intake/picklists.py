@@ -89,7 +89,7 @@ def _named(items, name):
     """The entries the settings mean by a name: an id, the last part of an id, or a label. When no entry has the
     name, it is read as the ontology's own label of a deprecated term, which this build shows with a mark."""
     hits = [i for i in items if name in (i["id"], i["label"], i["id"].rstrip("/").rsplit("/", 1)[-1])]
-    return hits or [i for i in items if i["label"] == name + DEPRECATED_MARK]
+    return hits or [i for i in items if i.get("preferred_name") == name or i["label"] == name + DEPRECATED_MARK]
 
 
 def _unique_labels(items):

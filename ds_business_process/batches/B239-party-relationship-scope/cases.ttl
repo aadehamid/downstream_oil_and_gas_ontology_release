@@ -1,0 +1,36 @@
+@prefix ds: <https://w3id.org/ds-bp/ontology/> .
+@prefix role: <https://w3id.org/ds-bp/ontology/party-role/> .
+@prefix pt: <https://w3id.org/ds-bp/ontology/party-type/> .
+@prefix rel: <https://w3id.org/ds-bp/ontology/relationship-type/> .
+@prefix ex: <https://example.org/dsbp/party-relationships/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:parent a ds:Organization ; ds:partyType pt:organization ; ds:legalName "Example Parent" ;
+    ds:plays ex:parent-role, ex:guarantor-role .
+ex:customer a ds:Organization ; ds:partyType pt:organization ; ds:legalName "Example Customer" ;
+    ds:plays ex:customer-role .
+ex:supplier a ds:Organization ; ds:partyType pt:organization ; ds:legalName "Example Supplier" ;
+    ds:plays ex:supplier-role .
+ex:contact a ds:Person ; ds:partyType pt:person ; ds:legalName "Casey Example" ;
+    ds:plays ex:contact-role .
+ex:seller a ds:Organization ; ds:partyType pt:organization ; ds:legalName "Example Seller" ;
+    ds:plays ex:seller-role .
+ex:carrier a ds:Organization ; ds:partyType pt:organization ; ds:legalName "Example Carrier" ;
+    ds:plays ex:carrier-role .
+
+ex:parent-role a ds:PartyRole ; ds:roleType role:seller ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:guarantor-role a ds:PartyRole ; ds:roleType role:surety ; ds:validFrom "2025-02-01"^^xsd:date .
+ex:customer-role a ds:PartyRole ; ds:roleType role:sold-to ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:supplier-role a ds:PartyRole ; ds:roleType role:supplier ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:contact-role a ds:PartyRole ; ds:roleType role:supplier ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:seller-role a ds:PartyRole ; ds:roleType role:seller ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:carrier-role a ds:PartyRole ; ds:roleType role:carrier ; ds:validFrom "2025-01-01"^^xsd:date .
+
+ex:parent-record a ds:PartyRelationship ; ds:fromRole ex:parent-role ; ds:toRole ex:customer-role ;
+    ds:relationshipType rel:parent-of ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:guarantee-record a ds:PartyRelationship ; ds:fromRole ex:guarantor-role ; ds:toRole ex:customer-role ;
+    ds:relationshipType rel:guarantor-of ; ds:validFrom "2025-02-01"^^xsd:date .
+ex:contact-record a ds:PartyRelationship ; ds:fromRole ex:contact-role ; ds:toRole ex:customer-role ;
+    ds:relationshipType rel:contact-for ; ds:validFrom "2025-01-01"^^xsd:date .
+ex:supply-record a ds:PartyRelationship ; ds:fromRole ex:supplier-role ; ds:toRole ex:customer-role ;
+    ds:relationshipType rel:supplies ; ds:validFrom "2025-01-01"^^xsd:date .

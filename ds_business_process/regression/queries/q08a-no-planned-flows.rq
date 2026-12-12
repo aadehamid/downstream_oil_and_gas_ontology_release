@@ -1,0 +1,24 @@
+# Q08a. Which active Core processes lack at least one planned SIPOC flow field?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?process ?missing WHERE {
+  ?process a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+           dsbp:taxonomyLevel [] .
+  FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+         REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+  FILTER NOT EXISTS { ?process owl:deprecated ?inactive . FILTER(?inactive = true) }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:capability }
+  VALUES ?missing { dsbp:plannedInput dsbp:plannedOutput }
+  MINUS {
+    VALUES ?missing { dsbp:plannedInput dsbp:plannedOutput }
+    ?process ?missing ?value .
+    FILTER(DATATYPE(?value) = rdf:langString && REGEX(STR(?value), "\\S"))
+  }
+}
+ORDER BY ?process ?missing

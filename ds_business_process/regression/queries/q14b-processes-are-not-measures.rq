@@ -1,0 +1,9 @@
+# Q14b. Which resources are classified as both a Core process and a measure definition?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?process WHERE {
+  ?process skos:inScheme mod:core ;
+    a dsbp:MeasureDefinition .
+}

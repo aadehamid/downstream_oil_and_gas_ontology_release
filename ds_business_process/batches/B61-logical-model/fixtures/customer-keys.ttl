@@ -1,0 +1,41 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/logical-model-fixture/> .
+@prefix key: <https://w3id.org/ds-bp/ontology/logical-key/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:catalogExport a dsbp:LogicalModel ;
+    dcterms:identifier "sample-customer-model" ;
+    rdfs:label "Sample customer model"@en .
+
+ex:customerEntity a owl:Class ;
+    dsbp:inModel ex:catalogExport ;
+    dsbp:describes dsbp:CustomerAccount ;
+    dsbp:sourceSystem <https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale> ;
+    dsbp:logicalKey ex:primaryKey, ex:alternateKey .
+
+ex:primaryKey dsbp:logicalKeyKind key:primary ;
+    dsbp:keyAttributes ( ex:partitionCode ex:accountNumber ) .
+
+ex:alternateKey dsbp:logicalKeyKind key:alternate ;
+    dsbp:keyAttributes ( ex:externalIdentifier ) .
+
+ex:partitionCode a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
+ex:accountNumber a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
+ex:externalIdentifier a owl:DatatypeProperty ; rdfs:domain ex:customerEntity ; rdfs:range xsd:string .
+
+ex:customerEntity dsbp:implementedBy ex:sampleCustomerTable .
+ex:sampleCustomerTable a dsbp:Table .
+
+ex:abstractEntity a owl:Class ;
+    dsbp:inModel ex:catalogExport ;
+    dsbp:describes dsbp:System .
+
+ex:customerShape a <http://www.w3.org/ns/shacl#NodeShape> ;
+    <http://www.w3.org/ns/shacl#targetClass> ex:customerEntity ;
+    <http://www.w3.org/ns/shacl#property> [
+        <http://www.w3.org/ns/shacl#path> ex:accountNumber ;
+        dcterms:subject <https://w3id.org/ds-bp/ontology/party-role/bill-to>
+    ] .

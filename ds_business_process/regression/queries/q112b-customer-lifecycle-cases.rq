@@ -1,0 +1,29 @@
+# Q112b. Which activities contribute to lifecycle stages in the account cases?
+# Map the recorded activities to their stages for this example.
+PREFIX ex: <https://example.org/dsbp/commercial-account-stages/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX stage: <https://w3id.org/ds-bp/ontology/lifecycle-stage/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?case ?account ?stage ?accepted ?cardActive ?paymentApplied ?closed ?amountDue WHERE {
+  VALUES (?activity ?stage) {
+    (ex:reviewApplication stage:prospect)
+    (ex:establishAccount stage:onboarding)
+    (ex:serviceAccount stage:relationship-management)
+    (ex:monitorCredit stage:risk-management)
+    (ex:receiveFunds stage:payment-management)
+    (ex:allocateFunds stage:payment-management)
+    (ex:collectDebt stage:payment-management)
+  }
+  ?case ex:activity ?activity .
+  ?stage a skos:Concept ; skos:inScheme dsbp:lifecycle-stage .
+  OPTIONAL {
+    ?account ex:events ?case .
+    OPTIONAL { ?account ex:closed ?closed }
+  }
+  OPTIONAL { ?case ex:accepted ?accepted }
+  OPTIONAL { ?case ex:cardActive ?cardActive }
+  OPTIONAL { ?case ex:paymentApplied ?paymentApplied }
+  OPTIONAL { ?case ex:amountDue ?amountDue }
+}
+ORDER BY ?case

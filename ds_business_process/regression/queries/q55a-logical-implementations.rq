@@ -1,0 +1,14 @@
+# An unbound implementation means the export records no link.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?model ?entity ?implementation ?kind WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model .
+  OPTIONAL {
+    ?entity dsbp:implementedBy ?implementation .
+    OPTIONAL {
+      ?implementation a ?kind .
+      VALUES ?kind { dsbp:Table dprod:DataProduct }
+    }
+  }
+}

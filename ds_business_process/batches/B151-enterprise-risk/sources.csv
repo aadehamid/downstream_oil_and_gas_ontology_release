@@ -1,0 +1,5 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+sist-iso-31000-2018-preview,https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf,ISO 31000 Risk management Guidelines,International Organization for Standardization,ISO 31000:2018 preview hosted by the Slovenian Institute for Standardization (SIST),,2026-12-06,1,standard preview
+issuer-2026-risk-proxy,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm,2026 Proxy Statement,Marathon Petroleum Corporation,2026 definitive proxy,2026-03-16,2026-12-06,2,operator proxy statement
+valero-proxy-2026-risk,https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm,2026 Proxy Statement,Valero Energy Corporation,2026 definitive proxy,2026-03-19,2026-12-06,2,operator proxy statement
+phillips66-proxy-2026-risk,https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm,2026 Proxy Statement,Phillips 66,2026 definitive proxy,2026-04-02,2026-12-06,2,operator proxy statement

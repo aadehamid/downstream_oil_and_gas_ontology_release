@@ -1,0 +1,164 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/technical-graph/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:AssetBuilder a sh:NodeShape ;
+    sh:class dsbp:DataObject ;
+    sh:property shp:AssetBuilder-builder ;
+    sh:targetSubjectsOf dsbp:builtBy .
+
+shp:AssetBuilder-builder a sh:PropertyShape ;
+    sh:class dsbp:Builder ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:builtBy .
+
+shp:AssetReplacement a sh:NodeShape ;
+    sh:class dsbp:DataObject ;
+    sh:property shp:AssetReplacement-object ;
+    sh:targetSubjectsOf dcterms:replaces .
+
+shp:AssetReplacement-object a sh:PropertyShape ;
+    sh:class dsbp:DataObject ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:replaces .
+
+shp:BuilderRun a sh:NodeShape ;
+    sh:class prov:Activity ;
+    sh:node shp:BuilderRun-CompletedEndTime ;
+    sh:property shp:BuilderRun-endedAtTime,
+        [ sh:class prov:Association ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node [ sh:property [ sh:class dsbp:Builder ;
+                            sh:maxCount 1 ;
+                            sh:minCount 1 ;
+                            sh:nodeKind sh:IRI ;
+                            sh:path prov:hadPlan ] ] ;
+            sh:path prov:qualifiedAssociation ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:RunStatuses ;
+                            sh:path skos:inScheme ] ] ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:runStatus ] ;
+    sh:targetSubjectsOf dsbp:runStatus .
+
+shp:BuilderRun-CompletedEndTime a sh:NodeShape ;
+    sh:message "A completed builder run records when it ended." ;
+    sh:or (
+        [ sh:not [ sh:property [
+            sh:path dsbp:runStatus ;
+            sh:hasValue <https://w3id.org/ds-bp/ontology/run-status/completed>
+        ] ] ]
+        [ sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ] ]
+    ) .
+
+shp:BuilderRun-endedAtTime a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:path prov:endedAtTime ;
+    sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" .
+
+shp:CheckObservation-observedAt a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:path dsbp:observedAt ;
+    sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" .
+
+shp:CheckObservation a sh:NodeShape ;
+    sh:property shp:CheckObservation-observedAt,
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:CheckSeverities ;
+                            sh:path skos:inScheme ] ] ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:severity ],
+        [ sh:class dsbp:QualityCheck ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:evaluates ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:CheckResults ;
+                            sh:path skos:inScheme ] ] ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:checkResult ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:DataVersion ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:forVersion ],
+        [ sh:class prov:Activity ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:inRun ] ;
+    sh:targetClass dsbp:CheckObservation .
+
+shp:ReportedMeasure a sh:NodeShape ;
+    sh:property [ sh:class dsbp:MeasureDefinition ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:reportsMeasure ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:node shp:DataVersion ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:reportedVersion ] ;
+    sh:targetClass dsbp:ReportedMeasure .
+
+shp:DataVersion a sh:NodeShape ;
+    sh:class prov:Entity ;
+    sh:property [ sh:class dsbp:DataObject ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:versionOf ] ;
+    sh:targetSubjectsOf dsbp:versionOf .
+
+
+shp:MetricView a sh:NodeShape ;
+    sh:class dsbp:MetricView ;
+    sh:property shp:MetricView-implements ;
+    sh:targetClass dsbp:MetricView ;
+    sh:targetSubjectsOf dsbp:implements .
+
+shp:MetricView-implements a sh:PropertyShape ;
+    sh:class dsbp:MeasureDefinition ;
+    sh:message "A metric view names at least one measure definition it computes." ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:implements .
+
+shp:SourceSystemLink a sh:NodeShape ;
+    sh:class dsbp:SourceDatabase ;
+    sh:property shp:SourceSystemLink-system ;
+    sh:targetSubjectsOf dsbp:standsFor .
+
+shp:SourceSystemLink-system a sh:PropertyShape ;
+    sh:class dsbp:System ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:standsFor .
+
+shp:CheckScope a sh:NodeShape ;
+    sh:class dsbp:QualityCheck ;
+    sh:property shp:CheckScope-object ;
+    sh:targetSubjectsOf dsbp:checks .
+
+shp:CheckScope-object a sh:PropertyShape ;
+    sh:class dsbp:DataObject ;
+    sh:minCount 0 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dsbp:checks .

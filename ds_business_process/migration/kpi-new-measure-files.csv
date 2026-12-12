@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/change/new_measures.py,migrate-generalized,generalized,ds_business_process/intake/measure_additions.py,"Prepare a signed measure with author evidence in intake/new_measure.py. Stage the approved source addition using intake/source_patch.py and the B51 builder. intake/compare_new_measures.py recovers RDF additions, including population and paired scope notes, from two built graphs as JSON.",GOAL.md done criterion 5,,,,

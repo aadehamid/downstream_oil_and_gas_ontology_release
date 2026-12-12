@@ -1,0 +1,6 @@
+term,source,section,quote
+concept-kind/process,https://committee.iso.org/files/live/sites/isoorg/files/archive/pdf/en/04_concept_and_use_of_the_process_approach_for_management_systems.pdf,"PDF p. 3, Section 2","set of interrelated or interacting activities, which transforms inputs into outputs"
+concept-kind/process,https://www.omg.org/spec/BPMN/2.0.2/PDF,"PDF p. 269, Table 10.84, printed p. 239",A Message arrives from a Participant and triggers the start of the Process.
+concept-kind/process,https://www.omg.org/spec/BPMN/2.0.2/PDF,"PDF p. 270, Table 10.84, printed p. 240","A specific time-date or a specific cycle (e.g., every Monday at 9am) can be set that will trigger the start of the Process."
+concept-kind/capability,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF p. 5, Strategy Layer Elements","Represents an ability that an active structure element, such as an organization, person, or system, possesses."
+concept-kind/structural-anchor,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF p. 13, Composite Elements",The grouping element aggregates or composes concepts that belong together based on some common characteristic.

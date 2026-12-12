@@ -1,0 +1,4 @@
+model,erstudio_id,source_system,describes,implemented_by,status,evidence
+example-logical-model,101,https://w3id.org/ds-bp/ontology/system-capability/terminal-automation,https://w3id.org/ds-bp/ontology/CustomerAccount,,asserted,Fictional terminal account records
+example-logical-model,102,none,https://w3id.org/ds-bp/ontology/ContactPoint,,asserted,Fictional account contact records
+example-logical-model,103,none,,,doubtful,The example does not establish the business concept or system

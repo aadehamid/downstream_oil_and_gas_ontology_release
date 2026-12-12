@@ -1,0 +1,404 @@
+@prefix core: <https://w3id.org/ds-bp/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/concept-kind/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/core/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:ApqcMappingDecision a sh:NodeShape ;
+    sh:property [ sh:hasValue core:ApqcMappingDecision ;
+            sh:message "An APQC mapping decision comes from the APQC mapping decision list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:apqcMappingDecision .
+
+shp:BusinessDomainValue a sh:NodeShape ;
+    sh:property shp:BusinessDomainValue-inScheme ;
+    sh:targetObjectsOf core:businessDomain .
+
+shp:Cadence a sh:NodeShape ;
+    sh:property [ sh:hasValue core:Cadence ;
+            sh:message "A cadence comes from the cadence list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:cadence .
+
+shp:CanonicalFact a sh:NodeShape ;
+    sh:class core:CanonicalFact ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:path core:linksToAncestor ],
+        [ sh:minCount 1 ;
+            sh:node shp:CitedSource ;
+            sh:path core:evidenceSource ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path core:evidenceBasis ],
+        [ sh:maxCount 0 ;
+            sh:path core:evidenceRow ],
+        shp:CanonicalFact-factObject,
+        shp:CanonicalFact-factPredicate,
+        shp:CanonicalFact-factSubject ;
+    sh:sparql shp:CanonicalFact-hasDirectTriple ;
+    sh:targetClass core:CanonicalFact ;
+    sh:targetSubjectsOf core:evidenceRow,
+        core:factObject,
+        core:factPredicate,
+        core:factSubject .
+
+shp:CanonicalTriple a sh:NodeShape ;
+    sh:sparql shp:CanonicalTriple-hasOneFact,
+        shp:CanonicalTriple-noSecondFact ;
+    sh:targetSubjectsOf core:assuredBy,
+        core:constrainedBy,
+        core:dependsOnOutputOf,
+        core:enabledBy,
+        core:governedBy,
+        core:informedBy,
+        core:precedes,
+        core:requires,
+        core:triggeredBy .
+
+shp:ConceptKind a sh:NodeShape ;
+    sh:property [ sh:hasValue core:ConceptKind ;
+            sh:message "A concept kind comes from the concept kind list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:conceptKind .
+
+shp:CoreCreator a sh:NodeShape ;
+    sh:property [ sh:path rdf:type ;
+            sh:hasValue dcterms:Agent ],
+        [ sh:path rdfs:label ;
+            sh:datatype rdf:langString ;
+            sh:pattern "\\S" ;
+            sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ;
+            sh:qualifiedMinCount 1 ] .
+
+shp:CoreHeader a sh:NodeShape ;
+    sh:class owl:Ontology ;
+    sh:property [ sh:path dcterms:creator ;
+            sh:hasValue <https://w3id.org/ds-bp/ontology/agents/core-ontology-decision-owner> ;
+            sh:maxCount 1 ;
+            sh:node shp:CoreCreator ] ;
+    sh:sparql [ sh:message "The neutral notation is the final segment of the process IRI." ;
+            sh:select """
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT DISTINCT $this ?value WHERE {
+                ?value skos:notation ?notation .
+                FILTER (ISIRI(?value) && STRSTARTS(STR(?value), "https://w3id.org/ds-bp/ontology/process/"))
+                FILTER (STR(?notation) != STRAFTER(STR(?value), "/process/"))
+            }
+        """ ],
+        shp:CoreHeader-allProcessesDeclared,
+        [ sh:message "Core triples use no predecessor ontology IRI." ;
+            sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?s ?p ?o .
+                FILTER (REGEX(STR(?s), "^https://w3id[.]org/mpc(/|$)") ||
+                    REGEX(STR(?p), "^https://w3id[.]org/mpc(/|$)") ||
+                    IF(ISIRI(?o), REGEX(STR(?o), "^https://w3id[.]org/mpc(/|$)"), false))
+            }
+        """ ],
+        [ sh:message "Level zero has no parent. Each other level follows its parent's level." ;
+            sh:select """
+            PREFIX core: <https://w3id.org/ds-bp/ontology/>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT DISTINCT $this ?value WHERE {
+                ?value core:taxonomyLevel ?level .
+                FILTER ((?level = 0 && EXISTS { ?value skos:broader ?parent }) ||
+                        (?level > 0 && NOT EXISTS {
+                            ?value skos:broader ?parent .
+                            ?parent core:taxonomyLevel ?parentLevel .
+                            FILTER (?level = ?parentLevel + 1)
+                        }))
+            }
+        """ ] ;
+    sh:targetNode <https://w3id.org/ds-bp/ontology/modules/core> .
+
+shp:CoreHeader-allProcessesDeclared a sh:SPARQLConstraint ;
+    sh:message "Every Core process subject is a declared SKOS concept." ;
+    sh:select """
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT $this ?value WHERE {
+            ?value ?p ?o .
+            FILTER (ISIRI(?value) && STRSTARTS(STR(?value), "https://w3id.org/ds-bp/ontology/process/"))
+            FILTER NOT EXISTS { ?value a skos:Concept }
+        }
+    """ .
+
+shp:EvidenceBasis a sh:NodeShape ;
+    sh:property [ sh:hasValue core:EvidenceBases ;
+            sh:message "An evidence basis comes from the evidence basis list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:evidenceBasis .
+
+shp:GovernanceStatus a sh:NodeShape ;
+    sh:property [ sh:hasValue core:GovernanceStatus ;
+            sh:message "A governance status comes from the governance status list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:governanceStatus .
+
+shp:HistoricalNotes a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:minCount 0 ;
+            sh:path core:plannedChildNote ],
+        [ sh:datatype rdf:langString ;
+            sh:minCount 0 ;
+            sh:path core:priorPreferredLabel ] ;
+    sh:targetSubjectsOf core:plannedChildNote,
+        core:priorPreferredLabel .
+
+shp:HoldStatus a sh:NodeShape ;
+    sh:property [ sh:hasValue core:HoldStatus ;
+            sh:message "A hold status comes from the hold status list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:holdStatus .
+
+shp:LifecycleStatus a sh:NodeShape ;
+    sh:property [ sh:hasValue core:LifecycleStatus ;
+            sh:message "A lifecycle status comes from the lifecycle status list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:lifecycleStatus .
+
+shp:NotatedConcept a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path skos:notation ] ;
+    sh:targetSubjectsOf skos:notation .
+
+shp:OperatingMode a sh:NodeShape ;
+    sh:property [ sh:hasValue core:OperatingMode ;
+            sh:message "An operating mode comes from the operating mode list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:operatingMode .
+
+shp:PlanningLevel a sh:NodeShape ;
+    sh:property [ sh:hasValue core:PlanningLevel ;
+            sh:message "A planning level comes from the planning level list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf core:planningLevel .
+
+shp:ProcessIdentifiers a sh:NodeShape ;
+    sh:or ( [ sh:not [ sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/" ] ] [ sh:node shp:ProcessConcept ] ) ;
+    sh:targetClass skos:Concept .
+
+shp:ProcessSchemeMembers a sh:NodeShape ;
+    sh:or ( [ sh:not [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/modules/core> ;
+                                sh:path skos:inScheme ] ] ] [ sh:node shp:ProcessConcept ] ) ;
+    sh:targetSubjectsOf skos:inScheme .
+
+shp:RelationshipEnds a sh:NodeShape ;
+    sh:node shp:ProcessEndpoint ;
+    sh:property [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:governedBy ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:precedes ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:dependsOnOutputOf ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:enabledBy ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:assuredBy ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:requires ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:constrainedBy ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:informedBy ],
+        [ sh:minCount 0 ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path core:triggeredBy ] ;
+    sh:targetSubjectsOf core:assuredBy,
+        core:constrainedBy,
+        core:dependsOnOutputOf,
+        core:enabledBy,
+        core:governedBy,
+        core:informedBy,
+        core:precedes,
+        core:requires,
+        core:triggeredBy .
+
+shp:ReleaseIdentifiers a sh:NodeShape ;
+    sh:not [ sh:pattern "^https://w3id[.]org/mpc(/|$)" ] ;
+    sh:targetObjectsOf owl:imports,
+        owl:priorVersion,
+        owl:versionIRI,
+        skos:inScheme,
+        skos:topConceptOf .
+
+shp:SourceAccessDate a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path core:accessDate ] ;
+    sh:targetSubjectsOf core:accessDate .
+
+shp:BusinessDomainValue-inScheme sh:hasValue core:BusinessDomain ;
+    sh:message "A business domain comes from the business domain list."@en ;
+    sh:path skos:inScheme .
+
+shp:CanonicalFact-factObject sh:maxCount 1 ;
+    sh:message "A canonical fact names exactly one object, a core process." ;
+    sh:minCount 1 ;
+    sh:node shp:ProcessEndpoint ;
+    sh:path core:factObject .
+
+shp:CanonicalFact-factPredicate sh:in ( core:assuredBy core:constrainedBy core:dependsOnOutputOf core:enabledBy core:governedBy core:informedBy core:precedes core:requires core:triggeredBy ) ;
+    sh:maxCount 1 ;
+    sh:message "A canonical fact names exactly one of the canonical relationship predicates." ;
+    sh:minCount 1 ;
+    sh:path core:factPredicate .
+
+shp:CanonicalFact-factSubject sh:maxCount 1 ;
+    sh:message "A canonical fact names exactly one subject, a core process." ;
+    sh:minCount 1 ;
+    sh:node shp:ProcessEndpoint ;
+    sh:path core:factSubject .
+
+shp:CanonicalFact-hasDirectTriple a sh:SPARQLConstraint ;
+    sh:message "A canonical fact describes a direct triple that the graph holds." ;
+    sh:select """
+        SELECT $this WHERE {
+            $this <https://w3id.org/ds-bp/ontology/factSubject> ?s ; <https://w3id.org/ds-bp/ontology/factPredicate> ?p ; <https://w3id.org/ds-bp/ontology/factObject> ?o .
+            FILTER NOT EXISTS { ?s ?p ?o }
+        }""" .
+
+shp:CanonicalTriple-hasOneFact a sh:SPARQLConstraint ;
+    sh:message "Every canonical relationship triple has a canonical fact node." ;
+    sh:select """
+        SELECT $this ?value WHERE {
+            $this ?p ?value .
+            FILTER (?p IN (<https://w3id.org/ds-bp/ontology/assuredBy>, <https://w3id.org/ds-bp/ontology/constrainedBy>, <https://w3id.org/ds-bp/ontology/dependsOnOutputOf>, <https://w3id.org/ds-bp/ontology/enabledBy>, <https://w3id.org/ds-bp/ontology/governedBy>, <https://w3id.org/ds-bp/ontology/informedBy>, <https://w3id.org/ds-bp/ontology/precedes>, <https://w3id.org/ds-bp/ontology/requires>, <https://w3id.org/ds-bp/ontology/triggeredBy>))
+            FILTER NOT EXISTS {
+                ?f a <https://w3id.org/ds-bp/ontology/CanonicalFact> ; <https://w3id.org/ds-bp/ontology/factSubject> $this ; <https://w3id.org/ds-bp/ontology/factPredicate> ?p ; <https://w3id.org/ds-bp/ontology/factObject> ?value .
+            }
+        }""" .
+
+shp:CanonicalTriple-noSecondFact a sh:SPARQLConstraint ;
+    sh:message "A canonical relationship triple has exactly one canonical fact node." ;
+    sh:select """
+        SELECT $this ?value WHERE {
+            $this ?p ?value .
+            FILTER (?p IN (<https://w3id.org/ds-bp/ontology/assuredBy>, <https://w3id.org/ds-bp/ontology/constrainedBy>, <https://w3id.org/ds-bp/ontology/dependsOnOutputOf>, <https://w3id.org/ds-bp/ontology/enabledBy>, <https://w3id.org/ds-bp/ontology/governedBy>, <https://w3id.org/ds-bp/ontology/informedBy>, <https://w3id.org/ds-bp/ontology/precedes>, <https://w3id.org/ds-bp/ontology/requires>, <https://w3id.org/ds-bp/ontology/triggeredBy>))
+            ?f1 <https://w3id.org/ds-bp/ontology/factSubject> $this ; <https://w3id.org/ds-bp/ontology/factPredicate> ?p ; <https://w3id.org/ds-bp/ontology/factObject> ?value .
+            ?f2 <https://w3id.org/ds-bp/ontology/factSubject> $this ; <https://w3id.org/ds-bp/ontology/factPredicate> ?p ; <https://w3id.org/ds-bp/ontology/factObject> ?value .
+            FILTER (?f1 != ?f2)
+        }""" .
+
+shp:ProcessConcept-businessDomain sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:path core:businessDomain .
+
+shp:ProcessConcept-plannedInput sh:datatype rdf:langString ;
+    sh:minCount 0 ;
+    sh:path core:plannedInput .
+
+shp:ProcessConcept-plannedOutput sh:datatype rdf:langString ;
+    sh:minCount 0 ;
+    sh:path core:plannedOutput .
+
+shp:ProcessConcept a sh:NodeShape ;
+    sh:node shp:ProcessEndpoint ;
+    sh:or ( [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000289> ) ;
+                sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/cadence/monthly> ;
+                        sh:path core:cadence ],
+                    [ sh:hasValue <https://w3id.org/ds-bp/ontology/cadence/daily> ;
+                        sh:maxCount 2 ;
+                        sh:minCount 2 ;
+                        sh:path core:cadence ] ] [ sh:not [ sh:in ( <https://w3id.org/ds-bp/ontology/process/DSBP-P-000289> ) ] ;
+                sh:property [ sh:maxCount 1 ;
+                        sh:path core:cadence ] ] ) ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path core:holdReason ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:governanceStatus ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path core:responsibleDomain ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path core:primaryOutputFlow ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:lifecycleStatus ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:operatingMode ],
+        [ sh:hasValue <https://w3id.org/ds-bp/ontology/modules/core> ;
+            sh:maxCount 1 ;
+            sh:path skos:inScheme ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ;
+            sh:pattern "^DSBP-P-[0-9]{6}$" ],
+        [ sh:node shp:CitedSource ;
+            sh:path dcterms:source ],
+        [ sh:in ( kind:process kind:capability kind:structural-anchor ) ;
+            sh:maxCount 1 ;
+            sh:path core:conceptKind ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:planningLevel ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:holdStatus ],
+        [ sh:node shp:CitedSource ;
+            sh:path dcterms:references ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path core:primaryPurpose ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path core:apqcMappingDecision ],
+        [ sh:maxCount 1 ;
+            sh:message "At most one parent, and it resolves to a core process." ;
+            sh:node shp:ProcessEndpoint ;
+            sh:path skos:broader ],
+        [ sh:class skos:Concept ;
+            sh:minCount 0 ;
+            sh:path core:cadence ],
+        [ sh:datatype rdf:langString ;
+            sh:minCount 0 ;
+            sh:path core:keyInputFlow ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 6 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path core:taxonomyLevel ],
+        [ sh:datatype rdf:langString ;
+            sh:languageIn ( "en" ) ;
+            sh:maxCount 1 ;
+            sh:message "A process concept has exactly one English prefLabel." ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        shp:ProcessConcept-businessDomain,
+        shp:ProcessConcept-plannedInput,
+        shp:ProcessConcept-plannedOutput ;
+    sh:targetSubjectsOf core:taxonomyLevel .
+
+shp:CitedSource a sh:NodeShape ;
+    sh:class dcterms:BibliographicResource ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:minCount 1 ;
+            sh:path dcterms:title ] ;
+    sh:targetObjectsOf dcterms:references,
+        dcterms:source .
+
+shp:ProcessEndpoint a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" .

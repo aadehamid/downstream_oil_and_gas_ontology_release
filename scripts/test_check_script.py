@@ -103,7 +103,7 @@ def test_every_batch_folder_s_test_is_listed_in_batch_order():
 # the script print each command it would start, so these tests compare the parts with the whole without running them.
 
 def _dry(*args):
-    env = dict(os.environ, CHECK_DRY_RUN="1")
+    env = dict(os.environ, CHECK_DRY_RUN="1", CHECK_DSBP_WORKERS="")
     done = subprocess.run([BASH, CHECK, *args], env=env, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stderr
     return [line for line in done.stderr.splitlines() if line.startswith("DRY ")]
@@ -115,9 +115,10 @@ def _is_suite(line):
     return "--dist load" in command and "::" not in command and "ds_business_process/" not in command
 
 
-def _serial(line):
-    """A command without the scoped check's pytest-xdist options."""
-    for words in (" --with pytest-xdist==3.8.0", " -n auto --maxprocesses=8 --dist load"):
+def _serial(line, *, workers=None):
+    """A command without the DS Business Process pytest-xdist options."""
+    workers = workers or os.environ.get("CHECK_WORKERS") or "auto"
+    for words in (" --with pytest-xdist==3.8.0", f" -n {workers} --maxprocesses=8 --dist load"):
         line = line.replace(words, "")
     return line
 
@@ -158,7 +159,45 @@ def test_the_parts_of_ci_run_every_command_of_the_whole_script_once():
     assert all(parts) and sorted(flat) == sorted(every) and len(set(flat)) == len(every)
 
 
-def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does():
+def test_restricted_windows_parts_cover_the_full_check_once():
+    import re
+    import yaml
+
+    path = os.path.join(HERE, "..", ".github", "workflows", "check.yml")
+    with open(path, encoding="utf-8") as file:
+        job = yaml.safe_load(file)["jobs"]["check-plain-account"]
+    matrix = job["strategy"]["matrix"]["part"]
+    assert "== 'dsbp' && '[0]'" in matrix
+    parts = [int(part) for part in re.search(r"'\[([0-9,]+)\]'\s*\)\s*}", matrix)[1].split(",")]
+    run = next(step["run"] for step in job["steps"] if step.get("name") == "run this part of the check")
+    total = int(re.search(r'--dsbp-shard "\$PART/(\d+)"', run)[1])
+    assert parts == list(range(total + 1))
+    assert 'command=(scripts/check.sh --without-dsbp-tests)' in run
+
+    whole = _dry()
+    remaining = _dry("--without-dsbp-tests")
+    removed = [line for line in whole if line not in remaining]
+    assert len(removed) == 1
+    command, files = removed[0].split(" ds_business_process/", 1)
+    expected = ("ds_business_process/" + files).split()
+    assert expected[0] == "ds_business_process/validation/test_dsbp_checks.py"
+    assert remaining == [line for line in whole if line != removed[0]]
+
+    selected = []
+    for part in parts[1:]:
+        lines = _dry("--dsbp-shard", f"{part}/{total}")
+        assert len(lines) == 1 and lines[0].startswith(command + " ds_business_process/")
+        selected.extend(lines[0][len(command):].split())
+    assert sorted(selected) == sorted(expected)
+    assert len(set(selected)) == len(expected)
+
+
+@pytest.mark.parametrize("workers", [None, "4"])
+def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_script_does(monkeypatch, workers):
+    if workers is None:
+        monkeypatch.delenv("CHECK_WORKERS", raising=False)
+    else:
+        monkeypatch.setenv("CHECK_WORKERS", workers)
     whole, scoped = _dry(), _dry("--dsbp")
     dsbp = [line for line in whole if "ds_business_process/" in line and "doc_snippets" not in line]
     # the tests (spread over the processors in the scoped check), the graph's summary and its check
@@ -168,7 +207,7 @@ def test_the_scoped_check_runs_the_ds_business_process_checks_as_the_whole_scrip
         assert line in scoped, words
     assert not any(_is_suite(x) or "--verify" in x for x in scoped)
     # the pinned check V1 on the real releases
-    assert any("EPM_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
+    assert any("ONTOLOGY_PINNED_ONLY=1" in x and x.endswith("test_v1_passes_on_the_real_releases") for x in scoped)
 
 
 # The tests of SUITE that read the real DS_Business_Process documents along with the rest of the tree. A change to
@@ -204,6 +243,25 @@ def _done_job():
     return jobs, jobs["done"]
 
 
+def test_the_validation_jobs_can_read_the_protected_predecessor():
+    jobs, _ = _done_job()
+    def runs_baseline_checks(command):
+        return any(
+            ("scripts/check.sh" in line and "--suite-shard" not in line)
+            or "scripts/check-dsbp.sh" in line
+            or ("-m kpi_store.runner" in line and "--skip check" not in line)
+            for line in command.splitlines()
+        )
+
+    for name, job in jobs.items():
+        steps = job.get("steps", [])
+        if not any(runs_baseline_checks(step.get("run", "")) for step in steps):
+            continue
+        checkouts = [step for step in steps if step.get("uses", "").startswith("actions/checkout@")]
+        assert checkouts, name
+        assert all(step.get("with", {}).get("fetch-depth") == 0 for step in checkouts), name
+
+
 def test_the_done_job_needs_every_other_job_and_runs_unless_the_run_was_cancelled_with_no_failure():
     """A run that a newer push cancels shows as cancelled, not failed; a job that failed still fails done, also in a
     cancelled run, and a job skipped because one before it failed fails done too (failure() covers every ancestor)."""
@@ -216,7 +274,7 @@ def _aggregate(**results):
     _, done = _done_job()
     step = done["steps"][0]
     names = {"LANE": "full", "SCOPE": "success", "CHECK": "success", "SUITE": "success", "PLAIN": "success",
-             "SIGNIN": "success", "STORES": "skipped"}
+             "SIGNIN": "success", "STORES": "skipped", "STORES_REQUESTED": "off"}
     names.update(results)
     assert set(names) == set(step["env"]), sorted(step["env"])
     env = dict(os.environ, **names)
@@ -231,9 +289,17 @@ def test_the_done_job_fails_unless_every_needed_job_succeeded(bad):
     for job in ("SCOPE", "CHECK", "SUITE", "PLAIN", "SIGNIN"):
         assert _aggregate(**{job: bad}) == 1, job
     assert _aggregate(LANE="dsbp", SUITE="skipped", CHECK=bad) == 1
-    assert _aggregate(STORES="success") == 0
+    assert _aggregate(STORES_REQUESTED="on", STORES=bad) == 1
     if bad != "skipped":
         assert _aggregate(STORES=bad) == 1
+
+
+def test_done_requires_the_requested_store_job_and_skips_unrequested_loads():
+    _, done = _done_job()
+    step, = done["steps"]
+    assert step["env"]["STORES_REQUESTED"] == "${{ needs.sign-in.outputs.stores }}"
+    assert _aggregate(STORES_REQUESTED="on", STORES="success") == 0
+    assert _aggregate(STORES="success") == 1
 
 
 def test_a_wrong_shard_is_refused():

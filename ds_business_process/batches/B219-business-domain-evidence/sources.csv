@@ -1,0 +1,3 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+naics-2022-petroleum-refineries,https://www.census.gov/naics/reference_files_tools/2022_NAICS_Manual.pdf,North American Industry Classification System United States 2022,U.S. Census Bureau,"2022, industry 324110, printed page 188",,2026-12-08,1,government industry classification
+isic-rev4-refined-petroleum,https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1920,Manufacture of refined petroleum products,United Nations Statistics Division,"ISIC Revision 4, class 1920",,2026-12-08,1,international industry classification

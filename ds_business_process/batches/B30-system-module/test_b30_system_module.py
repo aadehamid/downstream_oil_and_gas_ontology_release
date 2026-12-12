@@ -29,6 +29,7 @@ below is shown failing on a broken copy.
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import json
 import re
@@ -728,10 +729,23 @@ def fresh(tmp_path_factory):
     return out
 
 
+# B179 revises these working files. Keep the B30 replay pinned to its earlier output.
+B30_OFFICE_TOOL_REVIEW_INPUT_HASHES = {
+    "module": "46cb5f21c490b15a0f2091f4dc91f54260cd6fefcbade66635c7efb9ec2cf509",
+    "manifest": "8c16232222ff8cec745a753c602ed611d383038379be83764792e4cc0f20262e",
+    "map": "c9c497d1ccc2b530af479e16662525d8c3f32b5b8f53fc5e4aadeb52b01640ed",
+    "approved": "08365a02fb9d8963b4211b3b00001bcdbe3a8d86f3095da4415be03ece1a59a2",
+}
+
+
 @pytest.mark.parametrize("key", sorted(b30.OUT))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b30.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    rebuilt = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in B30_OFFICE_TOOL_REVIEW_INPUT_HASHES:
+        assert hashlib.sha256(rebuilt).hexdigest() == B30_OFFICE_TOOL_REVIEW_INPUT_HASHES[key]
+    else:
+        assert path.read_bytes() == rebuilt
     assert b"\r" not in path.read_bytes()
 
 

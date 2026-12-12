@@ -1,0 +1,84 @@
+diff --git a/migration/system-approved.txt b/migration/system-approved.txt
+index f5c3abda42793ebd34b3368c215d1ee03c48e757..37066e126f983d2eaa4127fc9849eefb661f7e1b 100644
+--- a/migration/system-approved.txt
++++ b/migration/system-approved.txt
+@@ -22,6 +22,7 @@ https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale
+ https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening
+ https://w3id.org/ds-bp/ontology/system-capability/supervisory-control-and-data-acquisition
+ https://w3id.org/ds-bp/ontology/system-capability/terminal-automation
++https://w3id.org/ds-bp/ontology/system-kind/office-tool
+ https://w3id.org/ds-bp/ontology/systemCapability
+ https://w3id.org/ds-bp/ontology/systemKind
+ https://www.aveva.com/en/products/aveva-pi-system/
+@@ -30,3 +31,4 @@ https://www.conexxus.org/ourwork/posback-office-standards
+ https://www.ecfr.gov/api/versioner/v1/full/2026-11-01/title-49.xml?part=195&section=195.446
+ https://www.goodea.eu/archimate/reference/
+ https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard
++https://www.legislation.gov.uk/eur/2008/213/annex/I
+diff --git a/migration/system-term-map.csv b/migration/system-term-map.csv
+index 2dc570b81ef6f14bc5c6fdc5e5d2fe9bed3f7140..abea237841bfcbf0d99934d6a872592e30a4132b 100644
+--- a/migration/system-term-map.csv
++++ b/migration/system-term-map.csv
+@@ -4,7 +4,7 @@ https://w3id.org/mpc/ontology/modules/system/SystemKind,https://w3id.org/ds-bp/o
+ https://w3id.org/mpc/ontology/modules/system/Systems,,excluded,"the code list of one company's named systems; replaced by the capability list dsbp:SystemCapabilities, a new term since the meaning changes (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/kind/application,https://w3id.org/ds-bp/ontology/system-kind/application,retained,"moved to the new namespace, the module segment dropped, unchanged; local path renamed `system-kind/` by meaning (TECH-Q-5, rule 4; decision pack 7) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/kind/document,,excluded,"working documents are not systems, and no public term for them was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/kind/office-tool,https://w3id.org/ds-bp/ontology/system-kind/office-tool,retained,"moved to the new namespace, the module segment dropped, unchanged; local path renamed `system-kind/` by meaning (TECH-Q-5, rule 4; decision pack 7) (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/kind/office-tool,https://w3id.org/ds-bp/ontology/system-kind/office-tool,modified,Definition and evidence updated under DSBP-DEC-0310. Kind code and placement retained.
+ https://w3id.org/mpc/ontology/modules/system/namedBy,,excluded,recorded the internal source that named a company system (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/modules/system/supports,,excluded,"linked one company's systems to its processes (306 links, 285 of them to processes the core excludes); replaced by dsbp:capabilityUsedIn, a new term from a capability, each link on a public source (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/actuals-case-prep-file,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+diff --git a/ontology/system/manifest.json b/ontology/system/manifest.json
+index 188b39771c051f8135346b2be0aff27321e67448..a88054adc08393e3c69af1be51abc32fa9f7e3a2 100644
+--- a/ontology/system/manifest.json
++++ b/ontology/system/manifest.json
+@@ -18,7 +18,8 @@
+   },
+   "decisions": [
+     "DSBP-DEC-0105",
+-    "DSBP-DEC-0136"
++    "DSBP-DEC-0136",
++    "DSBP-DEC-0310"
+   ],
+   "questions": {
+     "6": [
+@@ -29,11 +30,11 @@
+       "q69-capability-examples"
+     ]
+   },
+-  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and the two kinds keep 1.2's definitions with no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
+-  "triples": 226,
++  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and Application keeps the predecessor definition with a public source owed. Office tool cites the public procurement vocabulary as design evidence under DSBP-DEC-0310; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
++  "triples": 233,
+   "approved_by": null,
+   "files": {
+     "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
+-    "system.ttl": "46cb5f21c490b15a0f2091f4dc91f54260cd6fefcbade66635c7efb9ec2cf509"
++    "system.ttl": "351bd3a71fb9ff3f625ca308ad4f2fac36dd7c28af91177d22d0282f7416cdae"
+   }
+ }
+diff --git a/ontology/system/system.ttl b/ontology/system/system.ttl
+index 1171f393d50567611a9fe63d70bc031736361160..b20ea87b04922ccb5108eba0273757f02a13bdad 100644
+--- a/ontology/system/system.ttl
++++ b/ontology/system/system.ttl
+@@ -174,7 +174,8 @@ cap:terminal-automation a skos:Concept,
+     skos:topConceptOf dsbp:SystemKind .
+
+ <https://w3id.org/ds-bp/ontology/system-kind/office-tool> a skos:Concept ;
+-    skos:definition "General office software, such as e-mail, chat, slides or spreadsheets."@en ;
++    dcterms:source <https://www.legislation.gov.uk/eur/2008/213/annex/I> ;
++    skos:definition "General-purpose software used for office productivity or workplace communication, such as email, presentations or spreadsheets."@en ;
+     skos:inScheme dsbp:SystemKind ;
+     skos:notation "office-tool" ;
+     skos:prefLabel "Office tool"@en ;
+@@ -266,3 +267,10 @@ dsbp:SystemCapabilities a skos:ConceptScheme ;
+         cap:supervisory-control-and-data-acquisition,
+         cap:terminal-automation .
+
++
++<https://www.legislation.gov.uk/eur/2008/213/annex/I> a dcterms:BibliographicResource ;
++    dcterms:title "Commission Regulation (EC) No 213/2008, Annex I"@en ;
++    dcterms:publisher "European Commission"@en ;
++    dcterms:hasVersion "Annex I, revised CPV, OJ L 74, 15 March 2008"@en ;
++    dcterms:description "Main Vocabulary entries 48920000-3, 48316000-6, 48991000-1, 48811000-6 and 48510000-6. The source classifies objects of procurement contracts. The reference model defines its local deployed-system kind."@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .

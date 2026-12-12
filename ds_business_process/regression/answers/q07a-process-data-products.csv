@@ -1,0 +1,4 @@
+process,step,product,relation
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000217,https://example.org/data-product-fixture/reviewProcess,https://example.org/data-product-fixture/owned,https://w3id.org/ds-bp/ontology/produces
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000217,https://example.org/data-product-fixture/reviewProcess,https://example.org/data-product-fixture/consumerOnly,https://w3id.org/ds-bp/ontology/consumes
+https://w3id.org/ds-bp/ontology/process/DSBP-P-000840,,https://example.org/data-product-fixture/directlyOwned,https://w3id.org/ds-bp/ontology/produces

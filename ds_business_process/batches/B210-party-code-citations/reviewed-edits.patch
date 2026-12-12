@@ -1,0 +1,122 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -11,6 +11,7 @@
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
+ https://ref.gs1.org/standards/cbv/2.0.0/
+ https://ref.gs1.org/standards/epcis/2.0.0/
++https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/
+ https://uscode.house.gov/us/usc/t15/s2801/
+ https://uscode.house.gov/us/usc/t15/s2802/
+ https://w3id.org/ds-bp/ontology/Address
+@@ -42,6 +43,9 @@
+ https://w3id.org/ds-bp/ontology/authorizesBrandAtSite
+ https://w3id.org/ds-bp/ontology/classValue
+ https://w3id.org/ds-bp/ontology/classifiedAs
++https://w3id.org/ds-bp/ontology/contact-type/email
++https://w3id.org/ds-bp/ontology/contact-type/fax
++https://w3id.org/ds-bp/ontology/contact-type/telephone
+ https://w3id.org/ds-bp/ontology/contactType
+ https://w3id.org/ds-bp/ontology/coversBrand
+ https://w3id.org/ds-bp/ontology/creditTerms
+@@ -100,6 +104,8 @@
+ https://w3id.org/ds-bp/ontology/party-role/throughput-holder
+ https://w3id.org/ds-bp/ontology/party-role/transferee
+ https://w3id.org/ds-bp/ontology/party-role/transferor
++https://w3id.org/ds-bp/ontology/party-type/organization
++https://w3id.org/ds-bp/ontology/party-type/person
+ https://w3id.org/ds-bp/ontology/partyStatus
+ https://w3id.org/ds-bp/ontology/partyType
+ https://w3id.org/ds-bp/ontology/paymentTerms
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 0111be10..dd49a6d9 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -31,7 +31,8 @@
+     "DSBP-DEC-0321",
+     "DSBP-DEC-0322",
+     "DSBP-DEC-0323",
+-    "DSBP-DEC-0324"
++    "DSBP-DEC-0324",
++    "DSBP-DEC-0350"
+   ],
+   "questions": {
+     "19": [
+@@ -60,12 +61,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv.",
+-  "triples": 1428,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations.",
++  "triples": 1442,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "303a3ecba342b4d930ece6d4ae7f89ce4b1c446667fcc87610d6f4ee8d29bcbf"
++    "party.ttl": "6c80c7ad9e8e33a28e4abe37a5d3590bf443e4dc15c6c90b4e5f9b7ecd390dfb"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 647d639d..1f1fb826 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -680,6 +680,8 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/contact-type/email> a skos:Concept ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     skos:definition "An email address."@en ;
+     skos:inScheme dsbp:contact-type ;
+     skos:notation "email" ;
+@@ -687,6 +689,8 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:contact-type .
+ 
+ <https://w3id.org/ds-bp/ontology/contact-type/fax> a skos:Concept ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     skos:definition "A fax number."@en ;
+     skos:inScheme dsbp:contact-type ;
+     skos:notation "fax" ;
+@@ -694,6 +698,8 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:contact-type .
+ 
+ <https://w3id.org/ds-bp/ontology/contact-type/telephone> a skos:Concept ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     skos:definition "A telephone number."@en ;
+     skos:inScheme dsbp:contact-type ;
+     skos:notation "telephone" ;
+@@ -989,6 +995,7 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:party-role .
+ 
+ <https://w3id.org/ds-bp/ontology/party-type/organization> a skos:Concept ;
++    dcterms:source <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en ;
+     skos:inScheme dsbp:party-type ;
+     skos:notation "organization" ;
+@@ -996,6 +1003,7 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:party-type .
+ 
+ <https://w3id.org/ds-bp/ontology/party-type/person> a skos:Concept ;
++    dcterms:source <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> ;
+     skos:definition "A party that is a natural person."@en ;
+     skos:inScheme dsbp:party-type ;
+     skos:notation "person" ;
+@@ -1515,6 +1523,13 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:title "Universal Business Language 2.3 Common Aggregate Components"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
+ 
++<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "2.1.0"@en ;
++    dcterms:issued "2023-05-15"^^xsd:date ;
++    dcterms:publisher "European Commission SEMIC"@en ;
++    dcterms:title "Core Person Vocabulary"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
+ <https://www.rfc-editor.org/rfc/rfc6350.html> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "RFC 6350"@en ;
+     dcterms:publisher "Internet Engineering Task Force"@en ;

@@ -1,0 +1,17 @@
+# A SHACL property shape can document the business meaning of a declared attribute.
+# Load the model declarations, property shapes and referenced controlled terms in the default graph.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?model ?entity ?attribute ?term WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model .
+  ?attribute a owl:DatatypeProperty ; rdfs:domain ?entity .
+  OPTIONAL {
+    ?shape sh:targetClass ?entity ; sh:property ?field .
+    ?field sh:path ?attribute ; dcterms:subject ?term .
+    ?term a skos:Concept .
+  }
+}

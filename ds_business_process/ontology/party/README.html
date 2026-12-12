@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Party module</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Party module</span>
+  <span class="scope">DS_Business_Process module</span>
+  <nav aria-label="Documents">
+    <a href="../../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Party module</h1>
+    <p class="lead">How to read parties, roles and accounts and run the synthetic examples.</p>
+    <p class="from-line">Built from <code>README.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#structural-evidence-and-local-rationale">Structural evidence and local rationale</a></li>
+<li class="l2"><a href="#identity-and-contact-definitions">Identity and contact definitions</a></li>
+<li class="l2"><a href="#files-and-checks">Files and checks</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>The Party module describes people and organizations, the dated roles they hold and the agreements, accounts and sites that give those roles context. A party can act as buyer on one account, supplier in another transaction and exchange counterparty under a separate agreement. A transaction association identifies the role involved in that transaction.</p>
+<p>The module links customer lifecycle stages to Core processes. Its code lists distinguish party roles, customer classes, site types and other classifications. For example, a loading-authorized party holds permission to load at a terminal. A Ship-To identifies a site. The Shipper role retains the identifier <code>throughput-holder</code>.</p>
+<h2 id="structural-evidence-and-local-rationale">Structural evidence and local rationale<a class="hl" href="#structural-evidence-and-local-rationale" aria-label="Link to this section">#</a></h2>
+<p>OASIS UBL 2.3 supplies separate aggregates for Party, Customer Party, Supplier Party, Party Legal Entity and Contract. Its Party type describes an “organization, sub-organization, or individual fulfilling a role in a business process.” The Customer Party type separates the Party aggregate from optional identifiers assigned by the customer or supplier. The Supplier Party type carries a separate Party aggregate and a customer-assigned identifier. The Contract type can carry multiple document references. Customer Party can also carry a third-party account identifier. These are message structures. They provide evidence for keeping identity, party role in a transaction, account reference and contract distinct. The Party module also models independent accounts, date rules and relationships across roles. Those choices need their own rationale. The checked aggregate schema has SHA-256 <code>9ff2b3cc1ad590f3fd7ee5c43f3556b4f12347c3d1672965b18c72958c054d65</code>. <a href="https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd">OASIS UBL 2.3, Common Aggregate Components</a></p>
+<p>W3C Organization §5.3.4 represents an agent's organizational membership as a relation with its own identity. The optional <code>org:memberDuring</code> interval records when the membership is valid. Use it as a comparison for a role related to a party in a temporal context. It concerns organizational membership. The reference model also records commercial and operational roles. For each party role, the local model requires a start date and allows the end date to be absent. The checked Recommendation has SHA-256 <code>929fa2bdb305853cbe387fb200757d795813b18152b1e298be42202aa650f906</code>. <a href="https://www.w3.org/TR/vocab-org/#org:Membership">W3C Organization Ontology, §5.3.4</a></p>
+<div class="tblwrap"><table><thead><tr><th>Local term</th><th>Evidence and scope for review</th></tr></thead><tbody><tr><td>Party, Organization and Person</td><td>Use UBL to corroborate the range of parties recorded in business transactions. Retain the reference model's stable identity across roles. The UBL role in a message and the model's exclusive identity categories have different scopes.</td></tr><tr><td>PartyRole and PartyRelationship</td><td>Keep a role on its own dated record. Use the W3C interval pattern as a comparison. The source does not define the local relationships between a guarantor, contact, supplier and their counterparts or determine their validity.</td></tr><tr><td>PartyTransactionAssociation and forAccount</td><td>Use the customer and supplier message structures to compare how a document identifies a party in context and can carry an account identifier. The reference model separately identifies the transaction and keeps an account as a record with its own scope. Keep the decision about separate account attribution in the local model.</td></tr><tr><td>Agreement</td><td>Use the UBL Contract aggregate as a comparison for the commercial terms and document reference. A message structure gives no basis for determining legal enforceability, approval authority or which commercial terms every agreement includes.</td></tr><tr><td>validFrom and validTo</td><td>Use the W3C interval as a comparison. The local calendar dates, inclusive endpoints and open-ended convention come from the model.</td></tr></tbody></table></div>
+<p>Test one organization with two roles that start on different dates. Record an account reference for one transaction and a separate applicable agreement. Check the existing queries for party versus account and dated roles. Exercise an overlap and an expired role. DSBP-DEC-0311 records the approved limits of these comparisons. The terms and shapes retain their existing constraints.</p>
+<h2 id="identity-and-contact-definitions">Identity and contact definitions<a class="hl" href="#identity-and-contact-definitions" aria-label="Link to this section">#</a></h2>
+<p>UBL 2.3 distinguishes a party identifier from a location identifier. <code>PartyIdentificationType/cbc:ID</code> means “An identifier for the party.” <code>LocationType/cbc:ID</code> means “An identifier for this location, e.g., the EAN Location Number, GLN.” The identifier datatype distinguishes a value within its scheme. The optional scheme agency name is “The name of the agency that maintains the identification scheme.” Issuing a specific identifier and maintaining its scheme can be different functions. GLEIF identifies Local Operating Units as LEI issuers and describes the registration and identity verification services they offer. The page describes registration services for legal entities seeking an LEI. <a href="https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd">UBL 2.3, Common Aggregate Components</a> · <a href="https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd">UBL 2.3, Common Core Components, IdentifierType</a> · <a href="https://www.gleif.org/en/about-lei/get-an-lei-find-lei-issuing-organizations">GLEIF, Get an LEI</a></p>
+<p>UBL distinguishes a party's postal address from its physical location and records a location's address separately. Its contact aggregate has telephone, fax and email fields. RFC 6350 gives the delivery address, telephone and email definitions in §§6.3.1, 6.4.1 and 6.4.2. The telephone type can specify fax. These sources support what the address describes and how a party can be contacted. They leave local address usage, contact categories and validity dates to the model. UBL defines the optional Party Legal Entity registration name as “The name of the party as registered with the relevant legal authority.” That definition supports the registered-name meaning. It does not require every party, including every individual, to have a registry entry. <a href="https://www.rfc-editor.org/rfc/rfc6350.html#section-6.3.1">IETF RFC 6350, August 2011</a> · <a href="https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd">UBL 2.3, Common Aggregate Components</a></p>
+<p>The checked CCTS schema has SHA-256 <code>dd546e4809df86b6445589f69f0d6c9df162840ae386574ddfc1da7638103e15</code>. The GLEIF page has SHA-256 <code>de84d8041af361971a4cb0aac638a97aa31407b95676ebb5bdfd55c0486e34f9</code>. The RFC 6350 text has SHA-256 <code>763c63b28fb9050111ee4878ea605e9e61ba2cb9f3c316bbbba936eda0dd1980</code>. The UBL aggregate schema hash is recorded in the preceding review.</p>
+<div class="tblwrap"><table><thead><tr><th>Local term</th><th>Definition and evidence scope</th></tr></thead><tbody><tr><td>External identifier</td><td>“An identifier assigned to a party or site by an authority, an industry body or a source system.” Its type is required. Its issuer is recorded when available. This matches the current Party-to-identifier and Site-to-identifier links. Evidence is still owed for a standalone role identifier and its relationship to the role.</td></tr><tr><td>Issuer</td><td>Keep the meaning of who assigned the identifier. Use GLEIF as a documented example. UBL's agency attribute describes who maintains a scheme. The local issuer field remains optional.</td></tr><tr><td>Address</td><td>“A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address.” Keep the local usage and validity notes and support more than one address at a time. UBL models distinct IDs on LocationType and AddressType. This distinction gives a schema comparison for the address record.</td></tr><tr><td>Contact point</td><td>Retain the existing definition for telephone, email and fax and its local usage and validity. Cite the communication fields and the RFC telephone and email sections. The contact aggregate in UBL can describe a person or department. The local ContactPoint describes the way to reach a party.</td></tr><tr><td>Legal name</td><td>Retain the registered-name meaning and cite the UBL registration field for the legal-entity case. The current Party shape requires one name. Review how deployments handle people who lack a separately recorded registry name before changing that constraint.</td></tr></tbody></table></div>
+<p>Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of <code>identifiedBy</code> on a role would infer Party from its domain. The Party shape tests exercise both identifier paths, an absent issuer, a missing identifier class and an unlisted identifier code on a site. <a href="../../batches/B32-party-module/test_b32_party_module.py">Identifier path test</a></p>
+<h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="party.ttl">party.ttl</a></td><td>Read definitions, code lists and process links.</td></tr><tr><td><a href="party-shapes.ttl">party-shapes.ttl</a></td><td>Validate dated roles, code lists and related records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the working dependency and the reference competency queries.</td></tr><tr><td><a href="examples.ttl">examples.ttl</a></td><td>Load five synthetic organizations and a person in a separate test graph.</td></tr><tr><td><a href="../../batches/B32-party-module/README.md">Party migration batch</a></td><td>Trace the sources, predecessor term dispositions and checks.</td></tr></tbody></table></div>
+<p>Run <a href="../../regression/queries/q24a-one-party-many-roles.rq">question 24a</a> with both the module and the synthetic examples. The <a href="../../regression/answers/q24a-one-party-many-roles.csv">expected answer</a> identifies the trader's three role records. <a href="../../regression/queries/q19-party-vs-account.rq">Question 19</a> checks the distinction between a party and its account.</p>
+<p><a href="../../regression/queries/q26-one-role-per-order.rq">Question 26</a> returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.</p>
+<p>The package replay checks each Party fixture before merging it with the reference graph. Fixture records use their declared local namespace and can refer to published terms. The Party shapes check assigned code values against the published lists, including assignments whose subject has no declared type. Customer class assignments use the assignable classes. <a href="https://www.w3.org/TR/shacl/#InConstraintComponent">SHACL list membership</a> · <a href="https://www.w3.org/TR/skos-reference/">SKOS Reference</a></p>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

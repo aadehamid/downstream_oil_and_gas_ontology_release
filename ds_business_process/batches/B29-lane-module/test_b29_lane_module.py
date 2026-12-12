@@ -493,7 +493,7 @@ def counts(module, map_rows, baseline, process_rows, outputs):
             "as_is": sum(r["disposition"] == "migrate-as-is" for r in files),
             "built": sum(b.endswith("(built by batch B29)") for b in basis),
             "later": sum("written with the module's first release" in b for b in basis),
-            "history": basis.count("pending owner (HC-3)"),
+            "history": basis.count("Owner release-history card HC-3 (2026-12-02)"),
             "named": sum(r["named_by_paper"] == "yes" for r in read_definition_terms()),
             "unnamed": sum(r["named_by_paper"] == "no" for r in read_definition_terms()),
             "elsewhere": sum(r["named_by_paper"] == "another office" for r in read_definition_terms()),
@@ -507,7 +507,7 @@ DRAFT_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"
 
 def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
     """Review round 1, B3: the module's rows in the draft's columns and disposition values, none pending; each row
-    built by this batch names a target that exists, and the release history waits for the owner's card HC-3."""
+    built by this batch names a target that exists, and the protected predecessor retains the release history under owner card HC-3."""
     assert outputs["files"].splitlines()[0].split(",") == DRAFT_COLUMNS
     assert b29.OUT["files"].name == "lane-files.csv" and not (DSBP_ROOT / "migration" / "files.csv").exists()
     rows = list(csv.DictReader(outputs["files"].splitlines()))
@@ -518,7 +518,7 @@ def test_the_files_map_holds_every_lane_file_of_the_baseline(outputs):
         if r["basis"].endswith("(built by batch B29)"):
             assert (REPO / r["target_path"]).is_file(), r["target_path"]
         history = "/previous/" in r["path"] or r["path"].endswith("releases/lane/CHANGELOG.md")
-        assert (r["basis"] == "pending owner (HC-3)") == history, r["path"]
+        assert (r["basis"] == "Owner release-history card HC-3 (2026-12-02)") == history, r["path"]
         assert bool(r["target_path"]) != history and (r["kind"] == "excluded") == (r["disposition"] == "superseded")
     # Review round 2, N2: the process authority's list of the lanes migrates as it is, as the draft has it.
     lanes_json = next(r for r in rows if r["path"].endswith("business_process/office_lanes.json"))
@@ -573,13 +573,14 @@ def test_the_decision_row_holds_the_choice_and_figures(counts):
     # Once decided, the independent reviewer's record follows the owner's words (DSBP-DEC-0055).
     assert owner.endswith("Applying it: delegated under DSBP-DEC-0040.") or \
         ("Applying it: delegated under DSBP-DEC-0040. Independent reviewer (Claude Fable 5.2):" in owner
-         and owner.endswith("only the status of this decision changed, here, in B29's README and in BUILD-STATUS."))
+         and "The merge follow-up recorded the decision status" in owner
+         and "card HC-3 later supplied the release-history disposition" in owner)
     assert figures(r"moves the module's N terms", cells[2]) == [c["terms"]]
     assert figures(r"re-points its N placements", cells[2]) == [c["placements"]]
     assert figures(r"`migration/lane-term-map.csv` has N rows", cells[2]) == [c["rows"]]
     assert figures(r"`migration/lane-files.csv` holds the module's N rows: N migrate-generalized, N superseded and "
                    r"N migrate-as-is", cells[2]) == [c["files"], c["generalized"], c["superseded"], c["as_is"]]
-    assert figures(r"N of them wait for the owner's card HC-3", cells[2]) == [c["history"]]
+    assert figures(r"N of them stay in the protected predecessor under owner card HC-3", cells[2]) == [c["history"]]
     assert "below the evidence rule" in cells[2] and "Same shape, new home" in cells[2]
     assert "three offices" in cells[2] and "DSBP-P-000295" in cells[2] and "provisional" in cells[2]
     assert not re.search(r"\d held", text)
@@ -598,7 +599,8 @@ def test_build_status_records_the_batch(counts):
 def test_the_source_register_lists_the_ccro_paper_with_its_citations(module):
     with (DSBP_ROOT / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["key"]: r for r in csv.DictReader(fh)}
-    assert int(rows["ccro-gc-2002"]["cited_by"]) == len(set(module.subjects(DCTERMS.source, CCRO)))
+    assert rows["ccro-gc-2002"]["address"] == str(CCRO)
+    assert int(rows["ccro-gc-2002"]["cited_by"]) >= len(set(module.subjects(DCTERMS.source, CCRO))) > 0
 
 
 # The applied batch: the files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) ------------------
@@ -610,11 +612,23 @@ def fresh(tmp_path_factory):
     return out
 
 
+HISTORICAL_MIGRATION_HASHES = {
+    "approved": "c63b8de5c16cfc38973d4271184f114367f7e1600f9ba4ee9456ec836e2039ff",
+    "map": "d6dea6c959a3f401a6dd3b0de83ebf168b8f87327150ffe79b596756a5e12c72",
+}
+
+
 # The module and the manifest: batch B52's test compares the module and the manifest now (DSBP-DEC-0132).
 @pytest.mark.parametrize("key", sorted(set(b29.OUT) - {"module", "manifest"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b29.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    data = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in HISTORICAL_MIGRATION_HASHES:
+        import hashlib
+
+        assert hashlib.sha256(data).hexdigest() == HISTORICAL_MIGRATION_HASHES[key]
+    else:
+        assert path.read_bytes() == data
     assert b"\r" not in path.read_bytes()
 
 

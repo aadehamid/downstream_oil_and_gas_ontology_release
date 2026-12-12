@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Competency questions</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Competency questions</span>
+  <span class="scope">DS_Business_Process validation</span>
+  <nav aria-label="Documents">
+    <a href="../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Competency questions</h1>
+    <p class="lead">Read the acceptance questions and the scope of the deployment regressions.</p>
+    <p class="from-line">Built from <code>competency-questions.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#i-process-structure">I. Process structure</a></li>
+<li class="l2"><a href="#ii-responsibility-raci-by-role">II. Responsibility (RACI), by role</a></li>
+<li class="l2"><a href="#iii-systems-and-data-products">III. Systems and data products</a></li>
+<li class="l2"><a href="#iv-lanes-capabilities-value-streams">IV. Lanes, capabilities, value streams</a></li>
+<li class="l2"><a href="#v-framework-alignment">V. Framework alignment</a></li>
+<li class="l2"><a href="#vi-shared-meaning">VI. Shared meaning</a></li>
+<li class="l2"><a href="#vii-party">VII. Party</a></li>
+<li class="l2"><a href="#viii-measures">VIII. Measures</a></li>
+<li class="l2"><a href="#ix-process-placement">IX. Process placement</a></li>
+<li class="l2"><a href="#x-publication-and-agents">X. Publication and agents</a></li>
+<li class="l2"><a href="#xi-technical-graph">XI. Technical graph</a></li>
+<li class="l2"><a href="#xii-logical-models">XII. Logical models</a></li>
+<li class="l2"><a href="#xiii-industry-reference-new">XIII. Industry reference (new)</a></li>
+<li class="l2"><a href="#additional-deployment-regressions">Additional deployment regressions</a></li>
+<li class="l2"><a href="#additional-reference-regressions">Additional reference regressions</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, policy 1), and 59, 67, 70, 20 and 22 locked on 2026-11-29 once their evidence was cited (DSBP-DEC-0056 to 0060), so 66 of the 70 questions are locked. The other 4, 41, 42, 43 and 50, ask about AI agents that read the ontology; the build has cited no standard, and no 3 or more independent companies, that set rules for such agents, so on 2026-11-29 they were moved to the company layer (DSBP-DEC-0061). Each is marked <em>(Moved)</em>: it keeps its number but is not part of the acceptance test, and a company that runs an agent on the ontology adds it back with its own rules. No question is held now; a question marked <em>(Held)</em> would wait for a later decision once its evidence is in.</p>
+<p>The locked questions are the acceptance test for DS_Business_Process: if the ontology cannot answer one, the ontology is incomplete, not the question. The Step 11 regression will run each locked question as SPARQL. A held question joins the test, and may support a design choice, only once it is locked; a moved question does neither.</p>
+<p>Questions 1 to 55 carry over 1.2's 55 locked questions (<code>business_architecture/ontology/competency-questions.md</code> on <code>kpi-store/1.2</code>), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 add industry reference coverage. The predecessor's questions 56 and 57 carry over as Q71 and Q72 below. Q71 also retains the predecessor's replacement-cycle check.</p>
+<p>Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked <em>(Evidence needed)</em>. Questions 20 and 22 carried 1.2 assumptions (party-role functions, loading authorization) and were locked once their evidence was cited (DSBP-DEC-0059 and 0060). Questions 41 to 43 and 50 carried one too (about AI agents), had no such evidence cited, and were moved to the company layer (DSBP-DEC-0061).</p>
+<h2 id="i-process-structure">I. Process structure<a class="hl" href="#i-process-structure" aria-label="Link to this section">#</a></h2>
+<ol><li>What are the child processes of process P, and what is its full path from the top?</li><li>Which processes are orphans: no parent, or no children where children are expected?</li></ol>
+<h2 id="ii-responsibility-raci-by-role">II. Responsibility (RACI), by role<a class="hl" href="#ii-responsibility-raci-by-role" aria-label="Link to this section">#</a></h2>
+<ol start="3"><li>Which role is Accountable, Responsible, Consulted or Informed for process P? <em>(Changed: "who" becomes "which role", DSBP-DEC-0033. Every role in the reference is generic, so the word is left out.)</em></li><li>Which processes have no Accountable role?</li><li>Which roles take part in process P?</li></ol>
+<h2 id="iii-systems-and-data-products">III. Systems and data products<a class="hl" href="#iii-systems-and-data-products" aria-label="Link to this section">#</a></h2>
+<ol start="6"><li>Which system categories support process P, which off-the-shelf products are examples of each, and which processes depend on category S? <em>(Changed: 1.2 named one company's systems; DSBP-DEC-0034.)</em></li><li>Which data products does process P produce or consume, and which data products have no owning process?</li><li>Which processes have no produced or consumed information object?</li></ol>
+<h2 id="iv-lanes-capabilities-value-streams">IV. Lanes, capabilities, value streams<a class="hl" href="#iv-lanes-capabilities-value-streams" aria-label="Link to this section">#</a></h2>
+<ol start="9"><li>Which processes sit in each lane, and which lanes are thin?</li><li>Which processes realize capability C or take part in value stream V?</li></ol>
+<h2 id="v-framework-alignment">V. Framework alignment<a class="hl" href="#v-framework-alignment" aria-label="Link to this section">#</a></h2>
+<ol start="11"><li>Which processes reference APQC element E, and which APQC elements have no counterpart?</li><li>Where does the reference deliberately depart from APQC, and why (boundary notes)?</li></ol>
+<h2 id="vi-shared-meaning">VI. Shared meaning<a class="hl" href="#vi-shared-meaning" aria-label="Link to this section">#</a></h2>
+<ol start="13"><li>What is a concept, as against a named measure or a report?</li><li>Which concepts may become a number, and which must never become one?</li><li>When two teams use the same word, how do we tell whether they mean the same thing?</li><li>What is the official name, what are the aliases, and what is explicitly out?</li><li>Which role owns the meaning of a concept, and which only stewards its data? <em>(Changed: "who" becomes "which role".)</em></li><li>When a definition changes, what stays the same (the identity) and what gets a new version?</li></ol>
+<ul><li><em>Done when:</em> "Customer" cannot be classified as a measure at all, and "3-2-1 crack spread" is a measure of market nature that never carries the typical-KPI role (DSBP-DEC-0038, 0039).</li></ul>
+<h2 id="vii-party">VII. Party<a class="hl" href="#vii-party" aria-label="Link to this section">#</a></h2>
+<ol start="19"><li>What is a party, and how is it different from a customer account?</li><li>Which roles can the same party hold at the same time in one transaction (such as buyer, delivery party, invoicee, accounting customer, payer and payee)? <em>(Changed: the roles carry UBL 2.4's and the UN/EDIFACT party function codes' names; 1.2's sold-to is the buyer and its bill-to the invoicee. Locked 2026-11-29, DSBP-DEC-0059.)</em></li><li>Are those roles permanent types or dated holds? Is ship-to a role or a location?</li><li>What is a loading-authorized party (a party allowed to load product at a terminal), and how is that different from the authorization that lets it load? <em>(Changed: a gloss says what the party is, and 1.2's "Authorization object" is called the authorization that lets it load. Locked 2026-11-29, DSBP-DEC-0060.)</em></li><li>Where does credit sit: on the party, the account or the payer?</li><li>Can the same organization be a customer in one deal and a supplier or exchange counterparty in another, without a second "Customer" class?</li><li>Which concept should a customer-grained measure bind to (party, account, sold-to, payer or site), and why not the bare word "customer"?</li><li>Which questions about "who is the customer on this order?" must resolve to one role?</li></ol>
+<ul><li><em>Done when:</em> five invented multi-role organizations can be described both ways, party to roles and role to party. <em>(Changed: 1.2 also described two real companies; real organizations are out of scope, policy 2.)</em></li></ul>
+<h2 id="viii-measures">VIII. Measures<a class="hl" href="#viii-measures" aria-label="Link to this section">#</a></h2>
+<ol start="27"><li>What is a named measure, as a concept, before anyone computes it?</li><li>Which population is in the measure, and which is out, in business words?</li><li>What is the grain of the measure?</li><li>Is a monthly average a second measure, or a way of asking for the same one?</li><li>When are two published series the same measure, and when two different ones?</li><li>What is the 3-2-1 crack spread not (a realized refinery margin, a capture rate, a segment result)?</li><li>Which process, decision or capability does a measure inform?</li><li>Which domain concepts does it quantify, without putting the formula's values in the ontology?</li><li>How does a measure catalogue row point at a measure, and what must exist before that pointer is filled?</li><li>If an assistant asks for "the crack", which measure is meant, and which nearby series are related but not it?</li></ol>
+<h2 id="ix-process-placement">IX. Process placement<a class="hl" href="#ix-process-placement" aria-label="Link to this section">#</a></h2>
+<ol start="37"><li>Which process or capability does a concept or measure sit on?</li><li>Is that placement a certification, or only context?</li><li>What is affected upstream or downstream if a meaning changes?</li></ol>
+<h2 id="x-publication-and-agents">X. Publication and agents<a class="hl" href="#x-publication-and-agents" aria-label="Link to this section">#</a></h2>
+<ol start="40"><li>Where is the official wording published for people, and what is only a copy?</li><li>What may a graph agent answer without reading a table or inventing a formula? <em>(Moved to the company layer, DSBP-DEC-0061.)</em></li><li>What must that agent refuse to do? <em>(Moved to the company layer, DSBP-DEC-0061.)</em></li><li>How does an analytics platform's assistant get the same definition without becoming a second ontology? <em>(Changed: 1.2 named one product.)</em> <em>(Moved to the company layer, DSBP-DEC-0061.)</em></li><li>If two sources disagree, which definition is authoritative, and how is that marked?</li></ol>
+<h2 id="xi-technical-graph">XI. Technical graph<a class="hl" href="#xi-technical-graph" aria-label="Link to this section">#</a></h2>
+<ol start="45"><li>Where does this number come from?</li><li>Can I trust it today (last refresh, checks passed)?</li><li>What is affected if this table or system changes?</li><li>Is it built as designed?</li><li>Which role answers for it?</li><li>Which agent or report answers for this measure? <em>(Moved to the company layer, DSBP-DEC-0061.)</em></li></ol>
+<h2 id="xii-logical-models">XII. Logical models<a class="hl" href="#xii-logical-models" aria-label="Link to this section">#</a></h2>
+<ol start="51"><li>Which logical entities hold data about a party concept?</li><li>Which source system category does each entity come from, and which entities does each feed?</li><li>Which attributes identify a customer in each system (primary and alternate keys)?</li><li>Which attributes stand for a business term, and which stand for none?</li><li>Which data product or platform table implements each entity, and which entities have none?</li></ol>
+<p><em>(Changed: 1.2 named one modelling tool's export; the questions are asked of any exported logical model.)</em></p>
+<h2 id="xiii-industry-reference-new">XIII. Industry reference (new)<a class="hl" href="#xiii-industry-reference-new" aria-label="Link to this section">#</a></h2>
+<ol start="56"><li>What is the one nature of measure M (observation, operational, financial, market, forecast, risk or data quality), what roles does it play (input, analysis, decision support, benchmark, typical KPI), and which public source anchors its nature? (DSBP-DEC-0039)</li><li>Which typical measures evaluate each process area, and which areas have none?</li><li>For a measure with the typical-KPI role, which components does the reference name (by component role, such as numerator and denominator), with which unit, grain and direction, and which items are left to the company layer (governed-KPI status, target, thresholds, owner, formula version, authoritative system)? (DSBP-DEC-0039)</li><li>Which inputs is data product D built from, and which lifecycle status and domain does it carry, as a public data-product standard (DPROD or the Open Data Product Standard) defines them? <em>(Changed: the two standards read both name a product's inputs, lifecycle status and domain, and neither classifies products by kind. Locked 2026-11-29, DSBP-DEC-0056.)</em></li><li>Which roles exist, which occupational standard or companies support each, and which processes have no RACI yet?</li><li>For a company title, which role does it map to? <em>(Answered by a company specialization, which the reference must make possible.)</em></li><li>Which concepts rest on a standard, which on 3 or more independent companies, and which on fewer?</li><li>Which reference terms name a company, a brand, an internal system or a company role title? <em>(Must return none.)</em></li><li>Which 1.2 IRI became which DS_Business_Process IRI, with which status (retained, relabeled, modified, deprecated or excluded)?</li><li>Which processes map to an external ontology term (IOF, APQC), and with which match?</li><li>Which areas in the coverage table are complete, which are thin, and on what evidence? The replay uses the versioned coverage register and active Level 1 areas in Core.</li><li>What must a market observation carry, and which standard or price-reporting agency methodology names each field? <em>(Evidence: the commodity and its specification, the location or delivery basis, the marker a differential is assessed against, the date and time the price is assessed for, the delivery period, the unit and currency, and the source with its methodology version are each named by the IOSCO PRA Principles or by three price-reporting agencies' methodologies (DSBP-DEC-0057). 1.2's status field is named by one of the three, as a corrected price, so it is left to the company layer. Locked 2026-11-29, DSBP-DEC-0057.)</em></li><li>Which information objects does each process produce or consume, and which standard or company names each?</li><li>Which off-the-shelf products are examples of system category S, and which public page supports each?</li><li>Which risk categories does each Supply &amp; Trading process manage, and which standard or company disclosures name each category? <em>(Evidence: four U.S. refiners' 2025 annual reports (DSBP-DEC-0058) name commodity price, margin (crack), basis (crude differentials), volume (product demand), logistics, counterparty credit, liquidity, operational, regulatory, compliance-credit price, interest rate and foreign currency risk, each at 3 or more of the four. Quality risk is named by one, so it is left to the company layer. Some of these risks are managed company-wide, so a category may have no Supply &amp; Trading process. Locked 2026-11-29, DSBP-DEC-0058.)</em></li></ol>
+<h2 id="additional-deployment-regressions">Additional deployment regressions<a class="hl" href="#additional-deployment-regressions" aria-label="Link to this section">#</a></h2>
+<ul><li>Q71. Which data objects replace earlier objects, and do any of the replacement links form a cycle?</li><li>Q72. Which job or pipeline plan is designated to write each object?</li><li>Q73. Which operator recorded a fuel transaction, and which consignment, quantities, declaration and certificate does that transaction reference?</li><li>Q74. For the given assessment, publisher and price kind, which issue was available at the cutoff? (DSBP-DEC-0170)</li><li>Q75a. Which recorded appointment and approvals cover the submitter's stated action and capacity? (DSBP-DEC-0173 and DSBP-DEC-0175)</li><li>Q75b. Which acceptance, custody, measurement and document roles does the deployment record? (DSBP-DEC-0173 and DSBP-DEC-0175)</li></ul>
+<h2 id="additional-reference-regressions">Additional reference regressions<a class="hl" href="#additional-reference-regressions" aria-label="Link to this section">#</a></h2>
+<ul><li>Q76. Which production process makes fuel ethanol, where does it sit, and which process does the renewable fuel blending measure evaluate? (DSBP-DEC-0211)</li><li>Q77. Which measures quantify fuel ethanol production, and at what units, reporting grains and additivity? (DSBP-DEC-0212)</li><li>Q78. Where does physical plant dispatch sit in the Core, and which separate process produces fuel ethanol? (DSBP-DEC-0213 amended by DSBP-DEC-0216)</li><li>Q79. Which measure counts fuel ethanol shipped from the plant, which process does it measure, and what are its unit, reporting grain, population and additivity? (DSBP-DEC-0214 amended by DSBP-DEC-0216)</li><li>Q80. Which crude and refined-product price definitions and fractional barrel quantities does a published crack spread recipe use, and what is its published name? (DSBP-DEC-0234)</li><li>Q81. Which constituent crack spread series and normalized weights apply to a composite on the requested dates? (DSBP-DEC-0235)</li><li>Q82. Which pricing reference, delivery location and delivery terms does each Argus physical crude differential use? (DSBP-DEC-0247)</li><li>Q83. Which product, grade, delivery terms and price basis identify each Chicago biofuel price, and what code does the publisher give it? (DSBP-DEC-0249, DSBP-DEC-0256)</li><li>Q84. Which settlement definitions does the NYMEX soybean oil and ULSD financial spread use, and how does the exchange calculate its floating price? (DSBP-DEC-0250)</li><li>Q85. Which publisher or regulator defines each credit price, and what product and timing distinguish the Enterprise NGL quotations? (DSBP-DEC-0251)</li><li>Q86. Which processes within Petrochemicals make base chemicals and derivatives, and what does each include? (DSBP-DEC-0258)</li><li>Q87. What does Business Process Excellence cover, and which processes govern design and coordinate improvement? (DSBP-DEC-0263 and DSBP-DEC-0264)</li><li>Q88. What does Lubricants &amp; Specialties cover, and where do its manufacturing, licensing, distribution and purchasing responsibilities hand off? (DSBP-DEC-0265 and DSBP-DEC-0271)</li><li>Q89. Which processes set enterprise risk criteria, assess exposure, coordinate site risks and manage specialist risks? (DSBP-DEC-0267, DSBP-DEC-0270 and DSBP-DEC-0273)</li><li>Q89c. How do enterprise assessment, trading market risk and independent assurance divide responsibility? (DSBP-DEC-0372)</li><li>Q90. Which active processes sit directly under Legal &amp; External Affairs? (DSBP-DEC-0290)</li><li>Q91. Which active processes sit directly under Procurement &amp; Supply Chain (Goods and Services)? (DSBP-DEC-0291)</li><li>Q92. What do the two root groups cover, and how many active children does each have? (DSBP-DEC-0293)</li><li>Q93. Which active processes sit directly under Strategy &amp; Business Development? (DSBP-DEC-0294)</li><li>Q93b. Which scopes distinguish strategic planning, opportunity evaluation, annual budgeting and regional planning? (DSBP-DEC-0294)</li><li>Q94. Which active processes sit directly under Finance? (DSBP-DEC-0295)</li><li>Q94b. Which scopes distinguish order confirmation, receiving, supplier invoices and hydrocarbon procurement? (DSBP-DEC-0012, DSBP-DEC-0291 and DSBP-DEC-0295)</li><li>Q95. Which active processes sit directly under Information Technology? (DSBP-DEC-0296)</li><li>Q96. Which activities does Human Resources cover, and which processes sit directly below it? (DSBP-DEC-0297)</li><li>Q96b. Which workforce reporting population and filing boundary does Core record? (DSBP-DEC-0385)</li><li>Q97. What does refinery production planning and scheduling cover, and which processes sit directly below it? (DSBP-DEC-0299)</li><li>Q98. Where does Trade Electric Power sit and what does it cover? (DSBP-DEC-0300)</li><li>Q99. Where does Fractionate Natural Gas Liquids sit and what does it cover? (DSBP-DEC-0301)</li><li>Q100. Which processes cover approved public recovery updates, immediate required spill notices and written regulatory follow-up? (DSBP-DEC-0302)</li><li>Q101. Which process sets technology direction and assesses solution alignment, and who handles delivery and exceptions? (DSBP-DEC-0303)</li><li>Q102. What does Market Sensing pass to innovation needs identification and planning, and when does a signal become a governed finding? (DSBP-DEC-0304)</li><li>Q103. What work falls under New Product &amp; Service Development, and who retains qualification and lifecycle authority? (DSBP-DEC-0305)</li><li>Q104. What directs internal marketing materials, and who authorizes their release? (DSBP-DEC-0306)</li><li>Q107a. Which parties are the recorded Transferor and Transferee for a documented transfer? (DSBP-DEC-0317)</li><li>Q107b. Which recorded title, custody and facility facts support the document requirements in the biointermediate example? (DSBP-DEC-0317)</li><li>Q108. Which Core process exchanges evidence on covered renewable fuel transfers, and which distinct processes handle pathway evidence and credit recording?</li><li>Q109. Does refinery throughput include gross atmospheric distillation input as a component through either recorded link? (DSBP-DEC-0335)</li><li>Q118. Which identifier records, types and issuers does one organization carry? (DSBP-DEC-0383)</li><li>Q119. Can two value-stream processes describe distinct uses of the same measure? (DSBP-DEC-0384)</li><li>Q115b. How does the Process classification apply to continuous or event-driven work with no known schedule, and to work that also includes weekly planning? (DSBP-DEC-0386)</li><li>Q120. Where does Gather Crude Oil sit, and how do pipeline and truck services distinguish onward carriage from initial collection? (DSBP-DEC-0387)</li><li>Q121. Where does onsite refinery material movement sit, and which responsibilities stay with Unit Operations? (DSBP-DEC-0390)</li></ul>
+<ul><li>Q122. Where does refinery utility operation sit, and who operates the unit after utility service returns? (DSBP-DEC-0391)</li></ul>
+<ul><li>Q123. Which scopes cover wastewater treatment and distinguish it from utility operation? (DSBP-DEC-0392)</li></ul>
+<ul><li>Q124. Which process scopes cover flare emissions, refinery response, and regulatory filing? (DSBP-DEC-0393)</li></ul>
+<ul><li>Q125. Where do technical qualification and authorization of an engine-oil formulation change sit? (DSBP-DEC-0395)</li></ul>
+<ul><li>Q126. Where does petrochemical feedstock sourcing sit, and which scopes cover sale and dispatch? (DSBP-DEC-0397)</li><li>Q127. Where does Information Technology refer enterprise data policy, and what stays with data owners and IT? (DSBP-DEC-0398)</li><li>Q128. Which process coordinates external research, and what authority remains outside that scope? (DSBP-DEC-0402)</li><li>Q129. Where do the collaboration scopes refer agreement work? (DSBP-DEC-0403)</li></ul>
+      <p class="end">Generated from <code>competency-questions.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

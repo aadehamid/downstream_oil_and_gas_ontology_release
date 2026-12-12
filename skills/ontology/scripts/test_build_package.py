@@ -17,11 +17,25 @@ import subprocess
 import tempfile
 import unittest
 
+from rdflib import Graph
+from rdflib.compare import isomorphic
+from rdflib.namespace import RDF
 import yaml
 
 import build_package
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class JsonLdTests(unittest.TestCase):
+    def test_anonymous_type_and_named_type_round_trip_together(self):
+        ontology = Graph().parse(data='''<urn:member> a <urn:NamedClass>, [ <urn:name> "Anonymous class" ] .''',
+                                 format="turtle")
+        document = build_package.jsonld(ontology)
+        node = next(row for row in json.loads(document) if row["@id"] == "urn:member")
+        self.assertEqual(node["@type"], ["urn:NamedClass"])
+        self.assertTrue(node[str(RDF.type)][0]["@id"].startswith("_:"))
+        self.assertTrue(isomorphic(ontology, Graph().parse(data=document, format="json-ld")))
 
 
 def remove_tree(path):

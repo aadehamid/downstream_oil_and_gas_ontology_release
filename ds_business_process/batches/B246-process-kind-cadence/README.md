@@ -1,0 +1,7 @@
+# Process classification and cadence
+
+DSBP-DEC-0386 defines the Process classification in terms of interrelated or interacting activities that transform inputs into outputs. Record cadence when the source gives a frequency for periodic work. The code still applies to event-driven or continuous work without a frequency. Manage Product Exchange Agreements and Utilization retains its event-driven mode and weekly cadence for the periodic planning within its scope.
+
+ISO guidance supplies the definition. BPMN 2.0.2 explains message and timer starts as distinct event types. ArchiMate describes Capability as an ability and Grouping as a way to collect concepts with a common characteristic. Grouping covers part of Structural anchor's use. The comparisons are documentary references. [ISO guidance](https://committee.iso.org/files/live/sites/isoorg/files/archive/pdf/en/04_concept_and_use_of_the_process_approach_for_management_systems.pdf) · [BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/PDF) · [ArchiMate reference cards](https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf)
+
+Q115b checks a process without cadence in each of the event-driven and continuous modes, and one event-driven process with a weekly cadence. The test also changes the graph to check that replay detects a mandatory cadence note and a broader definition. The builder preserves identities, assignments, recorded frequencies and shape rules.

@@ -15,7 +15,7 @@ rebuilt (validation first, DSBP-DEC-0011).
   (DSBP-DEC-0045) holds with B22's known failures.
 * The README, the decision row, BUILD-STATUS and the dated notes in B22's and B24's records state the facts and the
   figures, each figure computed from the data: the held facts from B22's dispositions less both batches' restored.csv,
-  the register's figures from registers/sources.csv, and the core's from the built core.
+  the register's figures from source-register-snapshot.csv, and the core's from the built core.
 * The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B26's test took
   that comparison over (DSBP-DEC-0097). This batch's test had taken it over from B24's.
 """
@@ -315,35 +315,8 @@ def test_the_built_core_passes_v8(built):
 
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
-REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B25-relationships-2/sources.csv"
-# the register as this batch left it: the rows a later batch's list added are left out (batch B26, DSBP-DEC-0097,
-# adds 2, which cite no row of this batch's or an earlier list)
-# batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
-# its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
-# cites 8 earlier rows, all already cited; batch B32, DSBP-DEC-0107, adds 11, which the party module cites, not the core;
-# batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite; batch B31, DSBP-DEC-0106, adds 11, which only the
-# organization module cites; batch B49, DSBP-DEC-0129, adds 4, and cites 7 rows already cited
-LATER = {"batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv",
-         "batches/B30-system-module/sources.csv", "batches/B31-organization-module/sources.csv",
-         "batches/B32-party-module/sources.csv",
-         "batches/B36-ehs-processes/sources.csv", "batches/B37-core-c2-processes/sources.csv",
-         "batches/B41-hr-it-additions/sources.csv",
-         "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-         "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
-         "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
-         "batches/B46-transport-lanes/sources.csv",
-         "batches/B47-handoff-chain/sources.csv",
-         "batches/B48-refining-depth/sources.csv",
-         "batches/B49-renewable-fuels/sources.csv",
-         "batches/B34-value-stream-module/sources.csv",
-         "batches/B56-core-review-corrections/sources.csv",
-         "batches/B57-order-to-cash/sources.csv"}
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 SHARED_CLAUSE = "plus the outstanding balance (including Transactions authorized but not yet posted)"
-
 
 def figures(pattern: str, text: str) -> list[int]:
     """Every figure the pattern finds, read as a whole number on word boundaries, so a digit put in front fails."""
@@ -370,8 +343,8 @@ def counts(built, restored):
     """The figures the records state, each read from the data."""
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         held = [r for r in csv.DictReader(fh) if r["disposition"] == "held"]
-    with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        register = list(csv.DictReader(stream))
     new = [r for r in register if r["listed_in"] == LISTED_IN]
     g = built[0]
     cited = {str(source) for source in g.objects(None, DCTERMS.source)}

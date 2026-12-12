@@ -1,0 +1,13 @@
+# Local catalogue record for a synthetic refinery monitoring dataset.
+@prefix ex: <https://example.org/dsbp/measure-catalogue/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
+
+ex:refinery-monitoring a dcat:Dataset ;
+    dcterms:title "Refinery monitoring dataset"@en .
+
+ex:benzene-record a dcat:CatalogRecord ;
+    foaf:primaryTopic ex:refinery-monitoring ;
+    dcterms:references measure:DSBP-M-000110 .

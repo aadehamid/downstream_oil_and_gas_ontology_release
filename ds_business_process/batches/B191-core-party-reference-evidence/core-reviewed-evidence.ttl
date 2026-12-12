@@ -1,0 +1,40 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:businessDomain dcterms:source <https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf>,
+        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+    skos:definition "Links a concept, such as a process or capability, to the business domain that owns it, from the business-domain list."@en ;
+    skos:scopeNote "The local modeling decision establishes the ownership criterion. Confirm ownership from the source for each assignment."@en .
+
+dsbp:holdReason dcterms:source <https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294> ;
+    skos:definition "Records the stated reason for holding a concept."@en ;
+    skos:scopeNote "Record the stated reason in words. The hold-status list supplies the separate category."@en .
+
+dsbp:planningLevel dcterms:source <https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf> ;
+    skos:definition "Links a process to the category of planning horizon it addresses, from the planning-level list."@en ;
+    skos:scopeNote "The local planning-level list supplies the categories. The category implies no fixed duration or cadence."@en .
+
+dsbp:primaryPurpose dcterms:source <https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf> ;
+    skos:definition "Records the source author's statement of why the process exists."@en ;
+    skos:scopeNote "Records one statement from the source author. Automotive SPICE distinguishes the purpose from the associated expected outcomes."@en .
+
+<https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 6.2, 2020 edition, exhibit 1-18"@en ;
+    dcterms:publisher "APICS"@en ;
+    dcterms:title "APICS CPIM Learning System"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ENG-CCB-0001 revision 1, §4.4"@en ;
+    dcterms:publisher "NASA"@en ;
+    dcterms:title "Facilities, Systems, Equipment and Utilities Configuration Control Board Plan"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Version 4.0, §3.1"@en ;
+    dcterms:issued "2023-11-29"^^xsd:date ;
+    dcterms:publisher "VDA Quality Management Center"@en ;
+    dcterms:title "Automotive SPICE Process Reference Model and Process Assessment Model"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

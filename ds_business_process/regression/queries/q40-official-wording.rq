@@ -1,0 +1,13 @@
+# Where are the designated wording and the publications derived from it?
+# This case validates the publication records with the Integration shapes before querying.
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?term ?publication ?officialPage ?copy ?copyPage WHERE {
+  ?term dsbp:officialWordingPublication ?publication .
+  ?publication a dcat:Resource ; dcat:landingPage ?officialPage .
+  OPTIONAL {
+    ?copy a dcat:Resource ; prov:wasDerivedFrom+ ?publication ; dcat:landingPage ?copyPage .
+  }
+}

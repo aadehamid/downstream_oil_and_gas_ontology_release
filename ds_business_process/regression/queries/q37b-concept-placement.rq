@@ -1,0 +1,30 @@
+# Q37b. Which value-stream steps produce or consume a data product or link to a measure with benchmark series?
+# The series follows from its relationship to the measure. A step does not select a specific series here.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?concept ?relation ?step ?capability ?process ?measure WHERE {
+  ?step a dsbp:ValueStreamProcess ; dsbp:usesCapability ?capability .
+  FILTER NOT EXISTS { ?step owl:deprecated ?stepFlag . FILTER(?stepFlag = true) }
+  {
+    VALUES ?relation { dsbp:produces dsbp:consumes }
+    ?step ?relation ?concept .
+    ?concept a dprod:DataProduct .
+  }
+  UNION
+  {
+    ?step dsbp:measureLink ?link .
+    ?link a dsbp:MeasureLink ; dsbp:measure ?measure .
+    ?measure a dsbp:MeasureDefinition .
+    ?concept a dsbp:BenchmarkSeries ; dsbp:seriesOf ?measure .
+    BIND(dsbp:measureLink AS ?relation)
+  }
+  OPTIONAL {
+    ?step dsbp:realizes ?process .
+    ?process a skos:Concept ; dsbp:taxonomyLevel [] .
+    FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
+  }
+}
+ORDER BY ?concept ?relation ?step ?capability ?process ?measure

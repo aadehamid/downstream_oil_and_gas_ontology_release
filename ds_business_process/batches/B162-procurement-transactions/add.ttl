@@ -1,0 +1,33 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+proc:DSBP-P-000903 a skos:Concept ;
+    dcterms:source <https://www-eproc.chevron.com/Public/GDS%20Documents/Chevron%20Australia%20Downstream%20Fuels%20Pty%20Ltd%20%E2%80%93%20Purchase%20Order%20Terms%20and%20Conditions.pdf>,
+        <https://www.mpcsupplierrelations.com/content/documents/supply_chain/AribaNetwork/2023/Create_Order_Confirmation_Ariba_Network_05-8-23.pdf>,
+        <https://www.shell.com/business-customers/powering-progress-in-supply-chain/purchase-order-general-t-s-and-c-s/_jcr_content/root/main/section/simple_527886378/link_list_1194403900_206307521/links/item0.stream/1766738601010/cd13e420cacd7cc839acf689aaaac83769c241f7/usa-january-second-2026-po-form-complete.pdf> ;
+    skos:broader proc:DSBP-P-000686 ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:definition "Issue orders for approved goods and services requirements. Record supplier confirmations and authorized changes to order scope, quantities, price or delivery terms. Resolve or refer order exceptions and communicate relevant order status and changes to goods receipt or service confirmation."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000903" ;
+    skos:prefLabel "Issue and Maintain Purchase Orders"@en ;
+    skos:scopeNote "Keep sourcing and supplier selection in Source and Contract Goods and Services. Where a requested order change requires a contract amendment, refer the amendment to its assigned authority and update the order after approval. Record physical receipt or completed service evidence with the receiving or service function. Invoice matching and payment are outside this scope."@en ;
+    dsbp:taxonomyLevel 2 .
+
+proc:DSBP-P-000904 a skos:Concept ;
+    dcterms:source <https://dxm.content-center.totalenergies.com/api/wedia/dam/variation/xysh7dg731tah9rfjmyymh6kfo/original,default>,
+        <https://origin-corporate.exxonmobil.com/procurement/exxonmobil-for-suppliers/payables>,
+        <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/ariba-sap/ariba-network/guide-suppliers-ariba-network-quick-start-guide-en>,
+        <https://www.suncor.com/-/media/project/suncor/files/northern-lights-sustainment/suppliers-sap-fieldglass/sap-fieldglass-quick-start-guide-en.pdf?modified=20241202193432&created=20220325020331> ;
+    skos:broader proc:DSBP-P-000686 ;
+    skos:changeNote "B162 adds this process under DSBP-DEC-0291."@en ;
+    skos:definition "Record delivered goods and the results of checks required by the order. Verify and record services performed for the applicable period, milestone or scope. Record discrepancies and make receipt or service confirmation records available for invoice validation where used."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000904" ;
+    skos:prefLabel "Receive Goods and Confirm Services"@en ;
+    skos:scopeNote "Apply the delivery, inspection and acceptance rules of the relevant order or contract. Keep contract amendments with the assigned authority. Accounts payable applies its own rules for validating and paying invoices. An order can have several deliveries, service confirmations or discrepancies. Receipt, acceptance and invoice processing can occur at different times."@en ;
+    dsbp:taxonomyLevel 2 .
+

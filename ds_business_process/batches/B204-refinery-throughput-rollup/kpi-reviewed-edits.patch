@@ -1,0 +1,71 @@
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index ea1cd751..5958eb08 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -5805,6 +5805,7 @@ m:DSBP-M-000004 a skos:Concept,
+         <https://investors.cvrenergy.com/news/news-details/2026/CVR-Energy-Reports-Third-Quarter-2026-Results>,
+         <https://investorvalero.com/news/news-details/2026/Valero-Energy-Reports-Third-Quarter-2026-Results>,
+         <https://s29.q4cdn.com/382181944/files/doc_news/HF-Sinclair-Reports-2025-Fourth-Quarter-and-Unaudited-Full-Year-Results-and-Announces-Regular-Cash-Dividend-2026.pdf>,
++        <https://www.eia.gov/dnav/pet/tbldefs/pet_pnp_unc_tbldef2.asp>,
+         <https://www.eia.gov/tools/glossary/index.php?id=Refinery>,
+         <https://www.idemitsu.com/en/sustainability/comparative_table/sasb/index.html>,
+         <https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/industry/extractives-and-minerals-processing/issb-exposure-draft-2022-2-b13-oil-and-gas-refining-and-marketing.pdf>,
+@@ -5817,24 +5818,24 @@ m:DSBP-M-000004 a skos:Concept,
+         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm>,
+         <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000071/dinoex99109-30x2026.htm> ;
+-    skos:definition "The total volume of crude oil and other feedstocks a refinery processes in a period."@en ;
++    skos:definition "The daily rate of crude oil and other feedstocks processed within the reporting refinery boundary."@en ;
++    skos:scopeNote "Use the reported throughput or sum nonoverlapping feed categories for the same reporting boundary and period. Record the treatment of blendstocks, internal transfers and reruns where it affects the result. Sum rates across facilities when the reporting boundaries do not overlap and the periods, units and definitions align. Use the publisher's consolidated rate when the source alone can resolve transfers. To combine periods, sum the volumes and divide by the elapsed days. Recover volumes from rates only when the source states the day-count basis."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000004" ;
+     skos:prefLabel "Refinery throughput"@en ;
+     skos:topConceptOf dsbp:Measures ;
+-    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/semi-additive> ;
+     dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/derived> ;
+     dsbp:hasClassification [ dsbp:classificationReason "A physical volume processed (EIA total refinery input)."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
+         [ dsbp:classificationReason "Explains margin and cost changes. SASB makes it the refining activity metric EM-RM-000.A. Three companies split it into crude oil and other feedstocks."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ],
+-        [ dsbp:classificationReason "The denominator of every per-barrel measure."@en ;
++        [ dsbp:classificationReason "Used as a denominator when the source defines the metric per throughput barrel. Keep the reported denominator for metrics expressed per crude, produced, sold or other barrel basis."@en ;
+             dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/input> ] ;
+-    dsbp:hasComponent [ dsbp:componentMeasure m:DSBP-M-000001 ;
++    dsbp:hasComponent [ dsbp:componentLabel "crude feed input within the source reporting boundary" ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/addend> ],
+-        [ dsbp:componentLabel "other feedstock inputs (company scope)" ;
++        [ dsbp:componentLabel "other feed inputs within the same source boundary, excluding input counted as crude or otherwise already included" ;
+             dsbp:componentRole <https://w3id.org/ds-bp/ontology/component-role/addend> ] ;
+-    dsbp:hasComponentMeasure m:DSBP-M-000001 ;
+     dsbp:informsProcess process:DSBP-P-000684 ;
+     dsbp:isMeasureOf process:DSBP-P-000217 ;
+     dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index 6921c8eb..bd266c64 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -40,7 +40,9 @@
+     "DSBP-DEC-0309",
+     "DSBP-DEC-0313",
+     "DSBP-DEC-0325",
+-    "DSBP-DEC-0334"
++    "DSBP-DEC-0334",
++    "DSBP-DEC-0335",
++    "DSBP-DEC-0336"
+   ],
+   "questions": {
+     "13": [
+@@ -86,10 +88,10 @@
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6425,
++  "triples": 6426,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "2b6cd70c50df8fc94289916b68ecc1b38122c14343b075da407d5eaf846057ea"
++    "kpi.ttl": "ab005f9b3c7b421af77bc538e8291e0d5de907fcb8c91e69753c8f4c0e55c373"
+   }
+ }

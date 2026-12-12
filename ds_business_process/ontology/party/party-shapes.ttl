@@ -7,6 +7,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shp:Address a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:minCount 1 ;
             sh:node shp:InAddressUsage ;
             sh:path dsbp:addressUsage ],
@@ -17,6 +18,7 @@ shp:Address a sh:NodeShape ;
     sh:targetClass dsbp:Address .
 
 shp:Agreement a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:minCount 1 ;
             sh:node shp:InAgreementType ;
             sh:path dsbp:agreementType ],
@@ -33,6 +35,7 @@ shp:Agreement a sh:NodeShape ;
     sh:targetClass dsbp:Agreement .
 
 shp:ContactPoint a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:node shp:InContactType ;
@@ -44,6 +47,7 @@ shp:ContactPoint a sh:NodeShape ;
     sh:targetClass dsbp:ContactPoint .
 
 shp:CustomerAccount a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:class dsbp:Party ;
             sh:message "A customer account belongs to at least one party." ;
             sh:minCount 1 ;
@@ -61,6 +65,7 @@ shp:CustomerAccount a sh:NodeShape ;
     sh:targetClass dsbp:CustomerAccount .
 
 shp:CustomerClass a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:class dsbp:CustomerAccount ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -136,6 +141,7 @@ shp:ExternalIdentifier a sh:NodeShape ;
     sh:targetClass dsbp:ExternalIdentifier .
 
 shp:LifecycleStage a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding> <https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding> <https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management> <https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect> <https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management> <https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management> ) ;
     sh:property [ sh:hasValue dsbp:lifecycle-stage ;
             sh:message "Only a business lifecycle stage is done by processes." ;
             sh:path skos:inScheme ],
@@ -162,6 +168,7 @@ shp:OrganizationType a sh:NodeShape ;
     sh:targetClass dsbp:Organization .
 
 shp:Party a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:datatype xsd:string ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -181,6 +188,7 @@ shp:Party a sh:NodeShape ;
     sh:xone ( [ sh:class dsbp:Person ] [ sh:class dsbp:Organization ] ) .
 
 shp:PartyRelationship a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:class dsbp:PartyRole ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -249,6 +257,7 @@ shp:PersonType a sh:NodeShape ;
     sh:targetClass dsbp:Person .
 
 shp:Product a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/product/blend-grade-gasoline> <https://w3id.org/ds-bp/ontology/product/butane> <https://w3id.org/ds-bp/ontology/product/distillates> <https://w3id.org/ds-bp/ontology/product/gasoline> <https://w3id.org/ds-bp/ontology/product/heavy-fuel-oil> <https://w3id.org/ds-bp/ontology/product/jet-fuel> <https://w3id.org/ds-bp/ontology/product/kerosene> <https://w3id.org/ds-bp/ontology/product/no-1-fuel-oil> <https://w3id.org/ds-bp/ontology/product/no-2-fuel-oil> <https://w3id.org/ds-bp/ontology/product/propane> <https://w3id.org/ds-bp/ontology/product/reformulated-gasoline> <https://w3id.org/ds-bp/ontology/product/toluene> <https://w3id.org/ds-bp/ontology/product/ulsd> <https://w3id.org/ds-bp/ontology/product/xylene> ) ;
     sh:property [ sh:hasValue dsbp:product ;
             sh:path skos:inScheme ],
         [ sh:datatype rdf:langString ;
@@ -265,7 +274,8 @@ shp:Product a sh:NodeShape ;
             sh:minCount 0 ;
             sh:path dsbp:pidxProductFamily ;
             sh:pattern "^[A-Z]$" ] ;
-    sh:targetClass dsbp:Product .
+    sh:targetClass dsbp:Product ;
+    sh:targetObjectsOf dsbp:scopedToProduct .
 
 shp:Site a sh:NodeShape ;
     sh:property [ sh:maxCount 1 ;
@@ -282,6 +292,7 @@ shp:Site a sh:NodeShape ;
     sh:targetClass dsbp:Site .
 
 shp:SiteBrandAssignment a sh:NodeShape ;
+    sh:property shp:OptionalEndDate ;
     sh:property [ sh:class dsbp:Brand ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
@@ -302,49 +313,76 @@ shp:SiteBrandAssignment a sh:NodeShape ;
     sh:targetClass dsbp:SiteBrandAssignment .
 
 shp:InAddressUsage a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/address-usage/billing> <https://w3id.org/ds-bp/ontology/address-usage/mailing> <https://w3id.org/ds-bp/ontology/address-usage/operating-location> <https://w3id.org/ds-bp/ontology/address-usage/registered-office> ) ;
     sh:property [ sh:hasValue dsbp:address-usage ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:addressUsage .
 
 shp:InAgreementType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/agreement-type/brand-license> <https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission> <https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell> <https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply> <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> ) ;
     sh:property [ sh:hasValue dsbp:agreement-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:agreementType .
 
 shp:InContactType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/contact-type/email> <https://w3id.org/ds-bp/ontology/contact-type/fax> <https://w3id.org/ds-bp/ontology/contact-type/telephone> ) ;
     sh:property [ sh:hasValue dsbp:contact-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:contactType .
 
 shp:InCustomerClass a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/customer-class/branded-jobber> <https://w3id.org/ds-bp/ontology/customer-class/commercial-industrial-end-user> <https://w3id.org/ds-bp/ontology/customer-class/dealer-tank-wagon-customer> <https://w3id.org/ds-bp/ontology/customer-class/direct-dealer> <https://w3id.org/ds-bp/ontology/customer-class/independent-retailer> <https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer> <https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer> <https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing> ) ;
     sh:property [ sh:hasValue dsbp:customer-class ;
             sh:path skos:inScheme ],
         [ sh:message "A customer class assignment names a class, never one of the two sales-type groupings." ;
             sh:minCount 1 ;
-            sh:path skos:broader ] .
+            sh:path skos:broader ] ;
+    sh:targetObjectsOf dsbp:classValue .
 
 shp:InIdentifierType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> ) ;
     sh:property [ sh:hasValue dsbp:identifier-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:identifierType .
 
 shp:InOperatingModel a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/operating-model/coco> <https://w3id.org/ds-bp/ontology/operating-model/codo> <https://w3id.org/ds-bp/ontology/operating-model/dodo> ) ;
     sh:property [ sh:hasValue dsbp:operating-model ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:operatingModel .
 
 shp:InPartyRole a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/party-role/bill-to> <https://w3id.org/ds-bp/ontology/party-role/carrier> <https://w3id.org/ds-bp/ontology/party-role/consignee> <https://w3id.org/ds-bp/ontology/party-role/consignor> <https://w3id.org/ds-bp/ontology/party-role/dealer> <https://w3id.org/ds-bp/ontology/party-role/delivery-party> <https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty> <https://w3id.org/ds-bp/ontology/party-role/franchisee> <https://w3id.org/ds-bp/ontology/party-role/franchisor> <https://w3id.org/ds-bp/ontology/party-role/importer> <https://w3id.org/ds-bp/ontology/party-role/jobber> <https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party> <https://w3id.org/ds-bp/ontology/party-role/payer> <https://w3id.org/ds-bp/ontology/party-role/position-holder> <https://w3id.org/ds-bp/ontology/party-role/refiner> <https://w3id.org/ds-bp/ontology/party-role/seller> <https://w3id.org/ds-bp/ontology/party-role/sold-to> <https://w3id.org/ds-bp/ontology/party-role/supplier> <https://w3id.org/ds-bp/ontology/party-role/surety> <https://w3id.org/ds-bp/ontology/party-role/terminal-operator> <https://w3id.org/ds-bp/ontology/party-role/throughput-holder> <https://w3id.org/ds-bp/ontology/party-role/transferee> <https://w3id.org/ds-bp/ontology/party-role/transferor> ) ;
     sh:property [ sh:hasValue dsbp:party-role ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:roleType .
 
 shp:InPartyType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/party-type/organization> <https://w3id.org/ds-bp/ontology/party-type/person> ) ;
     sh:property [ sh:hasValue dsbp:party-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:partyType .
 
 shp:InRelationshipType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/relationship-type/contact-for> <https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of> <https://w3id.org/ds-bp/ontology/relationship-type/parent-of> <https://w3id.org/ds-bp/ontology/relationship-type/supplies> ) ;
     sh:property [ sh:hasValue dsbp:relationship-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:relationshipType .
 
 shp:InSiteType a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/site-type/bulk-plant> <https://w3id.org/ds-bp/ontology/site-type/cardlock> <https://w3id.org/ds-bp/ontology/site-type/station> <https://w3id.org/ds-bp/ontology/site-type/terminal> ) ;
     sh:property [ sh:hasValue dsbp:site-type ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:siteType .
 
 shp:InTransactionKind a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/transaction-kind/invoice> <https://w3id.org/ds-bp/ontology/transaction-kind/order> <https://w3id.org/ds-bp/ontology/transaction-kind/payment> <https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol> <https://w3id.org/ds-bp/ontology/transaction-kind/trade> <https://w3id.org/ds-bp/ontology/transaction-kind/transfer> ) ;
     sh:property [ sh:hasValue dsbp:transaction-kind ;
-            sh:path skos:inScheme ] .
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:transactionKind .
 
+
+shp:OptionalEndDate a sh:PropertyShape ;
+    sh:path dsbp:validTo ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .

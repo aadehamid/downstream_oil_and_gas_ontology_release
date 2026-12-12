@@ -4,7 +4,7 @@ DSBP-DEC-0011).
 The owner approved the module on 2026-12-02 ("All as recommended", answering the coordinator's first call: keep the
 office lanes and also build a transport-mode module for pipeline, marine, rail and truck). It is a new module with no
 1.2 predecessor, so the module checks that compare with a 1.2 release (V1 to V3, V7 and V9 in module mode) have nothing
-to compare; these tests run the checks that read the module alone (V4 with its shapes over the module and the working
+to compare; these tests run the checks that read the module alone (V4 with its shapes over the module and the predecessor
 core, V5, V6 and V8) and the batch's own checks:
 
 * T-1 no IRI under https://w3id.org/mpc/ and no company term in the module, its shapes or its manifest.
@@ -69,7 +69,7 @@ def read_csv(name: str) -> list[dict]:
 
 @pytest.fixture(scope="module")
 def core():
-    return d.load(d.WORKING_CORE)
+    return b46.historical_core()
 
 
 @pytest.fixture(scope="module")
@@ -399,16 +399,22 @@ def test_t8_consistent(module):
 
 # T-9 ---------------------------------------------------------------------------------------------------------------
 
-def test_t9_written_files_are_a_fresh_build(outputs):
-    for key, path in b46.OUT.items():
-        assert path.read_text(encoding="utf-8") == outputs[key], f"{path} differs from a fresh build"
+def test_t9_builder_reproduces_the_merged_b46_snapshot(outputs):
+    expected = {
+        "manifest": "65a0a57102a9276e541281efe683ab656c7bf1cd2c34bb5c137176b5904c5819",
+        "module": "7d36fe4f35cce29ba684742fb8036a65824ff8aa17bc22b514b7706757e9b5bc",
+        "shapes": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
+    }
+    assert {key: hashlib.sha256(text.encode("utf-8")).hexdigest() for key, text in outputs.items()} == expected
 
 
 def test_t9_manifest_hashes_match():
     m = json.loads(b46.OUT["manifest"].read_text(encoding="utf-8"))
     for name, digest in m["files"].items():
         assert hashlib.sha256((b46.OUT["manifest"].parent / name).read_bytes()).hexdigest() == digest
-    assert m["module"] == "transport-mode" and m["baseline"] is None and m["decisions"] == [DECISION, b46.PLACEMENT_DECISION]
+    assert m["module"] == "transport-mode" and m["baseline"] is None
+    assert m["decisions"] == [DECISION, b46.PLACEMENT_DECISION, "DSBP-DEC-0152", "DSBP-DEC-0117", "DSBP-DEC-0162"]
+    assert set(m["requires"]) == {"core", "organization", "party"}
 
 
 # T-10 --------------------------------------------------------------------------------------------------------------

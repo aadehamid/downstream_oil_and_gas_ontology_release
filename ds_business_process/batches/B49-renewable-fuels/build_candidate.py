@@ -24,8 +24,7 @@ DSBP-P-000860 to DSBP-P-000879; the script refuses an ID outside it, or one the 
 A new process is built as B37 builds one. A move replaces the process's one parent link, sets its level and the levels
 below it (check V4), adds a change note and adds "moved from (old) to (new) (DSBP-DEC-0129)" to its migration-map row,
 as batch B9 does. The term, source and fact maps and the removals list are the core below's. The approved list gains the
-new IDs, the existing processes this batch changes and the new source records. Its test fails when a written file
-differs by one byte from a fresh run (DSBP-DEC-0050).
+new IDs, the existing processes this batch changes and the new source records. B90 owns the byte comparison with the working files (DSBP-DEC-0050).
 """
 from __future__ import annotations
 

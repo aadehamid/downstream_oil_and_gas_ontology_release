@@ -1,0 +1,72 @@
+# Q75a. Which appointment and approvals cover the submitter's stated action and capacity?
+# This local example models an appointment that requires approval.
+PREFIX ex: <https://example.org/dsbp/nomination-receipt/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?nomination ?submitter ?capacity ?principal ?contract ?action ?appointment ?approval ?approver
+WHERE {
+  ?nomination a ex:Nomination .
+  OPTIONAL { ?nomination ex:submittedBy ?submitter . }
+  OPTIONAL { ?nomination ex:declaredCapacity ?capacity . }
+  OPTIONAL { ?nomination ex:forContract ?contract . }
+  OPTIONAL { ?nomination ex:action ?action . }
+  OPTIONAL {
+    ?nomination ex:declaredCapacity ?capacity ; ex:principal ?principal .
+    FILTER(?capacity = ex:onBehalfOfPrincipal)
+    FILTER NOT EXISTS {
+      VALUES ?field { ex:declaredCapacity ex:principal }
+      ?nomination ?field ?left, ?right .
+      FILTER(!sameTerm(?left, ?right))
+    }
+  }
+  OPTIONAL {
+    ?nomination ex:declaredCapacity ?capacity ; ex:principal ?principal ;
+      ex:submittedBy ?submitter ; ex:forContract ?contract ;
+      ex:action ?action ; ex:submittedAt ?submittedAt .
+    FILTER(?capacity = ex:onBehalfOfPrincipal)
+    FILTER NOT EXISTS {
+      VALUES ?field { ex:declaredCapacity ex:principal ex:submittedBy ex:forContract ex:action ex:submittedAt }
+      ?nomination ?field ?left, ?right .
+      FILTER(!sameTerm(?left, ?right))
+    }
+    ?appointment a ex:Appointment ;
+      ex:agent ?submitter ; ex:principal ?principal ; ex:forContract ?contract ;
+      ex:permittedAction ?action ; ex:validFrom ?start ; ex:validUntil ?end ;
+      ex:approvalRequiredFrom ?approver ; ex:recordedApproval ?approval .
+    FILTER NOT EXISTS {
+      VALUES ?field { ex:agent ex:principal ex:forContract ex:validFrom ex:validUntil }
+      ?appointment ?field ?left, ?right .
+      FILTER(!sameTerm(?left, ?right))
+    }
+    FILTER(DATATYPE(?start) = xsd:dateTime && DATATYPE(?end) = xsd:dateTime &&
+           DATATYPE(?submittedAt) = xsd:dateTime && TZ(?start) != "" && TZ(?end) != "" &&
+           TZ(?submittedAt) != "" && ?start <= ?submittedAt && ?submittedAt < ?end)
+
+    # Each returned row must contain a valid approval for a required approver.
+    ?approval a ex:AppointmentApproval ;
+      ex:approvesAppointment ?appointment ; ex:approvedBy ?approver ; ex:approvedAt ?approvedAt .
+    FILTER(DATATYPE(?approvedAt) = xsd:dateTime && TZ(?approvedAt) != "" && ?approvedAt <= ?submittedAt)
+    FILTER NOT EXISTS {
+      VALUES ?field { ex:approvesAppointment ex:approvedBy ex:approvedAt }
+      ?approval ?field ?left, ?right .
+      FILTER(!sameTerm(?left, ?right))
+    }
+
+    # One valid approval cannot stand in for another required approval.
+    FILTER NOT EXISTS {
+      ?appointment ex:approvalRequiredFrom ?required .
+      FILTER NOT EXISTS {
+        ?appointment ex:recordedApproval ?evidence .
+        ?evidence a ex:AppointmentApproval ;
+          ex:approvesAppointment ?appointment ; ex:approvedBy ?required ; ex:approvedAt ?time .
+        FILTER(DATATYPE(?time) = xsd:dateTime && TZ(?time) != "" && ?time <= ?submittedAt)
+        FILTER NOT EXISTS {
+          VALUES ?field { ex:approvesAppointment ex:approvedBy ex:approvedAt }
+          ?evidence ?field ?left, ?right .
+          FILTER(!sameTerm(?left, ?right))
+        }
+      }
+    }
+  }
+}
+ORDER BY ?nomination ?appointment ?approval

@@ -116,7 +116,7 @@ The stand-in answered the two questions this batch left open (decision pack 7, 2
 
 ## The files map
 
-`migration/system-files.csv` holds the module's 27 rows: 10 migrate-generalized, 6 superseded and 11 exclude, in the columns, disposition values and kinds of the full files map's draft (wave 1). Of those, 12 rows name what this batch built, 4 wait for the module's first release, and 7 are 1.2's release history, excluded under the owner's card HC-3 of 2026-12-02 ("Exclude, note the predecessor"). The new change log opens with one line naming system 1.5.0 and the migration map. The 4 other exclusions are the company's own system lists and wording.
+`migration/system-files.csv` holds the module's 27 rows: 10 migrate-generalized, 6 superseded and 11 exclude, in the columns, disposition values and kinds of the full files map's draft (wave 1). Of those, 12 rows name what this batch built, 2 wait for the module's first release, and 7 are 1.2's release history, excluded under the owner's card HC-3 of 2026-12-02 ("Exclude, note the predecessor"). The new change log opens with one line naming system 1.5.0 and the migration map. The 4 other exclusions are the company's own system lists and wording.
 
 ### Where the targets differ from the draft
 
@@ -125,7 +125,7 @@ The stand-in answered the two questions this batch left open (decision pack 7, 2
 | the two question 6 queries | `validation/regression/queries/` | `regression/queries/`, beside the core's and the lane module's |
 | release 1.4.0 and the system change log | superseded | exclude, under HC-3 |
 | release 1.5.0's `shapes.ttl` | ontology/system/shapes.ttl | `ontology/system/system-shapes.ttl`, the name `new-module.md` gives |
-| `system/README.md` and `README.html` | `ontology/system/source/README.*` | `ontology/system/README.*`, written with the release |
+| `system/README.md` and `README.html` | `ontology/system/source/README.*` | `ontology/system/README.*`, rendered by the documentation builder |
 | `systems.ttl`, `vocabulary.ttl`, `shapes.ttl`, `sources.csv`, `build_systems.py`, `test_systems.py` | migrated under `ontology/system/source/` | superseded: the module, its shapes, and this batch's sources, script and test replace them |
 | `definitions.csv`, `other-systems.csv`, `systems.csv` | migrated under `ontology/system/source/` | exclude: one company's systems (pack 1, decision 3) |
 

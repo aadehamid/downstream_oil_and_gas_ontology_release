@@ -1,0 +1,11 @@
+version: 1.1
+source: Example.Sales.Summary
+measures:
+  - name: High
+    expr: MAX(orders)
+  - name: Low
+    expr: MIN(orders)
+  - name: Range
+    expr: MEASURE(source.High) - MEASURE(`Low`)
+  - name: Label
+    expr: "CONCAT('MEASURE(ignored)', SUM(orders))"

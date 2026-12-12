@@ -1,0 +1,2114 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:CrudeDifferential a owl:Class ;
+    rdfs:label "crude differential"@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    rdfs:subClassOf dsbp:SimplePriceDifferential ;
+    skos:definition "A price spread between a crude stream and a marker crude, each at a stated location; refiners also call a stream's discount to the marker a sweet or sour differential."@en ;
+    skos:example "The WTI Cushing less WTI Midland spread represents the differential between the average per barrel price of WTI Cushing crude oil and the average per barrel price of WTI Midland crude oil. (Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en .
+
+dsbp:assessedFor a owl:DatatypeProperty ;
+    rdfs:label "assessed for"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date and time the price is set for."@en .
+
+dsbp:barrels a owl:DatatypeProperty ;
+    rdfs:label "barrels"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
+    rdfs:domain dsbp:Leg ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of barrels of the benchmark in the recipe, as in the 3 and 2 and 1 of a 3-2-1 crack spread. A ratio, not a price."@en .
+
+dsbp:benchmark a owl:ObjectProperty ;
+    rdfs:label "leg benchmark"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    rdfs:domain dsbp:Leg ;
+    rdfs:range dsbp:Benchmark ;
+    skos:definition "The benchmark price the leg uses."@en .
+
+dsbp:benchmarkKind a owl:ObjectProperty ;
+    rdfs:label "benchmark kind"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    rdfs:domain dsbp:Benchmark ;
+    rdfs:range skos:Concept ;
+    skos:definition "Whether the benchmark is a crude marker or a refined-product benchmark."@en .
+
+dsbp:deliveryPeriod a owl:DatatypeProperty ;
+    rdfs:label "delivery period"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range xsd:string ;
+    skos:definition "The stated delivery or contract period to which the price applies, such as a prompt delivery cycle or a futures contract month."@en .
+
+dsbp:leg a owl:ObjectProperty ;
+    rdfs:label "leg"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    rdfs:domain dsbp:BenchmarkSeries ;
+    rdfs:range dsbp:Leg ;
+    skos:definition "One leg of the series' recipe."@en .
+
+dsbp:methodologyVersion a owl:DatatypeProperty ;
+    rdfs:label "methodology version"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range xsd:string ;
+    skos:definition "The version or dated edition of the methodology or contract specification under which the price was set."@en .
+
+<https://w3id.org/ds-bp/ontology/modules/market-data> a owl:Ontology ;
+    dcterms:description "Reference definitions for market prices, quotation terms, price spread recipes and publisher-issued assessment versions."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:title "market-data"@en .
+
+dsbp:observationOf a owl:ObjectProperty ;
+    rdfs:label "observation of"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    skos:definition "The market price or price spread the record is an observation of. A complete observation links to the applicable quotation profile for its structured descriptors."@en .
+
+dsbp:priceBasis a owl:ObjectProperty ;
+    rdfs:label "price basis"@en ;
+    dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    rdfs:domain dsbp:MarketPrice ;
+    rdfs:range skos:Concept ;
+    skos:definition "The terms under which a market price is quoted, such as a spot transaction, a physical cash assessment, a futures settlement or a wholesale sale."@en .
+
+dsbp:priceOf a owl:ObjectProperty ;
+    rdfs:label "price of"@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    rdfs:range dsbp:MeasureDefinition ;
+    skos:definition "The measure of the kpi module that presents this market price."@en ;
+    skos:scopeNote "The link identifies the measure definition that covers this price basis and commodity. A price stays unlinked if the catalogue has no measure with the same scope and aggregation basis."@en .
+
+dsbp:priceUnit a owl:DatatypeProperty ;
+    rdfs:label "price unit"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf>,
+        <https://www.eia.gov/dnav/pet/hist/rwtca.htm>,
+        <https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range xsd:string ;
+    skos:definition "The unit and currency the price is stated in, such as US dollars per barrel."@en .
+
+dsbp:recipeLegPosition a owl:DatatypeProperty ;
+    rdfs:label "recipe leg position"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    rdfs:domain dsbp:Leg ;
+    rdfs:range xsd:integer ;
+    skos:definition "The one-based index of a leg in the owning series’ published recipe notation. The value encodes only the leg’s position within that series’ recipeRatio. Commodity identity and classification come from the leg’s benchmark."@en .
+
+dsbp:recipeRatio a owl:DatatypeProperty ;
+    rdfs:label "crack-spread recipe ratio"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    rdfs:domain dsbp:BenchmarkSeries ;
+    rdfs:range xsd:string ;
+    skos:definition "The three-part yield ratio in barrels, stated in the order crude oil, gasoline and distillate."@en ;
+    skos:scopeNote "Record the ratio as published when a recipe uses this three-part convention. Compare the stated integers as written, with no reduction or zero padding. For example, 6:4:2 and 3:2:1 are distinct ratios here."@en .
+
+dsbp:region a owl:ObjectProperty ;
+    rdfs:label "pricing location"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    rdfs:range skos:Concept ;
+    skos:altLabel "region"@en ;
+    skos:definition "The delivery or transfer location specified by the method that defines a quoted price."@en ;
+    skos:scopeNote "Use the pricing location for a physical assessment or spot quote when the method names one. Identify a futures price by its contract and use the exchange specification for delivery terms."@en .
+
+dsbp:seriesOf a owl:ObjectProperty ;
+    rdfs:label "series of"@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm> ;
+    rdfs:domain dsbp:BenchmarkSeries ;
+    rdfs:range dsbp:MeasureDefinition ;
+    skos:definition "The measure of the kpi module that this crack spread is one published form of."@en ;
+    skos:scopeNote "Distinct published recipes may represent the same measure definition and use the same published ratio. Each recipe keeps its own benchmark legs and barrel ratios."@en .
+
+<https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24692>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:definition "The ICE Brent Crude futures contract, a deliverable contract based on exchange of futures for physical with an option to cash settle, on Brent, a blended North Sea crude stream that serves as a marker for pricing a number of other crude streams."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "ice-brent-futures" ;
+    skos:prefLabel "ICE Brent Crude futures"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-usgc-waterborne-cbob-a-cash> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The Argus cash price assessment for waterborne regular CBOB A gasoline sold FOB U.S. Gulf Coast for domestic shipment, with delivery 5 to 15 days forward."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "argus-usgc-waterborne-cbob-a-cash"^^xsd:string ;
+    skos:prefLabel "Argus U.S. Gulf Coast waterborne regular CBOB A cash assessment"@en ;
+    skos:scopeNote "Argus bases this cash assessment on the corresponding Colonial Pipeline prompt cycle plus its published waterborne premium. The methodology table lists CME NYMEX RBOB settlement for the separately quoted differential."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/wti> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:definition "The spot price of West Texas Intermediate crude oil at Cushing, Oklahoma, a crude stream that serves as a marker for pricing a number of other crude streams."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "wti"^^xsd:string ;
+    skos:prefLabel "WTI Cushing crude, spot"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000029> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/cushing> .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd> a dsbp:Leg ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    dsbp:barrels 1 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd> ;
+    dsbp:recipeLegPosition 3 .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-rbob> a dsbp:Leg ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    dsbp:barrels 2 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob> ;
+    dsbp:recipeLegPosition 2 .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-wti> a dsbp:Leg ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    dsbp:barrels 3 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/nymex-wti> ;
+    dsbp:recipeLegPosition 1 .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-conventional-gasoline> a dsbp:Leg ;
+    dcterms:source <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    dsbp:barrels 2 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline> ;
+    dsbp:recipeLegPosition 2 .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-lls> a dsbp:Leg ;
+    dcterms:source <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    dsbp:barrels 3 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/usgc-lls> ;
+    dsbp:recipeLegPosition 1 .
+
+<https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-ulsd> a dsbp:Leg ;
+    dcterms:source <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    dsbp:barrels 1 ;
+    dsbp:benchmark <https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd> ;
+    dsbp:recipeLegPosition 3 .
+
+<https://w3id.org/ds-bp/ontology/price-basis/bulk> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    skos:definition "The price of a bulk sale: a wholesale sale of petroleum products in an individual transaction that exceeds the size of a truckload."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "bulk" ;
+    skos:prefLabel "Bulk"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/price-basis/dealer-tank-wagon> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    skos:definition "The price of a dealer tank wagon sale: a wholesale sale of petroleum products priced on a delivered basis to a retail outlet."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "dealer-tank-wagon" ;
+    skos:prefLabel "Dealer tank wagon"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/price-basis/rack> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    skos:definition "The price of a rack sale: a wholesale truckload sale or smaller of petroleum products where title transfers at a terminal."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "rack" ;
+    skos:prefLabel "Rack"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425>,
+        <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:definition "The market price of a separated Renewable Identification Number (RIN) with the D code 4, which denotes fuel categorized as biomass-based diesel under the Renewable Fuel Standard."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-biodiesel-d4-rin"^^xsd:string ;
+    skos:prefLabel "D4 (biomass-based diesel) RIN price"@en ;
+    skos:topConceptOf dsbp:Series .
+
+<https://w3id.org/ds-bp/ontology/price/california-lcfs-credit> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:definition "The market price of a credit under California's Low Carbon Fuel Standard, which a fuel below the carbon-intensity benchmark generates and which is denominated in metric tons of greenhouse gas emissions."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "california-lcfs-credit" ;
+    skos:prefLabel "California LCFS credit price"@en ;
+    skos:topConceptOf dsbp:Series .
+
+<https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2>,
+        <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425>,
+        <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
+    skos:definition "The market price of a separated Renewable Identification Number (RIN) with the D code 6, which denotes fuel categorized as renewable fuel under the Renewable Fuel Standard."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-ethanol-d6-rin"^^xsd:string ;
+    skos:prefLabel "D6 (renewable fuel) RIN price"@en ;
+    skos:topConceptOf dsbp:Series .
+
+<https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm> ;
+    skos:definition "The spot price of natural gas at the Henry Hub, stated in dollars per million British thermal units."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "henry-hub-natural-gas" ;
+    skos:prefLabel "Henry Hub natural gas spot price"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/henry-hub> .
+
+<https://w3id.org/ds-bp/ontology/price/nyh-ulsd> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> ;
+    skos:definition "The spot price of ultra-low sulfur diesel, No. 2 diesel fuel with no more than 15 parts per million of sulfur, for delivery in New York Harbor."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-nyh-ulsd"^^xsd:string ;
+    skos:prefLabel "New York Harbor ULSD"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/new-york-harbor> .
+
+<https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.oregon.gov/deq/ghgp/cfp/pages/cfp-overview.aspx> ;
+    skos:definition "The market price of a credit under Oregon's Clean Fuels Program, which a fuel cleaner than the annual limit generates and which is measured in metric tons of greenhouse gas emissions."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "oregon-cfp-credit" ;
+    skos:prefLabel "Oregon Clean Fuels Program credit price"@en ;
+    skos:topConceptOf dsbp:Series .
+
+<https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS physical cash assessment for normal butane in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-opis-mont-belvieu-enterprise-normal-butane"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) normal butane assessment"@en ;
+    skos:scopeNote "Identifies the Enterprise location assessment. Keep it distinct from an aggregate assessment. Record the delivery timing published for each observation."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS physical cash assessment for isobutane in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-opis-mont-belvieu-enterprise-isobutane"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) isobutane assessment"@en ;
+    skos:scopeNote "Identifies the Enterprise location assessment. Keep it distinct from an aggregate assessment. Record the delivery timing published for each observation."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at Mont Belvieu Caverns, the Enterprise location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at the Energy Transfer storage caverns in Mont Belvieu."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Energy Transfer (TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The OPIS propane assessment for in-well transactions at the Targa storage caverns in Mont Belvieu."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-other-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Targa (Other Non-TET) propane assessment"@en ;
+    skos:scopeNote "The OPIS methodology distinguishes delivery timing. Use the window stated by the applicable assessment for an observation."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> .
+
+<https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> ;
+    skos:definition "The EIA's published daily spot price in dollars per gallon for propane sold FOB at Mont Belvieu, Texas."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-propane-mt-belvieu-eia-fob"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu propane spot price FOB (EIA)"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/mont-belvieu> .
+
+<https://w3id.org/ds-bp/ontology/price/usgc-jet> a skos:Concept,
+        dsbp:MarketPrice ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The spot price of kerosene-type jet fuel for delivery in any port city along the coastline of Texas and Louisiana."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "price-usgc-jet"^^xsd:string ;
+    skos:prefLabel "U.S. Gulf Coast jet fuel"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc> .
+
+<https://w3id.org/ds-bp/ontology/region/la> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The location specified in either spot or futures contracts for delivery of a product in any port city in southern California."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "la"^^xsd:string ;
+    skos:prefLabel "Los Angeles"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1> a skos:Concept,
+        dsbp:BenchmarkSeries ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html> ;
+    skos:altLabel "NYMEX 3-2-1"@en,
+        "NYMEX 3-2-1 Crack"@en ;
+    skos:definition "The exchange-traded crack spread: three NYMEX WTI crude oil futures against two RBOB gasoline futures and one NY Harbor ULSD futures."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "crack-nymex-3-2-1"^^xsd:string ;
+    skos:prefLabel "NYMEX 3:2:1 crack spread"@en ;
+    skos:scopeNote "The NYMEX and EIA Gulf Coast LLS recipes use the same published 3:2:1 composition and different benchmark legs. Each recipe has its own definition."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:leg <https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-ny-harbor-ulsd>,
+        <https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-rbob>,
+        <https://w3id.org/ds-bp/ontology/leg/crack-nymex-3-2-1--nymex-wti> ;
+    dsbp:recipeRatio "3:2:1"^^xsd:string ;
+    dsbp:seriesOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> .
+
+<https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1> a skos:Concept,
+        dsbp:BenchmarkSeries ;
+    dcterms:source <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    skos:definition "The published 2012 spot crack-spread recipe that compares two barrels of U.S. Gulf Coast conventional gasoline and one barrel of U.S. Gulf Coast ultra-low sulfur diesel with three barrels of Light Louisiana Sweet crude oil, expressed per barrel of crude."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "crack-usgc-lls-3-2-1" ;
+    skos:prefLabel "Gulf Coast LLS 3:2:1 spot crack spread (EIA 2012 example)"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:leg <https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-conventional-gasoline>,
+        <https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-lls>,
+        <https://w3id.org/ds-bp/ontology/leg/crack-usgc-lls-3-2-1--usgc-ulsd> ;
+    dsbp:recipeRatio "3:2:1"^^xsd:string ;
+    dsbp:seriesOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000032> .
+
+<https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "Crude Oil Futures - Contract Specs"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "NY Harbor ULSD Futures Contract Specs"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "RBOB Gasoline Futures - Contract Specs"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "newsletter of 2026-07-14"@en ;
+    dcterms:issued "2026-07-14"^^xsd:date ;
+    dcterms:publisher "CME Group (market commentary by Inspirante Trading Solutions, which CME Group did not write)"@en ;
+    dcterms:title "Fresh from the Trading Room: Papering over the cracks"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1425> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives (eCFR)"@en ;
+    dcterms:title "40 CFR 80.1425 Renewable Identification Numbers (RINs)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.eia.gov/finance/markets/products/financial_markets.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "What drives crude oil prices: Financial markets (petroleum products)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/outlooks/steo/archives/oct26.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "October 2026, table a2"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Short-Term Energy Outlook, October 2026"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.ice.com/products/219/Brent-Crude-Futures> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "ICE Futures Europe"@en ;
+    dcterms:title "Brent Crude Futures"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+dsbp:MarketPriceDefinition a owl:Class ;
+    rdfs:label "market price definition"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A market reference object that defines a price or price spread separately from its dated observations and values."@en .
+
+dsbp:PriceSpread a owl:Class ;
+    rdfs:subClassOf dsbp:MarketPriceDefinition ;
+    rdfs:label "price spread"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:definition "The difference between two market prices, or between a basket of market prices in stated ratios, used as a market indicator."@en .
+
+<https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/markets/energy/refined-products/heating-oil.contractSpecs.html>,
+        <https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf>,
+        <https://www.eia.gov/finance/markets/products/financial_markets.php> ;
+    skos:definition "The NYMEX NY Harbor ULSD futures contract (ticker HO), the diesel leg of the NYMEX 3:2:1 crack spread, quoted in U.S. dollars and cents per gallon."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "nymex-ny-harbor-ulsd"^^xsd:string ;
+    skos:prefLabel "NYMEX NY Harbor ULSD futures (HO)"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline.contractSpecs.html>,
+        <https://www.eia.gov/outlooks/steo/archives/oct26.pdf> ;
+    skos:definition "The NYMEX RBOB Gasoline futures contract, the gasoline leg of the NYMEX 3:2:1 crack spread."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "nymex-rbob"^^xsd:string ;
+    skos:prefLabel "NYMEX RBOB Gasoline futures (RB)"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/nymex-wti> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.contractSpecs.html>,
+        <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24692> ;
+    skos:definition "The NYMEX WTI Crude Oil futures contract, the crude leg of the NYMEX 3:2:1 crack spread."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "nymex-wti"^^xsd:string ;
+    skos:prefLabel "NYMEX WTI Crude Oil futures (CL)"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000031> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    skos:definition "The spot price of finished conventional motor gasoline at the U.S. Gulf Coast, used as the gasoline leg of the EIA Gulf Coast LLS spot crack spread."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "usgc-conventional-gasoline" ;
+    skos:prefLabel "U.S. Gulf Coast conventional gasoline, spot"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/usgc-lls> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.eia.gov/outlooks/steo/marketreview/pdf/apr14_uncertainty.pdf>,
+        <https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> ;
+    skos:definition "The Light Louisiana Sweet crude oil spot price used for the crude leg of EIA’s published Gulf Coast LLS recipe. EIA separately reports St. James, Louisiana, as the pricing location."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "usgc-lls" ;
+    skos:prefLabel "Light Louisiana Sweet crude at St. James, spot"@en ;
+    skos:scopeNote "The April 2014 EIA Short-Term Energy Outlook review supplies the St. James pricing location. The recipe page identifies Light Louisiana Sweet crude oil as the crude leg."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000029> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/st-james-la> .
+
+<https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd> a skos:Concept,
+        dsbp:Benchmark ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:definition "The spot price of ultra-low sulfur diesel, No. 2 diesel fuel with no more than 15 parts per million of sulfur, for delivery in any port city along the coastline of Texas and Louisiana."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "usgc-ulsd"^^xsd:string ;
+    skos:prefLabel "U.S. Gulf Coast ULSD"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:benchmarkKind <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/usgc> .
+
+<https://w3id.org/ds-bp/ontology/region/cushing> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "Cushing, Oklahoma, the domestic spot market in which West Texas Intermediate crude oil is traded."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "cushing" ;
+    skos:prefLabel "Cushing"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/henry-hub> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm> ;
+    skos:definition "The natural gas pricing location of the spot price series the U.S. Energy Information Administration publishes as the Henry Hub natural gas spot price."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "henry-hub" ;
+    skos:prefLabel "Henry Hub"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:definition "The pricing area in Mont Belvieu, Texas, where published methods identify delivery or transfer locations for natural gas liquids."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu" ;
+    skos:prefLabel "Mont Belvieu"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "Mont Belvieu Caverns, the Enterprise location for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-enterprise-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Enterprise (Non-TET)"@en .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-energy-transfer-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "The Energy Transfer storage caverns in Mont Belvieu for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-energy-transfer-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Energy Transfer (TET)"@en .
+
+<https://w3id.org/ds-bp/ontology/region/mont-belvieu-targa-other-non-tet> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/mont-belvieu> ;
+    skos:definition "The Targa storage caverns in Mont Belvieu for in-well transactions."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "mont-belvieu-targa-other-non-tet"^^xsd:string ;
+    skos:prefLabel "Mont Belvieu Targa (Other Non-TET)"@en .
+
+<https://w3id.org/ds-bp/ontology/region/new-york-harbor> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The location specified in either spot or futures contracts for delivery of a product in New York Harbor."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "new-york-harbor" ;
+    skos:prefLabel "New York Harbor"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/st-james-la> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/outlooks/steo/marketreview/pdf/apr14_uncertainty.pdf> ;
+    skos:definition "The Louisiana pricing location for Light Louisiana Sweet crude oil as reported by EIA."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "st-james-la" ;
+    skos:prefLabel "St. James, Louisiana"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-A/section-80.2> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives (eCFR)"@en ;
+    dcterms:title "40 CFR 80.2 Definitions"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "daily series page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Henry Hub Natural Gas Spot Price (Dollars per Million Btu)"@en ;
+    dsbp:accessDate "2026-12-01"^^xsd:date .
+
+<https://www.eia.gov/outlooks/steo/marketreview/pdf/apr14_uncertainty.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "April 2014"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Short-Term Energy Outlook Market Prices and Uncertainty Report, April 2014"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.eia.gov/todayinenergy/detail.php?id=24692> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "article of 2016-01-26"@en ;
+    dcterms:issued "2016-01-26"^^xsd:date ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Changing contract expiration dates will affect crude oil futures comparisons (Today in Energy)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+dsbp:BenchmarkKind a skos:ConceptScheme ;
+    rdfs:label "benchmark kinds"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:definition "The kinds of benchmark price a series is built from."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker>,
+        <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> .
+
+dsbp:BenchmarkSeries a owl:Class ;
+    rdfs:label "crack spread recipe"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    rdfs:subClassOf dsbp:CrackSpreadSeries ;
+    skos:altLabel "benchmark series"@en ;
+    skos:definition "A price spread between a basket of refined-product prices and a crude price, in a stated ratio of barrels, used across the industry as a market indicator of refining margin; it is not a realized margin. Two crack spreads with the same name and different legs or ratios are different spreads."@en ;
+    skos:example "For our Big Spring refinery, we compare our per barrel refining margin to the Gulf Coast 3-2-1 crack spread consisting of (Argus pricing) WTI Cushing crude, U.S. Gulf Coast CBOB gasoline and Gulf Coast ultra-low sulfur diesel. (Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en,
+        "The Group 3 2-1-1 crack spread is calculated using two barrels of WTI crude oil producing one barrel of Group 3 sub-octane gasoline and one barrel of Group 3 ultra-low sulfur diesel. (CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en,
+        "The Gulf Coast crack spread uses three barrels of MEH crude producing two barrels of USGC CBOB gasoline and one barrel of USGC ULSD; (Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025)"@en .
+
+dsbp:MarketObservation a owl:Class ;
+    rdfs:label "market observation"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf>,
+        <https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> ;
+    skos:definition "A record of one market price as set for one date and time, by a price reporting agency, an exchange or a statistical agency. Its records are kept outside the ontology; this class names the fields such a record carries."@en ;
+    skos:scopeNote "A complete observation for Question 67 links to a quotation profile that matches its price definition, source and methodology version. The separately issued-version profile records the publication evidence. Licensed price values remain in the source records."@en .
+
+<https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    skos:definition "A published crude oil price that a crack spread uses for its crude leg."@en ;
+    skos:inScheme dsbp:BenchmarkKind ;
+    skos:notation "crude-marker" ;
+    skos:prefLabel "Crude marker"@en ;
+    skos:topConceptOf dsbp:BenchmarkKind .
+
+<https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> a skos:Concept ;
+    dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm> ;
+    skos:definition "The daily price a clearing organization uses to settle its clearing members' accounts for a futures contract month."@en ;
+    skos:example "ICE Brent Crude futures: 'The weighted average price of trades during a two minute settlement period from 19:28:00, London time.'"@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "futures-settlement" ;
+    skos:prefLabel "Futures settlement"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/region/usgc> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The location specified in either spot or futures contracts for delivery of a product in any port city along the coastline of Texas and Louisiana."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "usgc"^^xsd:string ;
+    skos:prefLabel "U.S. Gulf Coast"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> a skos:Concept ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:definition "A published refined-product price at a named market, used for a crack spread's product legs."@en ;
+    skos:inScheme dsbp:BenchmarkKind ;
+    skos:notation "product-benchmark" ;
+    skos:prefLabel "Product benchmark"@en ;
+    skos:topConceptOf dsbp:BenchmarkKind .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2026"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:title "OPIS U.S. Refined Products Market Methodology"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/europe-africa-refined-products-methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "July 2026"@en ;
+    dcterms:publisher "S&P Global Commodity Insights (Platts)"@en ;
+    dcterms:title "Specifications Guide: Europe and Africa Refined Oil Products"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.spglobal.com/platts/plattscontent/_assets/_files/en/our-methodology/methodology-specifications/oil-timing-increment-guidelines.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "March 2026"@en ;
+    dcterms:publisher "S&P Global Commodity Insights (Platts)"@en ;
+    dcterms:title "Platts Oil Timing and Increment Guidelines"@en ;
+    dsbp:accessDate "2026-11-29"^^xsd:date .
+
+<https://www.eia.gov/todayinenergy/includes/crackspread_explain.php> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Updated February 4, 2013, showing 2012"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "3:2:1 Crack Spread"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+dsbp:Leg a owl:Class ;
+    rdfs:label "series leg"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+    skos:definition "One part of a series' recipe: a benchmark and the number of barrels of it."@en .
+
+dsbp:MarketPrice a owl:Class ;
+    rdfs:subClassOf dsbp:MarketPriceDefinition ;
+    rdfs:label "market price"@en ;
+    dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
+    skos:altLabel "price assessment"@en ;
+    skos:definition "A market price definition that identifies a named price for a stated commodity, contract, or tradable compliance credit, such as a spot price, a daily futures settlement price, or a compliance-credit price."@en .
+
+dsbp:PriceBasis a skos:ConceptScheme ;
+    rdfs:label "price bases"@en ;
+    dcterms:source <https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The basis on which a price is quoted, such as a spot transaction, a physical cash assessment, a futures settlement or a kind of wholesale sale."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/price-basis/bulk>,
+        <https://w3id.org/ds-bp/ontology/price-basis/dealer-tank-wagon>,
+        <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement>,
+        <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price>,
+        <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment>,
+        <https://w3id.org/ds-bp/ontology/price-basis/rack>,
+        <https://w3id.org/ds-bp/ontology/price-basis/spot> .
+
+<https://w3id.org/ds-bp/ontology/price-basis/spot> a skos:Concept ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The price for a one-time open market transaction for immediate delivery of a specific quantity of product at a specific location."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "spot" ;
+    skos:prefLabel "Spot"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+dsbp:Benchmark a owl:Class ;
+    rdfs:label "benchmark price"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm> ;
+    rdfs:subClassOf dsbp:MarketPrice ;
+    skos:definition "A market price that the industry uses as a reference, or marker, for pricing other crude streams or products, or as a leg of a price spread."@en .
+
+dsbp:MarketRegions a skos:ConceptScheme ;
+    rdfs:label "pricing locations"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>,
+        <https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> ;
+    skos:altLabel "market regions"@en ;
+    skos:definition "Locations used to identify where a commodity price applies, as specified by a publisher, contract, law or statistical series."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/region/chicago>,
+        <https://w3id.org/ds-bp/ontology/region/cushing>,
+        <https://w3id.org/ds-bp/ontology/region/group-3>,
+        <https://w3id.org/ds-bp/ontology/region/henry-hub>,
+        <https://w3id.org/ds-bp/ontology/region/la>,
+        <https://w3id.org/ds-bp/ontology/region/mont-belvieu>,
+        <https://w3id.org/ds-bp/ontology/region/new-york-harbor>,
+        <https://w3id.org/ds-bp/ontology/region/pnw>,
+        <https://w3id.org/ds-bp/ontology/region/slc>,
+        <https://w3id.org/ds-bp/ontology/region/st-james-la>,
+        <https://w3id.org/ds-bp/ontology/region/usgc>, <https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne>, <https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena>,
+        <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma>,
+        <https://w3id.org/ds-bp/ontology/region/argus-patoka-hub>,
+        <https://w3id.org/ds-bp/ontology/region/argus-midland-terminals>,
+        <https://w3id.org/ds-bp/ontology/region/argus-magellan-east-houston>,
+        <https://w3id.org/ds-bp/ontology/region/argus-clovelly>,
+        <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals>,
+        <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo>,
+        <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system>,
+        <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals> .
+
+<https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2024 article as read on the access date"@en ;
+    dcterms:issued "2024"^^xsd:gYear ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:title "Trading Crack Spreads"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Spot Prices: Table Definitions, Sources, and Explanatory Notes"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+dsbp:Series a skos:ConceptScheme ;
+    rdfs:label "market prices and spreads"@en ;
+    dcterms:source <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    skos:definition "The benchmark prices, market prices and price spreads the market-data module defines."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures>,
+        <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd>,
+        <https://w3id.org/ds-bp/ontology/benchmark/nymex-rbob>,
+        <https://w3id.org/ds-bp/ontology/benchmark/nymex-wti>,
+        <https://w3id.org/ds-bp/ontology/price/argus-usgc-waterborne-cbob-a-cash>,
+        <https://w3id.org/ds-bp/ontology/price/argus-colonial-pasadena-cbob-a-cash>,
+        <https://w3id.org/ds-bp/ontology/benchmark/usgc-conventional-gasoline>,
+        <https://w3id.org/ds-bp/ontology/benchmark/usgc-lls>,
+        <https://w3id.org/ds-bp/ontology/benchmark/usgc-ulsd>,
+        <https://w3id.org/ds-bp/ontology/benchmark/wti>,
+        <https://w3id.org/ds-bp/ontology/price/biodiesel-d4-rin>,
+        <https://w3id.org/ds-bp/ontology/price/california-lcfs-credit>,
+        <https://w3id.org/ds-bp/ontology/price/ethanol-d6-rin>,
+        <https://w3id.org/ds-bp/ontology/price/henry-hub-natural-gas>,
+        <https://w3id.org/ds-bp/ontology/price/nyh-ulsd>,
+        <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane>,
+        <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane>,
+        <https://w3id.org/ds-bp/ontology/price/oregon-cfp-credit>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-eia-fob>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-other-non-tet>,
+        <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-tet>,
+        <https://w3id.org/ds-bp/ontology/price/usgc-jet>,
+        <https://w3id.org/ds-bp/ontology/series/crack-nymex-3-2-1>,
+        <https://w3id.org/ds-bp/ontology/series/crack-usgc-lls-3-2-1>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash>,
+        <https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash>,
+        <https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/argus-chicago-b100>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/opis-chicago-sme>,
+        <https://w3id.org/ds-bp/ontology/price/platts-chicago-b100>,
+        <https://w3id.org/ds-bp/ontology/price/platts-chicago-b99>,
+        <https://w3id.org/ds-bp/ontology/price/argus-bakken-patoka-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-cma-nymex>,
+        <https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis>,
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two>,
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential>,
+        <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential>,
+        <https://w3id.org/ds-bp/ontology/price/cbot-sbo>,
+        <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement>,
+        <https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average>,
+        <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/opis-lcfs>,
+        <https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt>,
+        <https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> .
+
+
+dsbp:IssuedAssessmentVersion a owl:Class ;
+    rdfs:label "issued assessment version"@en ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf>,
+        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> ;
+    skos:definition "A record identifying one issue of a market assessment by its publisher for an observation and price kind."@en ;
+    skos:scopeNote "Each successive issue has its own identity. The value stays in the external price record. A correction link requires evidence identifying the earlier issue."@en .
+
+dsbp:versionOfAssessment a owl:ObjectProperty ;
+    rdfs:label "version of assessment"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    rdfs:range dsbp:MarketObservation ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "A relation from an issued assessment version to the market observation it reports."@en .
+
+dsbp:IssuedPriceKind a owl:Class ;
+    rdfs:label "issued price variant"@en ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A publisher's price variant that identifies which price an assessment issue reports, such as the high or low."@en .
+
+dsbp:issuedPriceKind a owl:ObjectProperty ;
+    rdfs:range dsbp:IssuedPriceKind ;
+    rdfs:label "issued price kind"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> ;
+    skos:definition "A relation from an issued assessment version to the price variant it reports, such as a high or low."@en ;
+    skos:scopeNote "Use a consistent identifier for each price kind across the issues of an assessment. The provider can supply the identifiers."@en .
+
+dsbp:ExternalPriceRecord a owl:Class ;
+    rdfs:label "external price value record"@en ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> ;
+    rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/market-data> ;
+    skos:definition "A record maintained outside the reference graph that carries the value of an issued market assessment."@en .
+
+dsbp:externalPriceRecord a owl:ObjectProperty ;
+    rdfs:range dsbp:ExternalPriceRecord ;
+    rdfs:label "external price record"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> ;
+    skos:definition "A relation from an issued assessment version to its price record maintained outside the reference graph."@en ;
+    skos:scopeNote "Use a record identifier that resolves to this issue in the applicable source or licensed system."@en .
+
+dsbp:correctsIssuedVersion a owl:ObjectProperty ;
+    rdfs:label "corrects issued version"@en ;
+    rdfs:domain dsbp:IssuedAssessmentVersion ;
+    rdfs:range dsbp:IssuedAssessmentVersion ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf>,
+        <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx>,
+        <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> ;
+    skos:definition "A relation from a corrected issue to an earlier issued version it corrects for the same publisher, observation and price kind."@en .
+
+<https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/platts-assessments-methodology-guide.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "June 2026"@en ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts Assessments Methodology Guide"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2026"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:title "Argus US Products Methodology and Specifications Guide"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-Spot-Price-Assessment-General-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:title "OPIS Spot Price Assessment General Methodology"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/071026-platts-corrects-july-9-fob-med-gasoline-assessment> a dcterms:BibliographicResource ;
+    dcterms:issued "2026-07-10"^^xsd:date ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts corrects July 9 FOB MED gasoline assessment"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/111026-platts-corrects-brazilian-gasoline-assessments-for-nov-9> a dcterms:BibliographicResource ;
+    dcterms:issued "2026-11-10"^^xsd:date ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:title "Platts corrects Brazilian Gasoline assessments for Nov. 9"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+# Question 67
+dsbp:CompleteMarketObservation a owl:Class ;
+    rdfs:label "complete market observation"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:subClassOf dsbp:MarketObservation ;
+    skos:definition "A market observation that records its delivery period and identifies a quotation profile backed by the same price definition, source and methodology version."@en .
+
+dsbp:MarketQuotationProfile a owl:Class ;
+    rdfs:label "market quotation profile"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    skos:definition "A description of the commodity, specification and quotation terms that a named price definition uses under a stated methodology."@en .
+
+dsbp:SimplePriceDifferential a owl:Class ;
+    rdfs:label "simple price differential"@en ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:subClassOf dsbp:PriceSpread ;
+    skos:definition "A price spread that expresses the difference between an assessed price and one identified reference price."@en .
+
+dsbp:quotationProfile a owl:ObjectProperty ;
+    rdfs:label "quotation profile"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketObservation ;
+    rdfs:range dsbp:MarketQuotationProfile ;
+    skos:definition "The evidenced quotation profile that applies to the observation."@en .
+
+dsbp:profilePriceDefinition a owl:ObjectProperty ;
+    rdfs:label "profile price definition"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    skos:definition "The named definition whose quotation terms the profile describes."@en .
+
+dsbp:profileMethodologyVersion a owl:DatatypeProperty ;
+    rdfs:label "profile methodology version"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "The source edition or version that supplies the terms in a quotation profile."@en .
+
+dsbp:quotedCommodity a owl:ObjectProperty ;
+    rdfs:label "quoted commodity"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range skos:Concept ;
+    skos:definition "The commodity the profile describes as priced."@en .
+
+dsbp:quotedSpecification a owl:DatatypeProperty ;
+    rdfs:label "quoted specification"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "The source-defined grade or applicable specification of the quoted commodity."@en .
+
+dsbp:quotationLocation a owl:ObjectProperty ;
+    rdfs:label "quotation location"@en ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+        <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range skos:Concept ;
+    skos:definition "The location to which the price quotation refers."@en .
+
+dsbp:quotationDeliveryTerms a owl:DatatypeProperty ;
+    rdfs:label "quotation delivery terms"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "The conditions that the source states for delivery or settlement under the price definition."@en .
+
+dsbp:quotationCurrency a owl:DatatypeProperty ;
+    rdfs:label "quotation currency"@en ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf>,
+        <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range xsd:string ;
+    skos:definition "The three-letter currency code for the monetary amount in the price quotation."@en .
+
+dsbp:currencyNotApplicable a owl:DatatypeProperty ;
+    rdfs:label "currency does not apply"@en ;
+    dcterms:source <https://www.bls.gov/ppi/faqs/questions-and-answers.htm> ;
+    skos:scopeNote "Explicit applicability flag of the reference profile under DSBP-DEC-0191."@en ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range xsd:boolean ;
+    skos:definition "A statement that the quote uses a nonmonetary basis for which a currency does not apply."@en .
+
+dsbp:differentialMarker a owl:ObjectProperty ;
+    rdfs:label "differential marker"@en ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    rdfs:domain dsbp:MarketQuotationProfile ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    skos:definition "The specific price definition identified by the quotation methodology as the reference in a simple price differential."@en .
+
+<https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 200 Light Sweet Crude Oil Futures"@en ;
+    dcterms:publisher "CME Group and NYMEX"@en ;
+    dcterms:hasVersion "Chapter 200 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> a dcterms:BibliographicResource ;
+    dcterms:title "Brent Crude Futures"@en ;
+    dcterms:publisher "Intercontinental Exchange"@en ;
+    dcterms:hasVersion "Contract specification as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> a dcterms:BibliographicResource ;
+    dcterms:title "Argus WTI Midland"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Publisher page displaying 2024-09-20 in its metadata"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.eia.gov/dnav/pet/hist/rwtca.htm> a dcterms:BibliographicResource ;
+    dcterms:title "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:hasVersion "Series page as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://view.argusmedia.com/rs/584-BUW-606/images/SAMPLE-CRU-CN-Argus-Americas-Crude.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Crude sample, number 25-233"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Number 25-233, WTI table, page 2"@en ;
+    dcterms:issued "2025-12-05"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.bls.gov/ppi/faqs/questions-and-answers.htm> a dcterms:BibliographicResource ;
+    dcterms:title "Producer Price Index Frequently Asked Questions"@en ;
+    dcterms:publisher "U.S. Bureau of Labor Statistics"@en ;
+    dcterms:hasVersion "FAQ page dated 2026-09-24 in publisher metadata"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "August 2026"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:title "OPIS North America NGL Market Methodology"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.eia.gov/dnav/pet/hist/EER_EPLLPA_PF4_Y44MB_DPGD.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "December 2, 2026 data release"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "Mont Belvieu, TX Propane Spot Price FOB (Dollars per Gallon)"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:definition "A fixed price calculated by adding an assessed differential to its specified reference price."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "derived-fixed-price" ;
+    skos:prefLabel "derived fixed price"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "A cash price assessed by a publisher for physical delivery under a stated product specification, pricing location and delivery window."@en ;
+    skos:inScheme dsbp:PriceBasis ;
+    skos:notation "physical-cash-assessment" ;
+    skos:prefLabel "physical cash assessment"@en ;
+    skos:topConceptOf dsbp:PriceBasis .
+
+<https://w3id.org/ds-bp/ontology/region/chicago> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The Chicago-area pipeline and storage locations covered by a published refined products assessment."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "chicago"^^xsd:string ;
+    skos:prefLabel "Chicago refined products market"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/chicago-wolverine> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The origin of the Wolverine Pipeline used for Chicago refined products assessments."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "chicago-wolverine"^^xsd:string ;
+    skos:prefLabel "Chicago Wolverine Pipeline origin"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/region/group-3> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The pipeline refined products pricing location at Tulsa, Oklahoma, in the Group 3 market."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "group-3"^^xsd:string ;
+    skos:prefLabel "Group 3 (Tulsa)"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-cbob-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS cash assessment of regular CBOB for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-chicago-comprehensive-cbob-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Comprehensive regular CBOB cash assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-comprehensive-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS cash assessment of ultra-low sulfur diesel with at most 15 parts per million sulfur for seller’s-option FOB delivery at eligible Chicago-area pipeline or storage locations in the published assessment cycle."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-chicago-comprehensive-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Comprehensive ULSD cash assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-cbob-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS prompt-cycle cash assessment of regular CBOB at 84 octane before blending, for FOB delivery at the Wolverine Pipeline origin."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-chicago-wolverine-cbob-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Wolverine regular CBOB cash assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-wolverine-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS prompt-cycle cash assessment of ultra-low sulfur diesel with at most 15 parts per million sulfur, for FOB delivery at the Wolverine Pipeline origin."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-chicago-wolverine-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Chicago Wolverine ULSD cash assessment"@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:priceOf <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000030> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-group-3-ulsd-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS cash assessment for Group 3 ultra-low sulfur diesel with at most 15 parts per million sulfur, under the pipeline X grade specification and the published Group 3 delivery window."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-group-3-ulsd-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Group 3 ULSD cash assessment"@en ;
+    skos:scopeNote "Use the OPIS prompt or forward timing of the published assessment when identifying an observation. Prompt covers same-day and next-day deals."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-group-3-suboctane-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The OPIS cash assessment for Group 3 regular sub-octane gasoline under the pipeline V grade specification and the published Group 3 delivery window."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "opis-group-3-suboctane-cash"^^xsd:string ;
+    skos:prefLabel "OPIS Group 3 regular sub-octane cash assessment"@en ;
+    skos:scopeNote "Use the OPIS prompt or forward timing of the published assessment when identifying an observation. Prompt covers same-day and next-day deals."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> .
+
+<https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The Colonial Pipeline pricing location at Pasadena, Texas."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "argus-colonial-pasadena" ;
+    skos:prefLabel "Argus Colonial Pipeline at Pasadena, Texas"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/price/argus-colonial-pasadena-cbob-a-cash> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The Argus cash price assessment of regular CBOB A gasoline sold FOB Colonial Pipeline at Pasadena for the named cycle."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:notation "argus-colonial-pasadena-cbob-a-cash" ;
+    skos:prefLabel "Argus Colonial Pipeline at Pasadena regular CBOB A cash assessment"@en ;
+    skos:scopeNote "Use the CME NYMEX RBOB settlement and contract period stated in the Argus methodology when identifying the separately quoted differential."@en ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/argus-colonial-pasadena> .
+
+<https://w3id.org/ds-bp/ontology/region/argus-usgc-waterborne> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-us-products.ashx> ;
+    skos:definition "The U.S. Gulf Coast pricing location specified for waterborne cargoes in the Argus domestic shipment assessment method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "argus-usgc-waterborne" ;
+    skos:prefLabel "Argus U.S. Gulf Coast waterborne delivery area"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-group-3-central-oklahoma> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Central Oklahoma locations for FOB shipment on ONEOK Pipeline in the OPIS Group 3 methodology."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-group-3-central-oklahoma" ;
+    skos:prefLabel "OPIS Group 3 Central Oklahoma pricing area"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-chicago-comprehensive> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The seller's-option Chicago-area pipeline or storage locations eligible for delivery under the OPIS Chicago Comprehensive refined products method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-chicago-comprehensive" ;
+    skos:prefLabel "OPIS Chicago Comprehensive delivery area"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://w3id.org/ds-bp/ontology/region/opis-chicago-wolverine> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Wolverine Pipeline origin specified for delivery under the OPIS Wolverine Pipeline refined products method."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-chicago-wolverine" ;
+    skos:prefLabel "OPIS Wolverine Pipeline origin"@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/chicago> .
+
+<https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Utah Code Section 59-13-102"@en ;
+    dcterms:publisher "Utah State Legislature"@en ;
+    dcterms:hasVersion "Effective May 6, 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/region/pnw> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The Pacific Northwest pricing area that includes the Portland and Seattle delivery locations used in OPIS refined product assessments."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "pnw"^^xsd:string ;
+    skos:prefLabel "Pacific Northwest refined products market"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/opis-portland> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The FOB Portland delivery location for OPIS Pacific Northwest gasoline and diesel assessments."@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/pnw> ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-portland"^^xsd:string ;
+    skos:prefLabel "OPIS Portland gasoline and diesel delivery location"@en .
+
+<https://w3id.org/ds-bp/ontology/region/opis-seattle> a skos:Concept ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-U.S.-Refined-Products-Market-Methodology.pdf> ;
+    skos:definition "The FOB Seattle delivery location for OPIS gasoline assessments of product originating from Olympic Pipeline."@en ;
+    skos:broader <https://w3id.org/ds-bp/ontology/region/pnw> ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "opis-seattle"^^xsd:string ;
+    skos:prefLabel "OPIS Seattle gasoline delivery location"@en .
+
+<https://w3id.org/ds-bp/ontology/region/slc> a skos:Concept ;
+    dcterms:source <https://le.utah.gov/xcode/Title59/Chapter13/C59-13-S102_2026050620260506.pdf> ;
+    skos:definition "The Salt Lake City terminal pricing location used in the Utah statutory average for regular unleaded motor fuel sold at the rack."@en ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:notation "slc"^^xsd:string ;
+    skos:prefLabel "Salt Lake City gasoline rack pricing location"@en ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+dsbp:FractionalCrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:BenchmarkSeries ;
+    rdfs:label "Fractional crack spread series"@en ;
+    skos:definition "A crack spread series whose recipe specifies priced crude inputs and product outputs in barrel quantities that can include fractions."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:FractionalRecipeLeg a owl:Class ;
+    rdfs:label "Fractional recipe leg"@en ;
+    skos:definition "A priced input or output of a fractional crack spread recipe, with a price definition and a decimal quantity in barrels."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:crudeLeg a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range dsbp:FractionalRecipeLeg ;
+    rdfs:label "Crude leg"@en ;
+    skos:definition "A priced crude input in the fractional crack spread recipe."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:productLeg a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range dsbp:FractionalRecipeLeg ;
+    rdfs:label "Product leg"@en ;
+    skos:definition "A priced refined product output in the fractional crack spread recipe."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:legPriceDefinition a owl:ObjectProperty ;
+    rdfs:domain dsbp:FractionalRecipeLeg ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    rdfs:label "Leg price definition"@en ;
+    skos:definition "The definition of the price used by the fractional recipe leg."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+dsbp:legBarrels a owl:DatatypeProperty ;
+    rdfs:domain dsbp:FractionalRecipeLeg ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Leg barrels"@en ;
+    skos:definition "The positive quantity in barrels that the publisher's recipe assigns to this priced component."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm>,
+        <https://www.w3.org/TR/xmlschema11-2/> .
+
+dsbp:publishedRecipeName a owl:DatatypeProperty ;
+    rdfs:domain dsbp:FractionalCrackSpreadSeries ;
+    rdfs:range rdf:langString ;
+    rdfs:label "Published recipe name"@en ;
+    skos:definition "The name used by the publisher for the recipe, including any ratio appearing in the name."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm> .
+
+<https://www.w3.org/TR/xmlschema11-2/> a dcterms:BibliographicResource ;
+    dcterms:title "W3C XML Schema Definition Language (XSD) 1.1 Part 2 Datatypes"@en ;
+    dcterms:publisher "World Wide Web Consortium (W3C)"@en ;
+    dcterms:hasVersion "W3C Recommendation"@en ;
+    dcterms:issued "2012-04-05"^^xsd:date ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+dsbp:CrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:PriceSpread ;
+    rdfs:label "Crack spread series"@en ;
+    skos:definition "A named series that describes the price difference between crude and refined products as a benchmark of refining margin."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
+        <https://www.cmegroup.com/articles/2024/trading-crack-spreads.html> .
+
+dsbp:CompositeCrackSpreadSeries a owl:Class ;
+    rdfs:subClassOf dsbp:CrackSpreadSeries ;
+    rdfs:label "Composite crack spread series"@en ;
+    skos:definition "A crack spread series calculated by weighting other named crack spread series under a dated calculation method."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:DatedBlendProfile a owl:Class ;
+    rdfs:label "Dated blend profile"@en ;
+    skos:definition "The set of constituent series and weights that applies to one composite calculation during a specified period."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:BlendSeriesComponent a owl:Class ;
+    rdfs:label "Blend series component"@en ;
+    skos:definition "One constituent crack spread series and its normalized share in a dated blend profile."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:blendProfile a owl:ObjectProperty ;
+    rdfs:domain dsbp:CompositeCrackSpreadSeries ;
+    rdfs:range dsbp:DatedBlendProfile ;
+    rdfs:label "Blend profile"@en ;
+    skos:definition "A dated calculation profile for the composite series."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:blendComponent a owl:ObjectProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range dsbp:BlendSeriesComponent ;
+    rdfs:label "Blend component"@en ;
+    skos:definition "A constituent series and its weight in the dated profile."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:constituentSeries a owl:ObjectProperty ;
+    rdfs:domain dsbp:BlendSeriesComponent ;
+    rdfs:range dsbp:CrackSpreadSeries ;
+    rdfs:label "Constituent series"@en ;
+    skos:definition "The named crack spread series that supplies a weighted contribution to the composite."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:seriesWeight a owl:DatatypeProperty ;
+    rdfs:domain dsbp:BlendSeriesComponent ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Series weight"@en ;
+    skos:definition "The decimal fraction of the blend contributed by the constituent series during the stated period."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:effectiveFrom a owl:DatatypeProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range xsd:date ;
+    rdfs:label "Effective from"@en ;
+    skos:definition "The first calendar date on which the blend profile applies."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+dsbp:effectiveUntil a owl:DatatypeProperty ;
+    rdfs:domain dsbp:DatedBlendProfile ;
+    rdfs:range xsd:date ;
+    rdfs:label "Effective until"@en ;
+    skos:definition "The first calendar date after the period on which the blend profile no longer applies."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Crude Methodology and Specifications Guide"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Crude%20(2026-11-02).pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Crude"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Number 26-216"@en ;
+    dcterms:issued "2026-11-02"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/commodity/crude-oil> a skos:Concept ;
+    skos:prefLabel "Crude oil"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Unrefined petroleum traded as named grades and blends."@en ;
+    skos:notation "crude-oil" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Argus WTI Formula Basis Month One"@en ;
+    skos:definition "The prompt-month Argus WTI Formula Basis price uses the NYMEX WTI settlement up to and including futures expiry. On each of the three business days before pipeline scheduling that follow expiry, it uses the published mean of the first-month WTI Cushing spot assessment."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-wti-formula-basis" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Argus WTI Formula Basis Month Two"@en ;
+    skos:definition "The Argus WTI Formula Basis outright price for the second forward delivery month."@en ;
+    skos:scopeNote "Use as the WTI reference for US pipeline differentials published for that delivery month."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://view.argusmedia.com/rs/584-BUW-606/images/Argus%20Crude%20(2026-11-02).pdf> ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-wti-formula-basis-month-two" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-cma-nymex> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Argus CMA Nymex"@en ;
+    skos:definition "The Argus daily projection of the NYMEX WTI calendar-month average. It extends the current day's prompt-month settlement to expiry and that day's second-month settlement over the rest of the calendar month. Once the prompt contract expires, it extends the new prompt settlement to calendar month end."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-cma-nymex" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-bakken-patoka-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Bakken Patoka differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Argus's Bakken Patoka pipeline price differential to CMA Nymex."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-bakken-patoka-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-bakken-patoka-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-bakken-patoka-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Bakken crude" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-patoka-hub> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery in the forward delivery month under the US pipeline schedule." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-cma-nymex> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus WTI Midland differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    skos:definition "Argus's differential for prompt WTI at the Enterprise and Plains terminals in Midland against WTI Formula Basis."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-wti-midland-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-wti-midland-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-wti-midland-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Permian-quality West Texas Intermediate crude" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-midland-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery in the prompt month." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus WTI Houston differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-houston> ;
+    skos:definition "Argus's differential for prompt pipeline WTI at Magellan East Houston against WTI Formula Basis."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-wti-houston-meh-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-wti-houston-meh-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-wti-houston-meh-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Permian-quality West Texas Intermediate crude" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-magellan-east-houston> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery in the prompt month." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus LLS month 1 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Argus's differential for Month One Light Louisiana Sweet crude at the eligible Argus St. James terminals against the WTI Formula Basis for the same delivery month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-lls-month-one-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-lls-month-one-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-lls-month-one-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One. Low and high assessments use a 1,000 barrels per day minimum deal size. The volume-weighted average uses a 3,000 barrels per day aggregate minimum." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus LLS month 2 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Argus's differential for Month Two Light Louisiana Sweet crude at the eligible Argus St. James terminals against the WTI Formula Basis for the same delivery month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-lls-month-two-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-lls-month-two-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-lls-month-two-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Light Louisiana Sweet crude" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two. Low and high assessments use a 500 barrels per day minimum deal size. The volume-weighted average uses a 1,000 barrels per day aggregate minimum." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Mars month 1 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Argus's differential for Month One Mars crude at Clovelly against the WTI Formula Basis for the same delivery month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-mars-month-one-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-mars-month-one-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-mars-month-one-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Mars medium sour crude blend" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-clovelly> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month One. Low and high assessments use a 1,000 barrels per day minimum deal size. The volume-weighted average uses a 3,000 barrels per day aggregate minimum." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis> .
+
+<https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential> a skos:Concept, dsbp:CrudeDifferential ;
+    skos:prefLabel "Argus Mars month 2 differential"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:definition "Argus's differential for Month Two Mars crude at Clovelly against the WTI Formula Basis for the same delivery month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "argus-mars-month-two-differential" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-mars-month-two-nov-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-mars-month-two-differential> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/crude-oil> ;
+    dsbp:quotedSpecification "Mars medium sour crude blend" ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/argus-clovelly> ;
+    dsbp:quotationDeliveryTerms "FOB pipeline delivery during Month Two. Low and high assessments use a 500 barrels per day minimum deal size. The volume-weighted average uses a 1,000 barrels per day aggregate minimum." ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker <https://w3id.org/ds-bp/ontology/price/argus-wti-formula-basis-month-two> .
+
+<https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> a dcterms:BibliographicResource ;
+    dcterms:title "Argus Americas Biofuels Methodology and Specifications Guide"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Specifications Guide Global Biofuels"@en ;
+    dcterms:publisher "Platts"@en ;
+    dcterms:hasVersion "October 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "OPIS Biofuels Market Methodology"@en ;
+    dcterms:publisher "Oil Price Information Service (OPIS)"@en ;
+    dcterms:hasVersion "November 2026"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> a dcterms:BibliographicResource ;
+    dcterms:title "Platts to launch B99 biodiesel Chicago, Houston, New York assessments, update B100 effective May 4"@en ;
+    dcterms:publisher "S&P Global Energy"@en ;
+    dcterms:hasVersion "Effective 2026-05-04"@en ;
+    dcterms:issued "2026-04-03"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/commodity/biodiesel> a skos:Concept ;
+    skos:prefLabel "Biodiesel"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:definition "A diesel substitute made from fatty acid esters and traded by blend grade and specification."@en ;
+    skos:notation "biodiesel" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities .
+
+<https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> a skos:Concept ;
+    skos:prefLabel "Fuel ethanol"@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:definition "Ethanol traded to a specification for use as motor fuel or a fuel blend component."@en ;
+    skos:notation "fuel-ethanol" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities .
+
+<https://w3id.org/ds-bp/ontology/price/argus-chicago-b100> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:prefLabel "Argus Chicago FOB B100"@en ;
+    skos:notation "argus-chicago-b100" ;
+    skos:definition "A fixed Chicago FOB B100 price under the Argus US biodiesel methodology, calculated by adding the assessed differential to the front-month NYMEX ULSD settlement."@en ;
+    skos:scopeNote "The fixed-price calculation, the assessed differential and any month-to-date average describe different values."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-chicago-b100> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "B100 biodiesel meeting ASTM D6751. Chicago maximum cloud point is 2 °C from September through April and 8 °C from May through August." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> ;
+    dsbp:quotationDeliveryTerms "FOB in-tank transfer at Kinder Morgan Argo. Delivery 3–15 days forward. Minimum 3,000 barrels." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/platts-chicago-b100> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf>, <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> ;
+    skos:prefLabel "Platts B100 Chicago"@en ;
+    skos:notation "platts-chicago-b100" ;
+    skos:definition "The Platts outright Chicago B100 biodiesel assessment with the applicable RIN and production credit treatment."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/platts-chicago-b100-2026> a dsbp:MarketQuotationProfile ;
+    dcterms:identifier "AAURR00" ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/platts-chicago-b100> ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> ;
+    dsbp:profileMethodologyVersion "October 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "100% FAME biodiesel meeting ASTM D6751 and a FAME carbon intensity of 28.51 g CO₂e/MJ. The assessment factors in the D4 RIN and 45Z credit." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> ;
+    dsbp:quotationDeliveryTerms "FOB barge at Kinder Morgan Argo and the Chicago fungible system. Loading 3–10 days forward from publication. Minimum 125,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/platts-chicago-b99> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf>, <https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/040326-platts-to-launch-b99-biodiesel-chicago-houston-new-york-assessments-update-b100-effective-may-4> ;
+    skos:prefLabel "Platts B99 Chicago"@en ;
+    skos:notation "platts-chicago-b99" ;
+    skos:definition "The Platts outright cash assessment of 99% biodiesel at the Chicago delivery system."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/platts-chicago-b99-2026> a dsbp:MarketQuotationProfile ;
+    dcterms:identifier "BIODC00" ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/platts-chicago-b99> ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> ;
+    dsbp:profileMethodologyVersion "October 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "99% FAME biodiesel meeting ASTM D6751 with a FAME carbon intensity of 28.51 g CO₂e/MJ, blended with 1% fossil diesel. The assessment excludes D4 RIN, 45Z and state credits." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> ;
+    dsbp:quotationDeliveryTerms "FOB barge at Kinder Morgan Argo and the Chicago fungible system. Loading 3–10 days forward from publication. Minimum 125,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-sme> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    skos:prefLabel "OPIS Midwest Chicago SME"@en ;
+    skos:notation "opis-chicago-sme" ;
+    skos:definition "The OPIS Midwest cash assessment of soy methyl ester biodiesel delivered by rail at Chicago-area terminals."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-chicago-sme-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-chicago-sme> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/biodiesel> ;
+    dsbp:quotedSpecification "Soy methyl ester B100 meeting ASTM specifications with delivery-year RINs. The assessment excludes tax credits." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals> ;
+    dsbp:quotationDeliveryTerms "FOB rail at a Chicago-area terminal. Delivery 3–30 days from publication. Minimum 25,000 gallons." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    skos:prefLabel "Argus Chicago Argo prompt ethanol"@en ;
+    skos:notation "argus-chicago-argo-ethanol-prompt" ;
+    skos:definition "The Argus cash assessment of fuel ethanol transferred during the prompt period at Kinder Morgan Argo."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/argus-chicago-argo-ethanol-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/argus-chicago-argo-ethanol-prompt> ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> ;
+    dsbp:quotedSpecification "ASTM D4806 fuel ethanol with a minimum ethanol content of 92.1%." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> ;
+    dsbp:quotationDeliveryTerms "FOB in-tank transfer at Kinder Morgan Argo. Delivery 1–10 days forward. Minimum 5,000 barrels." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    skos:prefLabel "OPIS Chicago prompt ethanol"@en ;
+    skos:notation "opis-chicago-ethanol-prompt" ;
+    skos:definition "The OPIS cash assessment of denatured fuel ethanol for prompt delivery at Kinder Morgan Argo."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+    dsbp:region <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-chicago-ethanol-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-chicago-ethanol-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol> ;
+    dsbp:quotedSpecification "Denatured fuel-grade ethanol. Includes the delivery-year RIN, with the option of a current- or prior-year RIN in January." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> ;
+    dsbp:quotationDeliveryTerms "FOB Kinder Morgan Argo terminal. Delivery 3–10 days from publication. Minimum 5,000 barrels." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-houston> a dcterms:BibliographicResource ;
+    dcterms:title "Argus WTI Houston"@en ;
+    dcterms:publisher "Argus Media"@en ;
+    dcterms:hasVersion "Publisher page as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/region/argus-patoka-hub> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:prefLabel "Argus Patoka pipeline hub"@en ;
+    skos:definition "The Patoka, Illinois pipeline pricing hub for Argus Bakken assessments."@en ;
+    skos:notation "argus-patoka-hub" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/argus-midland-terminals> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    skos:prefLabel "Argus Midland terminals"@en ;
+    skos:definition "The Enterprise and Plains terminals in Midland, Texas for the Argus WTI Midland assessment."@en ;
+    skos:notation "argus-midland-terminals" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/argus-magellan-east-houston> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-houston> ;
+    skos:prefLabel "Magellan East Houston"@en ;
+    skos:definition "The Magellan East Houston terminal for the Argus WTI Houston pipeline assessment."@en ;
+    skos:notation "argus-magellan-east-houston" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/argus-clovelly> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:prefLabel "Argus Clovelly hub"@en ;
+    skos:definition "The pipeline pricing location at Clovelly, Louisiana for the Argus Mars crude assessments."@en ;
+    skos:notation "argus-clovelly" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+<https://w3id.org/ds-bp/ontology/region/argus-st-james-lls-terminals> a skos:Concept ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx> ;
+    skos:prefLabel "Argus St. James LLS terminals"@en ;
+    skos:definition "The St. James pipeline pricing scope for Argus Light Louisiana Sweet assessments. The November 2026 guide lists Capline, Locap, Plains, NuStar and Shell Sugarland."@en ;
+    skos:notation "argus-st-james-lls-terminals" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions .
+
+dsbp:QuotedCommodities a skos:ConceptScheme ;
+    rdfs:label "quoted commodities"@en ;
+    skos:definition "Physical commodity groups and compliance credit types referenced by market quotation profiles."@en ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-crude.ashx>, <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/commodity/crude-oil>,
+        <https://w3id.org/ds-bp/ontology/commodity/biodiesel>, <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol>,
+        <https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit>,
+        <https://w3id.org/ds-bp/ontology/commodity/isobutane>,
+        <https://w3id.org/ds-bp/ontology/commodity/normal-butane>,
+        <https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit>,
+        <https://w3id.org/ds-bp/ontology/commodity/propane> .
+
+<https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 12 Soybean Oil Futures"@en ;
+    dcterms:publisher "Chicago Board of Trade and CME Group"@en ;
+    dcterms:hasVersion "Chapter 12 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 150 NY Harbor ULSD Futures"@en ;
+    dcterms:publisher "NYMEX and CME Group"@en ;
+    dcterms:hasVersion "Chapter 150 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Chapter 151 Soybean Oil – NY Harbor ULSD Spread Financial Futures"@en ;
+    dcterms:publisher "NYMEX and CME Group"@en ;
+    dcterms:hasVersion "Chapter 151 as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.cmegroup.com/markets/agriculture/oilseeds/soybean-oil.contractSpecs.html> a dcterms:BibliographicResource ;
+    dcterms:title "Soybean Oil Futures Contract Specifications"@en ;
+    dcterms:publisher "CME Group"@en ;
+    dcterms:hasVersion "Contract specification as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price/cbot-sbo> a skos:Concept, dsbp:MarketPrice ;
+    dcterms:source <https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf>, <https://www.cmegroup.com/markets/agriculture/oilseeds/soybean-oil.contractSpecs.html> ;
+    skos:prefLabel "CBOT Soybean Oil Futures settlement"@en ;
+    skos:definition "The settlement price of a CBOT Chapter 12 futures contract for crude soybean oil. The trading unit is 60,000 pounds and the price is quoted in U.S. cents per pound."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "cbot-sbo" ;
+    dsbp:priceBasis <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> .
+
+<https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> a skos:Concept, dsbp:PriceSpread ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> ;
+    dsbp:spreadInputPrice <https://w3id.org/ds-bp/ontology/price/cbot-sbo>, <https://w3id.org/ds-bp/ontology/benchmark/nymex-ny-harbor-ulsd> ;
+    skos:prefLabel "NYMEX Soybean Oil – NY Harbor ULSD Spread Financial Futures settlement"@en ;
+    skos:definition "The NYMEX Chapter 151 final cash settlement in U.S. dollars and cents per gallon. Multiply the arithmetic average of first nearby non-spot CBOT soybean oil settlements by 0.075 and subtract the arithmetic average of first nearby NYMEX NY Harbor ULSD settlements. Use the second nearby ULSD settlement on the expiring ULSD contract's last trading day. For each input, use the settlement for each business day on which its price is determined, from the last business day of the preceding month through the penultimate business day of the contract month."@en ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    skos:notation "nymex-soybean-oil-ulsd-spread-settlement" .
+
+<https://ww2.arb.ca.gov/sites/default/files/2026-11/October%202026%20-%20Monthly%20LCFS%20Credit%20Transfer%20Activity_0.pdf> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly LCFS Credit Transfer Activity Report for October 2026"@en ;
+    dcterms:publisher "California Air Resources Board"@en ;
+    dcterms:hasVersion "October 2026 report"@en ;
+    dcterms:issued "2026-11-10"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.oregon.gov/deq/ghgp/Documents/CFPCreditTransferActivityReport.xlsx> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly CFP Credit Transfer Report for October 2026"@en ;
+    dcterms:publisher "Oregon Department of Environmental Quality"@en ;
+    dcterms:hasVersion "October 2026 report"@en ;
+    dcterms:issued "2026-11-02"^^xsd:date ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx> a dcterms:BibliographicResource ;
+    dcterms:title "Monthly Credit Transaction Report"@en ;
+    dcterms:publisher "Oregon Department of Environmental Quality"@en ;
+    dcterms:hasVersion "Report methodology as read on access date"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/price/opis-lcfs> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS California LCFS credit assessment"@en ;
+    skos:definition "A price assessment by OPIS for a credit under California's Low Carbon Fuel Standard. The applicable statistic and timing identify the reported price."@en ;
+    skos:notation "opis-lcfs" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS California LCFS daily prompt credit assessment"@en ;
+    skos:definition "The OPIS daily prompt assessment for California Low Carbon Fuel Standard credits, quoted in U.S. dollars per metric ton. OPIS publishes Low, High and the midpoint as Average."@en ;
+    skos:notation "opis-california-lcfs-daily-prompt" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "OPIS Oregon CFP daily prompt credit assessment"@en ;
+    skos:definition "The OPIS daily prompt assessment for Oregon Clean Fuels Program credits, quoted in U.S. dollars per metric ton. OPIS publishes Low, High and the midpoint as Average."@en ;
+    skos:notation "opis-oregon-cfp-daily-prompt" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/carb-lcfs-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "CARB monthly LCFS reported transfer average"@en ;
+    skos:definition "The monthly average price in dollars per credit reported by CARB. The October 2026 report includes completed transfers and proposed transfers pending buyer confirmation. The reported price excludes zero and near-zero priced transfers."@en ;
+    skos:notation "carb-lcfs-monthly-transfer-average" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://ww2.arb.ca.gov/sites/default/files/2026-11/October%202026%20-%20Monthly%20LCFS%20Credit%20Transfer%20Activity_0.pdf> .
+
+<https://w3id.org/ds-bp/ontology/price/oregon-deq-cfp-monthly-transfer-average> a skos:Concept, dsbp:MarketPrice ;
+    skos:prefLabel "Oregon DEQ monthly CFP volume-weighted transfer average"@en ;
+    skos:definition "The monthly volume-weighted average price in dollars per credit reported by Oregon DEQ. The October 2026 workbook excludes zero and near-zero priced transfers from the price shown."@en ;
+    skos:notation "oregon-deq-cfp-monthly-transfer-average" ;
+    skos:inScheme dsbp:Series ;
+    skos:topConceptOf dsbp:Series ;
+    dcterms:source <https://www.oregon.gov/deq/ghgp/cfp/pages/monthly-data.aspx>, <https://www.oregon.gov/deq/ghgp/Documents/CFPCreditTransferActivityReport.xlsx> .
+
+<https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit> a skos:Concept ;
+    skos:prefLabel "California LCFS credit"@en ;
+    skos:definition "A compliance credit generated under California's Low Carbon Fuel Standard."@en ;
+    skos:notation "california-lcfs-credit" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit> a skos:Concept ;
+    skos:prefLabel "Oregon CFP credit"@en ;
+    skos:definition "A compliance credit generated under Oregon's Clean Fuels Program."@en ;
+    skos:notation "oregon-cfp-credit" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/propane> a skos:Concept ;
+    skos:prefLabel "Propane (OPIS NGL grade)"@en ;
+    skos:definition "C3 propane as defined by the OPIS natural gas liquids methodology."@en ;
+    skos:notation "propane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/normal-butane> a skos:Concept ;
+    skos:prefLabel "Normal butane"@en ;
+    skos:definition "The straight-chain butane grade assessed separately by OPIS."@en ;
+    skos:notation "normal-butane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/commodity/isobutane> a skos:Concept ;
+    skos:prefLabel "Isobutane"@en ;
+    skos:definition "The branched butane grade assessed separately by OPIS."@en ;
+    skos:notation "isobutane" ;
+    skos:inScheme dsbp:QuotedCommodities ;
+    skos:topConceptOf dsbp:QuotedCommodities ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-california-lcfs-daily-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-california-lcfs-daily-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/california-lcfs-credit> ;
+    dsbp:quotedSpecification "California Low Carbon Fuel Standard credits." ;
+    dsbp:quotationDeliveryTerms "Prompt credits transferable in the current calendar year. The stated minimum volume is 1,000 credits." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-oregon-cfp-daily-prompt-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-oregon-cfp-daily-prompt> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "November 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/oregon-cfp-credit> ;
+    dsbp:quotedSpecification "Oregon Clean Fuels Program credits." ;
+    dsbp:quotationDeliveryTerms "Prompt credits transferable in the current calendar year. The stated minimum volume is 1,000 credits." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-mont-belvieu-enterprise-normal-butane-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-normal-butane> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/normal-butane> ;
+    dsbp:quotedSpecification "OPIS normal butane (NC4)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/opis-mont-belvieu-enterprise-isobutane-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/opis-mont-belvieu-enterprise-isobutane> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/isobutane> ;
+    dsbp:quotedSpecification "OPIS isobutane (IC4)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/quotation-profile/propane-mt-belvieu-non-tet-2026> a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition <https://w3id.org/ds-bp/ontology/price/propane-mt-belvieu-non-tet> ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf> ;
+    dsbp:profileMethodologyVersion "August 2026" ;
+    dsbp:quotedCommodity <https://w3id.org/ds-bp/ontology/commodity/propane> ;
+    dsbp:quotedSpecification "OPIS propane (C3)." ;
+    dsbp:quotationLocation <https://w3id.org/ds-bp/ontology/region/mont-belvieu-enterprise-non-tet> ;
+    dsbp:quotationDeliveryTerms "Any Current Month. In-well delivery can occur at any time in the current calendar month." ;
+    dsbp:quotationCurrency "USD" .
+
+<https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo> a skos:Concept ;
+    skos:prefLabel "Kinder Morgan Argo terminal"@en ;
+    skos:definition "The Kinder Morgan Argo terminal used for Chicago ethanol or biodiesel cash assessments."@en ;
+    skos:notation "chicago-kinder-morgan-argo" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions ;
+    dcterms:source <https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-americas-biofuels.ashx>, <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+<https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system> a skos:Concept ;
+    skos:prefLabel "Platts Chicago biofuel barge market"@en ;
+    skos:definition "The Kinder Morgan Argo and Chicago fungible system including the Stony Island terminal for Platts FOB barge biofuel assessments."@en ;
+    skos:notation "platts-chicago-biofuel-barge-system" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions ;
+    dcterms:source <https://www.spglobal.com/content/dam/spglobal/ci/en/documents/platts/en/our-methodology/methodology-specifications/biofuels/global-biofuels.pdf> .
+
+<https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals> a skos:Concept ;
+    skos:prefLabel "OPIS Chicago SME rail terminals"@en ;
+    skos:definition "The Chicago-area rail terminals for the OPIS Midwest soy methyl ester biodiesel assessment."@en ;
+    skos:notation "opis-chicago-sme-rail-terminals" ;
+    skos:inScheme dsbp:MarketRegions ;
+    skos:topConceptOf dsbp:MarketRegions ;
+    dcterms:source <https://www.opis.com/wp-content/uploads/2026/08/OPIS-Biofuels-Market-Methodology.pdf> .
+
+dsbp:spreadInputPrice a owl:ObjectProperty ;
+    rdfs:label "spread input price"@en ;
+    rdfs:domain dsbp:PriceSpread ;
+    rdfs:range dsbp:MarketPriceDefinition ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/1a/151.pdf> ;
+    skos:definition "A price definition whose observations supply an input to a published spread calculation."@en .

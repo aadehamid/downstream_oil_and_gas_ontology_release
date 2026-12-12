@@ -14,8 +14,7 @@
   the moved process's note.
 * Checks V2 to V4 and V6 to V8 pass, V5 stays at 3, and the taxonomy gate holds with B28's list.
 * The README, the decision row, BUILD-STATUS and the superseded DSBP-DEC-0023 state what the batch did.
-* The release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050). This batch's test takes that
-  comparison over from B48's, since its integration of 2026-12-02; it was built taking it over from B37's.
+* The tests check the working migration maps. The latest Core batch compares the working outputs by byte.
 """
 from __future__ import annotations
 
@@ -574,7 +573,7 @@ def test_no_file_of_the_batch_holds_a_number_sign_before_digits():
             assert not re.search(r"#\d", path.read_text(encoding="utf-8")), path.name
 
 
-# The applied batch: the release files are what build_candidate.py writes, byte for byte (DSBP-DEC-0050) -----------
+# The working migration maps retain their format and satisfy V2 ------------------------------------------------
 
 RELEASE = HERE.parents[1]
 CORE_FILES = {"--out": RELEASE / "ontology" / "core" / "core.ttl",

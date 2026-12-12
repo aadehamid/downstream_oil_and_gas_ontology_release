@@ -1,6 +1,6 @@
 """The two groups of this release's tests. scripts/check.sh runs everything that proves the ontology is valid, and leaves
 out the tests listed in scripts/pinned-tests.txt, which compare this tree with the release as shipped.
-scripts/check-pinned.sh sets EPM_PINNED_ONLY and runs only those.
+scripts/check-pinned.sh sets ONTOLOGY_PINNED_ONLY and runs only those.
 """
 import os
 
@@ -13,7 +13,7 @@ def pinned():
 
 
 def pytest_collection_modifyitems(config, items):
-    listed, only = pinned(), bool(os.environ.get("EPM_PINNED_ONLY"))
+    listed, only = pinned(), bool(os.environ.get("ONTOLOGY_PINNED_ONLY"))
     keep, drop = [], []
     for item in items:
         name = getattr(item, "originalname", None) or item.name

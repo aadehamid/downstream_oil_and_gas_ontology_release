@@ -1,0 +1,3 @@
+object,design,product,process,role
+https://example.org/deployment-accountability/adjustmentTable,https://example.org/deployment-accountability/adjustmentProduct,https://example.org/deployment-accountability/adjustmentProduct,https://w3id.org/ds-bp/ontology/process/DSBP-P-000840,https://example.org/deployment-accountability/adjustmentLead
+https://example.org/deployment-accountability/balanceTable,https://example.org/deployment-accountability/balanceDesign,https://example.org/deployment-accountability/balanceProduct,https://w3id.org/ds-bp/ontology/process/DSBP-P-000217,https://example.org/deployment-accountability/balanceLead

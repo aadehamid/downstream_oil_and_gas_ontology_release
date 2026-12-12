@@ -1,0 +1,30 @@
+# Q46d. What access or policy evidence is recorded for resources on a reported measure's source lineage?
+# Prepare: q47a-observed-technical-impact.rq
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?report ?measure ?reportedVersion ?system ?sourceVersion
+                ?governed ?evidenceKind ?classification ?evidence WHERE {
+  ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reportedVersion .
+  ?reportedVersion prov:wasDerivedFrom* ?version .
+  ?version prov:wasDerivedFrom* ?sourceVersion ; dsbp:versionOf ?asset .
+  ?sourceVersion dsbp:versionOf ?database .
+  ?database dsbp:standsFor ?system .
+
+  VALUES ?scope { "system" "asset" "version" }
+  BIND(IF(?scope = "system", ?system, IF(?scope = "asset", ?asset, ?version)) AS ?governed)
+  {
+    ?governed dcterms:accessRights ?classification .
+    BIND("access rights" AS ?evidenceKind)
+    BIND(?classification AS ?evidence)
+  }
+  UNION
+  {
+    ?governed odrl:hasPolicy ?evidence .
+    ?evidence dcterms:subject ?classification .
+    BIND("policy topic" AS ?evidenceKind)
+  }
+}
+ORDER BY ?report ?system ?sourceVersion ?governed ?evidenceKind ?classification ?evidence

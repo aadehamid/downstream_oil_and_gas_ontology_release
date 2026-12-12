@@ -1,0 +1,21 @@
+# Which sources do the selected ontology modules cite, and how do they cite them?
+# Report formula and population citations through their named measure.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?term ?via ?source ?title WHERE {
+  {
+    ?term dcterms:source ?source .
+    FILTER NOT EXISTS {
+      ?measure dsbp:publicFormula|dsbp:measurePopulation ?term .
+      FILTER(isIRI(?measure))
+    }
+    BIND(dcterms:source AS ?via)
+  } UNION {
+    VALUES ?via { dsbp:publicFormula dsbp:measurePopulation }
+    ?term ?via ?record .
+    ?record dcterms:source ?source .
+  }
+  FILTER(isIRI(?term) && isIRI(?source))
+  OPTIONAL { ?source dcterms:title ?title }
+}

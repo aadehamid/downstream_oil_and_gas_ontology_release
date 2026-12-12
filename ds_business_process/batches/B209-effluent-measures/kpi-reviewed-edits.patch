@@ -1,0 +1,145 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index 58a94edb..4ab945b3 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -433,3 +433,8 @@ https://www.solomoninsight.com/blog/turnaround-maintenance-insights
+ https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/
+ https://www.w3.org/TR/vocab-dqv/
+ https://www.w3.org/TR/vocab-ssn/
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000177
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000178
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000179
++https://globalreporting.org/pdf.ashx?id=12488
++https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 8549c97e..792b5848 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6283,7 +6283,10 @@ dsbp:Measures a skos:ConceptScheme ;
+         m:DSBP-M-000173,
+         m:DSBP-M-000174,
+         m:DSBP-M-000175,
+-        m:DSBP-M-000176 ;
++        m:DSBP-M-000176,
++        m:DSBP-M-000177,
++        m:DSBP-M-000178,
++        m:DSBP-M-000179 ;
+     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
+ 
+ <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
+@@ -6306,3 +6309,76 @@ dsbp:Measures a skos:ConceptScheme ;
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/BBL_US-PER-DAY> .
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000173> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
+ <https://w3id.org/ds-bp/ontology/measure/DSBP-M-000175> <http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/GAL_US> .
++
++m:DSBP-M-000177 a skos:Concept, dsbp:MeasureDefinition ;
++    dcterms:source <https://globalreporting.org/pdf.ashx?id=12488> ;
++    skos:definition "Volume of water leaving the reporting boundary to a receiving destination during the stated period."@en ;
++    skos:inScheme dsbp:Measures ;
++    skos:notation "DSBP-M-000177" ;
++    skos:prefLabel "Water discharged"@en ;
++    skos:scopeNote "Record the reporting boundary, destination, period and unit. Add compatible volumes from nonoverlapping periods or discharge points. Exclude movements within the reporting boundary. For GRI reporting retain the applicable water-quality and water-stress breakdowns, and distinguish discharge to third parties for use."@en ;
++    skos:topConceptOf dsbp:Measures ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
++    dsbp:grain "Reporting boundary × receiving destination × reporting period" ;
++    dsbp:hasClassification [ dsbp:classificationReason "A physical volume of water discharged."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
++        [ dsbp:classificationReason "Supports analysis of where and when water is discharged."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
++    dsbp:isMeasureOf process:DSBP-P-000732 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++    dsbp:unitOfMeasure "megalitres" .
++
++m:DSBP-M-000178 a skos:Concept, dsbp:MeasureDefinition ;
++    dcterms:source <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
++    skos:definition "Mass of the specified pollutant per unit volume of effluent at the stated discharge point and sampling or averaging interval."@en ;
++    skos:inScheme dsbp:Measures ;
++    skos:notation "DSBP-M-000178" ;
++    skos:prefLabel "Effluent pollutant concentration"@en ;
++    skos:scopeNote "Record the reporting basis and sampling or averaging method. Use the applicable procedure for period statistics. A volume-weighted pooled concentration requires compatible volumes and concentrations. Keep the reporting statistic and any facility-specific permit limit in their own records."@en ;
++    skos:topConceptOf dsbp:Measures ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/non-additive> ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
++    dsbp:grain "Analyte × reporting basis × discharge point × sampling or averaging interval" ;
++    dsbp:hasClassification [ dsbp:classificationReason "A physical property of discharged effluent."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
++        [ dsbp:classificationReason "Supports analysis of effluent quality under the applicable method."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
++    dsbp:isMeasureOf process:DSBP-P-000732 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++    dsbp:unitOfMeasure "mg/L" .
++
++m:DSBP-M-000179 a skos:Concept, dsbp:MeasureDefinition ;
++    dcterms:source <https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf>,
++        <https://www.legislation.gov.uk/eudn/2014/738/annex> ;
++    skos:definition "Mass of the specified pollutant discharged at the stated point during the stated period."@en ;
++    skos:inScheme dsbp:Measures ;
++    skos:notation "DSBP-M-000179" ;
++    skos:prefLabel "Effluent pollutant mass discharged"@en ;
++    skos:scopeNote "Record the measurement or estimation method. Add masses for the same pollutant and reporting basis across nonoverlapping observations. A derived mass uses the sum of paired concentration and volume products. Use a reported mass when the applicable method supplies it."@en ;
++    skos:topConceptOf dsbp:Measures ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/aggregate> ;
++    dsbp:grain "Analyte × reporting basis × discharge point × reporting period" ;
++    dsbp:hasClassification [ dsbp:classificationReason "A physical mass discharged in effluent."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ],
++        [ dsbp:classificationReason "Supports analysis of the total pollutant mass discharged."@en ;
++            dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ] ;
++    dsbp:isMeasureOf process:DSBP-P-000732 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++    dsbp:unitOfMeasure "kg" .
++
++<https://globalreporting.org/pdf.ashx?id=12488> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "GRI 303: Water and Effluents 2018, publisher copy with copyright 2025"@en ;
++    dcterms:publisher "Global Reporting Initiative"@en ;
++    dcterms:title "GRI 303: Water and Effluents 2018"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "September 2010, Chapter 6"@en ;
++    dcterms:publisher "U.S. Environmental Protection Agency"@en ;
++    dcterms:title "NPDES Permit Writers' Manual, Chapter 6: Water Quality-Based Effluent Limitations"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index fe2315bc..effe94c8 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -45,7 +45,10 @@
+     "DSBP-DEC-0336",
+     "DSBP-DEC-0337",
+     "DSBP-DEC-0338",
+-    "DSBP-DEC-0339"
++    "DSBP-DEC-0339",
++    "DSBP-DEC-0347",
++    "DSBP-DEC-0348",
++    "DSBP-DEC-0349"
+   ],
+   "questions": {
+     "13": [
+@@ -83,18 +86,18 @@
+     "nature_forecast": 1,
+     "nature_market": 12,
+     "nature_observation": 13,
+-    "nature_operational": 118,
++    "nature_operational": 121,
+     "nature_risk": 6,
+-    "ready": 169,
++    "ready": 172,
+     "typical_kpi": 14,
+     "waiting_links": 0
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6429,
++  "triples": 6509,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "f1016c1fc896776a8241b3996e8855c03033ac6876aecc2dbefbc6f5e0cd1e56"
++    "kpi.ttl": "5a0fa83dc6d382b0013cce77f7d880ad8f5f0c85e01a3e9a0053bdd30b7a7810"
+   }
+ }

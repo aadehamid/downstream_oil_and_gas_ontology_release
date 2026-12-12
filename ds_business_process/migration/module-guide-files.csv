@@ -1,0 +1,4 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/MODULES.md,migrate-generalized,generalized,ds_business_process/ontology/MODULES.md,Explain the selected downstream modules,GOAL.md done line 5,,,,
+business_architecture/ontology/MODULES.html,migrate-generalized,rebuilt,ds_business_process/ontology/MODULES.html,Render the downstream module guide for offline reading,GOAL.md done line 5,,,,
+scripts/test_modules_guide.py,migrate-generalized,generalized,ds_business_process/batches/B84-module-guide/test_module_guide.py,Check the downstream guide's module dependencies and quoted triples,GOAL.md done line 5,,,,

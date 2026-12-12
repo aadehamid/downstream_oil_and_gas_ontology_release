@@ -5,15 +5,14 @@ Run from the repository root:
   python3 scripts/build_docs_html.py            write every page
   python3 scripts/build_docs_html.py --check    exit 1 when a committed page differs from a fresh build
 
-The Markdown is the master copy. Each page is generated from it through scripts/docs_template.html, sits
-next to its Markdown with the same base name, and is never edited by hand. The decision records are one
-page, business_architecture/domain/decisions/decisions.html, with an index and an anchor per record
-(#the decision of 2026-10-25). scripts/test_docs_html.py runs --check, so a Markdown change that is not rebuilt
-fails scripts/check.sh.
+Markdown is the source for generated pages. Each page normally sits beside its source with the same
+base name. The reference pages under ds_business_process/ choose their own guide links and skip the
+historical decision navigation. The historical decision index combines its DEC-NNNN records into
+decisions.html with an anchor for each record. scripts/test_docs_html.py checks the generated pages.
 
-Links: a relative link to a Markdown file that has a page here goes to that page; a link to a decision
-record goes to its anchor on decisions.html; a decision ID in running text (the decision of 2026-10-25) becomes a
-link to its anchor; any other relative link stays a relative path. Standard library only. The renderer
+A relative link to a generated Markdown document points to its HTML page. On historical pages with a
+decision index, relative links to records and DEC-NNNN references point to the corresponding anchor.
+Other relative links keep their file targets. Standard library only. The renderer
 covers the Markdown these files use: ATX headings, paragraphs, thematic breaks (dropped), HTML comments
 (dropped), fenced code (also inside list items), tables, nested ordered and unordered lists, block quotes,
 `code`, **bold**, *italic*, ~~strikethrough~~, [links](...), bare https URLs, and an escaped pipe in a table
@@ -41,7 +40,7 @@ def relpath(path, start):
 
 
 TEMPLATE = os.path.join(ROOT, "scripts", "docs_template.html")
-# Every generated page carries this mark; the template takes it from here, and scripts/epm_facts.py reads it.
+# Every generated page carries this mark. marked_pages() uses it to find orphaned HTML.
 GENERATOR = "scripts/build_docs_html.py"
 MARK = f'<meta name="generator" content="{GENERATOR}">'
 
@@ -49,6 +48,7 @@ MARK = f'<meta name="generator" content="{GENERATOR}">'
 # holds decision records under DECISIONS_DIR; without it, nothing links to it (the decision of 2026-10-31).
 
 GUIDE = "business_architecture/ontology/epm-ontology-guide.html"
+REFERENCE_GUIDE = "ds_business_process/ontology/MODULES.md"
 ONT = "business_architecture/ontology"
 DECISIONS_DIR = "business_architecture/domain/decisions"
 DECISIONS_PAGE = f"{DECISIONS_DIR}/decisions.html"
@@ -59,7 +59,7 @@ DEC_ID = re.compile(r"(?<![\w/#-])DEC-(\d{4})(?![\w-])")
 # them with its 1.0.0 on 2026-11-02 (the decision of 2026-11-02). The logical-model module's README is listed
 # with the module's own sources (the decision of 2026-11-02). core is built
 # from the process map and release/; its changelog is its own document.
-MODULE_READMES = ["kpi", "lane", "market-data", "organization", "party", "ref-mpc", "system", "value-stream",
+MODULE_READMES = ["kpi", "lane", "market-data", "organization", "party", "system", "value-stream",
                   "data-product", "consumer", "authority", "placement", "population", "provenance", "validation",
                   "regression", "apqc", "technical-graph", "logical-model"]
 
@@ -153,10 +153,86 @@ def all_pages():
         single("business_architecture/domain/business-glossary.md",
                "The business terms the ontology and its documents use, each defined once."),
     ]
-    for m in MODULE_READMES:
-        src = f"{ONT}/{m}/README.md"
+    # A dual-tree checkout can also rebuild historical reference-module pages.
+    historical_reference = sorted(glob.glob(os.path.join(ROOT, ONT, "ref-*", "README.md")))
+    module_sources = [f"{ONT}/{module}/README.md" for module in MODULE_READMES]
+    module_sources.extend(relpath(path, ROOT) for path in historical_reference)
+    for src in module_sources:
+        m = os.path.basename(os.path.dirname(src))
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
+    for source, lead in {
+        "README.md": "Use, build and validate the downstream ontology preview.",
+        "ONTOLOGY-GUIDE.md": "Follow the process, measurement and evidence graphs from definition through deployment.",
+        "best-practices/README.md": "Find the working guides for modeling and validating the ontology.",
+    }.items():
+        spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process ontology")
+        spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
+        out.append(spec)
+    module_guide = single("ds_business_process/ontology/MODULES.md",
+                          "Select the package set and follow the connections between its modules.",
+                          scope="DS_Business_Process ontology")
+    module_guide.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+    out.append(module_guide)
+    vocabulary_guide = single("ds_business_process/best-practices/controlled-vocabulary.md",
+                              "Collect terms, approve meanings and map local keys using source evidence.",
+                              scope="DS_Business_Process modeling")
+    vocabulary_guide.update(guide="ds_business_process/best-practices/README.md", legacy_decision_nav=False)
+    out.append(vocabulary_guide)
+    for source, lead in {
+        "HANDOUT.md": "Use the viewers, check a preview, and rehearse a store load.",
+        "KNOWN-OPEN-ITEMS.md": "Review the evidence and decisions still needed for a release.",
+        "HOW-TO-UPDATE.md": "Route ontology changes and validate them against the selected packages.",
+        "BUSINESS-GLOSSARY.md": "Find the current meaning of terms used in ontology guides and requests.",
+        "DATA-DOMAIN-REGISTER.md": "Find the data responsibilities and boundaries for commercial records.",
+        "MARKET-DATA-AND-COMMERCIAL-RISK.md": "Trace market inputs and commercial risk responsibilities to the current reference.",
+    }.items():
+        spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process operations")
+        spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
+        out.append(spec)
+    for document, lead in {
+        "authority": "Review evidence and locate an adopted definition source or official wording.",
+        "placement": "Read context and ownership in the process placement links.",
+    }.items():
+        spec = single(f"ds_business_process/ontology/integration/{document}.md", lead,
+                      scope="DS_Business_Process Integration")
+        spec.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
+        out.append(spec)
+    process_run = single("ds_business_process/profiles/process-run/README.md",
+                         "Validate selected deployment runs against an eligible Core process.",
+                         scope="DS_Business_Process deployment")
+    process_run.update(guide="ds_business_process/ontology/MODULES.md", legacy_decision_nav=False)
+    out.append(process_run)
+    for source, lead in {
+        "foundations/competency-questions.md": "Read the acceptance questions and the scope of the deployment regressions.",
+        "regression/README.md": "Run the saved competency questions against an assembled package.",
+        "validation/SHACL.md": "Check the release and its combined package shapes.",
+        "projection/README.md": "Check the selected packages against the Neo4j projection design rules.",
+        "projection/ontology-stores-runbook.md": "Prepare and rehearse the indexed release on disposable stores.",
+    }.items():
+        scope = "DS_Business_Process projection" if source.startswith("projection/") else "DS_Business_Process validation"
+        spec = single(f"ds_business_process/{source}", lead, scope=scope)
+        spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+        out.append(spec)
+    downstream_module_leads = {
+        "data-product": "How the reference profile describes declared inputs and process links.",
+        "kpi": "How to read measure definitions, calculations and population boundaries.",
+        "lane": "How the reference classifies commercial processes by office function.",
+        "logical-model": "How to record logical entities and declared keys and replay the model questions.",
+        "market-data": "How to identify benchmarks and verify the issue available at a cutoff.",
+        "organization": "How role types and responsibility assignments relate to Core processes.",
+        "party": "How to read parties, roles and accounts and run the synthetic examples.",
+        "system": "How system capabilities support Core processes.",
+        "technical-graph": "How to record asset evidence and compare a deployment with its design.",
+        "value-stream": "How to read and regenerate the Commercial Hydrocarbon Lifecycle and Order to Cash exports.",
+    }
+    for manifest in sorted(glob.glob(os.path.join(ROOT, "ds_business_process/ontology/*/manifest.json"))):
+        module = os.path.basename(os.path.dirname(manifest))
+        downstream_module_leads.setdefault(module, "Read the module scope, dependencies and competency questions.")
+    for module, lead in downstream_module_leads.items():
+        spec = single(f"ds_business_process/ontology/{module}/README.md", lead, scope="DS_Business_Process module")
+        spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+        out.append(spec)
     for path in sorted(glob.glob(os.path.join(ROOT, "business_architecture/business_process/proposals/*.md"))):
         rel = relpath(path, ROOT)
         out.append(single(rel, "A proposed change to the process map. A proposal is not applied until it is accepted.",
@@ -253,7 +329,7 @@ def slug(text):
 
 
 def record_id(path):
-    m = DEC_FILE.search(path)
+    m = DEC_FILE.fullmatch(os.path.basename(path))
     return f"DEC-{m.group(1)}" if m else None
 
 
@@ -266,7 +342,7 @@ class Page:
         self.out_dir = os.path.dirname(self.out)
         self.generated = generated     # normalised Markdown path -> its page's path
         self.decisions = spec.get("decisions", False)
-        self.decisions_page = decisions_page  # whether decisions.html is built in this run; if not, nothing links to it
+        self.decisions_page = decisions_page and spec.get("legacy_decision_nav", True)
         self.toc, self.used = [], set()
 
     # ---- anchors and links
@@ -291,13 +367,6 @@ class Page:
             return ""
         return relpath(target, self.out_dir)
 
-    def record_link(self, src, url):
-        """Whether a relative Markdown link names a decision record's file."""
-        if re.match(r"^[a-z]+:", url) or url.startswith("#"):
-            return False
-        path = url.partition("#")[0]
-        return bool(record_id(os.path.normpath(os.path.join(os.path.dirname(src), path))))
-
     def link(self, src, url):
         """Where a Markdown link points on the generated pages."""
         if re.match(r"^[a-z]+:", url):
@@ -307,9 +376,9 @@ class Page:
             return f"#{pre}--{url[1:]}" if pre else url
         path, _, frag = url.partition("#")
         target = os.path.normpath(os.path.join(os.path.dirname(src), path))
-        rid = record_id(target)
-        if rid:
-            return f"{self.to(DECISIONS_PAGE)}#{rid}--{frag}" if frag else f"{self.to(DECISIONS_PAGE)}#{rid}"
+        if self.decisions_page and os.path.dirname(target) == os.path.normpath(os.path.join(ROOT, DECISIONS_DIR)):
+            if rid := record_id(target):
+                return f"{self.to(DECISIONS_PAGE)}#{rid}--{frag}" if frag else f"{self.to(DECISIONS_PAGE)}#{rid}"
         if target in self.generated:
             page = self.to(self.generated[target])
             return page + (f"#{frag}" if frag else ("" if page else "#top"))
@@ -335,8 +404,6 @@ class Page:
 
         def a(m):
             url = re.sub(r"\x00(\d+)\x00", lambda c: re.sub(r"<[^>]+>", "", codes[int(c.group(1))]), m.group(2))
-            if not self.decisions_page and self.record_link(src, html.unescape(url)):
-                return hold(m.group(1))  # a link to a record, with no decisions page to take it: the text alone
             return hold(f'<a href="{html.escape(self.link(src, html.unescape(url)))}">{m.group(1)}</a>')
         s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", a, s)
         s = re.sub(r'(?<![="\w/>])(https?://[^\s<)\x00]*[^\s<).,;:\x00])',
@@ -541,28 +608,31 @@ class Page:
 
     def render(self):
         if self.decisions:
+            heading_source = self.spec["intro"]
             body = self.render_decisions()
             sources = (f"<code>{html.escape(os.path.basename(self.spec['intro']))}</code> and the "
                        f"{len(self.spec['sources'])} records <code>DEC-*.md</code> in this folder")
         else:
-            rel = self.spec["sources"][0]
-            src = os.path.normpath(os.path.join(ROOT, rel))
-            body = self.blocks(src, drop_title(self.read(rel)))
-            sources = f"<code>{html.escape(os.path.basename(rel))}</code>"
+            heading_source = self.spec["sources"][0]
+            src = os.path.normpath(os.path.join(ROOT, heading_source))
+            body = self.blocks(src, drop_title(self.read(heading_source)))
+            sources = f"<code>{html.escape(os.path.basename(heading_source))}</code>"
         toc = "\n".join(f'<li class="l{lvl}"><a href="#{aid}">{self.inline_plain(text)}</a></li>'
                         for lvl, aid, text in self.toc)
         with open(TEMPLATE, encoding="utf-8") as f:
             page = f.read()
         if not self.decisions_page:  # no decisions page in this run: no link to it in the navigation
             page = page.replace('    <a href="{{DECISIONS}}">Decisions</a>\n', "")
+        guide = self.spec.get("guide", GUIDE)
+        guide_target = self.generated.get(os.path.normpath(os.path.join(ROOT, guide)), guide)
         values = {
             "{{GENERATOR}}": GENERATOR,
             "{{TITLE}}": self.inline_plain(self.spec["title"]),
-            "{{H1}}": self.inline(self.spec["sources"][0], self.spec["title"]),
+            "{{H1}}": self.inline(os.path.join(ROOT, heading_source), self.spec["title"]),
             "{{SCOPE}}": html.escape(self.spec["scope"]),
             "{{LEAD}}": html.escape(self.spec["lead"]),
             "{{SOURCES}}": sources,
-            "{{GUIDE}}": html.escape(self.to(GUIDE)),
+            "{{GUIDE}}": html.escape(self.to(guide_target) or "#top"),
             "{{DECISIONS}}": html.escape(self.to(DECISIONS_PAGE) or "#top"),
             "{{TOC}}": toc,
             "{{BODY}}": body,
@@ -586,10 +656,22 @@ def generated_map(specs):
 def pages():
     """Every page to build: all_pages() and the update guide, minus those with a source that is not in the tree."""
     specs = all_pages()
-    if os.path.exists(os.path.join(ROOT, "HOW-TO-UPDATE.md")):
-        specs = specs + [single("HOW-TO-UPDATE.md", "How to change what you received: a definition, a concept, a process or a module.", "This release")]
-    if os.path.exists(os.path.join(ROOT, "HANDOUT.md")):
-        specs = specs + [single("HANDOUT.md", "The handout: from the release zip to loaded stores, and every kind of change, step by step.", "This release")]
+    historical = os.path.isfile(os.path.join(ROOT, GUIDE))
+    for source, (lead, historical_lead) in {
+        "HOW-TO-UPDATE.md": (
+            "How to change a definition, concept, process or module.",
+            "How to change what you received: a definition, a concept, a process or a module.",
+        ),
+        "HANDOUT.md": (
+            "How to use and operate the release.",
+            "The handout: from the release zip to loaded stores, and every kind of change, step by step.",
+        ),
+    }.items():
+        if os.path.isfile(os.path.join(ROOT, source)):
+            spec = single(source, historical_lead if historical else lead, "This release")
+            if not historical:
+                spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
+            specs.append(spec)
     return [s for s in specs if all(os.path.exists(os.path.join(ROOT, rel)) for rel in s["sources"] + ([s["intro"]] if "intro" in s else []))]
 
 

@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/tests/test_intake_build.py,migrate-generalized,generalized,ds_business_process/batches/B83-intake-pack/test_intake_build_contract.py,"Verify saved workbooks, safe browser data, linked contents, example paths, and pack staging and retry. Companion B83 pack and folder tests cover inventory, stale outputs, valid directory aliases and operator folders. Build now requires a new output directory.",GOAL.md done lines 5 and 10,,,,

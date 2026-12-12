@@ -1,0 +1,131 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index b03d5a7f6a6da953283bf67db3e03b6cce9bd9f8..6731eb77e92c31bb3a120a26138bdf8655878f3e 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -373,6 +373,7 @@ https://www.ifrs.org/content/dam/ifrs/project/climate-related-disclosures/indust
+ https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf
+ https://www.irs.gov/businesses/small-businesses-self-employed/excise-summary-terminal-activity-reporting-system-exstars
+ https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/
++https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
+ https://www.law.cornell.edu/cfr/text/17/229.305
+ https://www.marathonpetroleum.com/content/documents/Responsibility/Reports_Policies/2026/2025_SASB_Table_RefiningAndMarketing.pdf
+ https://www.marathonpetroleum.com/content/documents/Responsibility/Sustainability_Report/2025_sections/Advance_Envr_Stewardship.pdf
+@@ -428,5 +429,6 @@ https://www.sec.gov/Archives/edgar/data/821483/000082148321000018/parr-20201231.
+ https://www.sec.gov/Archives/edgar/data/821483/000162828026011234/a20251231991earningsreleas.htm
+ https://www.sec.gov/Archives/edgar/data/88121/000008812125000017/R20.htm
+ https://www.solomoninsight.com/blog/turnaround-maintenance-insights
++https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/
+ https://www.w3.org/TR/vocab-dqv/
+ https://www.w3.org/TR/vocab-ssn/
+diff --git a/migration/kpi-term-map.csv b/migration/kpi-term-map.csv
+index 15b78c989e927b5a2c1d87a8343ee13eb412dc69..2f2a9db48598c041c19ce18bd24d5072cdbb1602 100644
+--- a/migration/kpi-term-map.csv
++++ b/migration/kpi-term-map.csv
+@@ -6,8 +6,8 @@ https://w3id.org/mpc/ontology/modules/kpi/basis,,excluded,"replaced by the compo
+ https://w3id.org/mpc/ontology/modules/kpi/classificationReason,https://w3id.org/ds-bp/ontology/classificationReason,modified,"The definition changes for the nature-and-role model. (DSBP-DEC-0110; decision pack 2, TECH-Q-5 for the two classification terms)"
+ https://w3id.org/mpc/ontology/modules/kpi/classificationTest,https://w3id.org/ds-bp/ontology/classificationTest,modified,"The definition changes for the nature-and-role model. (DSBP-DEC-0110; decision pack 2, TECH-Q-5 for the two classification terms)"
+ https://w3id.org/mpc/ontology/modules/kpi/comparedAgainst,,excluded,"its values were one team's plans and plan versions; a comparison with a forecast is the forecast-error measure's job, and a variance takes the nature of what it compares (KPI-S-5) (DSBP-DEC-0110)"
+-https://w3id.org/mpc/ontology/modules/kpi/grain,https://w3id.org/ds-bp/ontology/grain,retained,"moved to the new namespace with its local path; label, definition and range kept (DSBP-DEC-0110)"
+-https://w3id.org/mpc/ontology/modules/kpi/informsProcess,https://w3id.org/ds-bp/ontology/informsProcess,retained,"moved to the new namespace with its local path; label, definition and range kept (DSBP-DEC-0110)"
++https://w3id.org/mpc/ontology/modules/kpi/grain,https://w3id.org/ds-bp/ontology/grain,modified,Definition distinguishes intended detail from observations (DSBP-DEC-0309)
++https://w3id.org/mpc/ontology/modules/kpi/informsProcess,https://w3id.org/ds-bp/ontology/informsProcess,retained,Definition and range retained with the SEC disclosure comparison (DSBP-DEC-0309)
+ https://w3id.org/mpc/ontology/modules/kpi/kpiCandidate,,excluded,"replaced by the typical-KPI role, with its own evidence test (DSBP-DEC-0038, 0039; KPI-S-7) (DSBP-DEC-0110)"
+ https://w3id.org/mpc/ontology/modules/kpi/measure-kind/alert,,excluded,"a measure kind of 1.2; the kinds are replaced by one nature and one or more roles (DSBP-DEC-0037 to 0039, owner's card of 2026-12-01, ""Keep KPI a role"") (DSBP-DEC-0110)"
+ https://w3id.org/mpc/ontology/modules/kpi/measure-kind/decision-support-indicator,,excluded,"a measure kind of 1.2; the kinds are replaced by one nature and one or more roles (DSBP-DEC-0037 to 0039, owner's card of 2026-12-01, ""Keep KPI a role"") (DSBP-DEC-0110)"
+@@ -59,7 +59,7 @@ https://w3id.org/mpc/ontology/modules/kpi/measure/turnaround-cost-per-barrel,,ex
+ https://w3id.org/mpc/ontology/modules/kpi/measure/turnaround-lost-margin,,excluded,measure; excluded. Needs a counterfactual; one academic source (decision pack 1). (DSBP-DEC-0110)
+ https://w3id.org/mpc/ontology/modules/kpi/measure/unit-utilization,,excluded,measure; held: it fails the evidence rule today and returns as a new measure when sourced. No regulator or 3 refiners define a unit-level utilization; EIA defines only the crude unit. Stays a candidate. (DSBP-DEC-0110)
+ https://w3id.org/mpc/ontology/modules/kpi/measureKind,,excluded,replaced by measureNature and measureRole (DSBP-DEC-0039) (DSBP-DEC-0110)
+-https://w3id.org/mpc/ontology/modules/kpi/notToBeConfusedWith,https://w3id.org/ds-bp/ontology/notToBeConfusedWith,retained,"moved to the new namespace with its local path; label, definition and range kept (DSBP-DEC-0110)"
++https://w3id.org/mpc/ontology/modules/kpi/notToBeConfusedWith,https://w3id.org/ds-bp/ontology/notToBeConfusedWith,retained,Definition and range retained with local editorial rationale (DSBP-DEC-0309)
+ https://w3id.org/mpc/ontology/modules/kpi/persona/distribution-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"
+ https://w3id.org/mpc/ontology/modules/kpi/persona/mid-term-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"
+ https://w3id.org/mpc/ontology/modules/kpi/persona/prompt-planner,,excluded,"a planning persona tied to one team's tools; company layer (decision pack 2, personas) (DSBP-DEC-0110)"
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 1703a7269a33a8e7abcf4201808dcaa55513d260..94e6a87c8f89e0b42ea00c91b6bb0def1b6196e3 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -98,11 +98,13 @@ dsbp:expression a owl:DatatypeProperty ;
+
+ dsbp:grain a owl:DatatypeProperty ;
+     rdfs:label "grain"@en ;
+-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
++    dcterms:source <https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/>,
++        <https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/> ;
+     rdfs:domain dsbp:MeasureDefinition ;
+     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+     rdfs:range xsd:string ;
+-    skos:definition "The time and dimension the measure is stated at, for example daily by refinery."@en .
++    skos:definition "A text description of the level of detail at which the measure applies, including the time interval and dimensions when stated."@en ;
++    skos:scopeNote "The description records intended detail, such as daily by refinery. Whether an observation exists depends on the data. The cited sources discuss fact rows and observation dimensions."@en .
+
+ dsbp:hasClassification a owl:ObjectProperty ;
+     rdfs:label "has classification"@en ;
+@@ -138,12 +140,12 @@ dsbp:includes a owl:DatatypeProperty ;
+
+ dsbp:informsProcess a owl:ObjectProperty ;
+     rdfs:label "informs process"@en ;
+-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
++    dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
+     rdfs:domain dsbp:MeasureDefinition ;
+     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+     rdfs:range skos:Concept ;
+     skos:definition "A process the measure informs. The link is context for where the measure is used, not a certification that the process owns or computes it."@en ;
+-    skos:scopeNote "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the measure."@en .
++    skos:scopeNote "In this module, the processes other than the one the measure is a measure of (isMeasureOf) that use the measure. SEC guidance at 85 FR 10570 concerns how management reports its use of metrics in MD&A. The target process and its relationship to the measure are local modeling choices."@en .
+
+ dsbp:isMeasureOf a owl:ObjectProperty ;
+     rdfs:label "is measure of"@en ;
+@@ -178,7 +180,7 @@ dsbp:measureRole a owl:ObjectProperty ;
+
+ dsbp:notToBeConfusedWith a owl:ObjectProperty ;
+     rdfs:label "not to be confused with"@en ;
+-    dcterms:bibliographicCitation "1.2's kpi module, release 1.3.0, kept unchanged"@en ;
++    dcterms:bibliographicCitation "DSBP-DEC-0309. Local editorial link. The scope note explains how the measure definitions differ."@en ;
+     rdfs:domain dsbp:MeasureDefinition ;
+     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+     rdfs:range dsbp:MeasureDefinition ;
+@@ -6255,3 +6257,16 @@ dsbp:Measures a skos:ConceptScheme ;
+         m:DSBP-M-000174,
+         m:DSBP-M-000175 ;
+     skos:scopeNote "Each measure has a stable SKOS notation in the form DSBP-M- followed by six digits. The notation stays the same when the measure's role changes."@en .
++
++<https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/> a dcterms:BibliographicResource ;
++    dcterms:title "Grain"@en ;
++    dcterms:publisher "Kimball Group"@en ;
++    dcterms:hasVersion "Undated publisher web page"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.w3.org/TR/2014/REC-vocab-data-cube-20140116/> a dcterms:BibliographicResource ;
++    dcterms:title "The RDF Data Cube Vocabulary"@en ;
++    dcterms:publisher "World Wide Web Consortium"@en ;
++    dcterms:issued "2014-01-16"^^xsd:date ;
++    dcterms:hasVersion "W3C Recommendation, non-normative section 5.2"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index d8c2426905066bb0ef5738a31ffd86d9f5751fb1..ba4c1b42553d26e195320bc6f72556b26ef40c3d 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -36,7 +36,8 @@
+     "DSBP-DEC-0131",
+     "DSBP-DEC-0176",
+     "DSBP-DEC-0184",
+-    "DSBP-DEC-0188"
++    "DSBP-DEC-0188",
++    "DSBP-DEC-0309"
+   ],
+   "questions": {
+     "13": [
+@@ -82,10 +83,10 @@
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package.",
+-  "triples": 6379,
++  "triples": 6392,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "b657281c3522883c417f55a93d6a27d9f60ac028b3db484093134fc29331496b"
++    "kpi.ttl": "192cf623df96d906cc0ca139856784346bd4ca520ffd3f79e0f8337b70aaf764"
+   }
+ }

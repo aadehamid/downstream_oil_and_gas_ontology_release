@@ -10,53 +10,66 @@
 dsbp:Person a owl:Class ;
     rdfs:label "person"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://xmlns.com/foaf/spec/>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
+    rdfs:seeAlso foaf:Person ;
     rdfs:subClassOf dsbp:Party ;
     owl:disjointWith dsbp:Organization ;
-    skos:closeMatch foaf:Person ;
     skos:definition "A party that is a natural person."@en .
 
 dsbp:accountFacet a owl:ObjectProperty ;
     rdfs:label "account facet"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range skos:Concept ;
-    skos:definition "A secondary facet of the account: its brand status, contract type, product line, segment, geography or delivery tier. The values of these facets are not yet defined."@en ;
-    skos:scopeNote "The delivery tier also covers the delivery mode, which is not a facet of its own."@en .
+    skos:definition "Links a customer account to a secondary business classification used to describe the account."@en ;
+    skos:scopeNote "Local facets include brand status, contract type, product line, segment, geography and delivery tier. Delivery tier includes mode. The facet value lists require separate approval."@en .
 
 dsbp:accountStatus a owl:DatatypeProperty ;
     rdfs:label "account status"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "Whether the account is active, blocked or closed. The list of statuses is not yet defined."@en .
+    skos:definition "Records the stated operating status of a customer account."@en ;
+    skos:scopeNote "Active, blocked and closed are examples from the predecessor. The local list stays open. This account-level field is separate from the party's legal standing and a hold on one transaction."@en .
 
 dsbp:addressUsage a owl:ObjectProperty ;
     rdfs:label "address usage"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     rdfs:domain dsbp:Address ;
     rdfs:range skos:Concept ;
-    skos:definition "How the address is used, from the address-usage list."@en .
+    skos:definition "Links an address to a purpose for which it is used, from the address-usage list."@en ;
+    skos:scopeNote "One address can have several uses. The local list distinguishes registration, billing and operations."@en .
 
 dsbp:agreementType a owl:ObjectProperty ;
     rdfs:label "agreement type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range skos:Concept ;
-    skos:definition "A type of the agreement, from the agreement-type list. An agreement can have more than one."@en .
+    skos:definition "Links an agreement to a category in the agreement-type list."@en .
 
 dsbp:appliesTo a owl:ObjectProperty ;
     rdfs:label "applies to"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:SiteBrandAssignment ;
     rdfs:range dsbp:Site ;
-    skos:definition "The site the assignment brands."@en .
+    skos:definition "Links a site brand assignment to the site it covers."@en ;
+    skos:scopeNote "Identify the authorized site from the agreement."@en .
 
 dsbp:assignsBrand a owl:ObjectProperty ;
     rdfs:label "assigns brand"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:SiteBrandAssignment ;
     rdfs:range dsbp:Brand ;
-    skos:definition "The brand the assignment gives the site."@en .
+    skos:definition "Links a site brand assignment to the brand it authorizes for that site."@en ;
+    skos:scopeNote "Use separate fields for the brand and the site."@en .
 
 dsbp:atSite a owl:ObjectProperty ;
     rdfs:label "at site"@en ;
@@ -69,9 +82,11 @@ dsbp:atSite a owl:ObjectProperty ;
 dsbp:authorizesBrandAtSite a owl:ObjectProperty ;
     rdfs:label "authorizes brand at site"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 4; the decision of 2026-10-21"@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/t15/s2801/> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range dsbp:SiteBrandAssignment ;
-    skos:definition "A site brand assignment the agreement authorizes."@en .
+    skos:definition "Links an agreement to a site brand assignment it authorizes."@en ;
+    skos:scopeNote "Verify use rights from the applicable agreement. Site ownership and physical supply require their own evidence."@en .
 
 dsbp:classValue a owl:ObjectProperty ;
     rdfs:label "class value"@en ;
@@ -84,16 +99,20 @@ dsbp:classValue a owl:ObjectProperty ;
 dsbp:classifiedAs a owl:ObjectProperty ;
     rdfs:label "classified as"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:CustomerClass ;
-    skos:definition "A dated class assignment of the account."@en .
+    skos:definition "Links a customer account to a record of its classification for a stated period."@en ;
+    skos:scopeNote "Use EIA's distinctions to support applicable local classifications. The class assignment is an account record. Verify purchase purpose from the individual transaction."@en .
 
 dsbp:contactType a owl:ObjectProperty ;
     rdfs:label "contact type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     rdfs:domain dsbp:ContactPoint ;
     rdfs:range skos:Concept ;
-    skos:definition "Telephone, email or fax, from the contact-type list."@en .
+    skos:definition "Links a contact point to its communication method in the contact-type list."@en ;
+    skos:scopeNote "The local contact-type list supplies the values. Addresses have their own usage field."@en .
 
 dsbp:coversBrand a owl:ObjectProperty ;
     rdfs:label "covers brand"@en ;
@@ -106,9 +125,11 @@ dsbp:coversBrand a owl:ObjectProperty ;
 dsbp:creditTerms a owl:DatatypeProperty ;
     rdfs:label "credit terms"@en ;
     dcterms:bibliographicCitation "competency question 23; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.worldfuel.com/wp-content/uploads/2026/09/202609_GSD_OTH_NAM_PDF_land-refined-products-north-america-general-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "The credit the company extends on the account: its limit and its conditions. Credit sits on the account; a credit roll-up relationship counts one role's exposure under another's."@en .
+    skos:definition "Records the limit and conditions under which credit is extended on an account."@en ;
+    skos:scopeNote "World Fuel §11 illustrates assurance and delivery restrictions. A stated limit needs its own account-level evidence. The separate relationship can allocate credit exposure across roles."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/branded-jobber> a skos:Concept ;
     dcterms:source <https://www.law.cornell.edu/uscode/text/15/2801> ;
@@ -153,12 +174,14 @@ dsbp:creditTerms a owl:DatatypeProperty ;
     skos:prefLabel "Unbranded retailer"@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/terminal-rack-customer> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A customer that buys at a terminal rack: wholesale truckload or smaller purchases whose title transfers at the terminal. Each lifting records the position holder, the customer and the carrier, usually as party transaction associations."@en ;
+    skos:definition "A purchaser that buys petroleum products for resale in truckload or smaller quantities and takes title at the terminal."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "terminal-rack-customer" ;
-    skos:prefLabel "Rack customer"@en .
+    skos:prefLabel "Rack customer"@en ;
+    skos:scopeNote "Covers purchases for resale at a terminal rack under the EIA reporting category. Terminal racks can also serve buyers purchasing for their own consumption. Use evidence of qualifying resale purchases to support the account classification. An account classification does not establish the purpose of an individual purchase."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/unbranded-customer> a skos:Concept ;
     dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
@@ -170,75 +193,94 @@ dsbp:creditTerms a owl:DatatypeProperty ;
     skos:prefLabel "Unbranded reseller"@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/wholesale-marketing> a skos:Concept ;
-    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/customer-class/sales-for-resale> ;
-    skos:definition "A customer that buys in bulk: wholesale purchases in single transactions larger than a truckload."@en ;
+    skos:definition "A purchaser that buys petroleum products for resale in an individual transaction exceeding the size of a truckload."@en ;
     skos:inScheme dsbp:customer-class ;
     skos:notation "wholesale-marketing" ;
-    skos:prefLabel "Bulk customer"@en .
+    skos:prefLabel "Bulk customer"@en ;
+    skos:scopeNote "Covers purchases for resale under the EIA bulk-sales category. Large-volume purchases can also serve buyers purchasing for their own consumption. Use evidence of qualifying resale purchases to support the account classification. An account classification does not establish the purpose of an individual purchase."@en .
 
 dsbp:exercisedWithin a owl:ObjectProperty ;
     rdfs:label "exercised within"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:PartyRole ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "The account a role is exercised within, such as the account a payer pays for."@en .
+    skos:definition "Links a party role to the account within which the role is exercised."@en .
 
 dsbp:forAccount a owl:ObjectProperty ;
     rdfs:label "for account"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:PartyTransactionAssociation ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "The account the transaction is booked to."@en .
+    skos:definition "Links a transaction association to the account that records that transaction."@en .
 
 dsbp:framedBy a owl:ObjectProperty ;
     rdfs:label "framed by"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html>,
+        <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:Agreement ;
-    skos:definition "An agreement that frames the account."@en .
+    skos:definition "Links a customer account to an agreement that sets the terms under which the account operates."@en ;
+    skos:scopeNote "Record the account's agreement from account-level evidence. Oracle supplies a product example. CHS illustrates terms governing a downstream purchase under an applicable agreement."@en .
 
 dsbp:fromRole a owl:ObjectProperty ;
     rdfs:label "from role"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "The role the relationship starts from: the parent, the guarantor, the supplier, the role whose credit rolls up, or the contact."@en .
+    skos:definition "Links a party relationship to its originating role."@en ;
+    skos:scopeNote "Depending on the relationship, this can be the parent, guarantor, supplier, role whose credit rolls up, or contact."@en .
 
 dsbp:identifiedBy a owl:ObjectProperty ;
     rdfs:label "identified by"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:ExternalIdentifier ;
-    skos:definition "An external identifier of the party."@en .
+    skos:definition "Links a party to an identifier assigned to it outside this ontology."@en .
 
 dsbp:identifierType a owl:ObjectProperty ;
     rdfs:label "identifier type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd> ;
     rdfs:domain dsbp:ExternalIdentifier ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of identifier, from the identifier-type list."@en .
+    skos:definition "Links an external identifier to its category in the identifier-type list."@en ;
+    skos:scopeNote "Use the local category for what the identifier denotes. Establish the original issuer from the assignment source."@en .
 
 dsbp:issuer a owl:DatatypeProperty ;
     rdfs:label "issuer"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd>,
+        <https://www.gleif.org/en/organizational-identity/become-an-lei-issuer>,
+        <https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> ;
     rdfs:domain dsbp:ExternalIdentifier ;
     rdfs:range xsd:string ;
-    skos:definition "The authority, industry body or system that issued the identifier."@en .
+    skos:definition "Records the authority, industry body or source system that assigned the external identifier."@en ;
+    skos:scopeNote "Issuance and scheme administration are separate roles that one body may perform. Omit issuer if the source only identifies the scheme or current manager."@en .
 
 dsbp:legalName a owl:DatatypeProperty ;
     rdfs:label "legal name"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
     rdfs:domain dsbp:Party ;
     rdfs:range xsd:string ;
-    skos:definition "The party's name as registered."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
+    skos:definition "The party's name as registered."@en ;
+    skos:scopeNote "UBL's registration-name field supports this meaning for legal entities. The Party shape requires one name. Representation of individuals who lack a recorded registry name remains an open design question."@en .
 
 dsbp:locatedAt a owl:ObjectProperty ;
     rdfs:label "located at"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:Address ;
-    skos:definition "An address of the party."@en .
+    skos:definition "Links a party to an address recorded for it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
     dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
@@ -248,57 +290,67 @@ dsbp:locatedAt a owl:ObjectProperty ;
 dsbp:operatingModel a owl:ObjectProperty ;
     rdfs:label "operating model"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range skos:Concept ;
-    skos:definition "Who owns and who operates the site: COCO, CODO or DODO, from the operating-model list."@en .
+    skos:definition "Links a site to a category that states who owns and who operates it."@en ;
+    skos:scopeNote "Use the published OECD categories for the current list. A site code does not identify the owner or operator. Use separately dated role records for the parties."@en .
 
 dsbp:participatesIn a owl:ObjectProperty ;
     rdfs:label "participates in"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRole ;
     rdfs:range dsbp:PartyTransactionAssociation ;
-    skos:definition "A transaction association the role takes part in."@en .
+    skos:definition "Links a party role to the transaction association in which it participates."@en .
 
 dsbp:partyStatus a owl:DatatypeProperty ;
     rdfs:label "party status"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range xsd:string ;
-    skos:definition "Whether the party is active. The list of statuses is not yet defined."@en .
+    skos:definition "Records the source-stated activity status of a party."@en ;
+    skos:scopeNote "The LEI-CDF example concerns legal entities. LEI registration and account or role standing have distinct meanings. The generic Party status list remains open."@en .
 
 dsbp:partyType a owl:ObjectProperty ;
     rdfs:label "party type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:Party ;
     rdfs:range skos:Concept ;
-    skos:definition "Person or organization, from the party-type list. It agrees with the party's class."@en .
+    skos:definition "Links a party to its person or organization category."@en ;
+    skos:scopeNote "Keep the two party-type values and their agreement with the party class."@en .
 
 dsbp:paymentTerms a owl:DatatypeProperty ;
     rdfs:label "payment terms"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "When and how the account pays its invoices."@en .
+    skos:definition "Records when and under what payment terms an account pays invoices."@en .
 
 dsbp:pidxProductFamily a owl:DatatypeProperty ;
     rdfs:label "PIDX product family"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-19; the decision of 2026-10-23"@en ;
+    dcterms:source <https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx> ;
     rdfs:domain dsbp:Product ;
     rdfs:range xsd:string ;
-    skos:definition "The one-letter family of PIDX's downstream product codes that the product's PIDX codes belong to. A plain identifier: PIDX publishes no IRIs, and a PIDX code names one company's traded grade, so the product is not mapped to PIDX codes."@en ;
-    skos:scopeNote "Source: PIDX Downstream Product Codes, document 04-101-15-45-2010, from https://pidx.org/standards/ (retrieved 2026-10-23). Its Families sheet is dated 2015-09-29, and PIDX's notice of 2024-07-31 changed family S, so the letters are to be confirmed with PIDX. © PIDX, Inc. 2023. Use of this copyrighted material is subject to the PIDX End User License Agreement available at www.pidx.org/license."@en .
+    skos:definition "Records a one-letter identifier for a related first-level category in the published PIDX Downstream Product Families table."@en ;
+    skos:scopeNote "The assertion records a PIDX first-level category relevant to a local petroleum product or grade. It carries a plain identifier. It does not assert an RDF mapping to a full PIDX product code or treat prefixes as grade identifiers. Check the full active code and product description before matching a grade. Source: PIDX Downstream Product Codes, document 04-101-15-45-2010, from https://pidx.org/standards/ (retrieved 2026-12-08). Its Families sheet is dated 2015-09-29. © PIDX, Inc. 2023. Use of this copyrighted material is subject to the PIDX End User License Agreement available at www.pidx.org/license."@en .
 
 dsbp:plays a owl:ObjectProperty ;
     rdfs:label "plays"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/RolesAndCompositions.ttl> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "A role the party holds. Each role is held by exactly one party."@en .
+    skos:definition "Links a party to a role record it holds in a business context."@en .
 
 <https://w3id.org/ds-bp/ontology/product/blend-grade-gasoline> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/gasoline> ;
     skos:definition "A motor gasoline blending component made to be blended with an oxygenate, such as ethanol, before sale, such as RBOB, which meets the definition of reformulated gasoline when blended with a specified type and percentage of oxygenate."@en ;
     skos:inScheme dsbp:product ;
@@ -308,8 +360,8 @@ dsbp:plays a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/product/jet-fuel> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000245> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/distillates> ;
-    skos:closeMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000245> ;
     skos:definition "Kerosene-type jet fuel: a kerosene-based product having a maximum distillation temperature of 400 degrees Fahrenheit at the 10-percent recovery point and a final maximum boiling point of 572 degrees Fahrenheit, meeting ASTM Specification D 1655."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "jet-fuel" ;
@@ -320,7 +372,7 @@ dsbp:plays a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/product/kerosene> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000246> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000246> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/distillates> ;
     skos:definition "A light petroleum distillate used in space heaters, cook stoves and water heaters, and suitable for use as a light source when burned in wick-fed lamps; sold as a product of its own, apart from jet fuel."@en ;
     skos:inScheme dsbp:product ;
@@ -342,8 +394,8 @@ dsbp:plays a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/product/no-2-fuel-oil> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000211> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/distillates> ;
-    skos:closeMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000211> ;
     skos:definition "A distillate fuel oil, also called heating oil, that has distillation temperatures of 400 degrees Fahrenheit at the 10-percent recovery point and 640 degrees Fahrenheit at the 90-percent recovery point and meets ASTM Specification D 396."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "no-2-fuel-oil" ;
@@ -353,7 +405,7 @@ dsbp:plays a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/product/reformulated-gasoline> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/gasoline> ;
     skos:definition "Finished gasoline formulated for use in motor vehicles, whose composition and properties meet the requirements of the reformulated gasoline regulations of the U.S. Environmental Protection Agency under Section 211(k) of the Clean Air Act."@en ;
     skos:inScheme dsbp:product ;
@@ -363,49 +415,55 @@ dsbp:plays a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/product/ulsd> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000181> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000181> ;
     skos:broader <https://w3id.org/ds-bp/ontology/product/distillates> ;
     skos:definition "No. 2 diesel fuel that has a sulfur level no higher than 15 parts per million."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "ulsd" ;
     skos:prefLabel "Ultra-low-sulfur diesel"@en ;
-    dsbp:pidxProductFamily "S",
-        "V" .
+    dsbp:pidxProductFamily "V" .
 
 dsbp:reachableAt a owl:ObjectProperty ;
     rdfs:label "reachable at"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:ContactPoint ;
-    skos:definition "A contact point of the party."@en .
+    skos:definition "Links a party to a contact point recorded for it."@en .
 
 dsbp:relationshipType a owl:ObjectProperty ;
     rdfs:label "relationship type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of relationship, from the relationship-type list."@en .
+    skos:definition "Links a party relationship to its kind in the relationship-type list."@en .
 
 dsbp:roleType a owl:ObjectProperty ;
     rdfs:label "role type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 10; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRole ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of role, from the party-role list."@en .
+    skos:definition "Links a party role record to its kind in the governed party-role list."@en ;
+    skos:scopeNote "Use the governed party-role list. Carrier, consignee and transferee assignments rely on their own role evidence."@en .
 
 dsbp:scopedToProduct a owl:ObjectProperty ;
     rdfs:label "scoped to product"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:Agreement ;
     rdfs:range dsbp:Product ;
-    skos:definition "A product the agreement covers."@en .
+    skos:definition "Links an agreement to a product covered by its terms."@en ;
+    skos:scopeNote "Quantity, terminal and delivery period are separate conditions. The agreement and its confirmation identify the covered products."@en .
 
 dsbp:settlementDetails a owl:DatatypeProperty ;
     rdfs:label "settlement details"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range xsd:string ;
-    skos:definition "How the account settles: the method and the bank or payment details it uses."@en .
+    skos:definition "Records the method and bank or other payment details used to settle an account."@en .
 
 dsbp:siteIdentifiedBy a owl:ObjectProperty ;
     rdfs:label "site identified by"@en ;
@@ -418,70 +476,91 @@ dsbp:siteIdentifiedBy a owl:ObjectProperty ;
 dsbp:siteType a owl:ObjectProperty ;
     rdfs:label "site type"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf>,
+        <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of site, from the site-type list."@en .
+    skos:definition "Links a site to its functional kind in the site-type list."@en ;
+    skos:scopeNote "The site-type list describes site function. Ownership and operation use their own evidence and classification."@en .
 
 dsbp:stageProcess a owl:ObjectProperty ;
     rdfs:label "stage process"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "A process of the core process scheme that does the work of the lifecycle stage. A process can serve several stages."@en .
+    skos:definition "Links a Party lifecycle stage to a Core process that carries out work in that stage."@en ;
+    skos:scopeNote "The same Core process can carry out work in several lifecycle stages. The link describes the reference process and stage. A particular execution has its own evidence."@en .
 
 dsbp:suppliedByTerminal a owl:ObjectProperty ;
     rdfs:label "supplied by terminal"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:Site ;
     rdfs:range dsbp:Site ;
-    skos:definition "A terminal that supplies the site."@en .
+    skos:definition "Links a site to a terminal that physically supplies it."@en ;
+    skos:scopeNote "The cited terms distinguish the actual terminals supplying the product from the agreement under which a buyer purchases. Establish the physical supply link from movement or supply evidence."@en .
 
 dsbp:suppliedFrom a owl:ObjectProperty ;
     rdfs:label "supplied from"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
     rdfs:domain dsbp:CustomerAccount ;
     rdfs:range dsbp:Site ;
-    skos:definition "A site the account is supplied from, such as a refinery or a terminal."@en .
+    skos:definition "Links a customer account to a physical site that supplies the account."@en ;
+    skos:scopeNote "Product, terminal and delivery period depend on the confirmation and applicable branded agreement. Source the site from the actual agreement, delivery or movement evidence."@en .
 
 dsbp:toRole a owl:ObjectProperty ;
     rdfs:label "to role"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     rdfs:domain dsbp:PartyRelationship ;
     rdfs:range dsbp:PartyRole ;
-    skos:definition "The role the relationship points to."@en .
+    skos:definition "Links a party relationship to its destination role."@en .
 
 dsbp:transactionKind a owl:ObjectProperty ;
     rdfs:label "transaction kind"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://ref.gs1.org/standards/cbv/2.0.0/>,
+        <https://ref.gs1.org/standards/epcis/2.0.0/> ;
     rdfs:domain dsbp:PartyTransactionAssociation ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of transaction, from the transaction-kind list."@en .
+    skos:definition "Links a transaction association to the kind of transaction it describes."@en ;
+    skos:scopeNote "Use the local transaction-kind list and the separately reviewed transfer scope."@en .
 
 dsbp:transactionReference a owl:DatatypeProperty ;
     rdfs:label "transaction reference"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://ref.gs1.org/standards/epcis/2.0.0/> ;
     rdfs:domain dsbp:PartyTransactionAssociation ;
     rdfs:range xsd:string ;
-    skos:definition "The identifier of the transaction in the system that holds it."@en .
+    skos:definition "Records the identifier assigned by the source system to the transaction described by the association."@en ;
+    skos:scopeNote "Use the reference within the source context. Cross-system matching requires evidence beyond the literal."@en .
 
 dsbp:transactsThrough a owl:ObjectProperty ;
     rdfs:label "transacts through"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:domain dsbp:Party ;
     rdfs:range dsbp:CustomerAccount ;
-    skos:definition "An account the party transacts through."@en .
+    skos:definition "Links a party to an account it uses for transactions."@en .
 
 dsbp:validFrom a owl:DatatypeProperty ;
     rdfs:label "valid from"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:range xsd:date ;
-    skos:definition "The first day the record holds."@en .
+    skos:definition "Records the first day of the subject's effective period."@en .
 
 dsbp:validTo a owl:DatatypeProperty ;
     rdfs:label "valid to"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl>,
+        <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
     rdfs:range xsd:date ;
-    skos:definition "The last day the record holds. A record with no end date still holds."@en .
+    skos:definition "Records the last day of the subject's effective period."@en ;
+    skos:scopeNote "A record with no end date has an open interval in the available data. Confirm a current entitlement from applicable evidence."@en .
 
 dsbp:worksUnderAgreement a owl:ObjectProperty ;
     rdfs:label "works under agreement"@en ;
@@ -527,11 +606,13 @@ dsbp:worksUnderAgreement a owl:ObjectProperty ;
 dsbp:Organization a owl:Class ;
     rdfs:label "organization"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    rdfs:seeAlso org:Organization ;
     rdfs:subClassOf dsbp:Party ;
-    skos:closeMatch org:Organization ;
-    skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
+    skos:definition "A party structured as a social, commercial, legal, or public body to pursue a common purpose, such as a company, a partnership, or a public body."@en .
 
 <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
+    dcterms:source <https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> ;
     skos:definition "The address a party's invoices go to."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "billing" ;
@@ -539,6 +620,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/mailing> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.eia.gov/survey/form/eia_820/instructions.pdf> ;
     skos:definition "The address a party receives mail at."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "mailing" ;
@@ -546,6 +629,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/operating-location> a skos:Concept ;
+    dcterms:source <https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> ;
     skos:definition "An address where a party operates."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "operating-location" ;
@@ -553,6 +637,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:address-usage .
 
 <https://w3id.org/ds-bp/ontology/address-usage/registered-office> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.legislation.gov.uk/ukpga/2006/46/section/86> ;
     skos:definition "The address of a party's registered office."@en ;
     skos:inScheme dsbp:address-usage ;
     skos:notation "registered-office" ;
@@ -569,17 +655,22 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission> a skos:Concept ;
-    skos:definition "An agreement under which the company keeps ownership of product held at a party's site, which sells it for a commission."@en ;
+    dcterms:source <https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> ;
+    skos:definition "An agreement under which a selling party sells a supplier's product at its site for a commission while the supplier retains ownership until the customer sale."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "consignment-commission" ;
     skos:prefLabel "Consignment / Commission"@en ;
+    skos:scopeNote "Use this code for arrangements with both consignment and commission features. Record the contractual conditions for holding and selling the product and remitting proceeds. The applicable law governs priority against creditors."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell> a skos:Concept ;
-    skos:definition "An agreement to swap product barrel for barrel or to buy and sell product with a counterparty."@en ;
+    dcterms:source <https://www.irs.gov/pub/irs-pdf/p5647.pdf>,
+        <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> ;
+    skos:definition "An agreement under which counterparties exchange product or arrange purchases and sales of product with one another."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "exchange-buy-sell" ;
     skos:prefLabel "Exchange / Buy-Sell"@en ;
+    skos:scopeNote "Distinguish an exchange from a buy-sell under the agreement and applicable accounting and tax rules. A barrel-for-barrel exchange can allow differentials, taxes, fees and other agreed payments. Exchange statements record and reconcile balances. Purchase and sale terms govern amounts due for those transactions."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply> a skos:Concept ;
@@ -593,13 +684,18 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> a skos:Concept ;
-    skos:definition "An agreement to move or store a party's volumes through pipelines, terminals or tanks."@en ;
+    dcterms:source <https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf>,
+        <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> ;
+    skos:definition "A service agreement for moving or storing a party's volumes through pipelines, terminals or tanks."@en ;
     skos:inScheme dsbp:agreement-type ;
     skos:notation "throughput-storage" ;
     skos:prefLabel "Throughput / Storage"@en ;
+    skos:scopeNote "Record the capacity, throughput and handling services agreed by the parties. Storage and throughput may share an agreement and carry separate charges. Follow the contract's requirements for title, custody and storage arrangements."@en ;
     skos:topConceptOf dsbp:agreement-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/email> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "An email address."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "email" ;
@@ -607,6 +703,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/fax> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A fax number."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "fax" ;
@@ -614,6 +712,8 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/contact-type/telephone> a skos:Concept ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A telephone number."@en ;
     skos:inScheme dsbp:contact-type ;
     skos:notation "telephone" ;
@@ -621,47 +721,86 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:contact-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/industry-code> a skos:Concept ;
-    skos:definition "An identifier or code issued by an industry body."@en ;
+    dcterms:source <https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf>,
+        <https://www.iata.org/en/services/data/travel-agent/global-data-products/> ;
+    skos:definition "An identifier that an industry body assigns to a party."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "industry-code" ;
     skos:prefLabel "Industry code"@en ;
+    skos:scopeNote "Use this value when the issuing scheme identifies the party. An economic activity code such as NAICS classifies an establishment by activity."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier> a skos:Concept ;
-    skos:definition "An identifier from an earlier or another system."@en ;
+    dcterms:source <https://api.usaspending.gov/docs/endpoints>,
+        <https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old>,
+        <https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf> ;
+    skos:definition "An identifier retained from a previous system or identification scheme for lookup or continuity."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "legacy-identifier" ;
     skos:prefLabel "Legacy identifier"@en ;
+    skos:scopeNote "Record the original issuer when known. An identifier can remain available for historical lookup after the issuing or receiving system ends its use for current transactions."@en ;
+    skos:topConceptOf dsbp:identifier-type .
+
+<https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier> a skos:Concept ;
+    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
+        <https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> ;
+    skos:definition "An identifier issued to a legal entity under ISO 17442."@en ;
+    skos:inScheme dsbp:identifier-type ;
+    skos:notation "legal-entity-identifier" ;
+    skos:prefLabel "Legal Entity Identifier (LEI)"@en ;
+    skos:scopeNote "Use this type for the entity that the LEI identifies. Establish any public listing separately."@en ;
+    skos:topConceptOf dsbp:identifier-type .
+
+<https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier> a skos:Concept ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> ;
+    skos:definition "An identifier assigned to a person or organization for filings with a securities authority."@en ;
+    skos:inScheme dsbp:identifier-type ;
+    skos:notation "securities-filer-identifier" ;
+    skos:prefLabel "Securities filer identifier"@en ;
+    skos:scopeNote "Use this type for the filer that the identifier denotes. An SEC Central Index Key (CIK) can identify a filer acting on behalf of another party."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier> a skos:Concept ;
-    skos:definition "An identifier of a listed or registered company, such as a ticker symbol or an SEC CIK."@en ;
+    dcterms:source <https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf>,
+        <https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> ;
+    skos:definition "A legacy category for a value previously recorded as a company's public-market identifier."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "public-company-identifier" ;
     skos:prefLabel "Public-company identifier"@en ;
+    skos:scopeNote "Use this compatibility value for records made under the earlier definition. Classify new records by the identifier scheme. Review the subject before migrating an existing record. A ticker or ISIN identifies the instrument in its own scheme."@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> a skos:Concept ;
-    skos:definition "A tax identifier issued by a tax authority, such as an EIN or FEIN."@en ;
+    dcterms:source <https://www.irs.gov/tin/taxpayer-identification-numbers-tin>,
+        <https://www.gov.uk/find-utr-number> ;
+    skos:definition "An identifier used to identify a party for tax administration."@en ;
+    skos:example "United States Employer Identification Number (EIN)."@en,
+        "United Kingdom Unique Taxpayer Reference (UTR)."@en ;
     skos:inScheme dsbp:identifier-type ;
     skos:notation "tax-identifier" ;
     skos:prefLabel "Tax identifier"@en ;
     skos:topConceptOf dsbp:identifier-type .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding> a skos:Concept ;
-    skos:definition "The customer is suspended or closed and made inactive in the company's systems."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company ends a customer relationship or closes the customer account within that relationship."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "offboarding" ;
     skos:prefLabel "Offboarding"@en ;
+    skos:scopeNote "A temporary hold on an open account or an individual card is part of ongoing risk management. Amounts due can remain payable after closure. The stage links identify processes that contribute to closure in their existing scope."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000623> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding> a skos:Concept ;
-    skos:definition "The customer passes the credit and compliance checks and is set up in the company's systems: created and governed in the customer master, then replicated, enriched and activated in the systems that use it."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company accepts a customer, establishes the account and enables the agreed services."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "onboarding" ;
     skos:prefLabel "Onboarding"@en ;
+    skos:scopeNote "Complete the applicable credit and compliance checks. Opening the account and activating an individual service can occur at different times."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000597>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000603>,
@@ -670,30 +809,38 @@ dsbp:Organization a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000624> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/payment-management> a skos:Concept ;
-    skos:definition "The customer's payments are received and applied, and past-due amounts are collected."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company receives and applies customer payments and collects amounts due."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "payment-management" ;
     skos:prefLabel "Payment management"@en ;
+    skos:scopeNote "Apply the allocation rules for the agreement. Collections can continue after closure."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000640>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000642>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000648> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/prospect> a skos:Concept ;
-    skos:definition "The company qualifies a prospective customer: it captures the prospect and collects its credit application, financial statements, bank information and tax ID."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions> ;
+    skos:definition "The stage in which the company evaluates a prospective customer and collects the information it needs to decide whether to accept the customer."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "prospect" ;
     skos:prefLabel "Prospect"@en ;
+    skos:scopeNote "Collect the application and supporting information needed for the applicable checks. The required inputs vary by customer and facility."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000556>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000575>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000620> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/relationship-management> a skos:Concept ;
-    skos:definition "The company manages the relationship: account reviews, the annual credit limit review, the customer portal and the territory manager."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company maintains an active customer relationship and services the agreed account."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "relationship-management" ;
     skos:prefLabel "Relationship management"@en ;
+    skos:scopeNote "Service the account and review its terms as the applicable agreement and policy require."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000557>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000610>,
@@ -701,10 +848,13 @@ dsbp:Organization a owl:Class ;
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000630> .
 
 <https://w3id.org/ds-bp/ontology/lifecycle-stage/risk-management> a skos:Concept ;
-    skos:definition "The customer's credit exposure is watched against its limit, with news and ratings, and holds are applied when policy says so."@en ;
+    dcterms:source <https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions>,
+        <https://www.wexinc.com/motorpass/app-terms-conditions/> ;
+    skos:definition "The stage in which the company monitors the customer's credit exposure and applies risk controls when the applicable rules call for them."@en ;
     skos:inScheme dsbp:lifecycle-stage ;
     skos:notation "risk-management" ;
     skos:prefLabel "Risk management"@en ;
+    skos:scopeNote "A temporary hold can coexist with an open account. Review triggers and controls follow the applicable policy and account terms."@en ;
     skos:topConceptOf dsbp:lifecycle-stage ;
     dsbp:stageProcess <https://w3id.org/ds-bp/ontology/process/DSBP-P-000621>,
         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000622> .
@@ -787,10 +937,13 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty> a skos:Concept ;
-    skos:definition "The role of a party that swaps product with the company, or buys and sells with it, under an exchange or buy-sell agreement."@en ;
+    dcterms:source <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
+    skos:definition "A role held by a party that exchanges products under an exchange agreement or acts as the counterparty to linked purchases and sales under a buy-sell arrangement."@en ;
     skos:inScheme dsbp:party-role ;
     skos:notation "exchange-counterparty" ;
     skos:prefLabel "Exchange Counterparty"@en ;
+    skos:scopeNote "Identify the role from the agreement and transaction. The same party may hold the Buyer role on a separate sale. Assess revenue-standard scope and gross or net presentation from the specific arrangement and applicable accounting rules."@en ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/franchisee> a skos:Concept ;
@@ -827,10 +980,14 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party> a skos:Concept ;
-    skos:definition "The role of a party that is allowed to lift product at a terminal. The role is held for a period; the permission that grants it is a separate record."@en ;
+    dcterms:source <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf>,
+        <https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf>,
+        <https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> ;
+    skos:definition "A role held by a party allowed to lift product at a terminal within the scope of its valid loading authorization. The role is held for a period; the permission that grants it is a separate record."@en ;
     skos:inScheme dsbp:party-role ;
     skos:notation "loading-authorized-party" ;
     skos:prefLabel "Loading-Authorized Party"@en ;
+    skos:scopeNote "Use the terminal, products, accounts and dates that apply under the authorization. Carrier registration, driver qualifications and lifting records establish distinct facts."@en ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-role/payer> a skos:Concept ;
@@ -909,6 +1066,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-role .
 
 <https://w3id.org/ds-bp/ontology/party-type/organization> a skos:Concept ;
+    dcterms:source <https://www.rfc-editor.org/rfc/rfc6350.html> ;
     skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en ;
     skos:inScheme dsbp:party-type ;
     skos:notation "organization" ;
@@ -916,6 +1074,7 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:party-type .
 
 <https://w3id.org/ds-bp/ontology/party-type/person> a skos:Concept ;
+    dcterms:source <https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> ;
     skos:definition "A party that is a natural person."@en ;
     skos:inScheme dsbp:party-type ;
     skos:notation "person" ;
@@ -925,7 +1084,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/butane> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
     skos:definition "Butane, one of the gasoline blendstocks that the federal excise tax regulations on taxable fuel list."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "butane" ;
@@ -936,7 +1095,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/heavy-fuel-oil> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00010316> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00010316> ;
     skos:definition "Residual fuel oil: the heavier oils, known as No. 5 and No. 6 fuel oils, that remain after the distillate fuel oils and lighter hydrocarbons are distilled away in refinery operations."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "heavy-fuel-oil" ;
@@ -946,7 +1105,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/propane> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00320011> ;
     skos:definition "Consumer-grade propane: a normally gaseous paraffinic compound (C3H8), including all products covered by the Natural Gas Policy Act specifications for commercial use, HD-5 propane and ASTM Specification D 1835."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "propane" ;
@@ -956,7 +1115,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/toluene> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00140159> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00140159> ;
     skos:definition "Toluene, one of the gasoline blendstocks that the federal excise tax regulations on taxable fuel list."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "toluene" ;
@@ -966,7 +1125,7 @@ dsbp:Organization a owl:Class ;
 <https://w3id.org/ds-bp/ontology/product/xylene> a skos:Concept,
         dsbp:Product ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> ;
-    skos:broadMatch <https://openenergyplatform.org/ontology/oeo/OEO_00140159> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00140159> ;
     skos:definition "Mixed xylene, not including any separated isomer of xylene, one of the gasoline blendstocks that the federal excise tax regulations on taxable fuel list."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "xylene" ;
@@ -974,31 +1133,39 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:product .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/contact-for> a skos:Concept ;
-    skos:definition "One role is the contact for the other."@en ;
+    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> ;
+    skos:definition "A relationship in which the party in the originating role serves as the designated contact for the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "contact-for" ;
     skos:prefLabel "contact for"@en ;
+    skos:scopeNote "A contact designation establishes whom to contact. Any authority to represent the other party follows a separate authorization."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/guarantor-of> a skos:Concept ;
-    skos:definition "One role guarantees the other's obligations."@en ;
+    dcterms:source <https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf> ;
+    skos:definition "A relationship in which the party in the originating role guarantees specified obligations of the party in the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "guarantor-of" ;
     skos:prefLabel "guarantor of"@en ;
+    skos:scopeNote "Use the guarantee to determine the obligor and covered obligations. A parent relationship or a credit exposure roll-up alone supplies no guarantee."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/parent-of> a skos:Concept ;
+    dcterms:references <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     skos:definition "One role's party is the parent of the other's, for example a parent company and a subsidiary."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "parent-of" ;
     skos:prefLabel "parent of"@en ;
+    skos:scopeNote "Read this relationship from the parent in the originating role to the child in the destination role. Record the basis for the parent relationship. A GLEIF consolidation record identifies a direct or ultimate accounting parent and runs from the child to the parent. Guarantees and credit exposure roll-up require their own evidence."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/relationship-type/supplies> a skos:Concept ;
-    skos:definition "One role supplies product to the other."@en ;
+    dcterms:source <https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> ;
+    skos:definition "A relationship in which the party in the originating role supplies product to the destination role."@en ;
     skos:inScheme dsbp:relationship-type ;
     skos:notation "supplies" ;
     skos:prefLabel "supplies"@en ;
+    skos:scopeNote "Identify the party that provides the product. A seller may act on behalf of the supplier. This relationship covers product supply. Record actual deliveries through the applicable transaction or movement."@en ;
     skos:topConceptOf dsbp:relationship-type .
 
 <https://w3id.org/ds-bp/ontology/site-type/bulk-plant> a skos:Concept ;
@@ -1037,42 +1204,57 @@ dsbp:Organization a owl:Class ;
     skos:topConceptOf dsbp:site-type .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/invoice> a skos:Concept ;
-    skos:definition "An invoice."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Invoice-2.3.xsd> ;
+    skos:definition "A document that requests payment."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "invoice" ;
     skos:prefLabel "Invoice"@en ;
+    skos:scopeNote "Use this code for the party's billing context. Payment has its own context."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/order> a skos:Concept ;
-    skos:definition "A sales or purchase order."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd> ;
+    skos:definition "A commercial document that specifies goods or services ordered from a seller."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "order" ;
     skos:prefLabel "Order"@en ;
+    skos:scopeNote "UBL SalesOrderID records the seller's identifier, and UBL OrderResponse records acceptance, rejection or a counteroffer. Buyer and seller records may use different identifiers."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/payment> a skos:Concept ;
-    skos:definition "A payment."@en ;
+    dcterms:source <https://www.ecb.europa.eu/services/glossary/html/glossp.en.html> ;
+    skos:definition "A transfer of funds that settles all or part of an obligation to a payee."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "payment" ;
     skos:prefLabel "Payment"@en ;
+    skos:scopeNote "Use the strict sense of payment and include partial settlement. A payment order requests execution. A remittance advice records the details of a payment."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol> a skos:Concept ;
-    skos:definition "A movement ticket or a bill of lading."@en ;
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd>,
+        <https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf> ;
+    skos:definition "A movement document that records a receipt or delivery of goods or the details of their carriage."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "ticket-bol" ;
     skos:prefLabel "Ticket or BOL"@en ;
+    skos:scopeNote "A measurement ticket records receipt or delivery. A bill of lading records carriage details. A nomination supplies a plan. The measurement-ticket example comes from West Shore's shipper manual."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/trade> a skos:Concept ;
-    skos:definition "A trade captured in a deal: a buy, a sell or a storage rental."@en ;
+    dcterms:source <https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf>,
+        <https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf>,
+        <https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf> ;
+    skos:altLabel "Trade"@en ;
+    skos:definition "A commercial transaction recorded as a deal for a commodity purchase, commodity sale or contracted storage rental."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "trade" ;
-    skos:prefLabel "Trade"@en ;
+    skos:prefLabel "Commercial Deal"@en ;
+    skos:scopeNote "Use this code for a party role on the deal record. A storage rental establishes a service obligation. A commodity purchase or sale establishes a commodity obligation. Use the applicable context for a related order, invoice, payment or movement record."@en ;
     skos:topConceptOf dsbp:transaction-kind .
 
 <https://w3id.org/ds-bp/ontology/transaction-kind/transfer> a skos:Concept ;
-    skos:definition "A transfer captured in a deal: an exchange of products."@en ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf> ;
+    skos:definition "A transaction that records an exchange of products captured in a deal, or a documented transfer of title or custody of fuel or feedstock."@en ;
     skos:inScheme dsbp:transaction-kind ;
     skos:notation "transfer" ;
     skos:prefLabel "Transfer"@en ;
@@ -1100,7 +1282,10 @@ dsbp:Organization a owl:Class ;
 dsbp:Address a owl:Class ;
     rdfs:label "address"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A physical or postal location of a party, such as its registered office, a mailing address, a billing address or an operating location. It records its type, how it is used and the period it is valid for. A party can hold several addresses at once."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+    skos:definition "A record of a party's physical or postal address, such as a registered office, mailing address, billing address or operating address."@en ;
+    skos:scopeNote "Record the use and validity period of the address. A party can hold several addresses at the same time."@en .
 
 dsbp:Brand a owl:Class ;
     rdfs:label "brand"@en ;
@@ -1111,13 +1296,17 @@ dsbp:Brand a owl:Class ;
 dsbp:ContactPoint a owl:Class ;
     rdfs:label "contact point"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
+        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+    skos:definition "A telephone number, an email address or a fax number through which a party can be reached. It records its usage type and the period it is valid for."@en ;
+    skos:scopeNote "The UBL contact fields and vCard communication properties describe the means of contact. This module records the party's contact point, its usage type and its validity period."@en .
 
 dsbp:CustomerClass a owl:Class ;
     rdfs:label "customer class"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-18, What follows, item 5; the decision of 2026-10-21"@en ;
-    skos:definition "The assignment of a class from the customer-class list to a customer account, from a start date to an end date. A class describes how the customer buys: its role, its channel and its supply pattern."@en ;
-    skos:scopeNote "The class values are concepts of the customer-class scheme; this class is the dated assignment of one of them to one account."@en .
+    dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
+    skos:definition "A dated classification of an account according to how the customer buys."@en ;
+    skos:scopeNote "The class values are concepts of the customer-class scheme. The assignment records one value for one account, with a start date and an optional end date. The EIA glossary distinguishes purpose, delivery channel and volume for its reporting categories."@en .
 
 <https://w3id.org/ds-bp/ontology/customer-class/sales-to-end-users> a skos:Concept ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
@@ -1128,14 +1317,14 @@ dsbp:CustomerClass a owl:Class ;
     skos:topConceptOf dsbp:customer-class .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/section-63.11100> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR text as of 2026-11-30"@en ;
+    dcterms:hasVersion "Section version dated 2024-07-08 in the eCFR version history"@en ;
     dcterms:issued "2024-05-08"^^xsd:date ;
     dcterms:publisher "Environmental Protection Agency (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "40 CFR 63.11100, What definitions apply to this subpart? (subpart BBBBBB, gasoline distribution)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "eCFR text as of 2026-11-30"@en ;
+    dcterms:hasVersion "Section version dated 2016-12-22 in the eCFR version history"@en ;
     dcterms:issued "2011-01-24"^^xsd:date ;
     dcterms:publisher "Environmental Protection Agency (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "40 CFR 63.11132, What definitions apply to this subpart? (subpart CCCCCC, gasoline dispensing facilities)"@en ;
@@ -1150,7 +1339,9 @@ dsbp:CustomerClass a owl:Class ;
 dsbp:PartyRelationship a owl:Class ;
     rdfs:label "party relationship"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "A dated, typed link from one party role to another, such as parent of, guarantor of, supplies, credit roll-up or contact for."@en .
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    skos:definition "A dated relationship record that links two party roles and states the kind and direction of their relationship."@en ;
+    skos:scopeNote "Examples include parent of, guarantor of, supplies, credit roll-up and contact for. The relationship kind determines the meaning of each endpoint."@en .
 
 dsbp:SiteBrandAssignment a owl:Class ;
     rdfs:label "site brand assignment"@en ;
@@ -1164,7 +1355,7 @@ dsbp:SiteBrandAssignment a owl:Class ;
         dsbp:Product ;
     dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp>,
         <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
-    skos:closeMatch <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/OEO_00000286> ;
     skos:definition "A petroleum product family that includes finished motor gasoline and motor gasoline blending components (blendstocks)."@en ;
     skos:inScheme dsbp:product ;
     skos:notation "gasoline" ;
@@ -1175,12 +1366,15 @@ dsbp:SiteBrandAssignment a owl:Class ;
 dsbp:ExternalIdentifier a owl:Class ;
     rdfs:label "external identifier"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "An identifier of a party or of one of its roles, issued by an authority, an industry body or an earlier system, such as a tax identifier, a public-company identifier, an industry code or a legacy identifier. It records its issuer and its type."@en .
+    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> ;
+    skos:definition "An identifier assigned to a party or site by an authority, an industry body or a source system."@en ;
+    skos:scopeNote "Record the identifier type and, when available, the issuer. Use the Party or Site identifier link for the entity identified. Identifiers for standalone party roles need a separate design decision."@en .
 
 dsbp:PartyTransactionAssociation a owl:Class ;
     rdfs:label "party transaction association"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "The link of a party role, or of an account, to one transaction, with the role it played there. A transaction can be an order, a ticket or bill of lading, an invoice, a payment or a case, or a trade or transfer captured in a deal. It records the transaction reference, the role, the account and the period it is valid for."@en .
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf> ;
+    skos:definition "The link of a party role, or of an account, to one transaction, with the role it played there. A transaction can be an order, a ticket or bill of lading, an invoice, a payment or a case, a trade, a product exchange captured in a deal, or a documented transfer of title or custody of fuel or feedstock. It records the transaction reference, the role, the account and the period it is valid for."@en .
 
 dsbp:party-type a skos:ConceptScheme ;
     rdfs:label "party types"@en ;
@@ -1199,7 +1393,9 @@ dsbp:party-type a skos:ConceptScheme ;
 dsbp:Agreement a owl:Class ;
     rdfs:label "agreement"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
-    skos:definition "The commercial frame that party roles work under. It sets terms, pricing, volume, product scope, brand, territory, exclusivity and assignment rights. Its types overlap: one agreement can have several."@en .
+    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
+    skos:definition "A commercial arrangement that sets the terms or obligations under which parties act in their roles."@en ;
+    skos:scopeNote "An agreement can have several types. Its terms can set obligations for price, volume, product scope, territory, exclusivity, brand or assignment. The applicable terms establish purchase rights and conditions."@en .
 
 dsbp:contact-type a skos:ConceptScheme ;
     rdfs:label "contact types"@en ;
@@ -1231,8 +1427,9 @@ dsbp:operating-model a skos:ConceptScheme ;
 dsbp:PartyRole a owl:Class ;
     rdfs:label "party role"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-21"@en ;
-    skos:definition "A function one party performs in a business context, held from a start date to an end date. Customer roles and other roles sit side by side on the same party. Its role type comes from a governed list; a new role type needs a governance decision."@en ;
-    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5)."@en .
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    skos:definition "A dated role record for a function that one party performs in a business context."@en ;
+    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5). Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
 
 dsbp:Site a owl:Class ;
     rdfs:label "site"@en ;
@@ -1268,6 +1465,8 @@ dsbp:identifier-type a skos:ConceptScheme ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/identifier-type/industry-code>,
         <https://w3id.org/ds-bp/ontology/identifier-type/legacy-identifier>,
         <https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier>,
+        <https://w3id.org/ds-bp/ontology/identifier-type/legal-entity-identifier>,
+        <https://w3id.org/ds-bp/ontology/identifier-type/securities-filer-identifier>,
         <https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier> .
 
 dsbp:relationship-type a skos:ConceptScheme ;
@@ -1291,7 +1490,8 @@ dsbp:site-type a skos:ConceptScheme ;
 dsbp:Party a owl:Class ;
     rdfs:label "party"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
-    skos:closeMatch foaf:Agent ;
+    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+    rdfs:seeAlso foaf:Agent ;
     skos:definition "A person or an organization, as one identity, whatever roles it plays. It has a legal name, a status and a period it is valid for. Each party is a person or an organization, never both."@en ;
     skos:scopeNote "Customer is not a kind of party. A party becomes a customer by holding a customer role exercised within a customer account."@en .
 
@@ -1306,7 +1506,7 @@ dsbp:agreement-type a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> .
 
 <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last amended by T.D. 9346, 72 FR 41223; eCFR text as of 2026-11-30"@en ;
+    dcterms:hasVersion "Section version dated 2014-10-29 in the eCFR version history"@en ;
     dcterms:issued "2007-07-27"^^xsd:date ;
     dcterms:publisher "Internal Revenue Service, U.S. Department of the Treasury (eCFR, Office of the Federal Register)"@en ;
     dcterms:title "26 CFR 48.4081-1, Taxable fuel; definitions"@en ;
@@ -1355,18 +1555,12 @@ dsbp:transaction-kind a skos:ConceptScheme ;
     dcterms:title "EANCOM 2002 S3, Part III, data element 3035 Party function code qualifier"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://www.law.cornell.edu/uscode/text/15/2801> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "current text as read on the access date"@en ;
-    dcterms:publisher "U.S. Congress (U.S. Code text via Cornell LII)"@en ;
-    dcterms:title "15 U.S.C. 2801, Definitions (Petroleum Marketing Practices Act)"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 dsbp:Product a owl:Class ;
     rdfs:label "product"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-23"@en ;
     dcterms:source <https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf> ;
     skos:definition "A petroleum product or grade that is bought or sold: a product obtained from the processing of crude oil, natural gas and other hydrocarbon compounds. Contract terms are set per product, so specialty buyers are told apart by an agreement's product scope."@en ;
-    skos:scopeNote "Its values are refined petroleum products and blendstocks, each defined from a public statistical or tax source, in the products code list, mapped with SKOS to the Open Energy Ontology where a class fits (OEO v2.14.0, released 2026-10-08), and given its PIDX product family where one fits."@en .
+    skos:scopeNote "Its values are refined petroleum products and blendstocks, each defined from a public statistical or tax source, in the products code list, with Open Energy Ontology correspondences recorded in the Party mapping table where a class fits (OEO v2.14.0, released 2026-10-08), and given its PIDX product family where one fits."@en .
 
 dsbp:product a skos:ConceptScheme ;
     rdfs:label "products"@en ;
@@ -1412,5 +1606,356 @@ dsbp:party-role a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/party-role/supplier>,
         <https://w3id.org/ds-bp/ontology/party-role/surety>,
         <https://w3id.org/ds-bp/ontology/party-role/terminal-operator>,
-        <https://w3id.org/ds-bp/ontology/party-role/throughput-holder> .
+        <https://w3id.org/ds-bp/ontology/party-role/throughput-holder>,
+        <https://w3id.org/ds-bp/ontology/party-role/transferee>,
+        <https://w3id.org/ds-bp/ontology/party-role/transferor> .
 
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3"@en ;
+    dcterms:issued "2021-06-15"^^xsd:date ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "Universal Business Language 2.3 Common Aggregate Components"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://semiceu.github.io/Core-Person-Vocabulary/releases/2.1.0/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.1.0"@en ;
+    dcterms:issued "2023-05-15"^^xsd:date ;
+    dcterms:publisher "European Commission SEMIC"@en ;
+    dcterms:title "Core Person Vocabulary"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.rfc-editor.org/rfc/rfc6350.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "RFC 6350"@en ;
+    dcterms:publisher "Internet Engineering Task Force"@en ;
+    dcterms:title "vCard Format Specification"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/party-role/transferee> a skos:Concept ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf> ;
+    skos:definition "A transaction role held by the party that receives title or custody of fuel or feedstock in the recorded transfer."@en ;
+    skos:inScheme dsbp:party-role ;
+    skos:notation "transferee" ;
+    skos:prefLabel "Transferee"@en ;
+    skos:scopeNote "Identify the transfer and the recorded title or custody evidence. Use a separate sale, carrier or delivery role where its own facts support it. The regulatory example covers applicable RFS transfers. An evidence query should distinguish a confirmed false condition from an unrecorded one."@en ;
+    skos:topConceptOf dsbp:party-role .
+
+<https://w3id.org/ds-bp/ontology/party-role/transferor> a skos:Concept ;
+    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf> ;
+    skos:definition "A transaction role held by the party that transfers title or custody of fuel or feedstock in the recorded transfer."@en ;
+    skos:inScheme dsbp:party-role ;
+    skos:notation "transferor" ;
+    skos:prefLabel "Transferor"@en ;
+    skos:scopeNote "Identify the transfer and the recorded title or custody evidence. Use a separate sale, carrier or delivery role where its own facts support it. The regulatory example covers applicable RFS transfers. An evidence query should distinguish a confirmed false condition from an unrecorded one."@en ;
+    skos:topConceptOf dsbp:party-role .
+
+<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Title 40, volume 19, revised July 1, 2025"@en ;
+    dcterms:publisher "Office of the Federal Register, National Archives and Records Administration"@en ;
+    dcterms:title "40 CFR 80.1453, Product transfer document requirements for the RFS program"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://uscode.house.gov/us/usc/t15/s2801/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Title 15, §2801, online U.S. Code as read on 2026-12-08"@en ;
+    dcterms:publisher "Office of the Law Revision Counsel, U.S. House of Representatives"@en ;
+    dcterms:title "15 U.S.C. §2801, Definitions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025-08-01"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Commons Ontology Library: Parties and Situations"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.omg.org/spec/Commons/RolesAndCompositions.ttl> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023-08-01 version IRI"@en ;
+    dcterms:publisher "Object Management Group"@en ;
+    dcterms:title "Commons Ontology Library: Roles and Compositions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://xmlns.com/foaf/spec/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "0.99, Paddington Edition"@en ;
+    dcterms:issued "2014-01-14"^^xsd:date ;
+    dcterms:publisher "Dan Brickley and Libby Miller"@en ;
+    dcterms:title "FOAF Vocabulary Specification"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx> a dcterms:BibliographicResource ;
+    dcterms:description "Families sheet, first-level categories. Rows 32 and 35 distinguish stock oils reserved from PIDX use and No. 2 ultra-low-sulfur diesel."@en ;
+    dcterms:hasVersion "Document 04-101-15-45-2010, Active sheet V, Families sheet 2015-09-29"@en ;
+    dcterms:publisher "PIDX, Inc."@en ;
+    dcterms:title "PIDX Downstream Product Codes"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "1.1"@en ;
+    dcterms:publisher "OASIS UBL distribution; UN/CEFACT CCTS"@en ;
+    dcterms:title "CCTS Core Component Type Schema Module"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://ref.gs1.org/standards/cbv/2.0.0/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Release 2.0, June 2022, §7.3"@en ;
+    dcterms:publisher "GS1"@en ;
+    dcterms:title "Core Business Vocabulary Standard"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://ref.gs1.org/standards/epcis/2.0.0/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Release 2.0, June 2022, §7.3.6.3"@en ;
+    dcterms:publisher "GS1"@en ;
+    dcterms:title "EPCIS Standard"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/en/organizational-identity/become-an-lei-issuer> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page as read 2026-12-08"@en ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "Become an LEI Issuer"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "LEI-CDF 3.1, 2021-03-04"@en ;
+    dcterms:issued "2021-03-04"^^xsd:date ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "LEI Common Data File Format Schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Fusion Cloud SOAP Web Services, CustomerClassCode, as read"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Trading Community Customer Billing Account"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Customer Care and Billing 2.6.4, Service Agreement"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Defining Customer Options"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Dynamics 365 Finance, Account statuses, as read"@en ;
+    dcterms:publisher "Microsoft"@en ;
+    dcterms:title "Credit management setup"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Online chapter 2, §2.2, as read"@en ;
+    dcterms:publisher "NASA"@en ;
+    dcterms:title "NASA Systems Engineering Handbook: Fundamentals of Systems Engineering"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "E13461-06, Bill-To Information"@en ;
+    dcterms:publisher "Oracle"@en ;
+    dcterms:title "Oracle Quoting User Guide - Customers and Relationships"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.eia.gov/survey/form/eia_820/instructions.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "OMB 1905-0165 expires 31 July 2029"@en ;
+    dcterms:publisher "US Energy Information Administration"@en ;
+    dcterms:title "EIA-820 Annual Refinery Report instructions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.epa.gov/system/files/documents/2021-07/appendix_c_permitapplication.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2012 appendix"@en ;
+    dcterms:issued "2012-09"^^xsd:gYearMonth ;
+    dcterms:publisher "US Environmental Protection Agency"@en ;
+    dcterms:title "Appendix C Sample Permit Application Form"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.legislation.gov.uk/ukpga/2006/46/section/86> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Section 86 revised text as read 8 December 2026"@en ;
+    dcterms:publisher "Statute Law Database"@en ;
+    dcterms:title "Companies Act 2006 section 86 - Duty to ensure registered office at appropriate address"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Invoice-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 InvoiceType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Invoice schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-Order-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 OrderType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Order schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ecb.europa.eu/services/glossary/html/glossp.en.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Payment entries 362 and 363"@en ;
+    dcterms:publisher "European Central Bank"@en ;
+    dcterms:title "ECB glossary - Payment"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/maindoc/UBL-BillOfLading-2.3.xsd> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.3 BillOfLadingType"@en ;
+    dcterms:publisher "OASIS"@en ;
+    dcterms:title "OASIS UBL 2.3 Bill of Lading schema"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "June 2017 sections 2.1 and 4.3"@en ;
+    dcterms:issued "2017-06"^^xsd:gYearMonth ;
+    dcterms:publisher "West Shore Pipe Line Company"@en ;
+    dcterms:title "West Shore Pipe Line Company Shippers Manual"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gibsonenergy.com/wp-content/uploads/2024/02/Gibson-Energy-2023-Annual-Information-Form-vF.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2023 filing pp. 23 and 25"@en ;
+    dcterms:publisher "Gibson Energy"@en ;
+    dcterms:title "Gibson Energy 2023 Annual Information Form"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2018 report pp. 5 22 and 28"@en ;
+    dcterms:publisher "Marquard & Bahls"@en ;
+    dcterms:title "Marquard & Bahls Annual Report 2018"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2022 report pp. 10 17 and 111"@en ;
+    dcterms:publisher "Royal Vopak"@en ;
+    dcterms:title "Vopak Annual Report 2022"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "No. 17-60081 sections I and III"@en ;
+    dcterms:issued "2019-03-11"^^xsd:date ;
+    dcterms:publisher "U.S. Court of Appeals for the Ninth Circuit"@en ;
+    dcterms:title "In re Pettit Oil Co."@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Bethel Parts I and II"@en ;
+    dcterms:issued "2022-08-10"^^xsd:date ;
+    dcterms:publisher "Crowley Fuels LLC"@en ;
+    dcterms:title "Schedule of Terminal Storage and Throughput Rates"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.irs.gov/pub/irs-pdf/p5647.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publication 5647 revision June 2022 section E"@en ;
+    dcterms:issued "2022-06-01"^^xsd:date ;
+    dcterms:publisher "U.S. Internal Revenue Service"@en ;
+    dcterms:title "Petroleum Refining Audit Technique Guide"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Sample sections 1 5.1 and 17.1"@en ;
+    dcterms:publisher "SFPP L.P. through Kinder Morgan"@en ;
+    dcterms:title "SFPP Terminaling Agreement"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "September 2016 sections 11 12 and 15"@en ;
+    dcterms:issued "2016-09-01"^^xsd:date ;
+    dcterms:publisher "U.S. Oil & Refining Co."@en ;
+    dcterms:title "General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Published agreement dated 2022-06-21"@en ;
+    dcterms:issued "2022-06-21"^^xsd:date ;
+    dcterms:publisher "Valero Marketing and Supply Company"@en ;
+    dcterms:title "Valero Carrier Access Agreement"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
+<https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, section I.d.iii, printed p. 3"@en ;
+    dcterms:publisher "U.S. Venture Inc."@en ;
+    dcterms:title "U.S. Venture Terminalling Agreement General Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, Accounts steps 5–7 and Assigning Carrier to Customer/Accounts"@en ;
+    dcterms:publisher "Kinder Morgan"@en ;
+    dcterms:title "TABS Setup"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+<https://www.gov.uk/find-utr-number> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Public update of 16 January 2017"@en ;
+    dcterms:publisher "UK Government"@en ;
+    dcterms:title "Find your UTR number"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.irs.gov/tin/taxpayer-identification-numbers-tin> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher page reviewed 11 June 2026"@en ;
+    dcterms:publisher "Internal Revenue Service"@en ;
+    dcterms:title "Taxpayer identification numbers (TIN)"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.census.gov/naics/reference_files_tools/NAICS_Update_Process_Fact_Sheet.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher PDF, page 1, 2027 revision schedule"@en ;
+    dcterms:publisher "U.S. Census Bureau"@en ;
+    dcterms:title "NAICS Update Process Fact Sheet"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.iata.org/en/services/data/travel-agent/global-data-products/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher FAQ, What are IATA Codes and why are they important?"@en ;
+    dcterms:publisher "International Air Transport Association"@en ;
+    dcterms:title "Global Data Products"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ampol.com.au/business/products-and-services/fuel-cards/ampolcard/terms-and-conditions> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher terms as read, clauses 6.3(b) to (d) and 10.1(a)"@en ;
+    dcterms:publisher "Ampol"@en ;
+    dcterms:title "AmpolCard and Bulk Facility Terms and Conditions"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.wexinc.com/motorpass/app-terms-conditions/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Card terms as read, clauses 10.1(a), 11.5(a) and 11.6"@en ;
+    dcterms:publisher "WEX Australia"@en ;
+    dcterms:title "WEX Motorpass Card Terms"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.esma.europa.eu/sites/default/files/library/esma65-11-1193_firds_reference_data_reporting_instructions_v2.1.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "ESMA 65-11-1193, document control version 2.3, sections 2.3.4.2.1 and 2.3.4.2.5"@en ;
+    dcterms:issued "2020-09-17"^^xsd:date ;
+    dcterms:publisher "European Securities and Markets Authority"@en ;
+    dcterms:title "Reporting Instructions for the FIRDS Reference Data System"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.govinfo.gov/content/pkg/FR-2024-12-27/pdf/2024-30494.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Federal Register Volume 89 No. 248, printed p. 106204"@en ;
+    dcterms:issued "2024-12-27"^^xsd:date ;
+    dcterms:publisher "Securities and Exchange Commission"@en ;
+    dcterms:title "EDGAR Filer Access and Account Management"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher directory documentation as read, ACT Symbol"@en ;
+    dcterms:publisher "Nasdaq"@en ;
+    dcterms:title "Symbol Directory Definitions"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Publisher introduction as read on the access date"@en ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "Introducing the Legal Entity Identifier (LEI)"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2025 release, BuyerCustomerParty and SellerSupplierParty"@en ;
+    dcterms:publisher "OpenPeppol"@en ;
+    dcterms:title "Peppol Order transaction 3.7, syntax tree"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2025 release, section 2.2"@en ;
+    dcterms:publisher "OpenPeppol"@en ;
+    dcterms:title "Peppol BIS Ordering 3.3"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://api.usaspending.gov/docs/endpoints> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "API v2 endpoint list, Recipient children"@en ;
+    dcterms:publisher "U.S. Department of the Treasury"@en ;
+    dcterms:title "USAspending API Endpoints"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "FHIR Release 5, version 5.0.0, code old"@en ;
+    dcterms:publisher "Health Level Seven International"@en ;
+    dcterms:title "IdentifierUse"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .
+
+<https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Forum FAQ, PDF pp. 1 to 4 and 9"@en ;
+    dcterms:publisher "U.S. General Services Administration"@en ;
+    dcterms:title "Unique Entity ID (SAM) Frequently Asked Questions"@en ;
+    dsbp:accessDate "2026-12-09"^^xsd:date .

@@ -1,0 +1,42 @@
+# Q67. What commodity, specification and quotation terms apply to each market observation?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?observation ?price ?profile ?commodity ?specification ?marketLocation ?deliveryTerms ?marker
+       ?assessedFor ?deliveryPeriod ?unit ?currency ?currencyNotApplicable ?source ?methodologyVersion WHERE {
+  ?observation rdf:type/rdfs:subClassOf* dsbp:MarketObservation ;
+      dsbp:observationOf ?price ;
+      dsbp:assessedFor ?assessedFor ;
+      dsbp:priceUnit ?unit ;
+      dcterms:source ?source ;
+      dsbp:methodologyVersion ?methodologyVersion .
+  FILTER(isIRI(?observation) && isIRI(?price))
+  OPTIONAL { ?observation dsbp:deliveryPeriod ?deliveryPeriod . }
+  OPTIONAL {
+    ?observation dsbp:quotationProfile ?profile .
+    ?price dcterms:source ?source .
+    ?profile rdf:type/rdfs:subClassOf* dsbp:MarketQuotationProfile ;
+        dsbp:profilePriceDefinition ?price ;
+        dcterms:source ?source ;
+        dsbp:profileMethodologyVersion ?methodologyVersion ;
+        dsbp:quotedCommodity ?commodity ;
+        dsbp:quotedSpecification ?specification .
+    FILTER(isIRI(?profile))
+    OPTIONAL { ?profile dsbp:quotationLocation ?marketLocation . }
+    OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?deliveryTerms . }
+    OPTIONAL {
+      SELECT DISTINCT ?profile ?price ?source ?marker WHERE {
+        ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential .
+        ?profile dsbp:differentialMarker ?marker ;
+            dsbp:profilePriceDefinition ?price ; dcterms:source ?source .
+        ?marker rdf:type/rdfs:subClassOf* dsbp:MarketPriceDefinition ; dcterms:source ?source .
+        FILTER(isIRI(?marker) && ?marker != ?price)
+      }
+    }
+    OPTIONAL { ?profile dsbp:quotationCurrency ?currency . }
+    OPTIONAL { ?profile dsbp:currencyNotApplicable ?currencyNotApplicable . }
+  }
+}
+ORDER BY ?observation ?commodity ?specification ?marketLocation ?deliveryTerms

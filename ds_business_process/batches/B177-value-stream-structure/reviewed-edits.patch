@@ -1,0 +1,143 @@
+diff --git a/migration/value-stream-approved.txt b/migration/value-stream-approved.txt
+index 7948f842959f8d023151f7bec809a9cccb7d3756..5b43f3bd6b65755bc3131068e912505adb00f074 100644
+--- a/migration/value-stream-approved.txt
++++ b/migration/value-stream-approved.txt
+@@ -155,6 +155,7 @@ https://www.isda.org/a/d0DDE/commoditieslifecycleevents-april-25.pdf
+ https://www.legislation.gov.au/F2017L00223/2025-02-22/2025-02-22/text/original/epub/OEBPS/document_1/document_1.html
+ https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf
+ https://www.omg.org/spec/BPMN/2.0.2/PDF
++https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf
+ https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/
+ https://www.phillips66lubricants.com/terms-conditions/
+ https://www.rfsuny.org/media/rfsuny/procedures/cash_monitoring-reconciling-unapplied-cash-receipts_pro.pdf
+diff --git a/migration/value-stream-term-map.csv b/migration/value-stream-term-map.csv
+index 904da5b44a8a6da68b3f2d67d055892af6811bbf..74099b44fb537a594b0635f08130d51aa7a27822 100644
+--- a/migration/value-stream-term-map.csv
++++ b/migration/value-stream-term-map.csv
+@@ -1,10 +1,10 @@
+ baseline_iri,new_iri,status,note
+-https://w3id.org/mpc/ontology/modules/value-stream/Capability,https://w3id.org/ds-bp/ontology/Capability,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/MeasureLink,https://w3id.org/ds-bp/ontology/MeasureLink,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/Capability,https://w3id.org/ds-bp/ontology/Capability,retained,Definition retained with published design evidence for ability (DSBP-DEC-0308)
++https://w3id.org/mpc/ontology/modules/value-stream/MeasureLink,https://w3id.org/ds-bp/ontology/MeasureLink,retained,Definition retained with cited association design rationale (DSBP-DEC-0308)
+ https://w3id.org/mpc/ontology/modules/value-stream/MeasureRelationship,https://w3id.org/ds-bp/ontology/MeasureRelationship,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/Stage,https://w3id.org/ds-bp/ontology/Stage,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/ValueStream,https://w3id.org/ds-bp/ontology/ValueStream,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/ValueStreamProcess,https://w3id.org/ds-bp/ontology/ValueStreamProcess,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/Stage,https://w3id.org/ds-bp/ontology/Stage,modified,Grouping and presentation order clarified (DSBP-DEC-0308)
++https://w3id.org/mpc/ontology/modules/value-stream/ValueStream,https://w3id.org/ds-bp/ontology/ValueStream,modified,Stakeholder outcome and hierarchy boundary clarified (DSBP-DEC-0308)
++https://w3id.org/mpc/ontology/modules/value-stream/ValueStreamProcess,https://w3id.org/ds-bp/ontology/ValueStreamProcess,retained,Definition retained with contextual design rationale (DSBP-DEC-0308)
+ https://w3id.org/mpc/ontology/modules/value-stream/alignsToProcessGroup,https://w3id.org/ds-bp/ontology/alignsToProcessGroup,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147."
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/commercial-risk-position-management,https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0148."
+@@ -107,7 +107,7 @@ https://w3id.org/mpc/ontology/modules/value-stream/process/terminal-transport-op
+ https://w3id.org/mpc/ontology/modules/value-stream/produces,https://w3id.org/ds-bp/ontology/produces,modified,Allows both process placements under DSBP-DEC-0167. Data Product shapes check endpoints.
+ https://w3id.org/mpc/ontology/modules/value-stream/realizes,https://w3id.org/ds-bp/ontology/realizes,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/relationship,https://w3id.org/ds-bp/ontology/relationship,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/sequence,https://w3id.org/ds-bp/ontology/sequence,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/sequence,https://w3id.org/ds-bp/ontology/sequence,modified,Integer position is presentation order starting at 1 (DSBP-DEC-0308)
+ https://w3id.org/mpc/ontology/modules/value-stream/sourceDomain,,excluded,"free text copied from 1.2's source files, the same word on both streams; a stream's area follows from the core processes it realizes (question 10) (DSBP-DEC-0109)"
+ https://w3id.org/mpc/ontology/modules/value-stream/stage/execution-operations,https://w3id.org/ds-bp/ontology/stage/execution-operations,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147. Scope qualified under DSBP-DEC-0159."
+ https://w3id.org/mpc/ontology/modules/value-stream/stage/market-strategy-formation,https://w3id.org/ds-bp/ontology/stage/market-strategy-formation,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146. Scope qualified under DSBP-DEC-0160."
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index 85595cdac02290577d169de2c0ddef23f3e659d2..9dad06e2e55d2fa24286476d3867ae1e9848b1b0 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -50,7 +50,8 @@
+     "DSBP-DEC-0159",
+     "DSBP-DEC-0160",
+     "DSBP-DEC-0167",
+-    "DSBP-DEC-0176"
++    "DSBP-DEC-0176",
++    "DSBP-DEC-0308"
+   ],
+   "questions": {
+     "10": [
+@@ -64,10 +65,10 @@
+     "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
+     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
+   },
+-  "triples": 1556,
++  "triples": 1574,
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+-    "value-stream.ttl": "50fe0a52c154dcbd75f16f8566b66db05dfc4543194b594b89f0d8dd9606c874"
++    "value-stream.ttl": "b637dfe71cadba96db9c7688e63dff06b754fe3730aeb82ceb49835c03f1b7cb"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index 484a61df8dcc3e527877df544e17cf860e23de67..bea81d14471f28012e596be4aa26e12f087ccffc 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -101,10 +101,13 @@ dsbp:relationship a owl:ObjectProperty ;
+
+ dsbp:sequence a owl:DatatypeProperty ;
+     rdfs:label "sequence"@en ;
++    dcterms:bibliographicCitation "DSBP-DEC-0308. Reviewed presentation order for the Commercial Hydrocarbon Lifecycle and Order to Cash."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+     rdfs:domain dsbp:Stage ;
+     rdfs:range xsd:integer ;
+-    skos:definition "The stage's position in its value stream, from 1."@en .
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
++    skos:definition "The stage's presentation position within its value stream, starting at 1."@en ;
++    skos:scopeNote "The integer and its starting value are local presentation choices. The cited cards supply a grouping comparison. An explicit flow record and its evidence establish an operational handoff."@en .
+
+ <https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle> a dsbp:ValueStream ;
+     dcterms:source <https://bp.com/content/dam/bp/business-sites/en/global/bp-supply-trading-and-shipping/documents/goa-gtc-2020.pdf>,
+@@ -1283,6 +1286,7 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+
+ dsbp:MeasureLink a owl:Class ;
+     rdfs:label "measure link"@en ;
++    dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for a named measure, a relationship code and a citation that supports the association."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18"@en ;
+     skos:definition "A cited link between a value-stream process and a measure of the kpi module, with the kind of relationship. Context for where the measure is used, not a KPI designation and not a certification of the process."@en .
+
+@@ -1557,8 +1561,10 @@ dsbp:MeasureRelationship a skos:ConceptScheme ;
+
+ dsbp:ValueStream a owl:Class ;
+     rdfs:label "value stream"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     dcterms:bibliographicCitation "1.2's value-stream schema; 1.2's ontology playbook, Step 7; 1.2's decision of 2026-10-19"@en ;
+-    skos:definition "An end-to-end sequence of stages that delivers an outcome, from a trigger, cutting across the process hierarchy. It references processes; it is never their parent."@en .
++    skos:definition "An end-to-end arrangement of work in stages that delivers an outcome for a customer or other stakeholder. The stream references the processes that do the work."@en ;
++    skos:scopeNote "Stakeholders include end users. The stream records triggers and groups work in presentation order across the process hierarchy. Core process references preserve their hierarchy."@en .
+
+ <https://w3id.org/ds-bp/ontology/capability/otc-cash-application> a dsbp:Capability ;
+     dcterms:source <https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/Accounts-Receivable-and-Reimbursement-Reconciliation.pdf>,
+@@ -1720,8 +1726,11 @@ dsbp:ValueStream a owl:Class ;
+
+ dsbp:Stage a owl:Class ;
+     rdfs:label "value-stream stage"@en ;
++    dcterms:bibliographicCitation "DSBP-DEC-0308. Reviewed stage groupings for the Commercial Hydrocarbon Lifecycle and Order to Cash."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+-    skos:definition "One step of a value stream, in a fixed sequence, grouping the value-stream processes done in it."@en .
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
++    skos:definition "A part of a value stream that groups related units of work and has a position in the stream's presentation order."@en ;
++    skos:scopeNote "ArchiMate supplies a design comparison for grouping work. This model uses presentation order for navigation. An explicit flow record and its evidence establish an operational handoff."@en .
+
+ <https://docs.oasis-open.org/ubl/os-UBL-2.3/UBL-2.3.html> a dcterms:BibliographicResource ;
+     dcterms:description "Order and Order Response (§§ 3.2.46 and 3.2.49), Order Change and Order Cancellation (§§ 2.3.3.4.5 and 2.3.3.4.6), despatch and receipt (§§ 2.3.5.1.1 and 2.3.5.1.3). § 2.3.3.3 describes the quotation exchange and § 2.3.7.1 describes invoicing and self-billing. § 2.3.7.1.3.1 describes when to use an additional invoice, credit note or debit note. § 2.3.2.1.1 distinguishes order forecasts from sales forecasting and firm demand."@en ;
+@@ -1733,11 +1742,21 @@ dsbp:Stage a owl:Class ;
+
+ dsbp:Capability a owl:Class ;
+     rdfs:label "capability"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
+-    skos:definition "An enduring ability the business needs, which a value stream's stages use and which processes realize. Reusable across value streams."@en .
++    skos:definition "An enduring ability the business needs, which a value stream's stages use and which processes realize. Reusable across value streams."@en ;
++    skos:scopeNote "ArchiMate provides design evidence for the ability. The reference model defines how stages and processes use the capability."@en .
+
+ dsbp:ValueStreamProcess a owl:Class ;
+     rdfs:label "value-stream process"@en ;
++    dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
+     skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
+
++
++<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
++    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
++    dcterms:publisher "The Open Group"@en ;
++    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date ;
++    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en .

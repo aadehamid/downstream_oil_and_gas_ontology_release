@@ -1,0 +1,36 @@
+# Which product, specifications and delivery terms identify each Chicago physical biofuel price?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?price ?profile ?source ?version ?basis ?commodity ?specification ?location ?terms ?currency ?identifier
+       ?priceCitesMethod ?profileLocation ?currencyNotApplicable WHERE {
+  ?price a dsbp:MarketPrice ;
+    dsbp:region ?location ;
+    dsbp:priceBasis ?basis .
+  VALUES ?basis { <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> <https://w3id.org/ds-bp/ontology/price-basis/derived-fixed-price> }
+  VALUES ?location {
+    <https://w3id.org/ds-bp/ontology/region/chicago>
+    <https://w3id.org/ds-bp/ontology/region/chicago-kinder-morgan-argo>
+    <https://w3id.org/ds-bp/ontology/region/platts-chicago-biofuel-barge-system>
+    <https://w3id.org/ds-bp/ontology/region/opis-chicago-sme-rail-terminals>
+  }
+  FILTER EXISTS {
+    ?candidate dsbp:profilePriceDefinition ?price ; dsbp:quotedCommodity ?scopeCommodity .
+    VALUES ?scopeCommodity {
+      <https://w3id.org/ds-bp/ontology/commodity/biodiesel>
+      <https://w3id.org/ds-bp/ontology/commodity/fuel-ethanol>
+    }
+  }
+  ?profile dsbp:profilePriceDefinition ?price .
+  OPTIONAL { ?profile dcterms:source ?source }
+  OPTIONAL { ?profile dsbp:profileMethodologyVersion ?version }
+  OPTIONAL { ?profile dsbp:quotedCommodity ?commodity }
+  OPTIONAL { ?profile dsbp:quotedSpecification ?specification }
+  OPTIONAL { ?profile dsbp:quotationLocation ?profileLocation }
+  OPTIONAL { ?profile dsbp:quotationDeliveryTerms ?terms }
+  OPTIONAL { ?profile dsbp:quotationCurrency ?currency }
+  OPTIONAL { ?profile dsbp:currencyNotApplicable ?currencyNotApplicable }
+  OPTIONAL { ?profile dcterms:identifier ?identifier }
+  BIND(IF(BOUND(?source), EXISTS { ?price dcterms:source ?source }, false) AS ?priceCitesMethod)
+}
+ORDER BY ?price ?profile

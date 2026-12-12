@@ -14,6 +14,10 @@ Checks (references/design-rules.md and references/inputs.md):
              property has exactly one rdfs:range, an IRI other than rdfs:Literal and rdfs:Resource; a
              datatype property's range is a row of the XSD to Cypher table; an object property's
              range is not a datatype
+  shape-object-target
+             an explicitly configured object property with no RDFS range has exactly one direct,
+             active IRI-and-class constraint in the named shape targeting every subject of that
+             property. The data already types its objects as members of that class
   rule-2     every own property the data uses as a predicate is the sh:path of a property shape that
              an applied shape uses, and that property shape states sh:minCount or sh:maxCount. A shape
              is applied when it is not deactivated and has any target (sh:targetClass, sh:targetNode, sh:targetSubjectsOf,
@@ -30,8 +34,8 @@ Checks (references/design-rules.md and references/inputs.md):
   rule-5     no two terms share a value of the configured lpg_name_property (when one is configured)
   refusal    no plain or xsd:string literal ends like a language tag, and every xsd:decimal survives
              as a double (references/pipeline.md, rule 3)
-  inputs     with --releases: each module's pin is an X.Y.Z release and its newest release folder
-             (<folder>/<module>/<X.Y.Z>/)
+  inputs     with --releases: each module's pin matches the newest eligible package folder.
+             With --candidate this includes pre-release versions. The checker also verifies the selected paths before parsing.
   exceptions a rule-1, rule-2 or rule-5 failure whose exact message is a key of release_exceptions is
              allowed (a key may name terms by full IRI or by CURIE); a listed exception that no longer occurs, has an empty fix, or names a failure
              of any other check, fails
@@ -58,6 +62,7 @@ from decimal import Decimal, InvalidOperation
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
 
+from package_selection import candidate_inputs, check_package_pins
 from shell import q
 
 KINDS = (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
@@ -73,7 +78,6 @@ PROPERTY_AXIOMS = (RDFS.domain, RDFS.range, RDFS.subPropertyOf)
 CLASS_OBJECTS = (RDFS.subClassOf, RDFS.domain, RDFS.range, OWL.equivalentClass, OWL.disjointWith)
 CLASS_KINDS = (OWL.Class, RDFS.Class)
 # A release folder's name: X.Y.Z, or a correction to a release, X.Y.Z-correction.N, which is newer than X.Y.Z.
-SEMVER = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:-correction\.(\d+))?")   # applied with fullmatch
 # A string that ends like a BCP 47 language tag: n10s's keepLangTag stores "text@en", so such a
 # source string cannot be told apart from a tagged one on the way back.
 LANG_TAG_SUFFIX = re.compile(r"@[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*$")
@@ -123,6 +127,18 @@ class Config:
         if not isinstance(own, list) or not own:
             raise ConfigError('"own_namespaces" must be a non-empty list')
         self.own = tuple(str(n) for n in own)
+        targets = raw.get("shape_object_targets", {})
+        if not isinstance(targets, dict):
+            raise ConfigError('"shape_object_targets" must map object properties to their shape and class')
+        self.shape_targets = {}
+        for name, target in targets.items():
+            if (not isinstance(target, dict) or set(target) != {"shape", "class"}
+                    or not all(isinstance(value, str) and value.strip() for value in target.values())):
+                raise ConfigError(f"{name}: specify one shape and one class")
+            predicate = self.expand(name)
+            if not str(predicate).startswith(self.own) or predicate in self.shape_targets:
+                raise ConfigError(f"{name}: shape target must name a distinct property in an own namespace")
+            self.shape_targets[predicate] = self.expand(target["shape"]), self.expand(target["class"])
         self.qualified = []
         for rel in raw.get("qualified_relations", []):
             if not isinstance(rel, dict) or "class" not in rel:
@@ -273,6 +289,40 @@ def check_rule_1(data, cfg, props):
     return fails
 
 
+def check_shape_object_targets(data, shapes, cfg):
+    """Check configured shape constraints against asserted data, without adding an RDF range."""
+    fails = []
+    for predicate, (node_shape, target) in sorted(cfg.shape_targets.items()):
+        name = cfg.short(predicate)
+        kinds = {kind for kind in KINDS if (predicate, RDF.type, kind) in data}
+        if kinds != {OWL.ObjectProperty} or (predicate, RDFS.range, None) in data:
+            fails.append(("shape-object-target", f"{name}: expected only an object property kind and no RDFS range"))
+            continue
+        matching = {ps for ps in shapes.objects(node_shape, SH.property) if (ps, SH.path, predicate) in shapes}
+        if (len(matching) != 1 or (node_shape, RDF.type, SH.NodeShape) not in shapes
+                or (node_shape, SH.targetSubjectsOf, predicate) not in shapes
+                or target in VAGUE_RANGES or is_datatype(target, data)):
+            fails.append(("shape-object-target",
+                          f"{name}: expected one applied shape for the configured object class"))
+            continue
+        property_shape, = matching
+        if (set(shapes.objects(property_shape, SH.path)) != {predicate}
+                or set(shapes.objects(property_shape, SH["class"])) != {target}
+                or set(shapes.objects(property_shape, SH.nodeKind)) != {SH.IRI}
+                or any(set(shapes.objects(shape, SH.deactivated)) - {Literal(False)}
+                       for shape in (node_shape, property_shape))):
+            fails.append(("shape-object-target",
+                          f"{name}: expected an active IRI constraint for {cfg.short(target)}"))
+            continue
+        for value in sorted(set(data.objects(None, predicate)), key=str):
+            if not isinstance(value, URIRef) or not any(
+                    target in data.transitive_objects(kind, RDFS.subClassOf)
+                    for kind in data.objects(value, RDF.type)):
+                fails.append(("shape-object-target",
+                              f"{name}: {cfg.short(value)} needs an asserted type in {cfg.short(target)}"))
+    return fails
+
+
 def check_rule_2(shapes, cfg, props):
     stated = {path for path, ps in applied_property_shapes(shapes)
               if (ps, SH.minCount, None) in shapes or (ps, SH.maxCount, None) in shapes}
@@ -401,39 +451,21 @@ def roundtrip_refusals(data, cfg):
     return fails
 
 
-def check_packages(releases, cfg):
-    """Each module's pin must be its newest X.Y.Z folder under releases/<module>/."""
-    fails, newest = [], {}
-    for module in sorted(os.listdir(releases)):
-        folder = os.path.join(releases, module)
-        if not os.path.isdir(folder):
-            continue
-        versions = [v for v in os.listdir(folder) if SEMVER.fullmatch(v) and os.path.isdir(os.path.join(folder, v))]
-        if versions:
-            newest[module] = max(versions, key=lambda v: tuple(int(n or 0) for n in SEMVER.fullmatch(v).groups()))
-    for module, version in sorted(newest.items()):
-        pin = cfg.packages.get(module)
-        if pin is None:
-            fails.append(("inputs", f"Inputs: {module} has a release ({version}) but no pin"))
-        elif pin != version:
-            if os.path.isdir(os.path.join(releases, module, pin)):
-                fails.append(("inputs", f"Inputs: {module} is pinned at {pin} but its newest release is {version}"))
-    for module, pin in sorted(cfg.packages.items()):
-        if not SEMVER.fullmatch(pin):
-            fails.append(("inputs", f"Inputs: {module} is pinned at {pin}, which is not a release (X.Y.Z)"))
-        elif not os.path.isdir(os.path.join(releases, module, pin)):
-            fails.append(("inputs", f"Inputs: {module} is pinned at {pin}, which has no release folder"))
-    return fails
+def check_packages(releases, cfg, candidate=False):
+    """Check each pin against the selected package tree."""
+    return check_package_pins(releases, cfg.packages, candidate)
 
 
-def check(data, shapes, cfg, releases=None):
+def check(data, shapes, cfg, releases=None, candidate=False):
     """Return a list of (check name, message) pairs for every failure, after the release exceptions."""
     props = own_properties(data, cfg)
-    found = (check_rule_1(data, cfg, props) + check_rule_2(shapes, cfg, used_own_properties(data, cfg))
+    ordinary_ranges = [predicate for predicate in props if predicate not in cfg.shape_targets]
+    found = (check_rule_1(data, cfg, ordinary_ranges) + check_shape_object_targets(data, shapes, cfg)
+             + check_rule_2(shapes, cfg, used_own_properties(data, cfg))
              + check_rule_3(data, shapes, cfg)
              + check_rule_4a(data, shapes, cfg) + check_rule_5(data, cfg) + roundtrip_refusals(data, cfg))
     if releases is not None:
-        found += check_packages(releases, cfg)
+        found += check_packages(releases, cfg, candidate)
     names = {m: n for n, m in found}
     fails = [(n, m) for n, m in found if not (n in WAIVABLE and m in cfg.exceptions)]
     for message, fix in sorted(cfg.exceptions.items()):
@@ -455,11 +487,12 @@ def parse(paths):
 
 
 USAGE = ("usage: check_projection_rules.py --config <config.json> [--shapes <shapes.ttl>]... "
-         "[--releases <folder>] <data.ttl>...")
+         "[--releases <folder> [--candidate]] <data.ttl>...")
 
 
 def main(argv):
     config, shapes, releases, data = None, [], None, []
+    candidate = False
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -474,12 +507,14 @@ def main(argv):
                 shapes.append(value)
             else:
                 releases = value
+        elif a == "--candidate":
+            candidate = True
         elif a.startswith("-"):
             print(q(USAGE), file=sys.stderr)
             return 2
         else:
             data.append(a)
-    if config is None or not data:
+    if config is None or not data or (candidate and releases is None):
         print(q(USAGE), file=sys.stderr)
         return 2
     try:
@@ -494,12 +529,18 @@ def main(argv):
     if releases is not None and not os.path.isdir(releases):
         print(f"ERROR {q(releases)} is not a folder", file=sys.stderr)
         return 2
+    if candidate:
+        data, shapes, findings = candidate_inputs(releases, cfg.packages, data, shapes)
+        if findings:
+            for name, message in findings:
+                print(f"FAIL {q(name)}: {q(message)}")
+            return 1
     try:
         data_graph, shapes_graph = parse(data), parse(shapes)
     except Exception as exc:  # rdflib raises several parser types; any of them stops the check
         print(f"ERROR cannot read the RDF files: {q(exc)}", file=sys.stderr)
         return 2
-    fails = check(data_graph, shapes_graph, cfg, releases)
+    fails = check(data_graph, shapes_graph, cfg, releases, candidate)
     for name, message in fails:
         print(f"FAIL {q(name)}: {q(message)}")
     if fails:

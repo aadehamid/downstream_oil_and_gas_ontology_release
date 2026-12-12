@@ -1,0 +1,17 @@
+# Q93. Which active processes sit directly under Strategy & Business Development?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label WHERE {
+  ?process a skos:Concept ;
+      skos:broader proc:DSBP-P-000710 ;
+      skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 2 ;
+      skos:prefLabel ?label .
+  FILTER(LANG(?label) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process

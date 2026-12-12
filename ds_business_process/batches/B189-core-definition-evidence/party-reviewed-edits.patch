@@ -1,0 +1,69 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 180e3334..1b601dd9 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -104,6 +104,7 @@ https://w3id.org/ds-bp/ontology/product/xylene
+ https://w3id.org/ds-bp/ontology/reachableAt
+ https://w3id.org/ds-bp/ontology/relationship-type
+ https://w3id.org/ds-bp/ontology/relationshipType
++https://w3id.org/ds-bp/ontology/scopedToProduct
+ https://w3id.org/ds-bp/ontology/settlementDetails
+ https://w3id.org/ds-bp/ontology/site-type
+ https://w3id.org/ds-bp/ontology/site-type/bulk-plant
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index e349c433..f834930d 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -520,7 +520,7 @@ https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://
+ https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
+ https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
+-https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,modified,Structural property of the kept entity model.; DSBP-DEC-0321 records the definition and the CHS product clause
+ https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+ https://w3id.org/mpc/ontology/modules/party/shared-attribute/bp-role-group,,excluded,Value of an excluded company code list.
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index cc5d6953..b3a2dea6 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -27,7 +27,8 @@
+     "DSBP-DEC-0312",
+     "DSBP-DEC-0317",
+     "DSBP-DEC-0319",
+-    "DSBP-DEC-0320"
++    "DSBP-DEC-0320",
++    "DSBP-DEC-0321"
+   ],
+   "questions": {
+     "19": [
+@@ -58,10 +59,10 @@
+   },
+   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
+   "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note.",
+-  "triples": 1329,
++  "triples": 1331,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "756a7f90f88b8c42825527068a130efa3e548b0aad191351beefeb79740b75d5"
++    "party.ttl": "f5c31b2850c1b96911ddc29f78d100492499b262821de953613279eb2a4817f5"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 89a8eef7..a18f336f 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -423,9 +423,11 @@ dsbp:roleType a owl:ObjectProperty ;
+ dsbp:scopedToProduct a owl:ObjectProperty ;
+     rdfs:label "scoped to product"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21; the decision of 2026-10-21"@en ;
++    dcterms:source <https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> ;
+     rdfs:domain dsbp:Agreement ;
+     rdfs:range dsbp:Product ;
+-    skos:definition "A product the agreement covers."@en .
++    skos:definition "Links an agreement to a product covered by its terms."@en ;
++    skos:scopeNote "Quantity, terminal and delivery period are separate conditions. The agreement and its confirmation identify the covered products."@en .
+
+ dsbp:settlementDetails a owl:DatatypeProperty ;
+     rdfs:label "settlement details"@en ;

@@ -1,0 +1,56 @@
+word,thing
+analyze customer profitability,https://w3id.org/ds-bp/ontology/process/DSBP-P-000609
+analyze customer profitability,https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-customer-profitability
+analyze portfolio credit risk,https://w3id.org/ds-bp/ontology/process/DSBP-P-000622
+analyze portfolio credit risk,https://w3id.org/ds-bp/ontology/value-stream-process/otc-analyze-portfolio-credit-risk
+apply receipts,https://w3id.org/ds-bp/ontology/process/DSBP-P-000642
+apply receipts,https://w3id.org/ds-bp/ontology/value-stream-process/otc-apply-receipts
+billing,https://w3id.org/ds-bp/ontology/address-usage/billing
+billing,https://w3id.org/ds-bp/ontology/capability/otc-billing
+billing,https://w3id.org/ds-bp/ontology/stage/otc-billing
+change / cancel order,https://w3id.org/ds-bp/ontology/process/DSBP-P-000614
+change / cancel order,https://w3id.org/ds-bp/ontology/value-stream-process/otc-change-cancel-order
+close,https://w3id.org/ds-bp/ontology/capability/otc-close
+close,https://w3id.org/ds-bp/ontology/stage/otc-close
+collection,https://w3id.org/ds-bp/ontology/capability/otc-collections
+collection,https://w3id.org/ds-bp/ontology/stage/otc-collection
+create and distribute bill,https://w3id.org/ds-bp/ontology/process/DSBP-P-000634
+create and distribute bill,https://w3id.org/ds-bp/ontology/value-stream-process/otc-create-distribute-bill
+credit and risk,https://w3id.org/ds-bp/ontology/capability/otc-customer-credit
+credit and risk,https://w3id.org/ds-bp/ontology/stage/otc-credit-risk
+dispute,https://w3id.org/ds-bp/ontology/capability/otc-disputes
+dispute,https://w3id.org/ds-bp/ontology/stage/otc-dispute
+finance,https://w3id.org/ds-bp/ontology/business-domain/finance
+finance,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+logistics planning and scheduling,https://w3id.org/ds-bp/ontology/capability/logistics-planning-scheduling
+logistics planning and scheduling,https://w3id.org/ds-bp/ontology/value-stream-process/logistics-planning-scheduling
+maintain commercial policies,https://w3id.org/ds-bp/ontology/process/DSBP-P-000602
+maintain commercial policies,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies
+maintain credit policies,https://w3id.org/ds-bp/ontology/process/DSBP-P-000619
+maintain credit policies,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-credit-policies
+maintain workflows,https://w3id.org/ds-bp/ontology/process/DSBP-P-000601
+maintain workflows,https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-workflows
+manage fulfillment,https://w3id.org/ds-bp/ontology/process/DSBP-P-000615
+manage fulfillment,https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-fulfillment
+manage returns,https://w3id.org/ds-bp/ontology/process/DSBP-P-000617
+manage returns,https://w3id.org/ds-bp/ontology/value-stream-process/otc-manage-returns
+marketing,https://w3id.org/ds-bp/ontology/business-domain/marketing
+marketing,https://w3id.org/ds-bp/ontology/process/DSBP-P-000399
+master data management,https://w3id.org/ds-bp/ontology/capability/otc-master-data-management
+master data management,https://w3id.org/ds-bp/ontology/stage/otc-master-data
+monitor credit against limit,https://w3id.org/ds-bp/ontology/process/DSBP-P-000621
+monitor credit against limit,https://w3id.org/ds-bp/ontology/value-stream-process/otc-monitor-credit-against-limit
+order and fulfilment,https://w3id.org/ds-bp/ontology/capability/otc-order-management
+order and fulfilment,https://w3id.org/ds-bp/ontology/stage/otc-order-fulfilment
+perform accounting for self-billing,https://w3id.org/ds-bp/ontology/process/DSBP-P-000635
+perform accounting for self-billing,https://w3id.org/ds-bp/ontology/value-stream-process/otc-accounting-self-billing
+perform revenue accounting,https://w3id.org/ds-bp/ontology/process/DSBP-P-000645
+perform revenue accounting,https://w3id.org/ds-bp/ontology/value-stream-process/otc-perform-revenue-accounting
+quote and sale,https://w3id.org/ds-bp/ontology/capability/otc-quote-sale
+quote and sale,https://w3id.org/ds-bp/ontology/stage/otc-quote-sale
+receipt,https://w3id.org/ds-bp/ontology/capability/otc-cash-application
+receipt,https://w3id.org/ds-bp/ontology/stage/otc-receipt
+receive remittance advice,https://w3id.org/ds-bp/ontology/process/DSBP-P-000641
+receive remittance advice,https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-remittance-advice
+refining,https://w3id.org/ds-bp/ontology/business-domain/refining
+refining,https://w3id.org/ds-bp/ontology/process/DSBP-P-000684

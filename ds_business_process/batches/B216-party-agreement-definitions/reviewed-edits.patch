@@ -1,0 +1,176 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index 9f7c19c6..f54fbc6f 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -1,3 +1,4 @@
++https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf
+ https://cnrgfleet.com/cardlock-fueling
+ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
+ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+@@ -43,7 +44,10 @@ https://w3id.org/ds-bp/ontology/address-usage/registered-office
+ https://w3id.org/ds-bp/ontology/addressUsage
+ https://w3id.org/ds-bp/ontology/agreement-type
+ https://w3id.org/ds-bp/ontology/agreement-type/brand-license
++https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission
++https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell
+ https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply
++https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage
+ https://w3id.org/ds-bp/ontology/agreementType
+ https://w3id.org/ds-bp/ontology/appliesTo
+ https://w3id.org/ds-bp/ontology/assignsBrand
+@@ -164,6 +168,7 @@ https://w3id.org/ds-bp/ontology/transactsThrough
+ https://w3id.org/ds-bp/ontology/validFrom
+ https://w3id.org/ds-bp/ontology/validTo
+ https://w3id.org/ds-bp/ontology/worksUnderAgreement
++https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf
+ https://www.ecb.europa.eu/services/glossary/html/glossp.en.html
+ https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1
+ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBBBBB/section-63.11100
+@@ -178,11 +183,14 @@ https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-
+ https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
+ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
++https://www.irs.gov/pub/irs-pdf/p5647.pdf
++https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf
+ https://www.legislation.gov.uk/ukpga/2006/46/section/86
+ https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+ https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
+ https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl
+ https://www.omg.org/spec/Commons/RolesAndCompositions.ttl
++https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf
+ https://www.petrocard.com/fleet-cards/cardlock-network/
+ https://www.quickfuel.com/
+ https://www.rfc-editor.org/rfc/rfc6350.html
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index 1652635b..3bfad933 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -31,12 +31,12 @@ https://w3id.org/mpc/ontology/modules/party/address-usage/registered-office,http
+ https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/agreement-type,https://w3id.org/ds-bp/ontology/agreement-type,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/brand-license,https://w3id.org/ds-bp/ontology/agreement-type/brand-license,modified,"label Franchise, the Petroleum Marketing Practices Act's term for the same agreements; 1.2's label kept as an alternative label"
+-https://w3id.org/mpc/ontology/modules/party/agreement-type/consignment-commission,https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission,retained,"PMPA names ""sale, consignment, or distribution"" of motor fuel; Phillips 66 and Sunoco name consignment or commission agents."
+-https://w3id.org/mpc/ontology/modules/party/agreement-type/exchange-buy-sell,https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell,retained,"Valero, HF Sinclair, Delek US."
++https://w3id.org/mpc/ontology/modules/party/agreement-type/consignment-commission,https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission,modified,"PMPA names ""sale, consignment, or distribution"" of motor fuel; Phillips 66 and Sunoco name consignment or commission agents. DSBP-DEC-0358 records the revised definition and scope."
++https://w3id.org/mpc/ontology/modules/party/agreement-type/exchange-buy-sell,https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell,modified,"Valero, HF Sinclair, Delek US. DSBP-DEC-0358 records the revised definition and scope."
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/fleet-card-program,,excluded,held: No source read at 3 companies.
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/fuel-supply,https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply,modified,"definition names the new customer classes in place of 1.2's names: a franchise for branded buyers, or an unbranded agreement"
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/offtake,,excluded,held: No source read at 3 companies.
+-https://w3id.org/mpc/ontology/modules/party/agreement-type/throughput-storage,https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage,retained,"26 CFR 48.4081-1: a position holder ""has a contractual agreement with the terminal operator for the use of storage facilities and terminaling services""."
++https://w3id.org/mpc/ontology/modules/party/agreement-type/throughput-storage,https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage,modified,"26 CFR 48.4081-1: a position holder ""has a contractual agreement with the terminal operator for the use of storage facilities and terminaling services"". DSBP-DEC-0358 records the revised definition and scope."
+ https://w3id.org/mpc/ontology/modules/party/agreementType,https://w3id.org/ds-bp/ontology/agreementType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/appliesTo,https://w3id.org/ds-bp/ontology/appliesTo,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/assignsBrand,https://w3id.org/ds-bp/ontology/assignsBrand,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index c845f921..bae19b5e 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -35,7 +35,8 @@
+     "DSBP-DEC-0350",
+     "DSBP-DEC-0351",
+     "DSBP-DEC-0356",
+-    "DSBP-DEC-0357"
++    "DSBP-DEC-0357",
++    "DSBP-DEC-0358"
+   ],
+   "questions": {
+     "19": [
+@@ -64,12 +65,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests.",
+-  "triples": 1524,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits.",
++  "triples": 1561,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "1fe01e460e5b311ab914eb23bf142a92b350e4e7166e0f03e8022559d74cbec0"
++    "party.ttl": "2bb864d5049bbdec739e08b513c32a48dc8f4656d337d3656884bc1aef8b78cf"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index b6967576..a7b5d6bb 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -655,17 +655,22 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission> a skos:Concept ;
+-    skos:definition "An agreement under which the company keeps ownership of product held at a party's site, which sells it for a commission."@en ;
++    dcterms:source <https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> ;
++    skos:definition "An agreement under which a selling party sells a supplier's product at its site for a commission while the supplier retains ownership until the customer sale."@en ;
+     skos:inScheme dsbp:agreement-type ;
+     skos:notation "consignment-commission" ;
+     skos:prefLabel "Consignment / Commission"@en ;
++    skos:scopeNote "Use this code for arrangements with both consignment and commission features. Record the contractual conditions for holding and selling the product and remitting proceeds. The applicable law governs priority against creditors."@en ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/agreement-type/exchange-buy-sell> a skos:Concept ;
+-    skos:definition "An agreement to swap product barrel for barrel or to buy and sell product with a counterparty."@en ;
++    dcterms:source <https://www.irs.gov/pub/irs-pdf/p5647.pdf>,
++        <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> ;
++    skos:definition "An agreement under which counterparties exchange product or arrange purchases and sales of product with one another."@en ;
+     skos:inScheme dsbp:agreement-type ;
+     skos:notation "exchange-buy-sell" ;
+     skos:prefLabel "Exchange / Buy-Sell"@en ;
++    skos:scopeNote "Distinguish an exchange from a buy-sell under the agreement and applicable accounting and tax rules. A barrel-for-barrel exchange can allow differentials, taxes, fees and other agreed payments. Exchange statements record and reconcile balances. Purchase and sale terms govern amounts due for those transactions."@en ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply> a skos:Concept ;
+@@ -679,10 +684,13 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/agreement-type/throughput-storage> a skos:Concept ;
+-    skos:definition "An agreement to move or store a party's volumes through pipelines, terminals or tanks."@en ;
++    dcterms:source <https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf>,
++        <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> ;
++    skos:definition "A service agreement for moving or storing a party's volumes through pipelines, terminals or tanks."@en ;
+     skos:inScheme dsbp:agreement-type ;
+     skos:notation "throughput-storage" ;
+     skos:prefLabel "Throughput / Storage"@en ;
++    skos:scopeNote "Record the capacity, throughput and handling services agreed by the parties. Storage and throughput may share an agreement and carry separate charges. Follow the contract's requirements for title, custody and storage arrangements."@en ;
+     skos:topConceptOf dsbp:agreement-type .
+ 
+ <https://w3id.org/ds-bp/ontology/contact-type/email> a skos:Concept ;
+@@ -1740,3 +1748,37 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "Royal Vopak"@en ;
+     dcterms:title "Vopak Annual Report 2022"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://cdn.ca9.uscourts.gov/datastore/opinions/2019/03/11/17-60081.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "No. 17-60081 sections I and III"@en ;
++    dcterms:issued "2019-03-11"^^xsd:date ;
++    dcterms:publisher "U.S. Court of Appeals for the Ninth Circuit"@en ;
++    dcterms:title "In re Pettit Oil Co."@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.crowley.com/wp-content/uploads/sites/7/2022/08/Bethel-Terminal-Storage-Rate-Sheet.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Bethel Parts I and II"@en ;
++    dcterms:issued "2022-08-10"^^xsd:date ;
++    dcterms:publisher "Crowley Fuels LLC"@en ;
++    dcterms:title "Schedule of Terminal Storage and Throughput Rates"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.irs.gov/pub/irs-pdf/p5647.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publication 5647 revision June 2022 section E"@en ;
++    dcterms:issued "2022-06-01"^^xsd:date ;
++    dcterms:publisher "U.S. Internal Revenue Service"@en ;
++    dcterms:title "Petroleum Refining Audit Technique Guide"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Sample sections 1 5.1 and 17.1"@en ;
++    dcterms:publisher "SFPP L.P. through Kinder Morgan"@en ;
++    dcterms:title "SFPP Terminaling Agreement"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "September 2016 sections 11 12 and 15"@en ;
++    dcterms:issued "2016-09-01"^^xsd:date ;
++    dcterms:publisher "U.S. Oil & Refining Co."@en ;
++    dcterms:title "General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .

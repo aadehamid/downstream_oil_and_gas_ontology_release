@@ -1,0 +1,24 @@
+# Q34a. Which benchmarks and pricing locations are recorded for the published recipe?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?measure ?series ?appliesTo ?relation ?concept ?benchmarkKind
+WHERE {
+  ?series a dsbp:BenchmarkSeries ; dsbp:seriesOf ?measure .
+  {
+    ?series dsbp:region ?concept .
+    BIND(?series AS ?appliesTo)
+    BIND(dsbp:region AS ?relation)
+  }
+  UNION {
+    ?series dsbp:leg/dsbp:benchmark ?concept .
+    OPTIONAL { ?concept dsbp:benchmarkKind ?benchmarkKind . }
+    BIND(?series AS ?appliesTo)
+    BIND(dsbp:benchmark AS ?relation)
+  }
+  UNION {
+    ?series dsbp:leg/dsbp:benchmark ?appliesTo .
+    ?appliesTo dsbp:region ?concept .
+    BIND(dsbp:region AS ?relation)
+  }
+}
+ORDER BY ?measure ?series ?appliesTo ?relation ?concept ?benchmarkKind

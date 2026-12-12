@@ -1,0 +1,23 @@
+# Q16. Which names and scope notes are recorded for the selected Core concepts?
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?concept ?field ?value ?language WHERE {
+  VALUES ?concept { process:DSBP-P-000294 process:DSBP-P-000010 }
+  ?concept a skos:Concept ;
+      skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
+      ?predicate ?value .
+  VALUES (?predicate ?field) {
+    (skos:prefLabel "preferred")
+    (skos:altLabel "alias")
+    (dsbp:priorPreferredLabel "former")
+    (skos:scopeNote "scopeNote")
+  }
+  FILTER(DATATYPE(?value) IN (rdf:langString, xsd:string) && REGEX(STR(?value), "\\S"))
+  FILTER NOT EXISTS { ?concept owl:deprecated ?retired . FILTER(?retired = true) }
+  BIND(LANG(?value) AS ?language)
+}

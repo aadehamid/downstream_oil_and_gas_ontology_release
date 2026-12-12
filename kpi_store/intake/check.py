@@ -129,7 +129,11 @@ def _invalid(cat, lists, answers, question):
     if question["type"] not in CHOICE_TYPES:
         return []
     offered = {o["id"]: o for o in rules.options(cat, lists, question, hidden=True)}
-    under = {o["id"] for o in rules.options(cat, lists, question, answers, hidden=True)} if question.get("under") else None
+    # Area mismatch has its own explanation in _derived. Check ancestry here.
+    ancestry_answers = answers
+    if question.get("effective_area_only"):
+        ancestry_answers = {key: value for key, value in answers.items() if key != question["narrow_by"]}
+    under = {o["id"] for o in rules.options(cat, lists, question, ancestry_answers, hidden=True)} if question.get("under") else None
     out = []
     held = rules.values(answers, question["id"])
     if question["type"] == "choice" and len(held) > 1:
@@ -166,8 +170,11 @@ def _to_add(cat, lists, intake, report):
         for value in rules.values(intake.answers, question["id"]):
             if offered.get(value, {}).get("added"):
                 name = offered[value]["label"].removesuffix(ADDED_MARK)
+                next_step = (f"Confirm the entry in the deployment's {module} module before authoring the change."
+                             if cat.version == "dsbp-1.0"
+                             else f"Add it to the {module} module with HOW-TO-UPDATE.md before you apply this KPI.")
                 lines.append(f'{question["id"]} names "{name}". The organization\'s settings added it, and the ontology does not hold it yet. '
-                             f"Add it to the {module} module with HOW-TO-UPDATE.md before you apply this KPI.")
+                             + next_step)
     if lines:
         report.say("To add to the ontology first")
         for line in lines:
@@ -199,7 +206,7 @@ def _example(lists, notation, name, definition):
     still equal the measure's label and definition. Once either one changes, the file is a new request, and None
     comes back. A file that is still the example adds nothing new, so letting it pass does no harm."""
     for measure in lists["measures"]:
-        if (notation and measure.get("notation") == notation and _norm(name) == _norm(measure["label"])
+        if (notation and measure.get("notation") == notation and _norm(name) == _norm(measure.get("preferred_name", measure["label"]))
                 and _norm(definition) and _norm(definition) == _norm(measure.get("definition", ""))):
             return measure
     return None
@@ -227,7 +234,7 @@ def _derived(cat, lists, terms, intake, report):
     if name:
         wanted = _norm(name)
         for measure in lists["measures"]:
-            names = [measure["label"]] + measure.get("other_names", [])
+            names = [measure.get("preferred_name", measure["label"])] + measure.get("other_names", [])
             exact = wanted in {_norm(n) for n in names}
             same_text = bool(definition) and _norm(definition) == _norm(measure.get("definition", ""))
             close = max(difflib.SequenceMatcher(None, wanted, _norm(n)).ratio() for n in names)
@@ -256,11 +263,17 @@ def _derived(cat, lists, terms, intake, report):
                     report.say(f'    Its definition differs: "{_short(term["definition"], 160)}" '
                                "The Domain Owner decides between the two and signs.")
     area = "".join(rules.real_values(answers, "1.1")[:1])
-    process = "".join((rules.real_values(answers, "1.3") or rules.real_values(answers, "1.2"))[:1])
+    selected_step = rules.real_values(answers, "1.3")
+    question = "1.3" if selected_step else "1.2"
+    process = "".join(rules.real_values(answers, question)[:1])
     by_id = {p["id"]: p for p in lists["processes"]}
     if area and process in by_id:
         entry = by_id[process]
-        areas = [entry["area"]] if entry["area"] else entry["areas"]
+        strict_area = cat.by_id.get(question, {}).get("effective_area_only")
+        if strict_area:
+            areas = [entry["area"]] if entry["area"] else []
+        else:
+            areas = [entry["area"]] if entry["area"] else entry["areas"]
         names = {a["id"]: a["label"] for a in lists["business-areas"]}
         if areas and area not in areas:
             found = True
@@ -272,14 +285,19 @@ def _derived(cat, lists, terms, intake, report):
             found = True
             report.say(f'  Area and process: the process "{entry["label"]}" carries no business area in the ontology, '
                        "so the answer to 1.1 could not be compared.")
+            if strict_area:
+                report.block("The selected process has no effective business area for 1.1.")
     register = {r["id"] for r in lists["roles"] if r.get("group") == "Role register"}
     outside = [r for r in rules.real_values(answers, "6.1") if r in register]
-    if outside:
+    if outside and cat.version != "dsbp-1.0":
         found = True
         report.say(f"  Roles: {len(outside)} of the chosen roles are in the role register. The kpi builder writes only the four "
                    "planning personas today, so the Architect must extend it before these roles can be recorded.")
     if not found:
-        report.say("  The name is new, and the chosen process agrees with the business area.")
+        if cat.version != "dsbp-1.0":
+            report.say("  The name is new, and the chosen process agrees with the business area.")
+        elif name:
+            report.say("  The name did not match a term in the selected packages.")
     report.say()
     return consult, conflict
 
@@ -302,7 +320,8 @@ def _term_change(lists, intake, report):
     gained, lost = rules.values(answers, "T4"), rules.values(answers, "T5")
     if measure:
         others = measure.get("other_names", [])
-        if name == measure["label"]:
+        preferred = measure.get("preferred_name", measure["label"])
+        if name == preferred:
             lines.append(f'T2: "{name}" is the measure\'s name already. Leave T2 empty to keep it')
         elif name in others and name not in lost:
             lines.append(f'T2: "{name}" is an other name of the measure. List it under T5 too, so it stops being one')
@@ -313,7 +332,7 @@ def _term_change(lists, intake, report):
                 lines.append(f'T4: "{_short(other)}" holds a semicolon, which the ontology\'s tables use between other names')
             elif other in others:
                 lines.append(f'T4: "{other}" is an other name of the measure already')
-            elif other == (name or measure["label"]):   # the old name may stay as an other name after a rename
+            elif other == (name or preferred):   # the old name may stay as an other name after a rename
                 lines.append(f'T4: "{other}" is the measure\'s name, so it cannot be an other name too')
         for other in lost:
             if other not in others:
@@ -333,7 +352,7 @@ def _term_change(lists, intake, report):
     report.say()
 
 
-def _reference_item(lists, terms, intake, report):
+def _reference_item(lists, terms, intake, report, *, legacy_sandbox=True):
     """The checks of a new system or table against the lists. The propose command checks the same against the
     module's tables again. A kind that needs a specialist is refused by its route, so it is not checked here."""
     from kpi_store.change.kgcl import text_problem
@@ -351,13 +370,16 @@ def _reference_item(lists, terms, intake, report):
         if problem:
             lines.append(f'{key}: "{_short(text)}": {problem}')
     if kind == "system" and name:
-        system_ns = "https://w3id.org/mpc/ontology/modules/system/system/"
+        systems = {item["id"]: item for item in lists["systems"]}
         held = {}
         for term in terms:
-            if term["id"].startswith(system_ns):
+            if term["id"] in systems:
                 for n in term["names"]:
                     held.setdefault(n.casefold(), n)
-        keys = {i["id"].rsplit("/", 1)[-1] for i in lists["systems"]}
+        for system in systems.values():
+            for alias in system.get("names", []):
+                held.setdefault(alias.casefold(), alias)
+        keys = {identifier.rsplit("/", 1)[-1] for identifier in systems}
         key = slug_of("system", name)
         if not key:
             lines.append(f'R1: "{_short(name)}" has no letter or digit to make the short key of the system from')
@@ -378,7 +400,7 @@ def _reference_item(lists, terms, intake, report):
     if kind == "table" and name:
         if not FULL_NAME.fullmatch(name):
             lines.append(f'R1: "{_short(name)}" is not a full name of the form catalog.schema.table')
-        elif not name.startswith(SANDBOX):
+        elif legacy_sandbox and not name.startswith(SANDBOX):
             lines.append(f'R1: the ontology holds the sandbox\'s tables only, whose names start with {" or ".join(SANDBOX)}')
         if name.casefold() in {i["label"].casefold() for i in lists["platform-tables"]}:
             lines.append(f'R1: the ontology holds the table {name} already')
@@ -400,7 +422,7 @@ def _reference_item(lists, terms, intake, report):
 NEW_MODELLING = "new-modelling"   # N3: a module that an AI drafts (kpi_store/change/drafted.py), or a specialist
 
 
-def _new_module(lists, intake, report):
+def _new_module(lists, intake, report, *, current=False):
     """The checks of a new module against the lists, without the release: the name gives a short key that no module
     has, that starts with a letter and that is no prefix the ontology keeps for itself; each text fits a KGCL line; a
     vocabulary's terms, other names and broader terms reconcile; and each item of a reference table has a short key of
@@ -461,7 +483,9 @@ def _new_module(lists, intake, report):
     for line in lines:
         report.say("  " + line + ".")
         report.block(line)
-    if not lines and pattern == NEW_MODELLING:
+    if not lines and current:
+        report.say("  Give the completed request to the Architect to review the proposed model.")
+    elif not lines and pattern == NEW_MODELLING:
         report.say("  The new module is new modelling. Before anyone signs, the Architect asks the AI to draft it with "
                    "python -m kpi_store.propose --ai-draft <this file>. The propose command refuses the form unless the "
                    "draft beside it passed all five gates.")
@@ -525,6 +549,7 @@ def check(cat, data, intake, stale=None):
     newer than the lists."""
     lists, terms = data["lists"], data.get("terms", [])
     report = Report()
+    current = cat.version == "dsbp-1.0"
     intake, renamed = _resolve(cat, lists, intake)
     first = "2.1" if intake.form == "kpi-intake" else cat.questions_of(intake.form)[0]["id"]
     name = intake.kpi_name or "; ".join(rules.values(intake.answers, first)[:2])
@@ -538,13 +563,21 @@ def check(cat, data, intake, stale=None):
         changed = ", ".join(f"{m} ({old} then, {new} now)" for m, (old, new) in stale.items())
         report.say(f"The pick lists are older than the release packages: {changed}. Rebuild them first: python -m kpi_store.intake build")
         report.block("the pick lists are older than the release packages")
-    for key in intake.unknown_keys:
-        report.say(f"Note: the workbook holds an answer under {key}, which is no question of this form. It was not read.")
+    if current:
+        questions = cat.questions_of(intake.form)
+        keys = {q["id"] for q in questions} | {q["id"] + ".detail" for q in questions if "detail" in q}
+        unexpected = {key for key in intake.answers if key not in keys and rules.values(intake.answers, key)}
+        unknown = set(intake.unknown_keys) | unexpected
+        for key in sorted(unknown):
+            report.block(f"{key} is not an answer field for this form. Use the current form and review the answer.")
+    else:
+        for key in intake.unknown_keys:
+            report.say(f"Note: the workbook holds an answer under {key}, which is no question of this form. It was not read.")
     for line in renamed:
         report.say("Note: " + line)
     report.say()
     _sections(cat, lists, intake, report)
-    if intake.form == "kpi-intake":
+    if intake.form == "kpi-intake" and cat.kind_rules:
         rule = rules.kind(cat, intake.answers)
         if rule:
             report.say(f'Kind of measure: {rule["kind"]} (decided by {rule["question"]}, test {rule["test"]}).'
@@ -558,12 +591,15 @@ def check(cat, data, intake, stale=None):
     if intake.form == "kpi-intake":
         more, conflict = _derived(cat, lists, terms, intake, report)
         consult |= more
+        if cat.measure_answer_errors is not None:
+            for error in cat.measure_answer_errors(intake.answers, lists["processes"]):
+                report.block(error)
     if intake.form == "term-change":
         _term_change(lists, intake, report)
     if intake.form == "reference-item":
-        _reference_item(lists, terms, intake, report)
+        _reference_item(lists, terms, intake, report, legacy_sandbox=not current)
     if intake.form == "new-module":
-        _new_module(lists, intake, report)
+        _new_module(lists, intake, report, current=current)
     _sign_off(cat, intake, report, consult, conflict)
     if report.complete:
         report.say("Result: the intake is complete and signed.")
@@ -572,7 +608,10 @@ def check(cat, data, intake, stale=None):
         report.say(f"Result: not complete. {count} {'thing' if count == 1 else 'things'} to settle:")
         for line in report.blocking:
             report.say("  - " + line)
-    report.say(PROPOSE.format(FORMS[intake.form] if intake.form == "kpi-intake" else FORMS[intake.form].lower()))
+    if current:
+        report.say("This check records the intake disposition. It makes no changes to the ontology.")
+    else:
+        report.say(PROPOSE.format(FORMS[intake.form] if intake.form == "kpi-intake" else FORMS[intake.form].lower()))
     return report
 
 

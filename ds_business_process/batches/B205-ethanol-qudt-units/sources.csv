@@ -1,0 +1,6 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+eia-refinery-gross-input-monthly,https://www.eia.gov/dnav/pet/pet_pnp_unc_dcu_nus_m.htm,U.S. Gross Inputs to Refineries,U.S. Energy Information Administration,Monthly thousand barrels per day series,,2026-12-08,3,regulator statistical series
+eia-oxygenates-definitions,https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_oxy_tbldef2.asp,Petroleum Supply oxygenates table definitions,U.S. Energy Information Administration,Publisher version on access date,,2026-12-08,1,regulator definitions
+eia-gallon-glossary,https://www.eia.gov/tools/glossary/index.php?id=Gallon,Gallon,U.S. Energy Information Administration,Publisher version on access date,,2026-12-08,1,regulator glossary
+eia-aer-fuel-ethanol-10-3,https://www.eia.gov/totalenergy/data/annual/txt/ptb1003.html,"Annual Energy Review Table 10.3, Fuel Ethanol Overview",U.S. Energy Information Administration,Annual Energy Review 2011,,2026-12-08,1,regulator statistical publication
+eia-psm-notes-august-2026,https://www.eia.gov/petroleum/supply/monthly/pdf/psmnotes.pdf,Petroleum Supply Monthly explanatory notes,U.S. Energy Information Administration,August 2026,2026-08,2026-12-08,1,regulator survey methodology

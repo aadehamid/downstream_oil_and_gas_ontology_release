@@ -1,0 +1,7 @@
+# Supplier monitoring and contractor safety
+
+DSBP-DEC-0224 clarifies three existing scopes. Manage Suppliers and Contractors reviews performance during supply. Manage Safety (Materials, Staff, Contractor) runs safety controls at company-managed terminal and fleet operations. Manage Contractor Process Safety covers employer duties for contractors within the applicable covered-process rule.
+
+Under U.S. OSHA §1910.119(h)(1), the contractor requirements apply to specified work on or adjacent to a covered process. The rule excludes incidental services that do not influence process safety. Section (h)(2)(v) requires the employer to periodically evaluate how contract employers fulfill the obligations in (h)(3). The operator sources describe supplier or contractor monitoring in their own settings. The degree of coordination depends on the supplier relationship and applicable controls. [OSHA, 29 CFR 1910.119(h)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119) · [Operator sources](../../research/module-coverage-review.md#goods-and-services-supplier-performance)
+
+The delegated decision says “Delete the imperative requiring source safety findings to be reused in all reviews.” It keeps fleet readiness and sourcing in their existing scopes. B100 reproduces the supplier and contractor safety snapshot. [Decision register](../../registers/decision-register.md) · [Expected results](expected-results.md)

@@ -13,7 +13,7 @@ Status: approved by the decision owner on 2026-11-24 ("goal yes"), recorded in `
 
 Each line ends **Met**, with the command or file that shows it, run against the final release commit, or **Blocked**, with the open question that stops it. A line that is neither is not done.
 
-1. **The baseline is untouched.** Branch `kpi-store/1.2` still points at `ddf6b68`, and check V1 passes (every 1.2 file matches the hash in its manifest).
+1. **The audited baseline is intact.** The 1,004-file migration snapshot is commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0`, as confirmed in DSBP-DEC-0414. Check V1 verifies the pinned predecessor package hashes. The migration audit accounts for every tracked file in that snapshot.
 2. **All nine release checks pass.** `dsbp_checks.py` prints `pass` for V1 to V9 and exits 0 on the release candidate, with no check skipped. The test file shows each check failing on a deliberately broken copy.
 3. **Nothing is lost.** The migration map has exactly one row for each of the 707 baseline process IRIs, each with one status (retained, relabeled, modified, deprecated or excluded), and the counts add to 707 (check V2). The same holds for every term of the other 11 migrated modules, in that module's own map.
 4. **No company is left in the reference layer.** Check V5 passes against `registers/company-terms.csv`, in every migrated module. No concept is an MPC-built system, an MPC org unit or an MPC role title. Exceptions: none. A company name may appear only in `skos:example` or in the migration map.
@@ -40,6 +40,28 @@ These notes record how the checks read three lines. They change no line; the dec
 - Line 8: check V6 accepts a version or an issue date, because a filing or a report has a date and no version. Every other field is as the line says.
 
 Note of 2026-11-29: since DSBP-DEC-0055 the independent review is given by Claude Fable 5.2 in the cloud thread. Line 16's "reviewed by Gemini Neon" and the Target's "Independent review runs on Mac-Studio-4" read as that review; reviews Gemini gave before then stand.
+
+Note of 2026-12-09. DSBP-DEC-0405 records the owner's coverage approval for all 16 Level 1 areas in preview `981187ef`. DSBP-DEC-0406 amends the qSKOS requirement in line 15. The owner accepted the 230 orphan concepts in flat code lists, 17 disconnected concept clusters and 19 missing out-links listed in the exception record. The owner deferred the Broken Links and Missing In-Links online checks. Any change to the recorded scope or findings needs review. [Decision register](registers/decision-register.md) · [qSKOS exception record](research/qskos-1.0-exceptions.json)
+
+DSBP-DEC-0407 advances shared skill revision `92493de` to final independent review. DSBP-DEC-0408 authorizes the load, query and reset rehearsal on disposable Neo4j and Fuseki targets once the prerequisites pass. This includes the regular and Enterprise Neo4j projections. Final release approval follows independent review, CI and the store rehearsal. [Owner answer](registers/owner-answers/DSBP-DEC-0405-to-0408.md)
+
+DSBP-DEC-0409 names Kimi 3.1 Pro for the shared review. DSBP-DEC-0410 records the approved shared pull request and maintained source pin. [Shared skills approval](registers/owner-answers/DSBP-DEC-0409-to-0410.md)
+
+DSBP-DEC-0412 recorded Kimi 3.1 Pro as the downstream release reviewer. DSBP-DEC-0415 supersedes that designation with Claude Opus 5.5. DSBP-DEC-0414 confirms the audited 1,004-file migration snapshot after the 1.2 maintenance branch advanced. [Owner answers](registers/owner-answers/DSBP-DEC-0414-to-0415.md)
+
+DSBP-DEC-0417 changes the Windows target for the repository checks and the store runbook rehearsal. Run the Windows validation on GitHub with disposable stores. The owner will run the final load on a different Windows machine after publication. DSBP-DEC-0418 supplies the conditional publication approval. Record the release checks and independent review before publishing. [Owner direction](registers/owner-answers/DSBP-DEC-0417-to-0418.md)
+
+## Approval sequence
+
+1. Obtain the owner's approval of the exact preview before cutting the
+   issued selection. Obtain authorization for the specific target
+   rehearsal and its permitted writes and reset scope before using the
+   owner's stores.
+2. Record the authorized target rehearsal results required by line 11.
+   Verify Databricks through tests and an offline dry run for this gate.
+3. Obtain the owner's final publication approval under line 13 once the
+   release evidence is complete. The owner runs the first live Databricks
+   load after publication.
 
 ## Owner's steps after the release
 

@@ -1,0 +1,22 @@
+# Q108. Separate transfer evidence, pathway evidence and credit registry work.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?work ?id ?label ?parentID WHERE {
+  VALUES (?work ?process) {
+    ("fuel transfer evidence" proc:DSBP-P-000912)
+    ("producer pathway evidence" proc:DSBP-P-000365)
+    ("credit registry recording" proc:DSBP-P-000303)
+    ("credit reporting coordination" proc:DSBP-P-000345)
+    ("separated credit management" proc:DSBP-P-000348)
+  }
+  ?process a skos:Concept ;
+    skos:notation ?id ;
+    skos:prefLabel ?label ;
+    skos:broader ?parent .
+  ?parent a skos:Concept ; skos:notation ?parentID .
+  FILTER NOT EXISTS { ?process owl:deprecated true }
+}
+ORDER BY ?work

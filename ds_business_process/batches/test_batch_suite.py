@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from itertools import takewhile
 from pathlib import Path
 
 import pytest
@@ -43,7 +44,10 @@ def test_the_manifest_freezes_earlier_batches_and_never_the_newest():
     m = s.read_manifest()
     frozen = s.frozen_batches(m.hashes)
     names = [b.name for b in s.chain()]
-    assert frozen and frozen == names[:len(frozen)] and names[-1] not in frozen
+    assert frozen and names[-1] not in frozen
+    recorded = {Path(path).parts[2] for path in m.hashes
+                if path.startswith("ds_business_process/batches/B")}
+    assert set(frozen) == recorded
     everything = {f"ds_business_process/batches/{n}/x": "0" for n in names}
     assert s.frozen_batches(everything) == names[:-1]
     assert "ds_business_process/validation/dsbp_checks.py" in m.hashes
@@ -56,17 +60,18 @@ def test_the_manifest_freezes_earlier_batches_and_never_the_newest():
 
 def test_a_changed_file_unfreezes_its_batch_and_every_later_one():
     manifest = fresh()
-    frozen = s.frozen_batches(manifest)
-    assert s.unchanged(manifest) == frozen
+    frozen = set(s.frozen_batches(manifest))
+    prefix = list(takewhile(frozen.__contains__, (b.name for b in s.chain())))
+    assert s.unchanged(manifest) == prefix
     b10 = next(p for p in manifest if p.startswith("ds_business_process/batches/B10-labels/"))
-    assert s.unchanged({**manifest, b10: "0" * 64}) == frozen[:frozen.index("B10-labels")]
+    assert s.unchanged({**manifest, b10: "0" * 64}) == prefix[:prefix.index("B10-labels")]
     assert s.unchanged({**manifest, "ds_business_process/validation/dsbp_checks.py": "0" * 64}) == []
     extra = {**manifest, "ds_business_process/batches/B6-sources/new.csv": "0" * 64}  # a file the folder lacks
-    assert s.unchanged(extra) == frozen[:frozen.index("B6-sources")]
+    assert s.unchanged(extra) == prefix[:prefix.index("B6-sources")]
 
 
 def test_the_batch_that_holds_release_files_is_the_newest():
-    """The core chain is not in number order (B37, B41, B43, B40, B47, B48, B49): the batch whose test compares the
+    """The core chain is not in number order (B37, B41, B43, B40, B47, B48, B49, B56): the batch whose test compares the
     release files ends the chain, is never frozen, and none of its tests is listed as one that may be left out."""
     release = s.release_batch()
     assert release and s.newest() == release == s.chain()[-1].name
@@ -87,17 +92,22 @@ def test_each_batch_on_the_core_chain_names_the_one_below_it():
     assert "B40-finance-tax" in s.chained_on(names["B47-handoff-chain"])
     assert "B47-handoff-chain" in s.chained_on(names["B48-refining-depth"])
     assert "B48-refining-depth" in s.chained_on(names["B49-renewable-fuels"])
+    assert "B49-renewable-fuels" in s.chained_on(names["B56-core-review-corrections"])
 
 
 def test_a_change_to_a_batch_up_the_core_chain_marks_the_ones_built_on_it_as_changed():
+    # Reproduce the state after a fresh freeze, including batches absent from the recorded snapshot.
+    chain = s.chain()[:-1]
+    order = [b.name for b in chain]
     manifest = fresh()
-    frozen = s.frozen_batches(manifest)
-    assert s.unchanged(manifest) == frozen
+    manifest.update({p: s.sha256(p) for b in chain for p in s.folder_files(b)})
+    assert s.unchanged(manifest) == order
     for upstream, downstream in (("B41-hr-it-additions", "B43-procurement-lubricants"),
                                  ("B37-core-c2-processes", "B41-hr-it-additions")):
+        assert {upstream, downstream} <= set(s.unchanged(manifest))
         changed = next(p for p in manifest if p.startswith(f"ds_business_process/batches/{upstream}/"))
         left = s.unchanged({**manifest, changed: "0" * 64})
-        assert upstream not in left and downstream not in left
+        assert left == order[:order.index(upstream)]
 
 
 def _tree(tmp_path, monkeypatch, scripts: dict[str, str], release: str) -> None:
@@ -132,6 +142,21 @@ def test_the_chain_follows_the_build_scripts_not_the_batch_number(tmp_path, monk
     assert s.unchanged({**hashes, mid: "0" * 64}) == ["B2-base"]  # B8 builds on B6, so it counts as changed
 
 
+def test_an_inserted_unfrozen_batch_disables_skips_for_later_batches(tmp_path, monkeypatch):
+    _tree(tmp_path, monkeypatch, {
+        "B2-base": "X = 1\n",
+        "B3-new-module": "X = 2\n",
+        "B5-later": 'BELOW = "B2-base"\n',
+        "B6-end": 'BELOW = "B5-later"\n',
+    }, release="B6-end")
+    hashes = {p: s.sha256(p) for b in s.batches() if b.name in {"B2-base", "B5-later"}
+              for p in s.folder_files(b)}
+    early = "ds_business_process/batches/B2-base/test_base.py::test_build"
+    late = "ds_business_process/batches/B5-later/test_later.py::test_build"
+    assert s.frozen_batches(hashes) == ["B2-base", "B5-later"]
+    assert s.droppable(s.Manifest(hashes, drops={early: [], late: []})) == {early}
+
+
 def test_a_batch_built_on_the_one_that_holds_release_files_is_refused(tmp_path, monkeypatch):
     _tree(tmp_path, monkeypatch, {"B2-base": "X = 1\n", "B3-end": 'B = "B2-base"\n', "B4-late": 'B = "B3-end"\n'},
           release="B3-end")
@@ -158,12 +183,17 @@ REGISTER = "ds_business_process/registers/decision-register.md"
 
 
 def test_a_test_that_read_the_register_runs_again_when_the_register_changes():
-    m = s.read_manifest()
-    assert REGISTER in m.drops[DECISION_ROW_TEST]  # freeze saw the test read the register
-    changed = lambda p: "0" * 64 if p == REGISTER else s.sha256(p)  # noqa: E731
-    left_out = s.droppable(m, sha=changed)
-    assert DECISION_ROW_TEST not in left_out
-    assert not [t for t in left_out if REGISTER in m.drops[t]]
+    recorded = s.read_manifest()
+    dependencies = recorded.drops[DECISION_ROW_TEST]
+    assert REGISTER in dependencies  # freeze saw the test read the register
+    hashes = {p: s.sha256(p) for b in s.chain()[:-1] for p in s.folder_files(b)}
+    fresh = s.Manifest(hashes, {p: s.sha256(p) for p in dependencies}, {DECISION_ROW_TEST: dependencies})
+    assert DECISION_ROW_TEST in s.droppable(fresh)
+
+    def changed(path):
+        return "0" * 64 if path == REGISTER else s.sha256(path)
+
+    assert DECISION_ROW_TEST not in s.droppable(fresh, sha=changed)
 
 
 def _copy(tmp_path) -> Path:
@@ -206,7 +236,7 @@ def test_under_dsbp_frozen_a_changed_decision_row_fails(tmp_path):
 
 def test_the_rebuilding_fixtures_and_tests_are_found(tmp_path):
     path = tmp_path / "test_x.py"
-    path.write_text('''import pytest, subprocess, sys
+    path.write_text('''import pytest, runpy, subprocess, sys
 
 @pytest.fixture
 def built():
@@ -215,6 +245,10 @@ def built():
 @pytest.fixture
 def rules():
     return b.read_rules()
+
+@pytest.fixture
+def replayed():
+    return runpy.run_path("build_candidate.py")["build"]()
 
 @pytest.fixture
 def fresh(tmp_path):
@@ -228,8 +262,14 @@ def test_two():
 
 def test_rebuilding_is_named_here(rules):
     pass
+
+def test_calls_unrelated_lookup():
+    return fixtures["build"]()
+
+def test_only_loads_a_script():
+    return runpy.run_path("build_candidate.py")["build"]
 ''', encoding="utf-8")
-    assert s.rebuilding(path) == ({"built", "fresh"}, {"test_two"})
+    assert s.rebuilding(path) == ({"built", "fresh", "replayed"}, {"test_two"})
 
 
 @pytest.mark.parametrize("folder", [b.name for b in s.batches() if int(s.FOLDER.match(b.name).group(1)) <= 17])

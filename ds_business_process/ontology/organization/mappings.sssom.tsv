@@ -1,0 +1,20 @@
+#curie_map:
+#  dsbp: https://w3id.org/ds-bp/ontology/
+#  onet: https://www.onetcenter.org/ctdl/resources/
+#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/organization
+#mapping_set_description: >-
+#  Occupational lookup from local role types to publisher-issued O*NET occupation identifiers.
+#  The occupation references come from the O*NET 31.0 Database by the U.S. Department of Labor,
+#  Employment and Training Administration. Source licence at https://creativecommons.org/licenses/by/4.0/.
+#  The local role correspondences are project work. O*NET is a trademark of USDOL/ETA.
+#license: https://creativecommons.org/licenses/by/4.0/
+#object_source_version: O*NET-SOC 2019 Taxonomy and O*NET Database 31.0
+subject_id	predicate_id	object_id	mapping_justification	comment
+dsbp:role-type/chief-compliance-officer	skos:closeMatch	onet:ce-edd9ec0e-b71b-11ef-8f5a-005056bdd76e	semapv:MappingReview	The local role has a specific regulatory designation, reporting line and annual-report duty. The O*NET category covers compliance managers generally.
+dsbp:role-type/compliance-officer	skos:closeMatch	onet:ce-ef3200fc-b71b-11ef-8f5a-005056bdd76e	semapv:MappingReview	The inspections and compliance activities overlap. O*NET also covers employment in other sectors and separately classified inspection roles are outside that category.
+dsbp:role-type/credit-analyst	skos:closeMatch	onet:ce-f293fa24-b71b-11ef-8f5a-005056bdd76e	semapv:MappingReview	Both cover credit-risk analysis. The occupation also includes report preparation for decision makers.
+dsbp:role-type/laboratory-chemist	skos:closeMatch	onet:ce-03482516-b71c-11ef-8f5a-005056bdd76e	semapv:MappingReview	The local role covers laboratory quality or process control. The occupation also covers experiments for new products and knowledge.
+dsbp:role-type/logistics-analyst	skos:closeMatch	onet:ce-f0b4bdb7-b71b-11ef-8f5a-005056bdd76e	semapv:MappingReview	Both cover supply-chain delivery analysis, routes and shipment tracing. The occupational category can apply outside downstream operations.
+dsbp:role-type/purchasing-agent	skos:closeMatch	onet:ce-eeb6f89b-b71b-11ef-8f5a-005056bdd76e	semapv:MappingReview	Both cover purchases for operations and production. The O*NET occupation explicitly excludes wholesale, retail and farm-product buyers.
+dsbp:role-type/refinery-operator	skos:closeMatch	onet:ce-634f76ad-b71c-11ef-8f5a-005056bdd76e	semapv:MappingReview	The local role operates or controls refining or processing units. The O*NET category also covers pump-system operators and gaugers.
+dsbp:role-type/tank-car-truck-and-ship-loader	skos:closeMatch	onet:ce-70e3bada-b71c-11ef-8f5a-005056bdd76e	semapv:MappingReview	Both cover loading and unloading chemicals or bulk solids. O*NET also describes work and commodities beyond petroleum operations.

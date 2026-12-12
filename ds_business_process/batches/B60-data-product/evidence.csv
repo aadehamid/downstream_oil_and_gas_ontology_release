@@ -1,0 +1,9 @@
+term,source_key,locator,passage
+DataProduct,dprod-20260601,dprod:DataProduct,Description and class declaration
+inputDataset,dprod-20260601,dprod:inputDataset,rdfs:domain dprod:DataProduct and rdfs:range dcat:Dataset
+inputPort,dprod-20260601,dprod:inputPort,rdfs:domain dprod:DataProduct and rdfs:range dcat:DataService
+outputDataset,dprod-20260601,dprod:outputDataset,rdfs:domain dprod:DataProduct and rdfs:range dcat:Dataset
+outputPort,dprod-20260601,dprod:outputPort,rdfs:domain dprod:DataProduct and rdfs:range dcat:DataService
+lifecycleStatus,dprod-20260601,dprod:lifecycleStatus,rdfs:domain dprod:DataProduct and rdfs:range dprod:DataProductLifecycleStatus
+DataProductLifecycleStatus,dprod-20260601,dprod:DataProductLifecycleStatus,Controlled development status and subclass of dprod:Enumeration
+domain,dprod-20260601,dprod:domain,The domain is intended to be a resource in its own right. This specification does not constrain the class to be used.

@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/tests/test_intake_check.py,migrate-generalized,generalized,ds_business_process/batches/B83-intake-pack/test_intake_answer_contract.py,"Verify current saved answers and gained-entry compatibility in JSON and Excel, example duplicate handling, required answers and report recovery. Companion intake-pack tests cover the signed-form workflow, package freshness and separate report names.",GOAL.md done lines 5 and 10,,,,

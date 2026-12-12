@@ -1,0 +1,616 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/ds-bp/ontology/modules/market-data/shapes/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:Benchmark a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:priceBasis ],
+        [ sh:in ( <https://w3id.org/ds-bp/ontology/benchmark-kind/crude-marker> <https://w3id.org/ds-bp/ontology/benchmark-kind/product-benchmark> ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:benchmarkKind ] ;
+    sh:targetClass dsbp:Benchmark .
+
+shp:Defined a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path skos:altLabel ],
+        [ sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:PriceBasis ;
+                            sh:path skos:inScheme ] ] ;
+            sh:path dsbp:priceBasis ],
+        [ sh:in ( dsbp:Series ) ;
+            sh:maxCount 1 ;
+            sh:path skos:topConceptOf ],
+        [ sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:priceOf ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path skos:scopeNote ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:definition ],
+        [ sh:maxCount 1 ;
+            sh:node [ sh:property [ sh:hasValue dsbp:MarketRegions ;
+                            sh:path skos:inScheme ] ] ;
+            sh:path dsbp:region ] ;
+    sh:targetClass dsbp:Benchmark,
+        dsbp:BenchmarkSeries,
+        dsbp:MarketPrice,
+        dsbp:PriceSpread .
+
+shp:IndexedMarketDefinition a sh:NodeShape ;
+    sh:targetClass dsbp:Benchmark, dsbp:BenchmarkSeries, dsbp:MarketPrice ;
+    sh:or ( [ sh:class dsbp:FractionalCrackSpreadSeries ]
+              [ sh:property [ sh:minCount 1 ; sh:path skos:topConceptOf ] ] ) .
+
+shp:SpreadHasNoPriceBasis a sh:NodeShape ;
+    sh:targetClass dsbp:PriceSpread ;
+    sh:property shp:NoSpreadPriceBasis .
+
+shp:NoSpreadPriceBasis a sh:PropertyShape ;
+    sh:path dsbp:priceBasis ;
+    sh:maxCount 0 .
+
+shp:FuturesContract a sh:NodeShape ;
+    sh:message "A futures price names its contract, not a pricing location." ;
+    sh:or ( [ sh:not [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/futures-settlement> ;
+                                sh:path dsbp:priceBasis ] ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path dsbp:region ] ] ) ;
+    sh:targetClass dsbp:MarketPrice .
+
+shp:Leg a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type dsbp:benchmark dsbp:barrels dsbp:recipeLegPosition dcterms:source ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path [ sh:inversePath dsbp:leg ] ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path dsbp:barrels ],
+        [ sh:class dsbp:Benchmark ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:benchmark ] ;
+    sh:targetClass dsbp:Leg .
+
+shp:MarketObservation a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:message "Market observations record assessment metadata. Keep values and issued versions in their separate records." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class dsbp:MarketPrice ] [ sh:class dsbp:PriceSpread ] ) ;
+            sh:path dsbp:observationOf ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:pattern "\\S" ;
+            sh:path dsbp:deliveryPeriod ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path dsbp:assessedFor ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:pattern "\\S" ;
+            sh:path dsbp:methodologyVersion ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:pattern "\\S" ;
+            sh:path dsbp:priceUnit ],
+        [ sh:class dsbp:MarketQuotationProfile ;
+            sh:nodeKind sh:IRI ;
+            sh:maxCount 1 ;
+            sh:path dsbp:quotationProfile ] ;
+    sh:sparql shp:QuotationProfileMatchesObservation ;
+    sh:targetClass dsbp:MarketObservation .
+
+shp:NoPrices a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:altLabel skos:scopeNote skos:inScheme skos:topConceptOf dcterms:source dsbp:region dsbp:seriesOf dsbp:leg dsbp:benchmarkKind dsbp:priceOf dsbp:priceBasis dsbp:recipeRatio dsbp:crudeLeg dsbp:productLeg dsbp:publishedRecipeName dsbp:blendProfile ) ;
+    sh:property shp:SpreadInputPrice ;
+    sh:message "A price definition carries metadata and no recorded price value." ;
+    sh:targetClass dsbp:Benchmark,
+        dsbp:BenchmarkSeries,
+        dsbp:MarketPrice,
+        dsbp:MarketPriceDefinition,
+        dsbp:PriceSpread .
+
+shp:RecipeLegPosition a sh:NodeShape ;
+    sh:class dsbp:Leg ;
+    sh:property [ sh:minCount 1 ;
+            sh:path ( [ sh:inversePath dsbp:leg ] dsbp:recipeRatio ) ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 3 ;
+            sh:minInclusive 1 ;
+            sh:path dsbp:recipeLegPosition ] ;
+    sh:targetSubjectsOf dsbp:recipeLegPosition .
+
+shp:RecipeRatio a sh:NodeShape ;
+    sh:class dsbp:BenchmarkSeries ;
+    sh:message "Only a benchmark series carries recipeRatio." ;
+    sh:property [ sh:maxCount 3 ;
+            sh:minCount 3 ;
+            sh:path dsbp:leg ] ;
+    sh:sparql [ sh:message "recipeRatio must match the barrels at positions 1, 2 and 3." ;
+            sh:select """PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT $this WHERE {
+  $this dsbp:recipeRatio ?ratio .
+  FILTER NOT EXISTS {
+    $this dsbp:leg ?crude, ?gasoline, ?distillate .
+    ?crude dsbp:recipeLegPosition ?crudePosition ; dsbp:barrels ?crudeBarrels .
+    ?gasoline dsbp:recipeLegPosition ?gasolinePosition ; dsbp:barrels ?gasolineBarrels .
+    ?distillate dsbp:recipeLegPosition ?distillatePosition ; dsbp:barrels ?distillateBarrels .
+    FILTER(?crudePosition = 1 && ?gasolinePosition = 2 && ?distillatePosition = 3)
+    FILTER(STR(?ratio) = CONCAT(STR(?crudeBarrels + 0), ":", STR(?gasolineBarrels + 0), ":",
+                                STR(?distillateBarrels + 0)))
+  }
+}
+""" ] ;
+    sh:targetSubjectsOf dsbp:recipeRatio .
+
+shp:Region a sh:NodeShape ;
+    sh:message "A pricing location or a price basis carries its definition and no recorded value." ;
+    sh:or ( [ sh:not [ sh:or ( [ sh:property [ sh:hasValue dsbp:MarketRegions ;
+                                            sh:path skos:inScheme ] ] [ sh:property [ sh:hasValue dsbp:PriceBasis ;
+                                            sh:path skos:inScheme ] ] ) ] ] [ sh:closed true ;
+                sh:ignoredProperties ( rdf:type skos:prefLabel skos:notation skos:definition skos:inScheme skos:topConceptOf skos:broader dcterms:source skos:example ) ] ) ;
+    sh:targetSubjectsOf skos:inScheme .
+
+shp:PricingLocationHierarchy a sh:NodeShape ;
+    sh:targetNode dsbp:MarketRegions, dsbp:PriceBasis ;
+    sh:sparql shp:PricingLocationHierarchyConstraint .
+
+shp:PricingLocationHierarchyConstraint a sh:SPARQLConstraint ;
+    sh:message "A pricing location has one scheme and either a top-concept link or one acyclic link to a broader pricing location. A price basis has no broader location." ;
+    sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT $this ?value WHERE {
+            {
+                FILTER ($this = dsbp:PriceBasis)
+                ?value skos:inScheme $this ; skos:broader ?basisParent .
+            }
+            UNION {
+                FILTER ($this = dsbp:MarketRegions)
+                {
+                    ?value skos:inScheme $this .
+                } UNION {
+                    ?value skos:topConceptOf $this .
+                } UNION {
+                    $this skos:hasTopConcept ?value .
+                }
+                FILTER (
+                    !EXISTS { ?value a skos:Concept ; skos:inScheme $this }
+                    || EXISTS { ?value skos:inScheme ?scheme . FILTER (?scheme != $this) }
+                    || EXISTS { ?value skos:topConceptOf ?topOf . FILTER (?topOf != $this) }
+                    || EXISTS { ?value skos:broader+ ?value }
+                    || EXISTS {
+                        ?value skos:broader ?parent .
+                        FILTER (!isIRI(?parent) || !EXISTS {
+                            ?parent a skos:Concept ; skos:inScheme $this
+                        })
+                    }
+                    || EXISTS {
+                        ?value skos:broader ?parentA, ?parentB .
+                        FILTER (?parentA != ?parentB)
+                    }
+                    || (EXISTS { ?value skos:broader ?anyParent }
+                        = EXISTS { ?value skos:topConceptOf $this })
+                    || (EXISTS { ?value skos:topConceptOf $this }
+                        != EXISTS { $this skos:hasTopConcept ?value })
+                )
+            }
+        }
+    """ .
+
+shp:Series a sh:NodeShape ;
+    sh:message "A crack spread states its legs." ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dsbp:seriesOf ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path dsbp:recipeRatio ;
+            sh:pattern "^[1-9][0-9]*:[1-9][0-9]*:[1-9][0-9]*$" ],
+        [ sh:class dsbp:Leg ;
+            sh:path dsbp:leg ] ;
+    sh:or ( [ sh:class dsbp:FractionalCrackSpreadSeries ]
+              [ sh:property [ sh:minCount 1 ; sh:path dsbp:leg ] ] ) ;
+    sh:targetClass dsbp:BenchmarkSeries .
+
+shp:FractionalCrackSpreadSeries a sh:NodeShape ;
+    sh:targetClass dsbp:FractionalCrackSpreadSeries ;
+    sh:targetSubjectsOf dsbp:crudeLeg, dsbp:productLeg, dsbp:publishedRecipeName ;
+    sh:class dsbp:FractionalCrackSpreadSeries ;
+    sh:property [ sh:path dsbp:leg ; sh:maxCount 0 ],
+        [ sh:path dsbp:recipeRatio ; sh:maxCount 0 ],
+        [ sh:path dsbp:crudeLeg ; sh:nodeKind sh:IRI ;
+            sh:minCount 1 ; sh:class dsbp:FractionalRecipeLeg ; sh:disjoint dsbp:productLeg ],
+        [ sh:path dsbp:productLeg ; sh:nodeKind sh:IRI ;
+            sh:minCount 1 ; sh:class dsbp:FractionalRecipeLeg ],
+        [ sh:path dsbp:publishedRecipeName ; sh:datatype rdf:langString ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] .
+
+shp:FractionalRecipeLeg a sh:NodeShape ;
+    sh:targetClass dsbp:FractionalRecipeLeg ;
+    sh:targetSubjectsOf dsbp:legBarrels, dsbp:legPriceDefinition ;
+    sh:class dsbp:FractionalRecipeLeg ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path [ sh:inversePath [ sh:alternativePath ( dsbp:crudeLeg dsbp:productLeg ) ] ] ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:class dsbp:FractionalCrackSpreadSeries ],
+        [ sh:path dsbp:legBarrels ; sh:datatype xsd:decimal ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0.0 ],
+        [ sh:path dsbp:legPriceDefinition ; sh:nodeKind sh:IRI ; sh:class dsbp:MarketPriceDefinition ;
+            sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:PhysicalPriceLocation a sh:NodeShape ;
+    sh:message "A spot price or physical cash assessment names exactly one pricing location." ;
+    sh:or ( [ sh:not [ sh:or (
+                [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/spot> ;
+                                sh:path dsbp:priceBasis ] ]
+                [ sh:property [ sh:hasValue <https://w3id.org/ds-bp/ontology/price-basis/physical-cash-assessment> ;
+                                sh:path dsbp:priceBasis ] ] ) ] ]
+            [ sh:property [ sh:maxCount 1 ; sh:minCount 1 ; sh:path dsbp:region ] ] ) ;
+    sh:targetClass dsbp:MarketPrice .
+
+shp:IssuedAssessmentVersion a sh:NodeShape ;
+    sh:targetClass dsbp:IssuedAssessmentVersion ;
+    sh:targetSubjectsOf dsbp:versionOfAssessment, dsbp:issuedPriceKind,
+        dsbp:externalPriceRecord, dsbp:correctsIssuedVersion ;
+    sh:class dsbp:IssuedAssessmentVersion ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path dsbp:versionOfAssessment ;
+        sh:nodeKind sh:IRI ;
+        sh:class dsbp:MarketObservation ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ], [
+        sh:path dcterms:publisher ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ], [
+        sh:path dsbp:issuedPriceKind ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ], [
+        sh:path dcterms:source ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1
+    ], [
+        sh:path dcterms:issued ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:sparql [
+            sh:message "An issue date or timestamp must use the supported calendar and text format." ;
+            sh:select """
+                PREFIX dcterms: <http://purl.org/dc/terms/>
+                PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+                SELECT $this ?value WHERE {
+                    $this dcterms:issued ?value .
+                    FILTER (DATATYPE(?value) = xsd:string)
+                    BIND(STR(?value) AS ?text)
+                    BIND(!REGEX(?text, "^(000[01]|9999)-") && !REGEX(?text, "[^0-9T:.Z+-]") &&
+                         REGEX(?text, "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?$") AS ?supportedText)
+                    BIND(IF(?supportedText,
+                             xsd:dateTime(IF(REGEX(?text, "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+                                             CONCAT(?text, "T00:00:00Z"), ?text)),
+                             ?unbound) AS ?parsed)
+                    FILTER (!BOUND(?parsed))
+                }
+            """
+        ]
+    ], [
+        sh:path dsbp:externalPriceRecord ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1
+    ], [
+        sh:path dsbp:correctsIssuedVersion ;
+        sh:nodeKind sh:IRI ;
+        sh:class dsbp:IssuedAssessmentVersion
+    ] ;
+    sh:sparql [
+        sh:message "A correction must identify an earlier version of the same publisher, assessment and price kind. Correction links cannot form a cycle." ;
+        sh:select """
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this WHERE {
+                {
+                    $this dsbp:correctsIssuedVersion+ $this .
+                } UNION {
+                    $this dsbp:correctsIssuedVersion ?earlier ;
+                        dsbp:versionOfAssessment ?observation ;
+                        dcterms:publisher ?publisher ;
+                        dsbp:issuedPriceKind ?kind .
+                    FILTER NOT EXISTS {
+                        ?earlier dsbp:versionOfAssessment ?observation ;
+                            dcterms:publisher ?publisher ;
+                            dsbp:issuedPriceKind ?kind .
+                    }
+                } UNION {
+                    $this dsbp:correctsIssuedVersion+ ?earlier ;
+                        dcterms:issued ?correctionTime .
+                    ?earlier dcterms:issued ?originalTime .
+                    BIND("^[0-9]{4}-[0-9]{2}-[0-9]{2}(T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]{1,6})?(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00)))?$" AS ?profile)
+                    BIND(DATATYPE(?correctionTime) = xsd:string &&
+                         !REGEX(STR(?correctionTime), "^(000[01]|9999)-") &&
+                         !REGEX(STR(?correctionTime), "[^0-9T:.Z+-]") &&
+                         REGEX(STR(?correctionTime), ?profile) AS ?supportedCorrection)
+                    BIND(DATATYPE(?originalTime) = xsd:string &&
+                         !REGEX(STR(?originalTime), "^(000[01]|9999)-") &&
+                         !REGEX(STR(?originalTime), "[^0-9T:.Z+-]") &&
+                         REGEX(STR(?originalTime), ?profile) AS ?supportedOriginal)
+                    BIND("^[0-9]{4}-[0-9]{2}-[0-9]{2}$" AS ?day)
+                    BIND(REGEX(STR(?correctionTime), ?day) AS ?correctionDay)
+                    BIND(IF(?supportedCorrection,
+                             xsd:dateTime(IF(?correctionDay,
+                                             CONCAT(STR(?correctionTime), "T00:00:00-14:00"),
+                                             STR(?correctionTime))),
+                             ?unbound) AS ?correctionPoint)
+                    BIND(IF(?supportedOriginal,
+                             xsd:dateTime(IF(REGEX(STR(?originalTime), ?day),
+                                             CONCAT(STR(?originalTime), "T00:00:00+14:00"),
+                                             STR(?originalTime))),
+                             ?unbound) AS ?originalStart)
+                    FILTER (IF(BOUND(?correctionPoint) && BOUND(?originalStart),
+                               IF(?correctionDay, ?correctionPoint <= (?originalStart - "P1D"^^xsd:dayTimeDuration),
+                                  ?correctionPoint < ?originalStart),
+                               false))
+                }
+            }
+        """
+    ] .
+
+shp:CompleteMarketObservation a sh:NodeShape ;
+    sh:targetClass dsbp:CompleteMarketObservation ;
+    sh:property [ sh:path dsbp:quotationProfile ; sh:minCount 1 ],
+        [ sh:path dsbp:deliveryPeriod ; sh:minCount 1 ] .
+
+shp:QuotationProfileMatchesObservation a sh:SPARQLConstraint ;
+    sh:message "A quotation profile must match the observation's price definition, source and methodology version." ;
+    sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        SELECT $this WHERE {
+            $this dsbp:quotationProfile ?profile .
+            FILTER NOT EXISTS {
+                $this dsbp:observationOf ?price ;
+                    dcterms:source ?source ; dsbp:methodologyVersion ?version .
+                ?profile dsbp:profilePriceDefinition ?price ;
+                    dcterms:source ?source ; dsbp:profileMethodologyVersion ?version .
+            }
+        }
+    """ .
+
+shp:MarketQuotationProfile a sh:NodeShape ;
+    sh:targetClass dsbp:MarketQuotationProfile ;
+    sh:targetObjectsOf dsbp:quotationProfile ;
+    sh:targetSubjectsOf dsbp:profilePriceDefinition, dsbp:profileMethodologyVersion,
+        dsbp:quotedCommodity, dsbp:quotedSpecification, dsbp:quotationLocation,
+        dsbp:quotationDeliveryTerms, dsbp:quotationCurrency, dsbp:currencyNotApplicable,
+        dsbp:differentialMarker ;
+    sh:class dsbp:MarketQuotationProfile ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path dsbp:profilePriceDefinition ; sh:nodeKind sh:IRI ;
+            sh:class dsbp:MarketPriceDefinition ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dcterms:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dcterms:identifier ; sh:datatype xsd:string ;
+            sh:pattern "^\\S+$" ; sh:maxCount 1 ],
+        [ sh:path dsbp:profileMethodologyVersion ; sh:datatype xsd:string ;
+            sh:pattern "\\S" ; sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dsbp:quotedCommodity ; sh:nodeKind sh:IRI ; sh:class skos:Concept ; sh:minCount 1 ],
+        [ sh:path dsbp:quotedSpecification ; sh:datatype xsd:string ; sh:pattern "\\S" ; sh:minCount 1 ],
+        [ sh:path dsbp:quotationLocation ; sh:nodeKind sh:IRI ; sh:class skos:Concept ],
+        [ sh:path dsbp:quotationDeliveryTerms ; sh:datatype xsd:string ; sh:pattern "\\S" ],
+        [ sh:path dsbp:quotationCurrency ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{3}$" ; sh:maxCount 1 ],
+        [ sh:path dsbp:currencyNotApplicable ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path dsbp:differentialMarker ; sh:nodeKind sh:IRI ;
+            sh:class dsbp:MarketPriceDefinition ; sh:maxCount 1 ] ;
+    sh:or ( [ sh:property [ sh:path dsbp:quotationLocation ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path dsbp:quotationDeliveryTerms ; sh:minCount 1 ] ] ) ;
+    sh:xone ( [ sh:property [ sh:path dsbp:quotationCurrency ; sh:minCount 1 ],
+                            [ sh:path dsbp:currencyNotApplicable ; sh:maxCount 0 ] ]
+              [ sh:property [ sh:path dsbp:currencyNotApplicable ; sh:hasValue true ; sh:maxCount 1 ],
+                            [ sh:path dsbp:quotationCurrency ; sh:maxCount 0 ] ] ) ;
+    sh:sparql shp:QuotationSourceMatchesPrice, shp:SimpleDifferentialMarker, shp:QuotationCodeIdentifiesPrice .
+
+shp:QuotationSourceMatchesPrice a sh:SPARQLConstraint ;
+    sh:message "A quotation profile and its price definition must cite the same methodology source." ;
+    sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        SELECT $this WHERE {
+            $this dsbp:profilePriceDefinition ?price ; dcterms:source ?source .
+            FILTER NOT EXISTS { ?price dcterms:source ?source }
+        }
+    """ .
+
+shp:QuotationCodeIdentifiesPrice a sh:SPARQLConstraint ;
+    sh:message "A publisher methodology edition uses an assessment code for one price definition." ;
+    sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT $this WHERE {
+            $this dcterms:source ?source ; dsbp:profileMethodologyVersion ?version ;
+                dcterms:identifier ?code ; dsbp:profilePriceDefinition ?price .
+            ?other rdf:type/rdfs:subClassOf* dsbp:MarketQuotationProfile ; dcterms:source ?source ;
+                dsbp:profileMethodologyVersion ?version ; dcterms:identifier ?code ;
+                dsbp:profilePriceDefinition ?differentPrice .
+            FILTER(?price != ?differentPrice)
+        }
+    """ .
+
+shp:SimpleDifferentialMarker a sh:SPARQLConstraint ;
+    sh:message "A simple differential's distinct marker must cite its quotation profile source. Other definitions do not use a differential marker." ;
+    sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT $this WHERE {
+            $this dsbp:profilePriceDefinition ?price ; dcterms:source ?source .
+            BIND(EXISTS { ?price rdf:type/rdfs:subClassOf* dsbp:SimplePriceDifferential } AS ?simple)
+            FILTER((?simple && NOT EXISTS { $this dsbp:differentialMarker ?marker .
+                                            ?marker dcterms:source ?source .
+                                            FILTER(?marker != ?price) })
+                   || (!?simple && EXISTS { $this dsbp:differentialMarker ?marker }))
+        }
+    """ .
+
+shp:CompositeCrackSpreadSeries a sh:NodeShape ;
+    sh:targetClass dsbp:CompositeCrackSpreadSeries ;
+    sh:targetSubjectsOf dsbp:blendProfile ;
+    sh:class dsbp:CompositeCrackSpreadSeries ;
+    sh:nodeKind sh:IRI ;
+    sh:not [ sh:class dsbp:FractionalCrackSpreadSeries ] ;
+    sh:property [ sh:path dsbp:blendProfile ; sh:nodeKind sh:IRI ;
+            sh:minCount 1 ; sh:class dsbp:DatedBlendProfile ],
+        [ sh:path dsbp:leg ; sh:maxCount 0 ],
+        [ sh:path dsbp:recipeRatio ; sh:maxCount 0 ] ;
+    sh:sparql [ sh:message "A composite series has no direct or indirect constituent cycle." ;
+        sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT $this WHERE {
+  $this (dsbp:blendProfile/dsbp:blendComponent/dsbp:constituentSeries)+ $this .
+}
+""" ],
+        [ sh:message "The dated profiles for one composite series do not overlap." ;
+            sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT DISTINCT $this WHERE {
+  $this dsbp:blendProfile ?first, ?second .
+  FILTER(?first != ?second)
+  ?first dsbp:effectiveFrom ?firstStart .
+  ?second dsbp:effectiveFrom ?secondStart .
+  OPTIONAL { ?first dsbp:effectiveUntil ?firstEnd }
+  OPTIONAL { ?second dsbp:effectiveUntil ?secondEnd }
+  FILTER((!BOUND(?firstEnd) || STR(?secondStart) < STR(?firstEnd)) &&
+         (!BOUND(?secondEnd) || STR(?firstStart) < STR(?secondEnd)))
+}
+""" ] .
+
+shp:DatedBlendProfile a sh:NodeShape ;
+    sh:targetClass dsbp:DatedBlendProfile ;
+    sh:targetObjectsOf dsbp:blendProfile ;
+    sh:targetSubjectsOf dsbp:blendComponent, dsbp:effectiveFrom, dsbp:effectiveUntil ;
+    sh:nodeKind sh:IRI ;
+    sh:class dsbp:DatedBlendProfile ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path [ sh:inversePath dsbp:blendProfile ] ; sh:class dsbp:CompositeCrackSpreadSeries ;
+            sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dcterms:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ],
+        [ sh:path dsbp:effectiveFrom ; sh:datatype xsd:date ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ],
+        [ sh:path dsbp:effectiveUntil ; sh:datatype xsd:date ;
+            sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ],
+        [ sh:path dsbp:blendComponent ; sh:nodeKind sh:IRI ;
+            sh:minCount 2 ; sh:class dsbp:BlendSeriesComponent ] ;
+    sh:sparql [ sh:message "A dated profile ends after it starts." ;
+        sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT $this WHERE {
+  $this dsbp:effectiveFrom ?start ; dsbp:effectiveUntil ?end .
+  FILTER(STR(?start) >= STR(?end))
+}
+""" ],
+        [ sh:message "Blend component weights sum to exactly one." ;
+            sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this dsbp:blendComponent/dsbp:seriesWeight ?value .
+  FILTER(DATATYPE(?value) = xsd:decimal)
+  BIND(xsd:decimal(STR(?value)) AS ?weight)
+  FILTER(BOUND(?weight))
+}
+GROUP BY $this
+HAVING (SUM(?weight) != 1.0)
+""" ],
+        [ sh:message "A constituent series occurs once per dated blend profile." ;
+            sh:select """
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT DISTINCT $this WHERE {
+  $this dsbp:blendComponent ?first, ?second .
+  ?first dsbp:constituentSeries ?series .
+  ?second dsbp:constituentSeries ?series .
+  FILTER(?first != ?second)
+}
+""" ] .
+
+shp:BlendSeriesComponent a sh:NodeShape ;
+    sh:targetClass dsbp:BlendSeriesComponent ;
+    sh:targetSubjectsOf dsbp:constituentSeries, dsbp:seriesWeight ;
+    sh:class dsbp:BlendSeriesComponent ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path [ sh:inversePath dsbp:blendComponent ] ; sh:class dsbp:DatedBlendProfile ;
+            sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dsbp:constituentSeries ; sh:nodeKind sh:IRI ; sh:class dsbp:CrackSpreadSeries ;
+            sh:minCount 1 ; sh:maxCount 1 ],
+        [ sh:path dsbp:seriesWeight ; sh:datatype xsd:decimal ;
+            sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0.0 ; sh:maxInclusive 1.0 ] .
+
+shp:PublishedSpreadInputs a sh:NodeShape ;
+    sh:targetSubjectsOf dsbp:spreadInputPrice ;
+    sh:class dsbp:PriceSpread ;
+    sh:property shp:SpreadInputCount ;
+    sh:sparql shp:SpreadInputCycle .
+
+shp:SpreadInputPrice a sh:PropertyShape ;
+    sh:path dsbp:spreadInputPrice ;
+    sh:minCount 0 ;
+    sh:class dsbp:MarketPriceDefinition ;
+    sh:nodeKind sh:IRI .
+
+shp:SpreadInputCount a sh:PropertyShape ;
+    sh:path dsbp:spreadInputPrice ;
+    sh:minCount 2 .
+
+shp:SpreadInputCycle a sh:SPARQLConstraint ;
+    sh:message "Spread input prices must not form a cycle." ;
+    sh:select """
+        PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+        SELECT $this WHERE { $this dsbp:spreadInputPrice+ $this }
+    """ .

@@ -1,0 +1,14 @@
+# Which named sources are cited, and which review priority does Integration record for each?
+# An empty tier means no tier triple is loaded for the source. An empty rank means no rank triple is loaded for its tier.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?source ?tier ?rank WHERE {
+  ?term dcterms:source ?source .
+  FILTER(isIRI(?source))
+  OPTIONAL {
+    ?source dsbp:evidenceTier ?tier .
+    OPTIONAL { ?tier dsbp:rank ?rank . }
+  }
+}
+ORDER BY ?source

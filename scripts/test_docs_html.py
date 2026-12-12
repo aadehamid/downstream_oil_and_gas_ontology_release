@@ -8,6 +8,7 @@ import html
 import html.parser as html_parser
 import os
 import re
+from pathlib import Path
 import subprocess
 import sys
 
@@ -36,7 +37,7 @@ def test_the_check_command_fails_on_a_stale_or_missing_page(monkeypatch, capsys)
     monkeypatch.setattr(b, "build_all", lambda: {out: PAGES[out] + "<!-- changed -->"})
     assert b.main(["--check"]) == 1
     assert f"FAIL {out} differs" in capsys.readouterr().out
-    monkeypatch.setattr(b, "build_all", lambda: {"business_architecture/no-such-page.html": "x"})
+    monkeypatch.setattr(b, "build_all", lambda: {"docs/no-such-page.html": "x"})
     assert b.main(["--check"]) == 1
 
 
@@ -134,8 +135,8 @@ INLINE = {"a", "abbr", "b", "code", "em", "i", "kbd", "mark", "q", "s", "small",
 
 
 class Visible(html_parser.HTMLParser):
-    """The text a reader sees: no script or style, inline tags joined without a gap (so Mar<b>athon</b> reads
-    Marathon), block tags separated by a line break."""
+    """The text a reader sees: no script or style, inline tags joined without a gap (so Ever<b>green</b> reads
+    Evergreen), block tags separated by a line break."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -213,7 +214,7 @@ def test_prose_and_placeholders_are_not_credentials(text):
 
 
 def test_visible_text_joins_inline_tags_and_drops_scripts():
-    assert visible_text("<p>Mar<b>athon</b></p><script>x()</script><p>next</p>").split() == ["Marathon", "next"]
+    assert visible_text("<p>Ever<b>green</b></p><script>x()</script><p>next</p>").split() == ["Evergreen", "next"]
 
 
 def test_unsupported_markdown_stops_the_build_with_its_line():
@@ -265,7 +266,8 @@ def test_a_page_shows_its_source_h1_word_for_word(spec):
     with open(os.path.join(b.ROOT, src), encoding="utf-8") as f:
         h1 = next(line[2:].strip() for line in f if line.startswith("# "))
     shown = re.search(r"<h1>(.*?)</h1>", PAGES[spec["out"]], re.S).group(1)
-    assert html.unescape(re.sub(r"<[^>]+>", "", shown)) == h1.replace("`", "")
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", h1)
+    assert visible_text(shown) == text.replace("`", "")
 
 
 def _shown_lines(path):
@@ -285,10 +287,10 @@ def _text(cell):
 
 
 def test_a_fenced_example_cannot_stand_in_for_a_record():
-    lines = ["# the decision of an earlier date: The real title", "", "```", "# the decision of an earlier date: An example",
+    lines = ["# DEC-1234: The real title", "", "```", "# DEC-9999: An example",
              "| Status | Proposed |", "| Date | 1900-01-01 |", "```", "", "| Field | Value |", "|---|---|",
              "| Status | Decided |", "| Date | 2026-10-26 |"]
-    assert b.record_meta("x.md", lines) == ("the decision of an earlier date: The real title", "Decided", "2026-10-26")
+    assert b.record_meta("x.md", lines) == ("DEC-1234: The real title", "Decided", "2026-10-26")
     with pytest.raises(ValueError, match="2 Status rows"):
         b.record_meta("x.md", lines + ["| Status | Proposed |"])
 
@@ -313,9 +315,9 @@ def test_every_marked_page_in_the_repository_is_one_the_builder_makes():
 
 
 def test_the_check_command_fails_on_an_orphan_page(monkeypatch, capsys):
-    monkeypatch.setattr(b, "marked_pages", lambda root=b.ROOT: sorted(PAGES) + ["business_architecture/old.html"])
+    monkeypatch.setattr(b, "marked_pages", lambda root=b.ROOT: sorted(PAGES) + ["docs/old.html"])
     assert b.main(["--check"]) == 1
-    assert "FAIL business_architecture/old.html carries the generator's mark" in capsys.readouterr().out
+    assert "FAIL docs/old.html carries the generator's mark" in capsys.readouterr().out
 
 
 def test_every_page_carries_the_mark_and_the_template_takes_it_from_the_builder():
@@ -340,6 +342,7 @@ def test_every_link_on_every_page_resolves():
     """A relative link names a file that exists, and an anchor on a linked HTML page exists there."""
     ids = {os.path.normpath(os.path.join(b.ROOT, out)): set(re.findall(r'id="([^"]+)"', page))
            for out, page in PAGES.items()}
+    generated_sources = b.generated_map(b.pages())
     problems = []
     for out, page in PAGES.items():
         here = os.path.normpath(os.path.join(b.ROOT, out))
@@ -349,6 +352,8 @@ def test_every_link_on_every_page_resolves():
                 continue
             path, _, frag = href.partition("#")
             target = os.path.normpath(os.path.join(os.path.dirname(here), path)) if path else here
+            if target in generated_sources:
+                problems.append(f"{out}: {href}: links to the Markdown source of a generated page")
             if not os.path.exists(target):
                 problems.append(f"{out}: {href}: no such file")
                 continue
@@ -364,7 +369,7 @@ def test_every_link_on_every_page_resolves():
 def test_without_a_decisions_page_nothing_links_to_it(monkeypatch):
     # The decisions page is not built (the decision of 2026-10-31), so the navigation has no link to it, and every
     # link that is generated resolves.
-    reduced = [s for s in b.all_pages() if not s.get("decisions")]
+    reduced = [s for s in b.pages() if not s.get("decisions")]
     monkeypatch.setattr(b, "pages", lambda: reduced)
     built = b.build_all()
     assert b.DECISIONS_PAGE not in built
@@ -390,22 +395,33 @@ def test_no_records_means_no_decisions_page(monkeypatch):
 
 def test_a_missing_source_makes_no_page():
     # single() gives a source that is not here no title, and pages() drops it.
-    assert b.single("business_architecture/ontology/no-such-document.md", "lead")["title"] is None
+    assert b.single("docs/no-such-document.md", "lead")["title"] is None
     assert all(os.path.exists(os.path.join(b.ROOT, src)) for spec in b.pages() for src in spec["sources"])
 
 
-def page(spec_out="business_architecture/ontology/README.html"):
+def test_registered_module_readme_gets_a_page_without_an_explicit_lead(tmp_path, monkeypatch):
+    monkeypatch.setattr(b, "ROOT", str(tmp_path))
+    relative = "ds_business_process/ontology/sample-module"
+    module = tmp_path / relative
+    module.mkdir(parents=True)
+    (module / "README.md").write_text("# Sample module\n", encoding="utf-8")
+    assert f"{relative}/README.html" not in b.build_all()
+    (module / "manifest.json").write_text('{"module": "sample-module"}\n', encoding="utf-8")
+    assert "Sample module" in b.build_all()[f"{relative}/README.html"]
+
+
+def page(spec_out="ds_business_process/ontology/MODULES.html"):
     specs = b.pages()
     spec = next(s for s in specs if s["out"] == spec_out)
     return b.Page(spec, b.generated_map(specs))
 
 
-SRC = os.path.normpath(os.path.join(b.ROOT, "business_architecture/ontology/README.md"))
+SRC = os.path.normpath(os.path.join(b.ROOT, "ds_business_process/ontology/MODULES.md"))
 
 
 def test_a_link_to_a_generated_document_goes_to_its_page():
-    assert 'href="MODULES.html"' in page().inline(SRC, "[guide](MODULES.md)")
-    assert 'href="kpi/README.html#releases"' in page().inline(SRC, "[kpi](kpi/README.md#releases)")
+    assert 'href="#top"' in page().inline(SRC, "[guide](MODULES.md)")
+    assert 'href="kpi/README.html#scope"' in page().inline(SRC, "[kpi](kpi/README.md#scope)")
 
 
 def test_a_link_to_another_file_stays_relative():
@@ -422,3 +438,97 @@ def test_an_escaped_pipe_stays_in_its_cell_and_strikethrough_renders():
     out = page().table(SRC, ["| A | B |", "|---|---|", r"| split on `\|` | ~~old~~ new |"])
     assert "<td>split on <code>|</code></td>" in out
     assert "<del>old</del> new" in out
+
+
+def test_reference_navigation_uses_generated_module_guide():
+    out = PAGES["ds_business_process/ontology/integration/authority.html"]
+    assert '<a href="../MODULES.html">Ontology guide</a>' in out
+    assert '<a href="../MODULES.html">ontology guide</a>' in out
+    reference = page("ds_business_process/ontology/integration/authority.html")
+    assert ">Decisions</a>" not in reference.render()
+    assert reference.inline(SRC, "Decision DEC-1234.") == "Decision DEC-1234."
+    reference.spec = {**reference.spec, "legacy_decision_nav": True}
+    historical = b.Page(reference.spec, b.generated_map(b.pages()), decisions_page=True)
+    assert ">Decisions</a>" in historical.render()
+
+
+def test_a_heading_link_resolves_from_the_markdown_source():
+    rendered = page()
+    rendered.spec = {**rendered.spec, "title": "[Measure guide](kpi/README.md)"}
+    assert '<h1><a href="kpi/README.html">Measure guide</a></h1>' in rendered.render()
+
+
+@pytest.mark.parametrize("nav", [False, True])
+def test_reference_decision_links_keep_their_file_targets(nav):
+    specs = b.pages()
+    spec = next(item for item in specs if item["out"] == "ds_business_process/ontology/MODULES.html")
+    item = b.Page({**spec, "legacy_decision_nav": nav}, b.generated_map(specs), decisions_page=True)
+    for filename in ("DSBP-DEC-1234-source.md", "DEC-1234-source.md"):
+        link = f"../registers/{filename}#scope"
+        assert item.inline(SRC, f"[source]({link})") == f'<a href="{link}">source</a>'
+    assert b.record_id("DSBP-DEC-1234-source.md") is None
+    legacy = "../../" + b.DECISIONS_DIR + "/DEC-1234-source.md#scope"
+    expected = "../../" + b.DECISIONS_PAGE + "#DEC-1234--scope" if nav else legacy
+    assert item.inline(SRC, f"[source]({legacy})") == f'<a href="{expected}">source</a>'
+
+
+@pytest.mark.parametrize("legacy_decisions", [False, True])
+def test_standalone_root_guides_point_to_the_generated_reference_guide(tmp_path, monkeypatch, legacy_decisions):
+    monkeypatch.setattr(b, "ROOT", str(tmp_path))
+    guide_source = "ds_business_process/ontology/MODULES.md"
+    guide = tmp_path / guide_source
+    guide.parent.mkdir(parents=True)
+    guide.write_text("# Module guide\n", encoding="utf-8")
+    for filename in ("HANDOUT.md", "HOW-TO-UPDATE.md"):
+        (tmp_path / filename).write_text("# Release guide\n", encoding="utf-8")
+    if legacy_decisions:
+        decisions = tmp_path / b.DECISIONS_DIR
+        decisions.mkdir(parents=True)
+        (decisions / "README.md").write_text("# Historical decisions\n", encoding="utf-8")
+        (decisions / "DEC-1234-example.md").write_text(
+            "# Historical decision\n\n| Field | Value |\n| --- | --- |\n"
+            "| Status | Accepted |\n| Date | 2026-11-01 |\n",
+            encoding="utf-8",
+        )
+    built = b.build_all()
+    assert (b.DECISIONS_PAGE in built) == legacy_decisions
+    for out in ("HANDOUT.html", "HOW-TO-UPDATE.html"):
+        assert out in built
+        assert f'<a href="{guide_source[:-3]}.html">Ontology guide</a>' in built[out]
+        assert ">Decisions</a>" not in built[out]
+
+
+@pytest.mark.parametrize("standalone", [False, True])
+def test_reference_operator_guides_are_linked_without_predecessor_navigation(tmp_path, monkeypatch, standalone):
+    if standalone:
+        for rel in ("README.md", "HANDOUT.md", "HOW-TO-UPDATE.md", "ontology/MODULES.md",
+                    "best-practices/README.md", "best-practices/controlled-vocabulary.md",
+                    "KNOWN-OPEN-ITEMS.md", "projection/README.md", "projection/ontology-stores-runbook.md"):
+            source = Path(b.ROOT) / "ds_business_process" / rel
+            destination = tmp_path / "ds_business_process" / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(source.read_bytes())
+        monkeypatch.setattr(b, "ROOT", str(tmp_path))
+    built = b.build_all()
+    handout = built["ds_business_process/HANDOUT.html"]
+    update = built["ds_business_process/HOW-TO-UPDATE.html"]
+    runbook = built["ds_business_process/projection/ontology-stores-runbook.html"]
+    assert '<a href="projection/ontology-stores-runbook.html">store runbook</a>' in built["ds_business_process/README.html"]
+    assert '<a href="README.html#first-databricks-load">First Databricks load</a>' in runbook
+    assert '<h3 id="first-databricks-load">' in built["ds_business_process/projection/README.html"]
+    assert '<h3 id="prepare-a-windows-workstation">' in runbook
+    assert "The Windows procedure still needs a clean workstation rehearsal." in runbook
+    assert '<a href="HOW-TO-UPDATE.html">Update guide</a>' in handout
+    assert '<a href="HANDOUT.html">Operator handout</a>' in update
+    for page in (handout, update):
+        assert '<a href="ontology/MODULES.html">Ontology guide</a>' in page
+        assert "business_architecture/" not in page
+        assert ">Decisions</a>" not in page
+    assert "business_architecture/" not in runbook
+    assert ">Decisions</a>" not in runbook
+    for output, html in built.items():
+        if output.startswith("ds_business_process/"):
+            guide = re.search(r'<a href="([^"]+)">Ontology guide</a>', html)
+            assert guide, output
+            target = (Path(b.ROOT) / output).parent / guide[1]
+            assert target.resolve().relative_to(b.ROOT).as_posix() in built

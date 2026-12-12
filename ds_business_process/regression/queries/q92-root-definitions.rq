@@ -1,0 +1,24 @@
+# Q92. What do the two root groups cover, and how many active children does each have?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?root ?label ?definition ?scope (COUNT(DISTINCT ?child) AS ?children) WHERE {
+  mod:core skos:hasTopConcept ?root .
+  ?root a skos:Concept ;
+      skos:topConceptOf mod:core ;
+      skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 0 ;
+      skos:prefLabel ?label ;
+      skos:definition ?definition ;
+      skos:scopeNote ?scope .
+  FILTER NOT EXISTS { ?root owl:deprecated true }
+  FILTER NOT EXISTS { ?root skos:broader ?parent }
+  OPTIONAL {
+    ?child skos:broader ?root ; skos:inScheme mod:core .
+    FILTER NOT EXISTS { ?child owl:deprecated true }
+  }
+}
+GROUP BY ?root ?label ?definition ?scope
+ORDER BY ?root

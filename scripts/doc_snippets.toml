@@ -87,53 +87,53 @@ about = "A Git copy of its own for the made-up module of the update guide, which
 
 [contexts.stores]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_FUSEKI_URL", "KPI_STORE_TEST_NEO4J_URI"]
-pass_env = ["KPI_STORE_TEST_NEO4J_USER", "KPI_STORE_TEST_NEO4J_PASSWORD"]
+needs_env = ["ONTOLOGY_REHEARSAL_FUSEKI_URL", "ONTOLOGY_REHEARSAL_NEO4J_URI"]
+pass_env = ["ONTOLOGY_REHEARSAL_NEO4J_USER", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"]
 timeout = 900
 about = "A copy of the release beside a local Fuseki and a local Neo4j test server, named by the variables."
 
 [contexts.stores.placeholders]
-"your Fuseki address" = "env:KPI_STORE_TEST_FUSEKI_URL"
-"your Neo4j address" = "env:KPI_STORE_TEST_NEO4J_URI"
+"your Fuseki address" = "env:ONTOLOGY_REHEARSAL_FUSEKI_URL"
+"your Neo4j address" = "env:ONTOLOGY_REHEARSAL_NEO4J_URI"
 
 [contexts.databricks-free]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_DATABRICKS_PROFILE"]
+needs_env = ["ONTOLOGY_REHEARSAL_DATABRICKS_PROFILE"]
 home = "real"
 timeout = 1800
 about = "A copy of the release, with the rehearsal workspace's command-line profile named by the variable."
 
 [contexts.databricks-free.placeholders]
-"your profile" = "env:KPI_STORE_TEST_DATABRICKS_PROFILE"
+"your profile" = "env:ONTOLOGY_REHEARSAL_DATABRICKS_PROFILE"
 
 [contexts.reasoner]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_ROBOT_JAR"]
+needs_env = ["ONTOLOGY_REHEARSAL_ROBOT_JAR"]
 timeout = 300
 about = "A copy of the release, with Java on the PATH and the ROBOT 1.9.10 jar named by the variable."
 
 [contexts.reasoner.placeholders]
-"your ROBOT jar" = "env:KPI_STORE_TEST_ROBOT_JAR"
+"your ROBOT jar" = "env:ONTOLOGY_REHEARSAL_ROBOT_JAR"
 
 [contexts.empty-fuseki]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_EMPTY_FUSEKI_URL"]
+needs_env = ["ONTOLOGY_REHEARSAL_EMPTY_FUSEKI_URL"]
 timeout = 300
 about = "A copy of the release beside a second local Fuseki dataset that no other document loads, named by the variable."
 
 [contexts.empty-fuseki.placeholders]
-"your Fuseki address" = "env:KPI_STORE_TEST_EMPTY_FUSEKI_URL"
+"your Fuseki address" = "env:ONTOLOGY_REHEARSAL_EMPTY_FUSEKI_URL"
 
 [contexts.first-run]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_LOCAL_SETTINGS", "KPI_STORE_TEST_LPG_OUT"]
+needs_env = ["ONTOLOGY_REHEARSAL_LOCAL_SETTINGS", "ONTOLOGY_REHEARSAL_LPG_OUT"]
 home = "real"
 timeout = 5400
 owner = "business_architecture/ontology/projection/ontology-stores-runbook.md"
 about = "A copy of the release as a plain folder, as an unpacked zip is, with a prepared local settings file that names test stores and the rehearsal workspace. For the runbook's chain, which other documents go on from. It keeps the real home folder."
 
 [contexts.first-run.set_env]
-KPI_STORE_LOCAL = "env:KPI_STORE_TEST_LOCAL_SETTINGS"
+ONTOLOGY_LOCAL_SETTINGS = "env:ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"
 
 [contexts.correction]
 base = "release-copy"
@@ -200,14 +200,14 @@ needs_env = ["DOC_SNIPPETS_SLOW"]
 timeout = 3600
 about = "A Git copy of its own for the update guide's new reference table: a new-module form, the propose command and the apply command, which releases the module at 1.0.0. Set DOC_SNIPPETS_SLOW=1."
 [contexts.first-run.placeholders]
-"your Neo4j load folder" = "env:KPI_STORE_TEST_LPG_OUT"
+"your Neo4j load folder" = "env:ONTOLOGY_REHEARSAL_LPG_OUT"
 
 # The contexts below give a block a small store of its own, made and removed by scripts/doc_snippets_fixtures.py.
 
 [contexts.questions]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"]
-pass_env = ["KPI_STORE_TEST_NEO4J_USER"]
+needs_env = ["ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"]
+pass_env = ["ONTOLOGY_REHEARSAL_NEO4J_USER"]
 timeout = 300
 fixture = "python scripts/doc_snippets_fixtures.py questions"
 about = "A copy of the release beside a composite database over two made-up graphs, which the fixture builds on the Neo4j Enterprise test server and removes. For the cross-graph questions."
@@ -219,8 +219,8 @@ about = "A copy of the release beside a composite database over two made-up grap
 
 [contexts.enterprise-database]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"]
-pass_env = ["KPI_STORE_TEST_NEO4J_USER"]
+needs_env = ["ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"]
+pass_env = ["ONTOLOGY_REHEARSAL_NEO4J_USER"]
 about = "The database businessprocessarchitecturegraph of the Neo4j test server, read only: a statement that writes fails. For a Cypher statement that only asks."
 
 [contexts.enterprise-database.runs]
@@ -228,8 +228,8 @@ cypher = "python scripts/doc_snippets_fixtures.py cypher businessprocessarchitec
 
 [contexts.scratch-database]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_NEO4J_URI", "KPI_STORE_TEST_NEO4J_PASSWORD"]
-pass_env = ["KPI_STORE_TEST_NEO4J_USER"]
+needs_env = ["ONTOLOGY_REHEARSAL_NEO4J_URI", "ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"]
+pass_env = ["ONTOLOGY_REHEARSAL_NEO4J_USER"]
 fixture = "python scripts/doc_snippets_fixtures.py scratch-database"
 about = "A throwaway database on the Neo4j test server with 25 nodes and the constraint n10s_unique_uri. The fixture makes it under a new name and drops it. For a Cypher statement that deletes."
 
@@ -238,7 +238,7 @@ cypher = "python scripts/doc_snippets_fixtures.py cypher scratch"
 
 [contexts.scratch-schemas]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_LOCAL_SETTINGS"]
+needs_env = ["ONTOLOGY_REHEARSAL_LOCAL_SETTINGS"]
 home = "real"
 timeout = 900
 fixture = "python scripts/doc_snippets_fixtures.py scratch-schemas"

@@ -57,7 +57,7 @@ MODULE_DIR = DSBP_ROOT / "ontology" / "organization"
 MIGRATION = DSBP_ROOT / "migration"
 TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 CORE_TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
-RACI_QUERIES = ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles")
+RACI_QUERIES = b31.RACI_QUERIES
 COMPANY_WORDS = ("MPC", "Marathon", "MPLX", "RVCO", "CPVC", "GFVC", "CCI", "BP&A")
 HELD = {"commercial-scheduler", "refinery-planner", "head-of-finance", "head-of-legal", "head-of-refining",
         "head-of-commercial-supply-and-trading", "head-of-logistics", "head-of-human-resources",
@@ -290,6 +290,22 @@ def test_o5_the_shapes_reject_an_assignment_with_two_levels(module, core, shapes
     assert not ok and (a, "An assignment has exactly one RACI level.") in results
 
 
+
+def test_raci_rejects_an_unlisted_value_even_if_it_claims_membership(module, shapes):
+    graph = copy(module)
+    subject = URIRef("https://example.org/untyped-record")
+    value = URIRef("https://example.org/unlisted-raci-level")
+    graph.add((subject, d.DSBP.raciLevel, value))
+    graph.add((value, SKOS.inScheme, d.DSBP.RaciLevel))
+    from pyshacl import validate
+
+    conforms, report, _ = validate(graph, shacl_graph=shapes, inference="none")
+    assert not conforms
+    result, = report.subjects(RDF.type, SH.ValidationResult)
+    assert (result, SH.focusNode, value) in report
+    assert (result, SH.sourceConstraintComponent, SH.InConstraintComponent) in report
+
+
 def test_o5_the_shapes_no_longer_ask_for_the_source_role_text(shapes):
     assert not list(shapes.subjects(SH.path, d.DSBP.sourceRoleText))
     assert not [t for t in shapes if "sourceRoleText" in " ".join(map(str, t))]
@@ -384,7 +400,8 @@ def sources_by_key() -> dict:
     return {k: register.get(k, {}) | batch.get(k, {}) for k in set(register) | set(batch)}
 
 
-def o6(module: rdflib.Graph) -> list[str]:
+def o6(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
+    records = module + core
     fails = []
     srcs, quotes = sources_by_key(), read("quotes.csv")
     for r in built_rows():
@@ -399,8 +416,8 @@ def o6(module: rdflib.Graph) -> list[str]:
         if cited != want:
             fails.append(f"{r['slug']} cites {sorted(cited)}, not {sorted(want)}")
         for s in module.objects(t, DCTERMS.source):
-            if d._public(module, s):
-                fails.append(f"{r['slug']}'s source {s} lacks {d._public(module, s)}")
+            if missing := d._public(records, s):
+                fails.append(f"{r['slug']}'s source {s} lacks {missing}")
         for k in r["sources"].split():
             # The register leaves tier blank on sources carried from 1.2; a federal regulation on eCFR is tier 1.
             if srcs[k].get("tier") != "1" and srcs[k].get("publisher") != "Office of the Federal Register (eCFR)":
@@ -410,16 +427,16 @@ def o6(module: rdflib.Graph) -> list[str]:
     return fails
 
 
-def test_o6_each_role_and_unit_type_has_its_label_definition_and_tier_1_source(module):
-    assert o6(module) == []
+def test_o6_each_role_and_unit_type_has_its_label_definition_and_tier_1_source(module, core):
+    assert o6(module, core) == []
     assert len(built_rows()) == 19
     assert {r["slug"] for r in read("role-types.csv") if r["status"] == "held"} == HELD
 
 
-def test_o6_fails_on_a_copy_without_a_source(module):
+def test_o6_fails_on_a_copy_without_a_source(module, core):
     bad = copy(module)
     bad.remove((role("refinery-operator"), DCTERMS.source, None))
-    assert o6(bad) == ["refinery-operator cites [], not ['https://www.onetonline.org/link/summary/51-8093.00']"]
+    assert o6(bad, core) == ["refinery-operator cites [], not ['https://www.onetonline.org/link/summary/51-8093.00']"]
 
 
 def o11(module: rdflib.Graph) -> list[str]:
@@ -748,7 +765,8 @@ def example_graph(module: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
 @pytest.mark.parametrize("name", RACI_QUERIES)
 def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
     g = example_graph(module, core)
-    new = b31.migrated_query(name)
+    new = b31.OUT[f"query:{name}"].read_text(encoding="utf-8")
+    assert new == b31.migrated_query(name)
     old = (OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
     assert "w3id.org/mpc" not in new
     old_rows = {str(r[0]) for r in g.query(old)}
@@ -774,6 +792,15 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
         live = {str(p) for p in d.processes(core) if (p, OWL.deprecated, Literal(True)) not in core
                 and (p, d.DSBP.conceptKind, URIRef(f"{d.DSBP}concept-kind/structural-anchor")) not in core}
         assert {r[0] for r in got} == live - {str(proc("DSBP-P-000230"))}
+
+
+def test_raci_assignment_resolution_query_reports_unknown_targets(module, core):
+    graph = example_graph(module, core)
+    assignment = example_assignment(graph, URIRef("https://example.org/unknown-process"), name="unknown-process")
+    invalid_role = example_assignment(graph, proc("DSBP-P-000230"), name="unknown-role")
+    graph.set((invalid_role, d.DSBP.assignedRole, URIRef("https://example.org/unknown-role")))
+    query = b31.OUT["query:q03b-assignments-resolve"].read_text(encoding="utf-8")
+    assert {row.a for row in graph.query(query)} == {assignment, invalid_role}
 
 
 # O-12: typical RACI rows owed -------------------------------------------------------------------------------------
@@ -919,13 +946,12 @@ def family_fails(module: rdflib.Graph, core: rdflib.Graph) -> list[str]:
     return fails
 
 
-# areas a later core batch adds, which this batch's figures and README do not count: batch B49, DSBP-DEC-0129, adds
-# Renewable Fuels, which has no family either
-LATER_AREAS = {"DSBP-P-000860"}
+# B31's recorded figures predate the Renewable Fuels and New Product & Service Development areas.
+LATER_AREAS = {"DSBP-P-000860", "DSBP-P-000492"}
 
 
 def areas(core) -> set:
-    """The core's L1 areas, less the ones a later batch adds."""
+    """The current Level 1 areas that already had that level in B31's Core."""
     return {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)
             and d.local_id(str(p)) not in LATER_AREAS}
 
@@ -937,6 +963,28 @@ def test_the_role_families_sit_on_the_cores_areas(module, core):
     readme = flat(HERE / "README.md")
     for a in l1 - on:  # the areas with no family are named in the README (review round 2, finding 5)
         assert str(core.value(a, SKOS.prefLabel)) in readme.split("have no family yet")[1].split(".")[0], a
+
+
+def test_later_core_areas_are_present_without_a_b31_family(module, core):
+    full_l1 = {p for p in d.processes(core) if core.value(p, d.DSBP.taxonomyLevel) == Literal(1)}
+    later = full_l1 - areas(core)
+    assert {d.local_id(str(area)) for area in later} == LATER_AREAS == {
+        "DSBP-P-000860", "DSBP-P-000492",
+    }
+    assert not any(flag.toPython() is True for area in later for flag in core.objects(area, OWL.deprecated))
+    readme = flat(HERE / "README.md")
+    assert "Note of 2026-12-02: B49 and DSBP-DEC-0129 add Renewable Fuels. It has no B31 role family." in readme
+    assert ("Note of 2026-12-06: B95 and DSBP-DEC-0221 move New Product & Service Development to Level 1. "
+            "It has no B31 role family. The counts above describe B31's original areas.") in readme
+    decision = row("DSBP-DEC-0106")
+    assert "Note of 2026-12-06: these counts describe B31's Core snapshot." in decision
+    assert ("Renewable Fuels (DSBP-DEC-0129) and New Product & Service Development (DSBP-DEC-0221) "
+            "are now Level 1 areas and have no B31 role family.") in decision
+    assert {str(core.value(area, SKOS.prefLabel, any=False)) for area in later} == {
+        "Renewable Fuels", "New Product & Service Development",
+    }
+    family_areas = {module.value(family, DCTERMS.subject) for family in module.subjects(RDF.type, SKOS.Collection)}
+    assert later.isdisjoint(family_areas)
 
 
 def test_the_family_test_fails_on_a_member_outside_its_area(module, core):
@@ -997,7 +1045,9 @@ def test_v8_passes_on_the_module_as_written_and_without_the_date_range(module, c
 
 
 def test_the_records_keep_the_decision_on_the_asof_range_owed():
-    status = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31")[1].split("; the other")[0]
+    after_heading = flat(DSBP_ROOT / "BUILD-STATUS.md").split("organization started: B31", 1)[1]
+    status, owed, _ = after_heading.partition("(DSBP-DEC-0107; the range itself is owed)")
+    assert owed
     for text in (flat(HERE / "README.md"), row(b31.DECISION), status):
         assert "V1 to V7 and V9" in text and "V8" in text and "V1 to V9 pass" not in text
         assert "passes checks V1 to V9" not in text
@@ -1039,7 +1089,7 @@ def test_the_module_adds_no_taxonomy_failure():
 
 def manifest_fails(m: dict) -> list[str]:
     want = {"ontology_iri": str(b31.ONTOLOGY), "release_candidate": True, "approved_by": None,
-            "decisions": [b31.DECISION, b31.REVIEW_DECISION], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
+            "decisions": [b31.DECISION, b31.REVIEW_DECISION, b31.OWNERSHIP_DECISION, "DSBP-DEC-0288"], "questions": {"60": ["q60a-role-types"]}, "owed": b31.OWED}
     fails = [f"{k} is {m.get(k)!r}" for k, v in want.items() if m.get(k) != v]
     if m.get("requires", {}).get("core", {}).get("path") != "ds_business_process/ontology/core/core.ttl":
         fails.append("it does not name the working core")
@@ -1090,8 +1140,26 @@ def test_each_close_match_is_a_source_or_a_recorded_target(module):
 
 
 def test_the_match_check_fails_without_the_record(module):
-    assert match_target_fails(module, []) == [
-        "chief-compliance-officer: its match https://www.onetonline.org/link/summary/11-9199.02 has no record"]
+    targets = [row for row in read("match-targets.csv") if row["term"] != "refinery-operator"]
+    assert match_target_fails(module, targets) == [
+        "refinery-operator: its match "
+        "https://www.onetcenter.org/ctdl/resources/ce-634f76ad-b71c-11ef-8f5a-005056bdd76e has no record"]
+
+
+def test_occupational_mappings_identify_occupations_and_keep_their_report_trace(module):
+    path = MODULE_DIR / "mappings.sssom.tsv"
+    with path.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader((line for line in stream if not line.startswith("#")), delimiter="\t"))
+    targets = {row["term"]: row for row in read("match-targets.csv")}
+    assert len(rows) == len(targets) == 8
+    for row in rows:
+        slug = row["subject_id"].removeprefix("dsbp:role-type/")
+        record = targets[slug]
+        expected = "https://www.onetcenter.org/ctdl/resources/" + row["object_id"].removeprefix("onet:")
+        assert row["predicate_id"] == "skos:closeMatch" and record["target"] == expected
+        assert set(module.objects(role(slug), SKOS.closeMatch)) == {URIRef(expected)}
+        assert record["report"] == "https://www.onetonline.org/link/summary/" + record["code"]
+        assert record["report"] != record["target"]
 
 
 def test_the_manifest_names_the_core_and_hashes_its_files(outputs):
@@ -1242,7 +1310,7 @@ README_FIGURES = [
     (r"N rest on 29 CFR 1910\.119 and name", ["owed_psm"]),
     (r"N of them also waits for the party module", ["owed_party"]),
     (r"N rests on 49 CFR 195\.2", ["owed_195"]),
-    (r"1\.2's N RACI queries move", ["raci_queries"]),
+    (r"The predecessor has N RACI queries", ["raci_queries"]),
     (r"runs N of them", ["raci_run"]),
     (r"a worked example of N rows", ["example_rows"]),
     (r"`migration/organization-term-map.csv` has N rows: N kept and N excluded", ["rows", "kept", "excluded"]),
@@ -1252,7 +1320,7 @@ README_FIGURES = [
     (r"N migrate-generalized, N superseded, each with its successor, and N excluded: N company-only files and N files "
      r"of release history", ["generalized", "superseded", "excluded_files", "company_files", "history"]),
     (r"the N README files", ["readmes"]),
-    (r"the N RACI queries go to", ["raci_queries"]),
+    (r"the N Organization queries go to", ["raci_run"]),
     (r"the N release-history files", ["history"]),
 ]
 ROW_FIGURES = [
@@ -1358,10 +1426,24 @@ def fresh(tmp_path_factory):
     return out
 
 
+HISTORICAL_OUTPUT_HASHES = {
+    "module": "12ec47e8925edacd4676ca44492109bed826add0809ef491d5c30ffc05c03543",
+    "manifest": "8617e8ab18d82c3d97acc4b5808bc80422d6aa59070a42520d71ab39b3fdf4e4",
+    "map": "d0ac8782c1076764158798dc1badd856542c6f3c4df2ff1f05de0bcc53eafb20",
+    "approved": "0f0d89d28b830d537be5951b799868e580355c26dd35d172820382a573d9ca26",
+}
+
+
 @pytest.mark.parametrize("key", sorted(b31.OUT))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
+    import hashlib
+
     path = b31.OUT[key]
-    assert path.read_bytes() == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    rebuilt = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key in HISTORICAL_OUTPUT_HASHES:
+        assert hashlib.sha256(rebuilt).hexdigest() == HISTORICAL_OUTPUT_HASHES[key]
+    else:
+        assert path.read_bytes() == rebuilt
     assert b"\r" not in path.read_bytes()
 
 
@@ -1483,3 +1565,21 @@ def test_the_row_records_the_quick_check_of_the_integration():
     readme = flat(HERE / "README.md")
     assert FIX_CHECKED + " " + PR_NOTE in readme and PR_RECORDED in readme
     assert "reviews/B31/pr123-quick2.md" in readme and PR_QUOTE + " " + PR_RECORDED in readme
+
+
+
+def test_shared_regulations_are_cited_and_described_only_by_core(module, core):
+    for source in b31.CORE_SOURCES:
+        assert (source, RDF.type, DCTERMS.BibliographicResource) in core
+        assert (source, None, None) not in module
+        assert len(set(core.objects(source, d.DSBP.accessDate))) == 1
+        assert any(module.subjects(DCTERMS.source, source))
+        assert not d._public(core + module, source)
+
+
+def test_builder_refuses_a_missing_shared_regulatory_record(core, baseline):
+    altered = copy(core)
+    source = min(b31.CORE_SOURCES)
+    altered.remove((source, None, None))
+    with pytest.raises(ValueError, match="Core must supply the bibliography record"):
+        b31.build_module(baseline, altered)

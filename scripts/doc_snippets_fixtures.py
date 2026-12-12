@@ -14,9 +14,9 @@ DOC_SNIPPETS_FIXTURE_DIR naming a folder outside that copy where a fixture keeps
     python scripts/doc_snippets_fixtures.py sql <file>                    run the file's SQL on the throwaway schemas
     python scripts/doc_snippets_fixtures.py notebook <file>               run the file's Python as a notebook cell would
 
-The Neo4j test server is the one KPI_STORE_TEST_NEO4J_URI, KPI_STORE_TEST_NEO4J_USER and
-KPI_STORE_TEST_NEO4J_PASSWORD name. The Databricks workspace is the one of the local settings file that
-KPI_STORE_TEST_LOCAL_SETTINGS names; that file must name a rehearsal catalog, never the client's. No password and
+The Neo4j test server is the one ONTOLOGY_REHEARSAL_NEO4J_URI, ONTOLOGY_REHEARSAL_NEO4J_USER and
+ONTOLOGY_REHEARSAL_NEO4J_PASSWORD name. The Databricks workspace is the one of the local settings file that
+ONTOLOGY_REHEARSAL_LOCAL_SETTINGS names; that file must name a rehearsal catalog, never the client's. No password and
 no token is written to a file of the release or printed. scripts/DOC-SNIPPETS.md describes the contexts for writers.
 """
 from __future__ import annotations
@@ -67,11 +67,11 @@ def table_text(columns, rows) -> str:
 # ---- Neo4j ----------------------------------------------------------------------------------------------
 
 def neo4j_driver():
-    uri, password = os.environ.get("KPI_STORE_TEST_NEO4J_URI"), os.environ.get("KPI_STORE_TEST_NEO4J_PASSWORD")
+    uri, password = os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_URI"), os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_PASSWORD")
     if not uri or not password:
-        raise Refused("no test server named: set KPI_STORE_TEST_NEO4J_URI and KPI_STORE_TEST_NEO4J_PASSWORD")
+        raise Refused("no test server named: set ONTOLOGY_REHEARSAL_NEO4J_URI and ONTOLOGY_REHEARSAL_NEO4J_PASSWORD")
     from neo4j import GraphDatabase
-    return GraphDatabase.driver(uri, auth=(os.environ.get("KPI_STORE_TEST_NEO4J_USER") or "neo4j", password),
+    return GraphDatabase.driver(uri, auth=(os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_USER") or "neo4j", password),
                                 notifications_min_severity="OFF")
 
 
@@ -172,20 +172,20 @@ def questions(word):
             print("removed the composite database and its two databases")
             return
         names = questions_up(driver, folder)
-        user = os.environ.get("KPI_STORE_TEST_NEO4J_USER") or "neo4j"
+        user = os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_USER") or "neo4j"
         # The settings file holds no password. The commands read each value from the environment first, so the six
         # variables below decide, whatever the terminal that started the check holds. values.json is in the check's
         # temporary folder, which the check deletes.
         (folder / "questions.toml").write_text(
-            f'[neo4j]\nuri = "{os.environ["KPI_STORE_TEST_NEO4J_URI"]}"\nuser = "{user}"\n'
+            f'[neo4j]\nuri = "{os.environ["ONTOLOGY_REHEARSAL_NEO4J_URI"]}"\nuser = "{user}"\n'
             f'composite = "{names["composite"]}"\ngovernance_alias = "governance"\nbpa_alias = "bpa"\n',
             encoding="utf-8", newline="\n")
         write_values(folder, {"your settings file": "../fixture/questions.toml",
                               "your mapping file": "../fixture/mapping.json", "a folder": "../fixture/answers"},
-                     {"KPI_STORE_NEO4J_URI": os.environ["KPI_STORE_TEST_NEO4J_URI"], "KPI_STORE_NEO4J_USER": user,
-                      "KPI_STORE_NEO4J_PASSWORD": os.environ["KPI_STORE_TEST_NEO4J_PASSWORD"],
-                      "KPI_STORE_NEO4J_COMPOSITE": names["composite"], "KPI_STORE_NEO4J_GOVERNANCE_ALIAS": "governance",
-                      "KPI_STORE_NEO4J_BPA_ALIAS": "bpa"})
+                     {"ONTOLOGY_QUESTIONS_NEO4J_URI": os.environ["ONTOLOGY_REHEARSAL_NEO4J_URI"], "ONTOLOGY_QUESTIONS_NEO4J_USER": user,
+                      "ONTOLOGY_QUESTIONS_NEO4J_PASSWORD": os.environ["ONTOLOGY_REHEARSAL_NEO4J_PASSWORD"],
+                      "ONTOLOGY_QUESTIONS_NEO4J_COMPOSITE": names["composite"], "ONTOLOGY_QUESTIONS_NEO4J_GOVERNANCE_ALIAS": "governance",
+                      "ONTOLOGY_QUESTIONS_NEO4J_BPA_ALIAS": "bpa"})
         print(f"made the composite database {names['composite']} over two made-up graphs")
 
 
@@ -300,9 +300,9 @@ def databricks():
     """(the test environment's settings, the example settings whose names the documents use, run_sql). Refuses
     a settings file that writes to the catalog the documents name: that is the client's, not a rehearsal's."""
     from kpi_store import local_settings, settings, sync_check
-    path = os.environ.get("KPI_STORE_TEST_LOCAL_SETTINGS")
+    path = os.environ.get("ONTOLOGY_REHEARSAL_LOCAL_SETTINGS")
     if not path:
-        raise Refused("no local settings file named: set KPI_STORE_TEST_LOCAL_SETTINGS")
+        raise Refused("no local settings file named: set ONTOLOGY_REHEARSAL_LOCAL_SETTINGS")
     local = local_settings.load(path, release_root=ROOT)
     here = settings.load(local.need("settings"))
     example = settings.load(ROOT / "kpi_store" / "kpi_store.example.toml")

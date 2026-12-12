@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+proc:DSBP-P-000905 a skos:Concept ;
+    dcterms:source <https://www.shell.com/news-and-insights/newsroom/news-and-media-releases/2025/shell-accelerates-strategy-to-deliver-more-value-with-less-emissions.html> ;
+    skos:broader proc:DSBP-P-000710 ;
+    skos:changeNote "B164 adds this process under DSBP-DEC-0294."@en ;
+    skos:definition "Compare specific opportunities to enter or exit markets, invest, partner, acquire or divest businesses or assets, or change how assets are used. Recommend whether and how to proceed based on strategy, economics, risks and applicable requirements."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000905" ;
+    skos:prefLabel "Evaluate Strategic Business Opportunities"@en ;
+    skos:scopeNote "Prepare the case for the assigned decision authority. Include relevant alternatives, such as redevelopment, idling or closure. Record the outcome of the decision and refer further diligence, commitment approval, transaction execution and delivery to the assigned processes. Feed findings back into the strategic business plan. Retail network design and Regional Optimization (DSBP-P-000010) retain their decisions."@en ;
+    dsbp:taxonomyLevel 2 .
+

@@ -1,0 +1,20 @@
+# Which active Core processes under Petrochemicals make base chemicals and derivatives?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000891 proc:DSBP-P-000892 }
+  VALUES ?scheme { <https://w3id.org/ds-bp/ontology/modules/core> }
+  proc:DSBP-P-000713 a skos:Concept ; skos:inScheme ?scheme .
+  ?process a skos:Concept ;
+      skos:broader proc:DSBP-P-000713 ;
+      skos:inScheme ?scheme ;
+      dsbp:taxonomyLevel 2 ;
+      skos:prefLabel ?label ; skos:scopeNote ?scope .
+  FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
+  FILTER NOT EXISTS { proc:DSBP-P-000713 owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process

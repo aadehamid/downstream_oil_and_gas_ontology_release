@@ -1,0 +1,6 @@
+baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/modules/logical-model/LogicalModel,https://w3id.org/ds-bp/ontology/LogicalModel,modified,Defines the logical model independently of its export tool or physical implementation.
+https://w3id.org/mpc/ontology/modules/logical-model/describes,https://w3id.org/ds-bp/ontology/describes,modified,Names the business concept described by the entity without making the entity identical to that concept.
+https://w3id.org/mpc/ontology/modules/logical-model/implementedBy,https://w3id.org/ds-bp/ontology/implementedBy,modified,Links an entity to a known data product or platform table. An absent link means the graph records no implementation.
+https://w3id.org/mpc/ontology/modules/logical-model/inModel,https://w3id.org/ds-bp/ontology/inModel,modified,Relates an entity to its defining logical model without depending on the source tool's identifier scheme.
+https://w3id.org/mpc/ontology/modules/logical-model/sourceSystem,https://w3id.org/ds-bp/ontology/sourceSystem,modified,Allows a reference entity to name a system category without naming a deployed system.

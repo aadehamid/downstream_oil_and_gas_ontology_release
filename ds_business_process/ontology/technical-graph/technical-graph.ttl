@@ -1,0 +1,314 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix result: <https://w3id.org/ds-bp/ontology/check-result/> .
+@prefix severity: <https://w3id.org/ds-bp/ontology/check-severity/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix status: <https://w3id.org/ds-bp/ontology/run-status/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dsbp:Job a owl:Class ;
+    rdfs:label "job"@en ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    rdfs:subClassOf dsbp:Builder ;
+    skos:definition "A builder that identifies a repeatable unit of work with its own run identity for each execution."@en .
+
+dsbp:Pipeline a owl:Class ;
+    rdfs:label "pipeline"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:subClassOf dsbp:Builder ;
+    skos:definition "A builder plan that describes how connected units of work produce or update data."@en ;
+    skos:scopeNote "The reference uses the PROV plan pattern for a pipeline specification. Executions and executing agents have separate records."@en .
+
+dsbp:Table a owl:Class ;
+    rdfs:label "table"@en ;
+    dcterms:source <https://www.w3.org/TR/tabular-data-model/> ;
+    rdfs:subClassOf dsbp:DataObject ;
+    skos:definition "A data object that organizes its data into rows and columns."@en .
+
+dsbp:builtBy a owl:ObjectProperty ;
+    rdfs:label "built by"@en ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    rdfs:domain dsbp:DataObject ;
+    rdfs:range dsbp:Builder ;
+    skos:definition "A relationship from a data object to a designated builder whose runs produce or update it."@en .
+
+dsbp:checkResult a owl:ObjectProperty ;
+    rdfs:label "check result"@en ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range skos:Concept ;
+    skos:definition "A relationship from a check observation to its recorded outcome in the check-results scheme."@en .
+
+dsbp:checks a owl:ObjectProperty ;
+    rdfs:label "checks"@en ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    rdfs:domain dsbp:QualityCheck ;
+    rdfs:range dsbp:DataObject ;
+    skos:definition "A relationship from a quality check definition to a data object in its scope."@en .
+
+dsbp:evaluates a owl:ObjectProperty ;
+    rdfs:label "evaluates"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-dqv/> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range dsbp:QualityCheck ;
+    skos:definition "A relationship from a check observation to the quality check it evaluates."@en .
+
+dsbp:forVersion a owl:ObjectProperty ;
+    rdfs:label "for version"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-dqv/> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range prov:Entity ;
+    skos:definition "A relationship from a check observation to the data version it evaluates."@en .
+
+dsbp:implements a owl:ObjectProperty ;
+    rdfs:label "implements measure"@en ;
+    dcterms:source <https://www.postgresql.org/docs/18/sql-createview.html> ;
+    rdfs:domain dsbp:MetricView ;
+    rdfs:range dsbp:MeasureDefinition ;
+    skos:definition "A relationship from a metric view to a measure definition that its query computes."@en .
+
+dsbp:inRun a owl:ObjectProperty ;
+    rdfs:label "in run"@en ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range prov:Activity ;
+    skos:definition "A relationship from a check observation to the run it concerns."@en .
+
+<https://w3id.org/ds-bp/ontology/modules/technical-graph> a owl:Ontology ;
+    dcterms:description "Record types for asset versions, builder runs, reported measures and quality observations."@en ;
+    dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+    dcterms:source <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/replaces/> ;
+    dcterms:title "Technical graph reference vocabulary"@en ;
+    skos:scopeNote "A deployment supplies the actual assets, runs, checks and outcomes. A catalog input, shared run, or replacement does not show which input influenced an output."@en .
+
+dsbp:observedAt a owl:DatatypeProperty ;
+    rdfs:label "observed at"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date and time at which the quality check outcome was observed."@en .
+
+dsbp:reportedVersion a owl:ObjectProperty ;
+    rdfs:label "reported version"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:domain dsbp:ReportedMeasure ;
+    rdfs:range prov:Entity ;
+    skos:definition "A relationship from a reported measure record to the output version it reports from."@en .
+
+dsbp:reportsMeasure a owl:ObjectProperty ;
+    rdfs:label "reports measure"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-dqv/> ;
+    rdfs:domain dsbp:ReportedMeasure ;
+    rdfs:range dsbp:MeasureDefinition ;
+    skos:definition "A relationship from a reported measure record to the exact measure definition it reports."@en .
+
+dsbp:runStatus a owl:ObjectProperty ;
+    rdfs:label "run status"@en ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    rdfs:domain prov:Activity ;
+    rdfs:range skos:Concept ;
+    skos:definition "A relationship from a run to its recorded state in the run-status scheme."@en .
+
+dsbp:severity a owl:ObjectProperty ;
+    rdfs:label "check severity"@en ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    rdfs:domain dsbp:CheckObservation ;
+    rdfs:range skos:Concept ;
+    skos:definition "A relationship from a check observation to the configured consequence of finding an issue."@en .
+
+dsbp:standsFor a owl:ObjectProperty ;
+    rdfs:label "supplies source records for"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:domain dsbp:SourceDatabase ;
+    rdfs:range dsbp:System ;
+    skos:definition "A relationship from a source database to the system whose records it holds."@en .
+
+dsbp:versionOf a owl:ObjectProperty ;
+    rdfs:label "version of"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:domain prov:Entity ;
+    rdfs:range dsbp:DataObject ;
+    skos:definition "A relationship from a recorded entity version to the data object it describes at that version."@en .
+
+dsbp:MetricView a owl:Class ;
+    rdfs:label "metric view"@en ;
+    dcterms:source <https://www.postgresql.org/docs/18/sql-createview.html> ;
+    rdfs:subClassOf dsbp:View ;
+    skos:definition "A view whose query computes one or more identified measure definitions."@en .
+
+dsbp:SourceDatabase a owl:Class ;
+    rdfs:label "source database"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:subClassOf dsbp:DataObject ;
+    skos:definition "A data object that supplies records from a source system."@en .
+
+dsbp:View a owl:Class ;
+    rdfs:label "view"@en ;
+    dcterms:source <https://www.postgresql.org/docs/18/sql-createview.html> ;
+    rdfs:subClassOf dsbp:DataObject ;
+    skos:definition "A data object whose rows are defined by a query over data."@en .
+
+result:differs a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A comparison outcome reporting a difference between expected and observed results."@en ;
+    skos:inScheme dsbp:CheckResults ;
+    skos:notation "check-result/differs" ;
+    skos:prefLabel "Differs"@en ;
+    skos:scopeNote "A reference profile code. The OpenLineage input dataset facet exposes separate expected and actual assertion fields."@en ;
+    skos:topConceptOf dsbp:CheckResults .
+
+result:fail a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A check outcome that reports an issue for the evaluated scope."@en ;
+    skos:inScheme dsbp:CheckResults ;
+    skos:notation "check-result/fail" ;
+    skos:prefLabel "Fail"@en ;
+    skos:topConceptOf dsbp:CheckResults .
+
+result:pass a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A check outcome that reports no issue for the evaluated scope."@en ;
+    skos:inScheme dsbp:CheckResults ;
+    skos:notation "check-result/pass" ;
+    skos:prefLabel "Pass"@en ;
+    skos:topConceptOf dsbp:CheckResults .
+
+result:unknown a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A check outcome reporting that an evaluation was skipped or could not be completed."@en ;
+    skos:inScheme dsbp:CheckResults ;
+    skos:notation "check-result/unknown" ;
+    skos:prefLabel "Unknown"@en ;
+    skos:topConceptOf dsbp:CheckResults .
+
+severity:error a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A configured consequence that blocks execution if the check finds an issue."@en ;
+    skos:inScheme dsbp:CheckSeverities ;
+    skos:notation "check-severity/error" ;
+    skos:prefLabel "Error"@en ;
+    skos:topConceptOf dsbp:CheckSeverities .
+
+severity:warning a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A configured consequence that reports an issue and allows execution to continue."@en ;
+    skos:inScheme dsbp:CheckSeverities ;
+    skos:notation "check-severity/warning" ;
+    skos:prefLabel "Warning"@en ;
+    skos:topConceptOf dsbp:CheckSeverities .
+
+status:aborted a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    skos:definition "A run state recorded when execution stops through abort or cancellation."@en ;
+    skos:inScheme dsbp:RunStatuses ;
+    skos:notation "run-status/aborted" ;
+    skos:prefLabel "Aborted"@en ;
+    skos:topConceptOf dsbp:RunStatuses .
+
+status:completed a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    skos:definition "A run state recorded when the builder completes its execution."@en ;
+    skos:inScheme dsbp:RunStatuses ;
+    skos:notation "run-status/completed" ;
+    skos:prefLabel "Completed"@en ;
+    skos:topConceptOf dsbp:RunStatuses .
+
+status:failed a skos:Concept ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    skos:definition "A run state recorded when the builder execution is reported to have failed."@en ;
+    skos:inScheme dsbp:RunStatuses ;
+    skos:notation "run-status/failed" ;
+    skos:prefLabel "Failed"@en ;
+    skos:topConceptOf dsbp:RunStatuses .
+
+<https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/replaces/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "DCMI Metadata Terms, replaces entry"@en ;
+    dcterms:publisher "Dublin Core Metadata Initiative"@en ;
+    dcterms:title "DCMI Metadata Terms: replaces"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://www.w3.org/TR/tabular-data-model/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "W3C Recommendation, 17 December 2015"@en ;
+    dcterms:publisher "W3C"@en ;
+    dcterms:title "Model for Tabular Data and Metadata on the Web"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+dsbp:QualityCheck a owl:Class ;
+    rdfs:label "quality check"@en ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    rdfs:subClassOf dsbp:TechnicalObject ;
+    skos:definition "A technical object that identifies an assertion evaluated over a data object or part of it."@en .
+
+dsbp:ReportedMeasure a owl:Class ;
+    rdfs:label "reported measure"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:definition "A record identifying which measure definition is reported from a particular output version."@en .
+
+dsbp:Builder a owl:Class ;
+    rdfs:label "builder"@en ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    rdfs:subClassOf prov:Plan,
+        dsbp:TechnicalObject ;
+    skos:definition "A technical object that prescribes work for runs that produce or update data."@en .
+
+dsbp:TechnicalObject a owl:Class ;
+    rdfs:label "technical object"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    skos:definition "A thing identified in a record of a technical system or its operation."@en .
+
+<https://www.postgresql.org/docs/18/sql-createview.html> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "PostgreSQL 18 documentation"@en ;
+    dcterms:publisher "PostgreSQL Global Development Group"@en ;
+    dcterms:title "CREATE VIEW"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+dsbp:CheckSeverities a skos:ConceptScheme ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A code list for the configured consequences of a check issue."@en ;
+    skos:hasTopConcept severity:error,
+        severity:warning ;
+    skos:prefLabel "check severities"@en .
+
+dsbp:CheckObservation a owl:Class ;
+    rdfs:label "check observation"@en ;
+    dcterms:source <https://www.w3.org/TR/vocab-dqv/> ;
+    skos:definition "A record of the outcome of one identified quality check for a particular run and output version."@en .
+
+dsbp:DataObject a owl:Class ;
+    rdfs:label "data object"@en ;
+    dcterms:source <https://www.w3.org/TR/prov-o/> ;
+    rdfs:subClassOf dsbp:TechnicalObject ;
+    skos:definition "A technical object that holds data and has an identity spanning its recorded versions."@en .
+
+dsbp:RunStatuses a skos:ConceptScheme ;
+    dcterms:source <https://openlineage.io/spec/2-0-2/OpenLineage.json> ;
+    skos:definition "A code list for states recorded for a run."@en ;
+    skos:hasTopConcept status:aborted,
+        status:completed,
+        status:failed ;
+    skos:prefLabel "run statuses"@en .
+
+dsbp:CheckResults a skos:ConceptScheme ;
+    dcterms:source <https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> ;
+    skos:definition "A code list for the recorded outcomes of separate quality check observations."@en ;
+    skos:hasTopConcept result:differs,
+        result:fail,
+        result:pass,
+        result:unknown ;
+    skos:prefLabel "check results"@en .
+
+<https://openlineage.io/spec/2-0-2/OpenLineage.json> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "schema 2-0-2"@en ;
+    dcterms:publisher "OpenLineage"@en ;
+    dcterms:title "OpenLineage RunEvent"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+
+<https://openlineage.io/spec/facets/1-2-0/DataQualityAssertionsDatasetFacet.json> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "schema 1-2-0"@en ;
+    dcterms:publisher "OpenLineage"@en ;
+    dcterms:title "OpenLineage Data Quality Assertions Dataset Facet"@en ;
+    dsbp:accessDate "2026-12-05"^^xsd:date .
+

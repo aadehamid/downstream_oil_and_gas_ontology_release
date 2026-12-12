@@ -1,6 +1,6 @@
 # KPI Store local settings: the stores and tools on the machine that runs the loads.
 # Copy this file to a folder OUTSIDE the release folder, fill it in, and name it with --stores <file> or in the
-# environment variable KPI_STORE_LOCAL. It holds passwords, so it never goes into the release folder or the zip:
+# environment variable ONTOLOGY_LOCAL_SETTINGS. It holds passwords, so it never goes into the release folder or the zip:
 # every command refuses a file it finds there. Paths may use / on Windows. A path without a drive starts at this file's
 # folder, so the paths below hold wherever you keep this file. A full path works too, and ~ stands for your user folder.
 

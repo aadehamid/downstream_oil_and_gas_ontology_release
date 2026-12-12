@@ -1,0 +1,16 @@
+# Q15a. Which named resources share an English preferred label or alias?
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?word ?thing WHERE {
+  {
+    SELECT ?word WHERE {
+      ?candidate (skos:prefLabel|skos:altLabel) ?candidateLabel .
+      FILTER(isIRI(?candidate) && LANGMATCHES(LANG(?candidateLabel), "en") && REGEX(STR(?candidateLabel), "\\S"))
+      BIND(LCASE(STR(?candidateLabel)) AS ?word)
+    } GROUP BY ?word HAVING(COUNT(DISTINCT ?candidate) > 1)
+  }
+  ?thing (skos:prefLabel|skos:altLabel) ?label .
+  FILTER(isIRI(?thing) && LANGMATCHES(LANG(?label), "en") && REGEX(STR(?label), "\\S"))
+  FILTER(LCASE(STR(?label)) = ?word)
+}
+ORDER BY ?word ?thing

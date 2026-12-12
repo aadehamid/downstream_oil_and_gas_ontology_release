@@ -1,0 +1,17 @@
+@prefix ex: <https://example.org/dsbp/commercial-account-stages/> .
+
+ex:applicationReceived ex:activity ex:reviewApplication ; ex:accepted false .
+ex:openedAccount ex:activity ex:establishAccount ; ex:accepted true ; ex:cardActive false .
+
+ex:openAccount ex:events ex:addCardholder, ex:reviewLimit, ex:resolveDispute, ex:holdAccount .
+ex:addCardholder ex:activity ex:serviceAccount .
+ex:reviewLimit ex:activity ex:monitorCredit .
+ex:resolveDispute ex:activity ex:serviceAccount .
+ex:holdAccount ex:activity ex:monitorCredit .
+
+ex:openAccount ex:events ex:depositReceived, ex:allocateDeposit .
+ex:depositReceived ex:activity ex:receiveFunds ; ex:paymentApplied false .
+ex:allocateDeposit ex:activity ex:allocateFunds ; ex:paymentApplied true .
+
+ex:closedAccount ex:closed true ; ex:events ex:collectBalance .
+ex:collectBalance ex:activity ex:collectDebt ; ex:amountDue true .

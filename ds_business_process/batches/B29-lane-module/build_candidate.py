@@ -225,13 +225,14 @@ def file_rows() -> list[dict]:
     about the lane module, with what batch B29 built for it. The builder of the full files map
     takes these rows' targets; the count columns are its own and stay empty here. A file whose content the module now
     holds is superseded, with kind "excluded" as the draft has it and the module file as its successor in target_path;
-    the release history waits for the owner's card HC-3."""
+    the protected predecessor retains the release history under owner card HC-3."""
     ba = "business_architecture"
     lane = "ds_business_process/ontology/lane"
     batch = "ds_business_process/batches/B29-lane-module"
     built = f"{DECISION} (built by batch B29)"
     later = f"{DECISION}; not built by batch B29: written with the module's first release (Step 10)"
-    history = "pending owner (HC-3)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
+    history = "Owner release-history card HC-3 (2026-12-02)"
     rows = [
         (f"{ba}/business_process/office_lanes.json", "migrate-as-is", "as-is",
          "ds_business_process/process-authority/office_lanes.json",
@@ -240,9 +241,9 @@ def file_rows() -> list[dict]:
          f"{DECISION}; not built by batch B29: it migrates as it is, as the draft has it, since three migrating files "
          "read it (business_process/test_business_process.py, HOW-TO-UPDATE.md and kpi-intake/pick-lists.json)"),
         (f"{ba}/ontology/lane/README.html", "migrate-generalized", "rebuilt", f"{lane}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/lane/README.md", "migrate-generalized", "generalized", f"{lane}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/lane/build_lanes.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/ontology/lane/lanes.ttl", "superseded", "excluded", f"{lane}/lane.ttl",

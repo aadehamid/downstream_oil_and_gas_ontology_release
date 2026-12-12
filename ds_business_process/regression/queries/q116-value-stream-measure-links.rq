@@ -1,0 +1,13 @@
+# Which measures does Performance Tracking and Analysis reference, and how does it use each one?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX vs: <https://w3id.org/ds-bp/ontology/value-stream-process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?placement ?measure ?kind ?scope WHERE {
+  VALUES ?process { vs:performance-tracking-analysis }
+  ?process a dsbp:ValueStreamProcess ; dsbp:measureLink ?placement .
+  ?placement a dsbp:MeasureLink ; dsbp:measure ?measure ; dsbp:relationship ?kind ; skos:scopeNote ?scope .
+  ?measure a dsbp:MeasureDefinition .
+  ?kind skos:inScheme dsbp:MeasureRelationship .
+}
+ORDER BY ?placement

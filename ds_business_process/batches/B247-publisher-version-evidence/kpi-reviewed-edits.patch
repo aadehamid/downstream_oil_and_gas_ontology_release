@@ -1,0 +1,211 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index 38252469..9ddde85c 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -440,3 +440,5 @@ https://globalreporting.org/pdf.ashx?id=12488
+ https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_06.pdf
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000180
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000181
++https://publicreporting.cftc.gov/api/views/72hh-3qpy.json
++https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 3d29955a..2ee6ba81 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -3259,9 +3259,11 @@ m:DSBP-M-000156 a skos:Concept,
+
+ m:DSBP-M-000159 a skos:Concept,
+         dsbp:MeasureDefinition ;
+-    dcterms:source <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
++    dcterms:source <https://publicreporting.cftc.gov/api/views/72hh-3qpy.json>,
++        <https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json>,
++        <https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm>,
+         <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ExplanatoryNotes/index.htm> ;
+-    skos:definition "The number of futures and options contracts open in a commodity market at a report date, by trader category (producer, merchant, processor or user, swap dealer, managed money, other). Market and category are dimensions."@en ;
++    skos:definition "The number of outstanding contracts in a commodity futures market at the report date, by trader category. The CFTC publishes futures-only and futures-and-options combined figures. Its disaggregated reports use four categories: producer/merchant/processor/user, swap dealers, managed money, and other reportables."@en ;
+     skos:inScheme dsbp:Measures ;
+     skos:notation "DSBP-M-000159" ;
+     skos:prefLabel "Futures open interest by trader category"@en ;
+@@ -3708,7 +3710,7 @@ m:DSBP-M-000176 a skos:Concept,
+     dsbp:accessDate "2026-12-05"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR989c00c4fe7c248/section-306.10> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2021-12-08 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
+     dcterms:title "16 CFR 306.10 Automotive fuel rating posting"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+@@ -3720,49 +3722,49 @@ m:DSBP-M-000176 a skos:Concept,
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-J/part-372/subpart-A/section-372.3> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "87 FR 63955, Oct. 21, 2022 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2022-12-20 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 372.3 -- Definitions."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.210> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2025-07-01 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.210 Benzene standards"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.215> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-04-28 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.215 Gasoline RVP standards"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-D/section-1090.305> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.305 ULSD standards"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/section-68.42> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "69 FR 18831, Apr. 9, 2004 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2016-12-12 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 68.42 -- Five-year accident history."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/section-80.1427> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2023-09-11 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 80.1427 -- How are RINs used to demonstrate compliance?"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/section-80.1429> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 80.1429 -- Requirements for separating RINs from volumes of renewable fuel or RNG."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-49/section-195.49> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "75 FR 72907, Nov. 26, 2010; eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2016-12-19 in the eCFR version history"@en ;
+     dcterms:publisher "PHMSA (U.S. DOT), eCFR"@en ;
+     dcterms:title "49 CFR 195.49 -- Annual report."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+@@ -4309,49 +4311,49 @@ m:DSBP-M-000014 a skos:Concept,
+     dsbp:accessDate "2026-12-05"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.300/section-229.305> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current (title 17 up to date as of 11/30/2026)"@en ;
++    dcterms:hasVersion "Section version dated 2022-05-31 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. Securities and Exchange Commission, eCFR"@en ;
+     dcterms:title "17 CFR 229.305 -- (Item 305) Quantitative and qualitative disclosures about market risk."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-18/chapter-I/subchapter-P/part-352> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current as of 2026-12-02"@en ;
++    dcterms:hasVersion "Part source note in the 2025 annual CFR edition cites 32 FR 20241 (1967) and redesignation at 46 FR 9044 (1981)."@en ;
+     dcterms:publisher "FERC (eCFR, 18 CFR part 352)"@en ;
+     dcterms:title "18 CFR Part 352 Uniform Systems of Accounts Prescribed for Oil Pipeline Companies"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-80/subpart-M/section-80.1407> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "91 FR 16489, Apr. 1, 2026 (latest amendment); eCFR current, displayed up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 80.1407 -- How are the Renewable Volume Obligations calculated?"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-C/section-1090.205> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2020-12-04 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.205 Sulfur standards"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.700> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-06-15 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.700 Compliance with average standards"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.715> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2025-07-01 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.715 Deficit carryforward"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-H/section-1090.720> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2025-07-01 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.720 Credit use"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-40/section-110.3> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "61 FR 7421, Feb. 28, 1996; eCFR current"@en ;
++    dcterms:hasVersion "Section version dated 2016-12-28 in the eCFR version history"@en ;
+     dcterms:publisher "EPA, eCFR"@en ;
+     dcterms:title "40 CFR 110.3 -- Discharge of oil in such quantities as “may be harmful” pursuant to section 311(b)(4) of the Act."@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+@@ -5313,13 +5315,13 @@ m:DSBP-M-000152 a skos:Concept,
+     dsbp:accessDate "2026-12-01"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-306/subject-group-ECFR63541141e6a1d80/section-306.0> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2016-12-22 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. Federal Trade Commission (eCFR, 16 CFR part 306)"@en ;
+     dcterms:title "16 CFR 306.0 Definitions"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+ <https://www.ecfr.gov/current/title-30/chapter-II/subchapter-B/part-250/subpart-L/section-250.1202> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2026-08-10 in the eCFR version history"@en ;
+     dcterms:publisher "BSEE (eCFR)"@en ;
+     dcterms:title "30 CFR 250.1202 Liquid hydrocarbon measurement"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+@@ -5663,7 +5665,7 @@ m:DSBP-M-000029 a skos:Concept,
+     dsbp:unitOfMeasure "US dollars per barrel" .
+
+ <https://www.ecfr.gov/current/title-40/chapter-I/subchapter-U/part-1090/subpart-J/section-1090.905> a dcterms:BibliographicResource ;
+-    dcterms:hasVersion "eCFR current, up to date as of 11/30/2026"@en ;
++    dcterms:hasVersion "Section version dated 2025-07-01 in the eCFR version history"@en ;
+     dcterms:publisher "U.S. EPA (eCFR, 40 CFR part 1090)"@en ;
+     dcterms:title "40 CFR 1090.905 Reports by gasoline manufacturers"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+@@ -6434,3 +6436,15 @@ m:DSBP-M-000181 a skos:Concept,
+     dcterms:publisher "U.S. Environmental Protection Agency"@en ;
+     dcterms:title "NPDES Permit Writers' Manual, Chapter 6: Water Quality-Based Effluent Limitations"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://publicreporting.cftc.gov/api/views/72hh-3qpy.json> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Dataset metadata modified 2022-09-21"@en ;
++    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
++    dcterms:title "Disaggregated - Futures Only"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Dataset metadata modified 2022-09-21"@en ;
++    dcterms:publisher "U.S. Commodity Futures Trading Commission"@en ;
++    dcterms:title "Disaggregated - Combined"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index cb7294dd..5e9bfc6b 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -98,10 +98,10 @@
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6565,
++  "triples": 6577,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "547e79cf92bd259f63e8dd57edf1e001590e9f48d6cff0376cd1c0186fd02e53"
++    "kpi.ttl": "ccd17fba2368cf703680266575ae29dfc0934aa3617e60654bdb966ea9d68ad8"
+   }
+ }

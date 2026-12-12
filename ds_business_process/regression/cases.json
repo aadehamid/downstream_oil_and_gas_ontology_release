@@ -1,0 +1,718 @@
+{
+  "core": {
+    "modules": [
+      "core"
+    ],
+    "queries": [
+      "q01a-children",
+      "q01b-path-to-root",
+      "q02a-no-parent",
+      "q02b-children-expected",
+      "q08a-no-planned-flows",
+      "q08b-planned-flows",
+      "q18-identity-version",
+      "q38c-same-name-processes",
+      "q40b-core-definition-gaps"
+    ],
+    "empty_result_controls": {
+      "q40b-core-definition-gaps": "regression/fixtures/core-definition-gap.ttl"
+    }
+  },
+  "apqc-edition": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": [
+      "q11-apqc-references",
+      "q11b-apqc-no-counterpart",
+      "q12-apqc-divergence"
+    ],
+    "fixtures": ["batches/B82-apqc-coverage/apqc-elements.ttl", "regression/fixtures/apqc-review.ttl"]
+  },
+  "raci": {
+    "modules": [
+      "organization"
+    ],
+    "queries": [
+      "q03a-raci",
+      "q04a-no-accountable",
+      "q04b-raci-has-accountable",
+      "q05-roles"
+    ],
+    "fixtures": [
+      "regression/fixtures/raci.ttl"
+    ]
+  },
+  "raci-unresolved": {
+    "modules": [
+      "organization"
+    ],
+    "queries": [
+      "q03b-assignments-resolve"
+    ],
+    "fixtures": [
+      "regression/fixtures/raci.ttl",
+      "regression/fixtures/raci-unresolved.ttl"
+    ]
+  },
+  "system": {
+    "modules": [
+      "core",
+      "system"
+    ],
+    "queries": [
+      "q06a-systems-for-process",
+      "q06b-processes-for-system",
+      "q69-capability-examples"
+    ]
+  },
+  "reference-system-kind-assignments": {
+    "modules": ["core", "system"],
+    "default_graph_shapes": ["system"],
+    "queries": ["q117-reference-system-kind-assignments"],
+    "empty_result_controls": {
+      "q117-reference-system-kind-assignments": "batches/B242-system-application-kind/cases.ttl"
+    }
+  },
+  "data-product": {
+    "modules": [
+      "core",
+      "value-stream",
+      "data-product"
+    ],
+    "queries": [
+      "q07a-process-data-products",
+      "q07b-no-owning-process",
+      "q59a-declared-input-status-domain"
+    ],
+    "default_graph_shapes": ["data-product", "value-stream"],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl"
+    ]
+  },
+  "data-product-flow-coverage": {
+    "modules": ["core", "data-product", "integration", "market-data", "value-stream"],
+    "named_modules": ["core"],
+    "default_graph_shapes": ["data-product", "value-stream", "integration"],
+    "queries": ["q08c-no-data-product"],
+    "fixtures": ["batches/B60-data-product/fixtures/data-products.ttl"]
+  },
+  "lane": {
+    "modules": [
+      "core",
+      "lane"
+    ],
+    "queries": [
+      "q09a-lane-processes",
+      "q09b-thin-lanes"
+    ]
+  },
+  "value-stream": {
+    "modules": [
+      "core",
+      "value-stream"
+    ],
+    "queries": [
+      "q10a-capability-processes",
+      "q10b-value-stream-processes"
+    ]
+  },
+  "kpi": {
+    "modules": [
+      "core",
+      "party",
+      "kpi"
+    ],
+    "queries": [
+      "q13c-measure-natures",
+      "q14b-processes-are-not-measures",
+      "q27b-typical-kpis",
+      "q28-measure-population",
+      "q32b-crack-is-not",
+      "q33b-measure-of-process",
+      "q33c-waiting-links",
+      "q34b-measure-components",
+      "q37a-typical-kpi-placement",
+      "q109-refinery-throughput-overlap"
+    ],
+    "empty_result_controls": {
+      "q14b-processes-are-not-measures": "regression/fixtures/process-measure-overlap.ttl",
+      "q109-refinery-throughput-overlap": "regression/fixtures/refinery-throughput-overlap.ttl"
+    }
+  },
+  "process-names": {
+    "modules": ["core"],
+    "queries": ["q16-process-names"]
+  },
+  "measure-catalogue": {
+    "modules": [],
+    "named_modules": ["kpi"],
+    "queries": ["q35-catalog-binding"],
+    "local_fixture_namespace": "https://example.org/dsbp/measure-catalogue/",
+    "fixtures": ["regression/fixtures/measure-catalogue-reference.ttl"]
+  },
+  "measure-grain": {
+    "modules": ["core", "party", "kpi"],
+    "default_graph_shapes": ["kpi"],
+    "queries": ["q29-grain"]
+  },
+  "party": {
+    "modules": [
+      "core",
+      "party"
+    ],
+    "local_fixture_namespace": "https://example.org/dsbp/party/",
+    "default_graph_shapes": ["party"],
+    "queries": [
+      "q19-party-vs-account",
+      "q20-roles-one-party",
+      "q21a-roles-are-dated",
+      "q21b-ship-to-is-a-site",
+      "q22-loading-authorized-party",
+      "q23-where-credit-sits",
+      "q24a-one-party-many-roles",
+      "q25-measure-binding",
+      "q26-one-role-per-order"
+    ],
+    "fixtures": [
+      "ontology/party/examples.ttl"
+    ]
+  },
+  "integration": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": [
+      "q44a-adopted-definition-source",
+      "q44b-evidence-priority",
+      "q44c-multiple-cited-sources"
+    ],
+    "default_graph_shapes": ["integration"],
+    "local_fixture_namespace": "https://example.org/integration-fixture/",
+    "fixtures": [
+      "batches/B63-integration/fixtures/source-adjudication.ttl"
+    ]
+  },
+  "core-process-dependencies": {
+    "modules": ["core"],
+    "queries": ["q39-downstream"],
+    "empty_result_controls": {
+      "q39-downstream": "regression/fixtures/core-process-dependencies.ttl"
+    }
+  },
+  "definition-and-use": {
+    "modules": ["core", "data-product", "kpi", "market-data", "value-stream"],
+    "default_graph_shapes": ["data-product", "kpi", "market-data", "value-stream"],
+    "queries": ["q39b-meaning-dependents"],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl",
+      "regression/fixtures/benchmark-series-placement.ttl"
+    ]
+  },
+  "wording-publication": {
+    "modules": ["core", "integration", "market-data"],
+    "queries": ["q40-official-wording"],
+    "default_graph_shapes": ["integration"],
+    "local_fixture_namespace": "https://example.org/wording-fixture/",
+    "fixtures": ["regression/fixtures/wording-publication.ttl"]
+  },
+  "shared-labels": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q15a-same-word", "q15b-same-word-linked"]
+  },
+  "reference-citations": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q44-sources"]
+  },
+  "concept-placement": {
+    "modules": ["core", "data-product", "integration", "kpi", "market-data", "value-stream"],
+    "default_graph_shapes": ["data-product", "integration", "value-stream"],
+    "queries": ["q37b-concept-placement"],
+    "fixtures": [
+      "batches/B60-data-product/fixtures/data-products.ttl",
+      "regression/fixtures/benchmark-series-placement.ttl"
+    ]
+  },
+  "value-stream-measure-links": {
+    "modules": ["core", "kpi", "value-stream"],
+    "default_graph_shapes": ["value-stream"],
+    "queries": ["q116-value-stream-measure-links"]
+  },
+  "value-stream-contextual-measure-use": {
+    "modules": ["core", "kpi", "value-stream"],
+    "default_graph_shapes": ["value-stream"],
+    "local_fixture_namespace": "https://example.org/dsbp/measure-uses/",
+    "fixtures": ["batches/B244-measure-relationship-vocabulary/cases.ttl"],
+    "queries": ["q119-value-stream-contextual-measure-use"]
+  },
+  "reference-placement": {
+    "modules": [
+      "core", "data-product", "integration", "kpi", "lane", "logical-model", "market-data",
+      "organization", "party", "system", "technical-graph", "transport-mode", "value-stream"
+    ],
+    "queries": ["q38a-measure-placement-is-contextual", "q38b-placement-kinds"],
+    "default_graph_shapes": ["integration"],
+    "empty_result_controls": {
+      "q38a-measure-placement-is-contextual": "regression/fixtures/measure-placement-conflicts.ttl"
+    }
+  },
+  "lineage": {
+    "modules": [
+      "core",
+      "technical-graph",
+      "kpi",
+      "system"
+    ],
+    "queries": [
+      "q45a-reported-measure-lineage",
+      "q46a-latest-recorded-refresh",
+      "q46b-checks-on-reported-versions",
+      "q47a-observed-technical-impact"
+    ],
+    "default_graph_shapes": ["system", "technical-graph"],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/measure-lineage.ttl",
+      "batches/B62-technical-graph/fixtures/refresh-outcomes.ttl"
+    ]
+  },
+  "source-system-impact": {
+    "modules": ["core", "system", "technical-graph"],
+    "queries": ["q47b-direct-source-system-impact"],
+    "default_graph_shapes": ["system", "technical-graph"],
+    "fixtures": ["batches/B62-technical-graph/fixtures/source-system-impact.ttl"]
+  },
+  "source-system-deployment-impact": {
+    "modules": ["core", "system", "technical-graph", "data-product", "kpi"],
+    "queries": ["q46c-reported-source-chain-quality", "q46d-recorded-governance-dependencies",
+      "q47c-source-system-deployment-impact"],
+    "default_graph_shapes": ["system", "technical-graph"],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/source-system-impact.ttl",
+      "batches/B62-technical-graph/fixtures/source-system-deployment-impact.ttl",
+      "batches/B62-technical-graph/fixtures/source-chain-quality.ttl",
+      "batches/B62-technical-graph/fixtures/governed-source-chain.ttl"
+    ]
+  },
+  "deployment": {
+    "modules": [
+      "core",
+      "organization",
+      "value-stream",
+      "data-product",
+      "technical-graph"
+    ],
+    "queries": [
+      "q48-built-as-designed",
+      "q48b-layer-differs",
+      "q49-who-answers"
+    ],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/deployed-accountability.ttl",
+      "batches/B62-technical-graph/fixtures/deployed-layers.ttl"
+    ]
+  },
+  "recorded-replacement-coverage": {
+    "modules": ["core", "system", "technical-graph"],
+    "queries": ["q48c-recorded-replacement-coverage"],
+    "default_graph_shapes": ["system", "technical-graph"],
+    "fixtures": ["batches/B62-technical-graph/fixtures/replacement-coverage.ttl"]
+  },
+  "logical-party": {
+    "modules": [],
+    "queries": [
+      "q51a-entities-about-party"
+    ],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/customer-keys.ttl"
+    ],
+    "named_modules": [
+      "party"
+    ]
+  },
+  "logical": {
+    "modules": [
+      "core",
+      "party",
+      "system",
+      "logical-model"
+    ],
+    "queries": [
+      "q52a-logical-source-systems",
+      "q53a-logical-customer-keys",
+      "q54a-logical-attribute-business-terms",
+      "q54b-no-business-term",
+      "q55a-logical-implementations",
+      "q55b-not-implemented"
+    ],
+    "default_graph_shapes": ["system", "logical-model"],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/customer-keys.ttl"
+    ]
+  },
+  "organization": {
+    "modules": [
+      "core",
+      "organization"
+    ],
+    "queries": [
+      "q60a-role-types"
+    ]
+  },
+  "asset-transition": {
+    "modules": [
+      "technical-graph"
+    ],
+    "queries": [
+      "q71-replaces",
+      "q72-built-by"
+    ],
+    "default_graph_shapes": ["technical-graph"],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/asset-transition.ttl"
+    ]
+  },
+  "replacement-cycle": {
+    "modules": [
+      "technical-graph"
+    ],
+    "queries": [
+      "q71b-replacement-cycles"
+    ],
+    "default_graph_shapes": ["technical-graph"],
+    "fixtures": [
+      "batches/B62-technical-graph/fixtures/asset-transition.ttl",
+      "regression/fixtures/replacement-cycle.ttl"
+    ]
+  },
+  "fuel-sustainability": {
+    "modules": [
+      "logical-model"
+    ],
+    "queries": [
+      "q73-fuel-sustainability-evidence"
+    ],
+    "fixtures": [
+      "batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl"
+    ]
+  },
+  "fuel-transfer-process": {
+    "modules": ["core"],
+    "queries": ["q108-renewable-fuel-transfer-process"]
+  },
+  "market-observation-terms": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q67-market-observation-terms"],
+    "local_fixture_namespace": "https://example.org/dsbp/market-observation/",
+    "fixtures": ["batches/B33-market-data-module/fixtures/market-observation-terms.ttl"]
+  },
+  "market-issuance": {
+    "modules": [
+      "market-data"
+    ],
+    "default_graph_shapes": ["market-data"],
+    "queries": [
+      "q74-issued-assessment-at-cutoff"
+    ],
+    "fixtures": [
+      "batches/B33-market-data-module/fixtures/issued-assessment-versions.ttl"
+    ]
+  },
+  "nomination-receipt": {
+    "modules": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/nomination-receipt/",
+    "default_graph_shapes": ["party"],
+    "queries": ["q75a-nomination-authority", "q75b-nomination-receipt-evidence"],
+    "fixtures": ["batches/B32-party-module/fixtures/nomination-and-receipt.ttl"]
+  },
+  "market-recipes": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q31a-series-of-one-measure", "q31b-same-ratio-different-series", "q34a-quantified-market-concepts"]
+  },
+  "fractional-crack-recipes": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "local_fixture_namespace": "https://example.org/fractional-recipe/",
+    "queries": ["q80-fractional-crack-recipe"],
+    "fixtures": ["batches/B110-fractional-crack-recipes/fixtures/martinez-recipe.ttl"]
+  },
+  "dated-crack-blends": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "local_fixture_namespace": "https://example.org/regional-crack-blend/",
+    "queries": ["q81-dated-crack-blend-weights"],
+    "fixtures": ["batches/B111-weighted-crack-series/fixtures/regional-weights.ttl"]
+  },
+  "argus-crude-differentials": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q82-argus-crude-differential-profiles"]
+  },
+  "chicago-biofuel-prices": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q83-chicago-biofuel-price-profiles"]
+  },
+  "soybean-oil-ulsd-futures": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q84-soybean-oil-ulsd-futures"]
+  },
+  "credit-and-ngl-prices": {
+    "modules": ["market-data"],
+    "default_graph_shapes": ["market-data"],
+    "queries": ["q85-credit-and-ngl-price-scopes"]
+  },
+  "fuel-ethanol-production": {
+    "modules": ["core", "kpi", "organization", "party"],
+    "default_graph_shapes": ["core", "kpi"],
+    "queries": ["q76-fuel-ethanol-production", "q77-fuel-ethanol-measures", "q78-plant-dispatch", "q79-fuel-ethanol-shipments"]
+  },
+  "petrochemical-production": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q86-petrochemical-production"]
+  },
+  "business-process-excellence": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q87-business-process-excellence"]
+  },
+  "lubricants-manufacturing": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q88-lubricants-manufacturing", "q88b-lubricants-handoffs"]
+  },
+  "enterprise-risk-governance": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q89-enterprise-risk-governance", "q89b-risk-specialist-boundaries", "q89c-trading-risk-assurance"]
+  },
+  "enterprise-tax": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q110-enterprise-tax-handoffs"]
+  },
+  "party-offboarding": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/offboarding/",
+    "fixtures": ["batches/B234-party-offboarding/cases.ttl"],
+    "queries": ["q111-customer-offboarding"]
+  },
+  "customer-lifecycle": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/commercial-account-stages/",
+    "fixtures": ["batches/B237-party-lifecycle/cases.ttl"],
+    "queries": ["q112a-customer-lifecycle-stages", "q112b-customer-lifecycle-cases"]
+  },
+  "party-financial-identifiers": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/financial-identifiers/",
+    "fixtures": ["batches/B238-party-identifier-split/cases.ttl"],
+    "queries": ["q113-party-financial-identifiers"]
+  },
+  "party-relationship-directions": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/party-relationships/",
+    "fixtures": ["batches/B239-party-relationship-scope/cases.ttl"],
+    "queries": ["q114-party-relationship-directions"]
+  },
+  "party-legacy-identifier": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/legacy-identifiers/",
+    "fixtures": ["batches/B243-party-legacy-identifier/cases.ttl"],
+    "queries": ["q118-party-legacy-identifier"]
+  },
+  "external-affairs": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q90-external-affairs"]
+  },
+  "procurement-transactions": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q91-procurement-transactions"]
+  },
+  "crude-gathering-boundaries": {
+    "modules": ["core"],
+    "named_modules": ["transport-mode"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q120-crude-gathering-boundaries"]
+  },
+  "refinery-material-movements": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q121-refinery-material-movements"]
+  },
+  "refinery-utility-systems": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q122-refinery-utility-systems"]
+  },
+  "wastewater-treatment-boundaries": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q123-wastewater-treatment-boundaries"]
+  },
+  "refinery-flare-responsibilities": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q124-refinery-flare-responsibilities"]
+  },
+  "engine-oil-qualification": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q125-engine-oil-qualification"]
+  },
+  "petrochemical-sourcing-handoffs": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q126-petrochemical-sourcing-handoffs"]
+  },
+  "it-data-governance-handoff": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q127-it-data-governance-handoff"]
+  },
+  "research-partner-authority": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q128-research-partner-authority", "q129-collaboration-agreement-authority"]
+  },
+  "operating-mode-boundaries": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q115-operating-mode-boundaries", "q115b-process-kind-cadence"]
+  },
+  "root-definitions": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q92-root-definitions"]
+  },
+  "strategic-opportunities": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q93-strategic-opportunities", "q93b-strategy-handoffs"]
+  },
+  "finance-payables": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q94-finance-payables", "q94b-procurement-payables-handoffs"]
+  },
+  "it-delivery-and-support": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q95-it-delivery-and-support"]
+  },
+  "area-coverage": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "fixtures": ["regression/fixtures/coverage-register.ttl"],
+    "local_fixture_namespace": "https://example.org/dsbp/coverage-review/",
+    "queries": ["q66-area-coverage"]
+  },
+  "workforce-coverage": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q96-workforce-coverage", "q96b-workforce-reporting-scope"]
+  },
+  "refinery-scheduling": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q97-refinery-scheduling"]
+  },
+  "power-trading": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q98-power-trading"]
+  },
+  "ngl-fractionation": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q99-ngl-fractionation"]
+  },
+  "public-incident-updates": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q100-public-incident-updates"]
+  },
+  "it-strategy-and-architecture": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q101-it-strategy-and-architecture"]
+  },
+  "market-sensing": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q102-market-sensing"]
+  },
+  "product-development-parent": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q103-product-development-parent"]
+  },
+  "internal-marketing-handoff": {
+    "modules": ["core"],
+    "default_graph_shapes": ["core"],
+    "queries": ["q104-internal-marketing-handoff"]
+  },
+  "energy-reporting-scope": {
+    "modules": [
+      "core"
+    ],
+    "default_graph_shapes": [
+      "core"
+    ],
+    "fixtures": [
+      "regression/fixtures/energy-reporting-cases.ttl"
+    ],
+    "local_fixture_namespace": "https://example.org/dsbp/energy-reporting/",
+    "queries": [
+      "q105-energy-reporting-scope"
+    ]
+  },
+  "safety-reporting-populations": {
+    "modules": [
+      "core",
+      "kpi",
+      "organization",
+      "party"
+    ],
+    "default_graph_shapes": [
+      "core",
+      "kpi"
+    ],
+    "fixtures": [
+      "regression/fixtures/safety-reporting-populations.ttl"
+    ],
+    "local_fixture_namespace": "https://example.org/dsbp/safety-reporting/",
+    "queries": [
+      "q106-safety-reporting-populations"
+    ]
+  },
+  "transfer-party-roles": {
+    "modules": ["core", "party"],
+    "default_graph_shapes": ["party"],
+    "local_fixture_namespace": "https://example.org/dsbp/party/",
+    "queries": ["q107a-transfer-party-roles"],
+    "fixtures": ["batches/B185-party-transfer-roles/party-transfer-fixture.ttl"]
+  },
+  "transfer-evidence": {
+    "modules": ["logical-model"],
+    "default_graph_shapes": ["logical-model"],
+    "queries": ["q107b-transfer-evidence"],
+    "fixtures": ["batches/B185-party-transfer-roles/logical-transfer-fixture.ttl"]
+  }
+}

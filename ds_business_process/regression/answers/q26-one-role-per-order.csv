@@ -1,0 +1,4 @@
+orderReference,roleType,role,party
+ORDER-1,https://w3id.org/ds-bp/ontology/party-role/bill-to,https://example.org/dsbp/party/jobber-co-bill-to,https://example.org/dsbp/party/jobber-co
+ORDER-1,https://w3id.org/ds-bp/ontology/party-role/payer,https://example.org/dsbp/party/jobber-co-payer,https://example.org/dsbp/party/jobber-co
+ORDER-1,https://w3id.org/ds-bp/ontology/party-role/sold-to,https://example.org/dsbp/party/jobber-co-sold-to,https://example.org/dsbp/party/jobber-co

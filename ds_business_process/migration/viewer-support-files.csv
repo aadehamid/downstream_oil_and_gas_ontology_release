@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+scripts/epm_source_descriptions.py,exclude,excluded,,The helper belongs to the archived cut comparison and substitutes the title of a private source omitted from the reference release. The rebuilt viewer verifies selected package hashes.,DSBP-DEC-0280 (proposed; owner approval pending),,,,

@@ -4,7 +4,7 @@ Status: 61 questions locked on 2026-11-27 by the owner (DSBP-DEC-0044, Step 1, p
 
 The locked questions are the acceptance test for DS_Business_Process: if the ontology cannot answer one, the ontology is incomplete, not the question. The Step 11 regression will run each locked question as SPARQL. A held question joins the test, and may support a design choice, only once it is locked; a moved question does neither.
 
-Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 are new, for an industry reference.
+Questions 1 to 55 carry over 1.2's 55 locked questions (`business_architecture/ontology/competency-questions.md` on `kpi-store/1.2`), with the same numbers. Where 1.2's wording named one company's systems, tools or data, the change is noted. Questions 56 to 70 add industry reference coverage. The predecessor's questions 56 and 57 carry over as Q71 and Q72 below. Q71 also retains the predecessor's replacement-cycle check.
 
 Before a question is locked, every list of values a question names (fields, categories, roles) needs a standard or 3 or more independent companies behind it, as any reference term does (DSBP-DEC-0002). Where a question names values without that evidence yet, it is marked *(Evidence needed)*. Questions 20 and 22 carried 1.2 assumptions (party-role functions, loading authorization) and were locked once their evidence was cited (DSBP-DEC-0059 and 0060). Questions 41 to 43 and 50 carried one too (about AI agents), had no such evidence cited, and were moved to the company layer (DSBP-DEC-0061).
 
@@ -88,6 +88,7 @@ Before a question is locked, every list of values a question names (fields, cate
 53. Which attributes identify a customer in each system (primary and alternate keys)?
 54. Which attributes stand for a business term, and which stand for none?
 55. Which data product or platform table implements each entity, and which entities have none?
+
 *(Changed: 1.2 named one modelling tool's export; the questions are asked of any exported logical model.)*
 
 ## XIII. Industry reference (new)
@@ -101,8 +102,75 @@ Before a question is locked, every list of values a question names (fields, cate
 63. Which reference terms name a company, a brand, an internal system or a company role title? *(Must return none.)*
 64. Which 1.2 IRI became which DS_Business_Process IRI, with which status (retained, relabeled, modified, deprecated or excluded)?
 65. Which processes map to an external ontology term (IOF, APQC), and with which match?
-66. Which areas in the coverage table are complete, which are thin, and on what evidence?
+66. Which areas in the coverage table are complete, which are thin, and on what evidence? The replay uses the versioned coverage register and active Level 1 areas in Core.
 67. What must a market observation carry, and which standard or price-reporting agency methodology names each field? *(Evidence: the commodity and its specification, the location or delivery basis, the marker a differential is assessed against, the date and time the price is assessed for, the delivery period, the unit and currency, and the source with its methodology version are each named by the IOSCO PRA Principles or by three price-reporting agencies' methodologies (DSBP-DEC-0057). 1.2's status field is named by one of the three, as a corrected price, so it is left to the company layer. Locked 2026-11-29, DSBP-DEC-0057.)*
 68. Which information objects does each process produce or consume, and which standard or company names each?
 69. Which off-the-shelf products are examples of system category S, and which public page supports each?
 70. Which risk categories does each Supply & Trading process manage, and which standard or company disclosures name each category? *(Evidence: four U.S. refiners' 2025 annual reports (DSBP-DEC-0058) name commodity price, margin (crack), basis (crude differentials), volume (product demand), logistics, counterparty credit, liquidity, operational, regulatory, compliance-credit price, interest rate and foreign currency risk, each at 3 or more of the four. Quality risk is named by one, so it is left to the company layer. Some of these risks are managed company-wide, so a category may have no Supply & Trading process. Locked 2026-11-29, DSBP-DEC-0058.)*
+
+## Additional deployment regressions
+
+- Q71. Which data objects replace earlier objects, and do any of the replacement links form a cycle?
+- Q72. Which job or pipeline plan is designated to write each object?
+- Q73. Which operator recorded a fuel transaction, and which consignment, quantities, declaration and certificate does that transaction reference?
+- Q74. For the given assessment, publisher and price kind, which issue was available at the cutoff? (DSBP-DEC-0170)
+- Q75a. Which recorded appointment and approvals cover the submitter's stated action and capacity? (DSBP-DEC-0173 and DSBP-DEC-0175)
+- Q75b. Which acceptance, custody, measurement and document roles does the deployment record? (DSBP-DEC-0173 and DSBP-DEC-0175)
+
+## Additional reference regressions
+
+- Q76. Which production process makes fuel ethanol, where does it sit, and which process does the renewable fuel blending measure evaluate? (DSBP-DEC-0211)
+- Q77. Which measures quantify fuel ethanol production, and at what units, reporting grains and additivity? (DSBP-DEC-0212)
+- Q78. Where does physical plant dispatch sit in the Core, and which separate process produces fuel ethanol? (DSBP-DEC-0213 amended by DSBP-DEC-0216)
+- Q79. Which measure counts fuel ethanol shipped from the plant, which process does it measure, and what are its unit, reporting grain, population and additivity? (DSBP-DEC-0214 amended by DSBP-DEC-0216)
+- Q80. Which crude and refined-product price definitions and fractional barrel quantities does a published crack spread recipe use, and what is its published name? (DSBP-DEC-0234)
+- Q81. Which constituent crack spread series and normalized weights apply to a composite on the requested dates? (DSBP-DEC-0235)
+- Q82. Which pricing reference, delivery location and delivery terms does each Argus physical crude differential use? (DSBP-DEC-0247)
+- Q83. Which product, grade, delivery terms and price basis identify each Chicago biofuel price, and what code does the publisher give it? (DSBP-DEC-0249, DSBP-DEC-0256)
+- Q84. Which settlement definitions does the NYMEX soybean oil and ULSD financial spread use, and how does the exchange calculate its floating price? (DSBP-DEC-0250)
+- Q85. Which publisher or regulator defines each credit price, and what product and timing distinguish the Enterprise NGL quotations? (DSBP-DEC-0251)
+- Q86. Which processes within Petrochemicals make base chemicals and derivatives, and what does each include? (DSBP-DEC-0258)
+- Q87. What does Business Process Excellence cover, and which processes govern design and coordinate improvement? (DSBP-DEC-0263 and DSBP-DEC-0264)
+- Q88. What does Lubricants & Specialties cover, and where do its manufacturing, licensing, distribution and purchasing responsibilities hand off? (DSBP-DEC-0265 and DSBP-DEC-0271)
+- Q89. Which processes set enterprise risk criteria, assess exposure, coordinate site risks and manage specialist risks? (DSBP-DEC-0267, DSBP-DEC-0270 and DSBP-DEC-0273)
+- Q89c. How do enterprise assessment, trading market risk and independent assurance divide responsibility? (DSBP-DEC-0372)
+- Q90. Which active processes sit directly under Legal & External Affairs? (DSBP-DEC-0290)
+- Q91. Which active processes sit directly under Procurement & Supply Chain (Goods and Services)? (DSBP-DEC-0291)
+- Q92. What do the two root groups cover, and how many active children does each have? (DSBP-DEC-0293)
+- Q93. Which active processes sit directly under Strategy & Business Development? (DSBP-DEC-0294)
+- Q93b. Which scopes distinguish strategic planning, opportunity evaluation, annual budgeting and regional planning? (DSBP-DEC-0294)
+- Q94. Which active processes sit directly under Finance? (DSBP-DEC-0295)
+- Q94b. Which scopes distinguish order confirmation, receiving, supplier invoices and hydrocarbon procurement? (DSBP-DEC-0012, DSBP-DEC-0291 and DSBP-DEC-0295)
+- Q95. Which active processes sit directly under Information Technology? (DSBP-DEC-0296)
+- Q96. Which activities does Human Resources cover, and which processes sit directly below it? (DSBP-DEC-0297)
+- Q96b. Which workforce reporting population and filing boundary does Core record? (DSBP-DEC-0385)
+- Q97. What does refinery production planning and scheduling cover, and which processes sit directly below it? (DSBP-DEC-0299)
+- Q98. Where does Trade Electric Power sit and what does it cover? (DSBP-DEC-0300)
+- Q99. Where does Fractionate Natural Gas Liquids sit and what does it cover? (DSBP-DEC-0301)
+- Q100. Which processes cover approved public recovery updates, immediate required spill notices and written regulatory follow-up? (DSBP-DEC-0302)
+- Q101. Which process sets technology direction and assesses solution alignment, and who handles delivery and exceptions? (DSBP-DEC-0303)
+- Q102. What does Market Sensing pass to innovation needs identification and planning, and when does a signal become a governed finding? (DSBP-DEC-0304)
+- Q103. What work falls under New Product & Service Development, and who retains qualification and lifecycle authority? (DSBP-DEC-0305)
+- Q104. What directs internal marketing materials, and who authorizes their release? (DSBP-DEC-0306)
+- Q107a. Which parties are the recorded Transferor and Transferee for a documented transfer? (DSBP-DEC-0317)
+- Q107b. Which recorded title, custody and facility facts support the document requirements in the biointermediate example? (DSBP-DEC-0317)
+- Q108. Which Core process exchanges evidence on covered renewable fuel transfers, and which distinct processes handle pathway evidence and credit recording?
+- Q109. Does refinery throughput include gross atmospheric distillation input as a component through either recorded link? (DSBP-DEC-0335)
+- Q118. Which identifier records, types and issuers does one organization carry? (DSBP-DEC-0383)
+- Q119. Can two value-stream processes describe distinct uses of the same measure? (DSBP-DEC-0384)
+- Q115b. How does the Process classification apply to continuous or event-driven work with no known schedule, and to work that also includes weekly planning? (DSBP-DEC-0386)
+- Q120. Where does Gather Crude Oil sit, and how do pipeline and truck services distinguish onward carriage from initial collection? (DSBP-DEC-0387)
+- Q121. Where does onsite refinery material movement sit, and which responsibilities stay with Unit Operations? (DSBP-DEC-0390)
+
+- Q122. Where does refinery utility operation sit, and who operates the unit after utility service returns? (DSBP-DEC-0391)
+
+- Q123. Which scopes cover wastewater treatment and distinguish it from utility operation? (DSBP-DEC-0392)
+
+- Q124. Which process scopes cover flare emissions, refinery response, and regulatory filing? (DSBP-DEC-0393)
+
+- Q125. Where do technical qualification and authorization of an engine-oil formulation change sit? (DSBP-DEC-0395)
+
+- Q126. Where does petrochemical feedstock sourcing sit, and which scopes cover sale and dispatch? (DSBP-DEC-0397)
+- Q127. Where does Information Technology refer enterprise data policy, and what stays with data owners and IT? (DSBP-DEC-0398)
+- Q128. Which process coordinates external research, and what authority remains outside that scope? (DSBP-DEC-0402)
+- Q129. Where do the collaboration scopes refer agreement work? (DSBP-DEC-0403)

@@ -1,0 +1,75 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dprod: <https://www.omg.org/spec/DPROD/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/deployment-accountability/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix raci: <https://w3id.org/ds-bp/ontology/raci-level/> .
+@prefix profile: <https://example.org/deployment-profile/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+profile:implements-design a dcat:Role ;
+    skos:prefLabel "implements design"@en .
+
+ex:balanceTable a dsbp:Table ;
+    dcat:qualifiedRelation [
+        a dcat:Relationship ;
+        dcat:hadRole profile:implements-design ;
+        dcterms:relation ex:balanceDesign
+    ] ;
+    prov:wasDerivedFrom ex:balanceProduct .
+ex:balanceDesign dcterms:isPartOf ex:balanceProduct .
+ex:balanceProduct a dprod:DataProduct ;
+    dprod:dataProductOwner ex:exampleProductOwner .
+ex:exampleProductOwner a prov:Agent .
+process:DSBP-P-000217 dsbp:produces ex:balanceProduct .
+
+ex:adjustmentTable a dsbp:Table ;
+    dcat:qualifiedRelation [
+        a dcat:Relationship ;
+        dcat:hadRole profile:implements-design ;
+        dcterms:relation ex:adjustmentProduct
+    ] .
+ex:adjustmentProduct a dprod:DataProduct .
+ex:adjustmentStream a dsbp:ValueStream ;
+    skos:prefLabel "Example inventory adjustment stream"@en ;
+    skos:notation "TEST-ADJUSTMENT-STREAM" ;
+    dsbp:hasStage ex:adjustmentStage ;
+    dsbp:usesCapabilityInStream ex:adjustmentCapability .
+ex:adjustmentStage a dsbp:Stage ;
+    skos:prefLabel "Example inventory adjustment stage"@en ;
+    skos:notation "TEST-ADJUSTMENT-STAGE" ;
+    dsbp:sequence 1 ;
+    dsbp:hasProcess ex:adjustmentStep .
+ex:adjustmentCapability a dsbp:Capability ;
+    skos:prefLabel "Example adjustment capability"@en ;
+    skos:notation "TEST-ADJUSTMENT-CAPABILITY" .
+ex:adjustmentStep a dsbp:ValueStreamProcess ;
+    skos:prefLabel "Example inventory adjustment step"@en ;
+    skos:notation "TEST-ADJUSTMENT-STEP" ;
+    dsbp:usesCapability ex:adjustmentCapability ;
+    dsbp:produces ex:adjustmentProduct ;
+    dsbp:realizes process:DSBP-P-000840 .
+
+# Synthetic assignment evidence for the two examples.
+ex:balanceAccountability a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000217 ;
+    dsbp:raciLevel raci:accountable ;
+    dsbp:assignedRole ex:balanceLead ;
+    dcterms:source ex:fixture .
+ex:adjustmentAccountability a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000840 ;
+    dsbp:raciLevel raci:accountable ;
+    dsbp:assignedRole ex:adjustmentLead ;
+    dcterms:source ex:fixture .
+
+ex:balanceLead a org:Role ;
+    skos:prefLabel "Example balance lead"@en ;
+    skos:definition "Synthetic role for the balance example."@en ;
+    dcterms:source ex:fixture .
+ex:adjustmentLead a org:Role ;
+    skos:prefLabel "Example adjustment lead"@en ;
+    skos:definition "Synthetic role for the adjustment example."@en ;
+    dcterms:source ex:fixture .

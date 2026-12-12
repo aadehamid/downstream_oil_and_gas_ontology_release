@@ -1,17 +1,68 @@
 # DS_Business_Process
 
-A company-agnostic, industry-validated business process ontology for downstream oil and gas. It is generalized from KPI Store 1.2 (branch `kpi-store/1.2`, commit `ddf6b68`), which stays unchanged as the baseline.
+DS_Business_Process is a reference ontology for downstream oil and gas. It describes common business processes, the measures used to understand them, and the roles, systems, data products and market definitions they use. A deployment supplies its own organization, operating rules, system installations and data bindings.
 
-Status: 66 of the 70 competency questions are locked and the other 4 moved to the company layer, all 10 policies (Step 1) and the scope review (Step 8) are decided, Step 0 is drafted, and batch B3, the first change to the process hierarchy, is applied under its Step 3 gate (DSBP-DEC-0045, 0048 and 0050): the working core is `ontology/core/core.ttl`, with its migration map in `migration/`. No release has been made yet. `BUILD-STATUS.md` has the detail.
+Release 1.0 is in development. The [release goal](GOAL.md) defines the checks and approval required before issue. The [build status](BUILD-STATUS.md) records the work to date. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
 
-- `GOAL.md`: what "done" means for release 1.0.
-- `registers/decision-register.md`: every decision, with the owner's words.
-- `registers/company-terms.csv`: the company terms that must not appear in the reference layer, and `company-terms-allowed.csv`, the generic phrases that share their letters.
-- `registers/sources.md` and `registers/sources.csv`: the sources the build lists and cites, in one place, with the sources to confirm or replace flagged. `registers/build_source_register.py` writes both from the batches' source lists, the survey register and the working core; its test fails when they are stale.
-- `registers/baseline-manifests.csv`: the KPI Store 1.2 release manifests that check V1 keeps unchanged.
-- `validation/`: the release checks and their tests.
-- `batches/`: one folder per batch, each with its script and its test. `batches/batch_suite.py` lists the tests for `scripts/check.sh`, so a new batch adds its test in its own folder. `scripts/check-dsbp.sh` is the check before you push a change to this folder only. It leaves out a frozen batch's test only when `batches/frozen.sha256` lists it and every file the test read, the decision register and BUILD-STATUS among them, is unchanged; the newest batch's test still rebuilds the whole chain from B3 (DSBP-DEC-0103).
+## Use the ontology
 
-The plan and the baseline assessment were shared privately with the decision owner. What later work needs from them is in `registers/decision-register.md` and `foundations/`.
+- Follow a measure across modules and find the evidence and build steps behind it. [Ontology guide](ONTOLOGY-GUIDE.md)
+- Open `viewer/index.html` or `horoi_viewer/index.html` in an assembled bundle. Both pages work offline and show which packages and source commit they use. [Viewer guide](batches/B69-offline-viewer/README.md)
+- Browse the modules to find the graph that owns a term and check its dependencies. [Module guide](ontology/MODULES.md)
+- Check terms used in requests and guides. [Business glossary](BUSINESS-GLOSSARY.md)
+- Find the data responsibilities and boundaries for commercial pricing, market data, risk and customers. [Data domain register](DATA-DOMAIN-REGISTER.md)
+- Open the browser form or Excel workbook in the bundle's `intake/` folder to request a measure or ontology change. The offline form guide explains how to complete it. The build guide explains how to rebuild the pack, validate answers and run its examples. [Form guide](intake/how-to-use-the-form.html) · [Intake build](intake/README.md)
+- List the competency questions or run an individual question against the selected packages. [Competency regression guide](regression/README.md)
+- Use Logical Model for entities, attributes and declared keys. A deployment keeps its original source export and owns its links to business terms and implementation. [Logical Model guide](ontology/logical-model/README.md)
 
-The working research that the decisions and batch files cite under `research/` (the peer hierarchy findings and their evidence table, the registry searches of Step 0, and the catalogue comparison) is kept in the project's working files, outside this public repository, because it discusses the internal structure of the 1.2 baseline. Its public evidence enters the release only as source records on the concepts, which check V6 reads. A company-neutral evidence table for the hierarchy comes with batch B5.
+## What the bundle contains
+
+| Path | Contents |
+| --- | --- |
+| `releases/` | Versioned RDF packages, shapes, module catalogs and the collection catalog. Each package manifest names its files, hashes and dependencies. |
+| `preview-index.json` | The file inventory and source commit for a preview. An issued package uses `package-index.json`. |
+| `viewer/` and `horoi_viewer/` | The two offline viewers. Horoi's licence and notice sit beside its page. |
+| `intake/` | The browser form, workbook, answer schema, and guides for users and architects. |
+| `projection/offline/` | The retained inference output and its build receipt from the file-only projection run. |
+| `projection/neo4j-spec.json` | The advisory graph design generated from the selected packages and their shapes. |
+| `skills/` | The reusable method, review and operator files selected by the skill-bundle receipt. |
+| `migration/skills-source.json` | The reviewed source commit, file hashes and modes for the staged skills. |
+| `APQC-NOTICE.txt` | Attribution and licence notice for the APQC process classification material. |
+
+The RDF packages are the reference copy. A store holds a validated copy or projection of those packages. The [projection guide](projection/README.md) covers file-only RDF and property graph preparation and two local store rehearsals. The Neo4j rehearsal loads the projection, checks the copy and clears both databases. The Fuseki rehearsal loads the indexed RDF, compares it with the selection and clears its test dataset. Target-environment procedures still need migration and rehearsal. Use the working [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the supported preview steps. Use the [store runbook](projection/ontology-stores-runbook.md) for the ordered disposable rehearsal. The [known open items](KNOWN-OPEN-ITEMS.md) track release and deployment gaps. The release owner runs the first Databricks load in the target environment after release approval.
+
+## Build and check a preview
+
+Use a clean checkout of the source commit, Git, uv and Python 3.11 or later. Keep store settings, credentials and run outputs outside the source checkout and assembled bundle. The assembly instructions pin the Python dependencies. The assembly checks the module packages and the combined shapes. The replay checks the selected graphs against the saved competency answers. Both steps run without a graph store. [Assembly and replay commands](batches/B72-release-package-inputs/README.md)
+
+The preview assembler writes `preview-index.json`. Pass that index and `--preview` to the [viewer builds](batches/B69-offline-viewer/README.md), [intake builds](intake/README.md) and [file-only projection and retention](projection/README.md). For the projection, use the Java and pinned ROBOT version documented in that guide. Stage the skills first from a separate checkout of the maintained skills repository at the pinned commit. Copy the staged skills and the matching receipt into the preview. The four retained tools from the predecessor still need a rehearsal. [Skill staging](batches/B71-skill-bundle/README.md)
+
+Use the [dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change) to see which packages a module change affects. Follow the lane selected by `scripts/lane.sh`. The full lane covers changes outside the ontology folder, shared batch machinery and pytest configuration. Run the full release checks on the final source commit. Start CI with the `stores` input enabled to include the live-store tests. The [open items](KNOWN-OPEN-ITEMS.md) record checks and rehearsals still due. The source checkout includes the protected predecessor needed by the migration tests. [Release checks](validation/README.md)
+
+## Change the ontology
+
+Start with the [build and vocabulary guides](best-practices/README.md) and the current [module guide](ontology/MODULES.md). Record the evidence, the expected result, and the question that checks it. Each batch under `batches/` keeps its expected changes and validation alongside the implementation. Link changes to the [decision register](registers/decision-register.md) and the [migration ledgers](migration/). Send release decisions and guide defects to the release owner.
+
+The reference term namespace uses `https://w3id.org/ds-bp/ontology/`. These working identifiers establish term identity. The release owner approves namespace hosting. The identifiers stay stable through changes of label or placement.
+
+The [source inventory](registers/sources.csv) lists the publications and publishers. The [source summary](registers/sources.md) explains the remaining flags. Module graphs carry the rights statements and the bundle includes the APQC and viewer notices. [Rights check](batches/B75-release-rights/README.md)
+
+Working research cited under `research/` stays in the project's working files because it discusses the internal 1.2 baseline. The reference graphs carry the public sources the build uses. The definition batch includes its company-neutral [evidence register](batches/B5-definitions/changes.csv).
+
+
+## Trace to the predecessor release overview
+
+Use this trace when moving from the original release overview to the indexed reference package. Consult the protected predecessor for the original files and deployment commands. [Migration baseline](GOAL.md)
+
+| Predecessor section | Current reference |
+| --- | --- |
+| What KPI Store does | The reference packages, forms and offline viewers are described above. [Use the ontology](#use-the-ontology) |
+| The two step-by-step guides | Use the [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the current procedures. |
+| What is in this folder | Read the selected package index for the files and their hashes. [Bundle contents](#what-the-bundle-contains) |
+| Before you run anything | Check the source commit, package index and prerequisites for the operation you will run. [Build and check a preview](#build-and-check-a-preview) |
+| The commands | Use the assembly, form, competency and projection commands linked above. The production runner and deployment-specific commands remain on the [open-items guide](KNOWN-OPEN-ITEMS.md). |
+| Run the checks | Save the scope, source commit, index and result of each check. Run the full release gates and store rehearsals on the release candidate. [Release checks](validation/README.md) |
+| The logical models | Locate a logical entity or key in the reference model. Check deployed schema and lineage in its deployment records. [Logical Model guide](ontology/logical-model/README.md) |
+| Names, namespaces and terms | Use the stable reference identifiers from the selected graph. [Module guide](ontology/MODULES.md) |
+| Licences and sources | Verify the packaged licence and notices against the selected index. [Rights check](batches/B75-release-rights/README.md) |
+| Who to ask | Send reference questions to the owning module maintainer, deployment questions to the deployment's maintainer, and release decisions to the release owner. [Change the ontology](#change-the-ontology) |

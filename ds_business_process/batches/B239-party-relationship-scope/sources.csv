@@ -1,0 +1,3 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+peppol-order-contact-2025-q4,https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/syntax/Order/tree/,"Peppol Order transaction 3.7, syntax tree",OpenPeppol,"November 2025 release, BuyerCustomerParty and SellerSupplierParty",,2026-12-09,1,interoperability specification
+peppol-ordering-roles-2025-q4,https://docs.peppol.eu/poacc/upgrade-3/2025-Q4/profiles/28-ordering/,Peppol BIS Ordering 3.3,OpenPeppol,"November 2025 release, section 2.2",,2026-12-09,1,interoperability specification

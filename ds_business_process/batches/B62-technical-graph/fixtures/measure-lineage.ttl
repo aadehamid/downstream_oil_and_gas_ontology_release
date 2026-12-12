@@ -1,0 +1,92 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/technical-graph-fixture/> .
+@prefix measure: <https://w3id.org/ds-bp/ontology/measure/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix result: <https://w3id.org/ds-bp/ontology/check-result/> .
+@prefix status: <https://w3id.org/ds-bp/ontology/run-status/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:report a dsbp:ReportedMeasure ;
+    dsbp:reportsMeasure measure:DSBP-M-000001 ;
+    dsbp:reportedVersion ex:publishedOutput .
+
+ex:untracedReport a dsbp:ReportedMeasure ;
+    dsbp:reportsMeasure measure:DSBP-M-000001 ;
+    dsbp:reportedVersion ex:otherOutput .
+
+ex:publishedOutput a prov:Entity ;
+    dsbp:versionOf ex:metricsAsset ;
+    prov:wasGeneratedBy ex:calculation ;
+    prov:wasDerivedFrom ex:directInput ;
+    prov:qualifiedDerivation [
+        a prov:Derivation ;
+        prov:entity ex:qualifiedInput ;
+        prov:hadActivity ex:calculation
+    ] .
+
+ex:otherOutput a prov:Entity ;
+    dsbp:versionOf ex:otherAsset ;
+    prov:wasGeneratedBy ex:calculation .
+
+ex:calculation a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-17T10:00:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:job ] ;
+    prov:used ex:directInput, ex:qualifiedInput, ex:otherInput .
+
+ex:job a dsbp:Job .
+ex:metricsAsset a dsbp:MetricView ;
+    dsbp:implements measure:DSBP-M-000001 .
+ex:otherAsset a dsbp:Table .
+ex:sourceAsset a dsbp:Table ; dsbp:builtBy ex:job .
+ex:otherSource a dsbp:Table .
+ex:directInput a prov:Entity ; dsbp:versionOf ex:sourceAsset ; prov:wasGeneratedBy ex:olderInputWrite .
+ex:qualifiedInput a prov:Entity ; dsbp:versionOf ex:sourceAsset .
+ex:otherInput a prov:Entity ; dsbp:versionOf ex:otherSource .
+
+ex:downstreamAsset a dsbp:Table .
+ex:downstreamOutput a prov:Entity ;
+    dsbp:versionOf ex:downstreamAsset ;
+    prov:wasDerivedFrom ex:publishedOutput .
+
+ex:sourceDatabase a dsbp:SourceDatabase ;
+    dsbp:standsFor ex:sourceSystem .
+
+ex:sourceSystem a dsbp:System ;
+    skos:prefLabel "Source System"@en ;
+    dsbp:systemKind <https://w3id.org/ds-bp/ontology/system-kind/application> .
+
+ex:inputCheck a dsbp:QualityCheck ;
+    dsbp:checks ex:sourceAsset .
+
+
+# Checks attach to each observed version, including a separate version the report did not use.
+ex:inputQualityRun a prov:Activity .
+ex:checkOnDirectInput a dsbp:CheckObservation ;
+    dsbp:forVersion ex:directInput ;
+    dsbp:evaluates ex:inputCheck ;
+    dsbp:inRun ex:inputQualityRun ;
+    dsbp:checkResult result:pass ;
+    dsbp:observedAt "2026-09-17T09:30:00Z"^^xsd:dateTime .
+ex:checkOnQualifiedInput a dsbp:CheckObservation ;
+    dsbp:forVersion ex:qualifiedInput ;
+    dsbp:evaluates ex:inputCheck ;
+    dsbp:inRun ex:inputQualityRun ;
+    dsbp:checkResult result:unknown .
+ex:newerInput a prov:Entity ; dsbp:versionOf ex:sourceAsset ; prov:wasGeneratedBy ex:currentInputWrite .
+ex:checkOnNewerInput a dsbp:CheckObservation ;
+    dsbp:forVersion ex:newerInput ;
+    dsbp:evaluates ex:inputCheck ;
+    dsbp:inRun ex:currentInputWrite ;
+    dsbp:checkResult result:fail ;
+    dsbp:observedAt "2026-09-18T09:30:00Z"^^xsd:dateTime .
+
+ex:olderInputWrite a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-17T09:00:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:job ] .
+ex:currentInputWrite a prov:Activity ;
+    dsbp:runStatus status:completed ;
+    prov:endedAtTime "2026-09-18T09:40:00Z"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan ex:job ] .

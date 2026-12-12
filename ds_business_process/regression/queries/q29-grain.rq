@@ -1,0 +1,16 @@
+# Q29. What time and dimensions does each measure definition state?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?measure ?grain WHERE {
+  ?measure a dsbp:MeasureDefinition .
+  FILTER(isIRI(?measure))
+  FILTER NOT EXISTS { ?measure owl:deprecated ?retired . FILTER(?retired = true) }
+  OPTIONAL {
+    ?measure dsbp:grain ?grain .
+    FILTER(DATATYPE(?grain) = xsd:string)
+    FILTER(STRLEN(REPLACE(STR(?grain), "\\s", "")) > 0)
+  }
+}
+ORDER BY ?measure ?grain

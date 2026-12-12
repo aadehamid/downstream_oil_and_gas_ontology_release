@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "form": "new-module",
+  "catalogue_version": "dsbp-1.0",
+  "kpi_name": "Example EIA Distillation Terms",
+  "request": {
+    "number": "TRAINING-VOCABULARY",
+    "date": "2026-11-20",
+    "requester_role": "Program manager",
+    "invited": "Data Owner, Ontology Owner"
+  },
+  "answers": {
+    "N1": "Example EIA Distillation Terms",
+    "N2": "Selected EIA reporting terms for atmospheric crude oil distillation units.",
+    "N3": "vocabulary",
+    "N4": ["Gross input to atmospheric crude oil distillation units"],
+    "N5": ["The total input to these units, including crude oil and the other listed feedstocks charged to them."],
+    "N12": ["U.S. Energy Information Administration petroleum glossary."]
+  },
+  "sign_offs": {
+    "data-owner": {"name": "Example Data Owner", "date": "2026-11-20"},
+    "ontology-owner": {"name": "Example Ontology Owner", "date": "2026-11-20"},
+    "architect": {"name": "Example Architect", "date": "2026-11-20"}
+  },
+  "consulted": {},
+  "example_of": "",
+  "comment": "Synthetic workflow rehearsal. The signers are fictional and the form is for a disposable registration."
+}

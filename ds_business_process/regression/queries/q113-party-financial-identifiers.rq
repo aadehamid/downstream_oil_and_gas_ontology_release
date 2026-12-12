@@ -1,0 +1,12 @@
+# Q113. How does Party distinguish legal entity identifiers, securities filer identifiers and inherited records?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?party ?identifier ?type ?definition ?scope ?issuer WHERE {
+  ?identifier a dsbp:ExternalIdentifier ; dsbp:identifierType ?type .
+  FILTER(STRSTARTS(STR(?identifier), "https://example.org/dsbp/financial-identifiers/"))
+  ?type skos:inScheme dsbp:identifier-type ; skos:definition ?definition ; skos:scopeNote ?scope .
+  OPTIONAL { ?party dsbp:identifiedBy ?identifier }
+  OPTIONAL { ?identifier dsbp:issuer ?issuer }
+}
+ORDER BY ?identifier

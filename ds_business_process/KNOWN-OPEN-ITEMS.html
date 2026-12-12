@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Known open items</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Known open items</span>
+  <span class="scope">DS_Business_Process operations</span>
+  <nav aria-label="Documents">
+    <a href="ontology/MODULES.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Known open items</h1>
+    <p class="lead">Review the evidence and decisions still needed for a release.</p>
+    <p class="from-line">Built from <code>KNOWN-OPEN-ITEMS.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#release-checks-and-rehearsals">Release checks and rehearsals</a></li>
+<li class="l2"><a href="#store-and-deployment-gaps">Store and deployment gaps</a></li>
+<li class="l3"><a href="#checks-for-the-target-deployment-tools">Checks for the target deployment tools</a></li>
+<li class="l2"><a href="#intake-and-modeling-gaps">Intake and modeling gaps</a></li>
+<li class="l2"><a href="#remaining-ontology-decisions">Remaining ontology decisions</a></li>
+<li class="l2"><a href="#trace-to-the-predecessor-operator-guide">Trace to the predecessor operator guide</a></li>
+<li class="l2"><a href="#trace-to-the-predecessor-ontology-guide">Trace to the predecessor ontology guide</a></li>
+<li class="l3"><a href="#earlier-business-closeout-questions">Earlier business closeout questions</a></li>
+<li class="l3"><a href="#earlier-module-changelog-questions">Earlier module changelog questions</a></li>
+<li class="l3"><a href="#earlier-process-and-stream-gaps">Earlier process and stream gaps</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>The release pull request carries the acceptance record for its candidate. Match the source commit and index SHA-256 to each package, design and rehearsal report. Use the source commit to match the repository checks and independent review. Record a requirement as met when its matching evidence passes. Keep missing, failed or differently bound results open. Resolve the review findings before requesting release approval. Record any owner exception against the affected requirement and the candidate it covers. <a href="HANDOUT.html">Operator handout</a> · <a href="HOW-TO-UPDATE.html">Update guide</a> · <a href="GOAL.md">Release acceptance criteria</a></p>
+<h2 id="release-checks-and-rehearsals">Release checks and rehearsals<a class="hl" href="#release-checks-and-rehearsals" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Area</th><th>Release evidence to verify</th></tr></thead><tbody><tr><td>File and package acceptance</td><td>Verify the approved list from DSBP-DEC-0365 against the final package, including the assembled successors. Retain the final file map with the V5 text scan results. Rebuild both viewers and the intake pack and retain the verified output and receipts for the same candidate. <a href="batches/B66-release-file-map/README.md">Migration and approval checks</a></td></tr><tr><td>Repository and ontology checks</td><td>Run the full repository check and hosted CI on the candidate. Run the downstream store rehearsal against isolated Neo4j and Fuseki targets using the candidate's package and index. Execute the Enterprise composite fixture with its disposable read-only login. Retain the evidence for both the hosted checks and the release's live tests. The hosted <code>stores</code> job exercises the predecessor Windows procedures. Supply the Java prerequisites for V8 and retain the no-skip V1–V9 output, including Core V9 with its release question list. Packaged preview replay provides separate evidence. Keep the exact successful package, rights, shape, competency and taxonomy reports. <a href="GOAL.md">Release acceptance criteria</a> · <a href="validation/README.md">Ontology checks</a></td></tr><tr><td>Standards and design checks</td><td>Save the OOPS! report with zero critical findings, the FOOPS! result and the reasoner's unsatisfiable-class result. Verify the qSKOS findings against DSBP-DEC-0406 on the final candidate. The decision defers the two online checks. Complete the module SSSOM mappings and record reasons for departures from applicable practice. <a href="research/qskos-1.0-exceptions.json">qSKOS exception record</a> · <a href="GOAL.md">Design acceptance criteria</a> · <a href="foundations/survey-register.md">Survey register</a></td></tr><tr><td>Shared skills and release review</td><td>Resolve each skill-gap row and merge the accepted reusable updates after independent review and owner approval. Stage the approved source of the skills and verify their receipt. Apply DSBP-DEC-0051 when cutting the release. Complete independent review of the release pull request, close or answer every finding, and obtain the owner's approval. <a href="registers/skill-gaps.csv">Skill gaps</a> · <a href="batches/B71-skill-bundle/README.md">Skill staging</a> · <a href="registers/decision-register.md">Decision register</a></td></tr><tr><td>Target runbook</td><td>Rehearse the <a href="projection/ontology-stores-runbook.html">store runbook</a> and finish any missing target tools. In a clean container with only the listed prerequisites, copy every command in order and record the result. If any step needs a fix, rerun from the beginning and save the log with the release. Capture the owner's target-platform checks where they differ from the clean container. <a href="GOAL.md">Runbook acceptance criteria</a></td></tr><tr><td>Local stores</td><td>Verify the required load, sync, questions, repeat-load and reset steps against the exact candidate. The current Fuseki procedure compares named graphs, tests a repeat without a write, runs one hierarchy question and resets its disposable dataset. The Neo4j procedure rehearses a load, copy verification, a hierarchy question and reset across two test databases. Complete any remaining scenarios before recording the release acceptance result. <a href="projection/README.html">Current rehearsals</a></td></tr><tr><td>Owner's stores and Databricks</td><td>Confirm the approved package and authorized target operations. Retain exit-status logs for the applicable load, sync, question and reset steps before final publication approval. Verify Databricks with tests and an offline dry run. The owner runs the first live Databricks load after publication. <a href="GOAL.md#approval-sequence">Approval sequence</a> Test the target composite-database questions and enterprise copy with the intended plugin configuration. <a href="GOAL.md">Store acceptance criteria</a></td></tr><tr><td>Platform and browser coverage</td><td>Record each supported platform and browser used in a rehearsal. Rehearse the documented <a href="projection/ontology-stores-runbook.html#prepare-a-windows-workstation">Windows store setup</a> on a clean workstation. Verify install, sign-in, file-mode and stopped-process cleanup behavior. Rebuild both viewers and exercise them with the indexed package. Migrate the intake browser check and test the form and workbook on the intended clients. <a href="batches/B69-offline-viewer/README.md">Viewer checks</a> · <a href="intake/README.md">Current intake pack checks</a></td></tr></tbody></table></div>
+<h2 id="store-and-deployment-gaps">Store and deployment gaps<a class="hl" href="#store-and-deployment-gaps" aria-label="Link to this section">#</a></h2>
+<ul><li>Before any approved write, verify the intended database, selected graph names and ownership of the data. The current procedures cover local test stores. The target update, interruption and recovery procedures still need implementation and rehearsal. Verify stale-node handling, ownership markers, partial reset, concurrent runs and validation of a resumed load. Prove the edges of each subgraph and replay the questions on the applicable composite view. <a href="projection/README.html">Local procedures</a> · <a href="GOAL.md">Store acceptance criteria</a></li><li>The <a href="projection/README.html#collect-deployment-metadata-and-lineage">scoped discovery collector</a> reads table and column observations and lineage. Migrate the remaining target loader, discovery, notebook and cross-graph mapping functions. Test lineage, job and pipeline discovery, external measure-link proposals, and their approval route on representative deployment data. Verify each mapping against its declared authority. Keep credentials, settings and run outputs in the operator directory. <a href="batches/B66-release-file-map/README.md">Migration inventory</a> · <a href="ontology/logical-model/README.html">Logical model</a> · <a href="ontology/technical-graph/README.html">Technical graph</a></li><li>Verify published artifacts from their recorded index and receipt. The predecessor flagged sensitivity to the order of inferred statements and stale projection receipts after a new cut. In 1.0 retain fresh projection evidence for each selected index and verify the generated files. Review exact ownership and transactional guarantees when the target procedures are migrated. <a href="projection/README.html">Projection inputs and receipts</a></li><li>Review which instructions ran on each platform, which examples received static checks and which checks need a person or external service. Record skipped Windows skill tests and review whether a maintained successor still needs equivalent coverage. Check package changelogs for the applicable known-gap convention. <a href="../scripts/DOC-SNIPPETS.md">Command checks and their limits</a> · <a href="registers/skill-gaps.csv">Skill gaps</a></li><li>Rebuild both offline viewers and the intake forms after an approved change. Keep active requests with their original pack and selection until the maintainer confirms their transition. Schedule unattended runs, service identities, target plugin changes and any backport through their own decisions. <a href="HOW-TO-UPDATE.html#check-a-replacement-bundle">Check a replacement bundle</a> · <a href="registers/decision-register.md">Decision register</a></li></ul>
+<h3 id="checks-for-the-target-deployment-tools">Checks for the target deployment tools<a class="hl" href="#checks-for-the-target-deployment-tools" aria-label="Link to this section">#</a></h3>
+<p>Carry these checks into the deployment runbook as its missing procedures are implemented.</p>
+<ul><li>Verify the bundle and its configuration together before load. Detect inconsistent settings and package bytes after a partial transfer. Keep credentials outside the package and inspect the assembled files before distribution. Test database permissions and the operations the loader can execute. <a href="batches/B72-release-package-inputs/README.md">Package and store checks</a></li><li>Test a failed submission, an interrupted load and a retry. Confirm that a retry either resumes the recorded operation or starts a new one deliberately. Check that a missing or stale store record remains visible. Compare completed loads using content hashes and exact questions. <a href="GOAL.md">Store acceptance criteria</a></li><li>Test a partial reset, a store with other data and a concurrent writer. Confirm that the procedure leaves data outside the release alone. Verify graph identities and the exact edges, including replacement and lineage links. Counts alone cannot detect swapped endpoints. <a href="#store-and-deployment-gaps">Store and deployment gaps</a></li><li>Preserve the original discovery report and validate the kind of each row and the scope of each decision before applying a correction. Exercise failed staging, retry and rollback. Match schema and role mappings against the intended deployment and show why a question returns no rows. Verify those mappings again before a subsequent load. <a href="HOW-TO-UPDATE.html">Update guide</a></li><li>Check that release archives exclude runtime caches and private settings. Record the tool and dependency versions used for the rehearsal. Static checks can confirm that a document mentions an option or uses balanced Cypher syntax. Rehearse the command to prove its behavior. <a href="../scripts/DOC-SNIPPETS.md">Command checks</a></li></ul>
+<h2 id="intake-and-modeling-gaps">Intake and modeling gaps<a class="hl" href="#intake-and-modeling-gaps" aria-label="Link to this section">#</a></h2>
+<ul><li>Confirm deployed systems, roles, domain ownership and responsibility assignments with their maintainer. Classify platform and source-system roles, portfolios and data products against the deployment evidence. Keep local examples in deployment records. <a href="HOW-TO-UPDATE.html#keep-deployment-changes-with-the-deployment">Deployment changes</a></li><li>Use the modeled grain and population for established measures where applicable. Review the catalogue's fields with no ontology target, including domain, quality rule, status, lifecycle and thresholds. Keep these answers in the request until an approved model or deployment record supplies a target. Review certification authority before assigning approval rights. <a href="intake/catalogue.toml">Intake catalogue</a> · <a href="ontology/kpi/README.html">KPI model</a></li><li>The intake command checks authorization, verifies proposals against approval records and stages source patches for supported measure and Core process changes. It also prepares vocabulary proposals and stages domain settings, deployment reference items, and roles and responsibilities from process-map requests. The predecessor's remaining intake routes, including new-module authoring and applying linked requests in prerequisite order, still need migration. Name checks catch spelling conflicts. A reviewer checks for duplicate meanings. <a href="intake/README.md#save-a-checked-request-for-proposal-review">Intake procedure</a> · <a href="batches/B66-release-file-map/README.md">Migration evidence</a></li><li>The release owner approved publication after the candidate passes the required checks and review. The issued-package builder uses the approved preview and records the cut plan by hash. The automated rehearsal uses a synthetic approval and writes its test packages to a temporary directory. <a href="registers/owner-answers/DSBP-DEC-0417-to-0418.md">Publication decision</a> · <a href="batches/B72-release-package-inputs/README.md#build-the-approved-issued-selection">Issued-package procedure</a> · <a href="batches/B72-release-package-inputs/test_assemble_issued.py">Rehearsal test</a></li><li>Review a requested benchmark measure independently of the published price it uses. Document its meaning, population and process placement. Keep an external analytics link as a proposal until its source identifier, filter, business meaning and authority are checked. <a href="ontology/market-data/README.html">Market Data</a> · <a href="ontology/kpi/README.html">KPI</a> · <a href="ontology/data-product/README.html">Data Product</a></li><li>Confirm a role or system with the deployment owner before adding, moving or retiring it. Reconcile local form options with the selected ontology. Distinguish platforms from source systems and portfolios from data products. Confirm domain ownership and governance responsibilities. Check dependent modules and any intake requests in progress before replacing a bundle. <a href="intake/README.md">Intake pack</a> · <a href="HOW-TO-UPDATE.html">Update guide</a></li></ul>
+<h2 id="remaining-ontology-decisions">Remaining ontology decisions<a class="hl" href="#remaining-ontology-decisions" aria-label="Link to this section">#</a></h2>
+<p>The release candidate applies the approved definition and scope for Define Internal Marketing Communications Strategy. APQC element 16852 remains a Review Link. Commercial &amp; Marketing coverage still needs validation of the regional planning and Value Stream boundaries. <a href="batches/B176-internal-marketing-strategy/README.md">Applied decision and evidence</a> · <a href="registers/coverage.md">Coverage register</a></p>
+<p>Use the coverage and decision registers for thin areas, dependencies and owner decisions. The source register and competency suite show support for current definitions and relationships. The trace below connects the predecessor ontology guide to current review and deployment records. Check conflicting reference and deployment claims with the maintainer of each graph. <a href="registers/coverage.md">Coverage</a> · <a href="registers/decision-register.md">Decision register</a> · <a href="foundations/scope-review.md">Scope review</a> · <a href="HOW-TO-UPDATE.html#keep-deployment-changes-with-the-deployment">Reference and deployment edits</a></p>
+<h2 id="trace-to-the-predecessor-operator-guide">Trace to the predecessor operator guide<a class="hl" href="#trace-to-the-predecessor-operator-guide" aria-label="Link to this section">#</a></h2>
+<p>Commit <code>ddf6b68b614c8ae5cdaeb935fe435562bf2678d0</code> retains the predecessor's root <code>KNOWN-OPEN-ITEMS.md</code>, including its platform-specific evidence and deployment instructions. Use the current checks below for the corresponding 1.0 work. This trace records the guidance migration. Each task closes when its own evidence or decision is recorded. <a href="GOAL.md">Migration baseline</a></p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor section</th><th>Current reference</th></tr></thead><tbody><tr><td>What has not run yet. What was rehearsed, and what was not.</td><td><a href="#release-checks-and-rehearsals">Release checks and rehearsals</a></td></tr><tr><td>Questions that wait for a person.</td><td><a href="#intake-and-modeling-gaps">Intake and modeling gaps</a> and <a href="#remaining-ontology-decisions">remaining ontology decisions</a></td></tr><tr><td>Limits of this release.</td><td><a href="#release-checks-and-rehearsals">Release checks and rehearsals</a>, <a href="#store-and-deployment-gaps">store and deployment gaps</a> and <a href="#checks-for-the-target-deployment-tools">checks for the target deployment tools</a></td></tr><tr><td>The KPI intake pack. Ontology updates to make on the target environment.</td><td><a href="#intake-and-modeling-gaps">Intake and modeling gaps</a> and <a href="HOW-TO-UPDATE.html#keep-deployment-changes-with-the-deployment">deployment changes</a></td></tr><tr><td>Gaps in the ontology's content.</td><td><a href="#release-checks-and-rehearsals">Release checks and rehearsals</a> and <a href="#remaining-ontology-decisions">remaining ontology decisions</a></td></tr><tr><td>Later, not in this release.</td><td><a href="#store-and-deployment-gaps">Store and deployment gaps</a> and <a href="#remaining-ontology-decisions">remaining ontology decisions</a></td></tr></tbody></table></div>
+<h2 id="trace-to-the-predecessor-ontology-guide">Trace to the predecessor ontology guide<a class="hl" href="#trace-to-the-predecessor-ontology-guide" aria-label="Link to this section">#</a></h2>
+<p>The protected predecessor commit keeps the original ontology open-items guide and its HTML edition. Its questions describe one deployment. Use this trace to find the current reference or deployment record for each group. The linked decisions and checks determine whether an item can close. <a href="GOAL.md">Migration baseline</a></p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor section</th><th>Current reference</th></tr></thead><tbody><tr><td>Decisions for the decision owner</td><td>The release owner decides whether, where and under which identity store sync runs. Keep manual and automated runs subject to the same package and store checks. <a href="#store-and-deployment-gaps">Store and deployment gaps</a></td></tr><tr><td>What we need from the business</td><td>Carry the questions below to the maintainers who can verify their answers. <a href="#intake-and-modeling-gaps">Intake and modeling gaps</a></td></tr><tr><td>Gaps the process map and value streams still record</td><td>Compare each former gap with Core and the two reviewed streams. Use the trace below before closing a gap.</td></tr><tr><td>Work we can do without the business</td><td>Rehearse store drift checks, keep shape messages reproducible and record the process model's decisions. <a href="projection/README.html">Local rehearsals</a> · <a href="validation/SHACL.html">Shape checks</a> · <a href="registers/decision-register.md">Decision register</a></td></tr><tr><td>Parked, each until its trigger</td><td>Review the scope and trigger in the current coverage and decision registers before restarting the item. Hosted identifiers, publication and target integration still require the owner's decisions. <a href="foundations/scope-review.md">Scope review</a> · <a href="registers/coverage.md">Coverage</a></td></tr></tbody></table></div>
+<h3 id="earlier-business-closeout-questions">Earlier business closeout questions<a class="hl" href="#earlier-business-closeout-questions" aria-label="Link to this section">#</a></h3>
+<p>The numbers refer to the points in the predecessor's business closeout package. The dispositions describe the predecessor decisions. Use the current reference and deployment records for any new decision.</p>
+<div class="tblwrap"><table><thead><tr><th class="num">Point</th><th>Earlier disposition</th><th>What to check and who can answer</th></tr></thead><tbody><tr><td class="num">1</td><td>Parked in the predecessor</td><td>For each concept scheme, identify who owns its meaning, who stewards the data and who maintains the systems. Have the scheme's accountable owner confirm any concept that follows a different assignment. <a href="ontology/organization/README.html">Organization</a></td></tr><tr><td class="num">2</td><td>Provisional mandate</td><td>Ask the deployment governance owner to confirm the accountable group for market data and the scope of its mandate. <a href="ontology/organization/README.html">Organization</a> · <a href="ontology/market-data/README.html">Market Data</a></td></tr><tr><td class="num">3</td><td>Closed with four fields undefined</td><td>Keep the local field codes in the deployment. Reopen an individual definition when a consumer needs it and the system owner can verify its meaning. <a href="ontology/technical-graph/README.html">Technical Graph</a></td></tr><tr><td class="num">4</td><td>Local terminal identifier reading retained</td><td>Ask the deployment owner to validate the identifier's scope and the site it identifies before reusing the mapping in another deployment. <a href="ontology/party/README.html">Party</a></td></tr><tr><td class="num">5</td><td>Product list settled, family codes open</td><td>Have the deployment owner confirm the traded product families and their code edition with the code publisher. Record the source before mapping the codes to the reference product scheme. <a href="ontology/party/README.html">Party</a></td></tr><tr><td class="num">6</td><td>Role equivalence open</td><td>Have the planning owner compare the duties and scope of the two forecasting assignments. If they confirm equivalence, review the impact on consumers and trace the old role identifier to its successor. <a href="ontology/organization/README.html">Organization</a> · <a href="HOW-TO-UPDATE.html#classify-the-change-before-editing">Change classification</a></td></tr><tr><td class="num">7</td><td>Local role name confirmed</td><td>Keep the confirmed expansion with that assignment. Use the role's responsibilities to assess whether it maps to a reference role. <a href="ontology/organization/README.html">Organization</a></td></tr><tr><td class="num">8</td><td>Local safety assignment confirmed</td><td>Keep the confirmed process safety management expansion with that assignment. Ask the role owner to verify the scope before transferring the mapping to another deployment. <a href="ontology/organization/README.html">Organization</a></td></tr><tr><td class="num">9</td><td>Business planning definition confirmed, three open</td><td>Ask the role owners to verify the boundaries of each working definition. Retain the earlier confirmation in its own deployment record. <a href="ontology/organization/README.html">Organization</a></td></tr><tr><td class="num">10</td><td>Measure scopes open where evidence was missing</td><td>Ask the measure owner what the population includes and excludes. Use the predecessor measure map for earlier identifiers and verify benchmark terms separately from measure definitions. <a href="ontology/kpi/README.html">KPI</a> · <a href="ontology/market-data/README.html">Market Data</a></td></tr><tr><td class="num">11</td><td>Three vendor definitions documented, interfaces open</td><td>Ask the system owners to verify the remaining application description, which records each interface supplies and where they go. <a href="ontology/technical-graph/README.html">Technical Graph</a></td></tr><tr><td class="num">12</td><td>Two internal capabilities open</td><td>Ask each system owner to document the capability and the process that uses it. Keep application identities and their evidence with the deployment. <a href="ontology/system/README.html">System</a></td></tr><tr><td class="num">13</td><td>Two descriptions remained provisional</td><td>Ask the system owners to verify capabilities as well as inputs and outputs. Confirm whether the allocation application allocates product. <a href="ontology/system/README.html">System</a> · <a href="ontology/technical-graph/README.html">Technical Graph</a></td></tr><tr><td class="num">14</td><td>Exact products open</td><td>Ask application owners to identify the exact products in use, with their editions when known. Keep the deployment evidence with each product identification. <a href="ontology/system/README.html">System</a></td></tr><tr><td class="num">15</td><td>Product origin tentative, function open</td><td>Ask the scheduling system owner to confirm its capabilities and whether it was built or bought. If purchased, verify the vendor and product. <a href="ontology/system/README.html">System</a></td></tr><tr><td class="num">16</td><td>Local descriptions accepted for the predecessor</td><td>Have each owner confirm or correct its description against what the application does today. Record the evidence in the deployment. <a href="ontology/system/README.html">System</a></td></tr><tr><td class="num">17</td><td>Billing customer key relationship open</td><td>Ask the billing and customer system owners whether their keys are identical, mapped or independent. Test the mapping before relying on it for a join. <a href="ontology/logical-model/README.html">Logical Model</a></td></tr><tr><td class="num">18</td><td>Fuel volume data flow unconfirmed</td><td>Ask the application and data platform owners whether fuel volumes reach the recipient platform. Verify the route and evidence of delivery. <a href="ontology/technical-graph/README.html">Technical Graph</a></td></tr></tbody></table></div>
+<p>The predecessor also named three conditions for reopening work.</p>
+<div class="tblwrap"><table><thead><tr><th>Earlier item</th><th>When to reopen it</th></tr></thead><tbody><tr><td>Supply Chain ontology mapping</td><td>Reassess when logistics assets or movements enter scope or a consumer needs the external terms. Check the current survey and mappings first. <a href="foundations/survey-register.md">Standards survey</a></td></tr><tr><td>Resolvable identifiers</td><td>Resume when the release owner approves hosting and namespace registration. <a href="foundations/policies.md">URI policy</a></td></tr><tr><td>Held process rows</td><td>Reassess when the source is corrected. Record the new evidence and disposition before changing the reference hierarchy. <a href="registers/coverage.md">Core coverage</a> · <a href="registers/decision-register.md">Decision register</a></td></tr></tbody></table></div>
+<h3 id="earlier-module-changelog-questions">Earlier module changelog questions<a class="hl" href="#earlier-module-changelog-questions" aria-label="Link to this section">#</a></h3>
+<div class="tblwrap"><table><thead><tr><th>Earlier area</th><th>What to check</th></tr></thead><tbody><tr><td>Market Data changelog, price definitions and series legs</td><td>Check each series and component against publisher evidence. Record the terms, recipe and issue that apply to the selected series. <a href="ontology/market-data/README.html">Market Data</a></td></tr><tr><td>Data Product changelogs, local portfolio and benchmark lineage</td><td>Verify the deployed products, data windows, scaling, source joins, measures and lineage. Keep their implementation records with the deployment and apply the reference profile to shared concepts. <a href="ontology/data-product/README.html">Data Product</a></td></tr></tbody></table></div>
+<h3 id="earlier-process-and-stream-gaps">Earlier process and stream gaps<a class="hl" href="#earlier-process-and-stream-gaps" aria-label="Link to this section">#</a></h3>
+<div class="tblwrap"><table><thead><tr><th>Earlier area</th><th>Current evidence to check</th></tr></thead><tbody><tr><td>Enabling functions</td><td>Review each function's scope, evidence and remaining gaps in the coverage register. A model entry alone does not close its evidence needs. <a href="registers/coverage.md">Coverage</a></td></tr><tr><td>Loss control and the commercial stream</td><td>Check the Core movement reconciliation boundaries and prove each claimed stream handoff. <a href="research/loss-gain-and-feedstock-evidence.md">Movement reconciliation evidence</a> · <a href="batches/B58-commercial-hydrocarbon-lifecycle/flow-evidence.md">Commercial stream flow evidence</a></td></tr><tr><td>Retail transaction capture and payment</td><td>Check the level of commercial and marketing coverage and verify any local integration against the deployment records. <a href="registers/coverage.md">Coverage</a> · <a href="ontology/technical-graph/README.html">Technical Graph</a></td></tr><tr><td>Blending</td><td>Check the refining scope and its interfaces to certification and movement. <a href="registers/coverage.md">Refining coverage</a></td></tr><tr><td>Credit, receivables, collections and local data products</td><td>Read the Order to Cash process boundaries. Verify data products and their exact sources in the deployment. <a href="batches/B57-order-to-cash/README.md">Order to Cash</a> · <a href="ontology/data-product/README.html">Data Product</a></td></tr><tr><td>Collections, disputes, receivables close and bad debt</td><td>Check the current collection, dispute and close steps against the scope and evidence in Order to Cash. <a href="batches/B57-order-to-cash/README.md#collection">Collection and dispute coverage</a></td></tr><tr><td>Buyer-side intercompany procurement and fees</td><td>Check procurement and finance coverage. Review any deployment-specific placement and fee handling with the responsible owners. <a href="registers/coverage.md">Coverage</a></td></tr></tbody></table></div>
+      <p class="end">Generated from <code>KNOWN-OPEN-ITEMS.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="ontology/MODULES.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

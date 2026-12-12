@@ -1,0 +1,16 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000915 a skos:Concept ;
+    dcterms:source <https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf>,
+        <https://www.eia.gov/todayinenergy/detail.php?id=24612> ;
+    skos:broader proc:DSBP-P-000733 ;
+    skos:changeNote "B252 adds this process under DSBP-DEC-0391."@en ;
+    skos:definition "Operate the site utility systems under refinery control to supply processing units and shared refinery facilities within operating limits."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000915" ;
+    skos:prefLabel "Operate Refinery Utility Systems"@en ;
+    skos:scopeNote "Run utility generation and distribution under refinery control where present, including boilers, cogeneration, steam, fuel gas, site power distribution, cooling and service water, and compressed air. Balance supply and demand within operating limits and restore utility service after interruptions. At a supplier handover, cover only refinery-controlled utility receipt and site distribution. Planning owns economic sourcing and scheduling targets. Unit Operations owns refinery-controlled hydrogen production and processing-unit restart. Provider operation, receipt and distribution of hydrogen as process feedstock, wastewater treatment, and regulatory reporting are outside this child."@en ;
+    dsbp:taxonomyLevel 3 .

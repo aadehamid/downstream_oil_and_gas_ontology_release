@@ -1,0 +1,15 @@
+# Where do technical qualification and authorization of an engine-oil formulation change sit?
+
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?development ?developmentScope ?change ?changeScope
+WHERE {
+    VALUES (?development ?change) { (proc:DSBP-P-000503 proc:DSBP-P-000504) }
+    ?development skos:scopeNote ?developmentScope, ?developmentGeneralScope .
+    ?change skos:scopeNote ?changeScope .
+    FILTER (STRSTARTS(STR(?developmentScope), "Cover the technical qualification of proposed changes to established engine-oil formulations"))
+    FILTER (CONTAINS(STR(?developmentGeneralScope), "governance and authorization of controlled changes to existing or released offerings (DSBP-P-000504)"))
+    FILTER (STRSTARTS(STR(?changeScope), "Use technical qualification evidence to evaluate and authorize"))
+}
+ORDER BY ?development ?change

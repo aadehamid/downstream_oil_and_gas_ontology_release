@@ -69,6 +69,8 @@ def options(cat, lists, question, answers=None, hidden=False):
         items = [dict(item, label=item["label"] + (" (not active)" if item.get("active") is False else "")) for item in fixed]
     else:
         items = [dict(i, label=i["label"] + HIDDEN_MARK) if i.get("hidden") else i for i in lists[source] if hidden or not i.get("hidden")]
+        if question.get("operational_process"):
+            items = [item for item in items if not item.get("structural_anchor")]
         if "levels" in question:
             low, high = question["levels"]
             items = [i for i in items if low <= i["level"] <= high]
@@ -77,6 +79,10 @@ def options(cat, lists, question, answers=None, hidden=False):
             if top:
                 by_id = {i["id"]: i for i in lists[source]}
                 items = [i for i in items if _is_under(by_id, i, top[0])]
+        if answers is not None and question.get("effective_area_only"):
+            area = real_values(answers, question["narrow_by"])
+            if area:
+                items = [item for item in items if item.get("area") == area[0]]
     return items + [{"id": o["id"], "label": o["label"]} for o in question.get("option", [])]
 
 

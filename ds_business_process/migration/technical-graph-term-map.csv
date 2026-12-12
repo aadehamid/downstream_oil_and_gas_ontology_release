@@ -1,0 +1,44 @@
+baseline_iri,new_iri,status,note,reference_successor
+https://w3id.org/mpc/ontology/modules/technical-graph/Agent,,excluded,Assistant and report deployments stay in the company layer. An executing agent is a PROV agent.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Builder,https://w3id.org/ds-bp/ontology/Builder,modified,Defines the plan that runs to produce data. The executing activity and agent are recorded separately.,
+https://w3id.org/mpc/ontology/modules/technical-graph/CheckResults,https://w3id.org/ds-bp/ontology/CheckResults,modified,"Distinguishes reported pass, fail and unknown outcomes.",
+https://w3id.org/mpc/ontology/modules/technical-graph/DataObject,https://w3id.org/ds-bp/ontology/DataObject,modified,Describes a technical data resource without assuming one platform's layer names.,
+https://w3id.org/mpc/ontology/modules/technical-graph/DefinitionsView,,excluded,A deployed view carrying published vocabulary depends on the consuming company's delivery architecture.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Host,,excluded,Hosting topology is a deployment detail.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Job,https://w3id.org/ds-bp/ontology/Job,modified,Defines a kind of builder independently of the platform that schedules it.,
+https://w3id.org/mpc/ontology/modules/technical-graph/MetricView,https://w3id.org/ds-bp/ontology/MetricView,modified,Defines a view that computes a measure. The measure definition and reported results remain distinct.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Orchestrator,,excluded,Assistant routing stays in the company layer.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Pipeline,https://w3id.org/ds-bp/ontology/Pipeline,modified,Defines a builder that runs a coordinated data flow without prescribing its execution platform.,
+https://w3id.org/mpc/ontology/modules/technical-graph/PipelineStep,,excluded,Physical execution and design order belong to the consuming workflow and its records.,
+https://w3id.org/mpc/ontology/modules/technical-graph/QualityCheck,https://w3id.org/ds-bp/ontology/QualityCheck,modified,Defines the test. Each actual observation records its outcome separately.,
+https://w3id.org/mpc/ontology/modules/technical-graph/SourceDatabase,https://w3id.org/ds-bp/ontology/SourceDatabase,modified,Defines a database supplying source records without including specific deployments.,
+https://w3id.org/mpc/ontology/modules/technical-graph/Table,https://w3id.org/ds-bp/ontology/Table,modified,Defines the data object that stores tabular records.,
+https://w3id.org/mpc/ontology/modules/technical-graph/TechnicalObject,https://w3id.org/ds-bp/ontology/TechnicalObject,modified,Generalizes the kinds of recorded assets and builders used by a deployment.,
+https://w3id.org/mpc/ontology/modules/technical-graph/View,https://w3id.org/ds-bp/ontology/View,modified,Defines a data object specified by a query without naming a platform implementation.,
+https://w3id.org/mpc/ontology/modules/technical-graph/binds,,excluded,Binding assistant or report deployments to data stays in the company layer.,
+https://w3id.org/mpc/ontology/modules/technical-graph/builtBy,https://w3id.org/ds-bp/ontology/builtBy,modified,Records a builder plan designated to write the object. An execution record establishes what a particular run wrote.,
+https://w3id.org/mpc/ontology/modules/technical-graph/check-result/differs,https://w3id.org/ds-bp/ontology/check-result/differs,modified,Records an observed difference between compared results. Keep the comparison result distinct from a failed execution.,
+https://w3id.org/mpc/ontology/modules/technical-graph/check-result/fail,https://w3id.org/ds-bp/ontology/check-result/fail,modified,Reports an issue. Severity separately records whether that issue blocks the run.,
+https://w3id.org/mpc/ontology/modules/technical-graph/check-result/pass,https://w3id.org/ds-bp/ontology/check-result/pass,modified,Reports that the check found no issue without implying a pass for an absent result.,
+https://w3id.org/mpc/ontology/modules/technical-graph/checkedAt,,excluded,Record time on each check observation rather than retaining a moving last-run timestamp on the test definition.,https://w3id.org/ds-bp/ontology/observedAt
+https://w3id.org/mpc/ontology/modules/technical-graph/checks,https://w3id.org/ds-bp/ontology/checks,modified,Links the check definition to objects in scope. The observation identifies the particular version evaluated.,
+https://w3id.org/mpc/ontology/modules/technical-graph/copies,,excluded,The deployment may record derivation between versions when it has evidence of copying. A shared run alone cannot establish it.,http://www.w3.org/ns/prov#wasDerivedFrom
+https://w3id.org/mpc/ontology/modules/technical-graph/definedIn,,excluded,Source file paths and code locations belong to the consuming implementation.,
+https://w3id.org/mpc/ontology/modules/technical-graph/designedAs,,excluded,The deployment identifies the exact design with a qualified relation and its local role.,http://www.w3.org/ns/dcat#qualifiedRelation
+https://w3id.org/mpc/ontology/modules/technical-graph/detail,,excluded,Run-specific test messages belong to the deployment's evidence.,
+https://w3id.org/mpc/ontology/modules/technical-graph/hidden,,excluded,Test visibility and access controls belong to the consuming project.,
+https://w3id.org/mpc/ontology/modules/technical-graph/hostedOn,,excluded,Deployment topology determines where a database runs.,
+https://w3id.org/mpc/ontology/modules/technical-graph/implements,https://w3id.org/ds-bp/ontology/implements,modified,Links a metric view to the measure definition that its query computes.,
+https://w3id.org/mpc/ontology/modules/technical-graph/lastRefresh,,excluded,Read the completion time of a run that generated the recorded version. A platform build can fail.,http://www.w3.org/ns/prov#endedAtTime
+https://w3id.org/mpc/ontology/modules/technical-graph/layer,,excluded,Physical layer vocabulary belongs to the consuming architecture.,
+https://w3id.org/mpc/ontology/modules/technical-graph/name,,excluded,Platform names stay with the consuming deployment. General metadata can use standard labels.,
+https://w3id.org/mpc/ontology/modules/technical-graph/next,,excluded,A workflow's execution order belongs to the consuming implementation.,
+https://w3id.org/mpc/ontology/modules/technical-graph/order,,excluded,A workflow's step position belongs to the consuming implementation.,
+https://w3id.org/mpc/ontology/modules/technical-graph/producedBy,,excluded,Associate the version with the activity that produced it. A builder plan is a distinct entity.,http://www.w3.org/ns/prov#wasGeneratedBy
+https://w3id.org/mpc/ontology/modules/technical-graph/readsFrom,,excluded,Use evidenced version-specific derivation for impact. A run's recorded inputs alone do not establish every output's lineage.,http://www.w3.org/ns/prov#wasDerivedFrom
+https://w3id.org/mpc/ontology/modules/technical-graph/replaces,,excluded,Reuse Dublin Core replacement. Replacement records supersession without asserting derivation.,http://purl.org/dc/terms/replaces
+https://w3id.org/mpc/ontology/modules/technical-graph/result,,excluded,Record the outcome on a particular check observation.,https://w3id.org/ds-bp/ontology/checkResult
+https://w3id.org/mpc/ontology/modules/technical-graph/routesTo,,excluded,Routing between assistants belongs to the company layer.,
+https://w3id.org/mpc/ontology/modules/technical-graph/rows,,excluded,A measured row count is operational state in a consuming deployment.,
+https://w3id.org/mpc/ontology/modules/technical-graph/standsFor,https://w3id.org/ds-bp/ontology/standsFor,modified,Links a source database to the system whose source records it contains.,
+https://w3id.org/mpc/ontology/modules/technical-graph/tables,,excluded,A measured table count is operational state in a consuming deployment.,

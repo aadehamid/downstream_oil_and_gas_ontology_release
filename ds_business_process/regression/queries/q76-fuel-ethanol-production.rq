@@ -1,0 +1,22 @@
+# Q76. Where does fuel ethanol production sit, and what does the existing blending measure evaluate?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX p: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX m: <https://w3id.org/ds-bp/ontology/measure/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?production ?parent ?area ?blendingMeasure ?blendingProcess
+WHERE {
+    p:DSBP-P-000865 a skos:Concept ; skos:broader ?parent .
+    ?parent a skos:Concept ; skos:broader ?area .
+    ?area a skos:Concept .
+    m:DSBP-M-000143 a dsbp:MeasureDefinition ; dsbp:isMeasureOf ?blendingProcess .
+    ?blendingProcess a skos:Concept .
+    FILTER NOT EXISTS { p:DSBP-P-000865 owl:deprecated ?retired . FILTER (?retired = true) }
+    FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
+    FILTER NOT EXISTS { ?area owl:deprecated ?retired . FILTER (?retired = true) }
+    FILTER NOT EXISTS { m:DSBP-M-000143 owl:deprecated ?retired . FILTER (?retired = true) }
+    FILTER NOT EXISTS { ?blendingProcess owl:deprecated ?retired . FILTER (?retired = true) }
+    BIND (p:DSBP-P-000865 AS ?production)
+    BIND (m:DSBP-M-000143 AS ?blendingMeasure)
+}

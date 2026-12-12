@@ -1,0 +1,12 @@
+# Q4. Which processes have no accountable owner? (live concepts of the core scheme with no accountable assignment, of kind process, capability or none; structural anchors carry no RACI)
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX raci: <https://w3id.org/ds-bp/ontology/raci-level/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+
+SELECT ?process WHERE {
+  ?process dsbp:taxonomyLevel [] .
+  FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
+  FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+  FILTER NOT EXISTS { ?a dsbp:forProcess ?process ; dsbp:raciLevel raci:accountable } }

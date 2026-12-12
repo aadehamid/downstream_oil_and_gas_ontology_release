@@ -1,0 +1,14 @@
+@prefix ex: <https://example.org/dsbp/regression/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix mod: <https://w3id.org/ds-bp/ontology/modules/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:process-and-measure a skos:Concept, dsbp:MeasureDefinition ;
+    skos:inScheme mod:core .
+
+ex:only-a-process a skos:Concept ;
+    skos:inScheme mod:core ;
+    skos:prefLabel "Metered deliveries"@en .
+
+ex:only-a-measure a dsbp:MeasureDefinition ;
+    skos:prefLabel "Metered deliveries"@en .

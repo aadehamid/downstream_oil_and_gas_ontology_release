@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "form": "new-module",
+  "catalogue_version": "dsbp-1.0",
+  "kpi_name": "Sample Area",
+  "request": {
+    "number": "NM-2026-002",
+    "date": "2026-11-20",
+    "requester_role": "Program manager",
+    "invited": "Data Owner, Architect, Ontology Owner"
+  },
+  "answers": {
+    "N1": "Sample Area",
+    "N2": "A training example for mapping areas to Core processes.",
+    "N3": "new-modelling",
+    "N12": [
+      "EIA Energy Glossary, refinery terminology: https://www.eia.gov/tools/glossary/"
+    ],
+    "N13": "Define a fictional area. Use the selected Core package for the process selected in each training example."
+  },
+  "sign_offs": {
+    "data-owner": {
+      "name": "Placeholder for the Data Owner's name",
+      "date": "2026-11-20"
+    },
+    "ontology-owner": {
+      "name": "Placeholder for the Ontology Owner's name",
+      "date": "2026-11-20"
+    },
+    "architect": {
+      "name": "Placeholder for the Architect's name",
+      "date": "2026-11-20"
+    }
+  },
+  "consulted": {},
+  "example_of": "",
+  "comment": "Synthetic rehearsal for the proposal workflow."
+}

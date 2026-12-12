@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/change/process_map.py,migrate-generalized,generalized,ds_business_process/intake/process_responsibility.py,"Stage signed local roles and RACI assignments in the deployment graph against Core and Organization. Recover the same role and assignment facts from the graph pair with intake/compare_process_responsibility.py. Core identities continue through the separate Core change path.",GOAL.md done criterion 5,,,,

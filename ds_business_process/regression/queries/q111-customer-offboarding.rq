@@ -1,0 +1,18 @@
+# Q111. Which published lifecycle stage applies in these illustrative account cases?
+# Apply each case's stated account closure or restriction and read the stage from Party.
+PREFIX ex: <https://example.org/dsbp/offboarding/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX stage: <https://w3id.org/ds-bp/ontology/lifecycle-stage/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?case ?stage ?balanceDue ?offboardingDefinition ?offboardingScope WHERE {
+  ?case ex:accountClosed ?closed ; ex:restriction ?restriction ; ex:balanceDue ?balanceDue .
+  OPTIONAL { ?case ex:priorStage ?priorStage . }
+  FILTER(?closed || ?restriction IN (ex:reversibleAccountHold, ex:cardOnly))
+  BIND(IF(?closed, stage:offboarding,
+      IF(?restriction = ex:reversibleAccountHold, stage:risk-management, ?priorStage)) AS ?stage)
+  FILTER(BOUND(?stage))
+  ?stage a skos:Concept ; skos:inScheme dsbp:lifecycle-stage .
+  stage:offboarding skos:definition ?offboardingDefinition ; skos:scopeNote ?offboardingScope .
+}
+ORDER BY ?case

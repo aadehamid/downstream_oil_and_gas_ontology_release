@@ -1,0 +1,21 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000909 a skos:Concept ;
+    dcterms:source <https://www.fourleafdigital.shell.com/webapps/power_player/>,
+        <https://www.bp.com/en/global/bp-supply-trading-and-shipping/news/press-releases/bp-and-finerge-sign-their-first-wind-power-ppa-in-spain.html>,
+        <https://trading.totalenergies.com/en/expertise/trading-power/>,
+        <https://www.ferc.gov/electric-power-markets>,
+        <https://www.caiso.com/market-operations/scheduling-coordinator>,
+        <https://www.caiso.com/documents/scheduling-coordinator-training-roles-matrix.pdf>,
+        <https://www.ferc.gov/sites/default/files/2020-07/07-2019-E-4.pdf> ;
+    skos:broader proc:DSBP-P-000229 ;
+    skos:changeNote "B170 adds this process under DSBP-DEC-0300."@en ;
+    skos:definition "Buy and sell electric energy through bilateral transactions or organized markets under the applicable rules. Coordinate trade commitments with the assigned scheduling and settlement functions."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000909" ;
+    skos:prefLabel "Trade Electric Power"@en ;
+    skos:scopeNote "Use the existing trade-capture, confirmation and settlement processes for their assigned work. The market or utility retains grid operation. The assigned resource operator retains physical generation. Fuel transactions and environmental attributes retain their own identities. A power contract can include attributes when its terms specify them. Schedule, settle and pay through the applicable roles and agreements."@en ;
+    dsbp:taxonomyLevel 3 .

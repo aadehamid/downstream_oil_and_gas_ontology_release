@@ -1,0 +1,23 @@
+# Each row gives one path node and its direct parent. A root has no parent.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+SELECT DISTINCT ?process ?child ?parent WHERE {
+  {
+    SELECT ?node ?childNode WHERE {
+      VALUES ?node { proc:DSBP-P-000005 proc:DSBP-P-000634 proc:DSBP-P-000676 }
+      ?node skos:broader* ?childNode .
+    }
+  }
+  ?node skos:inScheme mod:core ; skos:notation ?process .
+  ?childNode skos:inScheme mod:core ; skos:notation ?child .
+  FILTER NOT EXISTS { ?node owl:deprecated ?nodeFlag . FILTER(?nodeFlag = true) }
+  FILTER NOT EXISTS { ?childNode owl:deprecated ?childNodeFlag . FILTER(?childNodeFlag = true) }
+  OPTIONAL {
+    ?childNode skos:broader ?parentNode .
+    ?parentNode skos:inScheme mod:core ; skos:notation ?parent .
+    FILTER NOT EXISTS { ?parentNode owl:deprecated ?parentNodeFlag . FILTER(?parentNodeFlag = true) }
+  }
+  FILTER (BOUND(?parent) || EXISTS { ?childNode skos:topConceptOf mod:core })
+}

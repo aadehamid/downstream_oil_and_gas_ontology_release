@@ -70,3 +70,5 @@ Competency question 39's graph part stays empty: its query follows `dependsOnOut
 - V5 falls from 4 to 3, to the 3 named IRIs; checks V2 to V4 and V6 to V8 pass; V2 fails with B25's term map, V3 without the approvals, and V6 when a rewritten definition loses its source; the taxonomy gate holds.
 - The README, the decision row, BUILD-STATUS and the dated notes in B24's and B25's records state the facts and figures, each computed from the data.
 - The release files are what `build_candidate.py` writes, byte for byte, and the release core names no dropped term.
+
+The historical citation counts read the four source-register fields in [source-register-snapshot.csv](source-register-snapshot.csv), captured from commit `cca49927aab17dc0518cb955abb2e579070a3383`.

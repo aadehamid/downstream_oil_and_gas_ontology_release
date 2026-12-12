@@ -1080,7 +1080,7 @@ def main(argv=None):
     ap.add_argument("--ai", action="store_true",
                     help="ask the approved AI provider for suggestions on one form that is not signed yet; writes no proposal")
     ap.add_argument("--stores", help="with --ai: the local settings file that names the AI provider (default: the file "
-                                     "that KPI_STORE_LOCAL names)")
+                                     "that ONTOLOGY_LOCAL_SETTINGS names)")
     ap.add_argument("--ai-answer", help="with --ai and the by-hand provider: the file that holds the assistant's answer")
     ap.add_argument("--ai-choices", help='with --ai: a JSON file of yes or no for each suggestion, as {"T3": "yes"}, in '
                                          "place of typing them")

@@ -15,10 +15,10 @@ shp:Capability a sh:NodeShape ;
     sh:targetClass dsbp:Capability .
 
 shp:MeasureLink a sh:NodeShape ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
+    sh:property [ sh:maxCount 1 ;
             sh:message "A measure link cites its basis." ;
             sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path dcterms:bibliographicCitation ],
         [ sh:maxCount 1 ;
             sh:minCount 1 ;

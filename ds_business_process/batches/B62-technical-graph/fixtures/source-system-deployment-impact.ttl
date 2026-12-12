@@ -1,0 +1,34 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dprod: <https://www.omg.org/spec/DPROD/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/source-system-impact/> .
+@prefix m: <https://w3id.org/ds-bp/ontology/measure/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# The base source-system fixture provides a direct balance version, a qualified
+# quantity version, and a variance version reached through the balance version.
+ex:varianceTable dcterms:isPartOf ex:balanceProduct .
+ex:balanceProduct a dprod:DataProduct .
+ex:reportedVariance a dsbp:ReportedMeasure ;
+    dsbp:reportsMeasure m:DSBP-M-000001 ;
+    dsbp:reportedVersion ex:varianceVersion .
+
+# A separate report on another version of the same asset supplies no evidence
+# that this report uses the source system.
+ex:alternateVariance a prov:Entity ; dsbp:versionOf ex:varianceTable .
+ex:alternateReport a dsbp:ReportedMeasure ;
+    dsbp:reportsMeasure m:DSBP-M-000001 ;
+    dsbp:reportedVersion ex:alternateVariance .
+
+# A shared run and an incompatible qualified derivation cannot create a path.
+ex:sharedRun a prov:Activity ; prov:used ex:meteringSnapshot .
+ex:untracedVersion a prov:Entity ;
+    dsbp:versionOf ex:untracedTable ;
+    prov:wasGeneratedBy ex:sharedRun ;
+    prov:wasDerivedFrom ex:meteringSnapshot ;
+    prov:qualifiedDerivation [
+        a prov:Derivation ;
+        prov:entity ex:meteringSnapshot ;
+        prov:hadActivity ex:anotherRun
+    ] .
+ex:untracedTable a dsbp:Table ; dcterms:isPartOf ex:balanceProduct .

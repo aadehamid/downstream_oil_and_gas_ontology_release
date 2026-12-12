@@ -1,0 +1,16 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix kind: <https://w3id.org/ds-bp/ontology/system-kind/> .
+@prefix ex: <https://example.org/dsbp/application-kind/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:hostedWorkflow a dsbp:System ;
+    skos:prefLabel "Example hosted workflow application"@en ;
+    dsbp:systemKind kind:application .
+ex:integrationService a dsbp:System ;
+    skos:prefLabel "Example separately inventoried integration service"@en ;
+    dsbp:systemKind kind:application .
+ex:officeSuite a dsbp:System ;
+    skos:prefLabel "Example general-purpose office suite"@en ;
+    dsbp:systemKind kind:office-tool .
+ex:workbook a <http://xmlns.com/foaf/0.1/Document> ;
+    skos:prefLabel "Example workbook used by a workflow"@en .

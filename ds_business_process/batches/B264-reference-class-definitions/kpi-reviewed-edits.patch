@@ -1,0 +1,35 @@
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index 2ee6ba81..aece8819 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6095,7 +6095,7 @@ dsbp:MeasureDefinition a owl:Class ;
+     rdfs:label "measure definition"@en ;
+     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
+     rdfs:isDefinedBy <https://w3id.org/ds-bp/ontology/modules/kpi> ;
+-    skos:definition "What a measure is, before anyone computes it: its meaning, unit, nature, roles, construction and the process whose work it counts. A definition, never a value: the systems that compute the measure hold its values."@en .
++    skos:definition "A specification that defines a measure—such as an operational, financial, market, or diagnostic metric—by stating its meaning and any recorded unit, role, or calculation basis."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/measure-nature/operational> a skos:Concept ;
+     dcterms:source <https://govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-02296.pdf> ;
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index 5e9bfc6b..ab9a3723 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -52,7 +52,8 @@
+     "DSBP-DEC-0353",
+     "DSBP-DEC-0354",
+     "DSBP-DEC-0355",
+-    "DSBP-DEC-0359"
++    "DSBP-DEC-0359",
++    "DSBP-DEC-0404"
+   ],
+   "questions": {
+     "13": [
+@@ -102,6 +103,6 @@
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "ccd17fba2368cf703680266575ae29dfc0934aa3617e60654bdb966ea9d68ad8"
++    "kpi.ttl": "9065cc9be03d6f22a0350c3b501da01a32b13931ddb93d4ab74c4ddc7cb92fbb"
+   }
+ }

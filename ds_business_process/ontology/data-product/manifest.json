@@ -1,0 +1,53 @@
+{
+  "module": "data-product",
+  "version": "1.0.0",
+  "release_candidate": true,
+  "released": false,
+  "ontology_iri": "https://w3id.org/ds-bp/ontology/modules/data-product",
+  "ontology_iri_status": "provisional pending the release namespace decision",
+  "requires": {
+    "core": {
+      "path": "ds_business_process/ontology/core/core.ttl",
+      "version": "the working core",
+      "purpose": "Core process identifiers and the source access-date property."
+    }
+  },
+  "baseline": {
+    "module": "data-product",
+    "version": "1.2.0",
+    "path": "business_architecture/ontology/releases/data-product/1.2.0/data-product.ttl"
+  },
+  "proposed_decisions": [
+    "DSBP-DEC-0153"
+  ],
+  "owed": {
+    "owner": [
+      "Adopt the named DPROD beta for this profile.",
+      "Approve the file map's company portfolio and pricing exclusions."
+    ],
+    "package": [
+      "CHANGELOG.md",
+      "catalog.ttl",
+      "data-product.jsonld"
+    ]
+  },
+  "questions": {
+    "7": [
+      "q07a-process-data-products",
+      "q07b-no-owning-process"
+    ],
+    "59": [
+      "q59a-declared-input-status-domain"
+    ]
+  },
+  "reference_vocabulary": {
+    "version_iri": "https://www.omg.org/spec/DPROD/2026-06-01/",
+    "status": "1.0 beta 2"
+  },
+  "triples": 18,
+  "approved_by": null,
+  "files": {
+    "data-product-shapes.ttl": "da7ae6e8563b02cad7ab65988f733ce17f0deaf2a7bd94de3dd41ecc6b5ecfba",
+    "data-product.ttl": "32c3e8a6898dfae1968dd81243e82c092f18f83b0d26ab76c60b5b0027832afe"
+  }
+}

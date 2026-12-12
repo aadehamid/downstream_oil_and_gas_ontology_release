@@ -26,10 +26,10 @@ shp:Assignment a sh:NodeShape ;
             sh:message "An assignment names exactly one role." ;
             sh:minCount 1 ;
             sh:path dsbp:assignedRole ],
-        [ sh:in ( <https://w3id.org/ds-bp/ontology/raci-level/responsible> <https://w3id.org/ds-bp/ontology/raci-level/accountable> <https://w3id.org/ds-bp/ontology/raci-level/consulted> <https://w3id.org/ds-bp/ontology/raci-level/informed> ) ;
-            sh:maxCount 1 ;
+        [ sh:maxCount 1 ;
             sh:message "An assignment has exactly one RACI level." ;
             sh:minCount 1 ;
+            sh:node shp:RaciLevel ;
             sh:path dsbp:raciLevel ] ;
     sh:targetClass dsbp:ResponsibilityAssignment .
 
@@ -118,4 +118,11 @@ shp:UnitType a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path skos:definition ] ;
     sh:targetClass dsbp:OrganizationalUnitType .
+
+shp:RaciLevel a sh:NodeShape ;
+    sh:in ( <https://w3id.org/ds-bp/ontology/raci-level/responsible> <https://w3id.org/ds-bp/ontology/raci-level/accountable> <https://w3id.org/ds-bp/ontology/raci-level/consulted> <https://w3id.org/ds-bp/ontology/raci-level/informed> ) ;
+    sh:property [ sh:hasValue dsbp:RaciLevel ;
+            sh:message "A RACI level comes from the RACI level list." ;
+            sh:path skos:inScheme ] ;
+    sh:targetObjectsOf dsbp:raciLevel .
 

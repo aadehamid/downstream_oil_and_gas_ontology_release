@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/reference/industry-view/customer-classification-evidence.md,migrate-generalized,generalized,ds_business_process/batches/B32-party-module/customer-purchase-evidence.md,"Retain the peer evidence on rack, bulk, brand status, buyer roles, licensing, fuel supply and delivery. Use current source locators to distinguish purchase purpose from the other facts.",DSBP-DEC-0279,,,,

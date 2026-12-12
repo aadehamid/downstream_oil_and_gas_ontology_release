@@ -58,6 +58,8 @@ BASELINE = d.MODULE_BASELINES[MODULE]
 BASELINE_SHAPES = BASELINE.parent / "shapes.ttl"
 BASELINE_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "queries"
 QUERY = "q60a-role-types"
+RACI_QUERIES = ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable",
+                "q04b-raci-has-accountable", "q05-roles")
 OLD_ONTOLOGY = URIRef(str(OLD_NS).rstrip("/"))
 ONTOLOGY = URIRef(f"{d.DSBP}modules/{MODULE}")
 SHAPES_NS = rdflib.Namespace(f"{ONTOLOGY}/shapes/")
@@ -78,7 +80,8 @@ OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
        "approved": DSBP_ROOT / "migration" / f"{MODULE}-approved.txt",
        "files": DSBP_ROOT / "migration" / f"{MODULE}-files.csv",
        f"query:{QUERY}": DSBP_ROOT / "regression" / "queries" / f"{QUERY}.rq",
-       f"answer:{QUERY}": DSBP_ROOT / "regression" / "answers" / f"{QUERY}.csv"}
+       f"answer:{QUERY}": DSBP_ROOT / "regression" / "answers" / f"{QUERY}.csv",
+       **{f"query:{name}": DSBP_ROOT / "regression" / "queries" / f"{name}.rq" for name in RACI_QUERIES}}
 
 TITLE = "Downstream Oil and Gas Business Process Ontology: Organization"
 DESCRIPTION = ("The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on "
@@ -213,8 +216,23 @@ def leaves(term) -> bool:
     return not is_vocabulary(term) or term == OLD_NS.sourceRoleText
 
 
-def add_source(g: rdflib.Graph, rec: dict) -> URIRef:
+CORE_SOURCES = {
+    URIRef("https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600"),
+    URIRef("https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119"),
+}
+OWNERSHIP_DECISION = "DSBP-DEC-0161"
+
+
+def add_source(g: rdflib.Graph, rec: dict, core: rdflib.Graph) -> URIRef:
     s = URIRef(rec["address"])
+    if s in CORE_SOURCES:
+        if (s, RDF.type, DCTERMS.BibliographicResource) not in core or d._public(core, s):
+            raise ValueError(f"Core must supply the bibliography record for {s}")
+        for name, predicate in (("title", DCTERMS.title), ("publisher", DCTERMS.publisher),
+                                ("version", DCTERMS.hasVersion)):
+            if set(core.objects(s, predicate)) != {Literal(rec[name], lang="en")}:
+                raise ValueError(f"Core and Organization identify different {name} for {s}")
+        return s
     g.add((s, RDF.type, DCTERMS.BibliographicResource))
     g.add((s, DCTERMS.title, Literal(rec["title"], lang="en")))
     g.add((s, DCTERMS.publisher, Literal(rec["publisher"], lang="en")))
@@ -257,7 +275,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
 
     srcs = sources()
-    w3c = add_source(g, srcs[W3C_ORG])
+    w3c = add_source(g, srcs[W3C_ORG], core)
     for kind, (scheme, label, definition) in SCHEMES.items():
         g.add((scheme, RDF.type, SKOS.ConceptScheme))
         g.add((scheme, SKOS.prefLabel, Literal(label, lang="en")))
@@ -287,7 +305,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
         if r["close_match"]:
             g.add((t, SKOS.closeMatch, URIRef(r["close_match"])))
         for k in r["sources"].split():
-            g.add((t, DCTERMS.source, add_source(g, srcs[k])))
+            g.add((t, DCTERMS.source, add_source(g, srcs[k], core)))
     for slug, area in sorted(FAMILIES.items()):
         rows = [r for r in built_rows() if r["family"] == slug]
         if not rows or core.value(proc(area), d.DSBP.taxonomyLevel) != Literal(1):
@@ -316,9 +334,7 @@ def build_module(baseline: rdflib.Graph, core: rdflib.Graph) -> rdflib.Graph:
 
 
 def build_shapes() -> rdflib.Graph:
-    """1.2's three shapes at their new IRIs, reading the moved terms, with three changes: the assignment shape no
-    longer asks for sourceRoleText (ORG-S-1); a role type needs exactly one definition, since each now has one from a
-    public source; and a unit type has its own shape, with the same rules."""
+    """Move the 1.2 shapes and apply the reference role, unit type and assignment constraints."""
     old = d.load(BASELINE_SHAPES)
     g = rdflib.Graph()
     g.bind("dsbp", d.DSBP)
@@ -336,6 +352,21 @@ def build_shapes() -> rdflib.Graph:
         if s in dropped or o in dropped:
             continue
         g.add((move(s), move(p), move(o)))
+    assignment_level = next(prop for prop in g.objects(SHAPES_NS.Assignment, SH.property)
+                            if (prop, SH.path, d.DSBP.raciLevel) in g)
+    allowed_levels = g.value(assignment_level, SH["in"], any=False)
+    g.remove((assignment_level, SH["in"], allowed_levels))
+    level = SHAPES_NS.RaciLevel
+    membership = BNode()
+    g.add((assignment_level, SH.node, level))
+    g.add((level, RDF.type, SH.NodeShape))
+    g.add((level, SH.targetObjectsOf, d.DSBP.raciLevel))
+    g.add((level, SH["in"], allowed_levels))
+    g.add((level, SH.property, membership))
+    g.add((membership, SH.path, SKOS.inScheme))
+    g.add((membership, SH.hasValue, d.DSBP.RaciLevel))
+    g.add((membership, SH.message, Literal("A RACI level comes from the RACI level list.")))
+
     definition = next(b for b in g.objects(SHAPES_NS.Role, SH.property) if (b, SH.path, SKOS.definition) in g)
     g.set((definition, SH.minCount, Literal(1)))
     g.add((definition, SH.message, Literal("A role type has exactly one definition.")))
@@ -438,16 +469,16 @@ def file_rows() -> list[dict]:
     batch = "ds_business_process/batches/B31-organization-module"
     built = f"{DECISION} (built by batch B31)"
     later = f"{DECISION}; not built by batch B31: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = ("HC-3 (owner card, 2026-12-02 00:42 UTC, \"Exclude, note the predecessor\"); the module's new change "
                "log names organization 2.2.0 and the migration map")
     company = f"decision pack 1, decision 1; {DECISION}"
-    owed = (f"{DECISION}; not built by batch B31: its answer would be empty until typical RACI rows land "
-            f"(owed-raci.csv); batch B31's test runs it on a worked example")
+    raci_query = f"{DECISION}; migrated query verified on synthetic assignments"
     rows = [
         (f"{ba}/ontology/organization/README.html", "migrate-generalized", "rebuilt", f"{home}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/organization/README.md", "migrate-generalized", "generalized", f"{home}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/organization/assignments.ttl", "exclude", "excluded", "",
          "1.2's 940 RACI rows, each on a process the core's map excludes; company-only content", company),
         (f"{ba}/ontology/organization/raci-conservation.csv", "exclude", "excluded", "",
@@ -475,13 +506,13 @@ def file_rows() -> list[dict]:
         (f"{ba}/ontology/releases/organization/CHANGELOG.md", "exclude", "excluded", "",
          "1.2's cumulative change log of the module; release history", history),
     ]
-    for q in ("q03a-raci", "q03b-assignments-resolve", "q04a-no-accountable", "q04b-raci-has-accountable", "q05-roles"):
+    for q in RACI_QUERIES:
         rows.append((f"{ba}/ontology/regression/queries/{q}.rq", "migrate-generalized", "generalized",
-                     f"ds_business_process/regression/queries/{q}.rq", "the new prefix (migrated_query)", owed))
+                     f"ds_business_process/regression/queries/{q}.rq", "the new prefix (migrated_query)", raci_query))
     rows.append((f"{ba}/ontology/regression/queries/q49-who-answers.rq", "migrate-generalized", "generalized",
                  "ds_business_process/regression/queries/q49-who-answers.rq",
-                 "the new prefix; it also reads the technical modules", f"{DECISION}; not built by batch B31: it "
-                 "waits for typical RACI rows and for the technical-graph and data-product modules"))
+                 "joins deployment design links to product production and Core process accountability",
+                 "DSBP-DEC-0163; the Q49 regression uses synthetic deployment assertions"))
     for name, disposition, kind, target, reason, basis in (
             ("CHANGELOG.md", "migrate-generalized", "rebuilt", f"{home}/CHANGELOG.md",
              "the package's change log, which opens with its 1.2 predecessor", built),
@@ -521,6 +552,13 @@ def migrated_query(name: str) -> str:
     if re.search(r"(?<![?\w])mod:", body) or "w3id.org/mpc" in body:
         raise ValueError(f"{name}: a term of 1.2 is left after the move")
     comment, _, rest = body.partition("\n")
+    if name == "q03b-assignments-resolve":
+        comment = "# Which responsibility assignments fail to resolve to an eligible process and a named role?"
+    elif name == "q04a-no-accountable":
+        rest = rest.replace("?process owl:deprecated true",
+                            "?process owl:deprecated ?processFlag . FILTER(?processFlag = true)")
+    elif name == "q04b-raci-has-accountable":
+        comment = "# Which processes with responsibility assignments lack an accountable role?"
     return "\n".join([comment, *kept, *new, rest]) + "\n"
 
 
@@ -563,7 +601,10 @@ def changelog() -> str:
         "- 1.2's company role titles and RACI rows leave for the company layer; role types and organizational unit "
         "types, each from a public occupational standard, a regulation or government guidance, and role families on the core's areas are "
         "added.\n"
-        "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n")
+        "- No typical RACI row yet: the rows owed are listed in batch B31's `owed-raci.csv` (ORG-S-2, ORG-S-7).\n"
+        f"- Reuse the Core bibliography for two federal regulations ({OWNERSHIP_DECISION}).\n"
+        "- Use O*NET occupation identifiers for all eight role matches and keep the reports as evidence "
+        "(DSBP-DEC-0288).\n")
 
 
 def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
@@ -579,7 +620,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.2.0",
                      "path": "business_architecture/ontology/releases/organization/2.2.0/organization.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION],
+        "decisions": [DECISION, REVIEW_DECISION, OWNERSHIP_DECISION, "DSBP-DEC-0288"],
         "questions": {"60": [QUERY]},
         "owed": OWED,
         "evidence": "each role type and unit type rests on a tier 1 public source, an occupational standard (O*NET), "
@@ -615,7 +656,8 @@ def build() -> dict:
             "map": csv_text(map_rows, MAP_COLUMNS),
             "files": csv_text(file_rows(), FILE_COLUMNS + COUNT_COLUMNS),
             "approved": "".join(f"{x}\n" for x in approved(baseline, module, map_rows)),
-            f"query:{QUERY}": q60_query(), f"answer:{QUERY}": q60_answer()}
+            f"query:{QUERY}": q60_query(), f"answer:{QUERY}": q60_answer(),
+            **{f"query:{name}": migrated_query(name) for name in RACI_QUERIES}}
 
 
 def write(outputs: dict, paths: dict) -> None:

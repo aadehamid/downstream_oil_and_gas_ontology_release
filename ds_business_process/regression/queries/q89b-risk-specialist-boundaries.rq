@@ -1,0 +1,24 @@
+# Q89b. How does Enterprise Risk Management relate to EHS, IT and cybersecurity risk?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?scope WHERE {
+  VALUES (?process ?parent ?level ?parentLevel) {
+    (proc:DSBP-P-000678 proc:DSBP-P-000677 1 0)
+    (proc:DSBP-P-000708 proc:DSBP-P-000677 1 0)
+    (proc:DSBP-P-000711 proc:DSBP-P-000677 1 0)
+    (proc:DSBP-P-000785 proc:DSBP-P-000708 2 1)
+  }
+  ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level ;
+      skos:broader ?parent ; skos:prefLabel ?label ; skos:scopeNote ?scope .
+  ?parent a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?parentLevel .
+  FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?parent owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?process skos:broader ?otherParent . FILTER(?otherParent != ?parent) }
+  FILTER NOT EXISTS { ?process dsbp:taxonomyLevel ?otherLevel . FILTER(?otherLevel != ?level) }
+}
+ORDER BY ?process ?scope

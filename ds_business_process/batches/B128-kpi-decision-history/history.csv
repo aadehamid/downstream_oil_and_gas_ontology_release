@@ -1,0 +1,15 @@
+predecessor_path,sha256,git_mode
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0001.md,eddfd774f74d4ff530ac3a608525d819fe84e631a7c97e7ef7e7b58ad0adbfd1,100644
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0002.md,cdb564524bf5959032c390cf19411882e54cfefad7af6cc26c57cbde20049a6b,100644
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0003.md,fc220a507588a25ec31a148f513d88a132a4ea1f9fd9f6ee3e206c4306c5b17e,100644
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0004.md,29996f699939319abe10e61d6af6eb20e89f70b245a8313c2ac6305d73a09f85,100644
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0005.md,a3dac2f4d12f81c6ebc4a5cbd058d49d0783f385f687b547b483793f302b2a3d,100644
+business_architecture/domain/kpi-store-decisions/KPI-DEC-0006.md,1bdfc7b4f229a2667a30f0facd856b987fcae730b1a98c6f8cb27a74b315071a,100644
+business_architecture/domain/kpi-store-decisions/README.md,92a464e7cccc2ed6cd5d64c1a823dedc1e75c6913a7ac0a40ae63378fc60a8bb,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-11-kpi-store-1.1.md,cbe8d27c0f0e1f643162224ca61f79d12b7e04b6ff2ec92ff8b35c4998e6bfc4,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-14-reference-page-names.md,fc6ce977e30be95a6031e97582807f3794fadd84eff1ee6caa272bd51771b4a3,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-18-kpi-store-1.2-night-run.md,25d99c001b4478a6e17aa8549a43c5654b427a9d9d24d3b6fb1ddb4b0ad1a396,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-18-kpi-store-1.2.md,5b11e9a4d3474ac647aa3077d0c8961366051c842aa2dc0d759de602931d2e36,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-19-kpi-store-1.2-morning.md,496f46f9da36af988696962f3ee5d1e618203bf6cddd4ea18f4131d1380bf417,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-22-kpi-store-1.2-questions.md,8c0109a5bc8eaa2729aac5dd8d53e9ff0e2eef0f42f9cd51be0a07737f1baa1f,100644
+business_architecture/domain/kpi-store-decisions/answers/2026-11-23-kpi-store-1.2-changes.md,c3d886d25d6d814df2246cf7c19be2d0bb244aba0d866dcf90f90ab7b7c86f59,100644

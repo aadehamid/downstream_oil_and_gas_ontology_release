@@ -337,37 +337,17 @@ def row(ident: str) -> str:
     return next(line for line in register.splitlines() if line.startswith(f"| {ident} |"))
 
 
-def register_figures() -> tuple[int, int, int]:
-    """The source register's rows, cited rows and flagged rows, read from sources.csv, as this batch left it: the rows
-    a later batch's list added are left out (batch B24, DSBP-DEC-0095, adds 4, and batch B25, DSBP-DEC-0096, 4 more; batch B31,
-    DSBP-DEC-0106, adds 11, which only the organization module cites)."""
-    later = {"batches/B24-relationships/sources.csv", "batches/B25-relationships-2/sources.csv",
-             "batches/B26-relationship-vocabulary/sources.csv", "batches/B29-lane-module/sources.csv",
-             "batches/B30-system-module/sources.csv",  # batch B30, DSBP-DEC-0105, adds 13
-             "batches/B32-party-module/sources.csv",  # batch B32, DSBP-DEC-0107, adds 11, cited by the party module
-             "batches/B31-organization-module/sources.csv",  # batch B31, DSBP-DEC-0106, adds 11, cited by the organization module
-             "batches/B36-ehs-processes/sources.csv",  # batch B36, DSBP-DEC-0111, adds 27
-             "batches/B37-core-c2-processes/sources.csv",  # batch B37, DSBP-DEC-0112, adds 16
-             "batches/B41-hr-it-additions/sources.csv",  # batch B41, DSBP-DEC-0116, adds 5
-             "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-             "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
-             "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
-             "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
-             "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
-             "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-             "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
-             "batches/B34-value-stream-module/sources.csv",
-             "batches/B56-core-review-corrections/sources.csv",
-             "batches/B57-order-to-cash/sources.csv"}
-    with (HERE.parents[1] / "registers" / "sources.csv").open(newline="", encoding="utf-8") as fh:
-        rows = [r for r in csv.DictReader(fh) if r["listed_in"] not in later and r["key"] not in LATER_KEYS]
-    return len(rows), sum(1 for r in rows if int(r["cited_by"])), sum(1 for r in rows if r["flag"])
+def register_figures(graph) -> tuple[int, int, int]:
+    """Count rows, citations and flags in the source register as B22 left it."""
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    cited = set(graph.objects(None, DCTERMS.source))
+    citing_rows = sum(any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))
+                      for r in rows)
+    return len(rows), citing_rows, sum(1 for r in rows if r["flag"])
 
 
 ANSWERS = len(SOURCES)  # the source author's answers, whose register rows go with the sequences
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
 
 
 def test_the_readme_states_the_counts(built):
@@ -404,7 +384,7 @@ def test_the_readme_states_the_counts(built):
     assert figures(r"N of V5's N failures are IRIs", text) == [OLD_HEADER, V5_AFTER]
     assert figures(r"failing on exactly those N without it", text) == [FACTS]
     assert figures(r"the source author's N answers", text) == [ANSWERS]
-    n, cited, flagged = register_figures()
+    n, cited, flagged = register_figures(built[0])
     assert figures(r"from N to N rows, from N to N cited, and from N to N flagged", text) == [
         n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]
     assert figures(r"its N properties or the N scope-unit values", text) == [7, 10]
@@ -426,7 +406,7 @@ def test_the_readmes_table_matches_the_dispositions(built):
     assert got == TABLE
 
 
-def test_the_decision_row_holds_the_rule_and_the_figures():
+def test_the_decision_row_holds_the_rule_and_the_figures(built):
     text = row(b22.DECISION)
     decision = text.split(" | ")[2]
     assert decision.endswith(" Proposed (delegated under DSBP-DEC-0040), pending the independent review.") or \
@@ -452,7 +432,7 @@ def test_the_decision_row_holds_the_rule_and_the_figures():
     assert figures(r"names the N direct triples", decision) == [FACTS]
     assert figures(r"losing only the N records' IRI failures; the N IRIs left", decision) == [
         FACTS + SEQUENCES, OLD_HEADER]
-    n, cited, flagged = register_figures()
+    n, cited, flagged = register_figures(built[0])
     assert figures(r"the N author's answers", decision) == [ANSWERS]
     assert figures(r"N to N rows, N to N cited, N to N flagged", decision) == [
         n + ANSWERS, n, cited + ANSWERS, cited, flagged + ANSWERS, flagged]

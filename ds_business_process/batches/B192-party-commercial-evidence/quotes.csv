@@ -1,0 +1,9 @@
+term,source,section,quote
+Agreement,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,"Page 1, Branded Agreements",a Branded Agreement authorizing Buyer to purchase and take delivery of such Quantities of the Product
+accountFacet,https://docs.oracle.com/en/cloud/saas/sales/oesws/tradingcommunitycustomerbillingaccount-d41e283780.html,"Attributes, CustomerClassCode","The customer class identifier. For example, an account created for a reseller or educational customers would have a customer_class_code as reseller or education."
+accountStatus,https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/cm-setup-information,"Credit management setup, Account statuses",Create account statuses to identify the credit standing of a customer account.
+framedBy,https://docs.oracle.com/en/industries/utilities/ccb/264/ccb-user-guides/Topics/C1_04Custom_Defining_Customer_Options.html,"Defining Customer Options, Service Agreement",The service agreement contains the terms and conditions controlling how the bill details are created.
+framedBy,https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf,"Page 1, Agreement",shall occur under and be governed by all of the terms and conditions of the applicable Branded Petroleum Marketer Agreement or Branded Petroleum Distributor Agreement
+siteType,https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf,"Printed page 16, footnote 13",owned and run by the oil company
+siteType,https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf,Rack sales,petroleum products where title transfers at a terminal.
+stageProcess,https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/,"Section 2.2, Figure 2.2-1 discussion",The next major horizontal band shows the technical development processes (steps 1 through 9) in each project phase.

@@ -1,0 +1,18 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000916 a skos:Concept ;
+    dcterms:source <https://www.repsol.com/content/dam/repsol-corporate/en_gb/sostenibilidad/certficates/gestion-energetica/energy-management-system-iso-50001-2018-puertollano-petroleo.pdf>,
+        <https://www.repsol.com/en/products-and-services/specialized-products/product-range/general-purpose-waxes-and-paraffins/index.cshtml>,
+        <https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/product-stewardship-lubes-white-mineral-oil-petroleum.pdf>,
+        <https://calumet.com/about/> ;
+    skos:broader proc:DSBP-P-000712 ;
+    skos:changeNote "B257 adds this process under DSBP-DEC-0396."@en ;
+    skos:definition "Convert, purify, finish or formulate petroleum-derived materials to produce saleable specialty products to the applicable specification."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000916" ;
+    skos:prefLabel "Manufacture Petroleum Specialty Products"@en ;
+    skos:scopeNote "Cover manufacture of finished specialty grades, such as petroleum wax, white mineral oil or specialty solvents. Include release checks and packaging performed as part of manufacture where applicable. Classify feedstock or intermediate production by its own purpose and specification. Use Manufacture Base Oils for lubricant-grade base oil production and Manufacture Finished Lubricants for established lubricant formulations. Use the applicable Refining or Petrochemicals processes for outputs within their scope. Sourcing, repacking a purchased finished grade without further manufacture, outbound loading and distribution follow their applicable processes."@en ;
+    dsbp:taxonomyLevel 2 .

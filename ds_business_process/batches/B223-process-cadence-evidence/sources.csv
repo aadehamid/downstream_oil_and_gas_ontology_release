@@ -1,0 +1,3 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+sdmx-frequency-code-list,https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx,Code list for concept 'Frequency' (ID 'FREQ'),SDMX Statistical Working Group,"Version 2.1, 13 February 2021",2021-02-13,2026-12-08,1,statistical standard
+rfc5545-recurrence,https://www.rfc-editor.org/rfc/rfc5545#section-3.3.10,Internet Calendaring and Scheduling Core Object Specification (iCalendar),IETF,"RFC 5545, section 3.3.10",2009-09,2026-12-08,1,technical standard

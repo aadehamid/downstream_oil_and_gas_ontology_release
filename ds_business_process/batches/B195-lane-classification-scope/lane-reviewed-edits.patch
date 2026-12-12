@@ -1,0 +1,99 @@
+diff --git a/migration/lane-approved.txt b/migration/lane-approved.txt
+index 4a0c605f..1d1a21d4 100644
+--- a/migration/lane-approved.txt
++++ b/migration/lane-approved.txt
+@@ -10,3 +10,4 @@ https://w3id.org/mpc/ontology/modules/lane
+ https://w3id.org/mpc/ontology/source/office-lanes
+ https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm
+ https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf
++https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf
+diff --git a/migration/lane-term-map.csv b/migration/lane-term-map.csv
+index 7ca9a339..5b151b9c 100644
+--- a/migration/lane-term-map.csv
++++ b/migration/lane-term-map.csv
+@@ -1,6 +1,6 @@
+ baseline_iri,new_iri,status,note
+-https://w3id.org/mpc/ontology/modules/lane/OfficeLane,https://w3id.org/ds-bp/ontology/OfficeLane,retained,"class; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); its citation names 1.2's list in words, and it also cites the CCRO white paper"
+-https://w3id.org/mpc/ontology/modules/lane/OfficeLanes,https://w3id.org/ds-bp/ontology/OfficeLanes,retained,"code list; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); its citation names 1.2's list in words, and it also cites the CCRO white paper"
++https://w3id.org/mpc/ontology/modules/lane/OfficeLane,https://w3id.org/ds-bp/ontology/OfficeLane,modified,"class; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); its citation names 1.2's list in words, and it also cites the CCRO white paper; definition and reference scope clarified (DSBP-DEC-0327)"
++https://w3id.org/mpc/ontology/modules/lane/OfficeLanes,https://w3id.org/ds-bp/ontology/OfficeLanes,modified,"code list; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); its citation names 1.2's list in words, and it also cites the CCRO white paper; definition and reference scope clarified (DSBP-DEC-0327)"
+ https://w3id.org/mpc/ontology/modules/lane/lane/back-office,https://w3id.org/ds-bp/ontology/lane/back-office,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+ https://w3id.org/mpc/ontology/modules/lane/lane/front-office,https://w3id.org/ds-bp/ontology/lane/front-office,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+ https://w3id.org/mpc/ontology/modules/lane/lane/middle-office,https://w3id.org/ds-bp/ontology/lane/middle-office,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+diff --git a/ontology/lane/lane.ttl b/ontology/lane/lane.ttl
+index 9410d6d4..b8ab1b15 100644
+--- a/ontology/lane/lane.ttl
++++ b/ontology/lane/lane.ttl
+@@ -6,7 +6,7 @@
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
+-    dcterms:description "The four office lanes of a trading organization as a code list, and the processes of the core placed in them. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
++    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
+
+@@ -65,8 +65,10 @@ dsbp:officeLane a owl:ObjectProperty ;
+ dsbp:OfficeLane a owl:Class ;
+     rdfs:label "office lane"@en ;
+     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+-    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+-    skos:definition "One of the four office lanes of the trading organization."@en ;
++    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
++        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
++        <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
++    skos:definition "A process category that groups trading work by function in the reference process map."@en ;
+     skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
+
+ <https://w3id.org/ds-bp/ontology/lane/operations> a skos:Concept,
+@@ -83,8 +85,11 @@ dsbp:OfficeLane a owl:Class ;
+ dsbp:OfficeLanes a skos:ConceptScheme ;
+     rdfs:label "office lanes"@en ;
+     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+-    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
+-    skos:definition "The four office lanes of the trading organization: front office, middle office, back office and operations. The lanes are not declared disjoint."@en ;
++    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
++        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
++        <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
++    skos:definition "A code list for classifying trading processes as front office, middle office, back office or operations."@en ;
++    skos:scopeNote "The four labels describe this reference process map. Organizations can assign the same functions to different teams. The lane concepts can overlap."@en ;
+     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/lane/back-office>,
+         <https://w3id.org/ds-bp/ontology/lane/front-office>,
+         <https://w3id.org/ds-bp/ontology/lane/middle-office>,
+@@ -97,3 +102,9 @@ dsbp:OfficeLanes a skos:ConceptScheme ;
+     dcterms:publisher "Trafigura"@en ;
+     dcterms:title "Trafigura EMTN Base Prospectus"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "November 2016, section IV.A.1 and the pipeline nominations example"@en ;
++    dcterms:publisher "Federal Energy Regulatory Commission staff"@en ;
++    dcterms:title "White Paper on Effective Energy Trading Compliance Practices"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
+diff --git a/ontology/lane/manifest.json b/ontology/lane/manifest.json
+index d53f3330..93d7435e 100644
+--- a/ontology/lane/manifest.json
++++ b/ontology/lane/manifest.json
+@@ -21,7 +21,8 @@
+     "DSBP-DEC-0102",
+     "DSBP-DEC-0132",
+     "DSBP-DEC-0114",
+-    "DSBP-DEC-0325"
++    "DSBP-DEC-0325",
++    "DSBP-DEC-0327"
+   ],
+   "questions": {
+     "9": [
+@@ -31,10 +32,10 @@
+   },
+   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
+   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
+-  "triples": 77,
++  "triples": 87,
+   "approved_by": null,
+   "files": {
+     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
+-    "lane.ttl": "42c58be54fe86d0ec93015e98be233925aeff6aa76132d4119663ac26ed506e2"
++    "lane.ttl": "33eeec64fd44cd298f5e1a19b38b64d27ce98a62a02b2eab87d65e3e90ec5616"
+   }
+ }

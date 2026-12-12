@@ -1,0 +1,4 @@
+report,measure,output,run,input,asset
+https://example.org/technical-graph-fixture/report,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001,https://example.org/technical-graph-fixture/publishedOutput,https://example.org/technical-graph-fixture/calculation,https://example.org/technical-graph-fixture/directInput,https://example.org/technical-graph-fixture/sourceAsset
+https://example.org/technical-graph-fixture/report,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001,https://example.org/technical-graph-fixture/publishedOutput,https://example.org/technical-graph-fixture/calculation,https://example.org/technical-graph-fixture/qualifiedInput,https://example.org/technical-graph-fixture/sourceAsset
+https://example.org/technical-graph-fixture/untracedReport,https://w3id.org/ds-bp/ontology/measure/DSBP-M-000001,https://example.org/technical-graph-fixture/otherOutput,https://example.org/technical-graph-fixture/calculation,,

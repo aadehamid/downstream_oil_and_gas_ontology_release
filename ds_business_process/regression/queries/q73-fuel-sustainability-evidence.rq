@@ -1,0 +1,30 @@
+# Q73. Which operator recorded the consignment transaction, with what energy and sustainability evidence?
+# Run on the synthetic Logical Model example, whose entities and attributes use its local namespace.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX ex: <https://example.org/fuel-sustainability-fixture/>
+
+SELECT DISTINCT ?transaction ?operator ?consignment ?energyMJ
+  ?proof ?proofNumber ?declaredBy ?certificate ?certificateNumber ?issuedBy ?declaredEnergyMJ ?emissionsPerMJ
+WHERE {
+  ?transaction a ex:Transaction ;
+    ex:recordedBy ?operator ;
+    ex:concernsConsignment ?consignment ;
+    ex:energyInMJ ?energyMJ ;
+    ex:usesProof ?proof .
+  ?operator a ex:EconomicOperator .
+  ?consignment a ex:FuelConsignment .
+  ?proof a ex:ProofOfSustainability ;
+    dcterms:identifier ?proofNumber ;
+    ex:declaredBy ?declaredBy ;
+    ex:declaredFor ?consignment ;
+    ex:basedOnCertificate ?certificate ;
+    ex:declaredEnergyInMJ ?declaredEnergyMJ ;
+    ex:lifeCycleGHGPerMJ ?emissionsPerMJ .
+  ?declaredBy a ex:EconomicOperator .
+  ?certificate a ex:OperatorCertificate ;
+    dcterms:identifier ?certificateNumber ;
+    ex:issuedBy ?issuedBy .
+  ?issuedBy a ex:CertificationBody .
+  FILTER(!sameTerm(?proof, ?certificate))
+}
+ORDER BY ?transaction ?proof ?certificate

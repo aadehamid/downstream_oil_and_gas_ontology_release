@@ -1,0 +1,16 @@
+# Where does refinery utility operation sit, and who operates the unit after utility service returns?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?utility ?parent ?level ?utilityScope ?unitScope
+WHERE {
+    BIND (proc:DSBP-P-000915 AS ?utility)
+    ?utility skos:broader ?parent ;
+             dsbp:taxonomyLevel ?level ;
+             skos:scopeNote ?utilityScope .
+    ?parent skos:scopeNote ?unitScope .
+    FILTER (STRSTARTS(STR(?unitScope), "Covers running the units shift by shift:"))
+}
+ORDER BY ?utility ?parent ?utilityScope ?unitScope

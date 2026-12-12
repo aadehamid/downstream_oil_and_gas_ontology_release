@@ -1,0 +1,12 @@
+@prefix ex: <https://example.org/definition-gap/> .
+@prefix mod: <https://w3id.org/ds-bp/ontology/modules/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:missing a skos:Concept ; skos:inScheme mod:core .
+ex:blank a skos:Concept ; skos:inScheme mod:core ; skos:definition " "@en .
+ex:translated a skos:Concept ; skos:inScheme mod:core ; skos:definition "Une procédure."@fr .
+ex:localized a skos:Concept ; skos:inScheme mod:core ; skos:definition "A procedure."@en-GB .
+ex:retired a skos:Concept ; skos:inScheme mod:core ; owl:deprecated true .
+ex:untagged a skos:Concept ; skos:inScheme mod:core ; skos:definition "A procedure." .
+ex:active a skos:Concept ; skos:inScheme mod:core ; owl:deprecated false .

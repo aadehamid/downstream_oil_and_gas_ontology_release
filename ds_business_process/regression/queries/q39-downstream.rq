@@ -1,0 +1,20 @@
+# Q39a. Which active Core processes record an output, trigger or information dependency?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?changed ?relation ?dependent WHERE {
+  VALUES ?relation {
+    dsbp:dependsOnOutputOf dsbp:triggeredBy dsbp:informedBy
+  }
+  ?dependent ?relation ?changed .
+  ?dependent a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+  ?changed a skos:Concept ; skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> .
+  FILTER(isIRI(?dependent) && isIRI(?changed) && ?dependent != ?changed)
+  FILTER NOT EXISTS { ?dependent owl:deprecated ?retired . FILTER(?retired = true) }
+  FILTER NOT EXISTS { ?changed owl:deprecated ?retired . FILTER(?retired = true) }
+  FILTER NOT EXISTS { ?dependent dsbp:conceptKind kind:structural-anchor }
+  FILTER NOT EXISTS { ?changed dsbp:conceptKind kind:structural-anchor }
+}
+ORDER BY ?changed ?relation ?dependent

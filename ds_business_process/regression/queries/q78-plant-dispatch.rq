@@ -1,0 +1,16 @@
+# Which processes dispatch products from the production site and make fuel ethanol?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?parent ?level WHERE {
+  VALUES ?process { process:DSBP-P-000890 process:DSBP-P-000865 }
+  FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER (?retired = true) }
+  ?process a skos:Concept ;
+           skos:prefLabel ?label ;
+           skos:broader ?parent ;
+           dsbp:taxonomyLevel ?level .
+  ?parent a skos:Concept .
+  FILTER NOT EXISTS { ?parent owl:deprecated ?retired . FILTER (?retired = true) }
+}

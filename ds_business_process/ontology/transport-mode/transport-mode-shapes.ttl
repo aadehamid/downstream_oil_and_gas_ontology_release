@@ -20,7 +20,8 @@ shp:ModeConcept a sh:NodeShape ;
 
 shp:PlacedProcess a sh:NodeShape ;
     sh:property shp:PlacedProcess-broader,
-        shp:PlacedProcess-prefLabel ;
+        shp:PlacedProcess-prefLabel,
+        shp:PlacedProcess-transportMode ;
     sh:targetSubjectsOf dsbp:transportMode .
 
 shp:Mode-values rdf:first <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> ;
@@ -54,4 +55,7 @@ shp:PlacedProcess-broader sh:message "A process placed in a transport mode sits 
 shp:PlacedProcess-prefLabel sh:message "A process placed in a transport mode is a labelled process of the core." ;
     sh:minCount 1 ;
     sh:path skos:prefLabel .
+
+shp:PlacedProcess-transportMode sh:minCount 0 ;
+    sh:path dsbp:transportMode .
 

@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp: <{module}/shapes/> .
+
+shp:Scheme a sh:NodeShape ;
+    sh:targetNode <{scheme}> ;
+    sh:class skos:ConceptScheme ;
+    sh:node shp:Definition .
+
+shp:Term a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:select "SELECT ?this WHERE { ?this <http://www.w3.org/2004/02/skos/core#inScheme> <{scheme}> }" ] ;
+    sh:class skos:Concept ;
+    sh:node shp:Definition ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue <{scheme}> ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path skos:altLabel ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ] ;
+    sh:property [ sh:path skos:broader ; sh:maxCount 1 ; sh:node shp:InScheme ] ;
+    sh:xone (
+        [ sh:property [ sh:path skos:broader ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path skos:topConceptOf ; sh:hasValue <{scheme}> ; sh:maxCount 1 ] ]
+    ) .
+
+shp:Definition a sh:NodeShape ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype rdf:langString ; sh:languageIn ( "en" ) ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype rdf:langString ; sh:languageIn ( "en" ) ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+shp:InScheme a sh:NodeShape ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue <{scheme}> ] .

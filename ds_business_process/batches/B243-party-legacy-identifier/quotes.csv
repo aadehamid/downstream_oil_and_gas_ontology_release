@@ -1,0 +1,6 @@
+term,source,section,quote
+identifier-type/legacy-identifier,https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old,"FHIR 5.0.0, IdentifierUse old",may be relevant for search purposes
+identifier-type/legacy-identifier,https://hl7.org/fhir/R5/codesystem-identifier-use.html#identifier-use-old,"FHIR 5.0.0, IdentifierUse old",Changes to identifier schemes
+identifier-type/legacy-identifier,https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf,"PDF p. 2, federal reporting transition",Continue to use your DUNS Number for reporting.
+identifier-type/legacy-identifier,https://www.gsa.gov/system/files/To_Publish_-_FAQs_from_Unique_Entity_ID_Forum.pdf,"PDF p. 3, federal authority transition","The DUNS Number is the authoritative entity identifier until April 3, 2022."
+identifier-type/legacy-identifier,https://api.usaspending.gov/docs/endpoints,Recipient children endpoint,Returns recipient details based on DUNS or UEI number

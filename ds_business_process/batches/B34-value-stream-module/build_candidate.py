@@ -394,24 +394,24 @@ def file_rows() -> list[dict]:
     built = f"{DECISION} (built by batch {BATCH})"
     later = f"{DECISION}; not built by batch {BATCH}: written with the module's first release (Step 10)"
     history = "HC-3 (owner's card, 2026-12-02): exclude, note the predecessor"
-    authority = (f"{DECISION}; not built by batch {BATCH}: it migrates with the process authority, as the draft has "
-                 f"it, since migrating files read it (business_process/test_business_process.py and the KPI intake's "
-                 f"pick lists)")
+    authority = (f"{DECISION}; process authority export built by "
+                 "process-authority/build_value_streams.py from the working ontology")
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     rows = [
         (f"{ba}/business_process/value_stream_commercial_lifecycle.json", "migrate-generalized", "generalized",
          "ds_business_process/process-authority/value_stream_commercial_lifecycle.json",
-         "1.2's source file for the stream, part of the process authority; the module holds its content", authority),
+         "Verified projection of the generalized stream's terms and relationships", authority),
         (f"{ba}/business_process/value_stream_order_to_cash.json", "migrate-generalized", "generalized",
          "ds_business_process/process-authority/value_stream_order_to_cash.json",
-         "1.2's source file for the stream, part of the process authority; the module holds its content", authority),
+         "Verified projection of the generalized stream's terms and relationships", authority),
         (f"{ba}/schema/value_stream.schema.json", "migrate-generalized", "generalized",
          "ds_business_process/process-authority/schema/value_stream.schema.json",
-         "the source files' schema, part of the process authority; the module's citations name it in words",
+         "Schema for the generalized process-authority export",
          authority),
         (f"{ba}/ontology/value-stream/README.html", "migrate-generalized", "rebuilt", f"{mod}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
+         "the module's guide, regenerated from the Markdown", guide),
         (f"{ba}/ontology/value-stream/README.md", "migrate-generalized", "generalized", f"{mod}/README.md",
-         "the module's guide", later),
+         "the module's guide", guide),
         (f"{ba}/ontology/value-stream/build_value_streams.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/ontology/value-stream/value-streams.ttl", "superseded", "excluded", f"{mod}/{MODULE}.ttl",

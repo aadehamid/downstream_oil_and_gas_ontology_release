@@ -951,7 +951,7 @@ Each AI step leaves a record beside the form: the provider, the model and its ve
 
 ### Choose the provider
 
-The provider goes in the `[ai]` table of your local settings file, the file that `KPI_STORE_LOCAL` names. `kpi_store/stores.example.toml` shows the table, switched off. The client's IT chooses one provider and approves it once. Write who approved it in `approved_by`, and the date in `approved_on`. The command refuses AI until both are there. **Never write a key in the file.** Name the environment variable that holds the key in `key_env`.
+The provider goes in the `[ai]` table of your local settings file, the file that `ONTOLOGY_LOCAL_SETTINGS` names. `kpi_store/stores.example.toml` shows the table, switched off. The client's IT chooses one provider and approves it once. Write who approved it in `approved_by`, and the date in `approved_on`. The command refuses AI until both are there. **Never write a key in the file.** Name the environment variable that holds the key in `key_env`.
 
 | `provider` | What the command uses | What the table also needs |
 |---|---|---|

@@ -1,0 +1,19 @@
+@prefix a: <https://w3id.org/ds-bp/ontology/modules/sample-area/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/ds-bp/ontology/modules/sample-area/shapes/Area>
+    a sh:NodeShape ;
+    sh:targetClass a:Area ;
+    sh:property [
+        sh:path a:coversProcess ;
+        sh:minCount 1 ;
+        sh:class skos:Concept ;
+        sh:pattern "^https://w3id[.]org/ds-bp/ontology/process/DSBP-P-[0-9]{6}$" ;
+        sh:node [
+            sh:property [
+                sh:path skos:inScheme ;
+                sh:hasValue <https://w3id.org/ds-bp/ontology/modules/core> ;
+            ] ;
+        ] ;
+    ] .

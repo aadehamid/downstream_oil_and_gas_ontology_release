@@ -1,0 +1,99 @@
+diff --git a/migration/system-approved.txt b/migration/system-approved.txt
+index 37066e12..d962d65e 100644
+--- a/migration/system-approved.txt
++++ b/migration/system-approved.txt
+@@ -1,3 +1,4 @@
++https://csrc.nist.gov/glossary/term/application
+ https://csrc.nist.gov/glossary/term/data_historian
+ https://csrc.nist.gov/glossary/term/distributed_control_system
+ https://csrc.nist.gov/glossary/term/information_system
+@@ -22,9 +23,11 @@ https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale
+ https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening
+ https://w3id.org/ds-bp/ontology/system-capability/supervisory-control-and-data-acquisition
+ https://w3id.org/ds-bp/ontology/system-capability/terminal-automation
++https://w3id.org/ds-bp/ontology/system-kind/application
+ https://w3id.org/ds-bp/ontology/system-kind/office-tool
+ https://w3id.org/ds-bp/ontology/systemCapability
+ https://w3id.org/ds-bp/ontology/systemKind
++https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf
+ https://www.aveva.com/en/products/aveva-pi-system/
+ https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf
+ https://www.conexxus.org/ourwork/posback-office-standards
+diff --git a/migration/system-term-map.csv b/migration/system-term-map.csv
+index abea2378..e69e3890 100644
+--- a/migration/system-term-map.csv
++++ b/migration/system-term-map.csv
+@@ -2,7 +2,7 @@ baseline_iri,new_iri,status,note
+ https://w3id.org/mpc/ontology/modules/system/System,https://w3id.org/ds-bp/ontology/System,modified,"moved to the new namespace with its local path; new definition with a public source, as the module now has no members and no working documents (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/SystemKind,https://w3id.org/ds-bp/ontology/SystemKind,modified,"moved to the new namespace with its local path; new definition with a public source, as the module now has no members and no working documents (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/Systems,,excluded,"the code list of one company's named systems; replaced by the capability list dsbp:SystemCapabilities, a new term since the meaning changes (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/kind/application,https://w3id.org/ds-bp/ontology/system-kind/application,retained,"moved to the new namespace, the module segment dropped, unchanged; local path renamed `system-kind/` by meaning (TECH-Q-5, rule 4; decision pack 7) (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/kind/application,https://w3id.org/ds-bp/ontology/system-kind/application,modified,DSBP-DEC-0382 clarifies the type of operational software recorded as a system.
+ https://w3id.org/mpc/ontology/modules/system/kind/document,,excluded,"working documents are not systems, and no public term for them was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/kind/office-tool,https://w3id.org/ds-bp/ontology/system-kind/office-tool,modified,Definition and evidence updated under DSBP-DEC-0310. Kind code and placement retained.
+ https://w3id.org/mpc/ontology/modules/system/namedBy,,excluded,recorded the internal source that named a company system (DSBP-DEC-0105)
+diff --git a/ontology/system/manifest.json b/ontology/system/manifest.json
+index a88054ad..6ede4338 100644
+--- a/ontology/system/manifest.json
++++ b/ontology/system/manifest.json
+@@ -19,7 +19,8 @@
+   "decisions": [
+     "DSBP-DEC-0105",
+     "DSBP-DEC-0136",
+-    "DSBP-DEC-0310"
++    "DSBP-DEC-0310",
++    "DSBP-DEC-0382"
+   ],
+   "questions": {
+     "6": [
+@@ -30,11 +31,11 @@
+       "q69-capability-examples"
+     ]
+   },
+-  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and Application keeps the predecessor definition with a public source owed. Office tool cites the public procurement vocabulary as design evidence under DSBP-DEC-0310; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
+-  "triples": 233,
++  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and Application cites NIST and WaTech under DSBP-DEC-0382 for the software and inventory scope. The qualifiers operational, specific and technical express local choices. Office tool cites the public procurement vocabulary as design evidence under DSBP-DEC-0310; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
++  "triples": 247,
+   "approved_by": null,
+   "files": {
+     "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
+-    "system.ttl": "351bd3a71fb9ff3f625ca308ad4f2fac36dd7c28af91177d22d0282f7416cdae"
++    "system.ttl": "240540637e4f8781a436013417fc5fc5cebe2e8ded264e5636ce39acbb916d16"
+   }
+ }
+diff --git a/ontology/system/system.ttl b/ontology/system/system.ttl
+index b20ea87b..368075d5 100644
+--- a/ontology/system/system.ttl
++++ b/ontology/system/system.ttl
+@@ -167,10 +167,13 @@ cap:terminal-automation a skos:Concept,
+     dsbp:capabilityUsedIn <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> .
+
+ <https://w3id.org/ds-bp/ontology/system-kind/application> a skos:Concept ;
+-    skos:definition "A software application, database, dashboard or integration that the business runs."@en ;
++    dcterms:source <https://csrc.nist.gov/glossary/term/application>,
++        <https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf> ;
++    skos:definition "An operational software system that supports a specific business or technical function."@en ;
+     skos:inScheme dsbp:SystemKind ;
+     skos:notation "application" ;
+     skos:prefLabel "Application"@en ;
++    skos:scopeNote "Use the deployed system at the inventory level the organization has chosen. A managed database, dashboard or integration can qualify when the inventory treats it as a system in its own right. Use the same rule for vendor-hosted and internally hosted deployments. Use Office tool for general-purpose office productivity or workplace communications. Record reports, datasets, files and interface specifications as artifacts. Record the abilities a deployment supports through its capabilities."@en ;
+     skos:topConceptOf dsbp:SystemKind .
+
+ <https://w3id.org/ds-bp/ontology/system-kind/office-tool> a skos:Concept ;
+@@ -274,3 +277,16 @@ dsbp:SystemCapabilities a skos:ConceptScheme ;
+     dcterms:hasVersion "Annex I, revised CPV, OJ L 74, 15 March 2008"@en ;
+     dcterms:description "Main Vocabulary entries 48920000-3, 48316000-6, 48991000-1, 48811000-6 and 48510000-6. The source classifies objects of procurement contracts. The reference model defines its local deployed-system kind."@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://csrc.nist.gov/glossary/term/application> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "CSRC glossary entry as read, definition from SP 800-137"@en ;
++    dcterms:publisher "National Institute of Standards and Technology"@en ;
++    dcterms:title "Application"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://watech.wa.gov/sites/default/files/2024-02/Standard%20Application%20Guidelines%20Update%202023.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "MGMT-01-01-G Version 7.1, Application Definition and guidelines 3 to 6, pp. 1 and 2"@en ;
++    dcterms:issued "2023-06-08"^^xsd:date ;
++    dcterms:publisher "Washington Technology Solutions"@en ;
++    dcterms:title "Application Guidelines"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .

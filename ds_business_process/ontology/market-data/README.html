@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Market Data</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Market Data</span>
+  <span class="scope">DS_Business_Process module</span>
+  <nav aria-label="Documents">
+    <a href="../../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Market Data</h1>
+    <p class="lead">How to identify benchmarks and verify the issue available at a cutoff.</p>
+    <p class="from-line">Built from <code>README.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#observation-and-issue-types-in-projection">Observation and issue types in projection</a></li>
+<li class="l2"><a href="#benchmarks-and-recipes">Benchmarks and recipes</a></li>
+<li class="l2"><a href="#fractional-crack-spread-recipes">Fractional crack spread recipes</a></li>
+<li class="l2"><a href="#dated-crack-spread-blends">Dated crack spread blends</a></li>
+<li class="l2"><a href="#publisher-quotation-profiles">Publisher quotation profiles</a></li>
+<li class="l2"><a href="#assessments-and-issue-history">Assessments and issue history</a></li>
+<li class="l2"><a href="#complete-observation-metadata">Complete observation metadata</a></li>
+<li class="l2"><a href="#source-files-and-checks">Source files and checks</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems.</p>
+<h2 id="observation-and-issue-types-in-projection">Observation and issue types in projection<a class="hl" href="#observation-and-issue-types-in-projection" aria-label="Link to this section">#</a></h2>
+<p>A market observation points to a market price or price spread. Both fall under the market price definition class. The shape still requires one of the two specific types. An issued assessment points to a provider's price variant and can point to an external value record. Each link has its own range. The shapes check the identifiers without requiring the provider to declare RDF types (DSBP-DEC-0185). <a href="https://www.w3.org/TR/rdf-schema/#ch_range">RDFS range</a></p>
+<h2 id="benchmarks-and-recipes">Benchmarks and recipes<a class="hl" href="#benchmarks-and-recipes" aria-label="Link to this section">#</a></h2>
+<p>Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot price or a physical cash assessment needs one pricing location. A daily futures settlement price carries no pricing location. A complete observation uses the quotation profile below for its commodity, specification and applicable terms. The price basis distinguishes spot, physical cash assessment, daily futures settlement, rack, bulk and dealer tank wagon prices. The <code>priceOf</code> and <code>seriesOf</code> relations point to measure definitions from the KPI module. Link a price to a measure only when the method establishes that the price fits the measure's timing, commodity and aggregation scope. The OPIS Wolverine cash prices fit the prompt-delivery product spot measure. <a href="market-data.ttl">Market Data graph</a> · <a href="market-data-shapes.ttl">Market Data shapes</a></p>
+<p>A pricing location belongs to one scheme. It is a top concept or has one broader location in that scheme. The location hierarchy has no cycles. <a href="../../registers/decision-register.md">Decision DSBP-DEC-0196</a></p>
+<p>At Mont Belvieu Enterprise, OPIS assesses normal butane and isobutane as separate physical cash prices for in-well transactions. OPIS also publishes aggregate prices that combine assessments from several locations. Use the individual definition and the delivery window specified by the source when recording an Enterprise observation. <a href="https://www.opis.com/wp-content/uploads/2026/08/OPIS-North-America-NGL-Market-Methodology.pdf">OPIS North America NGL Market Methodology, Mont Belvieu and Spot Gas Liquids Aggregate Prices</a></p>
+<p>A benchmark series names its recipe legs. Each leg names its benchmark and the number of barrels. When a series uses a published three-part ratio, record the ratio as published and give each leg its position. The NYMEX and EIA Gulf Coast LLS series both use 3:2:1. They identify different benchmark legs and have separate series identifiers. The recipe identifies the benchmarks used in the calculation. KPI measure composition describes the measures used to build another measure. Q34b reads KPI components that point to another named measure and returns their roles. The package replay loads Core, Party and KPI for that case. <a href="https://www.cmegroup.com/articles/2024/trading-crack-spreads.html">CME crack spread example</a> · <a href="https://www.eia.gov/todayinenergy/includes/crackspread_explain.php">EIA Gulf Coast calculation</a> · <a href="../../regression/queries/q34b-measure-components.rq">Measure components query</a></p>
+<h2 id="fractional-crack-spread-recipes">Fractional crack spread recipes<a class="hl" href="#fractional-crack-spread-recipes" aria-label="Link to this section">#</a></h2>
+<p>Use the fractional recipe profile when the publisher specifies a split product leg. Each crude input and product output has a price definition and positive decimal barrels. Record the name the publisher uses, including any ratio in the name. Q80 retrieves the filed Martinez example, which splits the distillate share between diesel and jet fuel. <a href="../../batches/B110-fractional-crack-recipes/README.md">Benchmark evidence and tests</a> · <a href="../../regression/queries/q80-fractional-crack-recipe.rq">Q80</a></p>
+<h2 id="dated-crack-spread-blends">Dated crack spread blends<a class="hl" href="#dated-crack-spread-blends" aria-label="Link to this section">#</a></h2>
+<p>A composite spread names the contributing series and their decimal weights for each effective period. The weights sum to one and the periods for a composite cannot overlap. Q81 shows which weights apply on either side of a reported change in refinery capacity weights. <a href="../../batches/B111-weighted-crack-series/README.md">Composite evidence and tests</a> · <a href="../../regression/queries/q81-dated-crack-blend-weights.rq">Q81</a></p>
+<h2 id="publisher-quotation-profiles">Publisher quotation profiles<a class="hl" href="#publisher-quotation-profiles" aria-label="Link to this section">#</a></h2>
+<p>Q82 distinguishes Argus's US pipeline crude differentials by assessment, delivery and pricing reference. Q83 distinguishes Chicago biofuel prices by publisher, grade, delivery, price basis and the published quotation code where verified. Record a confirmed publisher assessment code as <code>dcterms:identifier</code> on the quotation profile. For a given publisher methodology edition, a code identifies one price definition. Use the source's code for the specific quote form, such as daily outright, monthly average or differential. <a href="../../batches/B121-argus-crude-differentials/README.md">Argus crude profiles</a> · <a href="../../batches/B123-chicago-biofuel-prices/README.md">Chicago biofuel profiles</a></p>
+<h2 id="assessments-and-issue-history">Assessments and issue history<a class="hl" href="#assessments-and-issue-history" aria-label="Link to this section">#</a></h2>
+<p>An observation records the market price or spread, the time it assesses, the source, unit and methodology version. Add the delivery period when the assessment specifies one. Its closed shape accepts those fields and an optional quotation profile. Keep price values and publication evidence in their separate records.</p>
+<p>The optional issued-version profile records the publisher, price kind and evidence for one issue of that observation. Keep the assessed time distinct from the time the publisher issued the record. For an issued version, write <code>dcterms:issued</code> as <code>xsd:string</code>. Use the profile’s unzoned date or offset timestamp text. Record a correction link when the publisher's evidence identifies the earlier issue. An external identifier can point to the licensed value. The cutoff test uses six synthetic inputs with explicit observations, publishers, price kinds and cutoffs. To adapt Q74, replace its example IRIs and the tuples in its <code>VALUES</code> block. An indeterminate result means the supplied timing evidence does not safely identify the latest issue. <a href="../../batches/B33-market-data-module/README.md#issued-assessment-versions">Issued-version instructions</a> · <a href="../../regression/queries/q74-issued-assessment-at-cutoff.rq">Cutoff query</a></p>
+<h2 id="complete-observation-metadata">Complete observation metadata<a class="hl" href="#complete-observation-metadata" aria-label="Link to this section">#</a></h2>
+<p>Use <code>dsbp:CompleteMarketObservation</code> when the record has a delivery or contract period and an evidenced quotation profile. Link the record to that named profile. The price definition, source and methodology version must agree on both records. Reuse a profile when the terms apply to more than one observation. Record an observation-specific profile when its evidence establishes different terms. <a href="../../registers/decision-register.md">Decision DSBP-DEC-0191</a></p>
+<p>A profile identifies the commodity and specification. A specification describes the price definition's eligibility or grade rules. Use the source's alternatives when a contract allows several streams. It records the market location, the delivery or settlement terms, or both. Keep a physical delivery instruction separate from a market location. Record a currency code when the price is monetary. For a nonmonetary quote, state that the currency does not apply. Keep the source unit on the observation. A simple differential identifies the referenced price definition. A crack spread continues to describe its recipe legs. <a href="../../batches/B33-market-data-module/README.md#evidence-and-expected-results-for-question-67">Market evidence and examples</a></p>
+<p>The Q67 replay shows the EIA spot location, CME's contract delivery terms, ICE's settlement alternatives and the Argus marker. The EIA spot record leaves the period blank. The sparse example has no linked quotation profile. Its structured descriptor cells are blank. <a href="../../regression/queries/q67-market-observation-terms.rq">Q67</a> · <a href="../../batches/B33-market-data-module/fixtures/market-observation-terms.ttl">Test fixture</a></p>
+<p>A spread with direct input-price links must have at least two inputs. The links can pass through other price definitions, and they must stay acyclic. The input-count shape starts from a present link. Q84 checks that the named Chapter 151 spread keeps both required links even if both are removed. Price spreads carry their calculation and input definitions. For an input price with a quote basis, read the basis from the input. <a href="../../batches/B124-biofuel-financial-price-definitions/README.md">Financial spread and Q84</a></p>
+<h2 id="source-files-and-checks">Source files and checks<a class="hl" href="#source-files-and-checks" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="market-data.ttl">Market Data graph</a></td><td>Defines benchmarks, price bases, prices, recipes and assessment metadata.</td></tr><tr><td><a href="market-data-shapes.ttl">Market Data shapes</a></td><td>Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it.</td></tr><tr><td><a href="manifest.json">Manifest</a></td><td>Records working dependencies and file hashes.</td></tr><tr><td><a href="../../registers/sources.csv">Combined source register</a></td><td>Lists the citations used by Market Data and identifies the batch or module that registered each source.</td></tr><tr><td><a href="../../batches/B33-market-data-module">Regression fixtures and tests</a></td><td>Exercise valid and invalid observations, correction links and publication cutoffs.</td></tr></tbody></table></div>
+<p>Use the <a href="../../batches/B72-release-package-inputs/README.md">file-only preview rehearsal</a> from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.</p>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

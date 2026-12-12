@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/discovery-runs/README.md,migrate-generalized,generalized,ds_business_process/projection/discovery-records.md,"Trace the run evidence, standing decisions, supported staged corrections and package version approval.",GOAL.md criterion 5; protected discovery-run guidance at ddf6b68,,,,

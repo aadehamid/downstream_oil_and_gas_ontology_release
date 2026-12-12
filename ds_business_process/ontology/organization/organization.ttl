@@ -9,38 +9,47 @@
 dsbp:asOf a owl:DatatypeProperty ;
     rdfs:label "as of"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5 (cite a source and an as-of date for each fact); the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format>,
+        <https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range xsd:date ;
-    skos:definition "The date the source states the relationship held."@en .
+    skos:definition "Records the date for which the cited source states that the control relationship held."@en .
 
 dsbp:assignedRole a owl:ObjectProperty ;
     rdfs:label "assigned role"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.w3.org/TR/vocab-org/> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range org:Role ;
-    skos:definition "The role that holds the RACI level. A role is a position people hold, not a person."@en ;
+    skos:definition "Links a responsibility assignment to the organizational role named in the assignment."@en ;
     skos:scopeNote "In this ontology the role is a role type of the reference (an org:Role), or a company's own post in its company layer; it is never a person."@en .
 
 dsbp:controlledEntity a owl:ObjectProperty ;
     rdfs:label "controlled entity"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range org:FormalOrganization ;
-    skos:definition "The legal entity that is controlled."@en .
+    skos:definition "Links a control relationship to the legal entity that the source identifies as subject to control."@en .
 
 dsbp:controllingEntity a owl:ObjectProperty ;
     rdfs:label "controlling entity"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range org:FormalOrganization ;
-    skos:definition "The legal entity that holds control."@en .
+    skos:definition "Links a control relationship to the legal entity that the source identifies as holding control."@en .
 
 dsbp:forProcess a owl:ObjectProperty ;
     rdfs:label "for process"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range skos:Concept ;
-    skos:definition "The process the assignment is for: a concept of the core process scheme."@en .
+    skos:definition "Links a responsibility assignment to the Core process the assignment covers."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/organization> a owl:Ontology ;
     dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
@@ -50,16 +59,18 @@ dsbp:forProcess a owl:ObjectProperty ;
 dsbp:ownershipShare a owl:DatatypeProperty ;
     rdfs:label "ownership share"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> ;
     rdfs:domain dsbp:ControlRelationship ;
     rdfs:range xsd:decimal ;
-    skos:definition "The fraction of the controlled entity the controlling entity owns, from 0 to 1, as the source states it."@en .
+    skos:definition "Records the cited source's reported share of the controlled entity owned by the controlling entity, expressed as a fraction from zero to one."@en .
 
 dsbp:raciLevel a owl:ObjectProperty ;
     rdfs:label "RACI level"@en ;
     dcterms:bibliographicCitation "the decision of 2026-10-13"@en ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     rdfs:domain dsbp:ResponsibilityAssignment ;
     rdfs:range skos:Concept ;
-    skos:definition "The kind of responsibility the role has on the process, taken from the RACI level list."@en .
+    skos:definition "Links a responsibility assignment to its category from the RACI level list."@en .
 
 <https://w3id.org/ds-bp/ontology/role-family/commercial-and-marketing> a skos:Collection ;
     dcterms:subject <https://w3id.org/ds-bp/ontology/process/DSBP-P-000001> ;
@@ -76,13 +87,18 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:scopeNote "The role types whose work matches a process of the core's area Midstream & Logistics, each with that process: pipeline controller: Pipeline Transportation Services (DSBP-P-000690). Each match is this module's reading of the role type's definition and the process's."@en .
 
 <https://w3id.org/ds-bp/ontology/raci-level/accountable> a skos:Concept ;
-    skos:definition "Answers for the outcome of the process and signs it off."@en ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+    skos:definition "The responsibility category for the role answerable for the process outcome."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "A" ;
     skos:prefLabel "Accountable"@en ;
-    skos:topConceptOf dsbp:RaciLevel .
+    skos:topConceptOf dsbp:RaciLevel ;
+    skos:scopeNote "An accountability assignment does not establish who approved a particular outcome. Use the applicable procedure to establish formal sign-off."@en .
 
 <https://w3id.org/ds-bp/ontology/raci-level/consulted> a skos:Concept ;
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Gives input before or during the work, in two-way communication."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "C" ;
@@ -90,6 +106,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:topConceptOf dsbp:RaciLevel .
 
 <https://w3id.org/ds-bp/ontology/raci-level/informed> a skos:Concept ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Is told of progress or the result, in one-way communication."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "I" ;
@@ -97,6 +114,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
     skos:topConceptOf dsbp:RaciLevel .
 
 <https://w3id.org/ds-bp/ontology/raci-level/responsible> a skos:Concept ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "Does the work of the process."@en ;
     skos:inScheme dsbp:RaciLevel ;
     skos:notation "R" ;
@@ -106,7 +124,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/compliance-officer> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/13-1041.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1041.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-ef3200fc-b71b-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who examines, evaluates and investigates eligibility for or conformity with laws and regulations governing contract compliance of licenses and permits, and who performs other compliance and enforcement inspection and analysis activities."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/compliance-officer" ;
@@ -158,7 +176,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/19-2031.00> ;
     skos:altLabel "chemist"@en ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/19-2031.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-03482516-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who conducts qualitative and quantitative chemical analyses in laboratories for quality or process control."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/laboratory-chemist" ;
@@ -178,7 +196,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/purchasing-agent> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/13-1023.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1023.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-eeb6f89b-b71b-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who purchases machinery, equipment, tools, parts, supplies or services necessary for the operation of an establishment, or raw or semifinished materials for manufacturing, and who may negotiate contracts."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/purchasing-agent" ;
@@ -188,7 +206,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/refinery-operator> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/51-8093.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/51-8093.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-634f76ad-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who operates or controls petroleum refining or processing units, and who may control manifold and pumping systems, gauge or test oil in storage tanks, or regulate the flow of oil into pipelines."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/refinery-operator" ;
@@ -209,7 +227,7 @@ dsbp:raciLevel a owl:ObjectProperty ;
 <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> a skos:Concept,
         org:Role ;
     dcterms:source <https://www.onetonline.org/link/summary/53-7121.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/53-7121.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-70e3bada-b71c-11ef-8f5a-005056bdd76e> ;
     skos:definition "A role held by a person who loads and unloads chemicals and bulk solids into or from tank cars, trucks or ships using material moving equipment, and who may gauge or sample shipping tanks and test them for leaks."@en ;
     skos:inScheme dsbp:RoleTypes ;
     skos:notation "role-type/tank-car-truck-and-ship-loader" ;
@@ -268,54 +286,6 @@ dsbp:raciLevel a owl:ObjectProperty ;
     dcterms:title "49 CFR 195.2, Definitions (transportation of hazardous liquids by pipeline)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/11-9199.02> ;
-    skos:definition "A role held by the individual designated to serve as chief compliance officer, who reports to the board of directors or the senior officer, administers the policies and procedures that the regulations require, and prepares and signs the annual report."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/chief-compliance-officer" ;
-    skos:prefLabel "chief compliance officer"@en ;
-    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/credit-analyst> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.onetonline.org/link/summary/13-2041.00> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-2041.00> ;
-    skos:definition "A role held by a person who analyzes credit data and financial statements of individuals or firms to determine the degree of risk involved in extending credit or lending money."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/credit-analyst" ;
-    skos:prefLabel "credit analyst"@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/logistics-analyst> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.onetonline.org/link/summary/13-1081.02> ;
-    skos:closeMatch <https://www.onetonline.org/link/summary/13-1081.02> ;
-    skos:definition "A role held by a person who analyzes product delivery or supply chain processes to identify or recommend changes, and who may manage route activity including invoicing, electronic bills and shipment tracing."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/logistics-analyst" ;
-    skos:prefLabel "logistics analyst"@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://w3id.org/ds-bp/ontology/role-type/pipeline-controller> a skos:Concept,
-        org:Role ;
-    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> ;
-    skos:definition "A role held by a qualified individual who remotely monitors and controls the safety-related operations of a pipeline facility via a SCADA system from a control room, and who has operational authority and accountability for the remote operational functions of the pipeline facility."@en ;
-    skos:inScheme dsbp:RoleTypes ;
-    skos:notation "role-type/pipeline-controller" ;
-    skos:prefLabel "pipeline controller"@en ;
-    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\"."@en ;
-    skos:topConceptOf dsbp:RoleTypes .
-
-<https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "guidance to the UK Corporate Governance Code 2024"@en ;
-    dcterms:issued "2024-01-29"^^xsd:date ;
-    dcterms:publisher "Financial Reporting Council (UK)"@en ;
-    dcterms:title "Corporate Governance Code Guidance"@en ;
-    dsbp:accessDate "2026-12-04"^^xsd:date .
-
 <https://www.onetonline.org/link/summary/13-1023.00> a dcterms:BibliographicResource ;
     dcterms:hasVersion "O*NET-SOC 13-1023.00, profile updated 2026"@en ;
     dcterms:publisher "U.S. Department of Labor, Employment and Training Administration (O*NET OnLine)"@en ;
@@ -358,16 +328,61 @@ dsbp:raciLevel a owl:ObjectProperty ;
     dcterms:title "Tank Car, Truck, and Ship Loaders (O*NET-SOC 53-7121.00)"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
+<https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-edd9ec0e-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by the individual designated to serve as chief compliance officer, who reports to the board of directors or the senior officer, administers the policies and procedures that the regulations require, and prepares and signs the annual report."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/chief-compliance-officer" ;
+    skos:prefLabel "chief compliance officer"@en ;
+    skos:scopeNote "Defined from a U.S. rule that binds futures commission merchants, swap dealers and major swap participants (17 CFR 3.3). A downstream company that is not one of them is not bound by it; the term is reused for its definition only."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/credit-analyst> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.onetonline.org/link/summary/13-2041.00> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-f293fa24-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by a person who analyzes credit data and financial statements of individuals or firms to determine the degree of risk involved in extending credit or lending money."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/credit-analyst" ;
+    skos:prefLabel "credit analyst"@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/logistics-analyst> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.onetonline.org/link/summary/13-1081.02> ;
+    skos:closeMatch <https://www.onetcenter.org/ctdl/resources/ce-f0b4bdb7-b71b-11ef-8f5a-005056bdd76e> ;
+    skos:definition "A role held by a person who analyzes product delivery or supply chain processes to identify or recommend changes, and who may manage route activity including invoicing, electronic bills and shipment tracing."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/logistics-analyst" ;
+    skos:prefLabel "logistics analyst"@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://w3id.org/ds-bp/ontology/role-type/pipeline-controller> a skos:Concept,
+        org:Role ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> ;
+    skos:definition "A role held by a qualified individual who remotely monitors and controls the safety-related operations of a pipeline facility via a SCADA system from a control room, and who has operational authority and accountability for the remote operational functions of the pipeline facility."@en ;
+    skos:inScheme dsbp:RoleTypes ;
+    skos:notation "role-type/pipeline-controller" ;
+    skos:prefLabel "pipeline controller"@en ;
+    skos:scopeNote "Defined in the U.S. hazardous liquid pipeline safety rules (49 CFR 195.2) as \"controller\"."@en ;
+    skos:topConceptOf dsbp:RoleTypes .
+
+<https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "guidance to the UK Corporate Governance Code 2024"@en ;
+    dcterms:issued "2024-01-29"^^xsd:date ;
+    dcterms:publisher "Financial Reporting Council (UK)"@en ;
+    dcterms:title "Corporate Governance Code Guidance"@en ;
+    dsbp:accessDate "2026-12-04"^^xsd:date .
+
 dsbp:ResponsibilityAssignment a owl:Class ;
     rdfs:label "responsibility assignment"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
-    skos:definition "One role's RACI level on one process, as designed: who is responsible, accountable, consulted or informed. A node of its own, because a single property cannot bind a role, a process and a level together. Design-time responsibility, not a record of who did the work."@en .
-
-<https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 1910.119 as last amended 2023-01-13, per eCFR's versions of title 29"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "29 CFR 1910.119, Process safety management of highly hazardous chemicals"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+        <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+    skos:definition "A design assignment that records one organizational role's responsibility category for one business process."@en ;
+    skos:scopeNote "Record the expected duties of the role. Use a separate execution record to identify who performed the work. Each assignment names one role, process and responsibility category."@en .
 
 <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> a dcterms:BibliographicResource ;
     dcterms:hasVersion "published 16 April 2026"@en ;
@@ -386,19 +401,16 @@ dsbp:ResponsibilityAssignment a owl:Class ;
 dsbp:ControlRelationship a owl:Class ;
     rdfs:label "control relationship"@en ;
     dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decisions of 2026-10-05 and 2026-10-13"@en ;
-    skos:definition "One legal entity's control of another, with the ownership share, the date it held and its source. A node of its own because it carries a share and a date. Separate from org:subOrganizationOf, which means a unit inside one organization."@en .
+    dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+        <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
+    skos:definition "A sourced relationship record that identifies a controlling legal entity, the legal entity it controls, and the date for which the source states that control held. The record can include a reported ownership share."@en ;
+    skos:scopeNote "Establish the applicable control basis and cite the statement about the two entities. Use the source-stated date when it describes the relationship. A document's issue date alone supplies insufficient evidence. Preserve the distinction between legal-entity control and organizational containment. A group-level share or voting percentage may describe a different basis from ownership for the selected entity pair. Leave ownership share unbound when the source supplies no suitable value."@en .
 
 dsbp:OrganizationalUnitType a owl:Class ;
     rdfs:label "organizational unit type"@en ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;
     rdfs:subClassOf skos:Concept ;
-    skos:definition "A kind of organizational unit, such as a team a regulation requires, used as the classification of a company's own organizational units."@en .
-
-<https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 23.600: no amendment in eCFR's versions of title 17, whose earliest version of it is dated 2016-12-27; latest citation in its source note 79 FR 41126, 2014-07-15"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "17 CFR 23.600, Risk Management Program for swap dealers and major swap participants"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
+    skos:definition "A SKOS concept used to classify organizational units by kind, such as a functional or regulatory unit type."@en .
 
 dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
     dcterms:source <https://www.w3.org/TR/vocab-org/> ;
@@ -412,6 +424,7 @@ dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
 dsbp:RaciLevel a skos:ConceptScheme ;
     rdfs:label "RACI levels"@en ;
     dcterms:bibliographicCitation "The four levels as 1.2's process map used them (responsible, accountable, consulted, informed). Generic support only: PMI, Roles, responsibilities, and resources (https://www.pmi.org/learning/library/best-practices-managing-people-quality-management-7012), which names the RACI chart."@en ;
+    dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
     skos:definition "The four kinds of design-time responsibility a role can have on a process."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/raci-level/accountable>,
         <https://w3id.org/ds-bp/ontology/raci-level/consulted>,
@@ -438,3 +451,29 @@ dsbp:RoleTypes a skos:ConceptScheme ;
         <https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader> ;
     skos:prefLabel "Role types"@en .
 
+
+<https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "3.1 (2023), §4.12 and Appendix G glossary"@en ;
+    dcterms:publisher "European Commission"@en ;
+    dcterms:title "PM² Project Management Methodology Guide 3.1"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://standards.aasb.gov.au/aasb-10-mar-2020> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "March 2020 compilation, paragraphs 7 and 20 and B38–B46"@en ;
+    dcterms:issued "2020-03-06"^^xsd:date ;
+    dcterms:publisher "Australian Accounting Standards Board"@en ;
+    dcterms:title "AASB 10 Consolidated Financial Statements"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2.1, documentation and schema updated 4 March 2021"@en ;
+    dcterms:issued "2021-03-04"^^xsd:date ;
+    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
+    dcterms:title "Level 2 Data: Relationship Record RR-CDF 2.1 Format"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "2025 annual report, audited appendix, p. 436"@en ;
+    dcterms:publisher "Shell plc"@en ;
+    dcterms:title "Shell Annual Report and Accounts 2025, Additional Information"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

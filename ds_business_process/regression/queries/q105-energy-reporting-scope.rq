@@ -1,0 +1,33 @@
+# Q105. Which form covers each illustrative reporting population, and which Core processes own filing and its Finance placement?
+# The case uses selected categories from the approved forms. It does not determine reportability for a real site.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX example: <https://example.org/dsbp/energy-reporting/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?record ?form ?period ?filing ?finance WHERE {
+  VALUES (?facilityKind ?entryKind ?period ?form) {
+    ("refinery" "measured-stock" "month-end" <https://www.eia.gov/survey/form/eia_810/instructions.pdf>)
+    ("product-pipeline" "calculated-pipeline-fill" "month-end" <https://www.eia.gov/survey/form/eia_812/instructions.pdf>)
+    ("product-pipeline" "measured-stock" "month-end" <https://www.eia.gov/survey/form/eia_812/instructions.pdf>)
+    ("product-pipeline" "cross-district-movement" "month" <https://www.eia.gov/survey/form/eia_812/instructions.pdf>)
+    ("bulk-terminal" "measured-stock" "month-end" <https://www.eia.gov/survey/form/eia_815/instructions.pdf>)
+    ("fuel-plant" "production" "month" <https://www.eia.gov/survey/form/eia_819/instructions.pdf>)
+    ("fuel-plant" "plant-operation-fuel-and-feedstocks" "prior-calendar-year" <https://www.eia.gov/survey/form/eia_819/instructions.pdf>)
+  }
+  VALUES (?filing ?finance) { (proc:DSBP-P-000774 proc:DSBP-P-000679) }
+  ?record example:facility ?facility ;
+      example:entryKind ?entryKind ;
+      example:periodKind ?period .
+  ?facility example:facilityKind ?facilityKind .
+  ?filing a skos:Concept ; skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 2 ; skos:broader ?finance ; dcterms:source ?form .
+  ?finance a skos:Concept ; skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 1 ; dcterms:source ?form .
+  FILTER NOT EXISTS { ?filing owl:deprecated true }
+  FILTER NOT EXISTS { ?finance owl:deprecated true }
+}
+ORDER BY ?record ?form

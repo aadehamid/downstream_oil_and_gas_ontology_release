@@ -1,0 +1,31 @@
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix ds: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+proc:DSBP-P-000897 a skos:Concept ;
+    skos:prefLabel "Set Enterprise Risk Governance and Criteria"@en ;
+    skos:notation "DSBP-P-000897" ;
+    skos:definition "Establish and review the framework, responsibilities, assessment criteria, and reporting and escalation expectations that guide enterprise risk management."@en ;
+    skos:scopeNote "Top management operates the framework. Oversight bodies oversee risk management and approve decisions assigned to them. Set criteria for the amount and type of risk the organization accepts in pursuit of its objectives. Site and specialist processes apply those criteria and keep their assigned controls."@en ;
+    skos:broader proc:DSBP-P-000711 ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    ds:taxonomyLevel 2 ;
+    dc:source <https://preview.sist.si/sist-preview/65694/60673072317a4b96bd36efb910b68926/ISO-31000-2018.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> .
+
+proc:DSBP-P-000898 a skos:Concept ;
+    skos:prefLabel "Assess and Monitor Enterprise Risks"@en ;
+    skos:notation "DSBP-P-000898" ;
+    skos:definition "Identify and assess significant or emerging enterprise risks, track exposure and treatment progress, and report or escalate significant matters to the assigned authorities."@en ;
+    skos:scopeNote "Combine relevant site and specialist assessments to evaluate enterprise exposure against the agreed criteria. Coordinate Site Business Risk Management retains site-level coordination and follow-up. Site and specialist risk owners retain treatment and controls. Independent assurance and management of market, credit, cyber and process-safety risks remain with their owning processes."@en ;
+    skos:broader proc:DSBP-P-000711 ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:changeNote "B151 adds this process under DSBP-DEC-0267."@en ;
+    ds:taxonomyLevel 2 ;
+    dc:source <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000023/mpc-20260316.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026019806/vlo-20260318.htm>,
+        <https://www.sec.gov/Archives/edgar/data/1534701/000153470126000010/psx-20260401.htm> .

@@ -1,0 +1,100 @@
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index f31537fb..cc5d6953 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -26,7 +26,8 @@
+     "DSBP-DEC-0289",
+     "DSBP-DEC-0312",
+     "DSBP-DEC-0317",
+-    "DSBP-DEC-0319"
++    "DSBP-DEC-0319",
++    "DSBP-DEC-0320"
+   ],
+   "questions": {
+     "19": [
+@@ -60,7 +61,7 @@
+   "triples": 1329,
+   "approved_by": null,
+   "files": {
+-    "party-shapes.ttl": "e162eac788e89fe59346f64097acf9c1ece7b8d9bd1c3b17037c883dce29f796",
++    "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+     "party.ttl": "756a7f90f88b8c42825527068a130efa3e548b0aad191351beefeb79740b75d5"
+   }
+ }
+diff --git a/ontology/party/party-shapes.ttl b/ontology/party/party-shapes.ttl
+index 4c654012..212d43e8 100644
+--- a/ontology/party/party-shapes.ttl
++++ b/ontology/party/party-shapes.ttl
+@@ -7,6 +7,7 @@
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ shp:Address a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:minCount 1 ;
+             sh:node shp:InAddressUsage ;
+             sh:path dsbp:addressUsage ],
+@@ -17,6 +18,7 @@ shp:Address a sh:NodeShape ;
+     sh:targetClass dsbp:Address .
+
+ shp:Agreement a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:minCount 1 ;
+             sh:node shp:InAgreementType ;
+             sh:path dsbp:agreementType ],
+@@ -33,6 +35,7 @@ shp:Agreement a sh:NodeShape ;
+     sh:targetClass dsbp:Agreement .
+
+ shp:ContactPoint a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:maxCount 1 ;
+             sh:minCount 1 ;
+             sh:node shp:InContactType ;
+@@ -44,6 +47,7 @@ shp:ContactPoint a sh:NodeShape ;
+     sh:targetClass dsbp:ContactPoint .
+
+ shp:CustomerAccount a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:class dsbp:Party ;
+             sh:message "A customer account belongs to at least one party." ;
+             sh:minCount 1 ;
+@@ -61,6 +65,7 @@ shp:CustomerAccount a sh:NodeShape ;
+     sh:targetClass dsbp:CustomerAccount .
+
+ shp:CustomerClass a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:class dsbp:CustomerAccount ;
+             sh:maxCount 1 ;
+             sh:minCount 1 ;
+@@ -163,6 +168,7 @@ shp:OrganizationType a sh:NodeShape ;
+     sh:targetClass dsbp:Organization .
+
+ shp:Party a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:datatype xsd:string ;
+             sh:maxCount 1 ;
+             sh:minCount 1 ;
+@@ -182,6 +188,7 @@ shp:Party a sh:NodeShape ;
+     sh:xone ( [ sh:class dsbp:Person ] [ sh:class dsbp:Organization ] ) .
+
+ shp:PartyRelationship a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:class dsbp:PartyRole ;
+             sh:maxCount 1 ;
+             sh:minCount 1 ;
+@@ -285,6 +292,7 @@ shp:Site a sh:NodeShape ;
+     sh:targetClass dsbp:Site .
+
+ shp:SiteBrandAssignment a sh:NodeShape ;
++    sh:property shp:OptionalEndDate ;
+     sh:property [ sh:class dsbp:Brand ;
+             sh:maxCount 1 ;
+             sh:minCount 1 ;
+@@ -373,3 +381,8 @@ shp:InTransactionKind a sh:NodeShape ;
+             sh:path skos:inScheme ] ;
+     sh:targetObjectsOf dsbp:transactionKind .
+
++
++shp:OptionalEndDate a sh:PropertyShape ;
++    sh:path dsbp:validTo ;
++    sh:datatype xsd:date ;
++    sh:maxCount 1 .

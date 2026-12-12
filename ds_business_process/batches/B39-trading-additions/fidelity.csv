@@ -1,0 +1,175 @@
+removed,kind,words,survivor_field
+000311,mode,Rail,scopeNote
+000311,actor,railroad,definition
+000311,charge,accessorial,definition
+000311,charge,car-hire and detention charges,scopeNote
+000311,rule,contracted and tariff rates,definition
+000311,boundary,railcar lease and fleet costs follow their governing agreements,scopeNote
+000311,boundary,rail contracting and fleet management,scopeNote
+000312,mode,Terminal and storage,scopeNote
+000312,actor,terminal and storage operators,definition
+000312,charge,"throughput, storage, blending and handling",definition
+000312,charge,ancillary services,scopeNote
+000312,rule,minimum-throughput and capacity-reservation provisions,scopeNote
+000312,rule,settle per the agreement even when unused,scopeNote
+000312,boundary,Capture Storage Deals (CM-1-2-1-3-5),scopeNote
+000312,boundary,storage-deal commodity economics,scopeNote
+000312,boundary,network stock reconciliation (CM-1-1-3-7-5),scopeNote
+000320,mode,Truck,scopeNote
+000320,actor,carrier freight invoices,scopeNote
+000320,charge,fuel surcharges,scopeNote
+000320,charge,accessorial charges,scopeNote
+000320,step,rate and quantity variances resolved with carriers,scopeNote
+000320,step,netting where agreements provide,definition
+000320,boundary,carrier and terminal contracting,scopeNote
+000321,mode,Marine (vessel and barge),scopeNote
+000321,actor,vessel owners and operators,definition
+000321,charge,charter hire,definition
+000321,charge,deadfreight,definition
+000321,rule,"charter party, contract-of-affreightment and freight-agreement terms",definition
+000321,boundary,"demurrage, detention, despatch and delay compensation",scopeNote
+000321,boundary,batch 10 partition,scopeNote
+000321,boundary,chartering and voyage operations,scopeNote
+000313,commodity,bilateral power outside ISO markets,definition
+000313,input,"meter data, scheduling coordinator records, bilateral schedules, ISO/RTO data",scopeNote
+000313,boundary,Settle ISO/Power Pools (CM-1-2-4-1-7),scopeNote
+000313,rule,a bilateral transaction scheduled through an ISO may have both a bilateral settlement here and ISO charges there,scopeNote
+000313,boundary,Capture Transmission Deals (CM-1-2-1-3-11),scopeNote
+000316,commodity,refinery intermediates and blend components,definition
+000316,term,"vacuum gasoil, naphtha, reformate, alkylate, blendstocks",scopeNote
+000316,rule,"product-versus-intermediate boundary follows the commodity classification, product master and commercial classification captured with the deal",scopeNote
+000316,term,bio-components and imported feedstocks,scopeNote
+000317,commodity,"NGLs, petrochemicals, sulfur and petroleum coke",definition
+000317,rule,"a controlled residual category, not a default dumping ground",scopeNote
+000317,rule,"no distinct regulated, market-channel or logistics-service process",scopeNote
+000317,rule,through taxonomy governance rather than by broadening this one,scopeNote
+000317,term,by-products or ancillary commodities,scopeNote
+000318,commodity,refined products,definition
+000318,rule,on the contractual measurement basis,definition
+000318,rule,differentials and adjustments,scopeNote
+000318,boundary,imbalance treatment administered under Manage Product Exchange Agreements and Utilization (CM-1-2-7-1-1),scopeNote
+000318,step,generating outbound and validating inbound invoices,definition
+000298,mode,Truck,scopeNote
+000298,evidence,"rack lifting records, bills of lading, delivery tickets and truck tickets",scopeNote
+000298,rule,temperature/volume basis,scopeNote
+000298,rule,"gross, net, observed, standard, mass or another contractual basis",scopeNote
+000298,rule,not every truck transaction involves a temperature correction,scopeNote
+000298,check,load-versus-delivery discrepancies,scopeNote
+000298,boundary,Perform Lease Actualization (CM-1-2-3-1-6),scopeNote
+000298,term,run-ticket,scopeNote
+000298,boundary,truck dispatch,scopeNote
+000299,mode,Rail,scopeNote
+000299,evidence,"railcar bills of lading and shipping documents, scale weights, gauging and inspection records",scopeNote
+000299,rule,"weight-, volume- or mass-balance-based (scale weight, gauging or mass balance) according to commodity, equipment, carrier practice and contract",scopeNote
+000299,step,per railcar and shipment,scopeNote
+000299,charge,rail freight and accessorial charge determinants,scopeNote
+000299,check,origin-versus-destination discrepancies,scopeNote
+000299,boundary,railcar fleet management and rail logistics scheduling,scopeNote
+000300,mode,Marine (vessel and barge),scopeNote
+000300,standard,API MPMS Ch. 17,scopeNote
+000300,evidence,"bill of lading and outturn quantities, load- and discharge-port independent inspection reports, ship and shore figures",scopeNote
+000300,evidence,timesheets and statements of fact,scopeNote
+000300,rule,contractual bill-of-lading or outturn basis,scopeNote
+000300,rule,applies and does not choose,scopeNote
+000300,check,"apparent voyage gains, losses and quantity differences",scopeNote
+000300,rule,"measurement, temperature, density, timing, sampling or contractual-settlement effects rather than physical loss",scopeNote
+000300,charge,"freight, laytime and voyage-cost determinants",scopeNote
+000300,boundary,Identify Potential Demurrage (CM-1-2-4-4-1),scopeNote
+000300,boundary,Discharge & Reconcile Load (CM-1-1-3-6-4),scopeNote
+000300,boundary,vessel chartering and voyage operations,scopeNote
+000301,mode,Terminal and storage,scopeNote
+000301,evidence,"terminal receipt and delivery tickets, tank gauging and inventory statements and throughput reports",scopeNote
+000301,step,"transaction-level receipt, delivery, throughput and contractually relevant storage-balance actuals",scopeNote
+000301,rule,terminal gains and losses recognized per the agreement's loss-allowance terms,scopeNote
+000301,charge,"throughput, storage, blending and handling charge determinants",scopeNote
+000301,boundary,Capture Storage Deals (CM-1-2-1-3-5),scopeNote
+000301,boundary,"Perform Inventory Reconciliation, CM-1-1-3-7-5",scopeNote
+000301,boundary,terminal operations and physical measurement,scopeNote
+000290,period,end-of-month (EOM),scopeNote
+000290,step,reconciling and reviewing the month's daily controlled results,definition
+000290,step,resolving or formally carrying forward approved exceptions,definition
+000290,output,controlled economic inputs required by Accounting's reconciliation and close processes,definition
+000290,boundary,Reconcile Economic PNL to Accounting PNL (CM-1-2-4-2-6),scopeNote
+000290,rule,"supplies, and never owns, the economic side",scopeNote
+000290,boundary,Manage Risk Reporting (CM-1-2-2-3-13),scopeNote
+000290,boundary,financial reporting (Finance),scopeNote
+000290,term,Monthly Risk Control Cycle,altLabel
+000343,facet,control operation,scopeNote
+000343,step,evidenced deal approvals,definition
+000343,term,"SDR, EMTS and registry reporting",scopeNote
+000343,step,surveillance and communications-recordkeeping controls,scopeNote
+000343,step,audit-evidence availability,scopeNote
+000343,actor,accountable control owners,scopeNote
+000343,rule,Reciprocal boundary per the batch 12/16 decision,scopeNote
+000343,boundary,Monitor Risk Policy Compliance (CM-1-2-2-3-10),scopeNote
+000343,boundary,internal audit's independent assurance,scopeNote
+000343,boundary,performing the controls themselves,scopeNote
+000353,direction,Inbound,scopeNote
+000353,step,registering and logging the claim,definition
+000353,actor,"owners, counterparties, terminals and other claimants",scopeNote
+000353,step,acknowledging it where the governing terms require,definition
+000353,rule,receipt-stage time-limit and documentation observations,definition
+000353,rule,not prejudged at intake,scopeNote
+000354,step,recalculating laytime and quantum independently from the organization's own actualized records,definition
+000354,rule,rather than the claimant's figures,scopeNote
+000354,rule,"contractual exceptions, interruptions, allocation provisions, notices and responsibility rules",scopeNote
+000354,term,weather or berth availability,scopeNote
+000354,rule,no cause is automatically exculpatory or compensable,scopeNote
+000354,output,"accept, counter or reject position",definition
+000354,boundary,Manage Actualization Disputes (CM-1-2-3-1-8),scopeNote
+000354,rule,a disagreement about compensability stays here,scopeNote
+000356,direction,Inbound,scopeNote
+000356,step,communicating the assessed position,scopeNote
+000356,step,"accepting, partially accepting, countering or rejecting",definition
+000356,rule,formal settlement agreement,definition
+000356,rule,a resolution creating a financial concession routes through Finance or the designated authority,scopeNote
+000356,term,"contractual determination, surveyor or terminal evidence, settlement agreement, credit note, set-off, arbitration or legal process",scopeNote
+000356,output,"inbound exposure closes at the evidenced amount, not the claimed one",definition
+000358,direction,Inbound,scopeNote
+000358,step,validating the received invoice against the negotiated resolution,definition
+000358,rule,not the original claim (pay what was agreed),scopeNote
+000358,step,rejecting or querying,definition
+000358,actor,designated Accounts Payable/Treasury process,definition
+000358,rule,"the designated payment authority approves and releases payment, not this process",scopeNote
+000358,boundary,settlement-dispute quadrant,scopeNote
+000358,output,paid exactly and once,definition
+000242,stage,Maintenance,scopeNote
+000242,step,"changes to legal identity, ownership, settlement details and documentation",definition
+000242,step,synchronized with credit and compliance status,definition
+000242,step,periodically reconfirming,definition
+000242,rule,Trade Capture (CM-1-2-1-3) needs to operate,scopeNote
+000242,term,Counterparty Record Maintenance,altLabel
+000243,stage,Exit and transfer,scopeNote
+000243,step,"closed, settled, transferred or queued for legally effective novation",definition
+000243,rule,the legally effective novation is the legal event,scopeNote
+000243,rule,never conflated,scopeNote
+000243,term,CFTC glossary,scopeNote
+000243,term,ISDA documentation,scopeNote
+000243,step,"coordinating consents, effective dates and counterparty communication",scopeNote
+000243,boundary,Manage Collateral (CM-1-2-2-1-3),scopeNote
+000243,term,Counterparty Offboarding & Novation Administration,altLabel
+000384,facet,Operational use,scopeNote
+000384,step,monitoring available exchange positions,definition
+000384,step,planning proposed lifting and delivery use by location and period,definition
+000384,cadence,weekly,scopeNote
+000384,boundary,demand needs (CM-1-2-6-2-1),scopeNote
+000384,boundary,supply operations (CM-1-2-6-3),scopeNote
+000384,rule,operational visibility of imbalance status does not constitute contractual imbalance calculation,scopeNote
+000384,rule,"not futures exchanges (CM-1-2-1-3-4, batch 08)",scopeNote
+000384,output,"never wasted, never overdrawn",primaryPurpose
+000242,boundary,"Process Counterparty Changes from Corporate Events (CM-1-2-1-2-4), not by the maintenance stage",scopeNote
+000321,term,"freight, laytime and voyage-cost determinants",scopeNote
+000312,term,contractual bases recorded at actualization,scopeNote
+000311,actor,rail service providers,definition
+000298,step,validating the applicable transportation charges and charge inputs for settlement,definition
+000312,boundary,commodity and channel settlement processes,scopeNote
+000320,boundary,the commodity's own settlement process where one stands apart,scopeNote
+000313,term,invoices and settlement data,definition
+000354,term,the claim's merit,definition
+000343,rule,regulatory reporting controls that are complete and functioning,definition
+000343,rule,controls that operate as designed,definition
+000321,term,freight-agreement terms,scopeNote
+000312,step,actualized terminal transactions (transaction-level actuals),scopeNote
+000321,rule,where that process is in scope,scopeNote
+000343,rule,under the policies and procedures maintained by Develop Compliance Policies & Procedures (CM-1-2-4-3-1),scopeNote
+000343,step,for assessment and tracking of the applicable response,scopeNote

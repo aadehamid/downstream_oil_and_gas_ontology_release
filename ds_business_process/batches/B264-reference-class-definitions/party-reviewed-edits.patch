@@ -1,0 +1,35 @@
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 9cbc45e0..a0131e4d 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -50,7 +50,8 @@
+     "DSBP-DEC-0378",
+     "DSBP-DEC-0379",
+     "DSBP-DEC-0383",
+-    "DSBP-DEC-0389"
++    "DSBP-DEC-0389",
++    "DSBP-DEC-0404"
+   ],
+   "questions": {
+     "19": [
+@@ -85,6 +86,6 @@
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
+-    "party.ttl": "6b1aca4c15cff5470438b89d462c5e58217914c876c4c7bee512c6f5d27cfcb2"
++    "party.ttl": "2ee570c82733f8c6959a98333b9643e58820e1ce7e4e4d8699f40dd1f34a9a30"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index c9ce8e94..c2918c9d 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -609,7 +609,7 @@ dsbp:Organization a owl:Class ;
+     dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+     rdfs:seeAlso org:Organization ;
+     rdfs:subClassOf dsbp:Party ;
+-    skos:definition "A party that is an organization, such as a company, a partnership or a public body."@en .
++    skos:definition "A party structured as a social, commercial, legal, or public body to pursue a common purpose, such as a company, a partnership, or a public body."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/address-usage/billing> a skos:Concept ;
+     dcterms:source <https://docs.oracle.com/cd/E18727_01/doc.121/e13461/T365226T365235.htm> ;

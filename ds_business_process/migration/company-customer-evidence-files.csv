@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/reference/mpc/customer-classification-evidence.md,exclude,excluded,,"Keep the company's customer codes, reported figures, worked examples and source locators at the protected predecessor. The file points to the separate industry comparison. The verified Party evidence carries that comparison into contextual customer roles and dated account classifications.","DSBP-DEC-0002, DSBP-DEC-0279 and DSBP-DEC-0282 (file exclusion awaits owner approval)",,,,

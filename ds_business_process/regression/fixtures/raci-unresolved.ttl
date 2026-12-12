@@ -1,0 +1,15 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/raci-regression/> .
+@prefix process: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix raci: <https://w3id.org/ds-bp/ontology/raci-level/> .
+@prefix role: <https://w3id.org/ds-bp/ontology/role-type/> .
+
+ex:unknownProcessAssignment a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess ex:unknownProcess ;
+    dsbp:raciLevel raci:accountable ;
+    dsbp:assignedRole role:credit-analyst .
+
+ex:unknownRoleAssignment a dsbp:ResponsibilityAssignment ;
+    dsbp:forProcess process:DSBP-P-000230 ;
+    dsbp:raciLevel raci:responsible ;
+    dsbp:assignedRole ex:unknownRole .

@@ -416,6 +416,9 @@ def module_args() -> list[str]:
             "--term-map", str(MIGRATION / "value-stream-term-map.csv"),
             "--approved", str(MIGRATION / "value-stream-approved.txt"),
             "--shapes", str(VS_DIR / "value-stream-shapes.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/data-product/data-product.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/kpi/kpi.ttl"),
+            "--source-records", str(DSBP_ROOT / "ontology/party/party.ttl"),
             "--queries", str(DSBP_ROOT / "regression" / "queries"),
             "--answers", str(DSBP_ROOT / "regression" / "answers")]
 
@@ -531,11 +534,80 @@ def test_the_shapes_hold_no_orphan_nodes(shapes):
     assert (loose, SH.path, dsbp("measureKind")) in bad and loose not in reached
 
 
-def test_the_new_skill_gaps_are_open():
-    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as fh:
-        rows = {r["id"]: r for r in csv.DictReader(fh)}
-    for sg in ("SG-56", "SG-57", "SG-58", "SG-59"):
-        assert rows[sg]["status"] == "open", sg
+B34_GAPS = {
+    "SG-56": "Move a module whose old local paths collide",
+    "SG-57": "Let a module cite a source whose record the core",
+    "SG-58": "Migrate a module whose links point at terms of modules not yet built",
+    "SG-59": "Make the migration checks fail, for a module, on a dropped link",
+}
+B34_STAGED_GUIDES = {
+    "SG-56": "ontology/references/new-module.md",
+    "SG-58": "ontology/references/new-module.md",
+    "SG-59": "ontology/references/quality.md",
+}
+SG57_COMPLETION = (
+    "done 2026-12-04 in the ontology skill "
+    "(maintained skills commit a7c70ad0329c133c7a718b25d519aef87074a225)"
+)
+
+
+def b34_gap_errors(rows, staged_sources):
+    errors = []
+    for ident, need in B34_GAPS.items():
+        row = rows.get(ident, {})
+        history = row.get("what_we_did_instead", "")
+        status = row.get("status", "")
+        if not row.get("need", "").startswith(need) or "Batch B34" not in history or "DSBP-DEC-0109" not in history:
+            errors.append((ident, "origin"))
+        if ident == "SG-57":
+            valid_status = status == SG57_COMPLETION
+        else:
+            valid_status = status == "open" or bool(re.fullmatch(
+                r"done \d{4}-\d{2}-\d{2} in the ontology skill \(maintained skills commit [0-9a-f]{40}\)", status
+            ))
+            merged = re.fullmatch(
+                r"Merged in personal-agent-skills (?P<commit>[0-9a-f]{7}) "
+                r"and staged for release(?: from (?P<staged>[0-9a-f]{7}))?\. See (?P<guide>[^:]+):[1-9][0-9]*\.",
+                status,
+            )
+            if merged and merged["guide"] == B34_STAGED_GUIDES[ident]:
+                pinned = staged_sources.get(f"skills/{merged['guide']}", "")
+                valid_status = pinned.startswith(merged["staged"] or merged["commit"])
+        if not valid_status:
+            errors.append((ident, "status"))
+    return errors
+
+
+@pytest.fixture(scope="module")
+def recorded_skill_gaps():
+    with (DSBP_ROOT / "registers" / "skill-gaps.csv").open(newline="", encoding="utf-8") as stream:
+        return {row["id"]: row for row in csv.DictReader(stream)}
+
+
+@pytest.fixture(scope="module")
+def staged_skill_sources():
+    receipt = json.loads((MIGRATION / "skills-source.json").read_bytes())
+    return {entry["path"]: entry["source_commit"] for entry in receipt["files"]}
+
+
+def test_the_batch_skill_gaps_remain_traceable(recorded_skill_gaps, staged_skill_sources):
+    assert b34_gap_errors(recorded_skill_gaps, staged_skill_sources) == []
+
+
+def test_the_skill_gap_check_rejects_a_shifted_row_and_unverified_completion(recorded_skill_gaps, staged_skill_sources):
+    broken = recorded_skill_gaps.copy()
+    broken["SG-57"] = recorded_skill_gaps["SG-66"]
+    broken["SG-58"] = {**broken["SG-58"], "status": "closed"}
+    assert b34_gap_errors(broken, staged_skill_sources) == [("SG-57", "origin"), ("SG-58", "status")]
+    stale_pin = recorded_skill_gaps.copy()
+    stale_pin["SG-56"] = {
+        **stale_pin["SG-56"],
+        "status": re.sub(r"(?<=for release from )[0-9a-f]{7}", "deadbee", stale_pin["SG-56"]["status"]),
+    }
+    assert b34_gap_errors(stale_pin, staged_skill_sources) == [("SG-56", "status")]
+    assert b34_gap_errors(recorded_skill_gaps, {"skills/ontology/references/quality.md": "0" * 40}) == [
+        ("SG-56", "status"), ("SG-58", "status"), ("SG-59", "status"),
+    ]
 
 
 def test_the_citations_name_no_working_file(module):
@@ -544,20 +616,31 @@ def test_the_citations_name_no_working_file(module):
         assert "1.2's" in o, (s, o)
 
 
-def test_the_module_adds_no_taxonomy_failure():
+def test_the_module_adds_no_taxonomy_failure(tmp_path):
     script = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
 
     def fails(paths):
         out = subprocess.run([sys.executable, str(script), f"--code-property={DCTERMS.identifier}", *map(str, paths)],
                              capture_output=True, text=True)
         return sorted(line for line in out.stdout.splitlines() if line.startswith("FAIL "))
-    added = set(fails([d.WORKING_CORE, VS_DIR / "value-stream.ttl"])) - set(fails([d.WORKING_CORE]))
-    # Two kinds are known and named in the README: 1.2's trigger and outcome are typed xsd:string, as its
-    # shape requires, so the checker reads them as untagged; and measure's range waits for the kpi module.
-    known = re.compile(r"FAIL (untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) "
-                       r"|domain-range: dsbp:measure has 0 rdfs:range values)")
-    assert [f for f in added if not known.match(f)] == []
-    assert sum(1 for f in added if "dsbp:measure" in f) == 1
+    supplier = Graph().parse(DSBP_ROOT / "ontology/kpi/kpi.ttl")
+    declaration = (dsbp("MeasureDefinition"), RDF.type, OWL.Class)
+    assert declaration in supplier
+    # Use the actual range declaration without the KPI package's anonymous instance records.
+    path = tmp_path / "measure-type.ttl"
+    Graph().add(declaration).serialize(path, format="turtle")
+    dependencies = [d.WORKING_CORE, path]
+    added = set(fails([*dependencies, VS_DIR / "value-stream.ttl"])) - set(fails(dependencies))
+    # The working profile uses SHACL for the two polymorphic links (DSBP-DEC-0167).
+    product_links = {
+        f"FAIL domain-range: dsbp:{link} has 0 rdfs:{constraint} values; it needs exactly one"
+        for link in ("produces", "consumes") for constraint in ("domain", "range")
+    }
+    assert product_links <= added
+    legacy = re.compile(r"FAIL untagged: <[^>]+/stream/[a-z-]+> dsbp:(trigger|outcome) ")
+    assert [failure for failure in added - product_links if not legacy.match(failure)] == []
+    current = Graph().parse(VS_DIR / "value-stream.ttl")
+    assert set(current.objects(dsbp("measure"), RDFS.range)) == {dsbp("MeasureDefinition")}
 
 
 def header_ok(g) -> bool:
@@ -695,13 +778,17 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B57 compares the current module, manifest, map, approved list and changelog with its fresh build.
+# B58 checks the revised module outputs. B57 pins its earlier build through the recorded hashes.
 @pytest.mark.parametrize("key", sorted(set(b34.OUT) - {"module", "manifest", "map", "approved", "changelog"}))
 def test_the_written_file_is_what_the_script_writes(fresh, key):
     path = b34.OUT[key]
-    written = path.read_bytes()
-    assert written == (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
-    assert b"\r" not in written
+    rebuilt = (fresh / path.relative_to(DSBP_ROOT)).read_bytes()
+    if key == "shapes":
+        # B241 replays the shape change from B34's original generated bytes.
+        assert hashlib.sha256(rebuilt).hexdigest() == "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c"
+    else:
+        assert path.read_bytes() == rebuilt
+    assert b"\r" not in rebuilt
 
 
 def test_the_manifest_hashes_match_the_written_files():

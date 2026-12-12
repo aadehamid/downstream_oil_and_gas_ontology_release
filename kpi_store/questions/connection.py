@@ -15,9 +15,9 @@ The settings file is TOML:
     governance_alias = "<the governance graph's alias in it>"
     bpa_alias = "<the KPI Store graph's alias in it>"
 
-Each value can also come from the environment, which wins: KPI_STORE_NEO4J_URI, KPI_STORE_NEO4J_USER,
-KPI_STORE_NEO4J_PASSWORD, KPI_STORE_NEO4J_COMPOSITE, KPI_STORE_NEO4J_GOVERNANCE_ALIAS and
-KPI_STORE_NEO4J_BPA_ALIAS.
+Each value can also come from the environment, which wins: ONTOLOGY_QUESTIONS_NEO4J_URI, ONTOLOGY_QUESTIONS_NEO4J_USER,
+ONTOLOGY_QUESTIONS_NEO4J_PASSWORD, ONTOLOGY_QUESTIONS_NEO4J_COMPOSITE, ONTOLOGY_QUESTIONS_NEO4J_GOVERNANCE_ALIAS and
+ONTOLOGY_QUESTIONS_NEO4J_BPA_ALIAS.
 """
 from __future__ import annotations
 
@@ -94,12 +94,12 @@ def read(path: Path | None, environ=None) -> Connection:
         except tomllib.TOMLDecodeError as error:
             raise SettingsError(f"{path} is not valid TOML: {error}") from None
     for key in KEYS:
-        if environ.get("KPI_STORE_NEO4J_" + key.upper()):
-            values[key] = environ["KPI_STORE_NEO4J_" + key.upper()]
+        if environ.get("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper()):
+            values[key] = environ["ONTOLOGY_QUESTIONS_NEO4J_" + key.upper()]
     missing = [key for key in KEYS if not isinstance(values.get(key), str) or not values[key]]
     if missing:
         raise SettingsError("the connection settings lack " + ", ".join(missing)
-                            + ": give them in the settings file's [neo4j] table or in KPI_STORE_NEO4J_* variables")
+                            + ": give them in the settings file's [neo4j] table or in ONTOLOGY_QUESTIONS_NEO4J_* variables")
     # These three are joined with a dot into the graph names (Connection.graphs). A dot, a space or a quote in
     # one of them would name another graph or none, so each must be a plain database name.
     for key in ("composite", "governance_alias", "bpa_alias"):

@@ -1,0 +1,11 @@
+# Total water consumed
+
+DSBP-M-000181 records the volume of water consumed within a reporting boundary and period under the applicable water accounting method. Its observation grain includes the boundary, method, water category and period. The new measure supplies the named denominator of DSBP-M-000180, Water consumed in water-stressed areas. Both water stress shares require matching observations in the same unit and scale.
+
+The issued IFRS SASB Refining & Marketing standard states the consumption volume in EM-RM-140a.1 paragraph 3 and the percentage in paragraph 6. Its consumption protocol includes evaporation, incorporation in a product or service, and water that otherwise does not return to the original catchment. A return to another catchment can meet that last condition. The accounting method governs estimation when the fate of water is unknown. The existing Ipieca calculation, DSBP-M-000120, continues to use its freshwater withdrawal and eligible return basis. [Issued standard, pp. 15–16](https://d3flraxduht3gu.cloudfront.net/latest_standards/oil-and-gas-refining-and-marketing-standard_en-gb.pdf) · [B213](../B213-water-stress-accounting/README.md)
+
+Store the total in cubic metres. Keep the published value and unit as source evidence when they differ. For example, convert 240 ML of consumption in stressed locations to 240,000 m³ before dividing by the matching 600,000 m³ total. The result is 40 percent. A zero total leaves the share undefined. Missing or incompatible units prevent the calculation.
+
+Perplexity identified operator examples. Valero's publisher report confirms that its 2024 refining disclosure gives 91,422 thousand cubic metres of consumption and a 19.9 percent stressed-area share. It reports withdrawal and its share separately. That example supports the distinction between the two quantities. The issued standard supplies the measure's definition and reporting basis. [Valero 2025 Report on Guiding Principles, pp. 70–71](https://www.valero.com/sites/default/files/valero-documents/2025-08/2025%20GPR%20FINAL%20DIGITAL%20Pages.pdf)
+
+The stand-in approved the measure under DSBP-DEC-0104 and confirmed that “one absolute scale is pinned for storage.” DSBP-DEC-0359 records the decision. [Decision register](../../registers/decision-register.md)

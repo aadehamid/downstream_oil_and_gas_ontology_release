@@ -95,8 +95,11 @@ jobs:
     defaults:
       run:
         shell: bash
+    # The migration tests read files at the protected predecessor commit.
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -182,16 +185,22 @@ jobs:
   # that was never made plain. Nothing is skipped for the launcher: no command of the release starts py, and the
   # document test fails a block that does, so a passing check here means that nothing needed it. It gets no secret.
   check-plain-account:
-    name: check (no links, no py)
+    name: ${{ matrix.part == 0 && 'check (no links, no py)' || format('check downstream (no links, no py, part {0})', matrix.part) }}
     needs: scope
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.scope.outputs.lane == 'dsbp' && '[0]' || '[0,1,2,3,4,5,6,7,8]') }}
     runs-on: windows-2025
-    # This job took 43 to 63 minutes on recent runs, and 60 minutes once cancelled a run, so it gets the same limit.
+    # The full lane splits downstream tests across Windows runners. Multiple workers on one runner timed out.
     timeout-minutes: 180
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -241,26 +250,38 @@ jobs:
             echo "::error::the Python of uv run made a link, so the simulation is not on"; exit 1
           fi
           echo "no Python of this job makes a link"
-      - name: check.sh (full lane) or check-dsbp.sh (fast lane)
+      - name: run this part of the check
         env:
           KPI_CHECK_NO_LINKS: "1"
           PYTHONPATH: ${{ github.workspace }}/scripts/no-links
           PYTEST_ADDOPTS: -rs   # name each skipped test and why: the next step reads those lines
           LANE: ${{ needs.scope.outputs.lane }}
+          PART: ${{ matrix.part }}
         run: |
-          if [ "$LANE" = "dsbp" ]; then script=scripts/check-dsbp.sh; else script=scripts/check.sh; fi
-          bash "$script" 2>&1 | tee "$RUNNER_TEMP/check.log"
+          if [ "$LANE" = "dsbp" ]; then
+            command=(scripts/check-dsbp.sh)
+          elif [ "$PART" = "0" ]; then
+            command=(scripts/check.sh --without-dsbp-tests)
+          else
+            command=(scripts/check.sh --dsbp-shard "$PART/8")
+          fi
+          bash "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: the downstream test part passed
+        if: matrix.part != 0
+        env:
+          PART: ${{ matrix.part }}
+        run: grep -Fxq "part $PART of 8 of the downstream test suite passed" "$RUNNER_TEMP/check.log"
       # The fast lane runs none of the tests that make a link, so it reads only the last line.
       - name: the fast lane's log ends as it should
         if: needs.scope.outputs.lane == 'dsbp'
         run: grep -q '^the scoped DS_Business_Process checks passed' "$RUNNER_TEMP/check.log" || { echo "::error::no pass line"; exit 1; }
       - name: the log shows that tests were skipped for the link
-        if: needs.scope.outputs.lane != 'dsbp'
+        if: needs.scope.outputs.lane != 'dsbp' && matrix.part == 0
         run: |
           links="$(grep -c 'does not let the test make a link\|cannot make a symbolic link\|cannot make a link' "$RUNNER_TEMP/check.log" || true)"
           echo "skips for a link: $links"
           [ "$links" -ge 3 ] || { echo "::error::fewer than 3 skip lines name a link"; exit 1; }
-          grep -q '^all checks passed$' "$RUNNER_TEMP/check.log" || { echo "::error::no line 'all checks passed'"; exit 1; }
+          grep -Fxq "all checks outside the downstream pytest suite passed" "$RUNNER_TEMP/check.log"
 
   # The stores job signs in to a rehearsal Databricks workspace. The sign-in is three secrets of this repository's
   # settings: KPI_CI_DATABRICKS_TOKEN, KPI_CI_DATABRICKS_HOST and KPI_CI_DATABRICKS_WAREHOUSE. The release itself holds
@@ -378,6 +399,8 @@ jobs:
       CI_FOLDER: /Workspace/Shared/kpi_store_ci_${{ github.run_id }}_${{ github.run_attempt }}_${{ matrix.part }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -419,7 +442,7 @@ jobs:
           local="$(cygpath -m "$RUNNER_TEMP")/kpi-local"
           mkdir -p "$local/dl" "$local/runs"
           echo "LOCAL=$local" >> "$GITHUB_ENV"
-          echo "KPI_STORE_LOCAL=$local/stores.toml" >> "$GITHUB_ENV"
+          echo "ONTOLOGY_LOCAL_SETTINGS=$local/stores.toml" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/kpi-local/dl
@@ -622,8 +645,8 @@ jobs:
       - name: document test, the blocks that need the Neo4j server or a Windows account
         if: matrix.part == 'reset'
         env:
-          KPI_STORE_TEST_NEO4J_URI: bolt://127.0.0.1:17687
-          KPI_STORE_TEST_NEO4J_USER: neo4j
+          ONTOLOGY_REHEARSAL_NEO4J_URI: bolt://127.0.0.1:17687
+          ONTOLOGY_REHEARSAL_NEO4J_USER: neo4j
           DOC_SNIPPETS_WINDOWS_ACCOUNT: "1"
           DOC_SNIPPETS_SHARED_DRIVE: "1"
           PYTHONIOENCODING: utf-8
@@ -639,7 +662,7 @@ jobs:
           # runbook's plain install command, which the document test runs below, meets no question. What it installs
           # serves no later step: the settings file names the program unpacked from the ZIP file.
           winget list Databricks.DatabricksCLI --accept-source-agreements --disable-interactivity || true
-          export KPI_STORE_TEST_NEO4J_PASSWORD="$KPI_CI_NEO4J_PASSWORD"
+          export ONTOLOGY_REHEARSAL_NEO4J_PASSWORD="$KPI_CI_NEO4J_PASSWORD"
           uv run -q --no-project --with pytest==9.2.0 --with pytest-xdist==3.8.0 --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlrl==7.6.2 --with openpyxl==3.1.5 --with jsonschema==4.26.0 --with markdown-it-py==4.3.0 --with pyyaml==6.0.3 --with sqlglot==30.31.0 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 --with kgcl-schema==0.7.0 --with pip==26.3 \
             python scripts/doc_snippets.py check --verbose \
             business_architecture/ontology/projection/ontology-stores-runbook.md \
@@ -663,15 +686,15 @@ jobs:
         shell: pwsh
         run: |
           $account = Get-ItemProperty -Path HKCU:\Environment
-          "KPI_STORE_LOCAL = $($account.KPI_STORE_LOCAL)"
-          if ($account.KPI_STORE_LOCAL -ne "$HOME\kpi-store-local\stores.toml") { exit 1 }
+          "ONTOLOGY_LOCAL_SETTINGS = $($account.ONTOLOGY_LOCAL_SETTINGS)"
+          if ($account.ONTOLOGY_LOCAL_SETTINGS -ne "$HOME\kpi-store-local\stores.toml") { exit 1 }
           # The runbook's two commands with the user folder in them, for a user name that holds a space. PowerShell lets no
           # script set its user folder variable, so another variable stands for it; the quoting and the expansion are the same.
           $folder = Join-Path $env:RUNNER_TEMP "Jo Smith"
           New-Item -ItemType Directory -Force "$folder\kpi-store" | Out-Null
-          setx KPI_STORE_QUOTING_TEST "$folder\kpi-store-local\stores.toml" | Out-Null
-          $saved = (Get-ItemProperty -Path HKCU:\Environment).KPI_STORE_QUOTING_TEST
-          Remove-ItemProperty -Path HKCU:\Environment -Name KPI_STORE_QUOTING_TEST
+          setx ONTOLOGY_REHEARSAL_QUOTING_TEST "$folder\kpi-store-local\stores.toml" | Out-Null
+          $saved = (Get-ItemProperty -Path HKCU:\Environment).ONTOLOGY_REHEARSAL_QUOTING_TEST
+          Remove-ItemProperty -Path HKCU:\Environment -Name ONTOLOGY_REHEARSAL_QUOTING_TEST
           "with a space: $saved"
           if ($saved -ne "$folder\kpi-store-local\stores.toml") { exit 1 }
           cd $folder\kpi-store
@@ -755,7 +778,7 @@ jobs:
           python - <<'PY'
           import csv, os, tomllib
           from pathlib import Path
-          settings = Path(os.environ["KPI_STORE_LOCAL"])
+          settings = Path(os.environ["ONTOLOGY_LOCAL_SETTINGS"])
           with settings.open("rb") as f:
               run_folder = Path(tomllib.load(f)["release"]["run_folder"])
           if not run_folder.is_absolute():
@@ -950,7 +973,9 @@ jobs:
 
   # One place that says whether the checks passed (DSBP-DEC-0103). GitHub reads a skipped job as passed, so when scope
   # failed, the jobs after it would be skipped and look green. This job fails unless scope, check, the plain account's
-  # check and sign-in succeeded, in the full lane every part of the suite, and the stores job succeeded or was skipped.
+  # check and sign-in succeeded, and every suite shard succeeded in the full lane.
+  # A requested predecessor stores job must succeed. A run with stores off must skip that job.
+  # The downstream release uses its indexed-package rehearsal as separate evidence.
   # A cancelled run, such as one a newer push replaced, skips it, so the run shows as cancelled, not failed; but when a
   # job before it failed, it runs and fails, also in a cancelled run.
   done:
@@ -967,9 +992,13 @@ jobs:
           SUITE: ${{ needs.check-suite.result }}
           PLAIN: ${{ needs.check-plain-account.result }}
           SIGNIN: ${{ needs.sign-in.result }}
+          STORES_REQUESTED: ${{ needs.sign-in.outputs.stores }}
           STORES: ${{ needs.stores.result }}
         run: |
           echo "lane=$LANE scope=$SCOPE check=$CHECK check-suite=$SUITE check-plain-account=$PLAIN sign-in=$SIGNIN stores=$STORES"
           [ "$SCOPE" = "success" ] && [ "$CHECK" = "success" ] && [ "$PLAIN" = "success" ] && [ "$SIGNIN" = "success" ] || exit 1
-          [ "$STORES" = "success" ] || [ "$STORES" = "skipped" ] || exit 1
+          case "$STORES_REQUESTED:$STORES" in
+            on:success|off:skipped) ;;
+            *) echo "::error::Store job result $STORES does not match selection $STORES_REQUESTED."; exit 1 ;;
+          esac
           if [ "$LANE" = "dsbp" ]; then [ "$SUITE" = "skipped" ] || exit 1; else [ "$SUITE" = "success" ] || exit 1; fi

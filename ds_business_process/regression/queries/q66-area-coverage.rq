@@ -1,0 +1,28 @@
+# Q66. Which areas in the coverage table are complete, which are thin, and on what evidence?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX evidence: <https://example.org/dsbp/coverage-review/evidence/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX review: <https://example.org/dsbp/coverage-review/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?area ?label ?status ?evidence WHERE {
+  ?area a skos:Concept ;
+      skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 1 ;
+      skos:prefLabel ?label .
+  FILTER(LANG(?label) = "en")
+  FILTER NOT EXISTS { ?area owl:deprecated ?flag . FILTER(?flag = true) }
+  OPTIONAL {
+    ?row a review:CoverageRow ;
+        dcterms:subject ?area ;
+        review:areaLabel ?areaLabel ;
+        review:status ?status ;
+        review:evidenceReference ?reference .
+    FILTER(?areaLabel = STR(?label))
+    FILTER(STRSTARTS(STR(?reference), STR(evidence:)))
+    BIND(STRAFTER(STR(?reference), STR(evidence:)) AS ?evidence)
+  }
+}
+ORDER BY ?area ?evidence

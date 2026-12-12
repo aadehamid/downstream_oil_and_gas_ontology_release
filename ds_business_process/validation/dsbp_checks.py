@@ -44,12 +44,13 @@ V6  evidence                every new or changed definition, on any subject, cit
                             source is recorded")
 V7  relationships_kept      the baseline's process-to-process statements (core properties, skos:related) still hold,
                             unless one end is excluded or the batch lists the statement as an approved removal
-V8  logic                   the candidate, without its owl:imports, is consistent under the HermiT reasoner (needs Java
-                            and owlready2)
+V8  logic                   the supplied graph is consistent under HermiT (needs Java and owlready2). The check strips
+                            owl:imports and adds the working core and example for a profile fixture
 V9  competency_questions    with --queries and --answers, each competency question's query, run on the candidate (and,
                             for a module, the working core it requires), returns exactly the rows its answer file
-                            records; a query with no answer file, an answer file with no query, an answer of no rows
-                            and a query that does not run fail. A module runs only the queries its manifest lists
+                            records. Missing queries and answers, queries that fail to run, and empty answers fail.
+                            The waiting-list query may expect zero rows when the graph carries no waiting notes.
+                            A module runs only the queries its manifest lists
                             under `questions`. Without --queries and --answers it fails, unless skipped: an unbuilt
                             check never reads as a pass
 
@@ -59,7 +60,11 @@ still the core's process map; --term-map is the module's map, with one row for e
 record it names under the old source namespace, and for each process it places (a placement row pairs the placed
 process's old IRI with the new IRI the core's process map gives it). V2 then checks the module's terms, sources and
 placements (module_moved), and that each retained term keeps its labels (skos:prefLabel, rdfs:label), definition, notation, scheme, top-concept link and range; V3 compares the module's subjects, approving by its map row each excluded term or re-pointed source record the module removes, and the 1.2 header; V4 runs the
-module's shapes over the module and the core together; V5, V6 and V8 read the module; V7 has nothing to compare, since a module holds no process-to-process
+module's shapes over the module and the core together. V5 reads the module, and V6 can use the core's source records.
+For a profile using --query-fixture, V4 and V9 read the profile, fixture and core. V5 reads the profile and fixture,
+Data Product V6 checks its profile header's source records. Its V8 reasons over the profile, fixture and core.
+Party V6 checks mapped terms. Party V8 reads Party and Core, and V4 checks the dated Party fixture.
+V7 has nothing to compare, since a module holds no process-to-process
 statement of the core.
 
 Usage, from the repository root:
@@ -96,11 +101,13 @@ ROOT = Path(__file__).resolve().parents[2]
 RELEASES = ROOT / "business_architecture" / "ontology" / "releases"
 BASELINE_CORE = RELEASES / "core" / "2.4.0" / "core.ttl"
 # The 1.2 release each migrated module starts from (generalization.md, rule 1); V1 guards each one's manifest.
-MODULE_BASELINES = {"lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
+MODULE_BASELINES = {"kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl",
+                    "lane": RELEASES / "lane" / "1.1.0" / "lane.ttl",
                     "party": RELEASES / "party" / "2.1.0" / "party.ttl",
                     "system": RELEASES / "system" / "1.5.0" / "system.ttl",
                     "organization": RELEASES / "organization" / "2.2.0" / "organization.ttl",
-                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl"}
+                    "value-stream": RELEASES / "value-stream" / "1.2.0" / "value-stream.ttl",
+                    "data-product": RELEASES / "data-product" / "1.2.0" / "data-product.ttl"}
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
@@ -151,6 +158,7 @@ NEW_IRI = re.compile(re.escape(NEW_PROC) + r"DSBP-P-\d{6}")
 # are never public, and the names of its working files. A public document's file name may stand on its source record
 # and in an example; a web address is not read as a file name, so a site in .md or .py is not a hit.
 TRACE_CODE = re.compile(r"(?<![A-Za-z0-9])PTC-\d+(?:-[A-Z]+)?(?![A-Za-z0-9])", re.IGNORECASE)
+RML_SOURCE = URIRef("http://semweb.mmlab.be/ns/rml#source")
 TRACE_FILE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9_-]+\.(?:md|xlsx|xlsm|csv|json|py|ipynb|docx|pptx)(?![A-Za-z0-9])",
                         re.IGNORECASE)
 WEB_ADDRESS = re.compile(r"\b(?:https?|ftp)://\S+", re.IGNORECASE)
@@ -255,6 +263,11 @@ def baseline_untouched(releases: Path = RELEASES, listed: dict[str, str] | None 
 
 
 # V2 ---------------------------------------------------------------------------------------------------------------
+def deprecation_is_true(graph: rdflib.Graph, process: URIRef) -> bool:
+    return any(isinstance(flag, Literal) and flag.value is True
+               for flag in graph.objects(process, OWL.deprecated))
+
+
 def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Graph | None = None) -> list[str]:
     """With a candidate, also checks that each living concept is a process in it (it has a level), and that an
     excluded one appears nowhere in it, as subject or as object."""
@@ -280,7 +293,7 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
                 fails.append(f"V2: {r['baseline_iri']} has the new IRI {local_id(new)} but the old IRI is "
                              f"still in the candidate")
             if candidate is not None and URIRef(new) in procs_c:
-                dep = (URIRef(new), OWL.deprecated, Literal(True)) in candidate
+                dep = deprecation_is_true(candidate, URIRef(new))
                 if dep != (r["status"] == "deprecated"):
                     fails.append(f"V2: {local_id(new)} is {r['status']} in the map but "
                                  f"{'is' if dep else 'is not'} owl:deprecated in the candidate")
@@ -303,18 +316,37 @@ def nothing_lost(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Gra
     return fails
 
 
+KPI_POPULATION_TERMS = frozenset(
+    OLD_MODULES + "population/" + name for name in ("includes", "excludes", "populationEvidence")
+)
+
+
+def in_module_term_map(iri: str, ns: rdflib.Namespace) -> bool:
+    """The KPI baseline also declares three population properties under a separate namespace."""
+    return iri.startswith(str(ns)) or (str(ns) == OLD_MODULES + "kpi/" and iri in KPI_POPULATION_TERMS)
+
+
 def module_terms(g: rdflib.Graph, ns: rdflib.Namespace = CORE) -> set[URIRef]:
     """The module's own terms under the old module namespace: every subject there with an rdf:type, such as a
     property, a class, a code list's scheme or one of its values. The ontology header's version IRIs have no type and
     stay with the header. The ontology's own IRI (`.../modules/core`, typed as owl:Ontology and as the processes'
     skos:ConceptScheme) is not under the namespace, which ends in a slash, so it is not a module term either: it stays
     for the release batch."""
-    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and str(s).startswith(str(ns))}
+    return {s for s in g.subjects(RDF.type, None) if isinstance(s, URIRef) and in_module_term_map(str(s), ns)}
 
 
 def moved_iri(old: str) -> str:
     """Where a module term moves (DSBP-DEC-0091): the new namespace, with the same local path, as V3 and V7 read it."""
     return str(_same_predicate(URIRef(old)))
+
+
+def new_iri_allowed(old: str, new: str) -> bool:
+    """V2 accepts the normal move and the neutral KPI measure IDs approved in DSBP-DEC-0110."""
+    if new == moved_iri(old):
+        return True
+    return old.startswith(OLD_MODULES + "kpi/measure/") and bool(
+        re.fullmatch(re.escape(str(DSBP)) + r"measure/DSBP-M-[0-9]{6}", new)
+    )
 
 
 def source_records(g: rdflib.Graph) -> set[URIRef]:
@@ -338,21 +370,25 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
     fails = []
     terms = {str(t) for t in module_terms(baseline, ns)}
     seen: dict[str, int] = {}
+    targets: dict[str, int] = {}
     for r in term_rows:
         old = r["baseline_iri"]
         seen[old] = seen.get(old, 0) + 1
         if r["status"] not in STATUSES:
             fails.append(f"V2: term {old} has unknown status {r['status']!r}")
         if r["status"] in KEEPS_IRI:
-            if r.get("new_iri", "") != moved_iri(old):
+            target = r.get("new_iri", "")
+            if not new_iri_allowed(old, target):
                 fails.append(f"V2: term {old} is {r['status']} but its new IRI {r.get('new_iri', '')!r} is not "
-                             f"{moved_iri(old)} (DSBP-DEC-0091)")
-            elif candidate is not None:
-                want = set(baseline.objects(URIRef(old), RDF.type))
-                got = {_same_predicate(t) for t in candidate.objects(URIRef(r["new_iri"]), RDF.type)}
-                if {_same_predicate(t) for t in want} != got:
-                    fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
-                                 f"types in the candidate")
+                             f"{moved_iri(old)} (DSBP-DEC-0091) or an allowed KPI measure IRI (DSBP-DEC-0110)")
+            else:
+                targets[target] = targets.get(target, 0) + 1
+                if candidate is not None:
+                    want = {_same_predicate(t) for t in baseline.objects(URIRef(old), RDF.type)}
+                    got = {_same_predicate(t) for t in candidate.objects(URIRef(target), RDF.type)}
+                    if want != got:
+                        fails.append(f"V2: term {local_id(old)} is {r['status']} but its new IRI does not carry its "
+                                     "types in the candidate")
         if r["status"] == "excluded":
             if not r.get("note", "").strip():
                 fails.append(f"V2: term {old} is excluded with no reason in the note column")
@@ -364,6 +400,8 @@ def terms_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdflib
             fails.append(f"V2: term {old} has a row in the term map but its old IRI is still in the candidate")
     fails += [f"V2: term {t} has {seen.get(t, 0)} rows in the term map; it needs exactly one"
               for t in sorted(terms) if seen.get(t, 0) != 1]
+    fails += [f"V2: {target} is the destination of {n} module terms; each needs its own"
+              for target, n in sorted(targets.items()) if n > 1]
     fails += [f"V2: term map row {x} is not a module term of the baseline" for x in sorted(set(seen) - terms)]
     if candidate is not None:
         fails += [f"V2: {t} is a term in the old module namespace, which the term map moves"
@@ -536,7 +574,7 @@ def split_module_rows(term_rows: list[dict], ns: rdflib.Namespace) -> tuple[list
     terms, sources, placements, other = [], [], [], []
     for r in term_rows:
         old = r["baseline_iri"]
-        (terms if old.startswith(str(ns)) else sources if old.startswith(OLD_SOURCE)
+        (terms if in_module_term_map(old, ns) else sources if old.startswith(OLD_SOURCE)
          else placements if old.startswith(OLD_PROC) else other).append(r)
     return terms, sources, placements, other
 
@@ -629,14 +667,56 @@ def module_moved(baseline: rdflib.Graph, term_rows: list[dict], candidate: rdfli
     # (decision pack 8, Part 8, under DSBP-DEC-0104; batch B32's quick check, findings 1 and 2).
     used = {x for t in candidate for x in t if isinstance(x, URIRef)}
     for r in terms + sources:
-        if r["status"] != "excluded":
-            continue
         moved = _same_predicate(URIRef(r["baseline_iri"]))
+        if r["status"] != "excluded":
+            new = r.get("new_iri", "")
+            if new and str(moved) != new and new_iri_allowed(r["baseline_iri"], new) and moved in used:
+                fails.append(f"V2: {r['baseline_iri']} has a new neutral IRI {new}, but {moved} is still in the candidate")
+            continue
         if moved in used:
             fails.append(f"V2: {r['baseline_iri']} is excluded, but its new IRI {moved} is in the candidate")
         if not (r.get("note") or "").strip():
             fails.append(f"V2: {r['baseline_iri']} is excluded with no note saying why")
     return fails
+
+
+def integration_terms_moved(baseline: rdflib.Graph, rows: list[dict], candidate: rdflib.Graph) -> list[str]:
+    """Check the cross-namespace Integration term ledger against its published predecessor."""
+    expected = {
+        str(subject) for subject in baseline.subjects(RDF.type, None)
+        if isinstance(subject, URIRef) and (subject, RDF.type, DCTERMS.BibliographicResource) not in baseline
+    }
+    seen = {}
+    targets = set()
+    findings = []
+    for row in rows:
+        old, new, status = row["baseline_iri"], row["new_iri"], row["status"]
+        seen[old] = seen.get(old, 0) + 1
+        if any(not row.get(field, "").strip() for field in ("basis", "note", "decision")):
+            findings.append(f"V2: Integration term {old} lacks a disposition record.")
+        if status == "modified":
+            target = URIRef(new)
+            previous_types = set(baseline.objects(URIRef(old), RDF.type))
+            if not new.startswith(str(DSBP)) or not previous_types or previous_types != set(
+                candidate.objects(target, RDF.type)
+            ):
+                findings.append(f"V2: Integration successor {new!r} does not preserve the types of {old}.")
+            if target in targets:
+                findings.append(f"V2: Integration successor {new!r} is assigned more than once.")
+            targets.add(target)
+        elif status != "excluded" or new:
+            findings.append(f"V2: Integration term {old} has an invalid disposition or successor.")
+        for related in row["related_reference"].split(" | "):
+            if related.startswith(str(DSBP)) and (URIRef(related), RDF.type, None) not in candidate:
+                findings.append(f"V2: Integration comparison term {related} is missing.")
+    findings.extend(f"V2: Integration term {old} has {seen.get(old, 0)} rows, expected one."
+                    for old in sorted(expected) if seen.get(old, 0) != 1)
+    findings.extend(f"V2: Integration map contains a row for non-vocabulary IRI {old}."
+                    for old in sorted(seen.keys() - expected))
+    terms_in_candidate = {str(term) for triple in candidate for term in triple if isinstance(term, URIRef)}
+    findings.extend(f"V2: predecessor Integration term {old} remains in the candidate."
+                    for old in sorted(expected & terms_in_candidate))
+    return findings
 
 
 # V3 ---------------------------------------------------------------------------------------------------------------
@@ -748,6 +828,9 @@ def map_approved_removals(term_rows: list[dict], ns: rdflib.Namespace) -> frozen
     out = {r["baseline_iri"] for r in term_rows if r["status"] == "excluded"}
     out |= {r["baseline_iri"] for r in term_rows if r["baseline_iri"].startswith(OLD_SOURCE) and r.get("new_iri")
             and r["new_iri"] != str(_same_predicate(URIRef(r["baseline_iri"])))}
+    out |= {r["baseline_iri"] for r in term_rows if r["status"] in KEEPS_IRI
+            and r.get("new_iri") and r["new_iri"] != moved_iri(r["baseline_iri"])
+            and new_iri_allowed(r["baseline_iri"], r["new_iri"])}
     return frozenset(out | {str(ns).rstrip("/")})
 
 
@@ -812,7 +895,8 @@ def only_approved_changed(baseline: rdflib.Graph, candidate: rdflib.Graph, rows:
 
 
 # V4 ---------------------------------------------------------------------------------------------------------------
-def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdflib.Graph | None = None) -> list[str]:
+def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdflib.Graph | None = None,
+              *, companion_shapes: Path | None = None) -> list[str]:
     """``closure`` is what the candidate requires, such as the working core for a module: the shapes run over the
     candidate and it together, so a shape that reads a core term sees it."""
     fails = []
@@ -885,7 +969,7 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
         # One concept's label in two languages, or the same label twice, is not a clash with another concept.
         for lab in {str(x).strip().casefold() for x in prefs if str(x).strip()}:
             labels.setdefault(lab, []).append(local_id(str(s)))
-        deprecated = (s, OWL.deprecated, Literal(True)) in candidate
+        deprecated = deprecation_is_true(candidate, s)
         defs = [x for x in candidate.objects(s, SKOS.definition) if str(x).strip()]
         if not deprecated and not defs:
             fails.append(f"V4: {local_id(str(s))} has no definition")
@@ -897,7 +981,10 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
     if shapes is not None:
         import pyshacl
         data = candidate if closure is None else candidate + closure
-        ok, _, text = pyshacl.validate(data, shacl_graph=load(shapes), inference="none")
+        shape_graph = load(shapes)
+        if companion_shapes is not None:
+            shape_graph += load(companion_shapes)
+        ok, _, text = pyshacl.validate(data, shacl_graph=shape_graph, inference="none", advanced=True)
         if not ok:
             fails.append("V4: SHACL shapes do not conform:\n" + text[:2000])
     return fails
@@ -946,7 +1033,8 @@ def _iri_names(iri: str, term: str) -> bool:
     return len(flat) >= 5 and any(flat in run.casefold() for run in re.findall(r"[A-Za-z0-9]+", iri))
 
 
-def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_path: Path = ALLOWED) -> list[str]:
+def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_path: Path = ALLOWED,
+                    *, packaged_rml_sources=()) -> list[str]:
     """Every literal of every subject on every property, the ontology header and module properties included.
     skos:example is read for company-built systems, which leave the reference ontology even as examples
     (DSBP-DEC-0006); a company name may stand in an example (GOAL.md, done line 4), and in the title,
@@ -963,24 +1051,32 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
     # project or its predecessor minted, and never for an IRI the ontology models (_cited_sources). The same IRI as
     # the object of any other statement is not exempt.
     seen = set()
+    reported = set()
     for s, p, o in sorted(candidate, key=lambda x: (str(x[0]), str(x[1]), str(x[2]))):
-        for iri, cited in ((s, s in sources), (p, False),
+        datatype = o.datatype if isinstance(o, Literal) else None
+        for iri, cited in ((s, s in sources), (p, False), (datatype, False),
                            (o, (p == DCTERMS.source and o in sources) or (s in sources and p == DCTERMS.identifier))):
             if not isinstance(iri, URIRef):
                 continue
             cited = cited and not MINTED.match(str(iri))
+            # Scan each use once. A citation can also appear in an ordinary, non-exempt statement.
+            occurrence = (iri, cited)
+            if occurrence in seen:
+                continue
+            seen.add(occurrence)
             for term, _, kind in terms:
-                if (kind == "company" and cited) or (iri, term) in seen or not _iri_names(str(iri), term):
+                if (kind == "company" and cited) or (iri, term) in reported or not _iri_names(str(iri), term):
                     continue
-                seen.add((iri, term))
+                reported.add((iri, term))
                 fails.append(f"V5: the IRI {iri} contains {term!r}")
     for s, prop, o in sorted(candidate, key=lambda x: (str(x[0]), str(x[1]), str(x[2]))):
         if not isinstance(o, Literal):
             continue
         text = str(o)
         citation = s in sources and prop in (DCTERMS.title, DCTERMS.description, DCTERMS.publisher, DCTERMS.identifier)
+        local_source = prop == RML_SOURCE and text in packaged_rml_sources
         hit = TRACE_CODE.search(text)
-        if hit is None and not citation and prop != SKOS.example:
+        if hit is None and not citation and not local_source and prop != SKOS.example:
             hit = TRACE_FILE.search(WEB_ADDRESS.sub(" ", text))
         if hit:
             fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} carries the working "
@@ -989,6 +1085,9 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
             text = rx.sub(" ", text)
         # A cited source's own words and address (citation, above): a peer's filing may name the peer (DSBP-DEC-0002).
         for term, rx, kind in terms:
+            if o.language and _iri_names(o.language, term):
+                fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} "
+                             f"has a language tag containing {term!r}")
             if kind == "company" and (prop == SKOS.example or citation):
                 continue
             if rx.search(text):
@@ -1051,6 +1150,49 @@ def _public(g: rdflib.Graph, src: URIRef) -> list[str]:
     return missing
 
 
+def require_public_bibliography(graph: rdflib.Graph, source: URIRef) -> None:
+    """Refuse a proposed citation without an identified public bibliography record."""
+    if (source, RDF.type, DCTERMS.BibliographicResource) not in graph:
+        raise ValueError(f"No selected bibliography record for {source}.")
+    if missing := _public(graph, source):
+        raise ValueError(f"The bibliography for {source} lacks {', '.join(missing)}.")
+
+
+def reuse_public_bibliography(consumer: rdflib.Graph, owner: rdflib.Graph, source: URIRef) -> None:
+    """Keep the citation and let the named owner supply the public source record."""
+    if (source, RDF.type, DCTERMS.BibliographicResource) not in owner or _public(owner, source):
+        raise ValueError(f"The owning module must supply the complete public bibliography for {source}.")
+    if (None, DCTERMS.source, source) not in consumer:
+        raise ValueError(f"The consumer must cite the shared source {source}.")
+    local = set(consumer.predicate_objects(source))
+    shared = set(owner.predicate_objects(source))
+    local_edition = {fact for fact in local if fact[0] != DSBP.accessDate}
+    shared_edition = {fact for fact in shared if fact[0] != DSBP.accessDate}
+    if local_edition != shared_edition:
+        raise ValueError(f"Shared source metadata does not agree for {source}.")
+    consumer.remove((source, None, None))
+
+
+def package_bibliography(graphs: dict[str, rdflib.Graph], dependencies: dict[str, set[str]]) -> list[str]:
+    """Require one source owner and a direct dependency for each cross-module citation."""
+    owners = {}
+    failures = []
+    for module, graph in sorted(graphs.items()):
+        for source in sorted(set(graph.subjects(RDF.type, DCTERMS.BibliographicResource)), key=str):
+            if source in owners:
+                failures.append(f"{source}: bibliography is declared by {owners[source]} and {module}.")
+            else:
+                owners[source] = module
+    for module, graph in sorted(graphs.items()):
+        for source in sorted(set(graph.objects(None, DCTERMS.source)), key=str):
+            owner = owners.get(source)
+            if owner is None:
+                failures.append(f"{module}: no selected bibliography record for {source}.")
+            elif owner != module and owner not in dependencies[module]:
+                failures.append(f"{module}: declare {owner} as a direct bibliography dependency for {source}.")
+    return failures
+
+
 def _unmoved(iri: str, ns: rdflib.Namespace) -> str:
     """The old module namespace's IRI that _same_predicate moves to ``iri``, a renamed path (RENAMED_PATHS) included."""
     if not iri.startswith(str(DSBP)):
@@ -1084,6 +1226,23 @@ def evidence(baseline: rdflib.Graph, candidate: rdflib.Graph, rows: list[dict],
             fails.append(f"V6: {local_id(str(s))} has a new or changed definition without a complete public "
                          f"source ({detail})")
     return fails
+
+
+def profile_evidence(candidate: rdflib.Graph, records: rdflib.Graph, module: str) -> list[str]:
+    """V6 for a header-only profile. Require a public record for every declared artifact."""
+    header = URIRef(str(DSBP) + "modules/" + module)
+    citations = set(candidate.objects(header, DCTERMS.source))
+    if not citations:
+        return [f"V6: {module} profile header needs a public source"]
+    failures = []
+    for source in sorted(citations, key=str):
+        if not isinstance(source, URIRef):
+            failures.append(f"V6: {module} profile source must be an IRI")
+            continue
+        missing = _public(records, source)
+        if missing:
+            failures.append(f"V6: {module} profile source {source} lacks {', '.join(missing)}")
+    return failures
 
 
 # V7 ---------------------------------------------------------------------------------------------------------------
@@ -1171,19 +1330,89 @@ def read_answer(path: Path) -> tuple[list[str], list[tuple]]:
     return (rows[0], [tuple(r) for r in rows[1:]]) if rows else ([], [])
 
 
+def valid_fixture_namespace(namespace: object) -> bool:
+    prefix = "https://example.org/"
+    return (isinstance(namespace, str) and namespace.startswith(prefix)
+            and len(namespace) > len(prefix) and namespace.endswith("/")
+            and not any(character.isspace() for character in namespace))
+
+
+def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
+    """Check a local example before loading it with the company-neutral reference."""
+    if not valid_fixture_namespace(local_namespace):
+        raise ValueError("A local fixture needs a dedicated example namespace.")
+    declared = set(reference.subjects())
+    schemes = set(reference.subjects(RDF.type, SKOS.ConceptScheme))
+    concepts = {concept for scheme in schemes for concept in (
+        *reference.subjects(SKOS.inScheme, scheme), *reference.subjects(SKOS.topConceptOf, scheme),
+        *reference.objects(scheme, SKOS.hasTopConcept))}
+    hierarchy = {SKOS.broader, SKOS.narrower, SKOS.broaderTransitive, SKOS.narrowerTransitive,
+                 SKOS.broadMatch, SKOS.narrowMatch, SKOS.hasTopConcept}
+    schema_properties = {RDFS.subClassOf, RDFS.subPropertyOf, RDFS.domain, RDFS.range}
+    schema_types = {RDF.Property, RDFS.Class, RDFS.Datatype}
+    defects = set()
+    for subject, predicate, value in fixture:
+        if not isinstance(subject, URIRef) or not str(subject).startswith(local_namespace) or subject in declared:
+            defects.add(f"Fixture statement outside its local namespace: {subject}")
+        for term in (subject, predicate, value):
+            iri = term.datatype if isinstance(term, Literal) else term
+            if isinstance(iri, URIRef) and MINTED.match(str(iri)):
+                if not str(iri).startswith(str(DSBP)) or iri not in declared:
+                    defects.add(f"Unpublished reference term: {iri}")
+        if (predicate in (SKOS.inScheme, SKOS.topConceptOf) and value in schemes
+                or predicate in hierarchy and value in concepts):
+            defects.add(f"Fixture changes a governed concept scheme: {predicate} {value}")
+        if (predicate in schema_properties or str(predicate).startswith(str(OWL))
+                or predicate == RDF.type and (value in schema_types or str(value).startswith(str(OWL)))):
+            defects.add(f"Fixture declares schema: {subject} {predicate} {value}")
+    return sorted(defects | set(company_neutral(fixture)))
+
+
+def query_rows(result):
+    """Return the columns and RDF values of a SELECT or the boolean row of an ASK."""
+    if result.type == "ASK":
+        return ["answer"], [(Literal(result.askAnswer),)]
+    if result.type != "SELECT":
+        raise ValueError("A competency question needs an ASK or SELECT query.")
+    return list(map(str, result.vars)), result
+
+
 def answer_rows(graph: rdflib.Graph, query: str) -> tuple[list[str], list[tuple]]:
-    """The query's variables and its rows, each value as an answer file writes it."""
-    result = graph.query(query)
-    names = [str(v) for v in result.vars]
-    return names, [tuple(_cell(r[v]) for v in result.vars) for r in result]
+    """The query's columns and rows as its answer file records them."""
+    columns, rows = query_rows(graph.query(query))
+    return columns, [tuple(_cell(value) for value in row) for row in rows]
 
 
-def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None) -> list[str]:
+def question_graph(graph: rdflib.Graph, query: Path) -> rdflib.Graph:
+    """Build the temporary CONSTRUCT result when the question supplies a preparation query."""
+    folder = query.resolve().parent.parent / "preparations"
+    preparation = folder / query.name
+    for line in query.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# Prepare: "):
+            name = line.removeprefix("# Prepare: ").strip()
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.rq", name):
+                raise ValueError(f"{query.name}: invalid preparation filename.")
+            preparation = folder / name
+            if not preparation.is_file():
+                raise ValueError(f"{query.name}: missing preparation {name}.")
+            break
+        if line.strip() and not line.startswith("#"):
+            break
+    if not preparation.is_file():
+        return graph
+    result = graph.query(preparation.read_text(encoding="utf-8"))
+    if result.type != "CONSTRUCT" or result.graph is None:
+        raise ValueError(f"{preparation.name}: question preparation must return a CONSTRUCT graph.")
+    return result.graph
+
+
+def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only: list[str] | None = None,
+                         *, control_checked: frozenset[str] = frozenset()) -> list[str]:
     """Each `*.rq` under ``queries`` has an answer file of the same name under ``answers`` (`.csv`: a header of the
     query's variables, then one row per expected result, values as IRIs or literal text), and the query run on the
-    graph returns exactly those rows, in any order. A query with no answer, an answer with no query, an answer of no
-    rows (it would prove nothing) and a query that does not run fail. ``only`` names the queries a module's manifest
-    lists for its questions: only those run, each must exist, and the folder's other files belong to other modules."""
+    graph returns exactly those rows, in any order. Missing files and invalid queries fail. An empty answer
+    requires a passing counterexample in ``control_checked``. The KPI waiting list has its own check for waiting
+    notes. With ``only``, run the listed queries and require that they all exist."""
     fails = []
     qs = {p.stem: p for p in sorted(queries.glob("*.rq"))}
     ans = {p.stem: p for p in sorted(answers.glob("*.csv"))}
@@ -1199,11 +1428,12 @@ def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only
             fails.append(f"V9: query {name}.rq has no answer file")
             continue
         head, want = read_answer(ans[name])
-        if not want:
+        waiting_list = name == "q33c-waiting-links" and head == ["notation"]
+        if not want and not (head and (name in control_checked or waiting_list)):
             fails.append(f"V9: answer {name}.csv records no rows, which would prove nothing")
             continue
         try:
-            names, got = answer_rows(graph, path.read_text(encoding="utf-8"))
+            names, got = answer_rows(question_graph(graph, path), path.read_text(encoding="utf-8"))
         except Exception as e:  # noqa: BLE001 - a query that does not run is a failure, not a crash
             fails.append(f"V9: query {name}.rq does not run ({type(e).__name__}: {e})")
             continue
@@ -1213,6 +1443,9 @@ def competency_questions(graph: rdflib.Graph, queries: Path, answers: Path, only
             missing, extra = sorted(set(want) - set(got)), sorted(set(got) - set(want))
             fails.append(f"V9: query {name}.rq returns {len(got)} rows, not the {len(want)} its answer records "
                          f"({len(missing)} missing, {len(extra)} not expected)")
+        elif name == "q33c-waiting-links" and not want:
+            if any(str(note).startswith("Waiting link") for note in graph.objects(None, SKOS.editorialNote)):
+                fails.append(f"V9: query {name}.rq returns no rows but the graph carries a waiting-link note")
     return fails
 
 
@@ -1242,8 +1475,14 @@ def module_questions(candidate: Path) -> list[str] | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--candidate", type=Path, required=True)
-    ap.add_argument("--map", type=Path, required=True)
+    ap.add_argument("--candidate", type=Path)
+    ap.add_argument("--map", type=Path)
+    ap.add_argument("--release-tree", type=Path, help="run all nine Core checks on a verified package selection")
+    ap.add_argument("--package-index", type=Path, help="the index for --release-tree")
+    ap.add_argument("--kpionto-source", type=Path, help="pinned publisher RDF for the packaged KPI mapping")
+    ap.add_argument("--fibo-caa-source", type=Path, help="pinned publisher RDF/XML for the packaged Party mapping")
+    ap.add_argument("--qudt-source-dir", type=Path, help="directory with the two pinned QUDT publisher files")
+    ap.add_argument("--preview", action="store_true", help="allow an explicitly marked package preview")
     ap.add_argument("--approved", type=Path)
     ap.add_argument("--term-map", type=Path,
                     help="the module terms' map (migration/core-term-map.csv); V2 then checks their move too")
@@ -1253,51 +1492,110 @@ def main(argv: list[str] | None = None) -> int:
                     help="the canonical facts' and scoped sequences' map (migration/core-fact-map.csv); V2 then checks "
                          "their dispositions too")
     ap.add_argument("--shapes", type=Path)
+    ap.add_argument("--value-stream-shapes", type=Path,
+                    help="companion shapes for the data-product fixture; defaults beside the selected core")
     ap.add_argument("--removals", type=Path, help="approved removals of statements, one `S P O` per line (V7)")
     ap.add_argument("--baseline", type=Path,
                     help="the baseline release file; by default the core's, or the module's with --module")
     ap.add_argument("--module", choices=sorted(MODULE_BASELINES),
                     help="check a module after the core: the candidate is the module's file, --term-map its map")
     ap.add_argument("--core", type=Path, default=WORKING_CORE,
-                    help="with --module: the working core the module requires (shapes and V9 read it too)")
+                    help="with --module: working core for V4, V6 and V9, and V8 for a profile fixture")
+    ap.add_argument("--source-records", action="append", type=Path, default=[],
+                    help="with --module: a required module that supplies public source records (V6)")
     ap.add_argument("--queries", type=Path, help="the competency questions' queries (V9)")
     ap.add_argument("--answers", type=Path, help="the competency questions' expected answers (V9)")
+    ap.add_argument("--query-fixture", type=Path, help="example RDF for the profile checks V4, V5, V8 and V9")
+    ap.add_argument("--fixture-namespace", help="dedicated example namespace for a Party fixture")
     ap.add_argument("--ignore", nargs="*", default=[],
                     help="predicates V3 leaves out, as full IRIs or skos:/dcterms:/rdfs:/owl: names, such as "
                          "skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031)")
     ap.add_argument("--skip", nargs="*", default=[], help="check IDs to skip, such as V8")
     a = ap.parse_args(argv)
+    if a.release_tree or a.package_index:
+        if not a.release_tree or not a.package_index:
+            ap.error("Supply the release tree and package index together.")
+        options = {"release_tree", "package_index", "preview", "core", "kpionto_source", "fibo_caa_source", "qudt_source_dir"}
+        if a.core != WORKING_CORE or any(value for key, value in vars(a).items() if key not in options):
+            ap.error("Packaged Core checks use committed inputs and run all nine gates.")
+        if __package__:
+            from . import packaged_core
+        else:
+            import packaged_core
+        try:
+            return packaged_core.run(sys.modules[__name__], a.release_tree, a.package_index,
+                                     preview=a.preview, kpionto_source=a.kpionto_source,
+                                     fibo_caa_source=a.fibo_caa_source, qudt_source_dir=a.qudt_source_dir)
+        except (OSError, ValueError, KeyError) as error:
+            ap.exit(2, f"{error}\n")
+    if a.preview or a.kpionto_source or a.fibo_caa_source or a.qudt_source_dir or not a.candidate or not a.map:
+        ap.error("Provide --candidate and --map for working-graph checks, or use --release-tree.")
     if a.module and not a.term_map:
         ap.error("--module needs --term-map, the module's map")
+    fixture_modules = {"data-product", "party"}
+    if a.fixture_namespace is not None and (a.module != "party" or not valid_fixture_namespace(a.fixture_namespace)):
+        ap.error("--fixture-namespace needs --module party and a dedicated example namespace.")
+    if a.module in fixture_modules and not a.query_fixture:
+        ap.error(f"--module {a.module} needs --query-fixture")
+    if a.query_fixture and a.module not in fixture_modules:
+        ap.error("--query-fixture is available only for profile modules with example competency data")
+    if a.query_fixture and (not all((a.shapes, a.queries, a.answers)) or {"V4", "V5", "V9"} & set(a.skip)):
+        ap.error("--query-fixture needs shapes, queries and answers, with V4, V5 and V9 enabled")
+    if a.query_fixture and a.shapes.resolve() != a.candidate.with_name(f"{a.module}-shapes.ttl").resolve():
+        ap.error("--query-fixture needs the profile shapes beside the candidate")
+
+    companion_shapes = None
+    if a.module == "data-product":
+        companion_shapes = a.value_stream_shapes or a.core.resolve().parents[1] / "value-stream/value-stream-shapes.ttl"
+        if not companion_shapes.is_file():
+            ap.error("data-product needs Value Stream shapes beside the selected core or via --value-stream-shapes")
+    elif a.value_stream_shapes:
+        ap.error("--value-stream-shapes is available only with --module data-product")
+
     baseline_path = a.baseline or (MODULE_BASELINES[a.module] if a.module else BASELINE_CORE)
     baseline, candidate, rows = load(baseline_path), load(a.candidate), read_map(a.map)
     approved = read_approved(a.approved)
     removals = read_removals(a.removals)
     ignore = frozenset(expand(x) for x in a.ignore)
+    fixture = load(a.query_fixture) if a.query_fixture else None
+    validation_graph = candidate + fixture if fixture is not None else candidate
 
     def v9() -> list[str]:
         if not (a.queries and a.answers):
             return ["V9: no competency-question queries and answers given (--queries, --answers)"]
-        if not a.module:
-            return competency_questions(candidate, a.queries, a.answers)
-        return competency_questions(candidate + load(a.core), a.queries, a.answers, module_questions(a.candidate))
+        if a.module:
+            return competency_questions(validation_graph + core, a.queries, a.answers, module_questions(a.candidate))
+        return competency_questions(candidate, a.queries, a.answers)
 
     if a.module:
         ns = module_namespace(a.module)
         core = load(a.core)
+        records = candidate + core
+        for path in a.source_records:
+            records += load(path)
         term_rows = read_map(a.term_map)
         placements = split_module_rows(term_rows, ns)[2]
         excluded = map_approved_removals(term_rows, ns)
+        def v4() -> list[str]:
+            if a.module == "party":
+                namespace = a.fixture_namespace or "https://example.org/dsbp/party/"
+                if findings := fixture_defects(fixture, records, namespace):
+                    return [f"V4: {finding}" for finding in findings]
+            return structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes)
+
         checks = {
             "V1": lambda: baseline_untouched(),
             "V2": lambda: module_moved(baseline, term_rows, candidate, rows, ns),
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
                                                 excluded=excluded, refs=rows),
-            "V4": lambda: structure(candidate, a.shapes, core),
-            "V5": lambda: company_neutral(candidate),
-            "V6": lambda: evidence(baseline, candidate, term_rows, ns, candidate + core),
+            "V4": v4,
+            "V5": lambda: company_neutral(validation_graph),
+            "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module == "data-product" else
+                           evidence(baseline, candidate, term_rows, ns, records)),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
-            "V8": lambda: logic(candidate),
+            # Party dates are validated by SHACL. HermiT's OWL 2 datatype map does not accept xsd:date assertions.
+            "V8": lambda: logic(validation_graph + core if a.module == "data-product"
+                                else candidate + core if a.module == "party" else candidate),
             "V9": v9,
         }
         return _run(checks, a.skip)

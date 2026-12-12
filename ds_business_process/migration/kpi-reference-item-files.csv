@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/change/reference_items.py,migrate-generalized,generalized,ds_business_process/intake/reference_item.py,"Stage signed system and replica additions in the deployment graph. Keep the naming evidence, source system and exact source table in qualified relations. intake/compare_reference_items.py recovers the request facts as JSON and refuses unrelated graph changes.",GOAL.md done criterion 5,,,,

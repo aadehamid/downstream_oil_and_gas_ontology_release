@@ -1,0 +1,11 @@
+#curie_map:
+#  dsbp: https://w3id.org/ds-bp/ontology/
+#  iof: https://spec.industrialontologies.org/ontology/construct/
+#mapping_set_id: https://w3id.org/ds-bp/ontology/mappings/core-iof
+#mapping_set_description: Core and IOF associations accepted under DSBP-DEC-0330 for release metadata.
+#license: https://creativecommons.org/licenses/by/4.0/
+subject_id	predicate_id	object_id	mapping_justification	object_source_version	comment
+dsbp:process/DSBP-P-000122	skos:relatedMatch	iof:InventoryManagementProcess	semapv:ManualMappingCuration	IOF Supply Chain, release 202603 at a25de29	The local process plans and triggers finished-product replenishment. IOF also covers stock control, tracking and recording.
+dsbp:process/DSBP-P-000682	skos:relatedMatch	iof:LogisticsProcess	semapv:ManualMappingCuration	IOF Supply Chain, release 202603 at a25de29	The local area covers petroleum transport, terminals, storage and handling. IOF describes coordinated logistics across supply chains generally.
+dsbp:process/DSBP-P-000739	skos:relatedMatch	iof:MaintenanceProcess	semapv:ManualMappingCuration	IOF Maintenance, release 202603 at a25de29	The local process combines inspection, planned and unplanned maintenance and refinery turnarounds. IOF characterizes maintenance by retaining or restoring equipment function under a strategy.
+dsbp:process/DSBP-P-000904	skos:relatedMatch	iof:ReceivingProcess	semapv:ManualMappingCuration	IOF Supply Chain, release 202603 at a25de29	The local process covers goods receipt checks, service confirmation and records for invoice validation. IOF covers planned receipt of a material entity.

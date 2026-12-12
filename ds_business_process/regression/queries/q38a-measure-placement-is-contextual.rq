@@ -1,0 +1,18 @@
+# Q38a. Which placement links assert ownership or certification for a measure definition?
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/placement-kind/>
+
+SELECT DISTINCT ?measure ?relation ?target ?form WHERE {
+  ?measure a/rdfs:subClassOf* dsbp:MeasureDefinition .
+  { ?measure ?relation ?target . BIND("direct" AS ?form) }
+  UNION
+  { ?target ?relation ?measure . BIND("reverse" AS ?form) }
+  UNION
+  { ?target ?relation ?link . ?link dsbp:measure ?measure . BIND("link-node" AS ?form) }
+  FILTER (?relation = dsbp:produces || EXISTS {
+    ?relation dsbp:placementKind ?claim .
+    FILTER (?claim IN (kind:owning-process, kind:certification))
+  })
+}
+ORDER BY ?measure ?relation ?target ?form

@@ -1,0 +1,3 @@
+term,old_definition,new_definition
+evidenceBasis,"The kind of public evidence that the relationship fact rests on, taken from the evidence-basis list.","A functional object property that relates a canonical relationship fact to the code for the kind of public evidence it relies on."
+evidenceSource,"A public source that states the link the relationship fact records and that the fact rests on: a primary source, such as a standard, a regulator's rule or a company's own published terms or filing.","An object property that relates a canonical relationship fact to a public primary source that states and supports its asserted link, such as a standard, a regulatory rule or an operator publication."

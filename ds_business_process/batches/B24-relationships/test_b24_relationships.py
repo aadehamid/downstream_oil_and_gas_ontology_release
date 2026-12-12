@@ -15,7 +15,7 @@ rebuilt (validation first, DSBP-DEC-0011).
   (DSBP-DEC-0045) holds with B22's known failures.
 * The README, PLAN.md, VOCABULARY.md, the decision row, BUILD-STATUS and the dated notes in B22's README state the
   facts and the figures, each figure computed from the data: the held facts from B22's dispositions less restored.csv,
-  the register's figures from registers/sources.csv, the core's from the built core, and PLAN.md's tables from the
+  the register's figures from source-register-snapshot.csv, the core's from the built core, and PLAN.md's tables from the
   dispositions and the core's hierarchy.
 * The release files were what build_candidate.py writes, byte for byte (DSBP-DEC-0050), until batch B25's test took
   that comparison over (DSBP-DEC-0096). This batch's test had taken it over from B23's, which keeps comparing its own
@@ -305,50 +305,8 @@ def test_the_built_core_passes_v8(built):
 
 NUM = r"(?<![\d,])(\d[\d,]*)(?![\d,])"
 DISPOSITIONS = HERE.parent / "B22-fact-dispositions" / "dispositions.csv"
-REGISTER = HERE.parents[1] / "registers" / "sources.csv"
 LISTED_IN = "batches/B24-relationships/sources.csv"
-# the register as this batch left it: the rows a later batch's list added are left out (batch B25, DSBP-DEC-0096,
-# adds 4, which cite no row of this batch's or an earlier list; batch B26, DSBP-DEC-0097, adds 2 more, which do not either)
-# batch B29, DSBP-DEC-0102, adds 1, which the lane module cites, not the core; batch B36, DSBP-DEC-0111, adds 27, and
-# its citations of two earlier rows, already cited, change no count here; batch B37, DSBP-DEC-0112, adds 16, and
-# cites 8 earlier rows, all already cited; batch B32, DSBP-DEC-0107, adds 11, which the party module cites, not the core;
-# batch B41, DSBP-DEC-0116, adds 5, which only its new processes cite;
-# batch B31, DSBP-DEC-0106, adds 11, which only the organization module cites;
-# batch B48, DSBP-DEC-0128, adds 9, and cites 3 earlier rows, all already cited;
-# batch B49, DSBP-DEC-0129, adds 4, and cites 7 rows already cited
-LATER = {"batches/B25-relationships-2/sources.csv", "batches/B26-relationship-vocabulary/sources.csv",
-         "batches/B29-lane-module/sources.csv", "batches/B30-system-module/sources.csv",
-         "batches/B31-organization-module/sources.csv",
-         "batches/B32-party-module/sources.csv", "batches/B36-ehs-processes/sources.csv",
-         "batches/B37-core-c2-processes/sources.csv",
-         "batches/B41-hr-it-additions/sources.csv",
-         "batches/B43-procurement-lubricants/sources.csv",  # batch B43, DSBP-DEC-0118, adds 6
-         "batches/B40-finance-tax/sources.csv",  # batch B40, DSBP-DEC-0115, adds 3
-         "batches/B50-lact-boundary/sources.csv",  # batch B50, DSBP-DEC-0130, adds 3
-         "batches/B46-transport-lanes/sources.csv",  # batch B46, DSBP-DEC-0126, adds 10
-         "batches/B47-handoff-chain/sources.csv",  # batch B47, DSBP-DEC-0127, adds none
-         "batches/B48-refining-depth/sources.csv",  # batch B48, DSBP-DEC-0128, adds 9
-         "batches/B49-renewable-fuels/sources.csv",  # batch B49, DSBP-DEC-0129, adds 4
-         "batches/B34-value-stream-module/sources.csv",
-         "batches/B56-core-review-corrections/sources.csv",
-         "batches/B57-order-to-cash/sources.csv"}
-# rows that a later part of batch B7 added to its own list after this batch: part 16, DSBP-DEC-0099, adds 3, and
-# the change that cites them alters no other row's count
-LATER_KEYS = {"pbf-10q-q3-2026", "dk-10q-q3-2026", "sun-10q-q3-2026"}
-# citations of Phillips 66's 10-K that a later batch adds: batch B37, DSBP-DEC-0112, cites it on 4 new processes and
-# on DSBP-P-000688; batch B49, DSBP-DEC-0129, cites it on 3 new processes
-LATER_PSX = 8
-# processes that cite the Phillips 66 10-K since batch B40, DSBP-DEC-0115 (its Operational Accounting wording and two
-# new processes)
-LATER_PSX_B40 = {"DSBP-P-000632", "DSBP-P-000772", "DSBP-P-000775"}
 CQ39 = ("dependsOnOutputOf", "informedBy")  # with triggeredBy, which has no held fact
-
-
-def later_psx_citations() -> int:
-    """The processes a later batch adds that cite Phillips 66's annual report, besides LATER_PSX's: batch B41,
-    DSBP-DEC-0116."""
-    with (HERE.parent / "B41-hr-it-additions" / "expected-changes.csv").open(encoding="utf-8") as fh:
-        return sum("psx-10k" in [k.strip() for k in r["sources"].split(";")] for r in csv.DictReader(fh))
 
 
 def figures(pattern: str, text: str) -> list[int]:
@@ -377,14 +335,13 @@ def counts(built, restored):
     with DISPOSITIONS.open(newline="", encoding="utf-8") as fh:
         dispositions = list(csv.DictReader(fh))
     held = [r for r in dispositions if r["disposition"] == "held"]
-    with REGISTER.open(newline="", encoding="utf-8") as fh:
-        register = [r for r in csv.DictReader(fh) if r["listed_in"] not in LATER and r["key"] not in LATER_KEYS]
+    with (HERE / "source-register-snapshot.csv").open(newline="", encoding="utf-8") as stream:
+        register = list(csv.DictReader(stream))
     new = [r for r in register if r["listed_in"] == LISTED_IN]
-    psx = next(r for r in register if r["address"] == PSX)
-    value_stream = HERE.parents[1] / "ontology/value-stream/value-stream.ttl"
-    vs_citations = (len(set(d.load(value_stream).subjects(DCTERMS.source, URIRef(PSX))))
-                    if value_stream.is_file() else 0)
     g = built[0]
+    cited = set(g.objects(None, DCTERMS.source))
+    cited_rows = [r for r in register
+                  if any(URIRef(address) in cited for address in (r["address"], *r["also_cited_as"].split()))]
     procs = d.processes(g)
     restored_ids = {r["baseline_iri"] for r in restored}
     assert restored_ids <= {r["record"] for r in held}
@@ -398,9 +355,9 @@ def counts(built, restored):
         "stay": len(held) - len(restored_ids),
         "companies": companies.pop(),
         "cq39": sum(r["predicate"] in CQ39 for r in held),
-        "rows": len(register), "cited": sum(int(r["cited_by"]) > 0 for r in register),
-        "new_rows": len(new), "new_cited": sum(int(r["cited_by"]) > 0 for r in new),
-        "psx": int(psx["cited_by"]) - LATER_PSX - later_psx_citations() - len(LATER_PSX_B40) - vs_citations,
+        "rows": len(register), "cited": len(cited_rows),
+        "new_rows": len(new), "new_cited": sum(r in cited_rows for r in new),
+        "psx": len(set(g.subjects(DCTERMS.source, URIRef(PSX)))),
         "psx_new": sum(PSX in b24.source_keys(r) for r in restored),
         "processes": len(procs), "uncited": sum((p, DCTERMS.source, None) not in g for p in procs),
         "nodes": len(set(g.subjects(RDF.type, d.DSBP.CanonicalFact))),

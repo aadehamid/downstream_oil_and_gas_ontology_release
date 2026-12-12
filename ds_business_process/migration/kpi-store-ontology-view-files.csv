@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/ontology_view.py,migrate-generalized,generalized,ds_business_process/ontology/technical-graph/README.md,Use the verified package index and the deployment's own declarations and observations. Bind reviewed metrics by full measure IRI.,GOAL.md criteria 5 and 12; predecessor reader and behavior verified against ddf6b68,,,,
+kpi_store/tests/test_ontology_view.py,migrate-generalized,generalized,ds_business_process/ontology/technical-graph/README.md,"Trace the old reader tests to package selection, deployment comparison and binding checks. Keep the company fixture counts in the frozen tests.",GOAL.md criteria 5 and 12; six predecessor tests passed at ddf6b68,,,,

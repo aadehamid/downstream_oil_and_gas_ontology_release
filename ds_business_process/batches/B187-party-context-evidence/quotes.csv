@@ -1,0 +1,34 @@
+term,source,section,quote
+Organization,omg-commons-parties-20250801,Party,person or organization
+Party,omg-commons-parties-20250801,Party,person or organization
+PartyRelationship,omg-commons-parties-20250801,hasRelatedPartyRole,relates a party acting in a specific role directly to another party acting in the same or another role
+PartyRole,omg-commons-parties-20250801,PartyRole,role played by an organization or individual that may be time bound
+Person,foaf-vocabulary-099,Class: foaf:Person,The Person class represents people.
+Person,ubl-party-aggregate-23,PartyType,"A class to describe an organization, sub-organization, or individual fulfilling a role in a business process."
+agreementType,ubl-party-aggregate-23,ContractType / ContractTypeCode,"The type of this contract, expressed as a code, such as ""Cost plus award fee"" and ""Cost plus fixed fee"" from UNCEFACT Contract Type code list."
+appliesTo,uscode-15-2801-official,§2801(1)(A),"authorizes or permits a retailer or distributor to use, in connection with the sale, consignment, or distribution of motor fuel, a trademark"
+assignsBrand,uscode-15-2801-official,§2801(1)(A),"authorizes or permits a retailer or distributor to use, in connection with the sale, consignment, or distribution of motor fuel, a trademark"
+authorizesBrandAtSite,uscode-15-2801-official,§2801(1)(A),"authorizes or permits a retailer or distributor to use, in connection with the sale, consignment, or distribution of motor fuel, a trademark"
+exercisedWithin,ubl-party-aggregate-23,CustomerPartyType / SupplierAssignedAccountID,"An identifier for the customer's account, assigned by the supplier."
+forAccount,ubl-party-aggregate-23,CustomerPartyType / CustomerAssignedAccountID,"An identifier for the customer's account, assigned by the customer itself."
+fromRole,omg-commons-parties-20250801,hasRelatedPartyRole,relates a party acting in a specific role directly to another party acting in the same or another role
+identifiedBy,ubl-party-aggregate-23,PartyType / PartyIdentification,An identifier for this party.
+locatedAt,ubl-party-aggregate-23,PartyType / PostalAddress,The party's postal address.
+participatesIn,omg-commons-parties-20250801,hasPartyRole,"identifies a specific role played by some person or organization as related to a situation, agreement, contract, policy, regulation, activity or other relationship"
+paymentTerms,ubl-party-aggregate-23,PaymentTermsType / PaymentDueDate,The due date for these payment terms.
+paymentTerms,ubl-party-aggregate-23,PaymentTermsType / PaymentMeansID,An identifier for a means of payment associated with these payment terms.
+paymentTerms,ubl-party-aggregate-23,PaymentTermsType / SettlementPeriod,The period during which settlement may occur.
+plays,omg-commons-roles-20230801,playsRole,indicates a part that someone or something plays under some circumstance
+reachableAt,ubl-party-aggregate-23,PartyType / Contact,The primary contact for this party.
+relationshipType,omg-commons-parties-20250801,hasRelatedPartyRole,relates a party acting in a specific role directly to another party acting in the same or another role
+settlementDetails,ubl-party-aggregate-23,PaymentMeansType / PayeeFinancialAccount,The payee's financial account.
+settlementDetails,ubl-party-aggregate-23,PaymentMeansType / PayerFinancialAccount,The payer's financial account.
+settlementDetails,ubl-party-aggregate-23,PaymentMeansType / PaymentMeansCode,A code signifying the type of this means of payment.
+toRole,omg-commons-parties-20250801,hasRelatedPartyRole,relates a party acting in a specific role directly to another party acting in the same or another role
+transactsThrough,ubl-party-aggregate-23,CustomerPartyType / CustomerAssignedAccountID,"An identifier for the customer's account, assigned by the customer itself."
+transactsThrough,ubl-party-aggregate-23,CustomerPartyType / Party,The customer party itself.
+transactsThrough,ubl-party-aggregate-23,CustomerPartyType / SupplierAssignedAccountID,"An identifier for the customer's account, assigned by the supplier."
+validFrom,omg-commons-parties-20250801,holdsDuring,indicates a date period during which something is true
+validFrom,ubl-party-aggregate-23,PeriodType / StartDate,The date on which this period begins.
+validTo,omg-commons-parties-20250801,holdsDuring,indicates a date period during which something is true
+validTo,ubl-party-aggregate-23,PeriodType / EndDate,The date on which this period ends.

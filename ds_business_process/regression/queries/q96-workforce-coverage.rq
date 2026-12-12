@@ -1,0 +1,24 @@
+# Q96. Which activities does Human Resources cover, and which processes sit directly below it?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?definition ?process ?label WHERE {
+  proc:DSBP-P-000680 a skos:Concept ;
+      skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 1 ;
+      skos:definition ?definition .
+  FILTER(LANG(?definition) = "en")
+  FILTER NOT EXISTS { proc:DSBP-P-000680 owl:deprecated ?flag . FILTER(?flag = true) }
+
+  ?process a skos:Concept ;
+      skos:broader proc:DSBP-P-000680 ;
+      skos:inScheme mod:core ;
+      dsbp:taxonomyLevel 2 ;
+      skos:prefLabel ?label .
+  FILTER(LANG(?label) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process

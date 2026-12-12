@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+kpi_store/tests/test_intake_catalogue.py,migrate-generalized,generalized,ds_business_process/batches/B83-intake-pack/test_intake_catalogue_contract.py,"Verify the current form and fact contract, invalid question and pick-list settings, and stable resolution of earlier workbook values. The current measure classification questions replace the predecessor kind sequence.",GOAL.md done lines 5 and 10,,,,

@@ -1,0 +1,107 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/market-version-fixture/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:assessment a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/nyh-ulsd> ;
+    dsbp:assessedFor "2026-09-15T14:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:anotherAssessment a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/nyh-ulsd> ;
+    dsbp:assessedFor "2026-09-15T14:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "November 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:original a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:assessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:originalPublication ;
+    dcterms:issued "2026-09-15T10:10:00-04:00" ;
+    dsbp:externalPriceRecord ex:originalPriceRecord .
+
+ex:correction a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:assessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:correctedPublication ;
+    dcterms:issued "2026-09-15T16:00:00Z" ;
+    dsbp:correctsIssuedVersion ex:original ;
+    dsbp:externalPriceRecord ex:correctedPriceRecord .
+
+ex:high a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:assessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:highKind ;
+    dcterms:source ex:highPublication ;
+    dcterms:issued "2026-09-15T14:45:00Z" .
+
+ex:anotherDelivery a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:anotherAssessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:anotherDeliveryPublication ;
+    dcterms:issued "2026-09-15T14:50:00Z" .
+
+ex:anotherIssue a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:assessment ;
+    dcterms:publisher ex:anotherPublisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:anotherPublisherPublication ;
+    dcterms:issued "2026-09-15T14:55:00Z" .
+
+ex:methodology a dcterms:BibliographicResource ; dcterms:title "Synthetic methodology" .
+ex:originalPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic original issue" .
+ex:correctedPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic corrected issue" .
+ex:highPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic high assessment issue" .
+ex:anotherDeliveryPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue for a different delivery period" .
+ex:anotherPublisherPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue from another publisher" .
+
+ex:anotherSeries a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/usgc-jet> ;
+    dsbp:assessedFor "2026-09-15T14:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:otherSeriesIssue a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:anotherSeries ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:otherSeriesPublication ;
+    dcterms:issued "2026-09-15T14:40:00Z" .
+
+ex:dateAssessment a dsbp:MarketObservation ;
+    dsbp:observationOf <https://w3id.org/ds-bp/ontology/price/nyh-ulsd> ;
+    dsbp:assessedFor "2026-09-12T10:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026" ;
+    dsbp:priceUnit "US dollars per gallon" ;
+    dcterms:source ex:methodology ;
+    dsbp:methodologyVersion "Synthetic edition" .
+
+ex:dateOriginal a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:dateAssessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:dateOriginalPublication ;
+    dcterms:issued "2026-09-12" .
+
+ex:dateCorrection a dsbp:IssuedAssessmentVersion ;
+    dsbp:versionOfAssessment ex:dateAssessment ;
+    dcterms:publisher ex:publisher ;
+    dsbp:issuedPriceKind ex:close ;
+    dcterms:source ex:dateCorrectionPublication ;
+    dcterms:issued "2026-09-15" ;
+    dsbp:correctsIssuedVersion ex:dateOriginal .
+
+ex:otherSeriesPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic issue for a different price series" .
+ex:dateOriginalPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic original with a publication date" .
+ex:dateCorrectionPublication a dcterms:BibliographicResource ; dcterms:title "Synthetic correction with a publication date" .

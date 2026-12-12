@@ -1,0 +1,12 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping the schedule aligned with confirmed nominations. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers.
+In scope: Prepare nominations per carrier cycles and specifications | submit, confirm, and revise nominations | manage carrier allocations and prorationing effects | align the schedule with confirmed nominations
+Out of scope: Carrier pipeline scheduling and batching operation (carriers, Midstream) | movement quantity decisions (DSBP-P-000100) | physical transport (Midstream, carriers)"""@en ;
+    dsbp:keyInputFlow "confirmed capacity"@en ;
+    dsbp:primaryOutputFlow "confirmed nominations aligned to the schedule"@en .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690> skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges."@en .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> skos:definition "Take the shippers' nominations and schedule each month's shipments through the pipeline, such as in batches, and allocate capacity among shippers when they offer more than it can move."@en .

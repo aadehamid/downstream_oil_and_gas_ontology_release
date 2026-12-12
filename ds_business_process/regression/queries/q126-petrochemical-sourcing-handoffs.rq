@@ -1,0 +1,16 @@
+# Where does petrochemical feedstock sourcing sit, and which scopes cover sale and dispatch?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?sourcing ?parent ?level ?sourcingScope ?parentScope
+WHERE {
+    VALUES ?sourcing { proc:DSBP-P-000917 }
+    ?sourcing skos:broader ?parent ;
+              dsbp:taxonomyLevel ?level ;
+              skos:scopeNote ?sourcingScope .
+    ?parent skos:scopeNote ?parentScope .
+    FILTER (STRSTARTS(STR(?parentScope), "Use Source and Contract Petrochemical Feedstocks"))
+}
+ORDER BY ?sourcing ?parent

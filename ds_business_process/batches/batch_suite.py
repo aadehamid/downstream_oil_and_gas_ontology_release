@@ -8,7 +8,7 @@ ds_business_process/.
 Each batch's build_candidate.py builds on the build() of the batches it names (its PREVIOUS or BELOW line, its other
 `_load` calls and the batch folders it reads), so each batch test rebuilds its whole chain from B3. The chain does not
 follow the batch number: a core batch built in parallel is chained on the last core batch before it in merge order, so
-the core chain B37, B41, B43, B40, B47, B48, B49 ends at B49. `chain()` therefore orders the batches by what their
+the core chain B37, B41, B43, B40, B47, B48, B49, B56 follows that merge order. `chain()` therefore orders the batches by what their
 build scripts name, each after every batch it builds on, the lower number first where the scripts leave the order open.
 The newest batch is the one whose test holds RELEASE_FILES, the byte-for-byte comparison of the release files with a
 fresh build (DSBP-DEC-0050); it ends the chain, and with no such test the chain's last batch is the newest.
@@ -329,12 +329,16 @@ def freeze() -> list[str]:
 # What pytest leaves out under DSBP_FROZEN=1 ----------------------------------------------------------------------------
 
 def _calls_build(node: ast.AST) -> bool:
-    """True when the function calls a build (`build(...)`, `x.build(...)`) or starts a batch script in a process."""
+    """Detect calls to a build directly, through runpy, or in a subprocess."""
     for n in ast.walk(node):
         if isinstance(n, ast.Call):
             f = n.func
             name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
             if name == "build":
+                return True
+            if (isinstance(f, ast.Subscript) and isinstance(f.slice, ast.Constant)
+                    and f.slice.value == "build" and isinstance(f.value, ast.Call)
+                    and ast.unparse(f.value.func) == "runpy.run_path"):
                 return True
             if name in ("run", "check_call", "check_output", "Popen") and "build_candidate" in ast.unparse(n):
                 return True

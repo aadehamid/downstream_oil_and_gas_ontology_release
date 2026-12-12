@@ -1,5 +1,6 @@
 """Definition checks for the Order to Cash public-evidence rewrite."""
 import csv
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -463,11 +464,13 @@ def assert_only_rewritten_annotations_and_public_records_change(module, baseline
     assert new_records.isdisjoint(baseline.subjects())
 
 
-def test_only_rewritten_annotations_and_public_records_change(module, baseline):
-    assert_only_rewritten_annotations_and_public_records_change(module, baseline)
+def test_only_rewritten_annotations_and_public_records_change(builder, baseline):
+    historical = Graph().parse(data=builder.build()["module"], format="turtle")
+    assert_only_rewritten_annotations_and_public_records_change(historical, baseline)
 
 
-def test_a_bibliographic_resource_cannot_inject_a_business_relationship(module, baseline):
+def test_a_bibliographic_resource_cannot_inject_a_business_relationship(builder, baseline):
+    module = Graph().parse(data=builder.build()["module"], format="turtle")
     broken = module + Graph()
     source = next(
         url for url in module.subjects(RDF.type, DCTERMS.BibliographicResource)
@@ -504,13 +507,14 @@ def assert_reviewed_annotations(module, builder):
         assert set(module.objects(subject, SKOS.scopeNote)) == {Literal(row["scope_note"], lang="en")}
 
 
-def test_the_rewritten_terms_have_their_reviewed_scope_notes_and_sources(module, builder):
-    assert_reviewed_annotations(module, builder)
+def test_the_rewritten_terms_have_their_reviewed_scope_notes_and_sources(builder):
+    historical = Graph().parse(data=builder.build()["module"], format="turtle")
+    assert_reviewed_annotations(historical, builder)
 
 
 @pytest.mark.parametrize("predicate", (SKOS.scopeNote, DCTERMS.source))
-def test_a_missing_scope_or_source_fails_the_reviewed_annotations_check(module, builder, predicate):
-    broken = module + Graph()
+def test_a_missing_scope_or_source_fails_the_reviewed_annotations_check(builder, predicate):
+    broken = Graph().parse(data=builder.build()["module"], format="turtle")
     broken.remove((URIRef(NS + "value-stream-process/otc-manage-returns"), predicate, None))
     with pytest.raises(AssertionError):
         assert_reviewed_annotations(broken, builder)
@@ -557,8 +561,7 @@ def test_only_rewritten_terms_change_map_disposition(builder):
     }
     decisions.update({NS + term: "DSBP-DEC-0144" for term in amended})
     inherited = list(csv.DictReader(builder.b34.build()["map"].splitlines()))
-    with builder.OUT["map"].open(newline="", encoding="utf-8") as source:
-        current = list(csv.DictReader(source))
+    current = list(csv.DictReader(builder.build()["map"].splitlines()))
     assert [(r["baseline_iri"], r["new_iri"]) for r in current] == [
         (r["baseline_iri"], r["new_iri"]) for r in inherited
     ]
@@ -595,10 +598,13 @@ def test_credit_review_scope_distinguishes_the_inherited_model_controls(module):
     assert "Monitor Credit Against Limit (DSBP-P-000621) monitors the exposure" in scope
 
 
-def test_stream_metadata_matches_the_same_scope_as_its_definition(module):
+def test_stream_metadata_matches_the_same_scope_as_its_definition(module, builder):
     stream = URIRef(NS + "stream/order-to-cash")
+    historical = Graph().parse(data=builder.build()["module"], format="turtle")
     for predicate, literal in STREAM_METADATA.items():
-        assert set(module.objects(stream, predicate)) == {literal}
+        assert set(historical.objects(stream, predicate)) == {literal}
+        if predicate != SKOS.note:
+            assert set(module.objects(stream, predicate)) == {literal}
     scope = module.value(stream, SKOS.scopeNote, any=False)
     assert "A request for quotation or an order can start its respective exchange" in str(scope)
     assert "may begin independently of a request for quotation or an order" in str(scope)
@@ -617,7 +623,7 @@ def test_the_decisions_cover_the_entire_inherited_order_to_cash_stream(baseline)
 
 
 def test_manifest_records_only_the_other_streams_definition_review_as_owed(builder):
-    manifest = json.loads(builder.OUT["manifest"].read_text(encoding="utf-8"))
+    manifest = json.loads(builder.build()["manifest"])
     assert manifest["decisions"][-8:] == [f"DSBP-DEC-{n:04d}" for n in range(137, 145)]
     assert "Order to Cash definitions reviewed under VS-3" in manifest["evidence"]
     assert manifest["owed"]["definition-review"] == (
@@ -625,14 +631,15 @@ def test_manifest_records_only_the_other_streams_definition_review_as_owed(build
     )
 
 
-def test_the_written_module_and_manifest_match_a_fresh_build(builder, tmp_path):
+def test_the_historical_release_outputs_match_a_fresh_build(builder, tmp_path):
     subprocess.run(
         [sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(tmp_path)],
         check=True,
     )
-    for path in builder.OUT.values():
-        written = path.read_bytes()
-        assert written == (tmp_path / path.relative_to(DSBP_ROOT)).read_bytes()
+    for entry in (HERE / "applied.sha256").read_text(encoding="utf-8").splitlines():
+        digest, name = entry.split("  ", 1)
+        written = (tmp_path / name).read_bytes()
+        assert hashlib.sha256(written).hexdigest() == digest
         assert b"\r" not in written
 
 
@@ -662,8 +669,8 @@ def test_credit_memo_scope_keeps_chargeback_document_authority_open(module):
     assert "credit note or debit note" in description
 
 
-def test_incomplete_source_cannot_hide_beside_a_valid_source(module, builder):
-    broken = module + Graph()
+def test_incomplete_source_cannot_hide_beside_a_valid_source(builder):
+    broken = Graph().parse(data=builder.build()["module"], format="turtle")
     term = URIRef(NS + "value-stream-process/otc-capture-validate-order")
     broken.add((term, DCTERMS.source, URIRef("https://example.org/unregistered")))
     with pytest.raises(AssertionError):

@@ -682,15 +682,26 @@ def test_v2_fails_when_an_old_iri_stays_beside_the_new_one(baseline, rows, candi
     assert len(fails) == 1 and "old IRI is still in the candidate" in fails[0]
 
 
-def test_v2_fails_when_the_map_and_owl_deprecated_disagree(baseline, rows, candidate):
+@pytest.mark.parametrize("flag", [Literal(True), Literal("1", datatype=XSD.boolean, normalize=False)])
+def test_v2_fails_when_the_map_and_owl_deprecated_disagree(baseline, rows, candidate, flag):
     g = copy(candidate)
     live = next(r for r in rows if r["status"] == "retained")
-    g.add((URIRef(live["new_iri"]), OWL.deprecated, Literal(True)))
+    g.add((URIRef(live["new_iri"]), OWL.deprecated, flag))
     fails = d.nothing_lost(baseline, rows, g)
     assert len(fails) == 1 and "is owl:deprecated" in fails[0]
     marked = [dict(r, status="deprecated") if r is live else r for r in rows]
     assert d.nothing_lost(baseline, marked, g) == []
     assert any("is not owl:deprecated" in f for f in d.nothing_lost(baseline, marked, candidate))
+
+
+@pytest.mark.parametrize(("lexical", "missing_definition"), [("1", False), ("0", True)])
+def test_v4_checks_a_definition_according_to_the_boolean_value(baseline, lexical, missing_definition):
+    graph = copy(baseline)
+    process = next(subject for subject in d.processes(graph) if graph.value(subject, SKOS.definition))
+    graph.remove((process, SKOS.definition, None))
+    graph.set((process, OWL.deprecated, Literal(lexical, datatype=XSD.boolean, normalize=False)))
+    message = f"{d.local_id(str(process))} has no definition"
+    assert any(message in failure for failure in d.structure(graph)) == missing_definition
 
 
 def test_v3_sees_a_change_to_a_class_or_the_ontology_header(baseline, rows, candidate):
@@ -1913,3 +1924,130 @@ def test_the_command_line_reads_the_modules_questions_from_its_manifest(tmp_path
     capsys.readouterr()
     assert d.main(args) == 0
     assert "V9: pass" in capsys.readouterr().out
+
+
+def test_v9_checked_control_requires_a_valid_empty_result(tmp_path):
+    graph = rdflib.Graph()
+    query = "SELECT ?p WHERE { ?p a <urn:example:Conflict> }"
+    queries, answers = _q(tmp_path, query, "p\n")
+    checked = {"control_checked": frozenset({"q"})}
+    assert d.competency_questions(graph, queries, answers, **checked) == []
+    assert "records no rows" in d.competency_questions(graph, queries, answers)[0]
+
+    graph.add((URIRef("urn:example:record"), RDF.type, URIRef("urn:example:Conflict")))
+    assert "returns 1 rows, not the 0" in d.competency_questions(graph, queries, answers, **checked)[0]
+    graph.remove((None, None, None))
+
+    (answers / "q.csv").write_text("", encoding="utf-8")
+    assert "records no rows" in d.competency_questions(graph, queries, answers, **checked)[0]
+    (answers / "q.csv").write_text("wrong_header\n", encoding="utf-8")
+    assert "returns the variables" in d.competency_questions(graph, queries, answers, **checked)[0]
+
+
+def test_v9_empty_kpi_waiting_list_checks_the_graph_independently(tmp_path):
+    graph = rdflib.Graph()
+    query = (d.ROOT / "ds_business_process/regression/queries/q33c-waiting-links.rq").read_text(encoding="utf-8")
+    queries, answers = _q(tmp_path, query, "notation\n")
+    (queries / "q.rq").rename(queries / "q33c-waiting-links.rq")
+    (answers / "q.csv").rename(answers / "q33c-waiting-links.csv")
+    assert d.competency_questions(graph, queries, answers) == []
+
+    measure = URIRef("urn:example:measure")
+    graph.add((measure, SKOS.notation, Literal("DSBP-M-000001")))
+    graph.add((measure, SKOS.editorialNote, Literal('Waiting link: process "Example".', lang="en")))
+    assert any("returns 1 rows" in issue for issue in d.competency_questions(graph, queries, answers))
+
+    (queries / "q33c-waiting-links.rq").write_text(query.replace("Waiting link", "Wrong prefix"), encoding="utf-8")
+    assert any("the graph carries a waiting-link note" in issue
+               for issue in d.competency_questions(graph, queries, answers))
+    (answers / "q33c-waiting-links.csv").write_text("wrong_header\n", encoding="utf-8")
+    assert any("records no rows" in issue for issue in d.competency_questions(graph, queries, answers))
+
+
+def test_shared_bibliography_rejects_metadata_loss_and_preserves_citations():
+    source = URIRef("https://example.org/public-definition")
+    term = URIRef("https://example.org/term")
+    owner = rdflib.Graph()
+    owner.add((source, RDF.type, DCTERMS.BibliographicResource))
+    owner.add((source, DCTERMS.title, Literal("Public definition")))
+    owner.add((source, DCTERMS.publisher, Literal("Example publisher")))
+    owner.add((source, DCTERMS.issued, Literal("2025-01-01", datatype=XSD.date)))
+    owner.add((source, d.DSBP.accessDate, Literal("2026-11-26", datatype=XSD.date)))
+    consumer = rdflib.Graph() + owner
+    consumer.set((source, d.DSBP.accessDate, Literal("2026-11-27", datatype=XSD.date)))
+    citation = (term, DCTERMS.source, source)
+    consumer.add(citation)
+    edge = (source, DCTERMS.identifier, Literal("extra-edition-record"))
+    consumer.add(edge)
+    with pytest.raises(ValueError, match="metadata does not agree"):
+        d.reuse_public_bibliography(consumer, owner, source)
+    assert edge in consumer
+    consumer.remove(edge)
+    d.reuse_public_bibliography(consumer, owner, source)
+    assert set(consumer) == {citation}
+
+
+def test_complete_package_bibliography_validates_ownership_and_declared_dependencies():
+    source = URIRef("https://example.org/public-definition")
+    description = (source, RDF.type, DCTERMS.BibliographicResource)
+    owner = rdflib.Graph().add(description)
+    consumer = rdflib.Graph().add((URIRef("https://example.org/term"), DCTERMS.source, source))
+    graphs = {"owner": owner, "consumer": consumer}
+    direct = {"owner": set(), "consumer": {"owner"}}
+    assert d.package_bibliography(graphs, direct) == []
+    assert d.package_bibliography(graphs, {"owner": set(), "consumer": set()}) == [
+        f"consumer: declare owner as a direct bibliography dependency for {source}."
+    ]
+    consumer.add(description)
+    assert d.package_bibliography(graphs, direct) == [
+        f"{source}: bibliography is declared by consumer and owner."
+    ]
+    consumer.remove(description)
+    owner.remove(description)
+    assert d.package_bibliography(graphs, direct) == [f"consumer: no selected bibliography record for {source}."]
+
+
+def test_packaged_core_disallows_a_skipped_gate():
+    from ds_business_process.validation import dsbp_checks as checks
+
+    with pytest.raises(SystemExit) as out:
+        checks.main(["--release-tree", "/bundle", "--package-index", "/index", "--skip", "V9"])
+    assert out.value.code == 2
+
+
+def test_packaged_core_approves_only_bibliographic_stubs_of_mapped_excluded_sequences():
+    from rdflib import Graph
+    from rdflib.namespace import DCTERMS, OWL
+    from ds_business_process.validation.packaged_core import archived_stubs, prune_archived_stubs
+
+    source = URIRef("urn:example:archived-citation")
+    sequence = URIRef("https://example.org/sequence/approved-removal")
+    old = Graph()
+    old.add((source, RDF.type, DCTERMS.BibliographicResource))
+    old.add((source, DCTERMS.title, Literal("Example historical citation")))
+    old.add((sequence, DCTERMS.source, source))
+    rows = [{"baseline_iri": str(source), "new_iri": "", "status": "archived", "basis": "DSBP-DEC-0093"}]
+    facts = [{"baseline_iri": str(sequence), "new_iri": "", "status": "excluded"}]
+    assert archived_stubs(rows, facts, old, Graph()) == {str(source)}
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, [], old, Graph())
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, facts, old, old)
+
+    active_citation = (URIRef("https://example.org/active-process"), DCTERMS.source, source)
+    candidate = Graph()
+    for predicate, value in old.predicate_objects(source):
+        candidate.add((source, predicate, value))
+    candidate.add(active_citation)
+    current = set(candidate)
+    with pytest.raises(ValueError, match="no longer an unused"):
+        prune_archived_stubs(rows, facts, old, candidate)
+    assert set(candidate) == current
+
+    candidate.remove(active_citation)
+    prune_archived_stubs(rows, facts, old, candidate)
+    assert not len(candidate)
+
+    old.add((source, RDF.type, OWL.Class))
+    with pytest.raises(ValueError, match="no longer an unused"):
+        archived_stubs(rows, facts, old, Graph())

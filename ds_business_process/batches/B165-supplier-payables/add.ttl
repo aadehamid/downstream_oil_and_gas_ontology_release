@@ -1,0 +1,17 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix proc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+proc:DSBP-P-000906 a skos:Concept ;
+    dcterms:source <https://www.mpcsupplierrelations.com/content/documents/about_marathon/GP/TermsandConditions_Eff_03_18_2022.pdf> ;
+    skos:broader proc:DSBP-P-000679 ;
+    skos:changeNote "B165 adds this process under DSBP-DEC-0295."@en ;
+    skos:definition "Validate and record supplier invoices and credits, including self-billed documents where used. Resolve or refer exceptions. Obtain required payment authorization and process amounts due under applicable terms and controls."@en ;
+    skos:inScheme <https://w3id.org/mpc/ontology/modules/core> ;
+    skos:notation "DSBP-P-000906" ;
+    skos:prefLabel "Process Supplier Invoices and Payments"@en ;
+    skos:scopeNote "Match invoices to the order and receipt or service confirmation where the applicable procedure calls for those records. Apply the supported invoice route when a purchase reference is absent. Purchase order changes, physical receipt and service confirmation stay with the relevant procurement processes. Employee expense reimbursements remain outside this process. Trading payables remain within Manage AR/AP & Actuals (DSBP-P-000333) and the assigned trade settlement responsibilities. Treasury manages cash, liquidity and banking. Bank execution and payment approval follow assigned authorities."@en ;
+    dsbp:taxonomyLevel 2 .
+

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Technical Graph</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Technical Graph</span>
+  <span class="scope">DS_Business_Process module</span>
+  <nav aria-label="Documents">
+    <a href="../../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Technical Graph</h1>
+    <p class="lead">How to record asset evidence and compare a deployment with its design.</p>
+    <p class="from-line">Built from <code>README.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#record-what-ran-and-what-it-produced">Record what ran and what it produced</a></li>
+<li class="l2"><a href="#compare-a-deployment-with-its-design">Compare a deployment with its design</a></li>
+<li class="l2"><a href="#export-saved-table-discovery-evidence">Export saved table discovery evidence</a></li>
+<li class="l3"><a href="#keep-column-and-genie-evidence-with-the-discovery-graph">Keep column and Genie evidence with the discovery graph</a></li>
+<li class="l3"><a href="#add-reviewed-deployment-bindings">Add reviewed deployment bindings</a></li>
+<li class="l3"><a href="#record-layers-versions-and-runs-with-their-evidence">Record layers, versions and runs with their evidence</a></li>
+<li class="l2"><a href="#ask-questions-of-reviewed-deployment-evidence">Ask questions of reviewed deployment evidence</a></li>
+<li class="l2"><a href="#check-the-schema-visible-through-a-live-composite">Check the schema visible through a live composite</a></li>
+<li class="l3"><a href="#confirm-roles-for-the-earlier-composite-questions">Confirm roles for the earlier composite questions</a></li>
+<li class="l3"><a href="#run-a-predecessor-composite-question">Run a predecessor composite question</a></li>
+<li class="l2"><a href="#rehearse-the-technical-graph-in-rdf-stores">Rehearse the Technical Graph in RDF stores</a></li>
+<li class="l2"><a href="#plan-the-technical-graph-projection-for-neo4j">Plan the Technical Graph projection for Neo4j</a></li>
+<li class="l2"><a href="#trace-the-predecessor-workspace-discovery">Trace the predecessor workspace discovery</a></li>
+<li class="l2"><a href="#trace-the-predecessor-ontology-view">Trace the predecessor ontology view</a></li>
+<li class="l2"><a href="#trace-the-predecessor-workspace-graph-loader">Trace the predecessor workspace graph loader</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. <a href="technical-graph.ttl">Vocabulary</a> · <a href="technical-graph-shapes.ttl">Shapes</a> · <a href="manifest.json">Manifest</a></p>
+<p>Use the <a href="../../profiles/process-run/README.html">process-run profile</a> when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.</p>
+<h2 id="record-what-ran-and-what-it-produced">Record what ran and what it produced<a class="hl" href="#record-what-ran-and-what-it-produced" aria-label="Link to this section">#</a></h2>
+<ol><li>Identify the technical object and each observed version. Link a reported measure to its exact definition and the output version from which it was reported.</li><li>Record the activity that generated an output and link the activity to its builder plan. Use <code>dsbp:builtBy</code> for each designated builder. An observed run and a designated plan answer different questions.</li><li>Record derivations from output versions to the input versions that contributed to them. A run can use several inputs without every input contributing to every output.</li><li>Give each evaluated quality assertion an observation. Record the completion time of every completed builder run with a UTC offset or Z. The latest refresh query compares all completed writes by an asset's designated builders. If any of those writes lacks one usable completion time, the query leaves the asset's latest write undetermined. It distinguishes observed failures, unknown evaluations and missing checks for the writes it can date. Q46b reports checks on the exact versions behind a reported measure. Match by asset for current status and read the version IDs before applying a check to a reported measure.</li><li>If a deployment records a replacement, use <code>dcterms:replaces</code> and check the replacement links for cycles.</li></ol>
+<p>The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads each designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. <a href="../../batches/B62-technical-graph/README.md">Lineage and refresh fixtures</a> · <a href="../../batches/B62-technical-graph/README.md#replacement-and-designated-builders">Replacement and builder questions</a></p>
+<h2 id="compare-a-deployment-with-its-design">Compare a deployment with its design<a class="hl" href="#compare-a-deployment-with-its-design" aria-label="Link to this section">#</a></h2>
+<p>Use a qualified DCAT relationship with the deployment-defined design-link role to identify the design. The deployment defines a layer scheme and two layer properties. The properties assign concepts from that scheme to the design and deployed object. Use the design link, a declared production link and a process's RACI Accountable assignment to trace accountability. Questions about which deployed assistant or report serves a measure belong in the company layer under DSBP-DEC-0061. <a href="../../batches/B62-technical-graph/README.md#deployed-architecture-layers">Layer comparison</a> · <a href="../../batches/B62-technical-graph/README.md#deployed-object-accountability">Accountability</a> · <a href="../../registers/decision-register.md">Decision register</a></p>
+<p>Use the Technical Graph vocabulary in the default graph for the asset transition and deployment queries. Load KPI definitions when validating reported measures. The accountability replay also loads Core, Organization, Value Stream and Data Product. To validate its design and placement records, include the Integration vocabulary and shapes. In Q48, Q48b, Q49 and Q71, bind the <code>profile:</code> terms to the deployment’s role and layer identifiers before running on deployment data. <a href="../../regression/cases.json">Replay inputs</a></p>
+<p>Run the <a href="../../batches/B72-release-package-inputs/README.md#run-the-package-questions">package rehearsal</a> to check the saved answers with synthetic deployment records.</p>
+<h2 id="export-saved-table-discovery-evidence">Export saved table discovery evidence<a class="hl" href="#export-saved-table-discovery-evidence" aria-label="Link to this section">#</a></h2>
+<p>Use the <a href="../../projection/README.html#collect-deployment-metadata-and-lineage">scoped Databricks discovery procedure</a>. Save the report in the operator directory. Set <code>discovery_report</code> to that report, <code>deployment_namespace</code> to an HTTPS namespace you control that ends in a slash, and <code>observation_graph_file</code> to a new output file. Keep the report with the exported graph. The command reads files and makes no store connection.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/export_technical_discovery.py \
+    --discovery "$discovery_report" --namespace "$deployment_namespace" --output "$observation_graph_file"</code></pre>
+<p>The export creates one named graph under <code>observations/</code> in the deployment namespace. Its name identifies the exact input reports. The graph records their digests, observed assets and qualified direct relationships. Each reported table-lineage relationship carries the latest event time in the saved report and any associated entity identifiers. Use a discovery report collected with metric definitions to include their declared dependencies. These use a separate relationship role from reported lineage. If a definition names a source outside the collected inventory, the export retains the unresolved name on the view. <a href="https://docs.databricks.com/aws/en/admin/system-tables/lineage">Databricks lineage fields</a> · <a href="https://docs.databricks.com/aws/en/uc-semantics/metric-views/basic-modeling">Databricks metric-view sources</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/#Property:resource_qualified_relation">DCAT qualified relationships</a></p>
+<p>Keep asset versions, executions, designated builders and measure mappings in the deployment's verified records. The saved table inventory cannot establish those facts. The export keeps reported table and column relationships separate from exact version derivations. <a href="https://www.w3.org/TR/prov-o/">PROV-O entities, activities and derivation</a></p>
+<h3 id="keep-column-and-genie-evidence-with-the-discovery-graph">Keep column and Genie evidence with the discovery graph<a class="hl" href="#keep-column-and-genie-evidence-with-the-discovery-graph" aria-label="Link to this section">#</a></h3>
+<p>Column lineage retains both reported names. An endpoint links to a column when the inventory resolves it. Otherwise it links to the discovered parent table and records the name and unresolved status. The export creates column records only from the inventory. <a href="https://docs.databricks.com/aws/en/admin/system-tables/lineage">Databricks column lineage fields</a> · <a href="https://www.w3.org/TR/tabular-metadata/#columns">W3C tabular metadata</a></p>
+<p>To include a saved <a href="../../projection/README.html#collect-genie-configuration">Genie configuration report</a>, add <code>--genie-discovery "$genie_report"</code> to the export command. Use a deployment namespace for the workspace the report describes. The graph records each space's status and its configured table and metric-view sources. A name that does not resolve against the inventory remains a recorded reference. The export leaves authored SQL, example questions and workspace access details in the original operator report. Configured sources describe what the space is set up to use. <a href="https://docs.databricks.com/api/genie/v1/genie-get-space">Get Genie space</a> · <a href="https://docs.databricks.com/aws/en/genie-agents/set-up">Set up a Genie space</a></p>
+<h3 id="add-reviewed-deployment-bindings">Add reviewed deployment bindings<a class="hl" href="#add-reviewed-deployment-bindings" aria-label="Link to this section">#</a></h3>
+<p>Keep approved bindings in a JSON file with the deployment. Record the discovery file digest in <code>discovery_sha256</code>. Set <code>reference_commit</code> to the selected index commit and <code>reference_sha256</code> to the canonical reference RDF hash from the <a href="../../projection/README.html#rehearse-databricks-row-encoding-offline">offline row rehearsal</a>. Rehearse the reference dataset without an overlay to obtain that hash.</p>
+<div class="tblwrap"><table><thead><tr><th>Optional list</th><th>Fields and required evidence</th></tr></thead><tbody><tr><td><code>designs</code></td><td><code>asset</code> and <code>design</code>. The IRI must identify an active Data Product, one of its identified members, or a declared output dataset or port.</td></tr><tr><td><code>product_memberships</code></td><td><code>asset</code> and <code>product</code>. Use an active Data Product IRI in the reference or reviewed design. Record membership only when the evidence identifies the deployed asset as part of the product.</td></tr><tr><td><code>measures</code></td><td><code>asset</code>, <code>metric</code> and <code>measure</code>. The saved metric-view definition must contain the named metric. The selected KPI package's version graph must contain the active measure definition.</td></tr><tr><td><code>builders</code></td><td><code>asset</code>, <code>workspace</code>, <code>kind</code> and <code>id</code>. The discovery report must include the active Job or Pipeline definition under that identity.</td></tr><tr><td><code>replacements</code></td><td><code>asset</code> and <code>previous</code>. Both assets must appear in the inventory and the replacement links must be acyclic.</td></tr></tbody></table></div>
+<p>Use the full <code>catalog.schema.table</code> name for each asset. Append <code>--mapping "$mapping_file" --mapping-sha256 "$mapping_sha256" --release-tree "$bundle" --index "$index"</code> to the export command. The digest must identify the reviewed JSON file. For a preview, also use <code>--preview</code>.</p>
+<p>When the design belongs to a deployment, supply its reviewed Turtle and digest with <code>--design-graph "$design_graph" --design-sha256 "$design_sha256"</code>. Put that same digest in the mapping's <code>design_sha256</code> field and omit the field when no design file is supplied. Use absolute IRIs and keep reference terms and outputs outside the deployment design. Keep the Turtle with the deployment and include it when running design and accountability queries. The export checks the design references without copying the design graph or changing reference terms. <a href="../../batches/B62-technical-graph/README.md#deployed-object-accountability">Design and accountability queries</a></p>
+<p>The export uses the binding file for design, product membership, measure, builder and replacement assertions. Q47c reads the explicit product membership of the deployed asset. Include the verified design Turtle when the product is defined there. Observed lineage alone supplies none of these authorizations. When running the design and replacement questions, bind the query's <code>profile:</code> prefix to the deployment namespace followed by <code>profile/</code>.</p>
+<h3 id="record-layers-versions-and-runs-with-their-evidence">Record layers, versions and runs with their evidence<a class="hl" href="#record-layers-versions-and-runs-with-their-evidence" aria-label="Link to this section">#</a></h3>
+<p>Add a <code>layers</code> object to the reviewed mapping to compare deployment with design. In <code>concepts</code>, give each layer an <code>id</code> and <code>label</code>. In <code>actual</code>, give each assignment an <code>asset</code> and <code>layer</code> ID. In <code>declared</code>, give each assignment a <code>design</code> IRI and <code>layer</code> ID. The export uses those recorded members of the deployment's layer scheme. The layer comparison queries use the deployment-specific <code>profile:</code> prefix. <a href="../../batches/B62-technical-graph/README.md#deployed-architecture-layers">Layer questions and examples</a> · <a href="https://www.w3.org/TR/skos-reference/#schemes">SKOS schemes</a></p>
+<p>Add a <code>runtime</code> object when reviewed records identify exact versions, runs or check outcomes. Use deployment-local IDs that distinguish different records, including versions in different tables. Keep the underlying evidence with the mapping.</p>
+<div class="tblwrap"><table><thead><tr><th>Optional list</th><th>Fields</th></tr></thead><tbody><tr><td><code>source_databases</code></td><td><code>id</code> and the active <code>system</code> IRI from the reviewed deployment design or the selected reference. The optional <code>assets</code> list identifies discovered members of this database inventory.</td></tr><tr><td><code>versions</code></td><td><code>id</code> and either a discovered <code>asset</code> or a recorded <code>database</code> ID.</td></tr><tr><td><code>runs</code></td><td><code>id</code>, <code>builder</code> with <code>workspace</code>, <code>kind</code> and <code>id</code>, and a <code>status</code> IRI from the reference run-status scheme. Use <code>ended_at</code> for the recorded end time with its UTC offset. Completed runs require that time. Add <code>outputs</code> with the exact version IDs the run generated.</td></tr><tr><td><code>derivations</code></td><td><code>id</code>, exact <code>input</code> and <code>output</code> version IDs, and the <code>run</code> that generated the output.</td></tr><tr><td><code>checks</code></td><td><code>id</code> and either a discovered <code>asset</code> or a recorded <code>database</code> ID.</td></tr><tr><td><code>observations</code></td><td><code>id</code>, <code>check</code>, <code>version</code> of that asset, evaluating <code>run</code>, and reference <code>result</code> IRI. Optional <code>severity</code> uses the reference severity scheme and <code>observed_at</code> uses a timestamp with an explicit UTC offset.</td></tr><tr><td><code>reports</code></td><td><code>id</code>, reported <code>version</code>, and the exact <code>measure</code> IRI of an active definition in the selected KPI version graph.</td></tr></tbody></table></div>
+<p>Record a source database only when the reviewed evidence identifies the system whose records it holds. Name a deployment system under the deployment namespace followed by <code>systems/</code>. Give it type <code>dsbp:System</code>, one English preferred label and one reference system kind. The export keeps these identifying facts. Inventory membership identifies which assets the database contains. The same reviewed asset may appear in more than one inventory. A source snapshot gets its own runtime version ID. The deployment records any derivation from that snapshot separately. Q47c and Q46c use these system and version links to report recorded impact and quality. <a href="../../batches/B62-technical-graph/README.md#trace-deployment-impact-from-a-source-system">Source-system replay</a></p>
+<p>Only list derivations the underlying record establishes. A run can generate several versions without every input contributing to every output. The export checks the recorded derivation against the generating run, then emits the qualified version link. The layer, refresh and measure-lineage questions read these explicit assertions. <a href="https://www.w3.org/TR/prov-o/#wasDerivedFrom">PROV-O derivation and generation</a> · <a href="../../batches/B62-technical-graph/README.md">Technical Graph replay examples</a></p>
+<h2 id="ask-questions-of-reviewed-deployment-evidence">Ask questions of reviewed deployment evidence<a class="hl" href="#ask-questions-of-reviewed-deployment-evidence" aria-label="Link to this section">#</a></h2>
+<p>Use the verified package index and the reviewed Technical Graph export. Set <code>technical_sha256</code> to the digest approved for that export. Include the same design file when the export recorded one. The query checks its hash and reads the type of products named by reviewed membership links.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py \
+    q47c-source-system-deployment-impact --release-tree "$bundle" --index "$index" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256" \
+    --design "$design_turtle" --preview</code></pre>
+<p>Use <code>--preview</code> for a marked preview. Use <code>--system</code> or <code>--measure</code> with an exact IRI to restrict the answer. Replacement coverage accepts the system filter. Choose Q46c for source-chain quality or Q48c for recorded replacement coverage. JSON records the selected commit, input digests, filters, time, columns and rows. Use <code>--format csv</code> to print the rows for a spreadsheet.</p>
+<p>For Q46d, also supply <code>--governance</code> and <code>--governance-sha256</code> with the reviewed N-Quads and its expected digest. Use one named graph under the deployment namespace followed by <code>governance/</code>. Use the deployment's <code>profile/governanceReasons</code> scheme. The query reads rights statements and linked policy topics for systems, assets and versions in the Technical Graph. The original governance graph supplies the policy rules and context for any separate evaluation. The command works on saved inputs. Live composite schema discovery, confirmation and runtime access verification remain part of the predecessor runner migration.</p>
+<h2 id="check-the-schema-visible-through-a-live-composite">Check the schema visible through a live composite<a class="hl" href="#check-the-schema-visible-through-a-live-composite" aria-label="Link to this section">#</a></h2>
+<p>Use an operator login with read-only access to the approved Neo4j Enterprise composite and both named constituents. Keep that login and the schema reports outside the checkout and release. The login names the composite in <code>NEO4J_DATABASE</code>. Give each constituent by its unqualified alias.</p>
+<p>Read the visible labels, properties and relationship paths with <code>check_composite_schema.py capture</code>. Save the JSON, confirm the constituent database identities, and review the schema with the deployment owner. The approval should pin the exact file digest. Run <code>check</code> against that file before using the live mapping.</p>
+<pre><code class="lang-sh">uv run --no-project --with neo4j==6.4.1 --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/check_composite_schema.py check \
+    --release-tree "$bundle" --login "$composite_login" \
+    --reference-alias "$reference_alias" --governance-alias "$governance_alias" \
+    --approved-schema "$approved_schema" --approved-sha256 "$approved_sha256"</code></pre>
+<p>For capture, replace <code>check</code> with <code>capture</code> and omit the approved schema and digest options. A matching check exits 0. A change in a recorded constituent or its visible schema exits 1. An invalid approval file, missing access or failed read exits 2. Each capture uses one read transaction with a 120-second timeout and fixed, parameterized queries. The capture records visible node labels, property keys by node label and directed relationship types between labeled nodes. Review relationship properties, property types, unlabeled nodes, indexes and constraints separately if the deployment relies on them. Check permissions with the operator and review the meaning of mapped roles. The two constituents may have independent update timing. Live query execution and Enterprise target verification remain open. <a href="https://neo4j.com/docs/cypher-manual/current/clauses/use/">Neo4j composite USE</a> · <a href="https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info">Neo4j database information</a> · <a href="https://neo4j.com/docs/python-manual/current/transactions/">Neo4j read transactions</a></p>
+<h3 id="confirm-roles-for-the-earlier-composite-questions">Confirm roles for the earlier composite questions<a class="hl" href="#confirm-roles-for-the-earlier-composite-questions" aria-label="Link to this section">#</a></h3>
+<p>Use the captured schema and its reviewed SHA-256. The proposal uses observed label names, keys and directed relationship types. If it finds more than one plausible name or path, it leaves that role blank. Use the <a href="../../batches/B72-release-package-inputs/composite_question_roles.py">role definitions</a> to verify what each selected item represents in its constituent graph.</p>
+<p>Run <code>confirm_composite_roles.py propose</code> with <code>--schema</code> and <code>--schema-sha256</code>. Save the JSON in the operator directory. Review its <code>bindings</code> against the source evidence. Fill every required role. For a path, supply the ordered list of observed triples. Each triple gives the start label, relationship type and end label in that order. When separate routes are approved, give a list of those paths. The question checks each candidate path against a whole approved route.</p>
+<p>Verify the reviewed map with its recorded digest.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/confirm_composite_roles.py verify \
+    --schema "$approved_schema" --schema-sha256 "$approved_sha256" \
+    --mapping "$role_mapping" --mapping-sha256 "$role_mapping_sha256"</code></pre>
+<p>The command verifies names, label scope and path continuity against the exact approved capture. The question runner checks the same schema before it reads an answer.</p>
+<h3 id="run-a-predecessor-composite-question">Run a predecessor composite question<a class="hl" href="#run-a-predecessor-composite-question" aria-label="Link to this section">#</a></h3>
+<p>Use the indexed reference release, the reviewed capture and role map, and a read-only login for the approved Enterprise composite. Use <code>plan</code> to see the fixed query and parameters before connecting. Use <code>q1</code> for migration coverage, <code>q4</code> for source impact, <code>q6</code> for measure lineage and a governance table sample, or <code>q7</code> for dependencies matched by policy or classification search terms. Keep the plan and answer in the restricted operator directory.</p>
+<p>Supply question parameters in a JSON object. Give <code>system</code> for Q4 and <code>kpi</code> for Q6. Q1 accepts an optional <code>system</code> code. Q6 accepts a nonnegative <code>sample</code> size. Q7 accepts a list of <code>terms</code>.</p>
+<pre><code class="lang-sh">uv run --no-project --with neo4j==6.4.1 --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshacl==0.40.2 --with openpyxl==3.1.5 --with sqlglot==30.31.0 --with pyyaml==6.0.3 python -B \
+    ds_business_process/batches/B72-release-package-inputs/run_composite_question.py ask q4 \
+    --release-tree "$bundle" --login "$composite_login" \
+    --schema "$approved_schema" --schema-sha256 "$approved_sha256" \
+    --mapping "$role_mapping" --mapping-sha256 "$role_mapping_sha256" --parameters "$question_parameters"</code></pre>
+<p>For <code>plan</code>, omit the release tree and login. For <code>ask</code>, the runner compares the observed constituent identities and schema with the approved capture inside the answer's read transaction. It refuses to run the question if they differ. JSON includes the answer columns, the reviewed file digests and the query parameters. Use <code>--format csv</code> to save the answer rows as a spreadsheet.</p>
+<p>The composite templates retain the predecessor's deployment conventions. Q1's name matches are candidates for replacement review, and Q7's search matches need a governance review before anyone treats them as policy applicability. Use the <a href="#ask-questions-of-reviewed-deployment-evidence">saved-evidence queries</a> for explicitly reviewed replacements or governance identifiers. Live Enterprise execution of these templates still needs rehearsal.</p>
+<p>The <a href="../../batches/B72-release-package-inputs/test_composite_question_integration.py">synthetic integration test</a> expects a disposable Enterprise composite named <code>dsbp-fixture</code>, with <code>reference</code> and <code>governance</code> aliases to separate fixture databases. In an approved rehearsal on a fresh disposable server, run the <a href="../../batches/B72-release-package-inputs/composite-question-fixtures/setup.cypher">setup script</a> against the system database. Apply the <a href="../../batches/B72-release-package-inputs/composite-question-fixtures/reference.cypher">reference fixture</a> and <a href="../../batches/B72-release-package-inputs/composite-question-fixtures/governance.cypher">governance fixture</a> to their corresponding databases. Point <code>DSBP_COMPOSITE_TEST_LOGIN</code> to an operator file for a read-only login to that composite, then run the integration test. The test checks both governance routes and all four answers. It uses the prepared fixture and skips when no login is set.</p>
+<h2 id="rehearse-the-technical-graph-in-rdf-stores">Rehearse the Technical Graph in RDF stores<a class="hl" href="#rehearse-the-technical-graph-in-rdf-stores" aria-label="Link to this section">#</a></h2>
+<p>Use the export with a reviewed mapping. Set <code>technical_dataset</code> to its N-Quads file and <code>technical_sha256</code> to the reviewed file digest. Use the same reference tree and index as the export. The command checks the reference binding, the named graph and the Technical Graph shapes against that package. It checks that implemented and reported measures have active definitions in the selected KPI version graph. A marked preview is for rehearsal.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/technical_rdf_stores.py load \
+    --release-tree "$bundle" --index "$index" --technical-dataset "$technical_dataset" \
+    --technical-sha256 "$technical_sha256" --plan</code></pre>
+<p>The file-only plan encodes the selected RDF into Databricks row format, reads it back and compares graph hashes and counts. Add <code>--preview</code> for a marked preview. If the reference selection has a fixed Logical Model overlay, supply its <code>--model-dataset</code> and reviewed <code>--model-sha256</code> in every Technical Graph operation.</p>
+<p>For an approved Databricks operation, use the <a href="../../projection/README.html#first-databricks-load">owner's indexed package notebook</a>. The notebook checks, replaces, and resets the selected Technical Graph with the same RDF content comparison. The owner runs the first target load after approval.</p>
+<p>For a <a href="../../projection/README.html#rehearse-the-release-in-fuseki">disposable Fuseki rehearsal</a>, load the indexed reference and the fixed model overlay first. Use <code>--dataset "$dataset"</code> in place of <code>--plan</code>, with <code>dataset</code> set to the disposable loopback URL. For an approved operation on the dedicated deployment Fuseki dataset, the named operator runs the same command from the host that exposes its loopback endpoint. Use the saved reviewed selection and keep exclusive write access during the comparison and update. The release owner approves the target and operation before the connection.</p>
+<div class="tblwrap"><table><thead><tr><th>Action</th><th>Required state and inputs</th></tr></thead><tbody><tr><td><code>load</code></td><td>Use the reviewed graph. The dataset must match the fixed base or already contain the exact selected graph.</td></tr><tr><td><code>check</code></td><td>Use the reviewed graph. The check compares live content with the base and selected overlay.</td></tr><tr><td><code>replace</code></td><td>Use the new reviewed graph and add <code>--previous-technical-dataset</code> and <code>--previous-technical-sha256</code> for the exact overlay already present in the same deployment.</td></tr><tr><td><code>reset</code></td><td>Use the graph to remove. The result retains the exact reference and fixed Logical Model graphs.</td></tr></tbody></table></div>
+<p>Save the reports for the live load, check, replacement and reset. If a check fails, compare content with the expected selection before repeating a write. Keep the deployment design file alongside the evidence for design and accountability queries. <a href="https://jena.apache.org/documentation/fuseki2/fuseki-config-endpoint.html">Fuseki Graph Store Protocol</a></p>
+<h2 id="plan-the-technical-graph-projection-for-neo4j">Plan the Technical Graph projection for Neo4j<a class="hl" href="#plan-the-technical-graph-projection-for-neo4j" aria-label="Link to this section">#</a></h2>
+<p>Use the same reviewed Technical Graph selection and the output directory from the <a href="../../projection/README.html">offline reference projection</a>. Set <code>projection</code> to the directory containing the projection receipt.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglot==30.31.0 --with pyyaml==6.0.3 --with pyshacl==0.40.2 python -B \
+    ds_business_process/batches/B72-release-package-inputs/project_technical_graph.py \
+    --release-tree "$bundle" --index "$index" --projection "$projection" \
+    --technical-dataset "$technical_dataset" --technical-sha256 "$technical_sha256"</code></pre>
+<p>Add <code>--preview</code> for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. Save the JSON with the evidence. The plan can link to reference nodes whose IRIs appear as subjects in the verified projection. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.</p>
+<p>Neo4j reserves <code>_neo4j/</code> within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.</p>
+<h2 id="trace-the-predecessor-workspace-discovery">Trace the predecessor workspace discovery<a class="hl" href="#trace-the-predecessor-workspace-discovery" aria-label="Link to this section">#</a></h2>
+<p>The <a href="../../migration/databricks-discovery-files.csv">discovery ledger</a> traces the former workspace reader and tests. The current procedures save table inventory and Genie configuration as separate operator reports. The <a href="../../projection/README.html#collect-deployment-metadata-and-lineage">workspace collection guide</a> gives the prerequisites and scoped call.</p>
+<div class="tblwrap"><table><thead><tr><th>Earlier coverage</th><th>Current procedure and evidence</th></tr></thead><tbody><tr><td>Inventory tables and columns, keep spelling and order, and apply catalog and skip settings</td><td>List each approved <code>catalog.schema</code> pair before collection. Supply both lineage endpoint schemas when a comparison needs both. The <a href="../../batches/B72-release-package-inputs/test_discover_databricks.py">collector tests</a> cover scope, inventory, column order, lineage endpoints and Spark rows.</td></tr><tr><td>Capture Genie sources, snippets and example SQL and handle inaccessible spaces</td><td>Run the <a href="../../projection/README.html#collect-genie-configuration">separate Genie capture</a>. Use its reported sources to review the inventory scope before collecting any additional schema. The <a href="../../batches/B72-release-package-inputs/test_discover_genie.py">Genie tests</a> cover explicit IDs, pagination, serialized definitions and unreadable spaces.</td></tr><tr><td>Read metric-view descriptions and keep failed descriptions visible</td><td>Select metric definitions in the scoped collector. The tests distinguish a successful response from malformed definitions, identity mismatches and read failures. Use the <a href="../../batches/B72-release-package-inputs/test_interpret_metric_views.py">metric interpretation checks</a> before using the reported SQL as dependency evidence.</td></tr><tr><td>Keep the newest observed event and current builder under the exact identifier</td><td>The collector records UTC epoch microseconds. Its tests check distinct workspace and case-sensitive builder identifiers, current names and deletions. The <a href="../../batches/B72-release-package-inputs/test_compare_deployment.py">comparison tests</a> exercise time zone conversion and microsecond ordering.</td></tr><tr><td>Identify potential replacements and renamed columns</td><td>Review the scoped comparison report and record accepted replacements and corrections. The <a href="../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py">mapping tests</a> require explicit bindings against the exact saved inputs. The current operator review replaces the historical catalog and layer naming rule.</td></tr></tbody></table></div>
+<p>The predecessor, its original fixture and the historical report format remain at the pinned Git commit for replay. The release procedures use the current report formats and record the operator's selected scope.</p>
+<h2 id="trace-the-predecessor-ontology-view">Trace the predecessor ontology view<a class="hl" href="#trace-the-predecessor-ontology-view" aria-label="Link to this section">#</a></h2>
+<p>The <a href="../../migration/kpi-store-ontology-view-files.csv">ontology view ledger</a> traces the old package reader and its tests. The 1.2 reader selected the newest package folders, extracted the expected Databricks objects from the Data Product RDF, and supplied KPI labels for the Genie filter comparison.</p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor behavior</th><th>Current procedure and checks</th></tr></thead><tbody><tr><td>Select package versions and read the release name</td><td>Use the exact index for the <a href="../../HOW-TO-UPDATE.html#check-a-replacement-bundle">selected bundle</a>. The <a href="../../batches/B72-release-package-inputs/test_b72_release_package_inputs.py">package input tests</a> check the index, manifest bytes, bundle identity and version rules.</td></tr><tr><td>Read platform objects, columns and their sources</td><td>Declare expected names, columns and direct table links in the <a href="../../projection/README.html#compare-intended-and-observed-deployment-metadata">deployment comparison inputs</a>. The comparison requires each declared link to connect two distinct declared tables. Review column lineage in the saved observations. The <a href="../../batches/B72-release-package-inputs/test_compare_deployment.py">comparison tests</a> check identity, column and lineage evidence.</td></tr><tr><td>Read layers and measure links from Data Product, then look up measure labels by IRI suffix</td><td>Record layer assignments in the <a href="#record-layers-versions-and-runs-with-their-evidence">reviewed mapping</a>. In the <a href="#add-reviewed-deployment-bindings">deployment bindings</a>, each measure binding identifies a metric in the saved definition and the full IRI of an active measure in the selected KPI version graph. Review Genie configuration separately as recorded workspace evidence. The <a href="../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py">binding tests</a> cover active measure resolution and reject a measure typed only in another reference graph.</td></tr></tbody></table></div>
+<p>The six original tests remain at the frozen commit for replay. Their counts of 33 objects, 40 table links and eight columns describe the 1.2 deployment fixture. Current counts come from the selected deployment inputs and observations.</p>
+<h2 id="trace-the-predecessor-workspace-graph-loader">Trace the predecessor workspace graph loader<a class="hl" href="#trace-the-predecessor-workspace-graph-loader" aria-label="Link to this section">#</a></h2>
+<p>The <a href="../../migration/technical-graph-files.csv">migration ledger</a> records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.</p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor responsibility</th><th>Current procedure and checks</th></tr></thead><tbody><tr><td>Inventory tables, views, columns and Genie sources and retain observed lineage</td><td><a href="#export-saved-table-discovery-evidence">Export saved discovery</a> and <a href="../../batches/B72-release-package-inputs/test_export_technical_discovery.py">test the scoped capture</a>. Set the workspace inventory scope explicitly. The exporter keeps the observed name and time precision and records sources inside that scope.</td></tr><tr><td>Match design names and record layers, replacement, builders, freshness and measures</td><td><a href="#add-reviewed-deployment-bindings">Add reviewed deployment bindings</a>. The <a href="../../batches/B72-release-package-inputs/test_technical_deployment_mapping.py">mapping tests</a> and <a href="../../batches/B72-release-package-inputs/test_technical_execution_evidence.py">execution tests</a> check explicit identities, layer assignments, run times, output versions, designated builders and measure links. Keep deployment choices and evidence with the captured workspace data.</td></tr><tr><td>Verify exact bytes and shape conformance before storing the graph</td><td><a href="#rehearse-the-technical-graph-in-rdf-stores">Check the reviewed RDF selection</a>. The <a href="../../batches/B72-release-package-inputs/test_technical_rdf_stores.py">RDF store tests</a> check the named graph, selection hash and shapes against the pinned reference. The predecessor's <code>jena_apart</code> identified Technical Graph names so its reference checker could omit them. The indexed check verifies separate graph names and compares the full declared selection, with the Technical Graph included when selected.</td></tr><tr><td>Project nodes and relationships, load the selected graph and observe its content in Neo4j</td><td><a href="#plan-the-technical-graph-projection-for-neo4j">Plan the Neo4j rows</a>, <a href="../../projection/README.html#rehearse-a-technical-graph-overlay">rehearse both Neo4j copies</a>, and <a href="../../projection/README.html#change-a-reviewed-technical-graph-overlay">follow the owner-approved operator procedure</a>. The <a href="../../batches/B72-release-package-inputs/test_project_technical_graph.py">row tests</a> check complete reconstruction of the RDF assertions. The rehearsal checks content hashes and endpoints after load, replacement and reset.</td></tr><tr><td>Write and verify the named graph in Fuseki and Databricks</td><td><a href="#rehearse-the-technical-graph-in-rdf-stores">Rehearse with disposable Fuseki</a> and <a href="../../projection/README.html#first-databricks-load">encode and verify the Databricks table in the indexed package notebook</a>. The <a href="../../batches/B72-release-package-inputs/test_databricks_technical_overlay.py">notebook tests</a> check reviewed selection, staging, content comparison and guarded operations. The operator runs approved loads on the dedicated Fuseki host. The first Databricks target load stays with the release owner.</td></tr><tr><td>Check the same deployment across stores</td><td><a href="../../projection/README.html#compare-the-store-check-reports">Compare the saved store reports</a>. The <a href="../../batches/B72-release-package-inputs/test_sync_store_reports.py">comparison tests</a> retain the check for each reported store and detect absent observations and changed content or scope.</td></tr></tbody></table></div>
+<p>The predecessor's archived tests used a fixed workspace inventory, fixed package versions and private environment settings. The release procedure uses the reviewed reference package and explicit deployment inputs. The rehearsal evidence records the selected files and deployment, and distinguishes live disposable store checks from the Databricks simulation.</p>
+<p>The frozen <code>kpi_store/tests/test_tech_graph.py</code> suite at <code>ddf6b68</code> ran 40 tests. The table uses their order in that file to trace the earlier assertions.</p>
+<div class="tblwrap"><table><thead><tr><th>Tests</th><th>Current coverage</th></tr></thead><tbody><tr><td>1–2</td><td>The <a href="../../batches/B72-release-package-inputs/test_indexed_projection.py">indexed package tests</a> validate the selected records and reject altered evidence. Keep earlier issued packages with the predecessor.</td></tr><tr><td>3–15, 17–18, 21–22</td><td>The discovery and binding tests linked above cover class and relationship roles, configured scope, case-sensitive builder identity and explicit design, layer, replacement and measure bindings. The named scope replaces the predecessor defaults for selection. Unresolved names remain evidence.</td></tr><tr><td>16, 23–25</td><td><a href="../../batches/B72-release-package-inputs/test_discover_databricks.py">Discovery tests</a> keep timestamps at microsecond precision. The execution tests and Q46a compare confirmed write times. Malformed reviewed runtime times are refused. A missing time leaves the latest write undetermined for that asset.</td></tr><tr><td>19–20, 26–30</td><td>The exporter tests cover Genie sources, explicit scope, original names, deterministic capture and declined or incomplete readings. Workspace configuration text and authored examples stay in the operator reports. Capture identity comes from input digests and observation times.</td></tr><tr><td>31–35</td><td>The RDF and Neo4j row tests check shapes, exact file digests and reconstructable projected statements. The disposable Neo4j rehearsal checks the actual overlay marker and rejects a mismatched selection.</td></tr><tr><td>36–40</td><td>The notebook tests exercise scoped Delta staging, digest checks, refusal of content drift and overlay-only operations. The indexed notebook binds the verifier to the selected checkout. The report comparison preserves the difference between a simulated Databricks observation and a target check.</td></tr></tbody></table></div>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

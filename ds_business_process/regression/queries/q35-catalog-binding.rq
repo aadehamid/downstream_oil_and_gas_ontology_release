@@ -1,0 +1,23 @@
+# Q35. Which catalogue entries point to an active measure definition in the KPI package?
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?catalogueEntry ?relation ?measure WHERE {
+  ?catalogueEntry a dcat:CatalogRecord ; foaf:primaryTopic ?topic ; dcterms:references ?measure .
+  FILTER(isIRI(?catalogueEntry) && isIRI(?topic) && ?topic != ?catalogueEntry && ?topic != ?measure)
+  FILTER NOT EXISTS { ?catalogueEntry foaf:primaryTopic ?otherTopic . FILTER(!sameTerm(?otherTopic, ?topic)) }
+  FILTER NOT EXISTS { ?catalogueEntry owl:deprecated ?retiredEntry . FILTER(?retiredEntry = true) }
+  FILTER(isIRI(?measure) && REGEX(STR(?measure), "^https://w3id[.]org/ds-bp/ontology/measure/DSBP-M-[0-9]{6}$"))
+  GRAPH <https://w3id.org/ds-bp/ontology/modules/kpi> {
+    <https://w3id.org/ds-bp/ontology/modules/kpi> a owl:Ontology .
+    dsbp:Measures a skos:ConceptScheme .
+    ?measure a dsbp:MeasureDefinition, skos:Concept ; skos:inScheme dsbp:Measures .
+    FILTER NOT EXISTS { ?measure owl:deprecated ?inactive . FILTER(?inactive = true) }
+  }
+  BIND(dcterms:references AS ?relation)
+}
+ORDER BY ?catalogueEntry ?measure

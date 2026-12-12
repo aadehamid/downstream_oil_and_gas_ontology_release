@@ -1,6 +1,6 @@
 # Batch B34: the value-stream module
 
-This page records the B34 build and its figures at that batch. [B57](../B57-order-to-cash/README.md) supersedes B34's live Order to Cash definitions and writes the current module, term map, approved list, manifest and changelog.
+This page records the B34 build and its figures at that batch. [B57](../B57-order-to-cash/README.md) records the Order to Cash definition review. [B58](../B58-commercial-hydrocarbon-lifecycle/README.md) builds the current module on B57.
 
 This batch brings 1.2's value-stream module across to the new namespace, through the ontology skill's `references/new-module.md`, the second module after the core. It follows the migration path for the lane module (DSBP-DEC-0102). DSBP-DEC-0133 limits the candidate to the two inherited streams.
 
@@ -82,8 +82,8 @@ The retail term cites the EIA gasoline price page, WorkSafeBC and NIST Handbook 
 `migration/value-stream-files.csv` holds the module's 25 rows: 13 migrate-generalized and 12 superseded, in the columns, disposition values and kinds of the full files map's draft (`wave1/files/files.csv`). 11 rows name what this batch built.
 
 - 1.2's value-stream builder, source graph, vocabulary, shapes and test are superseded by this batch's script, module, shapes and test.
-- 1.2's two process-authority JSON files and the schema keep the draft's values: they migrate generalized, but this batch does not build them, since migrating files still read them.
-- 1.2's module README and its HTML, and the release's catalog and JSON-LD, migrate too; they are built later.
+- The two process-authority JSON files and their schema are available through the [Value Stream export](../../process-authority/README.md).
+- The generalized module guide is available in Markdown and HTML. The catalog and JSON-LD are built with the release.
 - The 7 rows of the module's release history (its change log and release 1.1.0) are superseded. They cite HC-3, the owner's card: "Exclude, note the predecessor".
 
 The module's new change log opens with one line naming 1.2's value-stream release 1.2.0 and the migration map, as HC-3 asks.

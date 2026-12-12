@@ -1,0 +1,8 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+aspice,https://vda-qmc.de/wp-content/uploads/2023/12/Automotive-SPICE-PAM-v40.pdf,Automotive SPICE Process Reference Model and Process Assessment Model,VDA Quality Management Center,"Version 4.0, §3.1",2023-11-29,2026-12-08,1,industry standard
+nasa-ccb-deferral,https://www.nasa.gov/wp-content/uploads/2026/06/eng-ccb-0001-rev-1-facilities-systems-equipment-and-utilities-configuration-control-board-plan.pdf?emrc=6ae4d63141294,"Facilities, Systems, Equipment and Utilities Configuration Control Board Plan",NASA,"ENG-CCB-0001 revision 1, §4.4",,2026-12-08,2,public governance procedure
+apics-cpim-horizon,https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf,APICS CPIM Learning System,APICS,"Version 6.2, 2020 edition, exhibit 1-18",,2026-12-08,2,industry training publication
+gleif-lei-issuer,https://www.gleif.org/en/organizational-identity/become-an-lei-issuer,Become an LEI Issuer,Global Legal Entity Identifier Foundation,Publisher page as read 2026-12-08,,2026-12-08,1,identifier authority guidance
+gleif-lei-cdf-31,https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd,LEI Common Data File Format Schema,Global Legal Entity Identifier Foundation,"LEI-CDF 3.1, 2021-03-04",2021-03-04,2026-12-08,1,identifier standard schema
+gs1-epcis-200,https://ref.gs1.org/standards/epcis/2.0.0/,EPCIS Standard,GS1,"Release 2.0, June 2022, §7.3.6.3",,2026-12-08,1,standard
+gs1-cbv-200,https://ref.gs1.org/standards/cbv/2.0.0/,Core Business Vocabulary Standard,GS1,"Release 2.0, June 2022, §7.3",,2026-12-08,1,standard

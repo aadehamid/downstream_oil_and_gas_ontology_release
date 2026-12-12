@@ -1,0 +1,21 @@
+term,source,section,quote
+MeasureLink,https://www.w3.org/TR/vocab-ssn/,"§4.3.2.2, sosa:Observation",Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest.
+ValueStreamProcess,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§10.3.6, Call Activity",A Call Activity identifies a point in the Process where a global Process or a Global Task is used.
+ValueStreamProcess,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 5, Value Stream","Represents a sequence of activities that create an overall result for a customer, stakeholder, or end user."
+alignsToProcessGroup,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 13, Grouping",The grouping element aggregates or composes concepts that belong together based on some common characteristic.
+feeds,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§10.4.1, Data Output",A Data Output is a declaration that a particular kind of data can be produced as output of the InputOutputSpecification.
+feeds,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Flow",Represents transfer from one element to another.
+hasProcess,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Composition",Represents that an element consists of one or more other concepts.
+hasStage,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Composition",Represents that an element consists of one or more other concepts.
+informs,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§9.4, Message Flow",A Message Flow is used to show the flow of Messages between two Participants
+informs,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Flow",Represents transfer from one element to another.
+loopsTo,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§10.3.8, Loop Characteristics",The StandardLoopCharacteristics class defines looping behavior based on a boolean condition.
+measure,https://www.w3.org/TR/vocab-ssn/,"§4.3.2.2, sosa:Observation",Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest.
+measureLink,https://www.w3.org/TR/vocab-ssn/,"§4.3.2.2, sosa:Observation",Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest.
+outcome,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§10.5.3, End Event",the End Event indicates where a Process will end.
+outcome,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 3, Outcome","Represents an end result, effect, or consequence of a certain state of affairs."
+realizes,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 2, Realization","Represents that an element plays a critical role in the creation, achievement, sustenance, or operation of a more abstract element."
+relationship,https://www.w3.org/TR/vocab-ssn/,"§4.3.2.2, sosa:Observation",Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest.
+trigger,https://www.omg.org/spec/BPMN/2.0.2/PDF,"§10.5.2, Start Event",the Start Event indicates where a particular Process will start.
+usesCapability,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 5, Capability","Represents an ability that an active structure element, such as an organization, person, or system, possesses."
+usesCapabilityInStream,https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf,"PDF page 5, Capability","Represents an ability that an active structure element, such as an organization, person, or system, possesses."

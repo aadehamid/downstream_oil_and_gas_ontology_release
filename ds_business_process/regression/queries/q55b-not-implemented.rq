@@ -1,0 +1,9 @@
+# Q55b. Which logical entities have no recorded implementation?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?model ?entity WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model .
+  FILTER NOT EXISTS { ?entity dsbp:implementedBy ?implementation }
+}
+ORDER BY ?model ?entity

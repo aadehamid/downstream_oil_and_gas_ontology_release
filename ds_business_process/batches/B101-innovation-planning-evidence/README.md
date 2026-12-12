@@ -1,0 +1,5 @@
+# Innovation planning evidence
+
+DSBP-DEC-0225 attaches Aramco's downstream research priorities to Identify Market Needs. Petrobras's refinery decarbonization report provides comparisons for prioritizing needs and developing an implementation plan. Its preliminary unit roadmaps and cost estimates concern refinery decarbonization. Direct evidence for an approval-ready R&D plan, including resources, dependencies, sequencing and collaboration, remains open. Cost estimates provide planning input to investment decisions.
+
+The three processes keep their placement and scope. Market Sensing remains open for public evidence. The research notes keep Aramco's pilot tests with later technical evaluation and the SOCAR Türkiye and Tüpraş examples with feasibility and collaboration. The research notes document those uses. [Primary publications and claim limits](../../research/module-coverage-review.md#innovation-needs-and-implementation-plans) · [Decision register](../../registers/decision-register.md) · [Expected results](expected-results.md)

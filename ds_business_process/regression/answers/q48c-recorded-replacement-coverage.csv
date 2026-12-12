@@ -1,0 +1,7 @@
+system,layer,inventoriedAssets,assetsWithRecordedReplacement
+https://example.org/replacement-coverage/meteringSystem,https://example.org/deployment-profile/curated,2,1
+https://example.org/replacement-coverage/meteringSystem,https://example.org/deployment-profile/reported,2,1
+https://example.org/replacement-coverage/meteringSystem,https://example.org/deployment-profile/serving,2,0
+https://example.org/replacement-coverage/planningSystem,https://example.org/deployment-profile/curated,0,0
+https://example.org/replacement-coverage/planningSystem,https://example.org/deployment-profile/reported,0,0
+https://example.org/replacement-coverage/planningSystem,https://example.org/deployment-profile/serving,0,0

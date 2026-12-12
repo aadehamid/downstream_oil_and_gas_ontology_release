@@ -1,0 +1,3 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/release/shapes.ttl,superseded,excluded,ds_business_process/ontology/core/core-shapes.ttl,Use the current Core release shape source.,DSBP-DEC-0031 and the Core validation gate,,,,
+business_architecture/ontology/releases/core/2.4.0/shapes.ttl,migrate-generalized,rebuilt,releases/core/shapes.ttl,Package the current Core shape graph with the selected Core version.,DSBP-DEC-0031 and the Core validation gate,,,,

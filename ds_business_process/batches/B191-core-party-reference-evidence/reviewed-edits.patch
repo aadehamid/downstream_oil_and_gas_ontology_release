@@ -1,0 +1,324 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index def323a1..5483eb8e 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -1,10 +1,13 @@
+ https://cnrgfleet.com/cardlock-fueling
++https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd
+ https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd
+ https://oecd.org/content/dam/oecd/en/publications/reports/2013/11/competition-in-road-fuel_24734d9e/272e3238-en.pdf
+ https://pidx.org/wp-content/uploads/product-codes/PIDX-ProductCodes-Latest.xlsx
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/DebtAndEquities/Guaranty.rdf
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FBC/ProductsAndServices/ClientsAndAccounts.rdf
+ https://raw.githubusercontent.com/edmcouncil/fibo/master/FND/Agreements/Contracts.rdf
++https://ref.gs1.org/standards/cbv/2.0.0/
++https://ref.gs1.org/standards/epcis/2.0.0/
+ https://uscode.house.gov/us/usc/t15/s2801/
+ https://uscode.house.gov/us/usc/t15/s2802/
+ https://w3id.org/ds-bp/ontology/Address
+@@ -23,6 +26,7 @@ https://w3id.org/ds-bp/ontology/Product
+ https://w3id.org/ds-bp/ontology/Site
+ https://w3id.org/ds-bp/ontology/SiteBrandAssignment
+ https://w3id.org/ds-bp/ontology/accountFacet
++https://w3id.org/ds-bp/ontology/addressUsage
+ https://w3id.org/ds-bp/ontology/agreement-type
+ https://w3id.org/ds-bp/ontology/agreement-type/brand-license
+ https://w3id.org/ds-bp/ontology/agreement-type/fuel-supply
+@@ -33,6 +37,7 @@ https://w3id.org/ds-bp/ontology/atSite
+ https://w3id.org/ds-bp/ontology/authorizesBrandAtSite
+ https://w3id.org/ds-bp/ontology/classValue
+ https://w3id.org/ds-bp/ontology/classifiedAs
++https://w3id.org/ds-bp/ontology/contactType
+ https://w3id.org/ds-bp/ontology/coversBrand
+ https://w3id.org/ds-bp/ontology/creditTerms
+ https://w3id.org/ds-bp/ontology/customer-class
+@@ -51,6 +56,7 @@ https://w3id.org/ds-bp/ontology/forAccount
+ https://w3id.org/ds-bp/ontology/fromRole
+ https://w3id.org/ds-bp/ontology/identifiedBy
+ https://w3id.org/ds-bp/ontology/identifier-type
++https://w3id.org/ds-bp/ontology/identifierType
+ https://w3id.org/ds-bp/ontology/issuer
+ https://w3id.org/ds-bp/ontology/legalName
+ https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding
+@@ -88,6 +94,8 @@ https://w3id.org/ds-bp/ontology/party-role/terminal-operator
+ https://w3id.org/ds-bp/ontology/party-role/throughput-holder
+ https://w3id.org/ds-bp/ontology/party-role/transferee
+ https://w3id.org/ds-bp/ontology/party-role/transferor
++https://w3id.org/ds-bp/ontology/partyStatus
++https://w3id.org/ds-bp/ontology/partyType
+ https://w3id.org/ds-bp/ontology/paymentTerms
+ https://w3id.org/ds-bp/ontology/pidxProductFamily
+ https://w3id.org/ds-bp/ontology/plays
+@@ -109,6 +117,7 @@ https://w3id.org/ds-bp/ontology/product/xylene
+ https://w3id.org/ds-bp/ontology/reachableAt
+ https://w3id.org/ds-bp/ontology/relationship-type
+ https://w3id.org/ds-bp/ontology/relationshipType
++https://w3id.org/ds-bp/ontology/roleType
+ https://w3id.org/ds-bp/ontology/scopedToProduct
+ https://w3id.org/ds-bp/ontology/settlementDetails
+ https://w3id.org/ds-bp/ontology/site-type
+@@ -122,6 +131,8 @@ https://w3id.org/ds-bp/ontology/suppliedFrom
+ https://w3id.org/ds-bp/ontology/toRole
+ https://w3id.org/ds-bp/ontology/transaction-kind
+ https://w3id.org/ds-bp/ontology/transaction-kind/transfer
++https://w3id.org/ds-bp/ontology/transactionKind
++https://w3id.org/ds-bp/ontology/transactionReference
+ https://w3id.org/ds-bp/ontology/transactsThrough
+ https://w3id.org/ds-bp/ontology/validFrom
+ https://w3id.org/ds-bp/ontology/validTo
+@@ -131,6 +142,8 @@ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-BBB
+ https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-CCCCCC/section-63.11132
+ https://www.eia.gov/dnav/pet/TblDefs/pet_move_wkly_tbldef2.asp
+ https://www.eia.gov/petroleum/marketing/monthly/pdf/glossary.pdf
++https://www.gleif.org/en/organizational-identity/become-an-lei-issuer
++https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd
+ https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol19/pdf/CFR-2025-title40-vol19-sec80-1453.pdf
+ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index d0d8d82c..6c19ed45 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -28,7 +28,7 @@ https://w3id.org/mpc/ontology/modules/party/address-usage/billing,https://w3id.o
+ https://w3id.org/mpc/ontology/modules/party/address-usage/mailing,https://w3id.org/ds-bp/ontology/address-usage/mailing,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/address-usage/operating-location,https://w3id.org/ds-bp/ontology/address-usage/operating-location,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/address-usage/registered-office,https://w3id.org/ds-bp/ontology/address-usage/registered-office,retained,Generic code-list value.
+-https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/addressUsage,https://w3id.org/ds-bp/ontology/addressUsage,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/agreement-type,https://w3id.org/ds-bp/ontology/agreement-type,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/brand-license,https://w3id.org/ds-bp/ontology/agreement-type/brand-license,modified,"label Franchise, the Petroleum Marketing Practices Act's term for the same agreements; 1.2's label kept as an alternative label"
+ https://w3id.org/mpc/ontology/modules/party/agreement-type/consignment-commission,https://w3id.org/ds-bp/ontology/agreement-type/consignment-commission,retained,"PMPA names ""sale, consignment, or distribution"" of motor fuel; Phillips 66 and Sunoco name consignment or commission agents."
+@@ -333,7 +333,7 @@ https://w3id.org/mpc/ontology/modules/party/contact-type,https://w3id.org/ds-bp/
+ https://w3id.org/mpc/ontology/modules/party/contact-type/email,https://w3id.org/ds-bp/ontology/contact-type/email,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/contact-type/fax,https://w3id.org/ds-bp/ontology/contact-type/fax,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/contact-type/telephone,https://w3id.org/ds-bp/ontology/contact-type/telephone,retained,Generic code-list value.
+-https://w3id.org/mpc/ontology/modules/party/contactType,https://w3id.org/ds-bp/ontology/contactType,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/contactType,https://w3id.org/ds-bp/ontology/contactType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/correspondsTo,,excluded,"held: it links the business lifecycle stages to the system stages, which are held"
+ https://w3id.org/mpc/ontology/modules/party/coversBrand,https://w3id.org/ds-bp/ontology/coversBrand,modified,"definition names the franchise, the new label of the brand-license agreement type"
+ https://w3id.org/mpc/ontology/modules/party/creditTerms,https://w3id.org/ds-bp/ontology/creditTerms,modified,"DSBP-DEC-0322 records account-level credit limits and conditions; the scope note records the separate role-based exposure relationship"
+@@ -426,10 +426,10 @@ https://w3id.org/mpc/ontology/modules/party/identifier-type/legacy-identifier,ht
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/public-company-identifier,https://w3id.org/ds-bp/ontology/identifier-type/public-company-identifier,retained,Structural; FIBO PartyRoleIdentifier family.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/sap-ship-to-number,,excluded,One ERP product's number range.
+ https://w3id.org/mpc/ontology/modules/party/identifier-type/tax-identifier,https://w3id.org/ds-bp/ontology/identifier-type/tax-identifier,retained,FIBO TaxIdentifier.
+-https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/identifierType,https://w3id.org/ds-bp/ontology/identifierType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/implements,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+ https://w3id.org/mpc/ontology/modules/party/inSystem,,excluded,"Serves an excluded class (systems, flows, attributes, sourcings, lines of business, company codes)."
+-https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
++https://w3id.org/mpc/ontology/modules/party/issuer,https://w3id.org/ds-bp/ontology/issuer,modified,Definition retained and evidence scope clarified under DSBP-DEC-0312.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/legalName,https://w3id.org/ds-bp/ontology/legalName,retained,Definition retained and evidence scope clarified under DSBP-DEC-0312.
+ https://w3id.org/mpc/ontology/modules/party/lifecycle-stage,https://w3id.org/ds-bp/ontology/lifecycle-stage,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/lifecycle-stage/offboarding,https://w3id.org/ds-bp/ontology/lifecycle-stage/offboarding,retained,Business lifecycle stage; its stageProcess links re-pointed (all retained).
+@@ -477,8 +477,8 @@ https://w3id.org/mpc/ontology/modules/party/party-role/vendor,,excluded,"merged
+ https://w3id.org/mpc/ontology/modules/party/party-type,https://w3id.org/ds-bp/ontology/party-type,retained,Generic code list.
+ https://w3id.org/mpc/ontology/modules/party/party-type/organization,https://w3id.org/ds-bp/ontology/party-type/organization,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/party-type/person,https://w3id.org/ds-bp/ontology/party-type/person,retained,Generic code-list value.
+-https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,retained,Structural property of the kept entity model.
+-https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/partyStatus,https://w3id.org/ds-bp/ontology/partyStatus,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
++https://w3id.org/mpc/ontology/modules/party/partyType,https://w3id.org/ds-bp/ontology/partyType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/paymentTerms,https://w3id.org/ds-bp/ontology/paymentTerms,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/pidxProductFamily,https://w3id.org/ds-bp/ontology/pidxProductFamily,modified,"PIDX mapping kept (decision pack 1, decision 2).; DSBP-DEC-0322 records the reviewed definition and public evidence"
+ https://w3id.org/mpc/ontology/modules/party/plays,https://w3id.org/ds-bp/ontology/plays,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+@@ -519,7 +519,7 @@ https://w3id.org/mpc/ontology/modules/party/relationship-type/guarantor-of,https
+ https://w3id.org/mpc/ontology/modules/party/relationship-type/parent-of,https://w3id.org/ds-bp/ontology/relationship-type/parent-of,retained,"Commons Situation (control, ownership)."
+ https://w3id.org/mpc/ontology/modules/party/relationship-type/supplies,https://w3id.org/ds-bp/ontology/relationship-type/supplies,retained,UN/EDIFACT SU.
+ https://w3id.org/mpc/ontology/modules/party/relationshipType,https://w3id.org/ds-bp/ontology/relationshipType,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+-https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/roleType,https://w3id.org/ds-bp/ontology/roleType,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/scopedToProduct,https://w3id.org/ds-bp/ontology/scopedToProduct,modified,Structural property of the kept entity model.; DSBP-DEC-0321 records the definition and the CHS product clause
+ https://w3id.org/mpc/ontology/modules/party/settlementDetails,https://w3id.org/ds-bp/ontology/settlementDetails,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/shared-attribute,,excluded,"One company's code list (systems, tiers, sourcings, attributes, dealer codes, lines of business, classes of trade)."
+@@ -652,8 +652,8 @@ https://w3id.org/mpc/ontology/modules/party/transaction-kind/payment,https://w3i
+ https://w3id.org/mpc/ontology/modules/party/transaction-kind/ticket-bol,https://w3id.org/ds-bp/ontology/transaction-kind/ticket-bol,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/transaction-kind/trade,https://w3id.org/ds-bp/ontology/transaction-kind/trade,retained,Generic code-list value.
+ https://w3id.org/mpc/ontology/modules/party/transaction-kind/transfer,https://w3id.org/ds-bp/ontology/transaction-kind/transfer,modified,Generic code-list value. Scope extended under DSBP-DEC-0317.
+-https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,retained,Structural property of the kept entity model.
+-https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,retained,Structural property of the kept entity model.
++https://w3id.org/mpc/ontology/modules/party/transactionKind,https://w3id.org/ds-bp/ontology/transactionKind,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
++https://w3id.org/mpc/ontology/modules/party/transactionReference,https://w3id.org/ds-bp/ontology/transactionReference,modified,Structural property of the kept entity model.; DSBP-DEC-0323 records the reviewed wording and source scope
+ https://w3id.org/mpc/ontology/modules/party/transactsThrough,https://w3id.org/ds-bp/ontology/transactsThrough,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/validFrom,https://w3id.org/ds-bp/ontology/validFrom,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+ https://w3id.org/mpc/ontology/modules/party/validTo,https://w3id.org/ds-bp/ontology/validTo,modified,Structural property of the kept entity model.; DSBP-DEC-0319 records public evidence and revised wording
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 348b5519..0850685d 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -29,7 +29,8 @@
+     "DSBP-DEC-0319",
+     "DSBP-DEC-0320",
+     "DSBP-DEC-0321",
+-    "DSBP-DEC-0322"
++    "DSBP-DEC-0322",
++    "DSBP-DEC-0323"
+   ],
+   "questions": {
+     "19": [
+@@ -59,11 +60,11 @@
+     ]
+   },
+   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv.",
+-  "triples": 1348,
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv.",
++  "triples": 1395,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "be6f93852aa5bd400227608a71c6dd83b1e689cb822e1329c52f0ba2caa9c68b"
++    "party.ttl": "8ff1013422a18c72acc13ec4fae39ff3c9249b73feaab1cc489fc3238d6ad5e3"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 1bca9d4e..9f86b44d 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -35,9 +35,12 @@ dsbp:accountStatus a owl:DatatypeProperty ;
+ dsbp:addressUsage a owl:ObjectProperty ;
+     rdfs:label "address usage"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd>,
++        <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     rdfs:domain dsbp:Address ;
+     rdfs:range skos:Concept ;
+-    skos:definition "How the address is used, from the address-usage list."@en .
++    skos:definition "Links an address to a purpose for which it is used, from the address-usage list."@en ;
++    skos:scopeNote "One address can have several uses. The local list distinguishes registration, billing and operations."@en .
+
+ dsbp:agreementType a owl:ObjectProperty ;
+     rdfs:label "agreement type"@en ;
+@@ -102,9 +105,11 @@ dsbp:classifiedAs a owl:ObjectProperty ;
+ dsbp:contactType a owl:ObjectProperty ;
+     rdfs:label "contact type"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://www.rfc-editor.org/rfc/rfc6350.html> ;
+     rdfs:domain dsbp:ContactPoint ;
+     rdfs:range skos:Concept ;
+-    skos:definition "Telephone, email or fax, from the contact-type list."@en .
++    skos:definition "Links a contact point to its communication method in the contact-type list."@en ;
++    skos:scopeNote "The local contact-type list supplies the values. Addresses have their own usage field."@en .
+
+ dsbp:coversBrand a owl:ObjectProperty ;
+     rdfs:label "covers brand"@en ;
+@@ -237,17 +242,22 @@ dsbp:identifiedBy a owl:ObjectProperty ;
+ dsbp:identifierType a owl:ObjectProperty ;
+     rdfs:label "identifier type"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd> ;
+     rdfs:domain dsbp:ExternalIdentifier ;
+     rdfs:range skos:Concept ;
+-    skos:definition "The kind of identifier, from the identifier-type list."@en .
++    skos:definition "Links an external identifier to its category in the identifier-type list."@en ;
++    skos:scopeNote "Use the local category for what the identifier denotes. Establish the original issuer from the assignment source."@en .
+
+ dsbp:issuer a owl:DatatypeProperty ;
+     rdfs:label "issuer"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd>,
++        <https://www.gleif.org/en/organizational-identity/become-an-lei-issuer>,
++        <https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> ;
+     rdfs:domain dsbp:ExternalIdentifier ;
+     rdfs:range xsd:string ;
+-    skos:definition "The authority, industry body or system that issued the identifier."@en ;
+-    skos:scopeNote "The issuer assigns the identifier. Maintaining its identification scheme is a separate role that the same organization may perform. The issuer is recorded when available."@en .
++    skos:definition "Records the authority, industry body or source system that assigned the external identifier."@en ;
++    skos:scopeNote "Issuance and scheme administration are separate roles that one body may perform. Omit issuer if the source only identifies the scheme or current manager."@en .
+
+ dsbp:legalName a owl:DatatypeProperty ;
+     rdfs:label "legal name"@en ;
+@@ -291,16 +301,20 @@ dsbp:participatesIn a owl:ObjectProperty ;
+ dsbp:partyStatus a owl:DatatypeProperty ;
+     rdfs:label "party status"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> ;
+     rdfs:domain dsbp:Party ;
+     rdfs:range xsd:string ;
+-    skos:definition "Whether the party is active. The list of statuses is not yet defined."@en .
++    skos:definition "Records the source-stated activity status of a party."@en ;
++    skos:scopeNote "The LEI-CDF example concerns legal entities. LEI registration and account or role standing have distinct meanings. The generic Party status list remains open."@en .
+
+ dsbp:partyType a owl:ObjectProperty ;
+     rdfs:label "party type"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+     rdfs:domain dsbp:Party ;
+     rdfs:range skos:Concept ;
+-    skos:definition "Person or organization, from the party-type list. It agrees with the party's class."@en .
++    skos:definition "Links a party to its person or organization category."@en ;
++    skos:scopeNote "Keep the two party-type values and their agreement with the party class."@en .
+
+ dsbp:paymentTerms a owl:DatatypeProperty ;
+     rdfs:label "payment terms"@en ;
+@@ -422,9 +436,11 @@ dsbp:relationshipType a owl:ObjectProperty ;
+ dsbp:roleType a owl:ObjectProperty ;
+     rdfs:label "role type"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21, What follows, item 10; the decision of 2026-10-21"@en ;
++    dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+     rdfs:domain dsbp:PartyRole ;
+     rdfs:range skos:Concept ;
+-    skos:definition "The kind of role, from the party-role list."@en .
++    skos:definition "Links a party role record to its kind in the governed party-role list."@en ;
++    skos:scopeNote "Use the governed party-role list. Carrier, consignee and transferee assignments rely on their own role evidence."@en .
+
+ dsbp:scopedToProduct a owl:ObjectProperty ;
+     rdfs:label "scoped to product"@en ;
+@@ -494,16 +510,21 @@ dsbp:toRole a owl:ObjectProperty ;
+ dsbp:transactionKind a owl:ObjectProperty ;
+     rdfs:label "transaction kind"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://ref.gs1.org/standards/cbv/2.0.0/>,
++        <https://ref.gs1.org/standards/epcis/2.0.0/> ;
+     rdfs:domain dsbp:PartyTransactionAssociation ;
+     rdfs:range skos:Concept ;
+-    skos:definition "The kind of transaction, from the transaction-kind list."@en .
++    skos:definition "Links a transaction association to the kind of transaction it describes."@en ;
++    skos:scopeNote "Use the local transaction-kind list and the separately reviewed transfer scope."@en .
+
+ dsbp:transactionReference a owl:DatatypeProperty ;
+     rdfs:label "transaction reference"@en ;
+     dcterms:bibliographicCitation "the decision of 2026-10-21"@en ;
++    dcterms:source <https://ref.gs1.org/standards/epcis/2.0.0/> ;
+     rdfs:domain dsbp:PartyTransactionAssociation ;
+     rdfs:range xsd:string ;
+-    skos:definition "The identifier of the transaction in the system that holds it."@en .
++    skos:definition "Records the identifier assigned by the source system to the transaction described by the association."@en ;
++    skos:scopeNote "Use the reference within the source context. Cross-system matching requires evidence beyond the literal."@en .
+
+ dsbp:transactsThrough a owl:ObjectProperty ;
+     rdfs:label "transacts through"@en ;
+@@ -1542,3 +1563,34 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "PIDX, Inc."@en ;
+     dcterms:title "PIDX Downstream Product Codes"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "1.1"@en ;
++    dcterms:publisher "OASIS UBL distribution; UN/CEFACT CCTS"@en ;
++    dcterms:title "CCTS Core Component Type Schema Module"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://ref.gs1.org/standards/cbv/2.0.0/> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Release 2.0, June 2022, §7.3"@en ;
++    dcterms:publisher "GS1"@en ;
++    dcterms:title "Core Business Vocabulary Standard"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://ref.gs1.org/standards/epcis/2.0.0/> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Release 2.0, June 2022, §7.3.6.3"@en ;
++    dcterms:publisher "GS1"@en ;
++    dcterms:title "EPCIS Standard"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.gleif.org/en/organizational-identity/become-an-lei-issuer> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher page as read 2026-12-08"@en ;
++    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
++    dcterms:title "Become an LEI Issuer"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.gleif.org/lei-data/access-and-use-lei-data/level-1-data-lei-cdf-3-1-format/2021-03-04_lei-cdf-v3-1.xsd> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "LEI-CDF 3.1, 2021-03-04"@en ;
++    dcterms:issued "2021-03-04"^^xsd:date ;
++    dcterms:publisher "Global Legal Entity Identifier Foundation"@en ;
++    dcterms:title "LEI Common Data File Format Schema"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .

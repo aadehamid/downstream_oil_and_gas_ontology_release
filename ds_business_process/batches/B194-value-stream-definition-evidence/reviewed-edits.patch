@@ -1,0 +1,298 @@
+diff --git a/migration/value-stream-term-map.csv b/migration/value-stream-term-map.csv
+index 74099b44..5fa4bd9f 100644
+--- a/migration/value-stream-term-map.csv
++++ b/migration/value-stream-term-map.csv
+@@ -1,11 +1,11 @@
+ baseline_iri,new_iri,status,note
+ https://w3id.org/mpc/ontology/modules/value-stream/Capability,https://w3id.org/ds-bp/ontology/Capability,retained,Definition retained with published design evidence for ability (DSBP-DEC-0308)
+-https://w3id.org/mpc/ontology/modules/value-stream/MeasureLink,https://w3id.org/ds-bp/ontology/MeasureLink,retained,Definition retained with cited association design rationale (DSBP-DEC-0308)
++https://w3id.org/mpc/ontology/modules/value-stream/MeasureLink,https://w3id.org/ds-bp/ontology/MeasureLink,modified,Definition retained with cited association design rationale (DSBP-DEC-0308); DSBP-DEC-0326 records the reviewed definition and source scope
+ https://w3id.org/mpc/ontology/modules/value-stream/MeasureRelationship,https://w3id.org/ds-bp/ontology/MeasureRelationship,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/Stage,https://w3id.org/ds-bp/ontology/Stage,modified,Grouping and presentation order clarified (DSBP-DEC-0308)
+ https://w3id.org/mpc/ontology/modules/value-stream/ValueStream,https://w3id.org/ds-bp/ontology/ValueStream,modified,Stakeholder outcome and hierarchy boundary clarified (DSBP-DEC-0308)
+-https://w3id.org/mpc/ontology/modules/value-stream/ValueStreamProcess,https://w3id.org/ds-bp/ontology/ValueStreamProcess,retained,Definition retained with contextual design rationale (DSBP-DEC-0308)
+-https://w3id.org/mpc/ontology/modules/value-stream/alignsToProcessGroup,https://w3id.org/ds-bp/ontology/alignsToProcessGroup,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/ValueStreamProcess,https://w3id.org/ds-bp/ontology/ValueStreamProcess,modified,Definition retained with contextual design rationale (DSBP-DEC-0308); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/alignsToProcessGroup,https://w3id.org/ds-bp/ontology/alignsToProcessGroup,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/channel-pricing-sales,https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147."
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/commercial-risk-position-management,https://w3id.org/ds-bp/ontology/capability/commercial-risk-position-management,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0148."
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/deal-capture-contracting,https://w3id.org/ds-bp/ontology/capability/deal-capture-contracting,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146."
+@@ -28,12 +28,12 @@ https://w3id.org/mpc/ontology/modules/value-stream/capability/settlement-reconci
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/supply-trading-strategy,https://w3id.org/ds-bp/ontology/capability/supply-trading-strategy,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146."
+ https://w3id.org/mpc/ontology/modules/value-stream/capability/terminal-transport-execution,https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147."
+ https://w3id.org/mpc/ontology/modules/value-stream/consumes,https://w3id.org/ds-bp/ontology/consumes,modified,Allows both process placements under DSBP-DEC-0167. Data Product shapes check endpoints.
+-https://w3id.org/mpc/ontology/modules/value-stream/feeds,https://w3id.org/ds-bp/ontology/feeds,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/hasProcess,https://w3id.org/ds-bp/ontology/hasProcess,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/hasStage,https://w3id.org/ds-bp/ontology/hasStage,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/informs,https://w3id.org/ds-bp/ontology/informs,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/loopsTo,https://w3id.org/ds-bp/ontology/loopsTo,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measure,https://w3id.org/ds-bp/ontology/measure,modified,"property; its range, the kpi module's measure class, is left out until the kpi batch settles that class's IRI; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)"
++https://w3id.org/mpc/ontology/modules/value-stream/feeds,https://w3id.org/ds-bp/ontology/feeds,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/hasProcess,https://w3id.org/ds-bp/ontology/hasProcess,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/hasStage,https://w3id.org/ds-bp/ontology/hasStage,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/informs,https://w3id.org/ds-bp/ontology/informs,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/loopsTo,https://w3id.org/ds-bp/ontology/loopsTo,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/measure,https://w3id.org/ds-bp/ontology/measure,modified,"property; its range, the kpi module's measure class, is left out until the kpi batch settles that class's IRI; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope"
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/market-price-calculation-validation--crack-spreads,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/market-price-calculation-validation--rm-margin-per-barrel,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-tracking-analysis--crack-spreads,,excluded,measure link; held: waits for the kpi batch's measure and a public citation in place of 1.2's company fact sheet; returns as a new link when the measure lands (DSBP-DEC-0109)
+@@ -44,8 +44,8 @@ https://w3id.org/mpc/ontology/modules/value-stream/measure-link/performance-trac
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/benchmarks,https://w3id.org/ds-bp/ontology/measure-relationship/benchmarks,retained,kept as 1.2 has it (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/informs,https://w3id.org/ds-bp/ontology/measure-relationship/informs,retained,kept as 1.2 has it (DSBP-DEC-0109)
+ https://w3id.org/mpc/ontology/modules/value-stream/measure-relationship/measures-performance,https://w3id.org/ds-bp/ontology/measure-relationship/measures-performance,retained,kept as 1.2 has it (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/measureLink,https://w3id.org/ds-bp/ontology/measureLink,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/outcome,https://w3id.org/ds-bp/ontology/outcome,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/measureLink,https://w3id.org/ds-bp/ontology/measureLink,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/outcome,https://w3id.org/ds-bp/ontology/outcome,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
+ https://w3id.org/mpc/ontology/modules/value-stream/process/deal-negotiation-capture,https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its produces, consumes links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146."
+ https://w3id.org/mpc/ontology/modules/value-stream/process/logistics-planning-scheduling,https://w3id.org/ds-bp/ontology/value-stream-process/logistics-planning-scheduling,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its produces, consumes links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147."
+ https://w3id.org/mpc/ontology/modules/value-stream/process/market-intelligence-planning,https://w3id.org/ds-bp/ontology/value-stream-process/market-intelligence-planning,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its consumes links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146."
+@@ -93,7 +93,7 @@ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-receive-remittanc
+ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-receive-validate-queries,https://w3id.org/ds-bp/ontology/value-stream-process/otc-receive-validate-queries,modified,"label: '&' and abbreviations written out; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its consumes links are owed to later batches (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0141)"
+ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-reconcile-indirect-tax,https://w3id.org/ds-bp/ontology/value-stream-process/otc-reconcile-indirect-tax,modified,"its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0141)"
+ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-review-credit-limit-risk-code,https://w3id.org/ds-bp/ontology/value-stream-process/otc-review-credit-limit-risk-code,modified,"label: '&' and abbreviations written out; its scope note names the core's processes DSBP-P-000620 and DSBP-P-000621 in place of 1.2's process codes; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, replaced inherited scope note (DSBP-DEC-0142)"
+-https://w3id.org/mpc/ontology/modules/value-stream/process/otc-root-cause-action-plan,https://w3id.org/ds-bp/ontology/value-stream-process/otc-root-cause-action-plan,modified,"label: '&' and abbreviations written out; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0141)"
++https://w3id.org/mpc/ontology/modules/value-stream/process/otc-root-cause-action-plan,https://w3id.org/ds-bp/ontology/value-stream-process/otc-root-cause-action-plan,modified,"label: '&' and abbreviations written out; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0141); DSBP-DEC-0326 withholds the unsupported feeds assertion and preserves this step"
+ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-track-forecast-order,https://w3id.org/ds-bp/ontology/value-stream-process/otc-track-forecast-order,modified,"label: '&' and abbreviations written out; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0137, amended by DSBP-DEC-0144)"
+ https://w3id.org/mpc/ontology/modules/value-stream/process/otc-validate-deductions,https://w3id.org/ds-bp/ontology/value-stream-process/otc-validate-deductions,modified,"its internal source is dropped; moved to the value-stream-process folder, not the core's process folder (DSBP-DEC-0109); public-evidence definition and provenance, added scope note (DSBP-DEC-0141)"
+ https://w3id.org/mpc/ontology/modules/value-stream/process/performance-tracking-analysis,https://w3id.org/ds-bp/ontology/value-stream-process/performance-tracking-analysis,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its produces, consumes, measureLink links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0148. Withholds the inherited feeds assertion (DSBP-DEC-0158)."
+@@ -105,8 +105,8 @@ https://w3id.org/mpc/ontology/modules/value-stream/process/settlement-post-trade
+ https://w3id.org/mpc/ontology/modules/value-stream/process/supply-procurement-strategy,https://w3id.org/ds-bp/ontology/value-stream-process/supply-procurement-strategy,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its consumes links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146."
+ https://w3id.org/mpc/ontology/modules/value-stream/process/terminal-transport-operations,https://w3id.org/ds-bp/ontology/value-stream-process/terminal-transport-operations,modified,"label: '&' and abbreviations written out; its scope note, which named 1.2's company data products, is owed to the data-product batch; its internal source is dropped; moved to the value-stream-process folder, not the core's process folder; its produces, consumes links are owed to later batches (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147."
+ https://w3id.org/mpc/ontology/modules/value-stream/produces,https://w3id.org/ds-bp/ontology/produces,modified,Allows both process placements under DSBP-DEC-0167. Data Product shapes check endpoints.
+-https://w3id.org/mpc/ontology/modules/value-stream/realizes,https://w3id.org/ds-bp/ontology/realizes,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/relationship,https://w3id.org/ds-bp/ontology/relationship,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/realizes,https://w3id.org/ds-bp/ontology/realizes,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/relationship,https://w3id.org/ds-bp/ontology/relationship,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
+ https://w3id.org/mpc/ontology/modules/value-stream/sequence,https://w3id.org/ds-bp/ontology/sequence,modified,Integer position is presentation order starting at 1 (DSBP-DEC-0308)
+ https://w3id.org/mpc/ontology/modules/value-stream/sourceDomain,,excluded,"free text copied from 1.2's source files, the same word on both streams; a stream's area follows from the core processes it realizes (question 10) (DSBP-DEC-0109)"
+ https://w3id.org/mpc/ontology/modules/value-stream/stage/execution-operations,https://w3id.org/ds-bp/ontology/stage/execution-operations,modified,"label: '&' and abbreviations written out; its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0147. Scope qualified under DSBP-DEC-0159."
+@@ -123,8 +123,8 @@ https://w3id.org/mpc/ontology/modules/value-stream/stage/otc-receipt,https://w3i
+ https://w3id.org/mpc/ontology/modules/value-stream/stage/risk-performance-control,https://w3id.org/ds-bp/ontology/stage/risk-performance-control,modified,"its internal source is dropped (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0148. Scope qualified under DSBP-DEC-0159."
+ https://w3id.org/mpc/ontology/modules/value-stream/stream/commercial-hydrocarbon-lifecycle,https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle,modified,"value stream; its source domain leaves, its internal source is dropped and a note records its evidence class (DSBP-DEC-0109). Public-evidence definition, scope and provenance under DSBP-DEC-0146. The review also covers the trigger and outcome. Scope qualified under DSBP-DEC-0159."
+ https://w3id.org/mpc/ontology/modules/value-stream/stream/order-to-cash,https://w3id.org/ds-bp/ontology/stream/order-to-cash,modified,"value stream; its source domain leaves, its internal source is dropped and a note records its evidence class (DSBP-DEC-0109); public-evidence definition and provenance, added scope note, rewrote trigger, outcome and evidence note (DSBP-DEC-0143, amended by DSBP-DEC-0144) Lifecycle review references updated in its editorial note under DSBP-DEC-0149 and DSBP-DEC-0158."
+-https://w3id.org/mpc/ontology/modules/value-stream/trigger,https://w3id.org/ds-bp/ontology/trigger,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/usesCapability,https://w3id.org/ds-bp/ontology/usesCapability,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
+-https://w3id.org/mpc/ontology/modules/value-stream/usesCapabilityInStream,https://w3id.org/ds-bp/ontology/usesCapabilityInStream,retained,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109)
++https://w3id.org/mpc/ontology/modules/value-stream/trigger,https://w3id.org/ds-bp/ontology/trigger,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/usesCapability,https://w3id.org/ds-bp/ontology/usesCapability,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
++https://w3id.org/mpc/ontology/modules/value-stream/usesCapabilityInStream,https://w3id.org/ds-bp/ontology/usesCapabilityInStream,modified,label and definition kept as 1.2 has them; its citation names 1.2's working files and decision codes in words (DSBP-DEC-0109); DSBP-DEC-0326 records the reviewed definition and source scope
+ https://w3id.org/mpc/ontology/source/value-stream-commercial-lifecycle,,excluded,The internal slides and taxonomy remain excluded under DSBP-DEC-0109. The Lifecycle definitions use public evidence under DSBP-DEC-0146 to DSBP-DEC-0149.
+ https://w3id.org/mpc/ontology/source/value-stream-order-to-cash,,excluded,1.2's internal slides and taxonomy file remain excluded under DSBP-DEC-0109. The Order to Cash definitions now cite public evidence under DSBP-DEC-0137 to DSBP-DEC-0144.
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index 91640eed..e1e33fb0 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -52,7 +52,8 @@
+     "DSBP-DEC-0167",
+     "DSBP-DEC-0176",
+     "DSBP-DEC-0308",
+-    "DSBP-DEC-0321"
++    "DSBP-DEC-0321",
++    "DSBP-DEC-0326"
+   ],
+   "questions": {
+     "10": [
+@@ -66,10 +67,10 @@
+     "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
+     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
+   },
+-  "triples": 1556,
++  "triples": 1591,
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+-    "value-stream.ttl": "7af4f507cfe6ce018003fec15e41b206729c6e797f72fd633651709f20011307"
++    "value-stream.ttl": "c12196618bcabf792d9afe4e1da7c798a974197867e64ab4f853722ee4467a13"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index 9e5d1bd7..e932a5c7 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -8,9 +8,11 @@
+ dsbp:alignsToProcessGroup a owl:ObjectProperty ;
+     rdfs:label "aligns to process group"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its alignsToProcessGroups field"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:Capability ;
+     rdfs:range skos:Concept ;
+-    skos:definition "A process-map process group the capability aligns to."@en .
++    skos:definition "Links a capability to a Core process group it aligns with."@en ;
++    skos:scopeNote "Establish the assignment from the Core hierarchy and the reviewed scope of the capability. The shape permits the eligible Core process levels."@en .
+
+ dsbp:consumes a owl:ObjectProperty ;
+     rdfs:label "consumes"@en ;
+@@ -21,51 +23,67 @@ dsbp:consumes a owl:ObjectProperty ;
+ dsbp:feeds a owl:ObjectProperty ;
+     rdfs:label "feeds"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
++        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range dsbp:ValueStreamProcess ;
+-    skos:definition "The process's results feed the other process, outside the stage order."@en .
++    skos:definition "Links a value-stream process to another that uses an output it provides."@en ;
++    skos:scopeNote "Identify the output and establish its use by the target. See the Order to Cash flow disposition under DSBP-DEC-0326."@en .
+
+ dsbp:hasProcess a owl:ObjectProperty ;
+     rdfs:label "has process"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:Stage ;
+     rdfs:range dsbp:ValueStreamProcess ;
+-    skos:definition "A value-stream process done in the stage."@en .
++    skos:definition "Links a stage to a value-stream process defined for that stage."@en ;
++    skos:scopeNote "The step belongs to its value-stream stage. Its Core references retain their taxonomy parents."@en .
+
+ dsbp:hasStage a owl:ObjectProperty ;
+     rdfs:label "has stage"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStream ;
+     rdfs:range dsbp:Stage ;
+-    skos:definition "A stage of the value stream."@en .
++    skos:definition "Links a value stream to a stage it contains."@en ;
++    skos:scopeNote "Stage membership and presentation position are separate. Record an operational handoff with its own evidence."@en .
+
+ dsbp:informs a owl:ObjectProperty ;
+     rdfs:label "informs"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
++        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range dsbp:ValueStreamProcess ;
+-    skos:definition "The process informs the other process, outside the stage order."@en .
++    skos:definition "Links a value-stream process to another that receives information from it."@en ;
++    skos:scopeNote "Establish the information supplied to the target. The BPMN Message Flow comparison concerns different participants."@en .
+
+ dsbp:loopsTo a owl:ObjectProperty ;
+     rdfs:label "loops to"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its flows field"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range dsbp:ValueStreamProcess ;
+-    skos:definition "The value stream returns from this process to the other, starting a new cycle."@en .
++    skos:definition "Links a value-stream process to another that starts a new cycle using its feedback."@en ;
++    skos:scopeNote "Require evidence of a return that starts a new cycle. The BPMN comparison describes repetition."@en .
+
+ dsbp:measure a owl:ObjectProperty ;
+     rdfs:label "measure"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its measureId field"@en ;
++    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
+     rdfs:domain dsbp:MeasureLink ;
+     rdfs:range dsbp:MeasureDefinition ;
+-    skos:definition "The measure the link names."@en .
++    skos:definition "Links a measure-placement record to the measure definition it references."@en ;
++    skos:scopeNote "Keep the referenced measure definition and its identity. The comparison separates the contextual record from what it describes."@en .
+
+ dsbp:measureLink a owl:ObjectProperty ;
+     rdfs:label "measure link"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field"@en ;
++    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range dsbp:MeasureLink ;
+-    skos:definition "A cited link from the value-stream process to a measure."@en .
++    skos:definition "Links a value-stream process to the record of its relationship to a measure."@en ;
++    skos:scopeNote "The local shape identifies one value-stream process for the placement record and requires its evidence."@en .
+
+ <https://w3id.org/ds-bp/ontology/modules/value-stream> a owl:Ontology ;
+     dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. Generalized from the value-stream module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI."@en ;
+@@ -75,9 +93,12 @@ dsbp:measureLink a owl:ObjectProperty ;
+ dsbp:outcome a owl:DatatypeProperty ;
+     rdfs:label "outcome"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
++        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStream ;
+     rdfs:range xsd:string ;
+-    skos:definition "What the value stream delivers when it ends."@en .
++    skos:definition "Records the result the value stream delivers when it ends."@en ;
++    skos:scopeNote "Describe the result delivered by the stream. A completion event identifies where the work ends."@en .
+
+ dsbp:produces a owl:ObjectProperty ;
+     rdfs:label "produces"@en ;
+@@ -88,16 +109,20 @@ dsbp:produces a owl:ObjectProperty ;
+ dsbp:realizes a owl:ObjectProperty ;
+     rdfs:label "realizes"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its linkedProcessIds field"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range skos:Concept ;
+-    skos:definition "A process-map process the value-stream process realizes or references. The process stays where the hierarchy puts it."@en .
++    skos:definition "Links a value-stream process to a Core process it realizes or refers to."@en ;
++    skos:scopeNote "Retain the referenced Core process's parent. The local link can record a contextual reference."@en .
+
+ dsbp:relationship a owl:ObjectProperty ;
+     rdfs:label "relationship"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its relationship field"@en ;
++    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
+     rdfs:domain dsbp:MeasureLink ;
+     rdfs:range skos:Concept ;
+-    skos:definition "How the process relates to the measure, from the measure-relationship code list."@en .
++    skos:definition "Links a measure-placement record to its relationship kind in the measure-relationship list."@en ;
++    skos:scopeNote "The local relationship list supplies the placement kind. A change to one placement leaves the other placements' relationship kinds as recorded."@en .
+
+ dsbp:sequence a owl:DatatypeProperty ;
+     rdfs:label "sequence"@en ;
+@@ -198,23 +223,29 @@ dsbp:sequence a owl:DatatypeProperty ;
+ dsbp:trigger a owl:DatatypeProperty ;
+     rdfs:label "trigger"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF> ;
+     rdfs:domain dsbp:ValueStream ;
+     rdfs:range xsd:string ;
+-    skos:definition "What starts the value stream."@en .
++    skos:definition "Records the condition or event that starts the value stream."@en ;
++    skos:scopeNote "Record the stream's stated starting event or condition as text."@en .
+
+ dsbp:usesCapability a owl:ObjectProperty ;
+     rdfs:label "uses capability"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its capabilityId field"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStreamProcess ;
+     rdfs:range dsbp:Capability ;
+-    skos:definition "The capability the value-stream process uses."@en .
++    skos:definition "Links a value-stream process to the capability it uses."@en ;
++    skos:scopeNote "Each step uses one capability under the local shape."@en .
+
+ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     rdfs:label "uses capability"@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its capabilities field"@en ;
++    dcterms:source <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
+     rdfs:domain dsbp:ValueStream ;
+     rdfs:range dsbp:Capability ;
+-    skos:definition "A capability the value stream's stages use."@en .
++    skos:definition "Links a value stream to a capability used in that stream."@en ;
++    skos:scopeNote "A stream-level assignment alone supplies no evidence of use in a particular stage."@en .
+
+ <https://service.unece.org/trade/untdid/d11a/trmd/debrec_c.htm> a dcterms:BibliographicResource ;
+     dcterms:description "§§ 1.1 and 1.3 support exchanging information and requests for processing actions on debt recovery cases."@en ;
+@@ -931,7 +962,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+     skos:notation "p-otc-root-cause-action-plan"^^xsd:string ;
+     skos:prefLabel "Develop Root Cause Analysis and Action Plan"@en ;
+     skos:scopeNote "The placement and issue selection are model interpretations. The cited ISO Auditing Practices Group guidance covers nonconformity causing a complaint. This process ends with the corrective action plan."@en ;
+-    dsbp:feeds <https://w3id.org/ds-bp/ontology/value-stream-process/otc-maintain-commercial-policies> ;
+     dsbp:realizes <https://w3id.org/ds-bp/ontology/process/DSBP-P-000650> ;
+     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/otc-disputes> .
+
+@@ -1281,7 +1311,9 @@ dsbp:MeasureLink a owl:Class ;
+     rdfs:label "measure link"@en ;
+     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for a named measure, a relationship code and a citation that supports the association."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18"@en ;
+-    skos:definition "A cited link between a value-stream process and a measure of the kpi module, with the kind of relationship. Context for where the measure is used, not a KPI designation and not a certification of the process."@en .
++    dcterms:source <https://www.w3.org/TR/vocab-ssn/> ;
++    skos:definition "A cited record that associates a value-stream process with a measure definition and names the kind of relationship."@en ;
++    skos:scopeNote "The record locates use of the measure in the stream. Observations, KPI roles and process certifications have separate meanings and evidence."@en .
+
+ <https://w3id.org/ds-bp/ontology/capability/channel-pricing-sales> a dsbp:Capability ;
+     dcterms:source <https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php>,
+@@ -1737,4 +1769,7 @@ dsbp:ValueStreamProcess a owl:Class ;
+     rdfs:label "value-stream process"@en ;
+     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
+-    skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
++        <https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> ;
++    skos:definition "A unit of work defined for a stage of a value stream."@en ;
++    skos:scopeNote "Each step uses one capability. It can refer to the Core processes named by its source. Stage placement follows the value stream."@en .

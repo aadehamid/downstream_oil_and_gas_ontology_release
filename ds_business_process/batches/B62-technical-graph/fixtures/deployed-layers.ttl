@@ -1,0 +1,20 @@
+@prefix ex: <https://example.org/deployment-accountability/> .
+@prefix profile: <https://example.org/deployment-profile/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+profile:declaredLayer a rdf:Property ;
+    skos:definition "The architecture layer specified by the design."@en .
+profile:actualLayer a rdf:Property ;
+    skos:definition "The architecture layer recorded for the deployed object."@en .
+profile:layers a skos:ConceptScheme .
+profile:curated a skos:Concept ;
+    skos:inScheme profile:layers ;
+    skos:prefLabel "curated"@en .
+profile:reported a skos:Concept ;
+    skos:inScheme profile:layers ;
+    skos:prefLabel "reported"@en .
+
+ex:balanceDesign profile:declaredLayer profile:curated .
+ex:balanceTable profile:actualLayer profile:curated, profile:reported .
+ex:adjustmentProduct profile:declaredLayer profile:reported .

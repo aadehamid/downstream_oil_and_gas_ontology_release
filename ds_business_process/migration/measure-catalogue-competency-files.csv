@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/regression/queries/q35-catalog-binding.rq,migrate-generalized,generalized,ds_business_process/regression/queries/q35-catalog-binding.rq,Replay a descriptive catalogue reference to an active measure in the selected KPI package.,DSBP-DEC-0189,,,,

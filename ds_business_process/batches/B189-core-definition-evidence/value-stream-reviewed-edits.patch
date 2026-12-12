@@ -1,0 +1,71 @@
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index 9dad06e2..91640eed 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -51,7 +51,8 @@
+     "DSBP-DEC-0160",
+     "DSBP-DEC-0167",
+     "DSBP-DEC-0176",
+-    "DSBP-DEC-0308"
++    "DSBP-DEC-0308",
++    "DSBP-DEC-0321"
+   ],
+   "questions": {
+     "10": [
+@@ -65,10 +66,10 @@
+     "kpi": "KPI supplies the measure range and bibliography. Reconnect eligible measure links in the separate KPI relationship batch. Turnaround cost stays held.",
+     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
+   },
+-  "triples": 1574,
++  "triples": 1556,
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "81ffd6230a77c8df9b2969a43a8d7ccd37f89d7a2c85e74acaaac419a498401c",
+-    "value-stream.ttl": "b637dfe71cadba96db9c7688e63dff06b754fe3730aeb82ceb49835c03f1b7cb"
++    "value-stream.ttl": "7af4f507cfe6ce018003fec15e41b206729c6e797f72fd633651709f20011307"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index bea81d14..9e5d1bd7 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -1058,13 +1058,6 @@ dsbp:usesCapabilityInStream a owl:ObjectProperty ;
+         <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> ;
+     dsbp:usesCapability <https://w3id.org/ds-bp/ontology/capability/terminal-transport-execution> .
+
+-<https://www.chsinc.com/wp-content/uploads/2026/08/Branded-refined-fuels-terms-and-conditions.pdf> a dcterms:BibliographicResource ;
+-    dcterms:description "Page 1, Agreement, identifies Allocation and Supply Point Direction as terms in the applicable branded agreement."@en ;
+-    dcterms:hasVersion "Published agreement as read on access date"@en ;
+-    dcterms:publisher "CHS"@en ;
+-    dcterms:title "Branded Refined Fuels Terms and Conditions"@en ;
+-    dsbp:accessDate "2026-12-04"^^xsd:date .
+-
+ <https://www.financial-ombudsman.org.uk/decision/DRN-3678060.pdf> a dcterms:BibliographicResource ;
+     dcterms:description "The facts distinguish cancelling the invoice and making a goodwill payment in a UK consumer case."@en ;
+     dcterms:hasVersion "Published decision DRN-3678060"@en ;
+@@ -1343,13 +1336,6 @@ dsbp:MeasureLink a owl:Class ;
+     dcterms:title "Testimony of Gary Heminger, President, Marathon Ashland Petroleum, On the Subject of Gasoline Prices"@en ;
+     dsbp:accessDate "2026-12-04"^^xsd:date .
+
+-<https://www.omg.org/spec/BPMN/2.0.2/PDF> a dcterms:BibliographicResource ;
+-    dcterms:description "Chapter 10 describes process activities, events, gateways and sequence flows."@en ;
+-    dcterms:hasVersion "2.0.2"@en ;
+-    dcterms:publisher "Object Management Group"@en ;
+-    dcterms:title "Business Process Model and Notation"@en ;
+-    dsbp:accessDate "2026-12-04"^^xsd:date .
+-
+ <https://www.phillips66.com/newsroom/how-commercial-helps-phillips-66/> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "September 2026 corporate account of APPEC remarks"@en ;
+     dcterms:issued "2026-09-16"^^xsd:date ;
+@@ -1752,11 +1738,3 @@ dsbp:ValueStreamProcess a owl:Class ;
+     dcterms:bibliographicCitation "DSBP-DEC-0308. Local design for contextual steps, one capability and optional references to Core processes."@en ;
+     dcterms:bibliographicCitation "1.2's value-stream schema, its process definition"@en ;
+     skos:definition "A unit of work in a value-stream stage, as the value stream's source names it. It uses one capability and realizes the process-map processes its source names, which it references by IRI; the source may name none."@en .
+-
+-
+-<https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf> a dcterms:BibliographicResource ;
+-    dcterms:title "ArchiMate 3.2 Specification Reference Cards"@en ;
+-    dcterms:publisher "The Open Group"@en ;
+-    dcterms:hasVersion "ArchiMate 3.2, N221"@en ;
+-    dsbp:accessDate "2026-12-08"^^xsd:date ;
+-    dcterms:description "Document N221, 2022 edition. PDF page 2 describes Value Stream and Capability. Page 5 provides a composition comparison for stage grouping."@en .

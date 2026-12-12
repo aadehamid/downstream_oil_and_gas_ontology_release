@@ -1,0 +1,13 @@
+# Which party holds each originating and destination role for the four relationship cases?
+PREFIX ds: <https://w3id.org/ds-bp/ontology/>
+PREFIX ex: <https://example.org/dsbp/party-relationships/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?record ?kind ?originRole ?originParty ?destinationRole ?destinationParty WHERE {
+  VALUES ?record { ex:parent-record ex:guarantee-record ex:contact-record ex:supply-record }
+  ?record a ds:PartyRelationship ;
+    ds:relationshipType ?kind ; ds:fromRole ?originRole ; ds:toRole ?destinationRole .
+  ?kind skos:inScheme ds:relationship-type .
+  ?originParty ds:plays ?originRole .
+  ?destinationParty ds:plays ?destinationRole .
+}
+ORDER BY ?record

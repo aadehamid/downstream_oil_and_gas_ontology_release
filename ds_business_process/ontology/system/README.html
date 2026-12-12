@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>System module</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">System module</span>
+  <span class="scope">DS_Business_Process module</span>
+  <nav aria-label="Documents">
+    <a href="../../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>System module</h1>
+    <p class="lead">How system capabilities support Core processes.</p>
+    <p class="from-line">Built from <code>README.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#structural-evidence-under-review">Structural evidence under review</a></li>
+<li class="l2"><a href="#files-and-checks">Files and checks</a></li>
+<li class="l2"><a href="#trace-the-earlier-vendor-guide">Trace the earlier vendor guide</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems.</p>
+<p>The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Product names can appear as examples of a capability. Read each example with its source and stated scope.</p>
+<h2 id="structural-evidence-under-review">Structural evidence under review<a class="hl" href="#structural-evidence-under-review" aria-label="Link to this section">#</a></h2>
+<p>NIST CSF 2.0 outcome ID.AM-02 calls for maintaining “inventories of software, services, and systems managed by the organization.” It documents the inventory purpose. Its list of assets does not specify which codes the project should assign to a deployed system. NIST's application glossary, drawing on SP 800-137, defines an application as “a software program hosted by an information system.” That definition supports the software meaning. DSBP-DEC-0382 clarifies Application at the deployment inventory level. A managed database, dashboard or integration service can qualify if the inventory treats it as a system. A file or report needs its own artifact record. <a href="../../batches/B242-system-application-kind/README.md">Application scope and sources</a> Use the procurement vocabulary below to test the Office tool meaning. <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf">NIST CSF 2.0, February 2024, Appendix A</a> · <a href="https://csrc.nist.gov/glossary/term/application">NIST application glossary</a></p>
+<p>The Open Group's ArchiMate 3.2 reference cards define Capability as an “ability that an active structure element, such as an organization, person, or system, possesses.” The Serving relationship means that an element “provides its functionality to another element.” These are comparisons for recording an ability of a system and how functionality can support work. They do not establish a particular process-support link. Such a link still needs a source that names relevant work and capability. The cards give no ontology IRI to map the local relations to. If the System graph cites this PDF, reuse the bibliography owned by Value Stream and verify the selection and query scopes with that direct dependency. <a href="https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf">The Open Group, document N221, PDF pages 2 and 5</a> · <a href="../../batches/B177-value-stream-structure/sources.csv">Value Stream source record</a></p>
+<div class="tblwrap"><table><thead><tr><th>Structural term</th><th>Boundary to review</th></tr></thead><tbody><tr><td>SystemKind and systemKind</td><td>Record one choice from the local system kind code list on a system in the deployment layer. The code assignment is separate from OWL class membership. Use NIST CSF 2.0 as evidence for the inventory context and record why the local list is useful.</td></tr><tr><td>Application and Office tool</td><td>Record Application for a deployed software system that supports a specific function. Use Office tool for general-purpose productivity or workplace communications. Apply the rule at the inventory level the company uses for that deployment.</td></tr><tr><td>systemCapability</td><td>Record capabilities a deployed system provides. Compare ArchiMate's ability and serving concepts with the local usage. A capability neither names an installed product nor states which work uses it.</td></tr><tr><td>capabilityUsedIn</td><td>Retain source-backed typical use of a capability in a Core process. The assertion establishes no deployment, recommendation, required use or inherited link to a child process. The published serving concept is a design comparison. Check each use against the evidence of the work.</td></tr></tbody></table></div>
+<h4 id="office-tool-definition-and-procurement-vocabulary">Office tool definition and procurement vocabulary<a class="hl" href="#office-tool-definition-and-procurement-vocabulary" aria-label="Link to this section">#</a></h4>
+<p>Annex I of Commission Regulation (EC) No 213/2008 describes the objects of procurement contracts. It lists Office automation software package (48920000-3), Presentation software package (48316000-6), Spreadsheet software package (48991000-1), E-mail system (48811000-6) and Communication software package (48510000-6). These entries support the general office productivity and communication scope. The list describes products and systems in procurement. The model records which kind a deployed system serves in the company layer. The checked National Archives XML has SHA-256 <code>15d04540dcf9089e1ef0014a803eef4943edc9e3bfa025a456e22642d0970289</code>. <a href="https://www.legislation.gov.uk/eur/2008/213/annex/I">Commission Regulation (EC) No 213/2008, Annex I, Main Vocabulary</a></p>
+<p>DSBP-DEC-0310 applies the definition “General-purpose software used for office productivity or workplace communication, such as email, presentations or spreadsheets.” Retain one local kind per deployed system. A company can classify a general office suite as Office tool and a deployment dedicated to a business workflow as Application where its deployment evidence supports that choice. The procurement entries provide design evidence for the examples. The code remains a local kind for the deployed system. The kind still leaves deployment identity, capabilities, use and approval authority to their own records.</p>
+<p>Check that a sample deployment accepts one code and rejects two codes. Query a process and its child with different capability links. Require evidence for the link returned for each process. Keep the owed-source treatment for each term until its citation scope or local decision clears review.</p>
+<h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="system.ttl">system.ttl</a></td><td>Read system kinds, capabilities, levels, support links and examples.</td></tr><tr><td><a href="system-shapes.ttl">system-shapes.ttl</a></td><td>Validate these records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the working dependency and competency queries.</td></tr><tr><td><a href="../../batches/B30-system-module/README.md">System migration batch</a></td><td>Trace how the predecessor inventory maps to reference capabilities.</td></tr></tbody></table></div>
+<p><a href="../../regression/queries/q06a-systems-for-process.rq">Question 6a</a> finds capabilities for a process. <a href="../../regression/queries/q06b-processes-for-system.rq">Question 6b</a> follows the same relationship from capability to process. <a href="../../regression/queries/q69-capability-examples.rq">Question 69</a> returns the named examples.</p>
+<h2 id="trace-the-earlier-vendor-guide">Trace the earlier vendor guide<a class="hl" href="#trace-the-earlier-vendor-guide" aria-label="Link to this section">#</a></h2>
+<p>The predecessor guide collected vendor descriptions, training material and a regulator's notice for systems considered in a particular company deployment. The <a href="../../migration/process-and-system-reference-files.csv">migration ledger</a> traces the guide to the capability reference. Keep product names, vendor identities and deployment hypotheses with the implementation evidence.</p>
+<div class="tblwrap"><table><thead><tr><th>Evidence</th><th>What it supports</th></tr></thead><tbody><tr><td>Vendor product description</td><td>Record the published product, edition if given, and the action the publisher says it supports. A measurement product page supports an advertised measurement capability. Verify installation, configuration and use through the deployment's evidence. <a href="https://www.quorumsoftware.com/solutions/flowcal/">Vendor measurement description</a></td></tr><tr><td>Training material or vendor portfolio</td><td>Use the material for the functions it actually describes. For a portfolio with no identified product, retain the vendor as a lead until a product can be verified.</td></tr><tr><td>Inspection notice or deployment record</td><td>Record the operator, location, inspected practice and applicable date. A regulator's notice attributes a named scheduling practice to its operator. The notice supports the practice described. A product or supplier attribution needs its own source. <a href="https://primis.phmsa.dot.gov/enforcement-documents/32024055NOA/32024055NOA_Notice%20of%20Amendment_09262024_%2823-264547%29_text.pdf">PHMSA notice of amendment, item 7</a></td></tr></tbody></table></div>
+<p>Use the <a href="../../batches/B30-system-module/README.md">System build evidence</a> for reference definitions and process-support links. The capability identifies what a system can do. Product identity, installation and actual process support are separate deployment claims.</p>
+      <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

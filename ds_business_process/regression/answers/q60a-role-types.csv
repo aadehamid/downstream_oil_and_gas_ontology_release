@@ -1,18 +1,18 @@
 role,label,source,closeMatch
-https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer,chief compliance officer,https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3,https://www.onetonline.org/link/summary/11-9199.02
-https://w3id.org/ds-bp/ontology/role-type/compliance-officer,compliance officer,https://www.onetonline.org/link/summary/13-1041.00,https://www.onetonline.org/link/summary/13-1041.00
-https://w3id.org/ds-bp/ontology/role-type/credit-analyst,credit analyst,https://www.onetonline.org/link/summary/13-2041.00,https://www.onetonline.org/link/summary/13-2041.00
+https://w3id.org/ds-bp/ontology/role-type/chief-compliance-officer,chief compliance officer,https://www.ecfr.gov/current/title-17/chapter-I/part-3/subpart-A/section-3.3,https://www.onetcenter.org/ctdl/resources/ce-edd9ec0e-b71b-11ef-8f5a-005056bdd76e
+https://w3id.org/ds-bp/ontology/role-type/compliance-officer,compliance officer,https://www.onetonline.org/link/summary/13-1041.00,https://www.onetcenter.org/ctdl/resources/ce-ef3200fc-b71b-11ef-8f5a-005056bdd76e
+https://w3id.org/ds-bp/ontology/role-type/credit-analyst,credit analyst,https://www.onetonline.org/link/summary/13-2041.00,https://www.onetcenter.org/ctdl/resources/ce-f293fa24-b71b-11ef-8f5a-005056bdd76e
 https://w3id.org/ds-bp/ontology/role-type/data-custodian,data custodian,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/data-owner,data owner,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/data-steward,data steward,https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model,
 https://w3id.org/ds-bp/ontology/role-type/governing-body,governing body,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
 https://w3id.org/ds-bp/ontology/role-type/governing-body,governing body,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/,
-https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist,laboratory chemist,https://www.onetonline.org/link/summary/19-2031.00,https://www.onetonline.org/link/summary/19-2031.00
-https://w3id.org/ds-bp/ontology/role-type/logistics-analyst,logistics analyst,https://www.onetonline.org/link/summary/13-1081.02,https://www.onetonline.org/link/summary/13-1081.02
+https://w3id.org/ds-bp/ontology/role-type/laboratory-chemist,laboratory chemist,https://www.onetonline.org/link/summary/19-2031.00,https://www.onetcenter.org/ctdl/resources/ce-03482516-b71c-11ef-8f5a-005056bdd76e
+https://w3id.org/ds-bp/ontology/role-type/logistics-analyst,logistics analyst,https://www.onetonline.org/link/summary/13-1081.02,https://www.onetcenter.org/ctdl/resources/ce-f0b4bdb7-b71b-11ef-8f5a-005056bdd76e
 https://w3id.org/ds-bp/ontology/role-type/pipeline-controller,pipeline controller,https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2,
 https://w3id.org/ds-bp/ontology/role-type/process-safety-compliance-auditor,process safety compliance auditor,https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119,
-https://w3id.org/ds-bp/ontology/role-type/purchasing-agent,purchasing agent,https://www.onetonline.org/link/summary/13-1023.00,https://www.onetonline.org/link/summary/13-1023.00
-https://w3id.org/ds-bp/ontology/role-type/refinery-operator,refinery operator,https://www.onetonline.org/link/summary/51-8093.00,https://www.onetonline.org/link/summary/51-8093.00
+https://w3id.org/ds-bp/ontology/role-type/purchasing-agent,purchasing agent,https://www.onetonline.org/link/summary/13-1023.00,https://www.onetcenter.org/ctdl/resources/ce-eeb6f89b-b71b-11ef-8f5a-005056bdd76e
+https://w3id.org/ds-bp/ontology/role-type/refinery-operator,refinery operator,https://www.onetonline.org/link/summary/51-8093.00,https://www.onetcenter.org/ctdl/resources/ce-634f76ad-b71c-11ef-8f5a-005056bdd76e
 https://w3id.org/ds-bp/ontology/role-type/senior-management,senior management,https://www.ecfr.gov/current/title-17/chapter-I/part-23/subpart-J/section-23.600,
 https://w3id.org/ds-bp/ontology/role-type/senior-management,senior management,https://www.frc.org.uk/library/standards-codes-policy/corporate-governance/corporate-governance-code-guidance/,
-https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader,"tank car, truck and ship loader",https://www.onetonline.org/link/summary/53-7121.00,https://www.onetonline.org/link/summary/53-7121.00
+https://w3id.org/ds-bp/ontology/role-type/tank-car-truck-and-ship-loader,"tank car, truck and ship loader",https://www.onetonline.org/link/summary/53-7121.00,https://www.onetcenter.org/ctdl/resources/ce-70e3bada-b71c-11ef-8f5a-005056bdd76e

@@ -1,0 +1,5 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+ubl-party-aggregate-23,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/UBL-CommonAggregateComponents-2.3.xsd,Universal Business Language 2.3 Common Aggregate Components,OASIS,2.3,2021-06-15,2026-12-08,1,"standard; party, location, address, contact and legal-entity message structures"
+rfc6350-party-address-contact,https://www.rfc-editor.org/rfc/rfc6350.html,vCard Format Specification,Internet Engineering Task Force,RFC 6350,2011-08,2026-12-08,1,"standard; delivery address, telephone, fax and email in sections 6.3.1, 6.4.1 and 6.4.2"
+ubl-identifier-scheme-ccts11,https://docs.oasis-open.org/ubl/os-UBL-2.3/xsd/common/BDNDR-CCTS_CCT_SchemaModule-1.1.xsd,CCTS Core Component Type Schema Module,OASIS UBL distribution; UN/CEFACT CCTS,1.1,,2026-12-08,1,standard schema; optional scheme-agency name used for comparison
+gleif-issuers-example,https://www.gleif.org/en/about-lei/get-an-lei-find-lei-issuing-organizations,Get an LEI,Global Legal Entity Identifier Foundation,web page as read,,2026-12-08,3,example of identifier issuance for legal entities

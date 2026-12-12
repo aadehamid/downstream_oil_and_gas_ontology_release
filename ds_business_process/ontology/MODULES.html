@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>How the ontology modules connect</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">How the ontology modules connect</span>
+  <span class="scope">DS_Business_Process ontology</span>
+  <nav aria-label="Documents">
+    <a href="../README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>How the ontology modules connect</h1>
+    <p class="lead">Select the package set and follow the connections between its modules.</p>
+    <p class="from-line">Built from <code>MODULES.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#select-a-package-set">Select a package set</a></li>
+<li class="l2"><a href="#register-an-approved-module">Register an approved module</a></li>
+<li class="l2"><a href="#follow-links-between-modules">Follow links between modules</a></li>
+<li class="l3"><a href="#core">Core</a></li>
+<li class="l3"><a href="#kpi-and-market-data">KPI and Market Data</a></li>
+<li class="l3"><a href="#party-and-organization">Party and Organization</a></li>
+<li class="l3"><a href="#lane-transport-mode-and-system">Lane, Transport Mode and System</a></li>
+<li class="l3"><a href="#value-stream-and-integration">Value Stream and Integration</a></li>
+<li class="l3"><a href="#data-product-logical-model-and-technical-graph">Data Product, Logical Model and Technical Graph</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Start with Core to find a process and its stable identifier. Use that identifier to follow a measure, a responsibility, a system capability or a value-stream step back to the process. For deployment records, use the same reference identifiers in a separate graph that supplies the company's own facts.</p>
+<h2 id="select-a-package-set">Select a package set<a class="hl" href="#select-a-package-set" aria-label="Link to this section">#</a></h2>
+<p>Read the per-module manifests for versions, file hashes and dependencies. Use the package index from the same build to select the exact versions together. The assembly and replay commands verify the package index against the selected package files. <a href="../batches/B72-release-package-inputs/README.md">Package assembly</a></p>
+<p>Each package includes an ontology graph named for the module, a <code>shapes.ttl</code> graph for validation, a <code>catalog.ttl</code> record for discovery, and a manifest. The manifest lists any additional artifacts. Use the ontology graph for queries, the shapes to check the data and the catalog to identify the distribution. <a href="../validation/SHACL.html">Combined SHACL checks</a> · <a href="../projection/README.html">Projection preflight</a></p>
+<div class="tblwrap"><table><thead><tr><th>Module</th><th>What it answers</th><th>Required packages</th></tr></thead><tbody><tr><td><code>core</code></td><td>What work does a downstream business perform, and how does that work fit together?</td><td>None</td></tr><tr><td><code>data-product</code></td><td>What inputs, outputs, service ports, status and domain does a data product declare?</td><td><code>core</code></td></tr><tr><td><code>integration</code></td><td>What does a placement link claim, and what evidence governs it?</td><td><code>core</code>, <code>kpi</code>, <code>lane</code>, <code>market-data</code>, <code>value-stream</code></td></tr><tr><td><code>kpi</code></td><td>What does a measure mean, how is it constructed and which process does it describe?</td><td><code>core</code>, <code>party</code></td></tr><tr><td><code>lane</code></td><td>Which office function typically performs this commercial process?</td><td><code>core</code></td></tr><tr><td><code>logical-model</code></td><td>How can a project describe entities, attributes and keys and link them to the reference?</td><td><code>core</code>, <code>party</code>, <code>system</code></td></tr><tr><td><code>market-data</code></td><td>Which price basis, benchmark or spread recipe does a definition identify?</td><td><code>core</code>, <code>kpi</code>, <code>party</code></td></tr><tr><td><code>organization</code></td><td>How does a role type take responsibility for a process?</td><td><code>core</code></td></tr><tr><td><code>party</code></td><td>How do parties, their contextual roles, accounts, sites and customer stages relate?</td><td><code>core</code>, <code>organization</code></td></tr><tr><td><code>system</code></td><td>Which system capabilities support a process?</td><td><code>core</code></td></tr><tr><td><code>technical-graph</code></td><td>What evidence identifies the asset version, run or measure a deployment actually reported?</td><td><code>core</code>, <code>kpi</code>, <code>system</code></td></tr><tr><td><code>transport-mode</code></td><td>Which transport mode is recorded for a process?</td><td><code>core</code>, <code>organization</code>, <code>party</code></td></tr><tr><td><code>value-stream</code></td><td>Which processes put a stage's steps into practice?</td><td><code>core</code>, <code>data-product</code>, <code>kpi</code>, <code>party</code></td></tr></tbody></table></div>
+<h2 id="register-an-approved-module">Register an approved module<a class="hl" href="#register-an-approved-module" aria-label="Link to this section">#</a></h2>
+<p>Use the <a href="../../skills/ontology/references/new-module.md">ontology skill's onboarding steps</a> to review scope, evidence and competency questions. For a vocabulary request, start from the <a href="../intake/README.md#stage-vocabulary-source-files">reviewed source archive</a> or its registration patch. The patch adds the module README, source changelog, dependency row and an asserted example in this guide. Keep the signed records with the approval record.</p>
+<ol><li>Record the module owner and approval in the <a href="../registers/decision-register.md">decision register</a>. Record every public citation in the <a href="../registers/sources.md">source register</a>. Check that each cited passage supports its definition.</li><li>Put the files in <code>ds_business_process/ontology/&lt;module&gt;/</code> as <code>&lt;module&gt;.ttl</code> and <code>&lt;module&gt;-shapes.ttl</code>. Set <code>module</code>, <code>requires</code> and <code>files</code> in the working manifest. Key each SHA-256 hash by filename. Use the same key in the package registry and the table in this guide. The assembler writes the pinned <code>dcterms:requires</code> links in the package. Keep dependency links by IRI and leave issued packages intact. <a href="../batches/B72-release-package-inputs/build_index.py">Package registry</a></li><li>Register the query and expected answers. Include the module in cases that test the whole reference. Keep the recorded answers for cases whose scope stays the same, and verify changed answers from the registered graphs. Where the questions depend on external records, use a conforming test graph under the skill's example rule. Run <code>replay_questions.py --list</code> from the package validation tools to list the registered questions, including those in a new module. <a href="../regression/cases.json">Competency registry</a></li><li>Search for an existing module's name to find other registration points. Check the release builder, check scripts, projection inputs and prefixes, store configuration, regression data and module counts. Check this project's viewer, release catalog and operator guides too. Regenerate the HTML guides after applying a registration patch or changing their Markdown. Run <code>python3 scripts/build_docs_html.py</code> from the source checkout. It also builds the new module's README page. The registration patch adds the module's fixed prefix to the <a href="../projection/reference-profile.json">projection profile</a>.</li><li>Commit the candidate source and build the complete preview. Run the packaged graph checks, combined SHACL and competency replay. Run the projection preflight with <code>--preview</code> and the complete index. The preflight reads the package pins from that index. If the package graphs contain blank nodes, use the derived projection inputs described in the projection guide. <a href="../batches/B72-release-package-inputs/README.md">Package assembly</a> · <a href="../projection/README.html">Projection preflight</a></li><li>Run <code>python3 ds_business_process/validation/dsbp_graph.py check</code> and <code>scripts/check-dsbp.sh</code>. Use <code>scripts/check.sh</code> if the change reaches outside <code>ds_business_process/</code>. Finish the independent review before merging.</li></ol>
+<p>Use a candidate version until the Ontology Owner approves the module's first release at <code>1.0.0</code>. Target-store loads require the owner's approval.</p>
+<h2 id="follow-links-between-modules">Follow links between modules<a class="hl" href="#follow-links-between-modules" aria-label="Link to this section">#</a></h2>
+<p>Each block quotes triples from the named module. A block can show a reference relationship or a vocabulary statement that tells a consuming project how to attach its own records.</p>
+<h3 id="core">Core<a class="hl" href="#core" aria-label="Link to this section">#</a></h3>
+<p>Commercial &amp; Marketing is part of Downstream Operations in the process hierarchy.</p>
+<pre><code class="lang-turtle">@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+proc:DSBP-P-000001 skos:broader proc:DSBP-P-000676 ;
+    skos:prefLabel "Commercial &amp; Marketing"@en .
+proc:DSBP-P-000676 skos:prefLabel "Downstream Operations"@en .
+proc:DSBP-P-000217 skos:prefLabel "Perform Production Accounting"@en .
+proc:DSBP-P-000230 skos:prefLabel "Trading Management"@en .
+proc:DSBP-P-000250 skos:prefLabel "Trade Capture"@en .
+proc:DSBP-P-000427 skos:prefLabel "Terminal Loading"@en .</code></pre>
+<h3 id="kpi-and-market-data">KPI and Market Data<a class="hl" href="#kpi-and-market-data" aria-label="Link to this section">#</a></h3>
+<p>Gross input to atmospheric crude distillation units is a measure of the Perform Production Accounting process. The ICE Brent Crude futures benchmark links to the separate Futures settlement price measure definition. Benchmark identifiers and measure definitions let a project join its own data without including price observations or targets in the reference. <a href="kpi/README.html">KPI</a> · <a href="market-data/README.html">Market Data</a></p>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix measure: &lt;https://w3id.org/ds-bp/ontology/measure/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+measure:DSBP-M-000001 dsbp:isMeasureOf proc:DSBP-P-000217 ;
+    skos:prefLabel "Gross input to atmospheric crude distillation units"@en .
+measure:DSBP-M-000031 skos:prefLabel "Futures settlement price"@en .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix measure: &lt;https://w3id.org/ds-bp/ontology/measure/&gt; .
+
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/benchmark/ice-brent-futures&gt;
+    dsbp:priceOf measure:DSBP-M-000031 ;
+    skos:prefLabel "ICE Brent Crude futures"@en .</code></pre>
+<h3 id="party-and-organization">Party and Organization<a class="hl" href="#party-and-organization" aria-label="Link to this section">#</a></h3>
+<p>The Party module links the Onboarding stage to Core processes. Party uses the Organization bibliography for its comparison with GLEIF parent records. Organization defines <code>forProcess</code> for responsibility assignments. To answer who is accountable at a particular company, add its assignments with the role and the RACI level. <a href="party/README.html">Party</a> · <a href="organization/README.html">Organization</a></p>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/lifecycle-stage/onboarding&gt;
+    dsbp:stageProcess proc:DSBP-P-000624 .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+dsbp:forProcess rdfs:domain dsbp:ResponsibilityAssignment .
+dsbp:assignedRole rdfs:domain dsbp:ResponsibilityAssignment .
+dsbp:raciLevel rdfs:domain dsbp:ResponsibilityAssignment .</code></pre>
+<h3 id="lane-transport-mode-and-system">Lane, Transport Mode and System<a class="hl" href="#lane-transport-mode-and-system" aria-label="Link to this section">#</a></h3>
+<p>Trading Management has a Front Office placement. Terminal Loading has a Terminal Transfer classification. The System module records sanctions screening as a capability used in one of the Onboarding processes above. These links answer different questions about the work. <a href="lane/README.html">Lane</a> · <a href="../batches/B46-transport-lanes/README.md">Transport Mode</a> · <a href="system/README.html">System</a></p>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+proc:DSBP-P-000230 dsbp:officeLane &lt;https://w3id.org/ds-bp/ontology/lane/front-office&gt; .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+proc:DSBP-P-000427
+    dsbp:transportMode &lt;https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer&gt; .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/system-capability/sanctions-screening&gt;
+    dsbp:capabilityUsedIn proc:DSBP-P-000624 .</code></pre>
+<h3 id="value-stream-and-integration">Value Stream and Integration<a class="hl" href="#value-stream-and-integration" aria-label="Link to this section">#</a></h3>
+<p>Deal Negotiation and Capture is a step in the Commercial Hydrocarbon Lifecycle. It realizes the Trade Capture process in Core. Integration identifies <code>consumes</code> as contextual placement. Use declared production to identify an owning process under the product placement rule. <a href="value-stream/README.html">Value Stream</a> · <a href="integration/placement.html">Placement guide</a> · <a href="integration/authority.html">Source authority guide</a></p>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix proc: &lt;https://w3id.org/ds-bp/ontology/process/&gt; .
+
+@prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/stream/commercial-hydrocarbon-lifecycle&gt;
+    skos:prefLabel "Commercial Hydrocarbon Lifecycle"@en ;
+    dsbp:hasStage &lt;https://w3id.org/ds-bp/ontology/stage/market-strategy-formation&gt; .
+&lt;https://w3id.org/ds-bp/ontology/stage/market-strategy-formation&gt;
+    dsbp:hasProcess &lt;https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture&gt; .
+&lt;https://w3id.org/ds-bp/ontology/value-stream-process/deal-negotiation-capture&gt;
+    skos:prefLabel "Deal Negotiation and Capture"@en ;
+    dsbp:realizes proc:DSBP-P-000250 .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+
+dsbp:consumes dsbp:placementKind &lt;https://w3id.org/ds-bp/ontology/placement-kind/context&gt; .
+dsbp:produces dsbp:placementKind &lt;https://w3id.org/ds-bp/ontology/placement-kind/owning-process&gt; .</code></pre>
+<h3 id="data-product-logical-model-and-technical-graph">Data Product, Logical Model and Technical Graph<a class="hl" href="#data-product-logical-model-and-technical-graph" aria-label="Link to this section">#</a></h3>
+<p>Data Product cites the DPROD vocabulary for design declarations. Logical Model defines <code>logicalKey</code> to link an entity description to a declared key. Technical Graph links a reported measure record to the exact measure definition. Apply those three profiles to the design and deployment records supplied by your project. <a href="data-product/README.html">Data Product</a> · <a href="logical-model/README.html">Logical Model</a> · <a href="technical-graph/README.html">Technical Graph</a></p>
+<pre><code class="lang-turtle">@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+
+&lt;https://w3id.org/ds-bp/ontology/modules/data-product&gt;
+    dcterms:references &lt;https://www.omg.org/spec/DPROD/2026-06-01/&gt; .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+
+dsbp:logicalKey a owl:AnnotationProperty .</code></pre>
+<pre><code class="lang-turtle">@prefix dsbp: &lt;https://w3id.org/ds-bp/ontology/&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+dsbp:reportsMeasure rdfs:range dsbp:MeasureDefinition .</code></pre>
+<p>For questions that join several modules or use deployment fixtures, see the recorded queries and expected results. <a href="../regression/README.html">Competency regression guide</a></p>
+      <p class="end">Generated from <code>MODULES.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

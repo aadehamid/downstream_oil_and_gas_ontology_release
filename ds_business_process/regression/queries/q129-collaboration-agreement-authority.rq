@@ -1,0 +1,12 @@
+# Q129. Where do the collaboration scopes refer agreement work?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?level ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000517 proc:DSBP-P-000519 }
+  ?process a skos:Concept ; skos:inScheme mod:core ; skos:broader ?parent ;
+      dsbp:taxonomyLevel ?level ; skos:scopeNote ?scope .
+  FILTER(LANG(?scope) = "en")
+}

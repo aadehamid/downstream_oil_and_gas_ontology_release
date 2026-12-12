@@ -1,0 +1,8 @@
+record,form,period,filing,finance
+https://example.org/dsbp/energy-reporting/fuelPlantAnnualInputs,https://www.eia.gov/survey/form/eia_819/instructions.pdf,prior-calendar-year,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/fuelPlantMonthlyProduction,https://www.eia.gov/survey/form/eia_819/instructions.pdf,month,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/pipelineCrossDistrictMovement,https://www.eia.gov/survey/form/eia_812/instructions.pdf,month,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/pipelineFill,https://www.eia.gov/survey/form/eia_812/instructions.pdf,month-end,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/pipelineWorkingTankStock,https://www.eia.gov/survey/form/eia_812/instructions.pdf,month-end,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/refineryStocks,https://www.eia.gov/survey/form/eia_810/instructions.pdf,month-end,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679
+https://example.org/dsbp/energy-reporting/thirdPartyTerminalStock,https://www.eia.gov/survey/form/eia_815/instructions.pdf,month-end,https://w3id.org/ds-bp/ontology/process/DSBP-P-000774,https://w3id.org/ds-bp/ontology/process/DSBP-P-000679

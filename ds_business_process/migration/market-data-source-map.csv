@@ -1,0 +1,6 @@
+baseline_iri,new_iri,status,note
+https://w3id.org/mpc/ontology/source/cme-trading-crack-spreads-2024,https://www.cmegroup.com/articles/2024/trading-crack-spreads.html,retained,"CME's public article defines the futures legs, quantities and direction of a long crack spread."
+https://w3id.org/mpc/ontology/source/cme-fresh-from-the-trading-room-2026-07-14,https://www.cmegroup.com/newsletters/fresh-from-the-trading-room/2026-07-14.html,retained,"Retain the public commentary as a hypothetical short trade example. Use the contract specification for delivery terms."
+https://w3id.org/mpc/ontology/source/mpc-performance-measures-evidence,,excluded,"Keep the company performance measures evidence at the protected baseline. Require public sources for claims carried into Market Data."
+https://w3id.org/mpc/ontology/source/mpc-economics-crack-spread-kpi-definition,,excluded,"Keep the company definition at the protected baseline. Review public recipes using their own documented constituents and quotation bases."
+https://w3id.org/mpc/ontology/source/decision-owner-pricing-assets-2026-10-25,,excluded,"Preserve the private implementation evidence for the view bindings and inherited price and benchmark records. Review the market concepts separately using public sources under DSBP-DEC-0193."

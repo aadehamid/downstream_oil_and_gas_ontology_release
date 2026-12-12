@@ -26,6 +26,7 @@ import build
 import check_projection_rules as cpr
 import in_graph_shapes as igs
 import load_verify as lv
+from package_selection import check_candidate_inputs
 import validate_data as vd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -302,6 +303,33 @@ class Packages(OneBreak, unittest.TestCase):
         folder = self.releases({"lending": ["1.0.0"]})
         self.assertOnly(cpr.check(module(), shapes(), config(), folder), "inputs",
                         "Inputs: lending is pinned at 1.1.0, which has no release folder")
+
+    def test_candidate_pins_compare_prerelease_numbers_and_final_version(self):
+        folder = self.releases({"lending": ["1.1.0", "1.2.0-rc.2", "1.2.0-rc.10"]})
+        cfg = config(lambda raw: raw["packages"].update(lending="1.2.0-rc.10"))
+        self.assertEqual(cpr.check_packages(folder, cfg, candidate=True), [])
+        self.assertTrue(cpr.check_packages(folder, cfg))
+        os.mkdir(os.path.join(folder, "lending", "1.2.0"))
+        self.assertOnly(cpr.check_packages(folder, cfg, candidate=True), "inputs",
+                        "Inputs: lending is pinned at 1.2.0-rc.10 but its newest release is 1.2.0")
+
+    def test_candidate_inputs_match_the_pinned_data_and_shapes(self):
+        folder = self.releases({"lending": ["1.1.0-rc.1"]})
+        cfg = config(lambda raw: raw["packages"].update(lending="1.1.0-rc.1"))
+        version = os.path.join(folder, "lending", "1.1.0-rc.1")
+        data, shape = (os.path.join(version, name) for name in ("lending.ttl", "shapes.ttl"))
+        for path in (data, shape):
+            with open(path, "w", encoding="utf-8") as stream:
+                stream.write("# pinned fixture\n")
+        self.assertEqual(check_candidate_inputs(folder, cfg.packages, [data], [shape, SHAPES]), [])
+        self.assertTrue(check_candidate_inputs(folder, cfg.packages, [MODULE], [shape]))
+        self.assertTrue(check_candidate_inputs(folder, cfg.packages, [data, data], [shape]))
+        self.assertTrue(check_candidate_inputs(folder, cfg.packages, [data], [SHAPES]))
+
+    def test_candidate_mode_requires_a_prerelease_pin(self):
+        folder = self.releases({"lending": ["1.1.0"]})
+        self.assertOnly(cpr.check_packages(folder, config(), candidate=True), "inputs",
+                        "Inputs: candidate mode needs at least one pre-release package pin")
 
 
 class CommandLine(unittest.TestCase):
@@ -1787,3 +1815,70 @@ class Separator(unittest.TestCase):
                 self.assertEqual(build.report_earned({**report, **change}), [])
         with self.assertRaises(lv.Refusal):   # run() itself applies the rule, for a caller that skips main()
             lv.run(None, None, [], [], "", "", "", "", sep="x")
+
+
+class ShapeObjectTargets(unittest.TestCase):
+    def selection(self, *, inferred=False):
+        data = module()
+        predicate = lib("copyOf")
+        parent = lib("ProjectionCopyTarget")
+        child = BNode()
+        constraints = shapes()
+        constraints.add((parent, RDF.type, SH.NodeShape))
+        constraints.add((parent, SH.targetSubjectsOf, predicate))
+        constraints.add((parent, SH.property, child))
+        constraints.add((child, SH.path, predicate))
+        constraints.add((child, SH["class"], lib("Work")))
+        constraints.add((child, SH.nodeKind, SH.IRI))
+        data.remove((predicate, RDFS.range, None))
+        if inferred:
+            data.remove((WORK, RDF.type, lib("Work")))
+            data.add((WORK, RDF.type, lib("PrintedWork")))
+            data.add((lib("PrintedWork"), RDFS.subClassOf, lib("Work")))
+        raw = raw_config()
+        raw["shape_object_targets"] = {"lib:copyOf": {"shape": "lib:ProjectionCopyTarget", "class": "lib:Work"}}
+        return data, constraints, raw, parent, child
+
+    def test_checks_typed_targets_from_an_applied_shape_and_preserves_the_graph(self):
+        for inherited_type in (False, True):
+            with self.subTest(inherited_type=inherited_type):
+                data, constraints, raw, _, _ = self.selection(inferred=inherited_type)
+                before = set(data)
+                self.assertEqual(cpr.check(data, constraints, cpr.Config(raw)), [])
+                self.assertEqual(set(data), before)
+                self.assertIn(("rule-1", "Rule 1: lib:copyOf has no single concrete range"),
+                              cpr.check(data, constraints, config()))
+
+    def test_rejects_missing_inactive_and_conflicting_shape_evidence(self):
+        for defect in ("target", "parent-inactive", "child-inactive", "class", "extra-class", "kind"):
+            with self.subTest(defect=defect):
+                data, constraints, raw, parent, child = self.selection()
+                if defect == "target":
+                    constraints.remove((parent, SH.targetSubjectsOf, lib("copyOf")))
+                elif defect == "parent-inactive":
+                    constraints.add((parent, SH.deactivated, Literal(True)))
+                elif defect == "child-inactive":
+                    constraints.add((child, SH.deactivated, Literal(True)))
+                elif defect == "class":
+                    constraints.remove((child, SH["class"], None))
+                elif defect == "extra-class":
+                    constraints.add((child, SH["class"], lib("Copy")))
+                else:
+                    constraints.remove((child, SH.nodeKind, SH.IRI))
+                self.assertTrue(any(rule == "shape-object-target" for rule, _ in
+                                    cpr.check(data, constraints, cpr.Config(raw))))
+
+    def test_rejects_untyped_or_literal_objects_and_conflicting_global_ranges(self):
+        for defect in ("untyped", "literal", "global-range"):
+            with self.subTest(defect=defect):
+                data, constraints, raw, _, _ = self.selection()
+                if defect == "untyped":
+                    data.remove((WORK, RDF.type, None))
+                elif defect == "literal":
+                    data.set((COPY, lib("copyOf"), Literal("a title")))
+                else:
+                    data.add((lib("copyOf"), RDFS.range, lib("Copy")))
+                failures = cpr.check(data, constraints, cpr.Config(raw))
+                message = next(message for rule, message in failures if rule == "shape-object-target")
+                raw["release_exceptions"] = {message: "Resolve the profile's shape declaration."}
+                self.assertIn(("shape-object-target", message), cpr.check(data, constraints, cpr.Config(raw)))

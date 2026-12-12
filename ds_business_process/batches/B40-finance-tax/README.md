@@ -18,7 +18,7 @@ The core grows from 592 processes to 598. Each new process has a label, a defini
 | DSBP-P-000771 | Report Financial Results and Maintain Internal Control | Finance | 2 | E-F2, row 5 | 17 CFR 240.13a-1, 13a-13, 13a-15 |
 | DSBP-P-000772 | Manage Enterprise Taxes | Finance | 2 | E-F3, row 6 | IRS Forms 1120, 720 and 637, the employment taxes page; seven refiners on sales and excise taxes |
 | DSBP-P-000773 | Manage Fuel Excise Taxes and Registrations | Manage Enterprise Taxes | 3 | E-F3a, row 7 | IRS Form 637 (Rev. December 2025), 26 U.S.C. 4081, IRS Form 720 |
-| DSBP-P-000774 | File Energy Statistics Reports | Finance | 2 | E-R1, row 10 | Form EIA-810 instructions |
+| DSBP-P-000774 | File Energy Statistics Reports | Finance | 2 | E-R1, row 10 | Form EIA-810 instructions. The working scope was widened on 2026-12-08 by [B183](../B183-finance-energy-statistics/README.md). |
 | DSBP-P-000775 | Measure Financial Performance Against Plan | Financial Planning and Performance Management (DSBP-P-000687) | 3 | E-F4a, row 8 | Six refiners' segment notes |
 
 `evidence.md` quotes each passage, term by term. Three sources are new to the core (`sources.csv`): Form 637, 26 U.S.C. 4081 and the EIA-810 instructions, each opened on 2026-12-02. The rest were quoted by batch B7 (parts 7, 12, 14, 15 and 16) for Finance's own definition, which these processes split up; no 10-K passage was read on a third-party mirror.
@@ -29,6 +29,7 @@ Where the drafts went beyond the passages, the definitions were narrowed: "close
 
 - **X-1.** The tax process is "Manage Enterprise Taxes", not "Manage Taxes", which is DSBP-P-000329's label (transaction-tax accounting in Supply & Trading). Motor fuel excise sits under it (row 7); commercial gap G6 under DSBP-P-000344 is not built.
 - **Part 9, E-Q1.** File Energy Statistics Reports is an L2 under Finance, not an L3 under a new grouping, and Finance's definition gains the clause "and file the statistical reports on its refinery operations that energy agencies require", citing the EIA-810 instructions. Part 9 calls the placement the owner's, with this recommendation, and says the parent follows the owner's additions answer; this batch follows the recommendation, and the owner chose it on a card in this batch's thread (2026-12-02, "Under Finance, as its own L2"). Had the owner picked another parent, the row's parent and level would have changed, and Finance would have lost its definition clause, its scope-note sentence on this process and its citation of the EIA-810 instructions, with the tests that hold them.
+- **2026-12-08 update to E-Q1.** DSBP-DEC-0315 keeps the Level 2 placement and widens the working definition and citations. B40 tests retain the original decision and replay. [Current definition checks](../B183-finance-energy-statistics/README.md)
 - **Part 9, wording fix.** The three texts Part 9 names no longer name "EHS & Government Reporting", which no process is called: Enabling Functions (DSBP-P-000677, definition: now "Environment, Health & Safety", the label of DSBP-P-000678), Forecast Renewables (DSBP-P-000234, scope note) and Regulatory & Compliance (DSBP-P-000339, scope note), which now name Regulatory Reporting for environmental, health and safety reports and Finance for financial and tax filings.
 
 ## Links and the other wording changes (trims card, T28)

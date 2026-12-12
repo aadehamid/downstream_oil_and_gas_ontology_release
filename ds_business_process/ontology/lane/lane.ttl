@@ -6,16 +6,20 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
-    dcterms:description "The four office lanes of a trading organization as a code list, and the processes of the core placed in them. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
+    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
 
 dsbp:officeLane a owl:ObjectProperty ;
     rdfs:label "office lane"@en ;
     dcterms:bibliographicCitation "1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19"@en ;
+    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+        <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> ;
     rdfs:domain skos:Concept ;
     rdfs:range skos:Concept ;
-    skos:definition "The office lane the process map places a process in. Only the node that names a lane has one; its children do not inherit it."@en .
+    skos:definition "Links a process to the office lane assigned to it in the process map."@en ;
+    skos:scopeNote "An assignment applies to the process the map names. A child needs its own assignment. The local operations lane describes physical execution. The cited examples give different placements for operating work."@en .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000230> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/front-office> .
 
@@ -61,8 +65,10 @@ dsbp:officeLane a owl:ObjectProperty ;
 dsbp:OfficeLane a owl:Class ;
     rdfs:label "office lane"@en ;
     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
-    skos:definition "One of the four office lanes of the trading organization."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
+        <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
+    skos:definition "A process category that groups trading work by function in the reference process map."@en ;
     skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
 
 <https://w3id.org/ds-bp/ontology/lane/operations> a skos:Concept,
@@ -76,20 +82,29 @@ dsbp:OfficeLane a owl:Class ;
     skos:scopeNote "The cited white paper of the Committee of Chief Risk Officers (2002) lists actualization among the back office's functions (Section I, 3.3, and Section II, 1.4.1). DSBP-P-000295, Record Actual Quantities on Trades, stays in this lane by the owner's choice recorded in DSBP-DEC-0132: operations enters the actual quantities on the trades, and settlement (Settlements & Accounting, DSBP-P-000305, in the back office lane) uses them."@en ;
     skos:topConceptOf dsbp:OfficeLanes .
 
-<https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> a dcterms:BibliographicResource ;
-    dcterms:issued "2002-11-19"^^xsd:date ;
-    dcterms:publisher "Committee of Chief Risk Officers (CCRO)"@en ;
-    dcterms:title "Governance and Controls, Volume 2 of 6: white paper of the Organizational Independence and Governance Working Group"@en ;
-    dsbp:accessDate "2026-12-01"^^xsd:date .
-
 dsbp:OfficeLanes a skos:ConceptScheme ;
     rdfs:label "office lanes"@en ;
     dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
-    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm> ;
-    skos:definition "The four office lanes of the trading organization: front office, middle office, back office and operations. The lanes are not declared disjoint."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
+        <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
+    skos:definition "A code list for classifying trading processes as front office, middle office, back office or operations."@en ;
+    skos:scopeNote "The four labels describe this reference process map. Organizations can assign the same functions to different teams. The lane concepts can overlap."@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/lane/back-office>,
         <https://w3id.org/ds-bp/ontology/lane/front-office>,
         <https://w3id.org/ds-bp/ontology/lane/middle-office>,
         <https://w3id.org/ds-bp/ontology/lane/operations> ;
     skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
 
+<https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "27 June 2025, Operational Organisation and Procedures, page 126"@en ;
+    dcterms:issued "2025-06-27"^^xsd:date ;
+    dcterms:publisher "Trafigura"@en ;
+    dcterms:title "Trafigura EMTN Base Prospectus"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .
+
+<https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "November 2016, section IV.A.1 and the pipeline nominations example"@en ;
+    dcterms:publisher "Federal Energy Regulatory Commission staff"@en ;
+    dcterms:title "White Paper on Effective Energy Trading Compliance Practices"@en ;
+    dsbp:accessDate "2026-12-08"^^xsd:date .

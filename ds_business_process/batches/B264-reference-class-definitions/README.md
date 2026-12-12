@@ -1,0 +1,7 @@
+# Reference class definitions
+
+DSBP-DEC-0404 applies the reviewed wording for Market Price, Measure Definition, Organization and Organizational Unit Type. The definitions distinguish a price reference from an observed value, cover several kinds of measure, and accommodate organizations with corporate members. The unit-type definition describes classification. A regulation's applicability still determines which covered entity carries a duty.
+
+The examples retain their existing scope. The market wording includes tradable compliance credits as well as commodities and contracts. The reference keeps the existing measure-placement rule and stores computed values outside the ontology. The organizational unit scheme retains its four regulatory kinds.
+
+Perplexity supplied revised wording and approved each replacement. Codex verified the EPA description of tradable RIN credits, EIA's spot-price description, the SEC discussion of metric definitions and calculation methods, and W3C ORG's classification guidance. The changes affect four definition literals and their working manifest records. [Perplexity review](https://www.perplexity.ai/session/4d3c61ce-b198-4e8b-abc4-76d668088fa4) [EPA RFS overview](https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program) [SEC guidance](https://www.govinfo.gov/content/pkg/FR-2020-02-25/html/2020-02296.htm) [W3C ORG](https://www.w3.org/TR/vocab-org/)

@@ -170,7 +170,7 @@ This is for a release folder that holds no change of your own. When it holds cha
 1. Rename the old release folder, for example from `kpi-store` to `kpi-store-old`. Its `.git` folder goes with it, and so does its history.
 2. Unpack the new zip under the old folder's name, such as `%USERPROFILE%\kpi-store`, as in "Unpack the release". A folder from KPI Store 1.1 is named `kpi-store-1.1`: keep that name.
 3. Run the Git commands of "Keep the release folder in Git" in the new folder.
-4. Leave the local folder, the virtual environment and `KPI_STORE_LOCAL` as they are. If the old folder held a correction that the new zip does not hold, read "The release folder" under "How to undo" first: the stores then read `behind` until you load them again. If the run folder holds a folder `pending`, rename it to `pending-old-` and today's date and time, such as `pending-old-2026-11-23-1430`. The run folder is the one that `run_folder` names in your local settings file, by default `%USERPROFILE%\kpi-store-local\runs`. The folder `pending` holds a report of the old release that was never cut: this release refuses a report of another release, and the next run makes a new one.
+4. Leave the local folder, the virtual environment and `ONTOLOGY_LOCAL_SETTINGS` as they are. If the old folder held a correction that the new zip does not hold, read "The release folder" under "How to undo" first: the stores then read `behind` until you load them again. If the run folder holds a folder `pending`, rename it to `pending-old-` and today's date and time, such as `pending-old-2026-11-23-1430`. The run folder is the one that `run_folder` names in your local settings file, by default `%USERPROFILE%\kpi-store-local\runs`. The folder `pending` holds a report of the old release that was never cut: this release refuses a report of another release, and the next run makes a new one.
 5. Run the setup check, then the run.
 
 ### Make the local folder and fetch three files
@@ -301,7 +301,7 @@ The release has an example of each file. Copy both, then change only the lines t
 8. Tell every command where the file is. Then close PowerShell and open it again, because the setting reaches new windows only.
 
    ```powershell run=windows-account os=windows status-only
-   setx KPI_STORE_LOCAL "$HOME\kpi-store-local\stores.toml"
+   setx ONTOLOGY_LOCAL_SETTINGS "$HOME\kpi-store-local\stores.toml"
    ```
 
    Type it in PowerShell, which puts the path of your user folder into the value. Keep the quotes: a user name may hold a space.
@@ -363,7 +363,7 @@ When the sign-in expires later, a run fails at its first Databricks step. Run th
 |---|---|
 | `python` | Install Python 3.11 or later, or activate a virtual environment of one, so that `python` starts it. |
 | `packages` | Run the install line that the check prints. It names the Python that ran the check, by its path, and the packages that differ. |
-| `local-settings` | Open a new PowerShell window, so that `KPI_STORE_LOCAL` is set. The file must lie outside the release folder. |
+| `local-settings` | Open a new PowerShell window, so that `ONTOLOGY_LOCAL_SETTINGS` is set. The file must lie outside the release folder. |
 | `kpi-store-settings` | Correct the line that the check names in `%USERPROFILE%\kpi-store-local\kpi_store.toml`. An empty `warehouse_id` fails this check. |
 | `java` | Install Java 21 and open a new terminal. If Java is still not found, name `java.exe` in `[fuseki]` `java`. |
 | `fuseki-jar`, `robot-jar` | Download the file again and save it under the name the check prints. |
@@ -490,7 +490,7 @@ import os
 import tomllib
 from pathlib import Path
 
-settings = Path(os.environ["KPI_STORE_LOCAL"])
+settings = Path(os.environ["ONTOLOGY_LOCAL_SETTINGS"])
 with settings.open("rb") as f:
     run_folder = Path(tomllib.load(f)["release"]["run_folder"])
 if not run_folder.is_absolute():
@@ -1294,7 +1294,7 @@ These points are not proven on Windows, or not on the client's own objects. Each
 | The sign-in in a browser, and the client's sandbox | The Windows job signs in to a rehearsal workspace with a token, which is a secret in the settings of the repository on GitHub. The release holds no token. No test opens a browser, and no test reaches the sandbox. | Sign in again ("Sign in to Databricks"), and report the line. |
 | Every step of "Install the programs" and "Unpack the release" | No test runs an installer. Of "Install the programs without administrator rights", the Windows job does the Java steps and the Databricks command line steps, with `unzip` in place of File Explorer. | Report the step. |
 | The steps of "Set up the local Neo4j" | The Windows job used a Neo4j server, not Neo4j Desktop. The steps follow Neo4j Desktop's documentation ("Instance management"), and menu names may differ in your version. | Reach the same goal by the menu your version has. The setup check proves the result. |
-| A new terminal after `setx KPI_STORE_LOCAL` | The Windows job runs the command and reads the value back from the account's settings. It opens no new terminal to read it there. | Add `--stores "$HOME\kpi-store-local\stores.toml"` to every command of this guide instead. |
+| A new terminal after `setx ONTOLOGY_LOCAL_SETTINGS` | The Windows job runs the command and reads the value back from the account's settings. It opens no new terminal to read it there. | Add `--stores "$HOME\kpi-store-local\stores.toml"` to every command of this guide instead. |
 | Clearing the report in Excel | The test edits the file with Python. The runner reads the CSV as UTF-8, with or without a byte-order mark, and reads only the columns `id`, `decision`, `decided_by` and `note`. | Edit the same three cells in Notepad instead. They are the last three values of each line. |
 | The SQL and the Cypher of "How to undo", on the objects they name | The document test runs the SQL on two throwaway schemas of the rehearsal workspace, and the delete on a throwaway database of the test server. No run used them on the sandbox or on `businessprocessarchitecturegraph`. | Do not improvise. Report it. |
 | `--replace-enterprise` on a database that holds an earlier release | The document test runs the command on a database that already holds this release, so nothing is replaced. The Windows job runs it on a copy that the job made incomplete by deleting 100 nodes. The copy stops there, and it passes with the replace allowed. A hand run on macOS did the same against the test server. The third part of the Windows job runs this release after KPI Store 1.1 with the same decisions, so it finds Enterprise current and replaces nothing. | Report the line. |

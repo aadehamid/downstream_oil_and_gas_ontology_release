@@ -1,0 +1,41 @@
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> <http://purl.org/dc/terms/hasVersion> "Publisher file Business-process-appendix-220718"@en .
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> <http://purl.org/dc/terms/publisher> "IMO GreenVoyage2050"@en .
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> <http://purl.org/dc/terms/title> "Business process appendix"@en .
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <http://purl.org/dc/terms/hasVersion> "January 2021 edition"@en .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <http://purl.org/dc/terms/issued> "2021-01"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <http://purl.org/dc/terms/publisher> "Singapore Refining Company Private Limited"@en .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <http://purl.org/dc/terms/title> "Berth Regulations"@en .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000373> <http://purl.org/dc/terms/source> <https://greenvoyage2050.imo.org/wp-content/uploads/2023/04/Business-process-appendix-220718.pdf> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000373> <http://purl.org/dc/terms/source> <https://src.com.sg/wp-content/uploads/2021/08/SRCBerthRegulations.pdf> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000373> <http://www.w3.org/2004/02/skos/core#changeNote> "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> <http://purl.org/dc/terms/source> <https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> <http://purl.org/dc/terms/source> <https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> <http://purl.org/dc/terms/source> <https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> <http://www.w3.org/2004/02/skos/core#changeNote> "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> <http://www.w3.org/2004/02/skos/core#changeNote> "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> <http://purl.org/dc/terms/source> <https://www.eia.gov/survey/form/eia_810/instructions.pdf> .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> <http://www.w3.org/2004/02/skos/core#changeNote> "B91 corrects source scope under the evidence policy in DSBP-DEC-0002."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> <http://www.w3.org/2004/02/skos/core#changeNote> "B91 narrows public evidence to physical purchasing and stock reporting under DSBP-DEC-0218."@en .
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000376> <http://www.w3.org/2004/02/skos/core#editorialNote> "1.2's intake review of 2026-09-20. Receiving row of the batch 04 reciprocal: CM-1-1-3-7-12 holds finished products and intermediates so this row holds feedstock — the mirrored wording is deliberate. Identifies-and-escalates: feedstock sourcing, purchase, exchange, and replenishment decision rights belong to the applicable supply-planning, Refinery Planning, and authorized trading processes (the decision owner, batch 18) — replenishment stays aligned to the binding Refinery Plan, never independent of it. APQC: no meaningful candidate."@en .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <http://purl.org/dc/terms/hasVersion> "Fiscal year ended 2022-12-31"@en .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <http://purl.org/dc/terms/issued> "2023-02"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <http://purl.org/dc/terms/publisher> "Valero Energy Corporation"@en .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <http://purl.org/dc/terms/title> "Valero Energy Corporation Form 10-K"@en .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://www.sec.gov/Archives/edgar/data/1035002/000103500223000027/vlo-20221231.htm> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <http://purl.org/dc/terms/hasVersion> "Fiscal year ended 2021-12-31"@en .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <http://purl.org/dc/terms/issued> "2022-02"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <http://purl.org/dc/terms/publisher> "Par Pacific Holdings, Inc."@en .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <http://purl.org/dc/terms/title> "Par Pacific Holdings, Inc. Form 10-K"@en .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://www.sec.gov/Archives/edgar/data/821483/000082148322000017/parr-20211231.htm> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <http://purl.org/dc/terms/hasVersion> "Commencement date 2022-04-01"@en .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <http://purl.org/dc/terms/issued> "2022-03"^^<http://www.w3.org/2001/XMLSchema#gYearMonth> .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <http://purl.org/dc/terms/publisher> "Vertex Refining Alabama LLC and Equilon Enterprises LLC"@en .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <http://purl.org/dc/terms/title> "Crude Oil Supply Agreement"@en .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/BibliographicResource> .
+<https://www.sec.gov/Archives/edgar/data/890447/000158069522000039/ex10-12.htm> <https://w3id.org/ds-bp/ontology/accessDate> "2026-12-06"^^<http://www.w3.org/2001/XMLSchema#date> .

@@ -1,0 +1,16 @@
+# Q88b. Where do lubricants manufacturing, licensing, commercial distribution and purchasing hand off?
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?label ?scope WHERE {
+  VALUES ?process {
+    proc:DSBP-P-000001 proc:DSBP-P-000229 proc:DSBP-P-000503 proc:DSBP-P-000684
+    proc:DSBP-P-000686 proc:DSBP-P-000820 proc:DSBP-P-000821 proc:DSBP-P-000890 proc:DSBP-P-000896
+  }
+  ?process a skos:Concept ; skos:inScheme mod:core ; skos:prefLabel ?label ; skos:scopeNote ?scope .
+  FILTER(LANG(?label) = "en" && LANG(?scope) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+}
+ORDER BY ?process ?scope

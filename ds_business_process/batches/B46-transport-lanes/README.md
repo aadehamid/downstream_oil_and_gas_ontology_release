@@ -48,7 +48,7 @@ Each definition cites tier 1 sources only, and the evidence rule asks for no mor
 | Glossary, B | EIA | bulk terminal and bulk station; petroleum products received by tank car or truck |
 | Glossary, T | EIA | tank farm: terminal operators store crude oil |
 
-26 CFR 48.4081-1 is the record batch B32 already lists, and 49 CFR 195.2 the record batch B31 already lists. The module repeats each record word for word, so the source register holds one row for each address. The other 10 are listed in `sources.csv`. (Note of 2026-12-02: on the B40 chain with B31, 49 CFR 195.2 is B31's record, at B31's address, DSBP-DEC-0126.)
+26 CFR 48.4081-1 is the record batch B32 already lists, and 49 CFR 195.2 the record batch B31 already lists. The historical B46 comparison used the same source metadata. The working Transport Mode package cites the two records supplied by Party and Organization under DSBP-DEC-0162. The other 10 sources are listed in `sources.csv`. (Note of 2026-12-02: on the B40 chain with B31, 49 CFR 195.2 is B31's record, at B31's address, DSBP-DEC-0126.)
 
 `evidence.csv` holds each passage word for word, with where it sits in its source. The EIA table's passage is its title and row headings, joined by "...". The eCFR sections were read in full through eCFR's own versioner API (the text of 2026-11-27), and each section's version is from eCFR's versions list. The EIA pages were read live, opened on the access date. Each row's `read_via` names how its own source was read: eCFR's versioner API for an eCFR section, the live page for an EIA page. (Note of 2026-12-03: until the pull request's review, every row named both ways in one string, DSBP-DEC-0126.)
 

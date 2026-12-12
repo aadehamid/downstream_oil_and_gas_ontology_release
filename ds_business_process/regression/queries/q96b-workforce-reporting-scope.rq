@@ -1,0 +1,11 @@
+# Which workforce reporting population and filing boundary does Core record?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?process ?parent ?scope WHERE {
+  VALUES ?process { proc:DSBP-P-000784 }
+  ?process skos:broader ?parent ; skos:scopeNote ?scope .
+  FILTER(LANG(?scope) = "en")
+}
+ORDER BY ?process ?parent ?scope

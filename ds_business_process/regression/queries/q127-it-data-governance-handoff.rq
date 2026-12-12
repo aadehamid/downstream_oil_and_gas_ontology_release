@@ -1,0 +1,13 @@
+# Q127. Where does Information Technology refer enterprise data policy, and what responsibilities stay with data owners and IT?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?area ?scope WHERE {
+  BIND(proc:DSBP-P-000708 AS ?area)
+  ?area a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 1 ; skos:scopeNote ?scope .
+  FILTER(LANG(?scope) = "en")
+  FILTER NOT EXISTS { ?area owl:deprecated ?flag . FILTER(?flag = true) }
+}

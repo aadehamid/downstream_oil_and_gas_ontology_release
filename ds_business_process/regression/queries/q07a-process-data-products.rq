@@ -1,0 +1,31 @@
+# Which data products does each process produce or consume?
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX process: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+SELECT DISTINCT ?process ?step ?product ?relation WHERE {
+  VALUES ?relation { dsbp:produces dsbp:consumes }
+  ?product a dprod:DataProduct .
+  {
+    ?step a dsbp:ValueStreamProcess ; ?relation ?product .
+    FILTER(isIRI(?step) && !STRSTARTS(STR(?step), STR(process:)))
+    FILTER NOT EXISTS { ?step owl:deprecated ?retiredStep . FILTER(?retiredStep = true) }
+    OPTIONAL {
+      ?step dsbp:realizes ?process .
+      ?process a skos:Concept ; dsbp:taxonomyLevel ?realizedLevel .
+      FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+        REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+      FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER(?retired = true) }
+      FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+    }
+  } UNION {
+    ?process a skos:Concept ; dsbp:taxonomyLevel ?level ;
+      ?relation ?product .
+    FILTER(isIRI(?process) && STRSTARTS(STR(?process), STR(process:)) &&
+      REGEX(STRAFTER(STR(?process), STR(process:)), "^DSBP-P-[0-9]{6}$"))
+    FILTER NOT EXISTS { ?process owl:deprecated ?retired . FILTER(?retired = true) }
+    FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+  }
+}

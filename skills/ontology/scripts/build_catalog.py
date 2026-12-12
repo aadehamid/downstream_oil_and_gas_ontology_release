@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 10: one combined catalog of every release on disk (references/release.md, rule 19).
 
-Run (uv run --no-project --with rdflib --with pyshacl python build_catalog.py ...; pySHACL because the
+Run (uv run --no-project --with rdflib --with pyshacl python3 build_catalog.py ...; pySHACL because the
 package layout and manifest reader come from check_packages.py):
   build_catalog.py build  --releases <dir> --title <text> --description <text> [--out <file>]
   build_catalog.py verify --releases <dir> --title <text> --description <text> [--out <file>]
@@ -72,13 +72,24 @@ def check_record(where, g, manifest):
         for ds in datasets:
             if (cat, DCAT.dataset, ds) not in g:
                 fails.append(f"{where}: {cat} does not list {ds}")
+    links = set(g.subject_objects(DCAT.distribution))
+    linked = {dist for ds, dist in links if ds in datasets}
+    if any(ds not in datasets for ds, _ in links) or set(g.subjects(RDF.type, DCAT.Distribution)) - linked:
+        fails.append(f"{where}: every distribution must belong to the package dataset")
     files = set(manifest.get("files") or {})
+    base, _, version = release.rpartition("/") if isinstance(release, str) else ("", "", "")
+    distribution_root = f"{base}/releases/{version}/" if base and version else None
     for ds in datasets:
         for dist in sorted(g.objects(ds, DCAT.distribution), key=str):
             urls = sorted(g.objects(dist, DCAT.downloadURL), key=str)
             if (dist, RDF.type, DCAT.Distribution) not in g or not urls or not all(isinstance(u, URIRef) for u in urls):
                 fails.append(f"{where}: distribution {dist} is not described (dcat:Distribution with a dcat:downloadURL IRI)")
                 continue
+            for reference in g.objects(dist, DCTERMS.references):
+                if isinstance(reference, URIRef) and distribution_root and str(reference).startswith(distribution_root):
+                    name = str(reference).removeprefix(distribution_root)
+                    if name not in files:
+                        fails.append(f"{where}: distribution {dist} references {name}, which the manifest does not list")
             for url in urls:
                 name = str(url).rstrip("/").rsplit("/", 1)[-1]
                 if name not in files:
@@ -115,7 +126,7 @@ def build(releases, title, description):
     cat = next(iter(catalogs))
     union.add((cat, DCTERMS.title, Literal(title, lang="en")))
     union.add((cat, DCTERMS.description, Literal(description, lang="en")))
-    return union.serialize(format="turtle"), []
+    return check_packages.stable_graph(union).serialize(format="turtle"), []
 
 
 def main(argv):

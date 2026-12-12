@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Build a controlled vocabulary</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Build a controlled vocabulary</span>
+  <span class="scope">DS_Business_Process modeling</span>
+  <nav aria-label="Documents">
+    <a href="README.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Build a controlled vocabulary</h1>
+    <p class="lead">Collect terms, approve meanings and map local keys using source evidence.</p>
+    <p class="from-line">Built from <code>controlled-vocabulary.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#collect-terms-and-evidence">Collect terms and evidence</a></li>
+<li class="l2"><a href="#approve-the-meaning">Approve the meaning</a></li>
+<li class="l2"><a href="#map-and-test-local-keys">Map and test local keys</a></li>
+<li class="l2"><a href="#release-and-maintain-the-vocabulary">Release and maintain the vocabulary</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>This guide is for business stewards, analysts and people building an ontology. A controlled vocabulary is an approved set of meanings with stable identifiers and labels people can use. A crosswalk is a separate table that records how a source key relates to an approved meaning. This lets a downstream business search for “customer” without treating a buyer, an invoice recipient or a terminal authorization as the same thing. <a href="controlled-vocabulary-end-to-end.png">Four-step diagram</a> · <a href="controlled-vocabulary-end-to-end.dot">Diagram source</a></p>
+<p>The terminal example uses synthetic source records. Labels for reference roles come from the Party module. Apply the same method to another subject using its own terms and evidence. <a href="../ontology/party/README.html">Party module</a> · <a href="../../skills/ontology/SKILL.md">Ontology skill</a></p>
+<h2 id="collect-terms-and-evidence">Collect terms and evidence<a class="hl" href="#collect-terms-and-evidence" aria-label="Link to this section">#</a></h2>
+<p>Define the decisions the vocabulary must support. In this example, a billing analyst needs to identify who pays an invoice. Terminal staff need to identify who can load and the site where loading occurs. Collect source strings from contracts, invoices, authorization records, tickets, forms and reports. Record the system, dataset, field, key, version or effective date, and the evidence for its meaning. Count or sample source usage to find competing interpretations.</p>
+<p>A field named <code>customer_id</code> tells you what to investigate. Ask which transaction or account role it identifies, where that interpretation applies, and who can confirm it. If the evidence cannot establish the role, keep the record unresolved. The team that owns the source confirms the field's context. The vocabulary owner approves the meaning and the label.</p>
+<h2 id="approve-the-meaning">Approve the meaning<a class="hl" href="#approve-the-meaning" aria-label="Link to this section">#</a></h2>
+<p>Group occurrences by what each one means. Write the definition and scope note before approving the label. Choose wording that agrees with the evidence and that readers can distinguish from related terms. Check contracts, industry standards and the language users search for. Use a short qualifier when two approved labels would otherwise be ambiguous. Check public vocabularies in the source survey before you coin a term. Reuse an existing stable concept identifier when its definition and scope match. Record a mapping when the public term is related but differs in scope. Give a new meaning its own identifier. A label correction leaves the identifier in place. A split or merge needs a decision and a trace from the prior identifiers.</p>
+<div class="tblwrap"><table><thead><tr><th>Source term or question</th><th>Reference target</th><th>Scope for this example</th></tr></thead><tbody><tr><td>Sold-to or the party that buys</td><td>Buyer, <code>party-role/sold-to</code></td><td>The party the sale is made to.</td></tr><tr><td>Payer or who settles the invoice</td><td>Payer, <code>party-role/payer</code></td><td>The party that pays the invoices of an account.</td></tr><tr><td>Bill-to or who receives the invoice</td><td>Invoicee, <code>party-role/bill-to</code></td><td>The party that receives the invoices of an account.</td></tr><tr><td>Who can load at the terminal</td><td>Loading-Authorized Party, <code>party-role/loading-authorized-party</code></td><td>The party that holds loading permission for a period. The permission has its own record.</td></tr><tr><td>Ship-to or the location of delivery</td><td>Site, <code>Site</code></td><td>The physical location. The party that receives product there can hold the Consignee role.</td></tr></tbody></table></div>
+<p>The four role identifiers are relative to <code>https://w3id.org/ds-bp/ontology/</code>. The Site target is a class. Keep its use in an operational data map distinct from the list of party roles. <a href="../ontology/party/party.ttl">Party vocabulary</a></p>
+<p>For a SKOS concept, record <code>skos:prefLabel</code>, <code>skos:definition</code> and the scope note where the boundary needs explanation. Use <code>skos:altLabel</code> for another label that means the same concept. SKOS allows at most one preferred label per resource per language tag. A single lexical label on a resource cannot serve in two of the preferred, alternative or hidden label properties. A project may impose stronger rules about duplicate labels across concepts. Record search terms that can name several concepts in a separate discovery index so the reader sees each possible meaning. <a href="https://www.w3.org/TR/skos-reference/#labels">SKOS lexical labels</a> · <a href="https://www.w3.org/TR/skos-reference/#notes">SKOS documentation properties</a></p>
+<h2 id="map-and-test-local-keys">Map and test local keys<a class="hl" href="#map-and-test-local-keys" aria-label="Link to this section">#</a></h2>
+<p>Record one row per source system, dataset, field and key within the scope you reviewed. Include the dates and business context in which the decision applies. Store the mapping in the consuming project. Assign a target only after the evidence identifies the meaning. Keep the same local code in separate rows when it occurs in fields with different meanings. Keep mapped, unresolved and out-of-scope outcomes explicit.</p>
+<div class="tblwrap"><table><thead><tr><th>System and dataset</th><th>Field</th><th>Local key</th><th>Outcome</th><th>Evidence for the example</th></tr></thead><tbody><tr><td>Order system, partner fields</td><td><code>sold_to</code></td><td><code>1000123</code></td><td>Buyer</td><td>The order names the party that buys.</td></tr><tr><td>Order system, partner fields</td><td><code>bill_to</code></td><td><code>1000123</code></td><td>Invoicee</td><td>The invoice routing record names its recipient.</td></tr><tr><td>Billing system, invoice accounts</td><td><code>payer</code></td><td><code>PAY-42</code></td><td>Payer</td><td>The settlement agreement assigns payment responsibility.</td></tr><tr><td>Terminal system, loading permits</td><td><code>authorized_party</code></td><td><code>LOAD-8</code></td><td>Loading-Authorized Party</td><td>The permit names the party, terminal and dates.</td></tr><tr><td>Terminal system, delivery instructions</td><td><code>ship_to</code></td><td><code>SITE-3</code></td><td>Site</td><td>The instructions name the destination location.</td></tr><tr><td>Warehouse, customer dimension</td><td><code>customer_id</code></td><td><code>1000123</code></td><td>Unresolved</td><td>The field gives no transaction role.</td></tr><tr><td>Archived sales feed, test records</td><td><code>customer_id</code></td><td><code>TEST-9</code></td><td>Out of scope</td><td>This slice covers operational orders and permissions.</td></tr></tbody></table></div>
+<p>If you align concepts across published schemes, state what the mapping claims and record its public evidence. A SKOS mapping links meanings. Keep local identifiers in the source crosswalk even when the same text also happens to be a genuine label. <a href="https://www.w3.org/TR/skos-reference/#mapping">SKOS mapping properties</a></p>
+<p>Give search and reporting different entry points. Search takes a word or a code and returns possible meanings with a match type and context. Reporting uses only the reviewed field and effective scope that support the metric's population and grouping. For an unbilled amount grouped by payer, use the recorded payer relationship and the approved measure definition. A search match for “customer” cannot supply the grouping key.</p>
+<p>In this SQL example, the same word returns two candidates. A lookup by code alone lists all matching source contexts. A contextual lookup resolves <code>1000123</code> as Buyer in the order system's <code>sold_to</code> field. The warehouse row remains visible as unresolved. An unknown key returns no rows. A mapped key whose term is absent returns an invalid target.</p>
+<pre><code class="lang-sql">WITH vocabulary(term_id, label) AS (
+  VALUES ('sold-to', 'Buyer'), ('bill-to', 'Invoicee'),
+         ('loading-authorized-party', 'Loading-Authorized Party')
+), search_terms(word, term_id) AS (
+  VALUES ('customer', 'sold-to'), ('customer', 'loading-authorized-party')
+), source_map(system_name, dataset_name, field_name, local_key, term_id, outcome) AS (
+  VALUES ('orders', 'partners', 'sold_to', '1000123', 'sold-to', 'mapped'),
+         ('orders', 'partners', 'bill_to', '1000123', 'bill-to', 'mapped'),
+         ('warehouse', 'customers', 'customer_id', '1000123', NULL, 'unresolved'),
+         ('archive', 'tests', 'customer_id', 'TEST-9', NULL, 'out of scope')
+), lookup(input_word, system_name, dataset_name, field_name) AS (
+  VALUES ('customer', NULL, NULL, NULL),
+         ('1000123', 'orders', 'partners', 'sold_to'),
+         ('1000123', 'warehouse', 'customers', 'customer_id'),
+         ('TEST-9', NULL, NULL, NULL)
+)
+SELECT q.input_word, v.label, 'search term' AS match_kind,
+       NULL AS system_name, NULL AS dataset_name, NULL AS field_name
+FROM lookup q JOIN search_terms s ON lower(q.input_word) = lower(s.word)
+JOIN vocabulary v ON v.term_id = s.term_id
+WHERE q.system_name IS NULL
+UNION ALL
+SELECT q.input_word, v.label,
+       CASE WHEN m.term_id IS NULL THEN m.outcome
+            WHEN v.term_id IS NULL THEN 'invalid target'
+            ELSE 'local key' END,
+       m.system_name, m.dataset_name, m.field_name
+FROM lookup q JOIN source_map m ON m.local_key = q.input_word
+    AND ((q.system_name IS NULL AND q.dataset_name IS NULL AND q.field_name IS NULL)
+         OR (m.system_name = q.system_name AND m.dataset_name = q.dataset_name AND m.field_name = q.field_name))
+LEFT JOIN vocabulary v ON v.term_id = m.term_id
+ORDER BY input_word, match_kind, label, system_name, dataset_name, field_name;</code></pre>
+<p>This second example checks grouping after an approved measure has supplied one unbilled amount per obligation in one currency. The fixture includes a loading authorization without payer evidence, an unresolved warehouse key and an obligation with both a payer and a loader. The result is 125 for <code>P-42</code>. Route obligations with no payer or competing payer links to review before publishing the grouped report.</p>
+<pre><code class="lang-sql">WITH unbilled(obligation_id, amount) AS (
+  VALUES (1, 125), (2, 70), (3, 90)
+), verified_role(obligation_id, party_id, role_id) AS (
+  VALUES (1, 'P-42', 'payer'), (1, 'L-8', 'loading-authorized-party'),
+         (2, 'L-8', 'loading-authorized-party')
+), accepted_payer AS (
+  SELECT obligation_id, MIN(party_id) AS party_id
+  FROM verified_role
+  WHERE role_id = 'payer'
+  GROUP BY obligation_id
+  HAVING COUNT(DISTINCT party_id) = 1
+)
+SELECT r.party_id, SUM(u.amount) AS amount
+FROM unbilled u JOIN accepted_payer r ON r.obligation_id = u.obligation_id
+GROUP BY r.party_id;</code></pre>
+<p>Test the same digits in different fields, a broken mapping, an unknown key and an ambiguous search word. Verify that the reporting path can use the accepted payer relationship and that unresolved or out-of-scope records do not receive a certified role by default. Check concept scheme membership with the module's shapes and replay the competency questions that rely on the vocabulary. <a href="../validation/README.md">Release checks</a> · <a href="../regression/README.html">Competency regression</a></p>
+<h2 id="release-and-maintain-the-vocabulary">Release and maintain the vocabulary<a class="hl" href="#release-and-maintain-the-vocabulary" aria-label="Link to this section">#</a></h2>
+<p>Keep the approved terms, aliases or search entries, contextual crosswalk, unresolved evidence and decision log together. Assign owners for intake, approval, versioning and retirement. Save the old label or mapping and the reason it changed. Re-run the existing lookups and affected questions when a change moves a term, splits it, merges it or changes the approved mapping. Stop the vocabulary pass when every in-scope meaning has an approved identifier and definition, each relevant key has a recorded outcome, and ambiguous searches and reporting filters pass their checks.</p>
+      <p class="end">Generated from <code>controlled-vocabulary.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="README.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

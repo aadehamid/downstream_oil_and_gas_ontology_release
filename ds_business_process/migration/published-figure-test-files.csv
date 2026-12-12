@@ -1,0 +1,2 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+scripts/test_published_figures.py,migrate-generalized,generalized,ds_business_process/batches/B69-offline-viewer/test_viewer_published_figures.py,"Check rendered versions and figures from the selected RDF and preserve the historical hand-written figures in the protected predecessor.",GOAL.md done lines 5 and 10,,,,

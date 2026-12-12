@@ -1,0 +1,3 @@
+model,entity,system
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/customerEntity,https://w3id.org/ds-bp/ontology/system-capability/retail-point-of-sale
+https://example.org/logical-model-fixture/catalogExport,https://example.org/logical-model-fixture/abstractEntity,

@@ -1,0 +1,233 @@
+# APQC 7.2.2 evidence for the competency replay. This graph is outside Core.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/> .
+@prefix pc: <https://w3id.org/ds-bp/ontology/process/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix review: <https://example.org/dsbp/apqc-review/> .
+@prefix src: <https://w3id.org/ds-bp/ontology/source/> .
+
+review:pair-000105-20851 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000105 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20851> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:disqualified ;
+    dcterms:bibliographicCitation "Core DSBP-P-000105, historical intake review editorial note and pinned APQC 7.2.2 element 20851"@en ;
+    dcterms:description "The prior review calls this an unrelated IT candidate. Carrier volume nominations do not execute an internal IT implementation plan."@en .
+
+review:pair-000438-11168 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000438 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11168> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000438, historical intake review editorial note and pinned APQC 7.2.2 element 11168"@en ;
+    dcterms:description "Both set the value promised to customers. The Core process also covers branded marketers and supply commitments."@en .
+
+review:pair-000450-20002 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000450 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20002> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000450, historical intake review editorial note and pinned APQC 7.2.2 element 20002"@en ;
+    dcterms:description "Both establish objectives for a sales channel. Core also develops a channel-strategy hypothesis."@en .
+
+review:pair-000453-19967 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000453 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19967> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000453, historical intake review editorial note and pinned APQC 7.2.2 element 19967"@en ;
+    dcterms:description "Both guide the intended customer experience. Core specifies design principles and decision rules, a narrower part of defining the overall vision."@en .
+
+review:pair-000461-10123 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000461 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10123> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000461, historical intake review editorial note and pinned APQC 7.2.2 element 10123"@en ;
+    dcterms:description "Both establish a pricing strategy. Core also governs downstream pricing parameters and guardrails."@en .
+
+review:pair-000479-16854 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000479 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16854> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000479, historical intake review editorial note and pinned APQC 7.2.2 element 16854"@en ;
+    dcterms:description "Both define the media role in communications strategy. Core covers paid, owned and earned media beyond the new-media focus."@en .
+
+review:pair-000482-16855 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000482 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16855> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000482, historical intake review editorial note and pinned APQC 7.2.2 element 16855"@en ;
+    dcterms:description "Both define communication strategy at points of sale. Core applies it to downstream forecourts and stores."@en .
+
+review:pair-000484-16852 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000484 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16852> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "DSBP-DEC-0306 and APQC Downstream Petroleum PCF 7.2.2 element 16852"@en ;
+    dcterms:description "The element concerns the same internal marketing activity. The working Core adopts its definition from separately reviewed communication guidance and retains this element for comparison."@en .
+
+review:pair-000486-20966 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000486 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20966> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:disqualified ;
+    dcterms:bibliographicCitation "Core DSBP-P-000486, historical intake review editorial note and pinned APQC 7.2.2 element 20966"@en ;
+    dcterms:description "The review records a false-direction candidate. A marketing operating model is broader than a knowledge-management resource model."@en .
+
+review:pair-000494-10109 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000494 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10109> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:disqualified ;
+    dcterms:bibliographicCitation "Core DSBP-P-000494, historical intake review editorial note and pinned APQC 7.2.2 element 10109"@en ;
+    dcterms:description "The review records a false-direction candidate. Identifying unmet customer needs does not identify the customer segments to target."@en .
+
+review:pair-000499-10108 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000499 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/10108> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000499, historical intake review editorial note and pinned APQC 7.2.2 element 10108"@en ;
+    dcterms:description "Both use customer and market research. Core directs the research to testing product concepts and also considers technical feasibility."@en .
+
+review:pair-000501-19990 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000501 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19990> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000501, historical intake review editorial note and pinned APQC 7.2.2 element 19990"@en ;
+    dcterms:description "Both address product and service development. The APQC element concerns requirements, one part of the broader Core development activity."@en .
+
+review:pair-000509-11049 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000509 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11049> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000509, historical intake review editorial note and pinned APQC 7.2.2 element 11049"@en ;
+    dcterms:description "Both protect intellectual assets. Core makes the operating role explicit and coordinates enforcement through Legal."@en .
+
+review:pair-000519-20044 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000519 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/20044> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000519, historical intake review editorial note and pinned APQC 7.2.2 element 20044"@en ;
+    dcterms:description "Both involve collaboration with customers. Core uses it for product innovation, technical service and trials."@en .
+
+review:pair-000553-16574 a rdf:Statement ;
+    rdf:subject pc:DSBP-P-000553 ;
+    rdf:predicate dcterms:references ;
+    rdf:object <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16574> ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:comparison-only ;
+    dcterms:bibliographicCitation "Core DSBP-P-000553, historical intake review editorial note and pinned APQC 7.2.2 element 16574"@en ;
+    dcterms:description "Both report performance against measures. Core takes the franchise and partner view."@en .
+
+review:boundary-000001 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000001 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0028 and DSBP-DEC-0012"@en ;
+    dcterms:description "APQC places supply and planning in physical delivery. The reference places commercial supply and planning with trading, marketing and sales."@en .
+
+review:boundary-000002 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000002 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0016 and DSBP-DEC-0022"@en ;
+    dcterms:description "APQC places planning and scheduling mainly under physical delivery. The reference places commercial planning under Commercial and production scheduling under Refining."@en .
+
+review:boundary-000010 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000010 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/19569> ;
+    review:outcome decision:rejected ;
+    dcterms:bibliographicCitation "Core DSBP-P-000010 decision and its sole 7.2.2 reference, element 19569"@en .
+
+review:boundary-000156 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000156 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11222> ;
+    review:outcome decision:no-candidate ;
+    dcterms:bibliographicCitation "Core DSBP-P-000156 decision and its sole 7.2.2 reference, element 11222"@en .
+
+review:boundary-000427 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000427 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0021"@en ;
+    dcterms:description "APQC distributes lifting agreements, clearances and rack allocations across sales and planning. The reference places terminal loading under Midstream & Logistics, Terminal Services."@en .
+
+review:boundary-000678 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000678 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0019"@en ;
+    dcterms:description "APQC places EHS under 13.0 and regulatory reporting elsewhere. The reference makes EHS a top-level business area with regulatory reporting below it."@en .
+
+review:boundary-000682 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000682 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0025"@en ;
+    dcterms:description "APQC places logistics below physical delivery. The reference makes Midstream & Logistics its own business area."@en .
+
+review:boundary-000686 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000686 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0012"@en ;
+    dcterms:description "APQC groups procurement with physical supply under 4.0. The reference places goods and services procurement under Enabling Functions and hydrocarbon supply under Commercial."@en .
+
+review:boundary-000711 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000711 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0027"@en ;
+    dcterms:description "APQC groups risk with compliance, remediation and resiliency. The reference makes Enterprise Risk Management its own enabling function."@en .
+
+review:boundary-000712 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000712 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0030"@en ;
+    dcterms:description "The edition has no Lubricants & Specialties area. The decision uses evidence from downstream companies to place this area under Downstream Operations."@en .
+
+review:boundary-000713 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000713 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0030"@en ;
+    dcterms:description "The edition has no Petrochemicals area. The decision uses evidence from downstream companies to place this area under Downstream Operations."@en .
+
+review:boundary-000714 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000714 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0024"@en ;
+    dcterms:description "APQC distributes retail across marketing, sales, inventory and assets. The reference groups retail under Marketing."@en .
+
+review:boundary-000860 a review:Boundary ;
+    dcterms:subject pc:DSBP-P-000860 ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+    review:outcome review:hierarchy-departure ;
+    dcterms:bibliographicCitation "DSBP-DEC-0129 and DSBP-DEC-0023"@en ;
+    dcterms:description "APQC describes activities relevant to biofuels and carbon certificates without a renewable fuels area. The reference now gives Renewable Fuels its own area."@en .

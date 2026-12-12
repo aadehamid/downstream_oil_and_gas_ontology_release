@@ -752,15 +752,15 @@ function optionsOf(q, answers, narrowed) {
     const held = values(answers, q.id);
     items = items.filter((i) => !i.hidden || !narrowed || held.includes(i.id)).map((i) => i.hidden ? Object.assign({}, i, { label: i.label + DATA.hidden_mark }) : i);
   }
-  if (q.levels) items = items.filter((i) => i.level >= q.levels[0] && i.level <= q.levels[1]);
+/* OPERATIONAL_PROCESSES */  if (q.levels) items = items.filter((i) => i.level >= q.levels[0] && i.level <= q.levels[1]);
   if (narrowed && q.under) {
     const top = realValues(answers, q.under)[0];
     if (top) { const byId = Object.fromEntries(baseList(q).map((i) => [i.id, i])); items = items.filter((i) => isUnder(byId, i, top)); }
   }
   if (narrowed && q.narrow_by && !showAll[q.id]) {
     const area = realValues(answers, q.narrow_by)[0];
-    const inArea = area ? items.filter((i) => (i.areas || []).includes(area)) : [];
-    if (inArea.length) items = inArea;
+    const inArea = area ? items.filter((i) => /* AREA_MATCH */(i.areas || []).includes(area)) : [];
+    if (inArea.length/* STRICT_AREA */) items = inArea;
   }
   return items.concat(q.option || []);
 }
@@ -1019,7 +1019,7 @@ function picker(q) {
     const long = offered.length > LONG;
     search.hidden = !long;
     list.classList.toggle("short", !long);
-    all.hidden = !(q.narrow_by && realValues(answers, q.narrow_by).length);
+    all.hidden = /* HIDE_AREA_OVERRIDE */!(q.narrow_by && realValues(answers, q.narrow_by).length);
     all.querySelector("input").checked = !!showAll[q.id];
     chosen.replaceChildren();
     if (long) for (const id of held) {
@@ -1289,7 +1289,7 @@ function refresh() {
       let same = null;
       if (q.id === "2.1") {
         const name = norm(values(answers, "2.1")[0] || "");
-        same = name && DATA.lists.measures.find((m) => [m.label].concat(m.other_names || []).some((n) => norm(n) === name));
+        same = name && DATA.lists.measures.find((m) => [/* MEASURE_NAME */m.label].concat(m.other_names || []).some((n) => norm(n) === name));
         if (same && same.notation === held.example_of) same = null;
         const term = TERM.get(name);
         elsewhere = term ? term.module : "";
@@ -1312,7 +1312,7 @@ function refresh() {
           const name = withoutMark(o.label, DATA.added_mark);
           notice(box, "to-add", "You can continue with this entry",
             `"${name}" is available in this form but is not yet in the ontology. Continue filling in the KPI. The Architect must add this entry before adding the KPI.`, false,
-            { analyst: `The Architect adds "${name}" to the ${module} module with HOW-TO-UPDATE.md. The check lists it under "To add to the ontology first".` });
+            { analyst: `The Architect adds "${name}" to the ${module} module__INTAKE_ENTRY_GUIDANCE__. The check lists it under "To add to the ontology first".` });
         }
         if (same) notice(box, "same-measure", "The ontology already holds this measure", `"${same.label}" has this name. Stop the form. The request becomes a change to that measure.`, true);
         if (there) notice(box, "same-name", `This name exists in the ${there} module`,
@@ -1332,7 +1332,7 @@ function refresh() {
     skippedLine.hidden = !skipped;
     skippedLine.textContent = skipped === 1 ? "1 question does not apply and is hidden." : `${skipped} questions do not apply and are hidden.`;
     const kindLine = node.querySelector('[data-part="kind"]');
-    if (section.id === "4") {
+    if (section.id === "4"/* KIND_RULES_CONDITION */) {
       const rule = kindOf(answers);
       kindLine.hidden = false;
       kindLine.textContent = rule ? `Kind of measure: ${rule.kind} (decided by ${rule.question}).` + (rule.note ? " " + rule.note : "") : "Kind of measure: not decided yet.";

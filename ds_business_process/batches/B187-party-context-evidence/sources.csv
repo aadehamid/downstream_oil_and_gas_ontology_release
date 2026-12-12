@@ -1,0 +1,5 @@
+key,url,title,publisher,version,issued,access_date,tier,kind
+omg-commons-parties-20250801,https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl,Commons Ontology Library: Parties and Situations,Object Management Group,2025-08-01,,2026-12-08,1,standard
+omg-commons-roles-20230801,https://www.omg.org/spec/Commons/RolesAndCompositions.ttl,Commons Ontology Library: Roles and Compositions,Object Management Group,2023-08-01 version IRI,,2026-12-08,1,standard
+foaf-vocabulary-099,https://xmlns.com/foaf/spec/,FOAF Vocabulary Specification,Dan Brickley and Libby Miller,"0.99, Paddington Edition",2014-01-14,2026-12-08,1,vocabulary specification
+uscode-15-2801-official,https://uscode.house.gov/us/usc/t15/s2801/,"15 U.S.C. §2801, Definitions","Office of the Law Revision Counsel, U.S. House of Representatives","Title 15, §2801, online U.S. Code as read on 2026-12-08",,2026-12-08,1,US law

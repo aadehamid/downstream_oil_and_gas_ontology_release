@@ -6,6 +6,7 @@ It reads the lists that hold the sources, and the working core for what cites th
 
 * `../batches/*/sources.csv`: the public sources each batch added (B5, B7, B24, B25 and B26 so far; a new batch's list is read too);
 * `../batches/B6-sources/register.csv`: 1.2's cited sources, each checked at its web address, with its disposition;
+* `../migration/core-source-map.csv`: earlier Core source addresses and their recorded successors;
 * `../foundations/survey-register.md`: its survey table (one row per standard, framework or ontology surveyed) and
   its standards-by-module table (one row per module, naming the standards for it, with those read for decisions); a
   surveyed standard that a batch's list also holds, under a key named in `HANDOVER`, keeps its survey row, with its
@@ -13,8 +14,10 @@ It reads the lists that hold the sources, and the working core for what cites th
 * `../ontology/core/core.ttl` and each module after it (`../ontology/<module>/<module>.ttl`, since batch B29): every
   `dcterms:source`, and the source author's answers 1.2 cites, which no list holds.
 
-It writes `sources.csv` (one row per source, or per module for the standards-by-module table) and `sources.md` (the
-counts and the flagged sources). The lists stay the place a source is added; this register is only written from them,
+It writes `sources.csv` (one row per source, or per module for the standards-by-module table), `source-log.csv`
+(the cited records), `sources.md` (the counts and flagged sources), and the Core process trace to citations
+and comparisons.
+The lists stay the place a source is added; this register is only written from them,
 and its test fails when it is stale or when the core cites a source that no list holds.
 
 It leaves out APQC's process elements, which the core links by `dcterms:references` as a crosswalk
@@ -30,28 +33,85 @@ from collections import Counter
 from pathlib import Path
 
 import rdflib
-from rdflib.namespace import DCTERMS
+from rdflib.namespace import DCTERMS, OWL, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BATCHES = ROOT / "batches"
 B6 = BATCHES / "B6-sources" / "register.csv"
 SURVEY = ROOT / "foundations" / "survey-register.md"
-# The batch keys that may take a surveyed standard's address from the survey register's row: ISO 14224, cited by
-# batch B37 (DSBP-DEC-0112).
-HANDOVER = {"iso-14224-2016"}
+# A batch may take ownership of the same address only when the survey and batch cite the same item.
+HANDOVER = {"iso-14224-2016", "foaf-vocabulary-099", "apqc-financial-management-definitions", "isa-95-overview"}
+FEEDSTOCK_ORIGINAL = "batches/B91-feedstock-arrival-sources/sources.csv"
+FEEDSTOCK_CORRECTION = "batches/B93-feedstock-evidence-scope/sources.csv"
+# B93 corrects the metadata for these publications. B91 remains the historical batch input.
+FEEDSTOCK_CORRECTED_KEYS = {
+    "valero-2022-feedstock-supply": "valero-2022-feedstock-supply",
+    "par-pacific-2021-refining": "par-pacific-2021-refining",
+    "vertex-equilon-2022-crude-supply": "vertex-shell-2022-crude-feedstock-supply",
+}
+SOURCE_CORRECTIONS = (
+    (
+        "batches/B32-party-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "ecfr-26-48-4081-1",
+            "ecfr-40-63-11100",
+            "ecfr-40-63-11132",
+        )},
+    ),
+    (
+        "batches/B33-market-data-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "ecfr-renewable-definitions",
+            "ecfr-rin-generation",
+        )},
+    ),
+    (
+        "batches/B35-kpi-module/sources.csv",
+        "batches/B247-publisher-version-evidence/sources.csv",
+        {key: key for key in (
+            "kpi-wc17",
+            "kpi-wc18",
+            "kpi-wc20",
+            "kpi-wc31",
+            "kpi-wc33",
+            "kpi-wc34",
+            "kpi-wc8",
+            "kpi-we1",
+            "kpi-we10",
+            "kpi-we13",
+            "kpi-we18",
+            "kpi-we19",
+            "kpi-we2",
+            "kpi-we23",
+            "kpi-we24",
+            "kpi-we4",
+            "kpi-we7",
+            "kpi-wf39",
+            "kpi-wh7",
+            "kpi-wi27",
+        )},
+    ),
+    (FEEDSTOCK_ORIGINAL, FEEDSTOCK_CORRECTION, FEEDSTOCK_CORRECTED_KEYS),
+    (
+        "batches/B182-safety-reporting-boundaries/sources.csv",
+        "batches/B184-core-relationship-bibliography/sources.csv",
+        {"osha-1904-31-2025": "osha-1904-31-2025-publisher-corrected"},
+    ),
+)
 CORE = ROOT / "ontology" / "core" / "core.ttl"
 OUT_CSV = HERE / "sources.csv"
+OUT_LOG = HERE / "source-log.csv"
 OUT_MD = HERE / "sources.md"
+OUT_TRACE = HERE / "core-source-trace.csv"
 
 COLUMNS = ["key", "address", "also_cited_as", "title", "publisher", "version", "issued", "access_date", "tier",
            "kind", "listed_in", "status", "flag", "cited_by", "note"]
 
-MINTED = "https://w3id.org/mpc/ontology/source/"
-# Where batch B21 moved the records still under 1.2's source namespace, each with its local path (DSBP-DEC-0092).
-MOVED = "https://w3id.org/ds-bp/ontology/source/"
-APQC_MINTED = MINTED + "src-apqc-pcf-001"
-APQC_MOVED = MOVED + "src-apqc-pcf-001"
+SOURCE_MAP = ROOT / "migration" / "core-source-map.csv"
+APQC_SOURCE = "src-apqc-pcf-001"
 ANSWER = re.compile(r"urn:epm:comment:(\d+)$")
 URL = re.compile(r"(?<!`)https?://[^\s`),;]+")
 
@@ -84,20 +144,46 @@ def _batch_rows() -> list[dict]:
                       "tier": r["tier"], "kind": r["kind"], "listed_in": f"batches/{path.parent.name}/sources.csv",
                       "status": "read"}
                      for r in csv.DictReader(fh)]
+    by_location = {(row["listed_in"], row["key"]): row for row in rows}
+    if len(by_location) != len(rows):
+        raise ValueError("A batch source file contains a repeated key.")
+    for original_path, correction_path, corrected_keys in SOURCE_CORRECTIONS:
+        for old_key, new_key in corrected_keys.items():
+            original = by_location.get((original_path, old_key))
+            correction = by_location.get((correction_path, new_key))
+            if original is None or correction is None or original["address"] != correction["address"]:
+                raise ValueError(f"Source correction {new_key} must match the original source address in {original_path}.")
+            correction["note"] = f"Corrects {old_key} in {original_path}."
+            rows.remove(original)
     return rows
 
 
-def _b6_rows() -> list[dict]:
+def _historical_addresses() -> dict[str, tuple[str, str]]:
+    addresses = {}
+    with SOURCE_MAP.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            old, current = row["baseline_iri"], row["new_iri"]
+            key = old.rsplit("/", 1)[-1]
+            if not key or key in addresses:
+                raise ValueError(f"The Core source map must identify each source once: {key}")
+            addresses[key] = (old, current)
+    return addresses
+
+
+def _b6_rows(addresses: dict[str, tuple[str, str]]) -> list[dict]:
     rows = []
     with B6.open(newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            row = {"key": r["id"], "address": r["url"], "also_cited_as": MINTED + r["id"], "title": r["title"],
+            old, current = addresses[r["id"]]
+            row = {"key": r["id"], "address": r["url"], "also_cited_as": old, "title": r["title"],
                    "publisher": r["publisher"], "version": r["version"], "issued": r["issued"],
                    "access_date": r["access_date"], "kind": "1.2 source",
                    "listed_in": "batches/B6-sources/register.csv", "status": r["disposition"], "note": r["note"]}
             if r["disposition"] == "not-found":
                 # B6 left the minted record; batch B21 moved it to the new namespace, and the core cites it there.
-                row["also_cited_as"] += " " + MOVED + r["id"]
+                if not current:
+                    raise ValueError(f"The Core source map needs the moved address for {r['id']}.")
+                row["also_cited_as"] += " " + current
             if r["disposition"] in NO_ACCESS_DATE and r["access_date"]:
                 # B6's date is the day the page was read; the core gives these sources no access date.
                 row["access_date"] = ""
@@ -126,7 +212,7 @@ def _slug(text: str) -> str:
     return slug if len(slug) <= 40 else slug[:40].rsplit("-", 1)[0]
 
 
-def _survey_rows() -> list[dict]:
+def _survey_rows(addresses: dict[str, tuple[str, str]]) -> list[dict]:
     text = SURVEY.read_text(encoding="utf-8")
     listed_in = "foundations/survey-register.md"
     rows = []
@@ -145,10 +231,13 @@ def _survey_rows() -> list[dict]:
             # 1.2 cites APQC's framework, with no version, by an IRI it minted; batch B6 left that node, since APQC is
             # a crosswalk only, and batch B21 moved it to the new namespace with its local path (DSBP-DEC-0092). The
             # register counts its citations on this row, the version the survey re-checked.
-            row["also_cited_as"] = f"{APQC_MINTED} {APQC_MOVED}"
+            old, current = addresses[APQC_SOURCE]
+            if not current:
+                raise ValueError("The Core source map needs the moved APQC source address.")
+            row["also_cited_as"] = f"{old} {current}"
             row["status"] = "crosswalk only"
             row["note"] += (" The core cites 1.2's unversioned node for APQC's framework, which 1.2 minted as "
-                            f"{APQC_MINTED} and batch B21 moved to {APQC_MOVED}; its citations are counted here.")
+                            f"{old} and batch B21 moved to {current}; its citations are counted here.")
         rows.append(row)
     for module, standards, status in _table(text, "Standards by module", "| Module or area |", 3):
         rows.append({"key": "module-" + _slug(module), "title": f"Standards for {module}: {standards}",
@@ -168,7 +257,19 @@ def working_release() -> rdflib.Graph:
 
 
 def build_rows(core: rdflib.Graph) -> list[dict]:
-    rows = _batch_rows() + _b6_rows() + _survey_rows()
+    batch_rows = _batch_rows()
+    marine_sources = [row for row in batch_rows if row["key"] == "ecfr-33-154-100"]
+    if len(marine_sources) == 2:
+        paths = {row["listed_in"]: row for row in marine_sources}
+        owner = "batches/B42-logistics-operations/sources.csv"
+        predecessor = "batches/B46-transport-lanes/sources.csv"
+        if (set(paths) != {owner, predecessor}
+                or any(paths[owner][field] != paths[predecessor][field]
+                       for field in marine_sources[0] if field != "listed_in")):
+            raise ValueError("Core and Transport Mode disagree on the shared marine applicability source.")
+        batch_rows.remove(paths[predecessor])
+    addresses = _historical_addresses()
+    rows = batch_rows + _b6_rows(addresses) + _survey_rows(addresses)
     # A standard the survey register lists and a batch later cites keeps its survey row, but its address moves to the
     # batch's row, which counts its citations. Only the batch keys in HANDOVER may take a survey row's address; any
     # other address on two rows is still refused below.
@@ -210,12 +311,15 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ")
 
 
-def render(rows: list[dict]) -> tuple[str, str]:
+def render_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
-    w.writeheader()
-    w.writerows(rows)
+    writer = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
 
+
+def render(rows: list[dict]) -> tuple[str, str]:
     by_list = Counter(r["listed_in"] for r in rows)
     cited = [r for r in rows if r["cited_by"] != "0"]
     flagged = [r for r in rows if r["flag"]]
@@ -229,9 +333,16 @@ def render(rows: list[dict]) -> tuple[str, str]:
           "and `sources.csv` from the lists below and the working release, the core and the modules after it; edit "
           "those lists, never this page. Its test fails when the register is stale, or when the working release "
           "cites a source that no list holds.", "",
+          "The [source log](source-log.csv) lists the records with a source citation in the working release. "
+          "Each record keeps its aliases, bibliographic fields, status and any verification flag.", "",
+          "Use [Core source trace](core-source-trace.csv) to find the Core process IDs that cite or compare a "
+          "source. The relation column separates source statements from comparisons. A source statement carries "
+          "the register's status and any flag. An APQC element comparison can lack a source key because the "
+          "survey register inventories those elements.", "",
           f"{len(rows)} rows. The working release cites {len(cited)} of them. A row's count of citations is the "
-          "number of things in the working release that cite it: processes and other concepts, and properties. The "
-          "standards-by-module rows name a module's standards together, as the survey register lists them. APQC's "
+          "number of terms and records that link to it through `dcterms:source`. The ontology records comparisons, "
+          "such as the ASCM shipping references, through `dcterms:references`. The standards-by-module rows follow "
+          "the survey register. APQC's "
           "process elements, which the core links as a crosswalk by `dcterms:references`, are counted in the survey "
           "register, not here.", "",
           "| Listed in | Rows |", "|---|---|"]
@@ -243,13 +354,48 @@ def render(rows: list[dict]) -> tuple[str, str]:
            "| Key | Title | Status | Citations | Why it is flagged |", "|---|---|---|---|---|"]
     md += [f"| `{r['key']}` | {_cell(r['title'])} | {r['status']} | {r['cited_by']} | {r['flag']} |" for r in flagged]
     md += ["", "The full register, with each source's address, version, access date and note, is `sources.csv`.", ""]
-    return buf.getvalue(), "\n".join(md)
+    return render_csv(rows), "\n".join(md)
+
+
+def render_core_trace(core: rdflib.Graph, rows: list[dict]) -> str:
+    """Trace each Core process citation or comparison to its declared source address."""
+    scheme, = core.subjects(RDF.type, OWL.Ontology)
+    processes = set(core.subjects(SKOS.inScheme, scheme))
+    by_address = {
+        address: row
+        for row in rows
+        for address in (row["address"], *row["also_cited_as"].split())
+        if address
+    }
+    citations = []
+    for predicate, relation in ((DCTERMS.source, "source"), (DCTERMS.references, "comparison")):
+        for process, target in core.subject_objects(predicate):
+            if process not in processes:
+                continue
+            ident = core.value(process, SKOS.notation, any=False)
+            if ident is None:
+                raise ValueError(f"An attributed Core process needs a notation: {process}")
+            record = by_address.get(str(target), {})
+            if relation == "source" and not record:
+                raise ValueError(f"A Core source is missing from the source register: {target}")
+            citations.append((str(ident), relation, str(target), record.get("key", ""),
+                              record.get("status", ""), record.get("flag", "")))
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(("process_id", "relation", "target", "source_key", "source_status", "source_flag"))
+    writer.writerows(sorted(citations))
+    return output.getvalue()
 
 
 def main() -> int:
-    csv_text, md_text = render(build_rows(working_release()))
+    rows = build_rows(working_release())
+    csv_text, md_text = render(rows)
+    core_trace = render_core_trace(rdflib.Graph().parse(CORE), rows)
     OUT_CSV.write_text(csv_text, encoding="utf-8", newline="")
+    cited = [row for row in rows if int(row["cited_by"])]
+    OUT_LOG.write_text(render_csv(cited), encoding="utf-8", newline="")
     OUT_MD.write_text(md_text, encoding="utf-8", newline="")
+    OUT_TRACE.write_text(core_trace, encoding="utf-8", newline="")
     return 0
 
 

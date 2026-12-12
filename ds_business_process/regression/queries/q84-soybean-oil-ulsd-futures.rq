@@ -1,0 +1,15 @@
+# Which price definitions does the NYMEX financial spread use, and how does the exchange calculate the floating price?
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?settlement ?input ?basis ?inputRule ?method ?rule WHERE {
+  VALUES ?settlement { <https://w3id.org/ds-bp/ontology/price/nymex-soybean-oil-ulsd-spread-settlement> }
+  ?settlement a dsbp:PriceSpread ;
+    dsbp:spreadInputPrice ?input ;
+    skos:definition ?method ;
+    dcterms:source ?rule .
+  ?input dsbp:priceBasis ?basis ; dcterms:source ?inputRule .
+  FILTER(?inputRule IN (<https://www.cmegroup.com/content/dam/cmegroup/rulebook/CBOT/II/12/12.pdf>, <https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf>))
+}
+ORDER BY ?input

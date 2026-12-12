@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "form": "process-map-request",
+  "catalogue_version": "dsbp-1.0",
+  "kpi_name": "Sample blend planning",
+  "request": {"number": "PM-EXAMPLE", "date": "2026-11-20"},
+  "answers": {
+    "P1": ["Sample blend planning"],
+    "P2": ["https://w3id.org/ds-bp/ontology/process/DSBP-P-000734"],
+    "P3": ["Sample blend planning is the preparation of proposed fuel blend recipes for a planning period."],
+    "P6": ["Sample blend planning, Business analyst, accountable"],
+    "P7": ["Fictional training example, Sample blend planning procedure, section 2"]
+  },
+  "sign_offs": {
+    "global-process-owner": {"name": "Example process owner", "date": "2026-11-20"},
+    "architect": {"name": "Example architect", "date": "2026-11-20"}
+  },
+  "comment": "This training example uses an existing parent process. The proposal, document and signatures are fictional."
+}

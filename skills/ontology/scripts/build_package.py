@@ -2,7 +2,7 @@
 """Step 10: build one module's release package from an answers file (references/release.md, rules 8 to 18;
 the interview that fills the answers file: references/packaging-walkthrough.md).
 
-Run (uv run --no-project --with rdflib --with pyyaml --with pyshacl python build_package.py ...):
+Run (uv run --no-project --with rdflib --with pyyaml --with pyshacl python3 build_package.py ...):
   build_package.py build  <answers.yaml> --releases <dir>   write <dir>/<module>/<version>/, then check it
   build_package.py verify <answers.yaml> --releases <dir>   fail unless the written package equals a fresh
                                                              build (and, in git, its tag's copy)
@@ -17,7 +17,8 @@ The answers file (templates/package-answers.yaml is a filled example) names one 
   shapes                     optional; the module's own SHACL files (none gives an empty shapes.ttl)
   requires                   optional; {module: version}, each one already released under <dir>
   issued                     the cut date, YYYY-MM-DD; a candidate has none (release.md, rule 14)
-  rights                     optional; replaces the header's dcterms:rights
+  rights                     optional; replaces the header's dcterms:rights. The catalog carries the resulting rights.
+  notice                     optional; UTF-8 .txt attribution copied into the package and linked from its catalog
   changes                    one line per change: what, why, classification
   known_gaps                 "none", or a list of {gap, reason, record} (release.md, rule 18)
   approval                   {who, recorded_in, words}; required for a release, absent for a candidate
@@ -44,18 +45,21 @@ import argparse
 import hashlib
 import json
 import os
+from pathlib import PurePath
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
-import yaml
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, XSD
+from rdflib.plugins.serializers.jsonld import Context, Converter
 
 import check_changelogs
 import check_packages
+from check_packages import stable_graph
+from package_versions import is_candidate, valid_version
 
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -78,8 +82,36 @@ def text(answers, key, required=True):
     return value.strip()
 
 
+def notice_filename(path):
+    """Return a portable attribution filename for use inside a package."""
+    name = path.rsplit("/", 1)[-1]
+    if ("\\" in path or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.txt", name)
+            or re.fullmatch(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", name.split(".", 1)[0], flags=re.I)):
+        raise Refusal("the notice needs a portable .txt filename and forward-slash path")
+    return name
+
+
+def notice_path(value):
+    if isinstance(value, PurePath):
+        value = value.as_posix()
+    path = text({"notice": value}, "notice", required=False)
+    if path is not None:
+        notice_filename(path)
+    return path
+
+
+def check_version(version):
+    version = version.strip() if isinstance(version, str) else version
+    if not valid_version(version):
+        raise Refusal("version must be MAJOR.MINOR.PATCH, a candidate such as 1.0.0-rc.1, "
+                      "or an issued correction such as 1.0.0-correction.1")
+    return version
+
+
 def read_answers(path):
     """The answers as a dict, checked for shape; raises Refusal."""
+    import yaml
+
     try:
         with open(path, encoding="utf-8") as f:
             answers = yaml.safe_load(f)
@@ -87,15 +119,14 @@ def read_answers(path):
         raise Refusal(f"cannot read the answers file: {exc}")
     if not isinstance(answers, dict):
         raise Refusal("the answers file is not a mapping")
-    module, version = text(answers, "module"), str(answers.get("version") or "").strip()
+    module = text(answers, "module")
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", module):
         raise Refusal("module must be lower-case letters, digits and hyphens, such as lending")
-    if not check_packages.VERSION.match(version):
-        raise Refusal("version must be MAJOR.MINOR.PATCH, or a candidate such as 1.0.0-rc.1")
+    version = check_version(answers.get("version"))
     answers["module"], answers["version"] = module, version
     for key in ("ontology_iri", "title", "description"):
         answers[key] = text(answers, key)
-    candidate = "-" in version
+    candidate = is_candidate(version)
     issued = answers.get("issued")
     issued = issued.isoformat() if hasattr(issued, "isoformat") else (str(issued).strip() if issued else None)
     if candidate and issued:
@@ -137,6 +168,7 @@ def read_answers(path):
             raise Refusal("a release needs approval: {who, recorded_in, words} (release.md, rules 6 and 7)")
         answers["approval"] = {k: str(approval[k]).strip() for k in ("who", "recorded_in", "words")}
     answers["rights"] = text(answers, "rights", required=False)
+    answers["notice"] = notice_path(answers.get("notice"))
     answers["catalog_iri"] = text(answers, "catalog_iri", required=False) or answers["ontology_iri"].rsplit("/", 1)[0] + "/catalog"
     answers["_base"] = os.path.dirname(os.path.abspath(path))
     return answers
@@ -198,10 +230,27 @@ def module_graph(answers, releases):
     return g
 
 
+class _ExpandedConverter(Converter):
+    def to_collection(self, graph, node):
+        # The package writes every list cell explicitly, so shared lists keep their identity.
+        return None
+
+
 def jsonld(g):
-    """JSON-LD with nodes, keys and values in a fixed order, so a rebuild is byte-identical."""
-    data = json.loads(g.serialize(format="json-ld"))
-    nodes = data if isinstance(data, list) else data.get("@graph", [data])
+    """Serialize every RDF subject in the canonical graph, including detached cycles."""
+    converter = _ExpandedConverter(Context(), use_native_types=False, use_rdf_type=False)
+    subjects = {subject: (subject.n3() if isinstance(subject, BNode) else str(subject))
+                for subject in g.subjects()}
+    converted = {identifier: {"@id": identifier} for identifier in subjects.values()}
+    for subject, identifier in subjects.items():
+        node = converted[identifier]
+        for predicate, value in g.predicate_objects(subject):
+            if predicate == RDF.type and not isinstance(value, URIRef):
+                # JSON-LD @type accepts strings. Use the full predicate for RDF terms that need an object.
+                node.setdefault(str(RDF.type), []).append(converter.to_raw_value(g, subject, value, converted))
+            else:
+                converter.add_to_node(g, subject, predicate, value, node, converted)
+    nodes = list(converted.values())
     for node in nodes:
         for key, value in node.items():
             if isinstance(value, list):
@@ -210,7 +259,25 @@ def jsonld(g):
     return json.dumps(nodes, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def catalog(a):
+def catalog_rights(ontology, header):
+    """Read the header's rights and license statements and their blank-node descriptions."""
+    statements = [(predicate, value) for predicate in (DCTERMS.rights, DCTERMS.license)
+                  for value in ontology.objects(header, predicate)]
+    remaining = [value for _, value in statements if isinstance(value, BNode)]
+    seen = set()
+    descriptions = []
+    while remaining:
+        node = remaining.pop()
+        if node in seen:
+            continue
+        seen.add(node)
+        triples = list(ontology.triples((node, None, None)))
+        descriptions.extend(triples)
+        remaining.extend(value for _, _, value in triples if isinstance(value, BNode))
+    return statements, descriptions
+
+
+def catalog(a, ontology, notice_name):
     module, version = a["module"], a["version"]
     base = f"{a['ontology_iri']}/releases/{version}"
     g = Graph()
@@ -226,6 +293,12 @@ def catalog(a):
     g.add((dataset, OWL.versionInfo, Literal(version)))
     if a["issued"]:
         g.add((dataset, DCTERMS.issued, Literal(a["issued"], datatype=XSD.date)))
+    notice_iri = URIRef(f"{base}/{notice_name}") if notice_name else None
+    statements, descriptions = catalog_rights(ontology, URIRef(a["ontology_iri"]))
+    for triple in descriptions:
+        g.add(triple)
+    for predicate, value in statements:
+        g.add((dataset, predicate, value))
     for fname, media in ((f"{module}.ttl", "text/turtle"), (f"{module}.jsonld", "application/ld+json"),
                          ("shapes.ttl", "text/turtle")):
         dist = URIRef(f"{base}/{fname}")
@@ -233,7 +306,11 @@ def catalog(a):
         g.add((dist, RDF.type, DCAT.Distribution))
         g.add((dist, DCAT.downloadURL, dist))
         g.add((dist, DCAT.mediaType, Literal(media)))
-    return g.serialize(format="turtle")
+        if notice_iri is not None:
+            g.add((dist, DCTERMS.references, notice_iri))
+        for predicate, value in statements:
+            g.add((dist, predicate, value))
+    return stable_graph(g).serialize(format="turtle")
 
 
 def changelog(a):
@@ -260,18 +337,29 @@ def changelog(a):
 
 def build(answers, releases):
     """The package as {file name: text}, manifest last."""
-    a = answers
-    g = module_graph(a, releases)
+    a = {**answers, "version": check_version(answers.get("version"))}
+    notice = notice_path(a.get("notice"))
+    notice_name = notice.rsplit("/", 1)[-1] if notice else None
+    graph = stable_graph(module_graph(a, releases))
     shapes = parse(a["_base"], a["shapes"])
-    for prefix, ns in (("sh", "http://www.w3.org/ns/shacl#"),):
-        shapes.bind(prefix, ns)
-    files = {f"{a['module']}.ttl": g.serialize(format="turtle"), f"{a['module']}.jsonld": jsonld(g),
-             "shapes.ttl": shapes.serialize(format="turtle"), "catalog.ttl": catalog(a),
+    shapes.bind("sh", "http://www.w3.org/ns/shacl#")
+    files = {f"{a['module']}.ttl": graph.serialize(format="turtle"),
+             f"{a['module']}.jsonld": jsonld(graph),
+             "shapes.ttl": stable_graph(shapes).serialize(format="turtle"), "catalog.ttl": catalog(a, graph, notice_name),
              "CHANGELOG.md": changelog(a)}
+    if notice_name:
+        try:
+            with open(os.path.join(a["_base"], notice), encoding="utf-8", newline="") as f:
+                content = f.read()
+        except (OSError, UnicodeError) as exc:
+            raise Refusal(f"cannot read the attribution notice: {exc}") from exc
+        if not content.strip():
+            raise Refusal("the attribution notice is empty")
+        files[notice_name] = content
     files["manifest.json"] = json.dumps({
-        "module": a["module"], "version": a["version"], "release_candidate": "-" in a["version"],
+        "module": a["module"], "version": a["version"], "release_candidate": is_candidate(a["version"]),
         "ontology_iri": a["ontology_iri"], "version_iri": f"{a['ontology_iri']}/{a['version']}",
-        "issued": a["issued"], "depends_on": dict(sorted(a["requires"].items())), "triples": len(g),
+        "issued": a["issued"], "depends_on": dict(sorted(a["requires"].items())), "triples": len(graph),
         "approved_by": a["approval"],
         "files": {n: hashlib.sha256(t.encode("utf-8")).hexdigest() for n, t in sorted(files.items())}},
         indent=2, sort_keys=False) + "\n"
@@ -286,7 +374,7 @@ def problems(releases, module, version, files):
 
 
 def write(answers, releases):
-    a = answers
+    a = {**answers, "version": check_version(answers.get("version"))}
     final = os.path.join(releases, a["module"], a["version"])
     if os.path.exists(final):
         raise Refusal(f"{a['module']} {a['version']} is already released at {final}; a released package never "
@@ -367,7 +455,6 @@ def verify(answers, releases):
         if git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", cwd=top).returncode != 0:
             print(f"INFO no tag {tag} yet; the manifest's hashes are the check until it is tagged")
         else:
-            # Git names a path with / on every system.
             rel = os.path.relpath(os.path.realpath(folder), os.path.realpath(top)).replace(os.sep, "/")
             for name in sorted(present):
                 shown = subprocess.run(["git", "show", f"{tag}:{rel}/{name}"], cwd=top, capture_output=True)

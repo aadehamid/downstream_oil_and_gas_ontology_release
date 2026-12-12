@@ -1,16 +1,38 @@
 """Under DSBP_FROZEN=1 (the fast lane, scripts/check-dsbp.sh), leaves out each test that `frozen.sha256` lists as one
 that may be left out, while every file it and its fixtures read is unchanged. batch_suite.py says how
-(DSBP-DEC-0103). Without the variable this file changes nothing."""
+(DSBP-DEC-0103). Also provides a fixture for tests that require symbolic links."""
 from __future__ import annotations
 
+import errno
 import os
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import batch_suite as suite  # noqa: E402
 
 _LEFT_OUT: list[str] = []
+
+
+@pytest.fixture
+def make_symlink():
+    """Skip only tests that require a link unavailable to the current account."""
+    def create(link, target, *, target_is_directory=False):
+        try:
+            link.symlink_to(target, target_is_directory=target_is_directory)
+        except NotImplementedError:
+            pytest.skip("Symbolic links are unavailable on this host.")
+        except OSError as error:
+            simulated = error.errno == errno.EINVAL and os.environ.get("KPI_CHECK_NO_LINKS") == "1"
+            denied = getattr(error, "winerror", None) == 1314
+            unavailable = error.errno in {errno.EACCES, errno.EPERM, errno.ENOSYS, errno.ENOTSUP}
+            if not (simulated or denied or unavailable):
+                raise
+            pytest.skip("Symbolic links are unavailable on this host.")
+
+    return create
 
 
 def pytest_collection_modifyitems(config, items):

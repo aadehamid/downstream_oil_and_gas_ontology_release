@@ -1,0 +1,14 @@
+# Which event-driven and continuous processes have no cadence, and which event-driven process includes weekly planning?
+
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?case ?definition ?scope ?mode ?cadence WHERE {
+  kind:process skos:definition ?definition .
+  OPTIONAL { kind:process skos:scopeNote ?scope }
+  VALUES ?case { proc:DSBP-P-000106 proc:DSBP-P-000107 proc:DSBP-P-000392 }
+  ?case dsbp:conceptKind kind:process ; dsbp:operatingMode ?mode .
+  OPTIONAL { ?case dsbp:cadence ?cadence }
+}
+ORDER BY ?case

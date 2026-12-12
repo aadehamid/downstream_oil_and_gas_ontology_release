@@ -41,7 +41,7 @@ branch and under no tag, until Git's own clean-up removes them.
 
 What it reads and writes: it reads the new release (a zip, unpacked into a temporary folder, or a folder, whose text
 files must have LF line ends, as the zip's do) and your release folder, and the local settings for [tools] bash when
---stores or KPI_STORE_LOCAL names them. In your folder's Git it adds the commits and the tag. It writes the temporary copy and the check's
+--stores or ONTOLOGY_LOCAL_SETTINGS names them. In your folder's Git it adds the commits and the tag. It writes the temporary copy and the check's
 log in the system's temporary folder; the log stays there when the check fails, and the message names it. It does
 not write kpi_store.toml, the local settings or any store, and it opens no network connection.
 
@@ -400,7 +400,7 @@ def _vendor(root, the_plan):
 # ---------- the upgrade ----------
 
 def _check_command(root, stores, environ):
-    """bash scripts/check.sh, with the bash of the local settings' [tools] bash when --stores or KPI_STORE_LOCAL
+    """bash scripts/check.sh, with the bash of the local settings' [tools] bash when --stores or ONTOLOGY_LOCAL_SETTINGS
     names the settings file, as the runner does, else the one the setup check finds."""
     setting = None
     named = stores or environ.get(local_settings.ENV_VAR)
@@ -515,7 +515,7 @@ def main(argv=None):
     ap.add_argument("--from", dest="source", required=True, help="the new release: its zip, or the unpacked folder")
     ap.add_argument("--release", default=".", help="your release folder (default: this folder)")
     ap.add_argument("--plan", action="store_true", help="say what would change, and change nothing")
-    ap.add_argument("--stores", help="the local settings file, for its [tools] bash (default: KPI_STORE_LOCAL)")
+    ap.add_argument("--stores", help="the local settings file, for its [tools] bash (default: ONTOLOGY_LOCAL_SETTINGS)")
     a = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):

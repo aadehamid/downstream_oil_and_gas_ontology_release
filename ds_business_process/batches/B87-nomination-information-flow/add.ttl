@@ -1,0 +1,48 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000105> dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
+        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
+        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en ;
+    skos:scopeNote """Covers the shipper-side nomination process: translating planned movements into nominations per carrier tariff and cycle rules, including segregated versus fungible batch specifications and cycle deadlines; submitting, confirming, and revising nominations; managing carrier allocation and prorationing effects; and keeping planned movements aligned with the carrier's schedule. A shipment nomination requests transport for a stated movement. The shipper records any separate carrier confirmation of allocated capacity and uses the carrier-issued schedule for expected movement timing. Excludes the carrier's own pipeline scheduling and batching operation; excludes movement quantity decisions, owned by Product Scheduling (DSBP-P-000100); excludes physical transport, owned by Midstream and carriers.
+In scope: Prepare nominations per carrier cycles and specifications | submit, confirm, and revise nominations | manage carrier allocations and prorationing effects | align planned movements with the carrier-issued schedule and applicable capacity confirmations
+Out of scope: Carrier pipeline scheduling and batching operation (carriers, Midstream) | movement quantity decisions (DSBP-P-000100) | physical transport (Midstream, carriers)"""@en ;
+    dsbp:keyInputFlow "carrier confirmation of allocated capacity, where applicable"@en,
+        "carrier-issued movement schedule"@en ;
+    dsbp:primaryOutputFlow "Submitted shipment nominations and their status aligned with the carrier-issued schedule and any applicable capacity confirmation."@en .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000690>
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en ;
+    skos:scopeNote "Covers the carrier's side: agreements and tariffs, shipment scheduling, billing, and the operation, maintenance and integrity of the pipelines. The shipper's side is DSBP-P-000393 Manage Product Transport Agreements, DSBP-P-000105 Plan & Execute Nominations, DSBP-P-000297 Perform Physical Movement Actualization and DSBP-P-000310 Settle Transportation and Storage Charges. For nomination-based shipment scheduling, see Schedule Pipeline Shipments (DSBP-P-000692)."@en .
+
+<https://w3id.org/ds-bp/ontology/process/DSBP-P-000692> dcterms:source <https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf>,
+        <https://www.energy.gov/sites/default/files/2023-08/Pipeline%20Backgrounder_FINAL_508.pdf>,
+        <https://www.rrc.texas.gov/media/05rbswaj/200230.pdf>,
+        <https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> ;
+    skos:changeNote "Nomination information flows clarified under DSBP-DEC-0209."@en ;
+    skos:definition "Use shippers' nominations to schedule pipeline shipments for the applicable nomination and scheduling period, such as by sequencing batches. Allocate limited capacity when nominations exceed available capacity under the governing rules."@en ;
+    skos:scopeNote "Covers carrier-side scheduling. The carrier uses nominations to plan and sequence shipments. The carrier-issued movement schedule describes expected receipt or delivery timing and may include volumes. Where the governing rules provide for allocation or confirmation, the carrier communicates that capacity decision separately from the movement schedule."@en ;
+    dsbp:keyInputFlow "shipper shipment nominations"@en ;
+    dsbp:primaryOutputFlow "Carrier-issued movement schedule and, where applicable, a separate capacity allocation or confirmation."@en .
+
+<https://www.colpipe.com/wp-content/uploads/2026/10/Section-2-Informational-Topics-Effect.-C61-2026.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "Issued October 2026, effective Cycle 61 of 2026"@en ;
+    dcterms:publisher "Colonial Pipeline Company"@en ;
+    dcterms:title "Colonial Pipeline Section Two Informational Topics"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/05rbswaj/200230.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "TX No. 200.23.0 effective 2026-10-01"@en ;
+    dcterms:publisher "Plains Marketing, L.P."@en ;
+    dcterms:title "Plains Marketing Local Tariff TX No. 200.23.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .
+
+<https://www.rrc.texas.gov/media/gpkf2zsy/150.pdf> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "No. 1.5.0 effective 2026-11-01"@en ;
+    dcterms:issued "2026-10-29"^^xsd:date ;
+    dcterms:publisher "Enbridge Ingleside Oil Pipeline, LLC"@en ;
+    dcterms:title "Enbridge Ingleside Local Tariff No. 1.5.0"@en ;
+    dsbp:accessDate "2026-12-06"^^xsd:date .

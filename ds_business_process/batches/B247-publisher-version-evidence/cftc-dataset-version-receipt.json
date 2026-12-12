@@ -1,0 +1,22 @@
+[
+  {
+    "publisher_url": "https://publicreporting.cftc.gov/api/views/72hh-3qpy.json",
+    "dataset_id": "72hh-3qpy",
+    "title": "Disaggregated - Futures Only",
+    "description": "This is a report of futures only positions. The Disaggregated reports are broken down by Agriculture and Natural Resource contracts. The Disaggregated reports break down reportable open interest positions into four classifications: Producer/Merchant, Swap Dealers, Managed Money and Other Reportables.",
+    "viewLastModified": 1663760727,
+    "metadata_modified_utc": "2022-09-21T11:45:27+00:00",
+    "retrieved_utc": "2026-12-09T11:09:26.515480+00:00",
+    "source_sha256": "d57fa353fc5900433b5fb224c3a97ce6d9af2f857bd978f8c95688c8c5be3fa7"
+  },
+  {
+    "publisher_url": "https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json",
+    "dataset_id": "kh3c-gbw2",
+    "title": "Disaggregated - Combined",
+    "description": "This is a report of futures and options combined positions. The Disaggregated reports are broken down by Agriculture and Natural Resource contracts. The Disaggregated reports break down reportable open interest positions into four classifications: Producer/Merchant, Swap Dealers, Managed Money and Other Reportables.",
+    "viewLastModified": 1663760638,
+    "metadata_modified_utc": "2022-09-21T11:43:58+00:00",
+    "retrieved_utc": "2026-12-09T11:09:25.613628+00:00",
+    "source_sha256": "07fc077b3120c9e4d8f956c25d4cce8648421acb593ab522ff199daf49feed92"
+  }
+]

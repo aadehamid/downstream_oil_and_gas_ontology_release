@@ -1,0 +1,73 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix ex: <https://example.org/fuel-sustainability-fixture/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:model a dsbp:LogicalModel ;
+    dcterms:identifier "sample-fuel-sustainability-model" ;
+    rdfs:label "Sample fuel sustainability model"@en ;
+    dcterms:source <https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng> .
+
+<https://eur-lex.europa.eu/eli/reg_impl/2022/996/2025-02-24/eng> a dcterms:BibliographicResource ;
+    dcterms:title "Commission Implementing Regulation (EU) 2022/996, consolidated 24 February 2025"@en .
+
+ex:EconomicOperator a owl:Class ; dsbp:inModel ex:model .
+ex:Transaction a owl:Class ; dsbp:inModel ex:model .
+ex:FuelConsignment a owl:Class ; dsbp:inModel ex:model .
+ex:ProofOfSustainability a owl:Class ; dsbp:inModel ex:model .
+ex:OperatorCertificate a owl:Class ; dsbp:inModel ex:model .
+ex:CertificationBody a owl:Class ; dsbp:inModel ex:model .
+
+ex:recordedBy a owl:ObjectProperty ;
+    rdfs:domain ex:Transaction ;
+    rdfs:range ex:EconomicOperator .
+ex:concernsConsignment a owl:ObjectProperty ;
+    rdfs:domain ex:Transaction ;
+    rdfs:range ex:FuelConsignment .
+ex:usesProof a owl:ObjectProperty ;
+    rdfs:domain ex:Transaction ;
+    rdfs:range ex:ProofOfSustainability .
+ex:declaredFor a owl:ObjectProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range ex:FuelConsignment .
+ex:basedOnCertificate a owl:ObjectProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range ex:OperatorCertificate .
+ex:declaredBy a owl:ObjectProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range ex:EconomicOperator .
+ex:issuedBy a owl:ObjectProperty ;
+    rdfs:domain ex:OperatorCertificate ;
+    rdfs:range ex:CertificationBody .
+ex:energyInMJ a owl:DatatypeProperty ;
+    rdfs:domain ex:Transaction ;
+    rdfs:range xsd:decimal .
+ex:declaredEnergyInMJ a owl:DatatypeProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range xsd:decimal .
+ex:lifeCycleGHGPerMJ a owl:DatatypeProperty ;
+    rdfs:domain ex:ProofOfSustainability ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Grams of carbon dioxide equivalent per megajoule in the synthetic example."@en .
+
+ex:exampleOperator a ex:EconomicOperator .
+ex:exampleDeclarationIssuer a ex:EconomicOperator .
+ex:exampleCertificationBody a ex:CertificationBody .
+ex:exampleTransaction a ex:Transaction ;
+    ex:recordedBy ex:exampleOperator ;
+    ex:concernsConsignment ex:exampleConsignment ;
+    ex:usesProof ex:exampleProof ;
+    ex:energyInMJ 1200.0 .
+ex:exampleConsignment a ex:FuelConsignment .
+ex:exampleProof a ex:ProofOfSustainability ;
+    dcterms:identifier "EX-POS-1" ;
+    ex:declaredBy ex:exampleDeclarationIssuer ;
+    ex:declaredFor ex:exampleConsignment ;
+    ex:basedOnCertificate ex:exampleCertificate ;
+    ex:declaredEnergyInMJ 1000.0 ;
+    ex:lifeCycleGHGPerMJ 35.0 .
+ex:exampleCertificate a ex:OperatorCertificate ;
+    dcterms:identifier "EX-CERT-1" ;
+    ex:issuedBy ex:exampleCertificationBody .

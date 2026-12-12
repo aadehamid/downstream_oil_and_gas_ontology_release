@@ -1,0 +1,5 @@
+path,disposition,kind,target_path,reason,basis,company_terms,env_names,old_ns_iris,credential_like
+business_architecture/ontology/projection/neo4j-spec.json,migrate-generalized,rebuilt,projection/neo4j-spec.json,Export the advisory Neo4j design from the indexed reference graphs and check the staged bytes against a fresh export.,GOAL.md done lines 5 and 11,,,,
+business_architecture/ontology/projection/inferred.nt,migrate-generalized,rebuilt,projection/offline/inferred.nt,Generate the kept inferences from the indexed neutral RDF and check their bytes against the completed offline run.,GOAL.md done lines 5 and 11,,,,
+business_architecture/ontology/projection/projection-manifest.json,migrate-generalized,rebuilt,projection/offline/indexed-projection.json,Record the indexed inputs and output hashes from the completed file-only projection.,GOAL.md done lines 5 and 11,,,,
+business_architecture/ontology/projection/projection-report.json,migrate-as-is,as-is,ds_business_process/projection/predecessor-projection-report.json,Preserve the completed baseline load evidence at its original byte content and file mode.,GOAL.md done line 5,,,,

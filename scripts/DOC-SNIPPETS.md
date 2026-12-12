@@ -445,20 +445,20 @@ its commands with that in mind.
 | `term-change` | A Git copy of its own for the update guide's term change, from the form to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
 | `reference-item` | A Git copy of its own for the update guide's reference item, from the form for a new system to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
 | `new-kpi` | A Git copy of its own for the update guide's new KPI, from the KPI intake form to the applied proposal. | `DOC_SNIPPETS_SLOW` is set. |
-| `stores` | A copy of the release beside a local Fuseki and a local Neo4j test server. | `KPI_STORE_TEST_FUSEKI_URL` and `KPI_STORE_TEST_NEO4J_URI` are set. |
-| `databricks-free` | A copy of the release with the rehearsal workspace's profile. It keeps the real home folder. | `KPI_STORE_TEST_DATABRICKS_PROFILE` is set. |
-| `reasoner` | A copy of the release, for a command that runs the ROBOT jar with Java. | `KPI_STORE_TEST_ROBOT_JAR` names the jar. |
-| `empty-fuseki` | A copy of the release beside a second local Fuseki dataset that no other document loads. | `KPI_STORE_TEST_EMPTY_FUSEKI_URL` is set. |
-| `first-run` | A copy of the release as a plain folder, with a prepared local settings file. It keeps the real home folder. | `KPI_STORE_TEST_LOCAL_SETTINGS` and `KPI_STORE_TEST_LPG_OUT` are set. |
-| `enterprise-database`, `scratch-database`, `questions` | A copy of the release beside the Neo4j test server. "A statement for a store" describes each. | `KPI_STORE_TEST_NEO4J_URI` and `KPI_STORE_TEST_NEO4J_PASSWORD` are set. |
-| `scratch-schemas` | A copy of the release beside two throwaway schemas of the rehearsal workspace. It keeps the real home folder. | `KPI_STORE_TEST_LOCAL_SETTINGS` is set. |
+| `stores` | A copy of the release beside a local Fuseki and a local Neo4j test server. | `ONTOLOGY_REHEARSAL_FUSEKI_URL` and `ONTOLOGY_REHEARSAL_NEO4J_URI` are set. |
+| `databricks-free` | A copy of the release with the rehearsal workspace's profile. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_DATABRICKS_PROFILE` is set. |
+| `reasoner` | A copy of the release, for a command that runs the ROBOT jar with Java. | `ONTOLOGY_REHEARSAL_ROBOT_JAR` names the jar. |
+| `empty-fuseki` | A copy of the release beside a second local Fuseki dataset that no other document loads. | `ONTOLOGY_REHEARSAL_EMPTY_FUSEKI_URL` is set. |
+| `first-run` | A copy of the release as a plain folder, with a prepared local settings file. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS` and `ONTOLOGY_REHEARSAL_LPG_OUT` are set. |
+| `enterprise-database`, `scratch-database`, `questions` | A copy of the release beside the Neo4j test server. "A statement for a store" describes each. | `ONTOLOGY_REHEARSAL_NEO4J_URI` and `ONTOLOGY_REHEARSAL_NEO4J_PASSWORD` are set. |
+| `scratch-schemas` | A copy of the release beside two throwaway schemas of the rehearsal workspace. It keeps the real home folder. | `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS` is set. |
 | `windows-account` | An empty folder on a Windows account that may be changed. It keeps the real home folder. | `DOC_SNIPPETS_WINDOWS_ACCOUNT` is set. |
 | `shared-drive` | A copy of the release on a Windows machine with a stand-in for the client's shared drive: a drive `S:` that holds `Commercial Planning/Shared`. | `DOC_SNIPPETS_SHARED_DRIVE` is set. |
 
 The `first-run` context is for the runbook, whose commands find the local settings file through the variable
-`KPI_STORE_LOCAL`. The context gives its blocks that variable, with the value of `KPI_STORE_TEST_LOCAL_SETTINGS`.
-The file must name test stores and a rehearsal workspace, never the client's. `KPI_STORE_TEST_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
-`KPI_STORE_LOCAL`, also when your own terminal has it set.
+`ONTOLOGY_LOCAL_SETTINGS`. The context gives its blocks that variable, with the value of `ONTOLOGY_REHEARSAL_LOCAL_SETTINGS`.
+The file must name test stores and a rehearsal workspace, never the client's. `ONTOLOGY_REHEARSAL_LPG_OUT` is the folder that the file's `[projection]` `out` names. No block of another context gets
+`ONTOLOGY_LOCAL_SETTINGS`, also when your own terminal has it set.
 
 The `first-run` context is one chain for the whole check, because the stores it loads are shared. The registry
 names the runbook as its `owner`. A block of another document that says `run=first-run` runs in the same folder,
@@ -493,7 +493,7 @@ context's first block and with `down` when the check ends.
 ```toml parse
 [contexts.second-run]
 base = "release-copy"
-needs_env = ["KPI_STORE_TEST_SECOND_RUN"]
+needs_env = ["ONTOLOGY_REHEARSAL_SECOND_RUN"]
 timeout = 600
 
 [contexts.second-run.placeholders]
@@ -648,11 +648,15 @@ prints those four cells for every skipped block. Write the last two cells yourse
 | `business_architecture/ontology/MODULES.md` | One walk across modules | `Gulf Coast 3-2-1 crack spread (market-data)` | `illustration` | It is a sketch. Each link in it is quoted earlier on the page in a Turtle block, and those blocks are parsed. | Nobody. It is a sketch. |
 | `business_architecture/ontology/build/r1/r1-consumer-inventory-checklist.md` | R1 Hierarchy-Consumer Inventory — Team Checklist | `Downstream Operations > Commercial & Marketing > Planning &` | `illustration` | Nothing. The block holds two texts to search for in tools outside this release. | The team that owns each tool, by hand. |
 | `business_architecture/ontology/build/r1/r1-consumer-inventory-checklist.md` | G. Attestation | `Asset class: _______________ Owner: _______________ Date: __` | `illustration` | Nothing. It is a form. | A person fills it in by hand. |
+| `ds_business_process/projection/README.md` | First Databricks load | `import json` | `needs-client-server` | B72 runs this notebook cell in a local SQL simulation with verified package fixtures. The target workspace uses the reviewed package after approval. | Workspace operator. |
+| `ds_business_process/projection/README.md` | Check, replace or reset the Databricks table | `from load_databricks_first import check_table` | `needs-client-server` | B72 runs this notebook cell in a local SQL simulation with verified package fixtures. The target workspace uses the reviewed package after approval. | Workspace operator. |
+| `ds_business_process/projection/README.md` | Check, replace or reset the Databricks table | `from load_databricks_first import replace_verified` | `needs-client-server` | B72 runs this notebook cell in a local SQL simulation with verified package fixtures. The target workspace uses the reviewed package after approval. | Workspace operator. |
+| `ds_business_process/projection/README.md` | Check, replace or reset the Databricks table | `from load_databricks_first import reset_verified` | `needs-client-server` | B72 runs this notebook cell in a local SQL simulation with verified package fixtures. The target workspace uses the reviewed package after approval. | Workspace operator. |
 | `business_architecture/ontology/projection/ontology-stores-runbook.md` | Sign in to Databricks | `databricks auth login --host <your workspace URL> --profile` | `needs-browser-sign-in` | The command cannot end without a person in a browser, so nothing runs it. Three things are tested in its place. The Windows test job runs `databricks auth login --help` with the same program and fails when `--host` or `--profile` is not among its options. The setup check's `databricks-auth` line passes only for a profile that is signed in, and the document test runs that check with the rehearsal workspace's profile. The Windows test job has no browser, so it signs in with a token from a secret. | A person, in a browser. |
 | `HANDOUT.md` | 1. Set up the machine, once | `& "$HOME\kpi-store-local\databricks-cli\databricks.exe" auth` | `needs-browser-sign-in` | It is the runbook's sign-in with the path of the unpacked command line, which the runbook's row above stands for. The Windows test job runs the command line from that unpacked folder, named in the settings. | A person, in a browser. |
 | `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 3.2 Core formulas | `3-2-1 Ex-RVO, $/bbl` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
 | `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 3.2 Core formulas | `3-2-1 Inc-RVO, $/bbl` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
-| `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 4.4 MPC-weighted 3-2-1 | `Before 5 May 2024: (USGC × 0.40) + (Chicago × 0.40) + (LA ×` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
+| `business_architecture/reference/internal/crack-spread-kpi-definition.md` | 4.4 Company-weighted 3-2-1 | `Before 5 May 2024: (USGC × 0.40) + (Chicago × 0.40) + (LA ×` | `illustration` | It is the client's formula, quoted as text. `scripts/test_doc_snippets.py` reads it from the document and works it out (`test_the_formulas_quoted_as_text_in_the_crack_spread_definition_hold`). | Nobody runs it. The test works it out. |
 | `ds_business_process/validation/README.md` | Run them | `uv run --with rdflib --with pyshacl --with owlready2 python` | `illustration` | The angle brackets stand for files a batch makes. `scripts/check.sh` runs the same tests with pinned versions (`ds_business_process/validation` and the batch tests). | Anyone, with their own candidate files. |
 | `scripts/DOC-SNIPPETS.md` | A block the check cannot run: `skip` | `databricks auth login` | `needs-browser-sign-in` | It is this page's example of the `skip` tag, so it must be skipped. `scripts/test_doc_snippets.py` tests the tag. | A person, in a browser. |
 | `scripts/DOC-SNIPPETS.md` | A block the check cannot run: `skip` | `Databricks -> Fuseki -> Neo4j` | `illustration` | It is this page's example of a sketch. `scripts/test_doc_snippets.py` tests the tag. | Nobody. It is a sketch. |

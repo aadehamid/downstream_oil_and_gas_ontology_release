@@ -1,0 +1,24 @@
+# Q53. Read the declared key attributes in list order from a validated export.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX key: <https://w3id.org/ds-bp/ontology/logical-key/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?model ?entity ?system ?declaredKey ?kind ?position ?attribute WHERE {
+  {
+    SELECT ?declaredKey ?attribute (COUNT(DISTINCT ?prior) + 1 AS ?position) WHERE {
+      ?declaredKey dsbp:keyAttributes ?head .
+      ?head rdf:rest* ?cell .
+      ?cell rdf:first ?attribute .
+      OPTIONAL { ?head rdf:rest* ?prior . ?prior rdf:rest+ ?cell . }
+    }
+    GROUP BY ?declaredKey ?attribute
+  }
+  ?entity a owl:Class ; dsbp:inModel ?model ; dsbp:describes dsbp:CustomerAccount ;
+      dsbp:logicalKey ?declaredKey .
+  ?declaredKey dsbp:logicalKeyKind ?kind .
+  ?attribute a owl:DatatypeProperty ; rdfs:domain ?entity .
+  VALUES ?kind { key:primary key:alternate }
+  OPTIONAL { ?entity dsbp:sourceSystem ?system }
+}
+ORDER BY ?model ?entity ?declaredKey ?position

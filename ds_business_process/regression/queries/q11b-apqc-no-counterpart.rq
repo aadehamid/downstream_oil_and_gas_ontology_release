@@ -1,0 +1,37 @@
+# Which APQC Downstream Petroleum PCF v7.2.2 elements have no eligible recorded counterpart?
+# The replay tests the absence of a recorded counterpart in the selected graphs.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX decision: <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/>
+PREFIX kind: <https://w3id.org/ds-bp/ontology/concept-kind/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX src: <https://w3id.org/ds-bp/ontology/source/>
+PREFIX review: <https://example.org/dsbp/apqc-review/>
+
+SELECT DISTINCT ?element ?id ?name WHERE {
+  mod:core a owl:Ontology .
+  ?element a dcterms:BibliographicResource ;
+    dcterms:isPartOf src:apqc-pcf-7.2.2 ; dcterms:identifier ?id ; rdfs:label ?name .
+  MINUS {
+    SELECT DISTINCT ?element WHERE {
+      { ?process skos:exactMatch|skos:closeMatch|skos:broadMatch|skos:narrowMatch ?element }
+      UNION {
+        ?process dcterms:references ?element .
+        ?record a rdf:Statement ; rdf:subject ?process ; rdf:predicate dcterms:references ;
+          rdf:object ?element ; dcterms:isPartOf src:apqc-pcf-7.2.2 ;
+          review:outcome ?outcome ; dcterms:description ?evidence .
+        VALUES ?outcome { decision:adopted review:comparison-only }
+        FILTER(isLiteral(?evidence) && REGEX(STR(?evidence), "\\S"))
+      }
+      ?process a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel ?level .
+      FILTER(isIRI(?process) && DATATYPE(?level) = xsd:integer && ?level > 0)
+      FILTER NOT EXISTS { ?process owl:deprecated ?processFlag . FILTER(?processFlag = true) }
+      FILTER NOT EXISTS { ?process dsbp:conceptKind kind:structural-anchor }
+    }
+  }
+}

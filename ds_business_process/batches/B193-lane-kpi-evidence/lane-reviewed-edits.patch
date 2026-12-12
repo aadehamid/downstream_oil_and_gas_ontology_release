@@ -1,0 +1,78 @@
+diff --git a/migration/lane-approved.txt b/migration/lane-approved.txt
+index 17e7ad90..4a0c605f 100644
+--- a/migration/lane-approved.txt
++++ b/migration/lane-approved.txt
+@@ -9,3 +9,4 @@ https://w3id.org/ds-bp/ontology/officeLane
+ https://w3id.org/mpc/ontology/modules/lane
+ https://w3id.org/mpc/ontology/source/office-lanes
+ https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm
++https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf
+diff --git a/migration/lane-term-map.csv b/migration/lane-term-map.csv
+index 75d304b4..7ca9a339 100644
+--- a/migration/lane-term-map.csv
++++ b/migration/lane-term-map.csv
+@@ -5,7 +5,7 @@ https://w3id.org/mpc/ontology/modules/lane/lane/back-office,https://w3id.org/ds-
+ https://w3id.org/mpc/ontology/modules/lane/lane/front-office,https://w3id.org/ds-bp/ontology/lane/front-office,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+ https://w3id.org/mpc/ontology/modules/lane/lane/middle-office,https://w3id.org/ds-bp/ontology/lane/middle-office,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+ https://w3id.org/mpc/ontology/modules/lane/lane/operations,https://w3id.org/ds-bp/ontology/lane/operations,retained,"code-list value; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); cites the CCRO white paper in place of 1.2's internal list of the lanes"
+-https://w3id.org/mpc/ontology/modules/lane/officeLane,https://w3id.org/ds-bp/ontology/officeLane,retained,"property; moved to the new namespace with its local path, the module segment dropped (DSBP-DEC-0102); its citation names 1.2's process map in words"
++https://w3id.org/mpc/ontology/modules/lane/officeLane,https://w3id.org/ds-bp/ontology/officeLane,modified,DSBP-DEC-0325 records the reviewed definition and evidence scope
+ https://w3id.org/mpc/ontology/source/office-lanes,,excluded,"1.2's internal list of the office lanes, not a public source; its lanes and definitions are in the module, and each lane cites the CCRO white paper instead (DSBP-DEC-0102)"
+ https://w3id.org/mpc/ontology/process/CM-1-2-1,https://w3id.org/ds-bp/ontology/process/DSBP-P-000230,retained,placement in the lane front-office; the process's new IRI is the one the core's process map gives it (DSBP-DEC-0102)
+ https://w3id.org/mpc/ontology/process/CM-1-2-2,https://w3id.org/ds-bp/ontology/process/DSBP-P-000263,retained,placement in the lane middle-office; the process's new IRI is the one the core's process map gives it (DSBP-DEC-0102)
+diff --git a/ontology/lane/lane.ttl b/ontology/lane/lane.ttl
+index 988cc8ee..9410d6d4 100644
+--- a/ontology/lane/lane.ttl
++++ b/ontology/lane/lane.ttl
+@@ -13,9 +13,13 @@
+ dsbp:officeLane a owl:ObjectProperty ;
+     rdfs:label "office lane"@en ;
+     dcterms:bibliographicCitation "1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19"@en ;
++    dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
++        <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
++        <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> ;
+     rdfs:domain skos:Concept ;
+     rdfs:range skos:Concept ;
+-    skos:definition "The office lane the process map places a process in. Only the node that names a lane has one; its children do not inherit it."@en .
++    skos:definition "Links a process to the office lane assigned to it in the process map."@en ;
++    skos:scopeNote "An assignment applies to the process the map names. A child needs its own assignment. The local operations lane describes physical execution. The cited examples give different placements for operating work."@en .
+
+ <https://w3id.org/ds-bp/ontology/process/DSBP-P-000230> dsbp:officeLane <https://w3id.org/ds-bp/ontology/lane/front-office> .
+
+@@ -87,3 +91,9 @@ dsbp:OfficeLanes a skos:ConceptScheme ;
+         <https://w3id.org/ds-bp/ontology/lane/operations> ;
+     skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
+
++<https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "27 June 2025, Operational Organisation and Procedures, page 126"@en ;
++    dcterms:issued "2025-06-27"^^xsd:date ;
++    dcterms:publisher "Trafigura"@en ;
++    dcterms:title "Trafigura EMTN Base Prospectus"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
+diff --git a/ontology/lane/manifest.json b/ontology/lane/manifest.json
+index 8aedaf84..d53f3330 100644
+--- a/ontology/lane/manifest.json
++++ b/ontology/lane/manifest.json
+@@ -20,7 +20,8 @@
+   "decisions": [
+     "DSBP-DEC-0102",
+     "DSBP-DEC-0132",
+-    "DSBP-DEC-0114"
++    "DSBP-DEC-0114",
++    "DSBP-DEC-0325"
+   ],
+   "questions": {
+     "9": [
+@@ -30,10 +31,10 @@
+   },
+   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
+   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
+-  "triples": 67,
++  "triples": 77,
+   "approved_by": null,
+   "files": {
+     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
+-    "lane.ttl": "369231854b2640238f7b8fb0b974c3e0c51c522892bff8465365377fab1fcb0d"
++    "lane.ttl": "42c58be54fe86d0ec93015e98be233925aeff6aa76132d4119663ac26ed506e2"
+   }
+ }

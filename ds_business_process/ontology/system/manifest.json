@@ -18,7 +18,9 @@
   },
   "decisions": [
     "DSBP-DEC-0105",
-    "DSBP-DEC-0136"
+    "DSBP-DEC-0136",
+    "DSBP-DEC-0310",
+    "DSBP-DEC-0382"
   ],
   "questions": {
     "6": [
@@ -29,11 +31,11 @@
       "q69-capability-examples"
     ]
   },
-  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and the two kinds keep 1.2's definitions with no source, all six kept by decision pack 1, decision 3, with a tier 1 source owed; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
-  "triples": 226,
+  "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and Application cites NIST and WaTech under DSBP-DEC-0382 for the software and inventory scope. The qualifiers operational, specific and technical express local choices. Office tool cites the public procurement vocabulary as design evidence under DSBP-DEC-0310; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
+  "triples": 247,
   "approved_by": null,
   "files": {
-    "system-shapes.ttl": "73968be801d725ca9c2f1f015f9c037f5dc0c25b2ceb0778984be633a86c52b7",
-    "system.ttl": "46cb5f21c490b15a0f2091f4dc91f54260cd6fefcbade66635c7efb9ec2cf509"
+    "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
+    "system.ttl": "240540637e4f8781a436013417fc5fc5cebe2e8ded264e5636ce39acbb916d16"
   }
 }

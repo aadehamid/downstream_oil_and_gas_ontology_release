@@ -10,22 +10,6 @@
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Transport Mode"@en .
 
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000297> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000298> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/truck> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000299> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/rail> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000300> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/marine> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000310> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000311> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/rail> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000320> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/truck> .
-
-<https://w3id.org/ds-bp/ontology/process/DSBP-P-000321> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/marine> .
-
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000427> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000428> dsbp:transportMode <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> .
@@ -60,48 +44,6 @@ dsbp:transportMode a owl:ObjectProperty ;
     rdfs:range skos:Concept ;
     skos:definition "The method of transportation, or the transfer between methods at a terminal, that a process is specific to. The label identifies a candidate. A process qualifies when its work is specific to that transport method or terminal transfer, including work that supports that service. Children do not inherit the placement."@en .
 
-<https://www.ecfr.gov/current/title-33/section-154.100> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 154.100: no amendment in eCFR's versions of title 33, whose earliest version of it is dated 2016-12-31"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "33 CFR 154.100, Applicability (Facilities transferring oil or hazardous material in bulk)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-40/section-60.501> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 60.501: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-23"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "40 CFR 60.501, Definitions (Standards of performance for bulk gasoline terminals)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-49/section-174.1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 174.1: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "49 CFR 174.1, Purpose and scope (Carriage by rail)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-49/section-176.1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 176.1: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "49 CFR 176.1, Purpose and scope (Carriage by vessel)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-49/section-177.800> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 177.800: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "49 CFR 177.800, Purpose and scope of this part and responsibility for compliance and training (Carriage by public highway)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.2> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "section 195.2 as last amended 2025-05-20, per eCFR's versions of title 49"@en ;
-    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
-    dcterms:title "49 CFR 195.2, Definitions (transportation of hazardous liquids by pipeline)"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://www.eia.gov/tools/glossary/index.php?id=T> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "web page as read on the access date"@en ;
-    dcterms:publisher "U.S. Energy Information Administration"@en ;
-    dcterms:title "EIA Glossary, T"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/transport-mode/rail> a skos:Concept,
         dsbp:TransportMode ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
@@ -131,11 +73,56 @@ dsbp:transportMode a owl:ObjectProperty ;
     skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), taxable fuel (gasoline, diesel fuel and kerosene) in a tank car, rail car, trailer or truck is not in the bulk transfer/terminal system."@en ;
     skos:topConceptOf dsbp:TransportModes .
 
+<https://www.ecfr.gov/current/title-40/section-60.501> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 60.501: no amendment in eCFR's versions of title 40, whose earliest version of it is dated 2016-12-23"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "40 CFR 60.501, Definitions (Standards of performance for bulk gasoline terminals)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-174.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 174.1: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 174.1, Purpose and scope (Carriage by rail)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-176.1> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 176.1: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 176.1, Purpose and scope (Carriage by vessel)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.ecfr.gov/current/title-49/section-177.800> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "section 177.800: no amendment in eCFR's versions of title 49, whose earliest version of it is dated 2016-08-15"@en ;
+    dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
+    dcterms:title "49 CFR 177.800, Purpose and scope of this part and responsibility for compliance and training (Carriage by public highway)"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://www.eia.gov/tools/glossary/index.php?id=T> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "web page as read on the access date"@en ;
+    dcterms:publisher "U.S. Energy Information Administration"@en ;
+    dcterms:title "EIA Glossary, T"@en ;
+    dsbp:accessDate "2026-12-02"^^xsd:date .
+
 <https://www.eia.gov/tools/glossary/index.php?id=B> a dcterms:BibliographicResource ;
     dcterms:hasVersion "web page as read on the access date"@en ;
     dcterms:publisher "U.S. Energy Information Administration"@en ;
     dcterms:title "EIA Glossary, B"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
+
+<https://w3id.org/ds-bp/ontology/transport-mode/marine> a skos:Concept,
+        dsbp:TransportMode ;
+    dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
+        <https://www.ecfr.gov/current/title-49/section-176.1>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
+        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
+    skos:altLabel "Tanker and barge"@en,
+        "Vessel"@en ;
+    skos:definition "Transport of crude oil or petroleum products by vessel: tankers and barges, vessels that transport crude oil or petroleum products."@en ;
+    skos:inScheme dsbp:TransportModes ;
+    skos:notation "marine"^^xsd:string ;
+    skos:prefLabel "Marine"@en ;
+    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation; the value covers both and its label follows the core's Marine Transportation Services. Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
+    skos:topConceptOf dsbp:TransportModes .
 
 <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer> a skos:Concept,
         dsbp:TransportMode ;
@@ -165,28 +152,6 @@ dsbp:TransportMode a owl:Class ;
         <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
     skos:definition "A method of transportation by which crude oil or petroleum products move, or the transfer between methods at a terminal."@en .
 
-<https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "last amended by T.D. 9346, 72 FR 41223; eCFR text as of 2026-11-30"@en ;
-    dcterms:issued "2007-07-27"^^xsd:date ;
-    dcterms:publisher "Internal Revenue Service, U.S. Department of the Treasury (eCFR, Office of the Federal Register)"@en ;
-    dcterms:title "26 CFR 48.4081-1, Taxable fuel; definitions"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
-<https://w3id.org/ds-bp/ontology/transport-mode/marine> a skos:Concept,
-        dsbp:TransportMode ;
-    dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
-        <https://www.ecfr.gov/current/title-49/section-176.1>,
-        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
-        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
-    skos:altLabel "Tanker and barge"@en,
-        "Vessel"@en ;
-    skos:definition "Transport of crude oil or petroleum products by vessel: tankers and barges, vessels that transport crude oil or petroleum products."@en ;
-    skos:inScheme dsbp:TransportModes ;
-    skos:notation "marine"^^xsd:string ;
-    skos:prefLabel "Marine"@en ;
-    skos:scopeNote "The U.S. Energy Information Administration reports refinery receipts of crude oil by tanker and by barge as two methods of transportation; the value covers both, as the core's processes for vessel and barge actualization and settlement do, and its label follows the core's Marine Transportation Services. Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
-    skos:topConceptOf dsbp:TransportModes .
-
 <https://www.ecfr.gov/current/title-49/section-195.1> a dcterms:BibliographicResource ;
     dcterms:hasVersion "section 195.1 as last amended 2025-05-20, per eCFR's versions of title 49"@en ;
     dcterms:publisher "Office of the Federal Register (eCFR)"@en ;
@@ -200,19 +165,6 @@ dsbp:TransportMode a owl:Class ;
     dcterms:title "U.S. Refinery Receipts of Crude Oil by Method of Transportation"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-dsbp:TransportModes a skos:ConceptScheme ;
-    rdfs:label "transport modes"@en ;
-    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.1>,
-        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
-        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
-    skos:definition "The methods of transportation of crude oil and petroleum products, pipeline, marine, rail and truck, and the transfer between them at a terminal."@en ;
-    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/transport-mode/marine>,
-        <https://w3id.org/ds-bp/ontology/transport-mode/pipeline>,
-        <https://w3id.org/ds-bp/ontology/transport-mode/rail>,
-        <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer>,
-        <https://w3id.org/ds-bp/ontology/transport-mode/truck> ;
-    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine. A label can identify a candidate. Placement requires work specific to the method or terminal transfer. A process without a placement may still be specific to a mode."@en .
-
 <https://w3id.org/ds-bp/ontology/transport-mode/pipeline> a skos:Concept,
         dsbp:TransportMode ;
     dcterms:source <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-D/part-48/subpart-H/subject-group-ECFRfec64af5287e9f1/section-48.4081-1>,
@@ -225,4 +177,17 @@ dsbp:TransportModes a skos:ConceptScheme ;
     skos:prefLabel "Pipeline"@en ;
     skos:scopeNote "Under the U.S. fuel excise tax rules (26 CFR 48.4081-1), a bulk transfer is any transfer of taxable fuel (gasoline, diesel fuel and kerosene) by pipeline or vessel, so pipeline and marine are the two modes of bulk transfer there."@en ;
     skos:topConceptOf dsbp:TransportModes .
+
+dsbp:TransportModes a skos:ConceptScheme ;
+    rdfs:label "transport modes"@en ;
+    dcterms:source <https://www.ecfr.gov/current/title-49/section-195.1>,
+        <https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp>,
+        <https://www.eia.gov/dnav/pet/pet_pnp_caprec_dcu_nus_a.htm> ;
+    skos:definition "The methods of transportation of crude oil and petroleum products, pipeline, marine, rail and truck, and the transfer between them at a terminal."@en ;
+    skos:hasTopConcept <https://w3id.org/ds-bp/ontology/transport-mode/marine>,
+        <https://w3id.org/ds-bp/ontology/transport-mode/pipeline>,
+        <https://w3id.org/ds-bp/ontology/transport-mode/rail>,
+        <https://w3id.org/ds-bp/ontology/transport-mode/terminal-transfer>,
+        <https://w3id.org/ds-bp/ontology/transport-mode/truck> ;
+    skos:note "The values are not declared disjoint, and a process may have more than one. The four methods are those by which the U.S. Energy Information Administration counts refinery receipts of crude oil, with its tanker and barge kept together as marine. A label can identify a candidate. Placement requires work specific to the method or terminal transfer. A process without a placement may still be specific to a mode."@en .
 

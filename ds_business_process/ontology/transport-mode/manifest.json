@@ -9,20 +9,33 @@
     "core": {
       "path": "ds_business_process/ontology/core/core.ttl",
       "version": "the working core; no release yet, so no version or checksum to pin"
+    },
+    "organization": {
+      "path": "ds_business_process/ontology/organization/organization.ttl",
+      "version": "working module; pin the exact package at release",
+      "purpose": "public source records"
+    },
+    "party": {
+      "path": "ds_business_process/ontology/party/party.ttl",
+      "version": "working module; pin the exact package at release",
+      "purpose": "public source records"
     }
   },
   "baseline": null,
   "baseline_note": "a new module with no predecessor in KPI Store 1.2, so it has no migration map",
   "decisions": [
     "DSBP-DEC-0126",
-    "DSBP-DEC-0134"
+    "DSBP-DEC-0134",
+    "DSBP-DEC-0152",
+    "DSBP-DEC-0117",
+    "DSBP-DEC-0162"
   ],
   "questions": {},
   "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 20 quoted passages in batch B46's evidence.csv",
-  "triples": 179,
+  "triples": 155,
   "approved_by": null,
   "files": {
-    "transport-mode-shapes.ttl": "be4e12a352531dc6d1af9704dc0c8b5cd4a8c0fe30591b5ffb240b0be3639147",
-    "transport-mode.ttl": "7d36fe4f35cce29ba684742fb8036a65824ff8aa17bc22b514b7706757e9b5bc"
+    "transport-mode-shapes.ttl": "0c634fb3e5d1c81e908106ced91ad5c844d527228b37c772b5539aa8a47a7b12",
+    "transport-mode.ttl": "90cd53a483f0174bfc9c5d3f76ccba6227f5f754efd824d350c8e5dc95c5dc45"
   }
 }

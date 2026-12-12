@@ -1,0 +1,102 @@
+diff --git a/migration/kpi-approved.txt b/migration/kpi-approved.txt
+index ba729c06..175c1ecb 100644
+--- a/migration/kpi-approved.txt
++++ b/migration/kpi-approved.txt
+@@ -444,3 +444,7 @@ https://publicreporting.cftc.gov/api/views/72hh-3qpy.json
+ https://publicreporting.cftc.gov/api/views/kh3c-gbw2.json
+ https://w3id.org/ds-bp/ontology/measure/DSBP-M-000182
+ https://www.eia.gov/survey/form/eia_810/form.xlsx
++https://w3id.org/ds-bp/ontology/measure/DSBP-M-000183
++https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-240.xml
++https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-241.xml
++https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-246.xml
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index fa02c6bd..ac19b660 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6487,3 +6487,58 @@ m:DSBP-M-000182 a skos:Concept, dsbp:MeasureDefinition ;
+     dcterms:publisher "U.S. Energy Information Administration"@en ;
+     dcterms:title "Form EIA-810, Monthly Refinery Report"@en ;
+     dsbp:accessDate "2026-12-09"^^xsd:date .
++
++dsbp:Measures skos:hasTopConcept m:DSBP-M-000183 .
++
++m:DSBP-M-000183 a skos:Concept, dsbp:MeasureDefinition ;
++    skos:inScheme dsbp:Measures ;
++    skos:topConceptOf dsbp:Measures ;
++    skos:notation "DSBP-M-000183" ;
++    skos:prefLabel "Reported annual ethylene production mass from petroleum-derived feedstocks"@en ;
++    skos:definition "The annual mass of ethylene reported for a covered process unit under the July 1, 2025 edition of 40 CFR Part 98, Subpart X, for which separate unit-level evidence establishes that the entire reported quantity came from petroleum-derived feedstocks."@en ;
++    skos:scopeNote "Use the annual ethylene production quantity in 40 CFR 98.246(c)(5), or use the quantity in 98.246(a)(5) or (b)(8) when the reported petrochemical type in 98.246(a)(2) or (b)(1), respectively, is ethylene. Apply the coverage in 98.240 and 98.241 for the cited edition. Exclude unverified feedstocks and any reported mass that includes an inseparable quantity from outside the petroleum-derived process scope. The field records production mass. Capacity, shipments and emissions use their own measures."@en,
++        "Add production mass only across distinct units or years if definitions and reporting bases match and records do not overlap."@en ;
++    dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-240.xml>,
++        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-241.xml>,
++        <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-246.xml> ;
++    dsbp:unitOfMeasure "metric tons" ;
++    dsbp:grain "Reporting facility × ethylene process unit × reporting year" ;
++    dsbp:constructionKind <https://w3id.org/ds-bp/ontology/construction-kind/base> ;
++    dsbp:additivity <https://w3id.org/ds-bp/ontology/additivity/additive> ;
++    dsbp:isMeasureOf process:DSBP-P-000891 ;
++    dsbp:informsProcess process:DSBP-P-000715 ;
++    dsbp:measureNature <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++    dsbp:measureRole <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++    dsbp:hasClassification [
++        dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-nature/operational> ;
++        dsbp:classificationReason "The field measures physical ethylene output during a reporting year."@en
++    ], [
++        dsbp:classificationValue <https://w3id.org/ds-bp/ontology/measure-role/analysis> ;
++        dsbp:classificationReason "The reported output supports analysis and a regulatory filing under the cited edition."@en
++    ] ;
++    dsbp:measurePopulation [
++        dcterms:source <https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-246.xml> ;
++        dsbp:includes "Annual ethylene production reported for a covered unit where independent evidence establishes a petroleum-derived feedstock basis for the entire quantity."@en ;
++        dsbp:excludes "Unverified or inseparably mixed feedstock populations. Production capacity, shipments and emissions."@en
++    ] .
++
++<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-240.xml>
++    a dcterms:BibliographicResource ;
++    dcterms:title "40 CFR 98.240, Definition of the source category"@en ;
++    dcterms:publisher "Office of the Federal Register and U.S. Government Publishing Office"@en ;
++    dcterms:hasVersion "40 CFR annual edition, revised as of July 1, 2025"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-241.xml>
++    a dcterms:BibliographicResource ;
++    dcterms:title "40 CFR 98.241, Reporting threshold"@en ;
++    dcterms:publisher "Office of the Federal Register and U.S. Government Publishing Office"@en ;
++    dcterms:hasVersion "40 CFR annual edition, revised as of July 1, 2025"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
++
++<https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/xml/CFR-2025-title40-vol23-sec98-246.xml>
++    a dcterms:BibliographicResource ;
++    dcterms:title "40 CFR 98.246, Data reporting requirements"@en ;
++    dcterms:publisher "Office of the Federal Register and U.S. Government Publishing Office"@en ;
++    dcterms:hasVersion "40 CFR annual edition, revised as of July 1, 2025"@en ;
++    dsbp:accessDate "2026-12-09"^^xsd:date .
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index e63505ea..801cc206 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -91,18 +91,18 @@
+     "nature_forecast": 1,
+     "nature_market": 12,
+     "nature_observation": 13,
+-    "nature_operational": 123,
++    "nature_operational": 124,
+     "nature_risk": 7,
+-    "ready": 175,
++    "ready": 176,
+     "typical_kpi": 14,
+     "waiting_links": 0
+   },
+   "release_gate": "the release fails while pending-repoint.csv in batch B35 holds a row, unless the owner declined the process it waits for (decision pack 4, K-1).",
+   "quotations": "B35's quotes.csv, opened-rows.csv, population-method.csv, rechecked-rows.csv, volume-evidence.csv, volume-context.csv, eia-856-evidence.csv, eia-819-evidence.csv and workforce-and-loading-evidence.csv stay outside the package. Publisher terms govern the quoted passages. B51's grain-quotes.csv stays outside the package. B181 records the API denominator and reporting scope citations.",
+-  "triples": 6612,
++  "triples": 6658,
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "299de40234ac3f1429041e3839216854633a84da200ae96cf4285babc385728b"
++    "kpi.ttl": "6f1cd4d1917a9db78c45016fcc9f04d9cfcbccfc97107b3409df854e0d3e50e0"
+   }
+ }

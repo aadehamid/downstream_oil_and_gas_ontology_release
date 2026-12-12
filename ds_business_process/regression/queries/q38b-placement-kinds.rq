@@ -1,0 +1,9 @@
+# Q38b. What does each declared placement predicate claim, and how many assertions use it?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT ?relation ?kind (COUNT(?subject) AS ?links) WHERE {
+  ?relation dsbp:placementKind ?kind .
+  OPTIONAL { ?subject ?relation ?object }
+}
+GROUP BY ?relation ?kind
+ORDER BY ?relation ?kind

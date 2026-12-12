@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "form": "term-change",
+  "provider": "by-hand",
+  "assistant": "Fictional suggestion assistant",
+  "model": "",
+  "model_version": "",
+  "endpoint": "",
+  "approved_by": "Fictional training operator",
+  "approved_on": "2026-12-06",
+  "asked_on": "2026-12-07",
+  "skills": [
+    {
+      "path": "skills/ontology/SKILL.md",
+      "sha256": "76f4c10ed551e17f82fadc5177389be61c3dce49f701205928085610c571143d"
+    }
+  ],
+  "prompt_sha256": "659042f6c8f87967eea7b4fb2abc6329d4695e87e1d3310e2e4e30fd5fcb1c79",
+  "output_sha256": "ac2eddd5e9ac5b6413357381b5ebc5cdee5723de0bd139f3a8c52af649c07c42",
+  "suggestions": [
+    {
+      "question": "T2",
+      "current": "",
+      "suggested": "Crack Spreads Pricing",
+      "answer": "Crack Spreads Pricing",
+      "reason": "The title spells out the measure name.",
+      "accepted": true
+    },
+    {
+      "question": "T4",
+      "current": [
+        "Crack spread"
+      ],
+      "suggested": [
+        "Refinery margin"
+      ],
+      "answer": [
+        "Crack spread"
+      ],
+      "reason": "The proposed alias uses a common search term.",
+      "accepted": false
+    }
+  ]
+}

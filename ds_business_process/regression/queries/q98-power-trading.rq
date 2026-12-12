@@ -1,0 +1,20 @@
+# Q98. Where does Trade Electric Power sit and what does it cover?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX proc: <https://w3id.org/ds-bp/ontology/process/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?process ?parent ?label ?definition WHERE {
+  VALUES ?process { proc:DSBP-P-000909 }
+  ?process a skos:Concept ;
+      skos:inScheme mod:core ;
+      skos:broader ?parent ;
+      dsbp:taxonomyLevel 3 ;
+      skos:prefLabel ?label ;
+      skos:definition ?definition .
+  ?parent a skos:Concept ; skos:inScheme mod:core ; dsbp:taxonomyLevel 2 .
+  FILTER(LANG(?label) = "en" && LANG(?definition) = "en")
+  FILTER NOT EXISTS { ?process owl:deprecated ?flag . FILTER(?flag = true) }
+  FILTER NOT EXISTS { ?parent owl:deprecated ?flag . FILTER(?flag = true) }
+}

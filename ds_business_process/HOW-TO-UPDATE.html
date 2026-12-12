@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>Change the downstream ontology</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">Change the downstream ontology</span>
+  <span class="scope">DS_Business_Process operations</span>
+  <nav aria-label="Documents">
+    <a href="ontology/MODULES.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>Change the downstream ontology</h1>
+    <p class="lead">Route ontology changes and validate them against the selected packages.</p>
+    <p class="from-line">Built from <code>HOW-TO-UPDATE.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#route-the-request">Route the request</a></li>
+<li class="l2"><a href="#classify-the-change-before-editing">Classify the change before editing</a></li>
+<li class="l2"><a href="#change-the-owning-graph">Change the owning graph</a></li>
+<li class="l2"><a href="#keep-deployment-changes-with-the-deployment">Keep deployment changes with the deployment</a></li>
+<li class="l2"><a href="#refresh-the-preview">Refresh the preview</a></li>
+<li class="l2"><a href="#check-a-replacement-bundle">Check a replacement bundle</a></li>
+<li class="l2"><a href="#carry-local-settings-forward-from-1-2">Carry local settings forward from 1.2</a></li>
+<li class="l2"><a href="#trace-the-predecessor-upgrade-program">Trace the predecessor upgrade program</a></li>
+<li class="l2"><a href="#trace-to-the-predecessor-update-guide">Trace to the predecessor update guide</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>Use a clean checkout and a checked file preview. Keep the starting commit and preview index available for comparison. Keep local source extracts, filled forms, credentials and store settings outside the checkout. <a href="HANDOUT.html">Operator handout</a></p>
+<h2 id="route-the-request">Route the request<a class="hl" href="#route-the-request" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Change</th><th>Start with</th></tr></thead><tbody><tr><td>Add a KPI</td><td>Use KPI intake. Identify the process the measure evaluates, the calculation and population where applicable, and its source. List processes that use the result separately.</td></tr><tr><td>Change a measure</td><td>Use Term change for its name, definition, aliases or processes it informs. Send changes to the measured process, formula or population to the KPI maintainer for review.</td></tr><tr><td>Add a business area, process, step or role</td><td>Select that kind on Process map request. For a responsibility assignment, give the process, role and RACI level. Keep company assignments with the deployment.</td></tr><tr><td>Request a deployed system or table</td><td>Use Reference item with a deployment pack built from the deployment records. For a replica, enter the new table name and select its source system and source document. A derived table or view goes to a specialist. With the 1.0 reference preview, send a replica request and its source-system and source-table details to the deployment maintainer.</td></tr><tr><td>Activate a domain for a deployment</td><td>Use Domain activation. The deployment maintainer applies accepted choices to the deployment's settings and rebuilds its pack.</td></tr><tr><td>Add a vocabulary, reference table or new modeling</td><td>Use New module. Select vocabulary, reference table, or new modeling for a class, property or rule. Check whether an existing module owns the shared meaning first.</td></tr></tbody></table></div>
+<p>The intake checker validates the request and its signatures. Save the checked answers with the proposal. Review requests for a shared system capability or logical concept with the reference maintainer. Deployment details go to the deployment maintainer. The assembled pack includes KPI examples in JSON and Excel. Its process, domain and new-module examples use JSON. <a href="intake/README.md">Forms, answer checker and examples</a></p>
+<h2 id="classify-the-change-before-editing">Classify the change before editing<a class="hl" href="#classify-the-change-before-editing" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Change class</th><th>Examples</th></tr></thead><tbody><tr><td>Patch</td><td>Correct a typo, clarify wording while preserving meaning, or add an example or scope note.</td></tr><tr><td>Minor</td><td>Add a concept, alias, reference or constraint the existing content already meets.</td></tr><tr><td>Major</td><td>Change what an existing term means or deprecate it. A module's first release also requires the ontology owner's approval.</td></tr></tbody></table></div>
+<p>Compare the proposed meaning with the answers and integrations that depend on the current term. Keep existing identifiers stable. If a term is deprecated, keep its statements, mark it deprecated, identify its successor and record the reason. Identify the decision and approval required for the change. The 1.0 build applies the version and deprecation policy in DSBP-DEC-0036. <a href="registers/decision-register.md">Decision register</a></p>
+<h2 id="change-the-owning-graph">Change the owning graph<a class="hl" href="#change-the-owning-graph" aria-label="Link to this section">#</a></h2>
+<ol><li>Find which module owns the term and inspect the module dependencies. Check references to the term in the owning graph, its dependent modules and saved competency cases. Use the consistency graph for decisions, competency questions and files affected by the edit. <a href="ontology/MODULES.html">Module guide</a> · <a href="validation/README.md">Consistency graph</a></li><li>Record the proposed meaning, its public evidence and the decision that authorizes the change. For a new class or property, write a definition that names the broader kind and the difference that sets it apart. For a controlled list, record how terms are collected, reviewed and mapped. <a href="registers/decision-register.md">Decision register</a> · <a href="best-practices/controlled-vocabulary.html">Controlled vocabulary guide</a></li><li>Write the expected competency answer or shape result before editing. Include a case that would fail if the change were wrong. Update the graph and its shapes, references and migration trace where affected. <a href="regression/README.html">Competency regression guide</a> · <a href="validation/SHACL.html">Shape checks</a></li><li>Regenerate the batch outputs that produce the edited graph. Update each changed non-Core module's working manifest, including the ontology and shape hashes. Then run the package dependency report to identify the affected modules. <a href="batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change">Package dependency report</a></li><li>Commit the changes and assemble the next preview. Compare its graphs and competency answers with the starting preview. Run the module checks, the rights check with the preview index and the saved questions. Review any unexpected changes and run the repository checks before submitting the pull request. <a href="batches/B72-release-package-inputs/README.md">Assembly and replay</a> · <a href="batches/B75-release-rights/README.md">Rights check</a> · <a href="validation/README.md">Release checks</a></li></ol>
+<h2 id="keep-deployment-changes-with-the-deployment">Keep deployment changes with the deployment<a class="hl" href="#keep-deployment-changes-with-the-deployment" aria-label="Link to this section">#</a></h2>
+<p>When a deployed table, column or view changes, resolve the impact in that deployment's logical or technical mapping. Propose a reference ontology change only if the shared meaning or reference contract also changes. Keep the original extract and the mapping evidence with the deployment so the correction can be reproduced. <a href="ontology/logical-model/README.html">Logical Model</a> · <a href="ontology/technical-graph/README.html">Technical Graph</a></p>
+<p>To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. Build the form pack from the same verified reference index and the deployment records. Use the same deployment Turtle file to check filled requests. The working preview has instructions for file-only projection and local Neo4j and Fuseki rehearsals. Target-environment loads require the approved operating instructions. <a href="intake/README.md#build-a-pack-for-a-deployment">Build a deployment pack</a> · <a href="projection/README.html">Projection and Fuseki procedures</a></p>
+<h2 id="refresh-the-preview">Refresh the preview<a class="hl" href="#refresh-the-preview" aria-label="Link to this section">#</a></h2>
+<p>Build and verify the viewers and intake pack against the new preview index. Keep the earlier index with forms already in progress. The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval. <a href="batches/B69-offline-viewer/README.md">Viewer build and verification</a> · <a href="intake/README.md">Intake build and verification</a></p>
+<h2 id="check-a-replacement-bundle">Check a replacement bundle<a class="hl" href="#check-a-replacement-bundle" aria-label="Link to this section">#</a></h2>
+<p>Keep the previous bundle and its package index available while you check the replacement. Open the replacement in a separate directory. Keep local settings, filled forms and deployment graphs in the operator directory. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again. When a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.</p>
+<p>Use Git, Python 3.11 or later and uv. The commands need access to the package registry or a uv cache with the pinned dependencies. From a clean Git checkout for the proposed bundle's source commit, set <code>previous</code> and <code>proposed</code> to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-release-package-inputs/compare_bundles.py \
+  --previous "$previous" --proposed "$proposed"</code></pre>
+<p>For a forward upgrade, add <code>--upgrade</code> to require every changed package to advance in version. For an approved rollback, compare without that flag and follow the store-specific recovery procedure. The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0, rule 3</a> · <a href="https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum">DCAT 3, checksum</a></p>
+<p>Set <code>index</code> to <code>$proposed/package-index.json</code>. Run the rights, combined SHACL and question checks with that index. For a rehearsal with two complete marked previews, use <code>$proposed/preview-index.json</code> and add <code>--preview</code> to the comparison and all three checks.</p>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B75-release-rights/check_rights.py \
+  --source "$proposed" --index "$index"</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py \
+  --release-tree "$proposed" --index "$index"</code></pre>
+<pre><code class="lang-sh">uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py \
+  --release-tree "$proposed" --index "$index"</code></pre>
+<p>After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow <a href="#carry-local-settings-forward-from-1-2">Carry local settings forward from 1.2</a>. <a href="batches/B69-offline-viewer/README.md">Viewer verification</a> · <a href="intake/README.md#build-the-offline-forms">Intake verification</a></p>
+<h2 id="carry-local-settings-forward-from-1-2">Carry local settings forward from 1.2<a class="hl" href="#carry-local-settings-forward-from-1-2" aria-label="Link to this section">#</a></h2>
+<p>Keep your 1.2 checkout and its last working bundle available. Record the source commit and the changes your team made since it received the release. Keep working forms with their original tool version and settings. Use a separate directory for the new reference bundle and a separate operator directory for local settings and records.</p>
+<ol><li>Review your changes to the old <code>kpi-intake/settings.toml</code> against the shipped 1.2 file. Copy the 1.0 <a href="intake/settings.toml">settings template</a> to your operator directory. Apply the local changes that still belong in the forms, such as a display title for the <code>architect</code> role. Keep the 1.0 role ID. For each changed pick list, match the old choice to a current term before using its label or identifier. Review changes to questions and routing with the reference maintainer.</li><li>Review any local graph edits using the <a href="ontology/MODULES.html">module guide</a> and the <a href="batches/B66-release-file-map/README.md">migration evidence</a>. Record a source and decision for each edit you carry forward. Put deployed systems, tables and assignments in deployment records. Route changes to shared meaning through the owning graph.</li><li>Build the new forms with <code>--settings</code> pointing to your settings file. If you use deployment records, also pass <code>--deployment</code> with the deployment Turtle file. Verify the new pack with the same inputs. Check a signed practice request and confirm that the browser and workbook show the intended roles and choices. <a href="intake/README.md#change-the-form">Build and check a customized pack</a></li><li>Keep the two packs until the requests opened on 1.2 have been checked there or entered and signed again on 1.0. Refresh the shared intake folder after the new pack passes verification. <a href="intake/README.md#set-up-a-shared-intake-folder">Shared intake folders</a></li></ol>
+<p>The 1.2 upgrade command applies to newer versions of the 1.2 tool layout. Use the new directory to bring the approved changes forward into the 1.0 layout. Review store settings with the deployment maintainer before switching any connection.</p>
+<h2 id="trace-the-predecessor-upgrade-program">Trace the predecessor upgrade program<a class="hl" href="#trace-the-predecessor-upgrade-program" aria-label="Link to this section">#</a></h2>
+<p>The <a href="migration/kpi-store-upgrade-files.csv">upgrade file ledger</a> traces the 1.2 upgrade program, tool path list and tests at <code>ddf6b68</code>. The old program merged updated tools and preserved selected local content in a Git checkout. Its tests verified the merge, temporary worktree, local tags, ZIP input and failure recovery. Keep those original tests with the predecessor. Use the following checks for a 1.0 replacement.</p>
+<div class="tblwrap"><table><thead><tr><th>1.2 upgrade behavior</th><th>Current procedure</th></tr></thead><tbody><tr><td>Verify archive contents, reject unsafe names and compare from the shipped version</td><td>Open the approved assembled package in a separate directory. Verify the reviewed index and package files before testing it. Keep the prior selection and compare the proposed package versions with it. Preserve the checked bytes when transferring the bundle. Include the intended platform in the clean rehearsal before distributing it. <a href="#check-a-replacement-bundle">Replacement check</a> · <a href="batches/B72-release-package-inputs/test_b72_release_package_inputs.py">Indexed package tests</a></td></tr><tr><td>Classify changed files as tools or local content, and merge changes</td><td>Record the differences from the delivered 1.2 source to the team's checkout. Keep this inventory with the previous bundle. For each local difference, record whether it belongs to the deployment, a proposed reference change, or the retained historical copy. Check changed fields or columns with the maintainer before bringing corresponding data or settings forward. The earlier wildcard list describes the 1.2 tool layout. <a href="#carry-local-settings-forward-from-1-2">Local carry-forward</a> · <a href="#classify-the-change-before-editing">Change classification</a></td></tr><tr><td>Plan without changing the checkout and check the proposed result</td><td>Review the version plan, affected dependency pins and bundle comparison before publishing. Build the candidate separately. Run the full release and read-only checks on the proposed selection. Keep the current issued bundle available throughout. <a href="batches/B72-release-package-inputs/README.md#rehearse-a-version-change">Version and dependency plan</a></td></tr><tr><td>Resume from a tool tag or restore after a failed check</td><td>Keep the original checkout and previous verified package. Use the reviewed source commit and package index as the start of the next comparison. After a failed plan or assembly, retain the evidence and keep readers on their verified bundle. Use the approved recovery procedure if a target already changed. The old automatic merge and local upgrade tags remain part of the frozen workflow. <a href="projection/ontology-stores-runbook.html#trace-the-1-2-store-runner">Store recovery</a></td></tr></tbody></table></div>
+<h2 id="trace-to-the-predecessor-update-guide">Trace to the predecessor update guide<a class="hl" href="#trace-to-the-predecessor-update-guide" aria-label="Link to this section">#</a></h2>
+<p>The protected 1.2 commit keeps the original commands and worked examples. The trace below points to the 1.0 procedures for the same tasks. Where the current tools stop at a review or rehearsal, keep the resulting evidence with the request or package. The <a href="KNOWN-OPEN-ITEMS.html">known open items</a> track the deployment and release steps still to implement. <a href="GOAL.md">Migration baseline</a></p>
+<div class="tblwrap"><table><thead><tr><th>Predecessor section</th><th>Current procedure</th></tr></thead><tbody><tr><td>The words this guide uses</td><td>Use the current module and change-type names. A preview selects exact versioned packages by index. A deployment keeps its own systems, tables and assignments. <a href="ontology/MODULES.html">Module guide</a> · <a href="#classify-the-change-before-editing">Change classification</a></td></tr><tr><td>Before you change anything</td><td>Keep the starting commit, package index, local settings and forms. Start from a clean checkout. <a href="HANDOUT.html">Operator handout</a></td></tr><tr><td>Choose the way a change goes</td><td>Choose a form by the task and route company records to the deployment maintainer. <a href="#route-the-request">Route the request</a></td></tr><tr><td>Patch, minor or major</td><td>Check whether any saved answer or integration depends on the current meaning. Apply the version and approval rule. <a href="#classify-the-change-before-editing">Change classification</a></td></tr><tr><td>A correction through the loop</td><td>Record the defect and its expected result, edit the owning graph, and assemble and compare a new preview. Use the current approval process before cutting a release. <a href="#change-the-owning-graph">Change the owning graph</a></td></tr><tr><td>The release steps</td><td>Assemble the new selection, verify its exact files and replay the saved questions. The release owner approves the cut. <a href="batches/B72-release-package-inputs/README.md">Package assembly</a> · <a href="GOAL.md">Release acceptance</a></td></tr><tr><td>Change a measure with the term-change form</td><td>Separate a wording change from a change in measured process, formula or population. <a href="#route-the-request">Route the request</a></td></tr><tr><td>Add a system or a table with the reference-item form</td><td>Use deployment evidence and a pack built from the same records. Route shared capabilities to the reference maintainer. <a href="#keep-deployment-changes-with-the-deployment">Deployment changes</a></td></tr><tr><td>Add a KPI with the KPI intake form</td><td>Record the process measured, defined population and evidence. Check the filled form before review. <a href="intake/README.md#check-a-filled-form">Intake check</a></td></tr><tr><td>Activate a domain with the domain activation form</td><td>Apply an accepted request to the deployment settings and regenerate its pack. <a href="intake/README.md#build-a-pack-for-a-deployment">Deployment pack</a></td></tr><tr><td>Add roles and RACI entries with the process map request</td><td>Identify the process, the role and the RACI level. Keep named assignments in the deployment. <a href="ontology/organization/README.html">Organization guide</a></td></tr><tr><td>Use AI to suggest answers (optional)</td><td>Verify suggested answers and sources with the assigned reviewer. The earlier provider commands remain in the protected release. The current proposal automation remains open. <a href="KNOWN-OPEN-ITEMS.html#intake-and-modeling-gaps">Intake and modeling gaps</a></td></tr><tr><td>Change a concept's definition</td><td>Record the supported meaning and decision, then update the owning graph and affected questions. <a href="#change-the-owning-graph">Change the owning graph</a></td></tr><tr><td>Add a concept or a property</td><td>Check existing concepts, evidence, definition and shapes for the proposed difference. <a href="best-practices/README.html">Modeling guides</a></td></tr><tr><td>The worked examples of the next five sections</td><td>Rehearse all five changes against the current ontology in memory. The exercises include shape checks and expected competency answers. <a href="intake/examples/updates/README.md">Worked ontology updates</a></td></tr><tr><td>Deprecate a term</td><td>Keep its statements and identifier, mark it deprecated and record its successor and approval. <a href="#classify-the-change-before-editing">Change classification</a></td></tr><tr><td>Change the kind of a term</td><td>Check whether the new kind changes the meaning or invalidates a dependent answer. Update the owning graph and affected tests together. <a href="#classify-the-change-before-editing">Change classification</a></td></tr><tr><td>Move catalog entries to another class</td><td>Check the domain or portfolio mapping against the deployment records. Review consequences for lookups, shapes and saved questions. <a href="#keep-deployment-changes-with-the-deployment">Deployment changes</a></td></tr><tr><td>Change the RACI</td><td>Review the process and role assignment with the deployment maintainer. Check its validity in the selected graph. <a href="ontology/organization/README.html">Organization guide</a></td></tr><tr><td>Add a controlled list to a module</td><td>Record membership, identifiers, sources and local crosswalk rules. <a href="best-practices/controlled-vocabulary.html">Controlled vocabulary guide</a></td></tr><tr><td>Add a process, a step or a business area with the process map request</td><td>Specify the kind and parent in the request. Test its placement and the relationships that depend on it. <a href="#route-the-request">Route the request</a></td></tr><tr><td>Propose a KPI with the forms it waits on</td><td>Record missing terms and dependencies as requests. Resolve them against the same package selection before submitting the measure for approval. <a href="intake/README.md#check-a-filled-form">Check a filled form</a></td></tr><tr><td>Change a process</td><td>Review its scope, hierarchy and affected flows in the owning graph. Check the corresponding trace and expected answers. <a href="#change-the-owning-graph">Change the owning graph</a></td></tr><tr><td>A new environment</td><td>Prepare a separate operator directory and deployment pack. Rehearse first against the indexed preview. <a href="#keep-deployment-changes-with-the-deployment">Deployment changes</a></td></tr><tr><td>Add a module with the new-module form</td><td>Select vocabulary, reference table or new modeling and identify existing ownership and dependencies. <a href="#route-the-request">Route the request</a></td></tr><tr><td>Draft new modelling with AI (optional)</td><td>Keep evidence and approval with any proposed terms or rules. The current intake checker verifies the request for handoff. Provider and application workflows remain open. <a href="KNOWN-OPEN-ITEMS.html#intake-and-modeling-gaps">Intake and modeling gaps</a></td></tr><tr><td>Onboard another module</td><td>Identify dependencies, record working files and package pins, and run the package shape and question checks. Deployment discovery registration is a separate task. <a href="ontology/MODULES.html#register-an-approved-module">Module registration</a> · <a href="batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change">Package dependency report</a></td></tr><tr><td>Add a logical model</td><td>Retain the original model export. Declare keys and mapping evidence, then replay the logical-model questions. <a href="ontology/logical-model/README.html">Logical Model guide</a></td></tr><tr><td>Keep the catalog, the regression and the projection current</td><td>Assemble the catalog and replay the questions from the same source commit. Regenerate the verified projection for that package selection. <a href="batches/B72-release-package-inputs/README.md">Assembly and replay</a> · <a href="projection/README.html">Projection guide</a></td></tr><tr><td>Keep every store in step</td><td>Compare the indexed package with each dedicated test store. Test repeat load, mismatch and reset. Complete target-platform sync under the approved runbook. <a href="projection/README.html">Store rehearsals</a></td></tr><tr><td>Upgrade the tools from a newer release</td><td>Keep the original working copy and compare both selections. Reconcile the approved local settings and in-progress forms. <a href="#carry-local-settings-forward-from-1-2">Carry local settings forward from 1.2</a></td></tr><tr><td>The optional check against this release</td><td>Keep the older verified package index and compare package contents to the replacement. Save the comparison before rollout. <a href="#check-a-replacement-bundle">Check a replacement bundle</a></td></tr><tr><td>The namespace</td><td>Retain stable reference identifiers and use the deployment's own namespace for local data. Hosting decisions stay with the release owner. <a href="README.html#change-the-ontology">Change the ontology</a></td></tr><tr><td>What you can ignore</td><td>Use the package index to identify required files for each operation. Keep related receipts and preserve older packages needed for recovery. <a href="README.html#what-the-bundle-contains">Bundle contents</a></td></tr></tbody></table></div>
+      <p class="end">Generated from <code>HOW-TO-UPDATE.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="ontology/MODULES.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

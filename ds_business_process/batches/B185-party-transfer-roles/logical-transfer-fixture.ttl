@@ -1,0 +1,41 @@
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/rfs-transfer-fixture/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:model a dsbp:LogicalModel ;
+    dcterms:identifier "rfs-transfer-fixture" ;
+    rdfs:label "Synthetic RFS biointermediate transfer model"@en .
+
+ex:BiointermediateTransfer a owl:Class ; dsbp:inModel ex:model .
+ex:Organization a owl:Class ; dsbp:inModel ex:model .
+ex:fromParty a owl:ObjectProperty ; rdfs:domain ex:BiointermediateTransfer ; rdfs:range ex:Organization .
+ex:toParty a owl:ObjectProperty ; rdfs:domain ex:BiointermediateTransfer ; rdfs:range ex:Organization .
+ex:registration a owl:DatatypeProperty ; rdfs:domain ex:Organization ; rdfs:range xsd:string .
+ex:titlePassed a owl:DatatypeProperty ; rdfs:domain ex:BiointermediateTransfer ; rdfs:range xsd:boolean .
+ex:custodyPassed a owl:DatatypeProperty ; rdfs:domain ex:BiointermediateTransfer ; rdfs:range xsd:boolean .
+ex:deliveredToRenewableFacility a owl:DatatypeProperty ; rdfs:domain ex:BiointermediateTransfer ; rdfs:range xsd:boolean .
+
+ex:producer a ex:Organization ; ex:registration "EX-100" .
+ex:terminal a ex:Organization ; ex:registration "EX-200" .
+ex:renewableProducer a ex:Organization ; ex:registration "EX-300" .
+ex:tradeCounterparty a ex:Organization ; ex:registration "EX-400" .
+
+ex:terminalDelivery a ex:BiointermediateTransfer ;
+    ex:fromParty ex:producer ; ex:toParty ex:terminal ;
+    ex:titlePassed false ; ex:custodyPassed true ;
+    ex:deliveredToRenewableFacility false .
+ex:plantDelivery a ex:BiointermediateTransfer ;
+    ex:fromParty ex:terminal ; ex:toParty ex:renewableProducer ;
+    ex:titlePassed false ; ex:custodyPassed true ;
+    ex:deliveredToRenewableFacility true .
+ex:titleOnly a ex:BiointermediateTransfer ;
+    ex:fromParty ex:producer ; ex:toParty ex:tradeCounterparty ;
+    ex:titlePassed true ; ex:custodyPassed false ;
+    ex:deliveredToRenewableFacility false .
+ex:noTransfer a ex:BiointermediateTransfer ;
+    ex:fromParty ex:producer ; ex:toParty ex:terminal ;
+    ex:titlePassed false ; ex:custodyPassed false ;
+    ex:deliveredToRenewableFacility false .

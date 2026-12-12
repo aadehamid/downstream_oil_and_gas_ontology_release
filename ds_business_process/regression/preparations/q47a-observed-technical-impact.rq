@@ -1,0 +1,98 @@
+# Build a temporary graph of eligible version derivations, report links and observations.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dprod: <https://www.omg.org/spec/DPROD/>
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+PREFIX profile: <https://example.org/deployment-profile/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+  ?output prov:wasDerivedFrom ?input .
+  ?version dsbp:versionOf ?asset .
+  ?database dsbp:standsFor ?system .
+  ?member dcterms:isPartOf ?product .
+  ?governed dcterms:accessRights ?accessClass ; odrl:hasPolicy ?policy .
+  ?policy dcterms:subject ?policyClass .
+  ?report dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
+  ?observation a dsbp:CheckObservation ;
+      dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun ;
+      dsbp:checkResult ?result ; dsbp:severity ?severity ; dsbp:observedAt ?observedAt .
+}
+WHERE {
+  {
+    ?output a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?outputAsset .
+    ?input a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?inputAsset .
+    ?outputAsset a/rdfs:subClassOf* dsbp:DataObject .
+    ?inputAsset a/rdfs:subClassOf* dsbp:DataObject .
+    FILTER(isIRI(?output) && isIRI(?input) && isIRI(?outputAsset) && isIRI(?inputAsset)
+        && !sameTerm(?output, ?input))
+    {
+      ?output (prov:wasDerivedFrom|prov:wasRevisionOf|prov:wasQuotedFrom|prov:hadPrimarySource) ?input .
+      # An unqualified assertion cannot resolve a conflicting activity for this version pair.
+      FILTER NOT EXISTS {
+        ?output (prov:qualifiedDerivation|prov:qualifiedRevision|prov:qualifiedQuotation|prov:qualifiedPrimarySource) ?qualification .
+        ?qualification prov:entity ?input ; prov:hadActivity ?claimedRun .
+        FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?claimedRun }
+      }
+    }
+    UNION {
+      VALUES (?qualifiedProperty ?kind) {
+        (prov:qualifiedDerivation prov:Derivation)
+        (prov:qualifiedDerivation prov:Revision)
+        (prov:qualifiedDerivation prov:Quotation)
+        (prov:qualifiedDerivation prov:PrimarySource)
+        (prov:qualifiedRevision prov:Revision)
+        (prov:qualifiedQuotation prov:Quotation)
+        (prov:qualifiedPrimarySource prov:PrimarySource)
+      }
+      ?output ?qualifiedProperty ?derivation .
+      ?derivation prov:entity ?input ; a/rdfs:subClassOf* ?kind .
+      FILTER NOT EXISTS {
+        ?derivation prov:hadActivity ?activity .
+        FILTER NOT EXISTS { ?output prov:wasGeneratedBy ?activity }
+      }
+    }
+  }
+  UNION {
+    ?version a/rdfs:subClassOf* prov:Entity ; dsbp:versionOf ?asset .
+    ?asset a/rdfs:subClassOf* dsbp:DataObject .
+    FILTER(isIRI(?version) && isIRI(?asset))
+  }
+  UNION {
+    ?report a/rdfs:subClassOf* dsbp:ReportedMeasure ;
+        dsbp:reportsMeasure ?measure ; dsbp:reportedVersion ?reported .
+    ?measure a/rdfs:subClassOf* dsbp:MeasureDefinition .
+    FILTER(isIRI(?report) && isIRI(?measure) && isIRI(?reported))
+  }
+  UNION {
+    ?database a/rdfs:subClassOf* dsbp:SourceDatabase ; dsbp:standsFor ?system .
+    ?system a/rdfs:subClassOf* dsbp:System .
+    FILTER(isIRI(?database) && isIRI(?system))
+  }
+  UNION {
+    ?member a/rdfs:subClassOf* dsbp:DataObject ; dcterms:isPartOf ?product .
+    ?product a/rdfs:subClassOf* dprod:DataProduct .
+    FILTER(isIRI(?member) && isIRI(?product))
+  }
+  UNION {
+    ?governed dcterms:accessRights ?accessClass .
+    ?accessClass a skos:Concept ; a/rdfs:subClassOf* dcterms:RightsStatement ;
+                 skos:inScheme profile:governanceReasons .
+    FILTER(isIRI(?governed) && isIRI(?accessClass))
+  }
+  UNION {
+    ?governed odrl:hasPolicy ?policy .
+    VALUES ?policyType { odrl:Policy odrl:Set odrl:Offer odrl:Agreement }
+    ?policy a/rdfs:subClassOf* ?policyType ; dcterms:subject ?policyClass .
+    ?policyClass a skos:Concept ; skos:inScheme profile:governanceReasons .
+    FILTER(isIRI(?governed) && isIRI(?policy) && isIRI(?policyClass))
+  }
+  UNION {
+    ?observation a/rdfs:subClassOf* dsbp:CheckObservation ;
+        dsbp:forVersion ?checked ; dsbp:evaluates ?check ; dsbp:inRun ?checkRun .
+    OPTIONAL { ?observation dsbp:checkResult ?result }
+    OPTIONAL { ?observation dsbp:severity ?severity }
+    OPTIONAL { ?observation dsbp:observedAt ?observedAt }
+  }
+}

@@ -117,7 +117,7 @@ Economics maintains MPR parameters for these IDs, and the MPR IDs used in STPO /
 
 Available in the metric view as Price Master IDs 39998 (NYMEX 3-2-1 Crack), 44934 (NYMEX ULSD Crack), and 44935 (NYMEX Gas Crack).
 
-### 4.4 MPC-weighted 3-2-1
+### 4.4 Company-weighted 3-2-1
 
 Approximates a realized MPC 3-2-1 from three regional 3-2-1s only: USGC, Chicago, and LA.
 

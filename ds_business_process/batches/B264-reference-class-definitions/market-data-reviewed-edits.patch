@@ -1,0 +1,35 @@
+diff --git a/ontology/market-data/manifest.json b/ontology/market-data/manifest.json
+index ef98abbb..78155978 100644
+--- a/ontology/market-data/manifest.json
++++ b/ontology/market-data/manifest.json
+@@ -27,7 +27,7 @@
+   "triples": 1927,
+   "approved_by": null,
+   "files": {
+-    "market-data.ttl": "aa596280eb6458573ee811b51d62c26fed1512e015d788a829d43570fd8c4b1a",
++    "market-data.ttl": "ae6b0e8a3e0b87d8b388ac87627e42cb95795f9849fc3f50bf021c19eaac59b5",
+     "market-data-shapes.ttl": "d6c2fd9bb1bc57ef698b3c2607aaf9b13e2857e40ba57d3e7966e9638136532f"
+   },
+   "recovered_from": {
+@@ -80,6 +80,7 @@
+     "DSBP-DEC-0251",
+     "DSBP-DEC-0255",
+     "DSBP-DEC-0256",
+-    "DSBP-DEC-0259"
++    "DSBP-DEC-0259",
++    "DSBP-DEC-0404"
+   ]
+ }
+diff --git a/ontology/market-data/market-data.ttl b/ontology/market-data/market-data.ttl
+index 51f1ef2a..d0407a21 100644
+--- a/ontology/market-data/market-data.ttl
++++ b/ontology/market-data/market-data.ttl
+@@ -810,7 +810,7 @@ dsbp:MarketPrice a owl:Class ;
+         <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp>,
+         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program> ;
+     skos:altLabel "price assessment"@en ;
+-    skos:definition "A named price for a stated commodity at a stated location or on a stated contract, such as a spot price, a daily futures settlement price, or the market price of a compliance credit. A definition, never a price."@en .
++    skos:definition "A market price definition that identifies a named price for a stated commodity, contract, or tradable compliance credit, such as a spot price, a daily futures settlement price, or a compliance-credit price."@en .
+ 
+ dsbp:PriceBasis a skos:ConceptScheme ;
+     rdfs:label "price bases"@en ;

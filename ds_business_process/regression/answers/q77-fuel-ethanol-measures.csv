@@ -1,0 +1,3 @@
+notation,unit,grain,additivity
+DSBP-M-000173,gallons,Reporting plant × fuel ethanol product line × report month,Additive
+DSBP-M-000174,gallons per year,Reporting plant × first day of report month,Semi-additive

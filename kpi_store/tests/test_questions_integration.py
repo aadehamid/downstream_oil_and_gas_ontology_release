@@ -2,9 +2,9 @@
 
 The test needs a test server and skips without one. Name the server in the environment:
 
-    KPI_STORE_TEST_NEO4J_URI=bolt://127.0.0.1:17811
-    KPI_STORE_TEST_NEO4J_PASSWORD=<the test server's password>
-    KPI_STORE_TEST_NEO4J_USER=neo4j            (optional)
+    ONTOLOGY_REHEARSAL_NEO4J_URI=bolt://127.0.0.1:17811
+    ONTOLOGY_REHEARSAL_NEO4J_PASSWORD=<the test server's password>
+    ONTOLOGY_REHEARSAL_NEO4J_USER=neo4j            (optional)
 
 It replaces what the two fixture databases hold, so it never runs against a server it was not pointed at.
 It is one test, because its steps share the server and must not run side by side.
@@ -82,12 +82,12 @@ def builder():
 
 
 def server():
-    uri, password = os.environ.get("KPI_STORE_TEST_NEO4J_URI"), os.environ.get("KPI_STORE_TEST_NEO4J_PASSWORD")
+    uri, password = os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_URI"), os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_PASSWORD")
     if not uri or not password:
-        pytest.skip("no test server named: set KPI_STORE_TEST_NEO4J_URI and KPI_STORE_TEST_NEO4J_PASSWORD")
+        pytest.skip("no test server named: set ONTOLOGY_REHEARSAL_NEO4J_URI and ONTOLOGY_REHEARSAL_NEO4J_PASSWORD")
     neo4j = pytest.importorskip("neo4j", reason="the neo4j driver is not installed")
     build = builder()
-    connection = C.Connection(uri=uri, user=os.environ.get("KPI_STORE_TEST_NEO4J_USER", "neo4j"), password=password,
+    connection = C.Connection(uri=uri, user=os.environ.get("ONTOLOGY_REHEARSAL_NEO4J_USER", "neo4j"), password=password,
                               composite=build.COMPOSITE, governance_alias="governance", bpa_alias="bpa")
     driver = neo4j.GraphDatabase.driver(uri, auth=(connection.user, password), notifications_min_severity="OFF",
                                         connection_timeout=5, max_transaction_retry_time=5)
@@ -168,7 +168,7 @@ def test_the_four_questions_on_a_composite_database(tmp_path, monkeypatch):
 
         # The command line, end to end, with its files outside the release.
         for key in C.KEYS:
-            monkeypatch.delenv("KPI_STORE_NEO4J_" + key.upper(), raising=False)
+            monkeypatch.delenv("ONTOLOGY_QUESTIONS_NEO4J_" + key.upper(), raising=False)
         settings = tmp_path / "questions.toml"
         settings.write_text(
             f'[neo4j]\nuri = "{connection.uri}"\nuser = "{connection.user}"\npassword = "{connection.password}"\n'

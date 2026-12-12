@@ -1,0 +1,11 @@
+# The caller supplies Party under its module IRI so schema ownership is explicit.
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?model ?entity ?concept WHERE {
+  ?entity a owl:Class ; dsbp:inModel ?model ; dsbp:describes ?concept .
+  GRAPH <https://w3id.org/ds-bp/ontology/modules/party> {
+    ?concept a ?type .
+    VALUES ?type { owl:Class skos:Concept skos:ConceptScheme }
+  }
+}

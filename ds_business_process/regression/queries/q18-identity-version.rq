@@ -1,0 +1,23 @@
+# Which Core identities and notations belong to the versioned Core module?
+# The module IRI and version literal must agree with the versioned module IRI.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX mod: <https://w3id.org/ds-bp/ontology/modules/>
+
+SELECT ?concept ?notation ?module WHERE {
+  BIND(mod:core AS ?module)
+  ?module a owl:Ontology ; owl:versionIRI ?versionIRI ; owl:versionInfo ?version .
+  BIND(STR(?version) AS ?versionText)
+  FILTER(isIRI(?versionIRI) && isLiteral(?version) && DATATYPE(?version) = xsd:string &&
+    STR(?versionIRI) = CONCAT(STR(?module), "/", ?versionText))
+  # Keep the lexical checks aligned with the package selector.
+  FILTER(!REGEX(?versionText, "[^0-9A-Za-z.-]"))
+  FILTER(REGEX(?versionText, "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(-[0-9A-Za-z-]+([.][0-9A-Za-z-]+)*)?$"))
+  FILTER(!REGEX(?versionText, "^[0-9.]+-([0-9A-Za-z-]+[.])*0[0-9]+([.]|$)"))
+  FILTER(!REGEX(?versionText, "^[0-9.]+-correction([.]|$)") ||
+    REGEX(?versionText, "^[0-9.]+-correction[.][1-9][0-9]*$"))
+  FILTER NOT EXISTS { ?module owl:versionIRI ?otherIRI . FILTER(!sameTerm(?versionIRI, ?otherIRI)) }
+  FILTER NOT EXISTS { ?module owl:versionInfo ?otherVersion . FILTER(!sameTerm(?version, ?otherVersion)) }
+  ?concept skos:inScheme ?module ; skos:notation ?notation .
+}

@@ -1,0 +1,13 @@
+# Which constituent crack spread series and weights apply to the composite on each requested date?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?date ?blend ?profile ?series ?weight WHERE {
+  VALUES ?date { "2024-03-31"^^xsd:date "2024-04-01"^^xsd:date "2025-12-31"^^xsd:date "2026-01-01"^^xsd:date "2026-06-30"^^xsd:date "2026-07-01"^^xsd:date }
+  ?blend a dsbp:CompositeCrackSpreadSeries ; dsbp:blendProfile ?profile .
+  ?profile dsbp:effectiveFrom ?start ; dsbp:blendComponent ?component .
+  OPTIONAL { ?profile dsbp:effectiveUntil ?end }
+  FILTER(STR(?date) >= STR(?start) && (!BOUND(?end) || STR(?date) < STR(?end)))
+  ?component dsbp:constituentSeries ?series ; dsbp:seriesWeight ?weight .
+}
+ORDER BY ?date ?blend ?series

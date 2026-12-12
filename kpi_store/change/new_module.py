@@ -138,7 +138,7 @@ def places(root):
 class Release:
     """The newest package of every module, parsed once, with the names a new module may use. Needs rdflib."""
 
-    def __init__(self, root, graphs=None):
+    def __init__(self, root, graphs=None, *, namespace=BASE):
         from rdflib import Graph
         from kpi_store import ontology_view as ov
         self.root = Path(root)
@@ -157,7 +157,7 @@ class Release:
         self.prefixes = dict(STANDARD_PREFIXES)
         for prefix, held in bound.items():
             if len(held) == 1 and prefix not in self.prefixes and prefix not in ("term", "item") \
-                    and next(iter(held)).startswith(BASE):
+                    and next(iter(held)).startswith(namespace):
                 self.prefixes[prefix] = next(iter(held))
 
     def curie(self, iri):

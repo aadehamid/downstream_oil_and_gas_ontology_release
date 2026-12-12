@@ -1,0 +1,126 @@
+{
+  "versions": {
+    "robot": "1.9.10",
+    "reasoner": "ELK (through ROBOT)"
+  },
+  "rule4": "4a",
+  "rule4_reason": "The selected validator reads RDF 1.1.",
+  "own_namespaces": [
+    "https://w3id.org/ds-bp/ontology/"
+  ],
+  "prefixes": {
+    "dsbp": "https://w3id.org/ds-bp/ontology/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "org": "http://www.w3.org/ns/org#",
+    "dprod": "https://www.omg.org/spec/DPROD/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "sh": "http://www.w3.org/ns/shacl#"
+  },
+  "qualified_relations": [
+    {
+      "class": "dsbp:CanonicalFact",
+      "ends": [
+        "dsbp:factSubject",
+        "dsbp:factPredicate",
+        "dsbp:factObject"
+      ]
+    },
+    {
+      "class": "dsbp:ResponsibilityAssignment",
+      "ends": [
+        "dsbp:forProcess",
+        "dsbp:assignedRole"
+      ]
+    },
+    {
+      "class": "dsbp:ControlRelationship",
+      "ends": [
+        "dsbp:controllingEntity",
+        "dsbp:controlledEntity"
+      ]
+    },
+    {
+      "class": "dsbp:MeasureLink",
+      "ends": [
+        "dsbp:measure"
+      ],
+      "inverse_ends": [
+        "dsbp:measureLink"
+      ]
+    },
+    {
+      "class": "dsbp:Leg",
+      "ends": [
+        "dsbp:benchmark"
+      ],
+      "inverse_ends": [
+        "dsbp:leg"
+      ]
+    },
+    {
+      "class": "dsbp:PartyRole",
+      "ends": [
+        "dsbp:roleType"
+      ],
+      "inverse_ends": [
+        "dsbp:plays"
+      ]
+    },
+    {
+      "class": "dsbp:PartyRelationship",
+      "ends": [
+        "dsbp:fromRole",
+        "dsbp:toRole"
+      ]
+    },
+    {
+      "class": "dsbp:SiteBrandAssignment",
+      "ends": [
+        "dsbp:assignsBrand",
+        "dsbp:appliesTo"
+      ]
+    },
+    {
+      "class": "dsbp:CustomerClass",
+      "ends": [
+        "dsbp:classValue"
+      ],
+      "inverse_ends": [
+        "dsbp:classifiedAs"
+      ]
+    },
+    {
+      "class": "dsbp:ReportedMeasure",
+      "ends": [
+        "dsbp:reportsMeasure",
+        "dsbp:reportedVersion"
+      ]
+    },
+    {
+      "class": "dsbp:CheckObservation",
+      "ends": [
+        "dsbp:evaluates",
+        "dsbp:forVersion",
+        "dsbp:inRun"
+      ]
+    }
+  ],
+  "release_exceptions": {},
+  "shape_object_targets": {
+    "dsbp:consumes": {
+      "shape": "https://w3id.org/ds-bp/ontology/modules/data-product/shapes/ProcessDataProductLinks",
+      "class": "dprod:DataProduct"
+    },
+    "dsbp:produces": {
+      "shape": "https://w3id.org/ds-bp/ontology/modules/data-product/shapes/ProcessDataProductLinks",
+      "class": "dprod:DataProduct"
+    }
+  }
+}

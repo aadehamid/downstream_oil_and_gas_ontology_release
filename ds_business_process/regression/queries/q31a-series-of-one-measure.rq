@@ -1,0 +1,13 @@
+# Q31a. Which published recipes explicitly point to the same measure?
+PREFIX dsbp: <https://w3id.org/ds-bp/ontology/>
+
+SELECT DISTINCT ?measure ?series ?ratio ?position ?benchmark ?barrels ?priceBasis ?location
+WHERE {
+  ?series a dsbp:BenchmarkSeries ; dsbp:seriesOf ?measure ; dsbp:leg ?leg .
+  ?leg dsbp:benchmark ?benchmark ; dsbp:barrels ?barrels .
+  OPTIONAL { ?series dsbp:recipeRatio ?ratio . }
+  OPTIONAL { ?leg dsbp:recipeLegPosition ?position . }
+  OPTIONAL { ?benchmark dsbp:priceBasis ?priceBasis . }
+  OPTIONAL { ?benchmark dsbp:region ?location . }
+}
+ORDER BY ?measure ?series ?position ?benchmark

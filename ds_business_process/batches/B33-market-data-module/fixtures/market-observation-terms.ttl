@@ -1,0 +1,99 @@
+# Synthetic assessment records using documented quotation terms. Dates are test inputs.
+@prefix ex: <https://example.org/dsbp/market-observation/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dsbp: <https://w3id.org/ds-bp/ontology/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:crudeOil a skos:Concept ;
+    skos:prefLabel "Crude oil"@en .
+ex:midland a skos:Concept ;
+    skos:prefLabel "Midland"@en .
+ex:argusMidland a dsbp:CrudeDifferential ;
+    skos:prefLabel "Synthetic Midland crude differential"@en ;
+    skos:definition "A sample differential for Midland crude relative to the stated reference price."@en ;
+    skos:notation "synthetic-midland-crude-differential" ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> .
+ex:argusWtiFormulaBasis a dsbp:MarketPriceDefinition ;
+    skos:prefLabel "Argus WTI Formula Basis"@en ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> .
+
+ex:eiaTerms a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition dsbp:benchmark\/wti ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    dsbp:profileMethodologyVersion "EIA spot-price Key Terms as read 2026-12-02" ;
+    dsbp:quotedCommodity ex:crudeOil ;
+    dsbp:quotedSpecification "West Texas Intermediate at Cushing" ;
+    dsbp:quotationLocation dsbp:region\/cushing ;
+    dsbp:quotationCurrency "USD" .
+
+ex:cmeTerms a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition dsbp:benchmark\/nymex-wti ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf> ;
+    dsbp:profileMethodologyVersion "NYMEX Chapter 200 as read 2026-12-06" ;
+    dsbp:quotedCommodity ex:crudeOil ;
+    dsbp:quotedSpecification "Deliverable domestic light sweet crude under NYMEX Chapter 200" ;
+    dsbp:quotationDeliveryTerms "FOB delivery at a qualifying Cushing pipeline or storage facility under section 200104" ;
+    dsbp:quotationCurrency "USD" .
+
+ex:iceTerms a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition dsbp:benchmark\/ice-brent-futures ;
+    dcterms:source <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
+    dsbp:profileMethodologyVersion "ICE Brent contract specification as read 2026-12-06" ;
+    dsbp:quotedCommodity ex:crudeOil ;
+    dsbp:quotedSpecification "ICE Brent Crude Futures contract specification" ;
+    dsbp:quotationDeliveryTerms "Exchange for physical with option to cash settle against the ICE Brent Index" ;
+    dsbp:quotationCurrency "USD" .
+
+ex:argusTerms a dsbp:MarketQuotationProfile ;
+    dsbp:profilePriceDefinition ex:argusMidland ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    dsbp:profileMethodologyVersion "Argus WTI Midland publisher page as read 2026-12-06" ;
+    dsbp:quotedCommodity ex:crudeOil ;
+    dsbp:quotedSpecification "Permian-quality West Texas Intermediate" ;
+    dsbp:quotationLocation ex:midland ;
+    dsbp:quotationDeliveryTerms "Prompt-month physical delivery at the named Midland terminals" ;
+    dsbp:quotationCurrency "USD" ;
+    dsbp:differentialMarker ex:argusWtiFormulaBasis .
+
+ex:eiaSpot a dsbp:MarketObservation ;
+    dsbp:observationOf dsbp:benchmark\/wti ;
+    dsbp:quotationProfile ex:eiaTerms ;
+    dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
+    dsbp:priceUnit "Dollars per Barrel" ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    dsbp:methodologyVersion "EIA spot-price Key Terms as read 2026-12-02" .
+
+ex:cmeFuture a dsbp:CompleteMarketObservation ;
+    dsbp:observationOf dsbp:benchmark\/nymex-wti ;
+    dsbp:quotationProfile ex:cmeTerms ;
+    dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "October 2026 contract month" ;
+    dsbp:priceUnit "US dollars and cents per barrel" ;
+    dcterms:source <https://www.cmegroup.com/rulebook/NYMEX/2/200.pdf> ;
+    dsbp:methodologyVersion "NYMEX Chapter 200 as read 2026-12-06" .
+
+ex:iceFuture a dsbp:CompleteMarketObservation ;
+    dsbp:observationOf dsbp:benchmark\/ice-brent-futures ;
+    dsbp:quotationProfile ex:iceTerms ;
+    dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "November 2026 contract month" ;
+    dsbp:priceUnit "US Dollars and cents per barrel" ;
+    dcterms:source <https://www.ice.com/products/219/Brent-Crude-Futures/data-ICE> ;
+    dsbp:methodologyVersion "ICE Brent contract specification as read 2026-12-06" .
+
+ex:midlandDifferential a dsbp:CompleteMarketObservation ;
+    dsbp:observationOf ex:argusMidland ;
+    dsbp:quotationProfile ex:argusTerms ;
+    dsbp:assessedFor "2026-09-15T18:00:00Z"^^xsd:dateTime ;
+    dsbp:deliveryPeriod "Prompt month" ;
+    dsbp:priceUnit "US dollars per barrel" ;
+    dcterms:source <https://www.argusmedia.com/en/methodology/key-commodity-prices/argus-wti-midland> ;
+    dsbp:methodologyVersion "Argus WTI Midland publisher page as read 2026-12-06" .
+
+ex:sparse a dsbp:MarketObservation ;
+    dsbp:observationOf dsbp:benchmark\/wti ;
+    dsbp:assessedFor "2026-08-14T18:00:00Z"^^xsd:dateTime ;
+    dsbp:priceUnit "US dollars per barrel" ;
+    dcterms:source <https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp> ;
+    dsbp:methodologyVersion "Earlier edition in the test record" .

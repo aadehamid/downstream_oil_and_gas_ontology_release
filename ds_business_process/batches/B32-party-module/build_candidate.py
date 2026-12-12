@@ -38,7 +38,8 @@ import sys
 from pathlib import Path
 
 import rdflib
-from rdflib import Literal, URIRef
+from rdflib import BNode, Literal, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 HERE = Path(__file__).resolve().parent
@@ -61,8 +62,10 @@ SHAPES_NS = rdflib.Namespace(f"{ONTOLOGY}/shapes/")
 OLD_SHAPES_NS = f"{OLD_NS}shapes/"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 LANE = DSBP_ROOT / "ontology" / "lane" / "lane.ttl"
-B7_SOURCES = DSBP_ROOT / "batches" / "B7-sources" / "sources.csv"
-B7_KEYS = ("pmpa-2801",)  # the Petroleum Marketing Practices Act, which batch B7 already lists
+CORE_CITATIONS = {
+    "B5-definitions": "vlo-10k",
+    "B7-sources": "pmpa-2801",
+}
 MAP_COLUMNS = ["baseline_iri", "new_iri", "status", "note"]
 FILE_COLUMNS = ["path", "disposition", "kind", "target_path", "reason", "basis"]
 COUNT_COLUMNS = ["company_terms", "env_names", "old_ns_iris", "credential_like"]  # the full-file builder's
@@ -72,6 +75,7 @@ QUESTIONS = {"19": ["q19-party-vs-account"], "20": ["q20-roles-one-party"],
              "21": ["q21a-roles-are-dated", "q21b-ship-to-is-a-site"], "22": ["q22-loading-authorized-party"],
              "23": ["q23-where-credit-sits"], "25": ["q25-measure-binding"]}
 QUERIES = tuple(q for names in QUESTIONS.values() for q in names)
+QUESTIONS.update({"24": ["q24a-one-party-many-roles"], "26": ["q26-one-role-per-order"]})
 NEGATIVE = ("q21c-no-ship-to-role", "q24b-no-customer-class")
 
 OUT = {"module": DSBP_ROOT / "ontology" / MODULE / f"{MODULE}.ttl",
@@ -146,7 +150,9 @@ def new_terms() -> list[dict]:
 
 def sources() -> dict[str, dict]:
     rows = {r["key"]: r for r in read_csv(HERE / "sources.csv")}
-    rows.update({r["key"]: r for r in read_csv(B7_SOURCES) if r["key"] in B7_KEYS})
+    for batch, key in CORE_CITATIONS.items():
+        citations = read_csv(DSBP_ROOT / "batches" / batch / "sources.csv")
+        rows[key] = next(row for row in citations if row["key"] == key)
     return rows
 
 
@@ -278,10 +284,37 @@ def build_module(baseline: rdflib.Graph, rows: list[dict], core: rdflib.Graph) -
         if iri in used or (iri, None, None) in g:
             raise ValueError(f"{t['term']}: its IRI is already used by the core, the lane module or this module")
         add_new_term(g, t, srcs)
+    oeo = rdflib.Namespace("https://openenergyplatform.org/ontology/oeo/")
+    lpg = oeo.OEO_00320011
+    mapping_links = (
+        ("Party", SKOS.closeMatch, URIRef("http://xmlns.com/foaf/0.1/Agent")),
+        ("Person", SKOS.closeMatch, URIRef("http://xmlns.com/foaf/0.1/Person")),
+        ("Organization", SKOS.closeMatch, URIRef("http://www.w3.org/ns/org#Organization")),
+        ("product/butane", SKOS.broadMatch, lpg),
+        ("product/propane", SKOS.broadMatch, lpg),
+        ("product/blend-grade-gasoline", SKOS.broadMatch, oeo.OEO_00000286),
+        ("product/gasoline", SKOS.closeMatch, oeo.OEO_00000286),
+        ("product/heavy-fuel-oil", SKOS.broadMatch, oeo.OEO_00010316),
+        ("product/jet-fuel", SKOS.closeMatch, oeo.OEO_00000245),
+        ("product/kerosene", SKOS.broadMatch, oeo.OEO_00000246),
+        ("product/no-2-fuel-oil", SKOS.closeMatch, oeo.OEO_00000211),
+        ("product/reformulated-gasoline", SKOS.broadMatch, oeo.OEO_00000286),
+        ("product/toluene", SKOS.broadMatch, oeo.OEO_00140159),
+        ("product/ulsd", SKOS.broadMatch, oeo.OEO_00000181),
+        ("product/xylene", SKOS.broadMatch, oeo.OEO_00140159),
+    )
+    for term, relation, target in mapping_links:
+        subject = new(term)
+        if (subject, relation, target) not in g:
+            raise ValueError(f"{term}: expected the inherited mapping to {target}.")
+        g.remove((subject, relation, target))
+        g.add((subject, RDFS.seeAlso, target))
     g.add((ONTOLOGY, RDF.type, OWL.Ontology))
     g.add((ONTOLOGY, DCTERMS.title, Literal(TITLE, lang="en")))
     g.add((ONTOLOGY, DCTERMS.description, Literal(DESCRIPTION, lang="en")))
     g.add((ONTOLOGY, DCTERMS.rights, Literal(RIGHTS, lang="en")))
+    for key in CORE_CITATIONS.values():
+        d.reuse_public_bibliography(g, core, URIRef(srcs[key]["url"]))
     for term in sorted(d.module_terms(baseline, OLD_NS), key=str):
         if term not in gone and d._same_predicate(term) in used:
             raise ValueError(f"{term}: its new IRI is already used by the core or the lane module")
@@ -341,7 +374,7 @@ def add_new_term(g: rdflib.Graph, t: dict, srcs: dict) -> None:
 
 # The shapes -----------------------------------------------------------------------------------------------------------
 
-def build_shapes(rows: list[dict]) -> rdflib.Graph:
+def build_shapes(rows: list[dict], module: rdflib.Graph) -> rdflib.Graph:
     """1.2's shapes, less every shape and property shape that names an excluded item, each at its new IRI, reading the
     moved terms and the processes' new IRIs. The SPARQL strings read the new namespace."""
     old_shapes = d.load(BASELINE_SHAPES)
@@ -399,6 +432,30 @@ def build_shapes(rows: list[dict]) -> rdflib.Graph:
     for s in kept:
         copy(s)
     plain_targets(g)  # 1.2's prefix declaration served only the SPARQL targets, so it is not copied
+    for property_shape in g.subjects(SH.path, SKOS.inScheme):
+        scheme = g.value(property_shape, SH.hasValue, any=False)
+        if scheme is None or (scheme, RDF.type, SKOS.ConceptScheme) not in module:
+            continue
+        members = {term for term in module.subjects(SKOS.inScheme, scheme)
+                   if (term, RDF.type, SKOS.Concept) in module}
+        for shape in g.subjects(SH.property, property_shape):
+            allowed = sorted(term for term in members if shape != SHAPES_NS.InCustomerClass
+                             or (term, SKOS.broader, None) in module)
+            if not allowed:
+                raise ValueError(f"Governed Party code list has no allowed concepts: {scheme}")
+            head = BNode()
+            Collection(g, head, allowed)
+            g.add((shape, SH["in"], head))
+
+            # Apply value constraints whenever a property names the value, even if
+            # the record's author omitted the property's domain type.
+            users = set(g.subjects(SH.node, shape))
+            for type_iri in g.objects(shape, SH.targetClass):
+                users.update(g.subjects(SH["class"], type_iri))
+            for user in users:
+                path = g.value(user, SH.path, any=False)
+                if isinstance(path, URIRef):
+                    g.add((shape, SH.targetObjectsOf, path))
     return g
 
 
@@ -454,13 +511,15 @@ def file_rows() -> list[dict]:
     party = "ds_business_process/ontology/party"
     batch = "ds_business_process/batches/B32-party-module"
     built = f"{DECISION} (built by batch B32)"
+    fixture = f"{DECISION}; checked by Party SHACL and question 24a"
     later = f"{DECISION}; not built by batch B32: written with the module's first release (Step 10)"
+    guide = f"{DECISION}; module guide rendered by scripts/build_docs_html.py"
     history = "owner card of 2026-12-02, \"Exclude, note the predecessor\" (HC-3)"
     company = f"{DECISION}; one company's customer systems, which leave the reference ontology (DSBP-DEC-0006)"
     rows = [
         (f"{ba}/party/README.html", "migrate-generalized", "rebuilt", f"{party}/README.html",
-         "the module's guide, regenerated from the Markdown", later),
-        (f"{ba}/party/README.md", "migrate-generalized", "generalized", f"{party}/README.md", "the module's guide", later),
+         "the module's guide, regenerated from the Markdown", guide),
+        (f"{ba}/party/README.md", "migrate-generalized", "generalized", f"{party}/README.md", "the module's guide", guide),
         (f"{ba}/party/build_party.py", "superseded", "excluded", f"{batch}/build_candidate.py",
          "the batch script builds the module from 1.2's release", built),
         (f"{ba}/party/test_party.py", "superseded", "excluded", f"{batch}/test_b32_party_module.py",
@@ -470,7 +529,7 @@ def file_rows() -> list[dict]:
         (f"{ba}/party/shapes.ttl", "superseded", "excluded", f"{party}/party-shapes.ttl",
          "the shapes the module keeps, in the module's shapes file", built),
         (f"{ba}/party/examples.ttl", "migrate-generalized", "generalized", f"{party}/examples.ttl",
-         "five invented multi-role organizations, the fixtures of competency question 24", later),
+         "five synthetic multi-role organizations, checked with competency question 24a", fixture),
     ]
     for name, reason in (("vocabulary.ttl", "its classes and properties are in the module"),
                          ("code-lists.ttl", "its code lists are in the module"),
@@ -504,10 +563,10 @@ def file_rows() -> list[dict]:
          "reads one company's own parties, which belong to a company layer", f"{DECISION}; GOAL.md, the company layer "
                                                                               "is out of scope"),
         (f"{ba}/regression/queries/q24a-one-party-many-roles.rq", "migrate-generalized", "generalized",
-         f"{q}/q24a-one-party-many-roles.rq", "needs the invented organizations of the module's examples", later),
+         f"{q}/q24a-one-party-many-roles.rq", "uses the synthetic organizations of the module's examples", fixture),
         (f"{ba}/regression/queries/q26-one-role-per-order.rq", "migrate-generalized", "generalized",
-         f"{q}/q26-one-role-per-order.rq", "reads the consumer module's rule, which is not built yet",
-         f"{DECISION}; not built by batch B32: written with the consumer module"),
+         f"{q}/q26-one-role-per-order.rq", "requires one explicit Party role of the requested type on an order",
+         f"{DECISION}; verified on Party fixtures with missing and ambiguous roles"),
     ]
     for name, target, reason in (("party.ttl", f"{party}/party.ttl", "the baseline of the module"),
                                  ("shapes.ttl", f"{party}/party-shapes.ttl", "the shapes the module keeps"),
@@ -589,7 +648,7 @@ def manifest(module_text: bytes, shapes_text: bytes, triples: int) -> str:
                               "version": "the working core; no release yet, so no version or checksum to pin"}},
         "baseline": {"module": MODULE, "version": "2.1.0",
                      "path": "business_architecture/ontology/releases/party/2.1.0/party.ttl"},
-        "decisions": [DECISION, REVIEW_DECISION],
+        "decisions": [DECISION, REVIEW_DECISION, "DSBP-DEC-0162", "DSBP-DEC-0279", "DSBP-DEC-0282", "DSBP-DEC-0287", "DSBP-DEC-0289"],
         "questions": QUESTIONS,
         "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through "
                     "GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, "
@@ -609,7 +668,7 @@ def build() -> dict:
     baseline, core = load_baseline(), d.load(d.WORKING_CORE)
     rows = term_rows(baseline)
     module = build_module(baseline, rows, core)
-    shapes = build_shapes(rows)
+    shapes = build_shapes(rows, module)
     module_text = module.serialize(format="turtle").encode("utf-8")
     shapes_text = shapes.serialize(format="turtle").encode("utf-8")
     out = {"module": module_text.decode("utf-8"), "shapes": shapes_text.decode("utf-8"),

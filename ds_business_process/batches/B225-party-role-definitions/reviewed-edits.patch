@@ -1,0 +1,139 @@
+diff --git a/migration/party-approved.txt b/migration/party-approved.txt
+index f54fbc6f..f029c914 100644
+--- a/migration/party-approved.txt
++++ b/migration/party-approved.txt
+@@ -101,10 +101,12 @@ https://w3id.org/ds-bp/ontology/party-role/consignee
+ https://w3id.org/ds-bp/ontology/party-role/consignor
+ https://w3id.org/ds-bp/ontology/party-role/dealer
+ https://w3id.org/ds-bp/ontology/party-role/delivery-party
++https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty
+ https://w3id.org/ds-bp/ontology/party-role/franchisee
+ https://w3id.org/ds-bp/ontology/party-role/franchisor
+ https://w3id.org/ds-bp/ontology/party-role/importer
+ https://w3id.org/ds-bp/ontology/party-role/jobber
++https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party
+ https://w3id.org/ds-bp/ontology/party-role/payer
+ https://w3id.org/ds-bp/ontology/party-role/position-holder
+ https://w3id.org/ds-bp/ontology/party-role/refiner
+@@ -185,6 +187,7 @@ https://www.gs1.org/sites/gs1/files/docs/eancom/ean02s3/part3/dc38.htm
+ https://www.iea.org/articles/oil-market-report-glossary
+ https://www.irs.gov/pub/irs-pdf/p5647.pdf
+ https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/SFPP_Sample.pdf
++https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf
+ https://www.legislation.gov.uk/ukpga/2006/46/section/86
+ https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/
+ https://www.oiltanking.com/fileadmin/oiltanking-relaunch/downloads/annual-reports/Marquard-Bahls_Annual-Report-2018_EN_web.pdf
+@@ -194,6 +197,8 @@ https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms
+ https://www.petrocard.com/fleet-cards/cardlock-network/
+ https://www.quickfuel.com/
+ https://www.rfc-editor.org/rfc/rfc6350.html
++https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf
++https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf
+ https://www.vopak.com/system/files/Vopak%20Annual%20Report%202022_.pdf
+ https://www.westshorepipeline.com/wp-content/uploads/2017/11/Shipper-Manual-Package-June-2017.pdf
+ https://xmlns.com/foaf/spec/
+diff --git a/migration/party-term-map.csv b/migration/party-term-map.csv
+index 3bfad933..ae029d80 100644
+--- a/migration/party-term-map.csv
++++ b/migration/party-term-map.csv
+@@ -463,9 +463,9 @@ https://w3id.org/mpc/ontology/modules/party/party-role/bill-to,https://w3id.org/
+ https://w3id.org/mpc/ontology/modules/party/party-role/carrier,https://w3id.org/ds-bp/ontology/party-role/carrier,retained,kept unchanged; cites the public definition of the same role
+ https://w3id.org/mpc/ontology/modules/party/party-role/consignee,https://w3id.org/ds-bp/ontology/party-role/consignee,retained,kept unchanged; cites the public definition of the same role
+ https://w3id.org/mpc/ontology/modules/party/party-role/dealer,https://w3id.org/ds-bp/ontology/party-role/dealer,modified,"label Retailer, the Petroleum Marketing Practices Act's and EIA's term; 1.2 tied the role to a branded site and a direct agreement, and the brand now comes from the franchise, so the role covers unbranded retailers too"
+-https://w3id.org/mpc/ontology/modules/party/party-role/exchange-counterparty,https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty,retained,"Valero, HF Sinclair and Delek US name product exchanges with other companies (in the filing passages the research recorded for process DSBP-P-000377)."
++https://w3id.org/mpc/ontology/modules/party/party-role/exchange-counterparty,https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty,modified,"Valero, HF Sinclair and Delek US name product exchanges with other companies (in the filing passages the research recorded for process DSBP-P-000377). DSBP-DEC-0367 records the revised definition and source scope."
+ https://w3id.org/mpc/ontology/modules/party/party-role/jobber,https://w3id.org/ds-bp/ontology/party-role/jobber,modified,"label Distributor, the Petroleum Marketing Practices Act's term (EIA's reseller); 1.2 tied the role to branded fuel, which now comes from the franchise"
+-https://w3id.org/mpc/ontology/modules/party/party-role/loading-authorized-party,https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party,retained,"DSBP-DEC-0060: six companies' terminal agreements; altLabel ""party with loading privileges"" (the sources' words). UN/EDIFACT LP ""loading party"" is close but differs (loads when other than carrier)."
++https://w3id.org/mpc/ontology/modules/party/party-role/loading-authorized-party,https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party,modified,"DSBP-DEC-0060: six companies' terminal agreements; altLabel ""party with loading privileges"" (the sources' words). UN/EDIFACT LP ""loading party"" is close but differs (loads when other than carrier). DSBP-DEC-0367 records the revised definition and source scope."
+ https://w3id.org/mpc/ontology/modules/party/party-role/payer,https://w3id.org/ds-bp/ontology/party-role/payer,retained,kept unchanged; cites the public definition of the same role
+ https://w3id.org/mpc/ontology/modules/party/party-role/position-holder,https://w3id.org/ds-bp/ontology/party-role/position-holder,retained,kept unchanged; cites the public definition of the same role
+ https://w3id.org/mpc/ontology/modules/party/party-role/sold-to,https://w3id.org/ds-bp/ontology/party-role/sold-to,relabeled,"label Buyer, UN/EDIFACT code BY (GS1 EANCOM 3035); definition unchanged; the scope note naming one company's systems leaves (DSBP-DEC-0059)"
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index ddd38ab1..bead2b54 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -36,7 +36,8 @@
+     "DSBP-DEC-0351",
+     "DSBP-DEC-0356",
+     "DSBP-DEC-0357",
+-    "DSBP-DEC-0358"
++    "DSBP-DEC-0358",
++    "DSBP-DEC-0367"
+   ],
+   "questions": {
+     "19": [
+@@ -65,12 +66,12 @@
+       "q26-one-role-per-order"
+     ]
+   },
+-  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories.",
+-  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits.",
+-  "triples": 1561,
++  "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core.",
++  "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary.",
++  "triples": 1584,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "8b67f5835aaeddaebb13373658a14860f6df2e1c0df46be48d380ad9710af190",
+-    "party.ttl": "2bb864d5049bbdec739e08b513c32a48dc8f4656d337d3656884bc1aef8b78cf"
++    "party.ttl": "3500d42b389f74d33f480a367fd043ce6e4f25487c6fd818655b3819226abb8b"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index a7b5d6bb..c30358fd 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -887,10 +887,13 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:party-role .
+
+ <https://w3id.org/ds-bp/ontology/party-role/exchange-counterparty> a skos:Concept ;
+-    skos:definition "The role of a party that swaps product with the company, or buys and sells with it, under an exchange or buy-sell agreement."@en ;
++    dcterms:source <https://www.parpacific.com/sites/par-pacific-corp-v2/files/2021-01/general-terms-light-pet-producs.pdf>,
++        <https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm> ;
++    skos:definition "A role held by a party that exchanges products under an exchange agreement or acts as the counterparty to linked purchases and sales under a buy-sell arrangement."@en ;
+     skos:inScheme dsbp:party-role ;
+     skos:notation "exchange-counterparty" ;
+     skos:prefLabel "Exchange Counterparty"@en ;
++    skos:scopeNote "Identify the role from the agreement and transaction. The same party may hold the Buyer role on a separate sale. Assess revenue-standard scope and gross or net presentation from the specific arrangement and applicable accounting rules."@en ;
+     skos:topConceptOf dsbp:party-role .
+
+ <https://w3id.org/ds-bp/ontology/party-role/franchisee> a skos:Concept ;
+@@ -927,10 +930,14 @@ dsbp:Organization a owl:Class ;
+     skos:topConceptOf dsbp:party-role .
+
+ <https://w3id.org/ds-bp/ontology/party-role/loading-authorized-party> a skos:Concept ;
+-    skos:definition "The role of a party that is allowed to lift product at a terminal. The role is held for a period; the permission that grants it is a separate record."@en ;
++    dcterms:source <https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf>,
++        <https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf>,
++        <https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> ;
++    skos:definition "A role held by a party allowed to lift product at a terminal within the scope of its valid loading authorization. The role is held for a period; the permission that grants it is a separate record."@en ;
+     skos:inScheme dsbp:party-role ;
+     skos:notation "loading-authorized-party" ;
+     skos:prefLabel "Loading-Authorized Party"@en ;
++    skos:scopeNote "Use the terminal, products, accounts and dates that apply under the authorization. Carrier registration, driver qualifications and lifting records establish distinct facts."@en ;
+     skos:topConceptOf dsbp:party-role .
+
+ <https://w3id.org/ds-bp/ontology/party-role/payer> a skos:Concept ;
+@@ -1782,3 +1789,22 @@ dsbp:party-role a skos:ConceptScheme ;
+     dcterms:publisher "U.S. Oil & Refining Co."@en ;
+     dcterms:title "General Terms for Exchange and Sale of Petroleum Products and Natural Gas Liquids"@en ;
+     dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.valero.com/sites/default/files/valero-documents/CAA-VMSC-6-21-2022.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Published agreement dated 2022-06-21"@en ;
++    dcterms:issued "2022-06-21"^^xsd:date ;
++    dcterms:publisher "Valero Marketing and Supply Company"@en ;
++    dcterms:title "Valero Carrier Access Agreement"@en ;
++    dsbp:accessDate "2026-12-04"^^xsd:date .
++
++<https://www.us-energy.com/wp-content/uploads/2024/01/Terminalling-Agreement-Terms.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher PDF, section I.d.iii, printed p. 3"@en ;
++    dcterms:publisher "U.S. Venture Inc."@en ;
++    dcterms:title "U.S. Venture Terminalling Agreement General Terms and Conditions"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
++
++<https://www.kindermorgan.com/WWWKM/media/Carrier-Access-Agreement/TABS_Setup_New.pdf> a dcterms:BibliographicResource ;
++    dcterms:hasVersion "Publisher PDF, Accounts steps 5–7 and Assigning Carrier to Customer/Accounts"@en ;
++    dcterms:publisher "Kinder Morgan"@en ;
++    dcterms:title "TABS Setup"@en ;
++    dsbp:accessDate "2026-12-08"^^xsd:date .
