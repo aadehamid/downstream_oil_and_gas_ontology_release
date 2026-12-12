@@ -155,35 +155,57 @@ def test_the_check_refuses_a_vocabulary_that_does_not_reconcile(tmp_path, answer
     assert any(message in b for b in found.blocking), found.blocking
 
 
-def code_naming_n1(body):
-    """The lines of a block's code that name N1, comments left out."""
-    return [line for line in body.splitlines() if re.search(r"\bN1\b", line.split("#")[0])]
+SHOWN = {"expect", "excerpt", "parse"}   # blocks that show text, which no reader runs or saves
+
+
+def python_n1_values(body, where):
+    """The values a Python block gives N1: in a dict, as a keyword, or by assignment to ["N1"]. Fails when the block
+    names N1 in any other way, except to read it."""
+    tree = ast.parse(body)
+    assigned = {id(target): node.value for node in ast.walk(tree) if isinstance(node, ast.Assign) for target in node.targets}
+    found, accounted, named = [], 0, 0
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and node.value == "N1" or isinstance(node, ast.Name) and node.id == "N1":
+            named += 1
+        if isinstance(node, ast.Dict):
+            given = [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
+            found, accounted = found + given, accounted + len(given)
+        elif isinstance(node, ast.keyword) and node.arg == "N1":
+            found.append(node.value)
+        elif isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant) and node.slice.value == "N1":
+            accounted += 1
+            if isinstance(node.ctx, ast.Store):
+                assert id(node) in assigned, f"{where} changes N1 in a way not read"
+                found.append(assigned[id(node)])
+    assert named == accounted, f"{where} names N1 in a place not read"
+    return [ast.literal_eval(value) for value in found]
+
+
+def json_n1_values(data):
+    """The N1 values anywhere in a JSON document."""
+    if isinstance(data, dict):
+        return [v for k, v in data.items() if k == "N1"] + [x for v in data.values() for x in json_n1_values(v)]
+    return [x for v in data for x in json_n1_values(v)] if isinstance(data, list) else []
 
 
 def guide_module_names(doc, text):
-    """The N1 answers that a guide's Python blocks write, read as Python reads them. Fails when a Python block names N1
-    in a place this reads no plain string from, or when a command block of another language names N1. A block that
-    shows what a command prints, and a comment, may name N1."""
+    """The N1 answers that a guide's code blocks give, read as Python or JSON reads them. Prose and blocks that only
+    show text (a command's output, an excerpt) may name N1; a block of another language that a reader runs or saves
+    may not, as the guard could not read the name."""
     from doc_snippets_parts.extract import extract
     names = []
     blocks, problems = extract(doc, text)
     assert not problems, problems   # a block the document test cannot read is a block this cannot read
     for block in blocks:
-        if block.tag == "expect" or not code_naming_n1(block.body):
+        if block.tag in SHOWN or not re.search(r"\bN1\b", block.body):
             continue   # a Python block may be an excerpt that is no whole program
-        assert block.lang == "python", f"{doc}:{block.line} names N1 outside a Python block"
-        found = []
-        for node in ast.walk(ast.parse(block.body)):
-            if isinstance(node, ast.Dict):
-                found += [v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and k.value == "N1"]
-            elif isinstance(node, ast.Assign):
-                found += [node.value for target in node.targets if isinstance(target, ast.Subscript)
-                          and isinstance(target.slice, ast.Constant) and target.slice.value == "N1"]
-            elif isinstance(node, ast.keyword) and node.arg == "N1":
-                found.append(node.value)
-        named = sum(len(re.findall(r"\bN1\b", line.split("#")[0])) for line in code_naming_n1(block.body))
-        assert len(found) == named, f"{doc}:{block.line} names N1 in a place not read"
-        names += [ast.literal_eval(value) for value in found]
+        where = f"{doc}:{block.line}"
+        if block.lang == "python":
+            names += python_n1_values(block.body, where)
+        elif block.lang == "json":
+            names += json_n1_values(json.loads(block.body))
+        else:
+            raise AssertionError(f"{where} names N1 outside a Python block")
     assert all(isinstance(name, str) for name in names), names
     return names
 
@@ -220,8 +242,8 @@ def test_the_check_s_tests_name_a_module_that_no_guide_applies_and_the_release_d
 def test_a_guide_s_module_name_is_read_as_python_reads_it(monkeypatch, written):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     block = (f'```python run=x\nanswers = {{"N1": {written}, "N2": "A text."}}\nform = {{}}\nform["N1"] = {written}\n'
-             f'form.update(N1={written})\n```\n')
-    assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 3
+             f'form.update(N1={written})\nanswers.update(N12=["Equipment glossary #2"], N1={written})\n```\n')
+    assert guide_module_names("guide.md", block) == ["Sample Checked Terms"] * 4
 
 
 def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(monkeypatch):
@@ -229,8 +251,11 @@ def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(m
     text = ('The JSON key "N1" holds the module\'s name, and N1 asks for it.\n\n'
             '```python run=x\n   "N13": "An inspection checks one tank "\n          "on one date."}\n```\n\n'
             '```python run=x\n# N1 gives the module its short key\nanswers = {"N1": "Sample Checked Terms"}\n```\n\n'
-            '```text expect\nN1: the ontology has a module with the short key "lane" already.\n```\n')
-    assert guide_module_names("guide.md", text) == ["Sample Checked Terms"]
+            '```text expect\nN1: the ontology has a module with the short key "lane" already.\n```\n\n'
+            '```text excerpt=HOW-TO-UPDATE.md\nN1: the ontology has a module with the short key "lane" already.\n```\n\n'
+            '```python run=x\nprint("signed", form["answers"]["N1"])\n```\n\n'
+            '```json file=form.json\n{"answers": {"N1": "Sample Products"}}\n```\n')
+    assert guide_module_names("guide.md", text) == ["Sample Checked Terms", "Sample Products"]
 
 
 @pytest.mark.parametrize("text,message", [
@@ -238,6 +263,7 @@ def test_a_guide_may_name_n1_in_prose_comments_and_output_and_quote_an_excerpt(m
     ("```powershell run=x\npython -c \"f['answers'].update(N1='Sample Checked Terms')\"\n```\n", "names N1 outside a Python"),
     ('```python run=x\nN1 = "Sample Checked Terms"\nanswers = {"N1": N1}\n```\n', "names N1 in a place not read"),
     ('```python run=x\nanswers = {"N1": "Sample " + "Checked Terms"}\n```\n', "malformed node"),
+    ('```python run=x\nform["N1"] += " Terms"\n```\n', "changes N1 in a way not read"),
 ])
 def test_a_guide_whose_n1_cannot_be_read_is_refused(monkeypatch, text, message):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
