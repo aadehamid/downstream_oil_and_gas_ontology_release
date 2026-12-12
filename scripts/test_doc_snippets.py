@@ -210,7 +210,7 @@ def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path
     # a virtual environment.
     import types
     other = {"gone": tmp_path / "gone", "beside": Path(str(d.ROOT.resolve()) + "-old"),
-             "inside": d.ROOT / ".venv" / "lib" / "site-packages"}[folder]
+             "inside": d.ROOT / "kpi_store" / ".venv" / "lib" / "site-packages"}[folder]
     gone = types.ModuleType("kpi_store")
     gone.__file__, gone.__path__ = str(other / "kpi_store" / "__init__.py"), [str(other / "kpi_store")]
     monkeypatch.setitem(sys.modules, "kpi_store", gone)
@@ -218,6 +218,20 @@ def test_a_bash_block_runs_when_another_copy_of_the_kpi_store_is_loaded(tmp_path
         monkeypatch.delitem(sys.modules, name)
     result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
     assert result.failures == [] and sys.modules["kpi_store"] is gone
+
+
+def test_a_bash_block_runs_in_this_trees_bash_finder_when_another_copys_is_loaded(tmp_path, monkeypatch):
+    """This tree's kpi_store is loaded, but its setup_check came from another copy."""
+    import types
+    monkeypatch.syspath_prepend(str(d.ROOT))
+    import kpi_store
+    from kpi_store import setup_check
+    foreign = types.ModuleType("kpi_store.setup_check")
+    foreign.__file__, foreign.find_bash = str(tmp_path / "gone" / "kpi_store" / "setup_check.py"), lambda: None
+    monkeypatch.setitem(sys.modules, "kpi_store.setup_check", foreign)
+    monkeypatch.setattr(kpi_store, "setup_check", foreign, raising=False)
+    result = check(tmp_path, fence("bash run=scratch", "echo hello") + fence("text expect", "hello"))
+    assert result.failures == [] and sys.modules["kpi_store.setup_check"] is foreign and setup_check is not foreign
 
 
 def test_a_run_block_may_expect_another_exit_status(tmp_path):

@@ -18,14 +18,17 @@ def tree_module(name):
     """A module of this tree's kpi_store package, such as kpi_store.setup_check. Another copy of the package may
     already be loaded, from a folder that is gone: a test that unpacks the release zip leaves one behind. So a
     package loaded from outside this tree is set aside while this one is imported, and put back afterwards."""
-    root, package = str(ROOT.resolve()), (ROOT / "kpi_store").resolve()
+    root = str(ROOT.resolve())
     ours = lambda n: n == "kpi_store" or n.startswith("kpi_store.")   # noqa: E731
-    # this tree's own package is the kpi_store folder at its top, not a copy inside it, as in a virtual environment
-    held = {n: m for n, m in sys.modules.items()
-            if ours(n) and not Path(getattr(m, "__file__", "") or "/").resolve().is_relative_to(package)}
-    if "kpi_store" not in held:
-        held = {}
-    saved = {n: sys.modules.pop(n) for n in [n for n in sys.modules if ours(n)]} if held else {}
+
+    def this_trees(n, module):
+        # kpi_store.setup_check is this tree's when it was loaded from kpi_store/setup_check.py at the tree's top,
+        # not from a copy anywhere else, inside the tree (a virtual environment) or outside it
+        path = ROOT.resolve().joinpath(*n.split("."))
+        loaded = Path(getattr(module, "__file__", "") or "/").resolve()
+        return loaded in (path.with_suffix(".py"), path / "__init__.py")
+    foreign = any(ours(n) and not this_trees(n, m) for n, m in list(sys.modules.items()))
+    saved = {n: sys.modules.pop(n) for n in [n for n in sys.modules if ours(n)]} if foreign else {}
     sys.path.insert(0, root)
     try:
         return importlib.import_module(name)
