@@ -236,15 +236,30 @@ def folders(shipped):
 
 
 WALKTHROUGH = (ROOT / "CODE-WALKTHROUGH.md").read_text(encoding="utf-8")
-NAMED = set(re.findall(r"`([\w./<>-]+/)`", WALKTHROUGH))
 
 
 def test_the_walkthrough_names_each_folder_a_reader_meets(shipped):
-    meet = {f for f in folders(shipped) if f.count("/") == 0}                       # the top of the folder
-    meet |= {f for f in folders(shipped) if f.startswith(("business_architecture/", "kpi_store/", "skills/"))
-             and f.count("/") == 1}
-    meet |= {f for f in folders(shipped) if f.startswith(f"{O}/") and f.count("/") == 2}
-    missing = sorted(f for f in meet if not any(n.rstrip("/") == f or f.endswith("/" + n.rstrip("/")) for n in NAMED))
+    """A folder is named when the walkthrough names it or a folder in it as a path from the top of the release, or
+    names it by a short name that only it ends with. A short name such as `examples/` that two folders end with
+    (kpi_store/examples and kpi-intake/examples) names neither."""
+    have = folders(shipped)
+    meet = {f for f in have if f.count("/") == 0}                       # the top of the folder
+    meet |= {f for f in have if f.startswith(("business_architecture/", "kpi_store/", "skills/")) and f.count("/") == 1}
+    meet |= {f for f in have if f.startswith(f"{O}/") and f.count("/") == 2}
+
+    def ends(folder, name):
+        return folder == name or folder.endswith("/" + name)
+
+    def named(folder):
+        for name, whole in walkthrough_names():
+            name, whole = name.rstrip("/"), whole.rstrip("/")
+            if whole == folder or whole.startswith(folder + "/"):
+                return True
+            if ends(folder, name) and sum(ends(f, name) for f in have) == 1:
+                return True
+        return False
+
+    missing = sorted(f for f in meet if not named(f))
     assert missing == [], f"folders the walkthrough does not name: {missing}"
 
 
@@ -367,48 +382,71 @@ RUNS_A_LEFT_OUT_TOOL = {
     ("viewer/README.md", f"{O}/viewer/browser_check.py"),
 }
 # A word of a block that can name a file: letters, digits and . _ - with / or \\ between them. A Python module that
-# a command runs with -m, such as kpi_store.cut, is read as its file.
+# a command runs with -m, such as kpi_store.cut, is read as its file, and so is a module that a Python block imports
+# from a folder it names, as the walkthrough's cut example imports newest from the release scripts' folder.
 WORD = re.compile(r"[\w.\\/-]+")
-MODULE = re.compile(r"(?<!\S)-m\s+([A-Za-z_][\w.]*)")
+MODULE = re.compile(r"(?<!\S)-m\s+[\"']?([A-Za-z_][\w.]*)")
+IMPORT = re.compile(r"^\s*(?:from\s+([A-Za-z_]\w*)\s+import\b|import\s+([A-Za-z_]\w*))")
 COMMENT = {"bash": ("#",), "sh": ("#",), "powershell": ("#",), "python": ("#",), "cmd": ("REM ", "::")}
+CONTINUED = {"bash": "\\", "sh": "\\", "powershell": "`", "cmd": "^"}
 
 
 def release_paths_in(lang, body, files, folders):
     """The files and folders of the release that a block's text names. Each word is read as a path from the
-    release's top folder: a backslash, or a doubled one as in a Python string, counts as a slash, and a leading ./
-    is dropped. A word without a slash names a file or folder at the top, such as release.json. A line that is a
-    comment in the block's language runs nothing and is left out, as the document test leaves it out."""
-    found = set()
+    release's top folder: a backslash, or a doubled one as in a Python string, counts as a slash, ./ is dropped, and
+    case does not count, as on Windows. A word without a slash names a file or folder at the top, such as
+    release.json. A command continued on the next line is read as one line. A comment runs nothing and is left
+    out, as the document test leaves it out: a line that is one, and the part of a line after a # that follows a
+    space."""
+    named = {path.lower(): path for path in files | folders}
+    found, imported = set(), set()
     starts = COMMENT.get(lang, ())
+    if lang in CONTINUED:
+        body = re.sub(re.escape(CONTINUED[lang]) + r"[ \t]*\r?\n", " ", body)
     for line in body.splitlines():
         if line.strip().upper().startswith(starts) or line.strip().upper() == "REM":
             continue
+        if "#" in starts:
+            line = re.sub(r"(?:^|\s)#.*", "", line)
+        if lang == "python":
+            imported |= {a or b for a, b in IMPORT.findall(line)}
         words = [re.sub(r"\\+", "/", w) for w in WORD.findall(line)]
         words += [m.replace(".", "/") + end for m in MODULE.findall(line) for end in (".py", "/__main__.py", "")]
         for word in words:
+            word = re.sub(r"/(?:\./)+", "/", word)
             while word.startswith("./"):
                 word = word[2:]
-            word = word.rstrip("/.")
-            if word in files or word in folders:
-                found.add(word)
-    return found
+            path = named.get(word.rstrip("/.").lower())
+            if path:
+                found.add(path)
+    modules = {f"{folder}/{module}.py".lower() for folder in found for module in imported}
+    return found | {named[m] for m in modules if m in named}
 
 
 def test_release_paths_in_reads_each_spelling_and_leaves_out_comments():
     files = {"kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json", "release.json", "kpi_store/cut.py",
-             "kpi_store/tests/old.json"}
-    folders = {"kpi_store", "kpi_store/examples", "kpi_store/tests"}
+             "kpi_store/tests/old.json", "kpi_store/questions/run.py", "tools/newest.py"}
+    folders = {"kpi_store", "kpi_store/examples", "kpi_store/tests", "kpi_store/questions", "tools"}
     shell = ("python -m kpi_store.cut --report kpi_store\\examples\\cut\\r.json\n"
              "Get-Content ./kpi-intake/examples/a.json release.json\n"
-             "cd kpi_store/examples/\n"
+             "cd kpi_store/./examples/\n"
              "# python old.py --report kpi_store/tests/old.json\n")
     assert release_paths_in("powershell", shell, files, folders) == {
         "kpi_store/cut.py", "kpi_store/examples/cut/r.json", "kpi-intake/examples/a.json",
         "release.json", "kpi_store/examples"}
+    assert release_paths_in("powershell", 'python -m "kpi_store.questions.run" --help', files, folders) == {
+        "kpi_store/questions/run.py"}
+    assert release_paths_in("powershell", "python -m `\n  kpi_store.questions.run", files, folders) == {
+        "kpi_store/questions/run.py"}
+    assert release_paths_in("powershell", "Get-Content KPI_Store\\Examples\\Cut\\R.json", files, folders) == {
+        "kpi_store/examples/cut/r.json"}
     cmd = "REM type kpi_store/tests/old.json\n:: type kpi_store\\tests\\old.json\ntype release.json\n"
     assert release_paths_in("cmd", cmd, files, folders) == {"release.json"}
-    python = 'open("kpi_store\\\\tests\\\\old.json")  # a doubled backslash in a Python string\n'
-    assert release_paths_in("python", python, files, folders) == {"kpi_store/tests/old.json"}
+    python = ('open("kpi_store\\\\tests\\\\old.json")  # a doubled backslash in a Python string\n'
+              'print(1)  # kpi_store/cut.py\n'
+              'sys.path.insert(0, "tools")\nfrom newest import newest_version\n')
+    assert release_paths_in("python", python, files, folders) == {
+        "kpi_store/tests/old.json", "tools", "tools/newest.py"}
 
 
 def test_every_file_a_shipped_documents_runnable_block_names_ships(shipped):
