@@ -804,6 +804,9 @@ def test_a_settings_file_beside_the_tree_reaches_the_blocks_of_the_context_that_
     ('--dir="/work/kpi-store"', False, True),
     ("/work/kpi-store-local /work/kpi-store", False, True),
     ("/work/kpi-store${EMPTY}/scripts", False, True),
+    # Each way of reading the value finds a case the others miss: as written, in each item, in the whole value.
+    ("/work/kpi-store/../outside", False, True),
+    ("/work/kpi-store-local/../kpi-store:/../opt", False, True),
     (" ".join(f"/work/kpi-store-local/inc{n}" for n in range(100)) + " /work/kpi-store/bin", False, True),
 ])
 def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows, named):
@@ -811,6 +814,25 @@ def test_a_value_names_the_tree_only_through_a_whole_folder_name(value, windows,
     from doc_snippets_parts.extract import names_tree
     tree = r"C:\work\kpi-store" if windows else "/work/kpi-store"
     assert names_tree(value, {tree}, windows=windows) is named
+
+
+@pytest.mark.parametrize("end", list(" \t/:;,=|&<>*?\"'`$"))
+def test_each_character_that_ends_a_folder_s_name_ends_the_tree_s(end):
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree(f"/work/kpi-store{end}other", {"/work/kpi-store"}, windows=False)
+    assert names_tree(f"C:\\work\\kpi-store{end}other", {"C:\\work\\kpi-store"}, windows=True)
+
+
+def test_a_tree_whose_path_holds_a_space_or_a_share_is_found_in_a_longer_value():
+    """A space in the tree's own path splits it across items, so the value as written must be read with the space
+    that follows the tree; a share's path keeps its doubled slashes when . and .. are resolved."""
+    from doc_snippets_parts.extract import names_tree
+    assert names_tree(r"C:\Program Files\kpi-store --verbose", {r"C:\Program Files\kpi-store"}, windows=True)
+    assert names_tree(r"C:\Program Files\kpi-store. --verbose", {r"C:\Program Files\kpi-store"}, windows=True)
+    assert not names_tree(r"C:\Program Files\kpi-store-local", {r"C:\Program Files\kpi-store"}, windows=True)
+    share = r"\\server\share\kpi-store"
+    assert names_tree(r"\\server\share\kpi-store-local;\\server\\share\kpi-store\tools", {share}, windows=True)
+    assert not names_tree(r"\\server\share\kpi-store-local", {share}, windows=True)
 
 
 def test_every_absolute_path_names_a_tree_at_the_root():

@@ -47,23 +47,24 @@ def no_git_env(environ) -> dict:
 
 def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     """True when the value names one of the trees or a path inside it, by whole folder names: the tree's path, found
-    anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's name
-    ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is the
-    tree. On Windows the path is found in any case, with either slash, and without the dots and spaces that Windows
-    drops from the end of a name. Only the text is read: a link, a mount or another name on the disk that leads
-    into a tree is not followed, as the plain text test before this one did not follow it either."""
+    anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
+    name ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is
+    the tree. On Windows the path is found in any case, with either slash or a run of them, and without the dots
+    and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
+    the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
+    either."""
     flavour = ntpath if windows else posixpath
     items = [flavour.normpath(item) for item in [value, *_ITEM_ENDS[windows].split(value)] if item]
     for tree in trees:
         parts = tree.replace("\\", "/").rstrip("/").split("/") if windows else tree.rstrip("/").split("/")
-        found = r"[. ]*[\\/]".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
+        found = r"[. ]*[\\/]+".join(map(re.escape, parts)) if windows else re.escape("/".join(parts) or "/")
         for text in [value, *items]:
             # A lookahead finds every match, those that overlap included, as repo inside repos/repo.
             for match in re.finditer(f"(?=({found}))", text, re.IGNORECASE if windows else 0):
                 rest = text[match.end(1):]
-                if windows:
-                    rest = rest.lstrip(". ")
                 if not rest or match.group(1) == "/" or _NAME_ENDS.match(rest):
+                    return True
+                if windows and (not rest.lstrip(". ") or _NAME_ENDS.match(rest.lstrip("."))):
                     return True
     return False
 
