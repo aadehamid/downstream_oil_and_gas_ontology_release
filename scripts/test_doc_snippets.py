@@ -789,6 +789,7 @@ def test_a_folder_beside_the_tree_names_another_folder_only_once_it_exists(tmp_p
     (r"C:\work.\kpi-store\stores.toml", True, True),
     (r"C:\work .\kpi-store\stores.toml", True, True),
     (r"C:\work\kpi-store .", True, True),
+    (r"C:\work\kpi-store.\tools", True, True),
     # The tree itself and paths inside it, in either slash, any case on Windows, with or without a closing slash.
     (r"C:\work\kpi-store", True, True),
     ("C:\\work\\kpi-store\\", True, True),
@@ -956,9 +957,29 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
     assert extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
     # A folder in the tree, reached by no link: only the comparison with the tree's own folder finds it.
     assert not extract._another_folder(str(tree / "inside"), trees, os.name == "nt")
-    # A folder that something is mounted on, as a bind mount of a folder of the tree would be.
-    monkeypatch.setattr(extract, "_mount_points", lambda: {str(tmp_path / "kpi-store-local")})
-    assert not extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
+    # A folder that the mount table lists, as a bind mount of a folder of the tree would be, though the source's
+    # name holds a no-break space, a vertical tab and an escaped space.
+    table = tmp_path / "mountinfo"
+    sibling = str(tmp_path / "kpi-store-local")
+    table.write_bytes(b"21 1 8:1 / / rw - ext4 /dev/sda1 rw\n"
+                      + f"36 21 8:1 /a\u00a0b\x0bc\\040d {sibling} rw - ext4 /dev/sda1 rw\n".encode())
+    monkeypatch.setattr(extract, "_MOUNT_TABLE", table)
+    assert extract._mount_points() == {"/", sibling}
+    assert not extract._another_folder(sibling, trees, os.name == "nt")
+    # A table that cannot be read whole clears nothing.
+    for broken in (b"21 1 8:1 /\n", None):
+        if broken is None:
+            monkeypatch.setattr(extract, "_MOUNT_TABLE", tmp_path)
+        else:
+            table.write_bytes(broken)
+        assert extract._mount_points() is None
+        assert not extract._another_folder(sibling, trees, os.name == "nt")
+    monkeypatch.undo()
+    # A folder on another device, which the system's own mount test finds without the table.
+    monkeypatch.setattr(extract, "_mount_points", set)
+    assert extract._another_folder(sibling, trees, os.name == "nt")
+    monkeypatch.setattr(extract.os.path, "ismount", lambda place: place == sibling)
+    assert not extract._another_folder(sibling, trees, os.name == "nt")
     monkeypatch.undo()
     # A folder that Windows reports as a reparse point, with or without a tag.
     real = os.lstat
@@ -972,6 +993,17 @@ def test_each_check_on_the_disk_turns_a_value_away_by_itself(tmp_path, monkeypat
         monkeypatch.setattr(extract.os, "lstat", marked)
         assert not extract._another_folder(str(tmp_path / "kpi-store-local"), trees, os.name == "nt")
         monkeypatch.undo()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="a drive letter")
+def test_a_folder_beside_the_tree_is_cleared_whatever_the_case_of_its_drive_letter(tmp_path):
+    """Above the tree, c: and C: are the same drive, not a mount point of their own."""
+    from doc_snippets_parts.extract import names_tree
+    (tmp_path / "kpi-store").mkdir()
+    (tmp_path / "kpi-store-local").mkdir()
+    value = str(tmp_path / "kpi-store-local")
+    for drive in (value[0].lower(), value[0].upper()):
+        assert not names_tree(drive + value[1:], {str(tmp_path / "kpi-store")})
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a named pipe")

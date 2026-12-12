@@ -7,6 +7,7 @@ import re
 import shlex
 import stat
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -44,13 +45,26 @@ def no_git_env(environ) -> dict:
     return {k: v for k, v in environ.items() if not k.startswith("GIT_")}
 
 
-def _mount_points() -> set:
-    """The folders that something is mounted on, a bind mount of a folder included, where the system lists them."""
-    try:
-        lines = Path("/proc/self/mountinfo").read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError):
+# Where Linux lists every mount, a bind mount of one folder onto another included.
+_MOUNT_TABLE = Path("/proc/self/mountinfo")
+
+
+def _mount_points():
+    """The folders that something is mounted on, as the kernel lists them; None when a list that should be there
+    cannot be read whole, so that nothing is cleared without it."""
+    if not _MOUNT_TABLE.exists() and not sys.platform.startswith("linux"):
         return set()
-    return {re.sub(r"\\([0-7]{3})", lambda m: chr(int(m.group(1), 8)), line.split()[4]) for line in lines}
+    try:
+        lines = _MOUNT_TABLE.read_bytes().split(b"\n")
+    except OSError:
+        return None
+    points = set()
+    for line in filter(None, lines):
+        fields = line.split(b" ")
+        if len(fields) < 5:
+            return None
+        points.add(os.fsdecode(re.sub(rb"\\([0-7]{3})", lambda m: bytes([int(m.group(1), 8)]), fields[4])))
+    return points
 
 
 def _another_folder(value: str, trees, windows: bool) -> bool:
@@ -68,15 +82,17 @@ def _another_folder(value: str, trees, windows: bool) -> bool:
     try:
         places = {(found.st_dev, found.st_ino) for found in map(os.stat, trees)}
         real = [Path(os.path.realpath(tree)) for tree in trees]
-        above = {str(folder) for tree in real for folder in (tree, *tree.parents)}
+        above = {os.path.normcase(folder) for tree in real for folder in (tree, *tree.parents)}
         mounts = _mount_points()
+        if mounts is None:
+            return False
         place = drive + os.sep
         for part in ["", *parts[1:]]:
             place = os.path.join(place, part) if part else place
             found = os.lstat(place)
             link = stat.S_ISLNK(found.st_mode) or getattr(found, "st_reparse_tag", 0) or (
                 getattr(found, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
-            mount = place not in above and (place in mounts or os.path.ismount(place))
+            mount = os.path.normcase(place) not in above and (place in mounts or os.path.ismount(place))
             if link or mount or (found.st_dev, found.st_ino) in places:
                 return False
     except (OSError, ValueError):
