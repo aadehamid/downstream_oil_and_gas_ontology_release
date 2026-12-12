@@ -110,9 +110,14 @@ def load_registry(path: Path = REGISTRY) -> Registry:
                                  settings_file=raw.get("settings_file", ""))
         if not isinstance(contexts[name].settings_file, str):
             raise RegistryError(f"{path.name}: context {name} needs settings_file as the name of one variable")
-        if contexts[name].settings_file and contexts[name].settings_file not in contexts[name].set_env:
-            raise RegistryError(f"{path.name}: context {name} names settings_file {contexts[name].settings_file}, "
-                                "which its set_env does not set")
+        c = contexts[name]
+        if c.settings_file and c.settings_file not in c.set_env and c.settings_file not in c.needs_env:
+            raise RegistryError(f"{path.name}: context {name} names settings_file {c.settings_file}, which its "
+                                "set_env does not set and its needs_env does not list")
+        lower = [v for v in (*c.needs_env, *c.pass_env, *c.set_env) if v != v.upper()]
+        if lower:
+            # Windows reads a name without case. In capitals, every name means the same variable on every system.
+            raise RegistryError(f"{path.name}: context {name} names {lower[0]}: write the names of variables in capitals")
         if contexts[name].owner and _not_inside(contexts[name].owner):
             raise RegistryError(f"{path.name}: context {name} needs owner as a document's path relative to the release's top folder")
         if (contexts[name].fixture or contexts[name].runs) and contexts[name].base != "release-copy":

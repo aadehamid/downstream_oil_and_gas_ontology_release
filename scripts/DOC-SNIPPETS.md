@@ -465,8 +465,9 @@ context lists unless its own context lists it too. So a `password_env` of the fi
 `KPI_STORE_TEST_NEO4J_PASSWORD`, a variable of the `questions` context, reaches no command of `first-run`, and
 every store block would fail. The check reads the file
 before the first `first-run` block and stops the context there when any key that ends in `_env` names such a
-variable. Name a variable that no context lists, such as `KPI_REH_NEO4J_PASSWORD`, and set it to the same value.
-The registry's `settings_file` key tells the check which of the context's variables holds the file.
+variable. It reads the file before `scratch-schemas` starts its fixture too, because that fixture reads the same
+file. Name a variable that no context lists, such as `KPI_REH_NEO4J_PASSWORD`, and set it to the same value. The
+registry's `settings_file` key tells the check which of the context's variables holds the file.
 
 The `first-run` context is one chain for the whole check, because the stores it loads are shared. The registry
 names the runbook as its `owner`. A block of another document that says `run=first-run` runs in the same folder,

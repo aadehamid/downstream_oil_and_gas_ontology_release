@@ -318,8 +318,10 @@ def settings_file(tmp_path, variable):
 
 
 def test_a_settings_file_that_names_another_contexts_variable_stops_its_context_before_the_first_block(tmp_path):
-    text = (fence("python run=settings", "print('ran')") + fence("text expect", "ran")
-            + fence("python run=settings", "print('ran')") + fence("text expect", "ran"))
+    marker = tmp_path / "started"
+    touch = f"open({str(marker)!r}, 'w').close(); print('ran')"
+    text = (fence("python run=settings", touch) + fence("text expect", "ran")
+            + fence("python run=settings", touch) + fence("text expect", "ran"))
     result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "DOC_TEST_GATE"),
                                             "DOC_TEST_GATE": "secret"})
     assert result.ran == 0
@@ -331,6 +333,7 @@ def test_a_settings_file_that_names_another_contexts_variable_stops_its_context_
     assert "secret" not in "".join(result.failures)
     assert any(f.startswith("guide.md:7: not run: the block at line 1 of the same context failed")
                for f in result.failures)
+    assert not marker.exists(), "a block of the context started"
 
 
 def test_a_settings_file_that_names_a_variable_no_context_lists_runs_and_the_block_gets_it(tmp_path):
@@ -340,13 +343,35 @@ def test_a_settings_file_that_names_a_variable_no_context_lists_runs_and_the_blo
     assert result.failures == [] and result.ran == 1
 
 
-def test_the_settings_file_may_start_with_the_home_folder(tmp_path, monkeypatch):
+def test_a_settings_path_with_a_tilde_is_read_from_the_blocks_home(tmp_path, monkeypatch):
+    # The settings context has a temporary home. A conflicting file in the reader's home is not the block's file.
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
     settings_file(tmp_path, "DOC_TEST_GATE")
     text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
-    result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
-    assert result.ran == 0 and 'password_env = "DOC_TEST_GATE", a variable of the context `gated`' in result.failures[0]
+    readers = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
+    assert readers.failures == [] and readers.ran == 1
+    # With the real home, as first-run has, the reader's file is the block's file, and it is refused.
+    registry = REGISTRY.replace('[contexts.settings]\nbase = "empty"\n', '[contexts.settings]\nbase = "empty"\nhome = "real"\n')
+    real = check(tmp_path, text, registry=registry, environ={"DOC_TEST_SETTINGS_FILE": "~/settings.toml"})
+    assert real.ran == 0 and 'password_env = "DOC_TEST_GATE", a variable of the context `gated`' in real.failures[0]
+
+
+def test_a_settings_file_may_be_named_by_a_variable_the_context_needs(tmp_path):
+    registry = REGISTRY + ('\n[contexts.needs-settings]\nbase = "empty"\nneeds_env = ["DOC_TEST_SETTINGS_FILE"]\n'
+                           'settings_file = "DOC_TEST_SETTINGS_FILE"\n')
+    text = fence("python run=needs-settings", "print('ran')") + fence("text expect", "ran")
+    result = check(tmp_path, text, registry=registry,
+                   environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "DOC_TEST_GATE")})
+    assert result.ran == 0 and result.failures[0].startswith(
+        'guide.md:1: the settings file that DOC_TEST_SETTINGS_FILE names gives [neo4j.local] password_env = "DOC_TEST_GATE"')
+
+
+def test_the_registry_writes_the_names_of_variables_in_capitals(tmp_path):
+    (tmp_path / "registry.toml").write_text(REGISTRY.replace('needs_env = ["DOC_TEST_GATE"]', 'needs_env = ["doc_test_gate"]'),
+                                            encoding="utf-8")
+    with pytest.raises(d.RegistryError, match="context gated names doc_test_gate: write the names of variables in capitals"):
+        d.load_registry(tmp_path / "registry.toml")
 
 
 def test_a_relative_settings_path_is_read_from_the_folder_of_the_first_block(tmp_path, monkeypatch):
@@ -367,8 +392,8 @@ def test_a_relative_settings_path_is_read_from_the_folder_of_the_first_block(tmp
 
 @pytest.mark.parametrize("fold, refused", [(True, True), (False, False)])
 def test_names_are_compared_without_case_only_where_the_system_does(tmp_path, monkeypatch, fold, refused):
-    import doc_snippets_parts.run as run
-    monkeypatch.setattr(run, "FOLD_CASE", fold)
+    import doc_snippets_parts.settings as settings
+    monkeypatch.setattr(settings, "FOLD_CASE", fold)
     text = fence("python run=settings", "print('ran')") + fence("text expect", "ran")
     result = check(tmp_path, text, environ={"DOC_TEST_SETTINGS_FILE": settings_file(tmp_path, "doc_test_gate")})
     assert (result.ran == 0) is refused
@@ -385,7 +410,7 @@ def test_a_settings_file_key_must_name_one_variable(tmp_path):
 def test_a_settings_file_needs_a_variable_its_context_sets(tmp_path):
     registry = REGISTRY + '\n[contexts.unset]\nbase = "empty"\nsettings_file = "DOC_TEST_LOCAL"\n'
     (tmp_path / "registry.toml").write_text(registry, encoding="utf-8")
-    with pytest.raises(d.RegistryError, match="context unset names settings_file DOC_TEST_LOCAL, which its set_env"):
+    with pytest.raises(d.RegistryError, match="context unset names settings_file DOC_TEST_LOCAL, which its set_env does not set and its needs_env"):
         d.load_registry(tmp_path / "registry.toml")
 
 
@@ -397,7 +422,9 @@ def test_the_first_run_settings_file_is_read_and_ci_names_a_password_no_context_
     workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
     values = re.findall(r'password_env\s*=\s*["\']([^"\']*)["\']', workflow)
     assert len(values) == workflow.count("password_env"), "a password_env of the workflow is not read here"
-    assert set(values) == {"KPI_CI_NEO4J_PASSWORD"} and not set(values) & listed
+    assert set(values) == {"KPI_CI_NEO4J_PASSWORD"}
+    assert not {v.upper() for v in values} & {n.upper() for n in listed}
+    assert registry.contexts["scratch-schemas"].settings_file == "KPI_STORE_TEST_LOCAL_SETTINGS"
 
 
 def test_a_check_started_by_a_block_runs_no_block_and_says_so(tmp_path):
@@ -1566,7 +1593,7 @@ def test_a_markdown_file_git_ignores_is_outside_the_scan(tmp_path):
 def test_no_part_of_the_tool_is_a_long_file():
     parts = sorted((d.ROOT / "scripts" / "doc_snippets_parts").glob("*.py")) + [d.ROOT / "scripts" / "doc_snippets.py"]
     assert [p.name for p in parts] == ["__init__.py", "check.py", "extract.py", "links.py", "match.py", "pages.py", "parsers.py",
-                                       "registry.py", "report.py", "run.py", "static.py", "doc_snippets.py"]
+                                       "registry.py", "report.py", "run.py", "settings.py", "static.py", "doc_snippets.py"]
     for part in parts:
         assert len(part.read_text(encoding="utf-8").split("\n")) < 500, part.name
 

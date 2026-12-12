@@ -240,6 +240,7 @@ cypher = "python scripts/doc_snippets_fixtures.py cypher scratch"
 [contexts.scratch-schemas]
 base = "release-copy"
 needs_env = ["KPI_STORE_TEST_LOCAL_SETTINGS"]
+settings_file = "KPI_STORE_TEST_LOCAL_SETTINGS"
 home = "real"
 timeout = 900
 fixture = "python scripts/doc_snippets_fixtures.py scratch-schemas"

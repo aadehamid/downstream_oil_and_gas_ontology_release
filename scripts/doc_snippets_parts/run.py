@@ -14,11 +14,11 @@ import shutil
 import signal
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
 from .extract import no_git_env, tree_entries
 from .registry import NESTED, NESTED_FILE, Context
+from .settings import settings_problem
 
 # After a block passes its time limit and is stopped, its output is read for this long at most. A process that
 # got away may still hold the pipe open, and the check must not wait for it.
@@ -214,19 +214,6 @@ class Instance:
         self.count = 0
 
 
-FOLD_CASE = os.name == "nt"     # Windows reads the names of variables without case
-
-
-def _named_variables(table, path=""):
-    """Each (key, variable) of a settings file whose key ends in `_env`, at any depth: [neo4j.local]
-    password_env = "X" gives ("[neo4j.local] password_env", "X")."""
-    for key, value in table.items():
-        if isinstance(value, dict):
-            yield from _named_variables(value, f"{path}.{key}" if path else key)
-        elif key.endswith("_env") and isinstance(value, str):
-            yield (f"[{path}] {key}" if path else key), value
-
-
 def family(lang):
     return "bash" if lang in ("bash", "sh") else lang
 
@@ -325,40 +312,11 @@ class Runner:
         return {name for c in self.registry.contexts.values() for name in (*c.needs_env, *c.pass_env, *c.set_env)}
 
     def settings_problem(self, instance):
-        """Reads the settings file of the context's `settings_file` once, before its first block. Returns None, or
-        why its blocks cannot run: the file names, in a key that ends in `_env`, a variable that another context
-        lists and this one does not. env() keeps such a variable from the block, so every command that reads it
-        would fail. The path may start with ~, or be relative to the folder of the first block, as the commands
-        allow. A file that cannot be read is left to the
-        commands, which say so themselves."""
-        context = instance.context
-        if instance.settings_read or not context.settings_file:
+        """Once, before the context's fixture and first block: None, or why its settings file stops it (settings.py)."""
+        if instance.settings_read:
             return None
         instance.settings_read = True
-        source = context.set_env[context.settings_file]
-        given = self.environ.get(source[4:], "") if source.startswith("env:") else source
-        try:
-            # A relative path is read from the folder where the context's first block starts, as its commands read it.
-            with open(Path(instance.cwd) / os.path.expanduser(given), "rb") as f:
-                settings = tomllib.load(f)
-        except (OSError, ValueError):
-            return None
-        # On Windows, KPI_X and kpi_x are one variable, so there the names are compared without case.
-        same = (lambda n: n.upper()) if FOLD_CASE else (lambda n: n)
-        mine = {same(n) for n in (*context.needs_env, *context.pass_env, *context.set_env)}
-        gates = {same(n) for n in self._gates()}
-        for where, name in sorted(_named_variables(settings)):
-            if same(name) in gates and same(name) not in mine:
-                others = sorted(c.name for c in self.registry.contexts.values()
-                                if same(name) in {same(n) for n in (*c.needs_env, *c.pass_env, *c.set_env)})
-                return (f"the settings file that {source[4:] if source.startswith('env:') else context.settings_file} "
-                        f"names gives {where} = \"{name}\", a variable of "
-                        + (f"the context `{others[0]}`" if len(others) == 1 else
-                           "the contexts " + ", ".join(f"`{o}`" for o in others)) + ". The "
-                        f"check keeps that variable from every block of `{context.name}`, so each command that reads it "
-                        "would fail. Name a variable that no context lists, such as KPI_REH_NEO4J_PASSWORD, set it "
-                        "to the same value, and run the check again")
-        return None
+        return settings_problem(self.registry, self.environ, instance)
 
     def _fixture(self, instance, word):
         """Runs the context's fixture command with `up` or `down`. Returns (exit status, output)."""
