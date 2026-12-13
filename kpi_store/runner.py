@@ -606,15 +606,21 @@ def last_attempt(tasks, run_succeeded):
     When Databricks retries a task by itself, the run lists one task run for each attempt, under the same task key.
     The runner reads the last attempt's output: its summary if it succeeded, its error if it failed. Databricks stops
     retrying after a success, so an attempt that succeeded is the last one. When the run succeeded and no attempt says
-    so, an attempt that gives no result comes before one that failed. Among the rest, the last attempt has the highest
-    attempt_number, then the latest start_time, then the last place in the list. Databricks may leave either field
-    out, so the runner compares a field only when every task run has it."""
-    fields = [f for f in ("attempt_number", "start_time") if all(isinstance(task.get(f), int) for task in tasks)]
+    so, an attempt that gives no result comes before one that failed. When the run did not succeed, a retry that was
+    cancelled before it started holds no error, so any other attempt comes before it. Among the rest, the last
+    attempt has the highest attempt_number, then the latest start_time, then the last place in the list. Databricks
+    may leave either field out, so the runner compares a field only when every attempt that can be chosen has it: a
+    retry that never started has no start_time, and must not stop the attempts that ran being compared by theirs."""
+    def never_started(task):
+        return not run_succeeded and attempt_result(task) in ("CANCELED", "USER_CANCELED") and not task.get("start_time")
+    chosen_from = [task for task in tasks if not never_started(task)] or tasks
+    fields = [f for f in ("attempt_number", "start_time") if all(isinstance(task.get(f), int) for task in chosen_from)]
     def order(item):
         index, task = item
         result = attempt_result(task)
-        rank = 2 if result == "SUCCESS" else 1 if result is None and run_succeeded else 0
-        return (rank, *(task[f] for f in fields), index)
+        rank = 2 if result == "SUCCESS" else 1 if result is None and run_succeeded else -1 if never_started(task) else 0
+        # A retry that never started may lack a field or hold null there; it ranks last, so 0 stands in for it.
+        return (rank, *(task[f] if isinstance(task.get(f), int) else 0 for f in fields), index)
     return max(enumerate(tasks), key=order, default=(0, {}))[1]
 
 
