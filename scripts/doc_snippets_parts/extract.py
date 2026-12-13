@@ -86,9 +86,7 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
     name ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is
     the tree. On Windows the path is found in any case, with either slash or a run of them, and without the dots
-    and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
-    the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
-    either."""
+    and spaces that Windows drops from the end of a name. Only the text is read: reaches_tree reads the disk."""
     patterns = []
     for tree in trees:
         parts = (re.sub(r"[\\/]+", "/", _without_device(tree)) if windows else tree).rstrip("/").split("/")
@@ -111,6 +109,25 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
                     return True
                 if windows and (not rest.lstrip(". ") or _NAME_ENDS.match(rest.lstrip("."))):
                     return True
+    return False
+
+
+def reaches_tree(value: str, tree: Path, cwd: Path) -> bool:
+    """True when an item of the value, read as a path on this disk, is the tree or a path inside it. A leading ~ is
+    the home folder, a relative path starts at cwd, and links and junctions are followed. A folder is compared with
+    the tree as the disk sees it, so other capitals on a disk that ignores case lead into the tree too. A variable
+    inside the value, a hard link and a second mount of the tree are not read."""
+    windows = os.name == "nt"
+    for item in filter(None, _ITEM_ENDS[windows].split(value)):
+        # A path may also start after a flag's letters, as in -I/work/kpi-store/include.
+        start = re.search(r"[\\/~]|[A-Za-z]:" if windows else r"[/~]", item)
+        for text in {item, item[start.start():] if start else item}:
+            try:
+                path = Path(os.path.realpath(cwd / os.path.expanduser(text)))
+                if any(folder.exists() and os.path.samefile(folder, tree) for folder in (path, *path.parents)):
+                    return True
+            except (OSError, ValueError):
+                continue
     return False
 
 
