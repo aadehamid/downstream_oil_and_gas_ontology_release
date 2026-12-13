@@ -728,6 +728,16 @@ def test_a_pack_left_as_shipped_builds_unchanged_and_adds_no_commit(tmp_path):
     assert json.loads(read(copy, "kpi-intake/pick-lists.json"))["release"] == "KPI Store 1.3"
 
 
+def test_a_pack_that_builds_unchanged_but_for_line_endings_adds_no_commit(tmp_path):
+    # core.autocrlf, as Git for Windows sets it: the merged copy is checked out with CRLF and the builder writes LF,
+    # so Git reports the lists as changed until they are added.
+    copy = shipped_with_intake(tmp_path)
+    git(copy, "config", "core.autocrlf", "true")
+    up.upgrade(copy, release(tmp_path / "new", "1.3", {**with_intake("1.3"), "kpi_store/tool.py": "A = 2\n"}),
+               say=lambda *_: None, check=LISTS_CURRENT)
+    assert git(copy, "log", "-1", "--format=%s") == "Upgrade the tools to KPI Store 1.3"
+
+
 def test_a_pack_that_cannot_be_built_is_refused_and_nothing_changes(tmp_path):
     copy = shipped_with_intake(tmp_path)
     commit(copy, {"kpi-intake/broken": ""})

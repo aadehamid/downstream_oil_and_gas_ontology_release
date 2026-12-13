@@ -514,7 +514,9 @@ def _rebuild_intake(work, the_plan, say):
     pick list) holds it as content the copy changed, so the merge keeps it with the old release's name. The full
     check refuses such a pack only while the copy's modules are at their shipped versions; after a cut it would
     pass unseen.
-    A pack the copy left as shipped took the new release's version and builds unchanged, so nothing is committed."""
+    A pack the copy left as shipped took the new release's version and builds unchanged, so nothing is committed.
+    Git can report a rewritten file as changed when only its line endings differ (core.autocrlf on Windows); once
+    added it is the same, so only what git add staged counts."""
     try:
         cut._run("rebuild the KPI intake pack", [*cut.INTAKE, "--root", str(work)], work)
     except cut.CutFailed as err:
@@ -522,9 +524,11 @@ def _rebuild_intake(work, the_plan, say):
     changed = cut._uncommitted(work)
     if changed:
         _out(work, "add", "--", *changed)
+    staged = [path for path in _out(work, "diff", "--cached", "--name-only", "-z").split("\0") if path]
+    if staged:
         _out(work, "commit", "-q", "-m", f"Rebuild the KPI intake pack for {the_plan.release}",
              "-m", "Made by python -m kpi_store.upgrade: the pick lists name the release.")
-        say(f"In the merged copy the KPI intake pack was built again for {the_plan.release}: {len(changed)} files changed.")
+        say(f"In the merged copy the KPI intake pack was built again for {the_plan.release}: {len(staged)} files changed.")
 
 
 def _move(root, merged, commit, tag, the_plan):
