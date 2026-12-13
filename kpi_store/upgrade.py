@@ -31,10 +31,13 @@ How it works, with Git, which the runbook asks you to keep the release folder in
 3. In a temporary copy of your folder, outside it, Git merges that commit into your work. A tool file you never
    changed takes the new version. A tool file your commands changed, such as the tables that list the modules,
    gets both changes, line by line. When the same lines changed on both sides, the upgrade stops and names the
-   files. Then the release's full check, bash scripts/check.sh, runs in the temporary copy.
+   files. When the release holds the KPI intake pack, the new tools build it again there, and a pack that changed
+   is committed after the merge commit: its pick lists name the release, and a pack your copy rebuilt (a cut, an
+   applied form or a changed pick list rebuilds it) keeps the old name through the merge. Then the release's full
+   check, bash scripts/check.sh, runs in the temporary copy.
 4. Only when the merge and the check pass, and your folder is still on the same commit and branch with nothing
    uncommitted, does the tag kpi-store-<version>-tools mark the base for the next upgrade and your folder move to
-   the merged commit. A move that fails deletes the tag again.
+   the last commit of the temporary copy: the merge commit, or the rebuilt pack's commit after it. A move that fails deletes the tag again.
 Any refusal or failure leaves your folder, its branch, its history and its tags as they were. Before step 2 nothing
 is written at all, so --plan writes nothing. After it, the objects of a refused upgrade stay in Git's store, on no
 branch and under no tag, until Git's own clean-up removes them.
@@ -45,7 +48,8 @@ files must have LF line ends, as the zip's do) and your release folder, and the 
 log in the system's temporary folder; the log stays there when the check fails, and the message names it. It does
 not write kpi_store.toml, the local settings or any store, and it opens no network connection.
 
-Needs Python 3.11 or later, Git, and bash for the check (Git for Windows brings it).
+Needs Python 3.11 or later, Git, and bash for the check (Git for Windows brings it). A release that holds the KPI
+intake pack also needs the Python packages rdflib and openpyxl, which build the pack.
 """
 import argparse
 import hashlib
@@ -448,9 +452,16 @@ def upgrade(release_root=".", source=None, plan_only=False, say=print, check=Non
         if not the_plan.entries:
             say("The new release changes no tool file. Nothing was changed.")
             return the_plan
+        intake = cut._has_intake(new_root)
+        if intake:
+            say("The KPI intake pack is built again in the merged copy, and committed when it changed.")
         if plan_only:
             say("This was the plan only. Nothing was changed.")
             return the_plan
+        missing = [name for name in ("rdflib", "openpyxl") if intake and not cut._importable(name)]
+        if missing:
+            raise UpgradeRefused(f"the upgrade builds the KPI intake pack, which needs the Python package"
+                                 f"{'s' if len(missing) > 1 else ''} {' and '.join(missing)}: python -m pip install {' '.join(missing)}")
         check = check or _check_command(root, stores, environ)
         tag = tag_name(the_plan.release)
         if cut._tag_exists(root, tag):
@@ -464,7 +475,8 @@ def upgrade(release_root=".", source=None, plan_only=False, say=print, check=Non
 
 
 def _merge_and_check(root, commit, the_plan, tmp, say, check):
-    """Merges the tools commit into HEAD in a temporary worktree and runs the check there. Returns the merge commit.
+    """Merges the tools commit into HEAD in a temporary worktree and runs the check there. Returns the last commit: the merge commit,
+    or the commit of the rebuilt KPI intake pack after it.
     The worktree is removed, and Git's list of worktrees pruned, however this ends."""
     work = tmp / "copy"
     try:
@@ -478,6 +490,8 @@ def _merge_and_check(root, commit, the_plan, tmp, say, check):
                 raise UpgradeRefused("the new tools and your changes changed the same lines of "
                                      f"{', '.join(both)}. Send this message and those files to the release's team")
             raise UpgradeRefused(f"git merge failed: {(done.stderr or done.stdout).strip()}")
+        if cut._has_intake(work):
+            _rebuild_intake(work, the_plan, say)
         say("The merge passed. The full check runs on the merged copy now; it takes about 20 minutes.")
         ran = subprocess.run(check, cwd=str(work), capture_output=True, encoding="utf-8", errors="replace",
                              env={k: v for k, v in os.environ.items() if k not in cut.GIT_PLACE}, check=False)
@@ -494,8 +508,31 @@ def _merge_and_check(root, commit, the_plan, tmp, say, check):
         _git(root, "worktree", "prune")
 
 
+def _rebuild_intake(work, the_plan, say):
+    """Builds the KPI intake pack again in the merged copy with the new tools, and commits the files that changed.
+    The pack's pick lists name the release. A copy whose pack was rebuilt (by a cut, an applied form or a changed
+    pick list) holds it as content the copy changed, so the merge keeps it with the old release's name. The full
+    check refuses such a pack only while the copy's modules are at their shipped versions; after a cut it would
+    pass unseen.
+    A pack the copy left as shipped took the new release's version and builds unchanged, so nothing is committed.
+    Git can report a rewritten file as changed when only its line endings differ (core.autocrlf on Windows); once
+    added it is the same, so only what git add staged counts."""
+    try:
+        cut._run("rebuild the KPI intake pack", [*cut.INTAKE, "--root", str(work)], work)
+    except cut.CutFailed as err:
+        raise UpgradeRefused(str(err)) from None
+    changed = cut._uncommitted(work)
+    if changed:
+        _out(work, "add", "--", *changed)
+    staged = [path for path in _out(work, "diff", "--cached", "--name-only", "-z").split("\0") if path]
+    if staged:
+        _out(work, "commit", "-q", "-m", f"Rebuild the KPI intake pack for {the_plan.release}",
+             "-m", "Made by python -m kpi_store.upgrade: the pick lists name the release.")
+        say(f"In the merged copy the KPI intake pack was built again for {the_plan.release}: {len(staged)} files changed.")
+
+
 def _move(root, merged, commit, tag, the_plan):
-    """Tags the tools commit, then moves the folder to the merge commit. It first makes sure the folder is still on
+    """Tags the tools commit, then moves the folder to the merged copy's last commit. It first makes sure the folder is still on
     the commit and the branch the plan read, with nothing uncommitted. A failed tag changes nothing; a failed move
     deletes the tag again."""
     head = _git(root, "rev-parse", "HEAD").stdout.strip()
