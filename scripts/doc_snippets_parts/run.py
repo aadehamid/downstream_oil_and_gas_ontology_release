@@ -295,9 +295,10 @@ class Runner:
         keep = set(context.needs_env) | set(context.pass_env)
         gates = self._gates()
         tree = {str(self.root), str(self.root.resolve())}
+        home = self.environ.get("USERPROFILE" if os.name == "nt" else "HOME") or os.path.expanduser("~")
         env = {k: v for k, v in no_git_env(self.environ).items()
                if (k not in gates or k in keep) and k not in ENCODING_VARIABLES
-               and (k.upper() == "PATH" or not (names_tree(v, tree) or reaches_tree(v, self.root, instance.cwd)))}
+               and (k.upper() == "PATH" or not (names_tree(v, tree) or reaches_tree(v, self.root, instance.cwd, home)))}
         for name, source in context.set_env.items():
             env[name] = self.environ.get(source[4:], "") if source.startswith("env:") else source
         env.update(_uv_environment())

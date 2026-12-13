@@ -965,7 +965,7 @@ def _can_link():
 needs_links = pytest.mark.skipif(not _can_link(), reason="this account cannot make a symbolic link")
 
 
-# -- a value that leads into the tree by another name (#151)
+# -- a value that leads into the tree by another name
 
 
 def _disk_ignores_case(folder: Path) -> bool:
@@ -984,22 +984,25 @@ def test_a_variable_that_leads_into_the_tree_through_a_link_does_not_reach_a_blo
     assert check(tmp_path, text, environ=environ).failures == []
 
 
-def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp_path, monkeypatch):
+def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp_path):
     from doc_snippets_parts.extract import reaches_tree
-    tree, beside = tmp_path / "home" / "kpi-store", tmp_path / "home" / "work"
+    home = tmp_path / "Jo Smith"
+    tree, beside = home / "kpi-store", home / "work"
     (tree / "scripts").mkdir(parents=True)
     beside.mkdir()
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    monkeypatch.setenv("USERPROFILE", str(tmp_path / "home"))
-    assert reaches_tree(str(Path("~", "kpi-store", "scripts")), tree, beside)
-    assert reaches_tree(str(Path("..", "kpi-store", "scripts")), tree, beside)
-    assert reaches_tree("--include=" + str(Path("..", "kpi-store")), tree, beside)
-    assert reaches_tree("-I" + str(tree / "include"), tree, beside)
-    # A folder beside the tree, a name that only starts like it, and a plain word are not the tree.
-    assert not reaches_tree(str(Path("~", "work")), tree, beside)
-    assert not reaches_tree(str(Path("..", "kpi-store-local")), tree, beside)
-    assert not reaches_tree("yes 3 --verbose", tree, beside)
-
+    assert reaches_tree(str(Path("~", "kpi-store", "scripts")), tree, beside, str(home))
+    assert reaches_tree(str(Path("..", "kpi-store", "scripts")), tree, beside, str(home))
+    assert reaches_tree("--include=" + str(Path("..", "kpi-store")), tree, beside, str(home))
+    assert reaches_tree("-I" + str(tree / "include"), tree, beside, str(home))
+    assert reaches_tree(f'"{tree / "scripts"}"', tree, beside, str(home))      # a space in the path
+    assert reaches_tree(f"{beside}&{tree}", tree, beside, str(home))
+    # ~ is the home folder the check was given, not the one this process has.
+    assert not reaches_tree(str(Path("~", "kpi-store")), tree, beside, str(beside))
+    # A folder beside the tree, a name that only starts like it, words and a word with a colon are not the tree.
+    assert not reaches_tree(str(Path("~", "work")), tree, beside, str(home))
+    assert not reaches_tree(str(Path("..", "kpi-store-local")), tree, beside, str(home))
+    assert not reaches_tree("yes 3 --verbose build:123 jdbc:databricks:x", tree, beside, str(home))
+    assert not reaches_tree(f"{tree.drive or 'c'}:scripts", tree, beside, str(home))
 
 def test_the_tree_in_other_capitals_is_the_tree_where_the_disk_ignores_case(tmp_path):
     from doc_snippets_parts.extract import reaches_tree
@@ -1007,7 +1010,7 @@ def test_the_tree_in_other_capitals_is_the_tree_where_the_disk_ignores_case(tmp_
         pytest.skip("this disk tells capitals apart, so other capitals name another folder")
     tree = tmp_path / "kpi-store"
     (tree / "scripts").mkdir(parents=True)
-    assert reaches_tree(str(tmp_path / "KPI-Store" / "Scripts"), tree, tmp_path)
+    assert reaches_tree(str(tmp_path / "KPI-Store" / "Scripts"), tree, tmp_path, str(tmp_path))
 
 
 @needs_links
