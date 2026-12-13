@@ -17,8 +17,10 @@ depends on the changed one the next patch version (start), writes its package (b
 finishes every module, the changed one first. It verifies each package against a fresh build before it finishes
 the module. It keeps its plan in cascade-in-progress.json until it ends. Run again after a failure, it takes the
 plan up where it stopped: it builds what is missing, and for a module whose old package is already moved it
-writes the projection's lists and the stand-alone exceptions again, in case the earlier run stopped before them. A version folder that a
-failed build left half written stops it, with the folder to delete.
+writes the projection's lists and the stand-alone exceptions again, in case the earlier run stopped before them. A
+package is a version folder that holds a manifest, which a build writes last. A failed build's folder with no manifest
+is no package: cascade builds a depending module's package into it again, and for the changed module it asks for that
+package to be written first. A folder with a manifest that differs from a fresh build stops it, with the folder to delete.
 """
 import argparse
 import datetime
