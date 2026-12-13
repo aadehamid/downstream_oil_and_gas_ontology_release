@@ -93,8 +93,13 @@ class Registry:
     contexts: dict
     reasons: dict
     temporary: tuple
-    describes: str = ""         # the file whose digest names the release the examples describe; "" compares nothing
-    sha256: str = ""            # that file's digest when the examples were last brought up to date
+    describes: tuple = ()       # the files whose digest names the release the examples describe; () compares nothing
+    sha256: str = ""            # their digest when the examples were last brought up to date
+
+    @property
+    def described(self) -> str:
+        """The files of the digest, as messages name them."""
+        return " and ".join(self.describes)
 
 
 def _not_inside(name):
@@ -153,23 +158,29 @@ def load_registry(path: Path = REGISTRY) -> Registry:
                                 "their commands are files of the release")
     describes = dict(data.get("describes", {}))
     if "describes" in data:
-        name, digest = describes.get("file"), describes.get("sha256")
-        if set(describes) != {"file", "sha256"} or not isinstance(name, str) or not name or _not_inside(name):
-            raise RegistryError(f"{path.name}: [describes] needs file, a path relative to the release's top folder, and sha256")
+        names, digest = describes.get("files"), describes.get("sha256")
+        if (set(describes) != {"files", "sha256"} or not isinstance(names, list) or not names
+                or any(not isinstance(n, str) or not n or _not_inside(n) for n in names)):
+            raise RegistryError(f"{path.name}: [describes] needs files, a list of paths relative to the release's top folder, "
+                                "and sha256")
         if not isinstance(digest, str) or not SHA256.fullmatch(digest):
             raise RegistryError(f"{path.name}: [describes] sha256 must be 64 hexadecimal digits in lower case")
     return Registry(contexts=contexts, reasons=reasons, temporary=temporary,
-                    describes=describes.get("file", ""), sha256=describes.get("sha256", ""))
+                    describes=tuple(describes.get("files", ())), sha256=describes.get("sha256", ""))
 
 
 def release_digest(root: Path, registry: Registry) -> str | None:
-    """The digest of the release in `root`: the SHA-256 of the file the registry names, with CRLF line ends read
-    as LF, so a checkout on Windows gives the same value. None when the registry names no file or the folder
-    does not hold it: then there is no release to compare, as in a folder a test writes."""
-    target = Path(root) / registry.describes if registry.describes else None
-    if target is None or not target.is_file():
+    """The digest of the release in `root`: the SHA-256 of the files the registry names, one after the other in its
+    order, with CRLF line ends read as LF, so a checkout on Windows gives the same value. For one file it is that
+    file's SHA-256. None when the registry names no file or the folder lacks one: then there is no release to
+    compare, as in a folder a test writes."""
+    targets = [Path(root) / name for name in registry.describes]
+    if not targets or not all(t.is_file() for t in targets):
         return None
-    return hashlib.sha256(target.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    digest = hashlib.sha256()
+    for target in targets:
+        digest.update(target.read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
 
 
 def write_release_digest(path: Path, digest: str) -> bool:

@@ -564,11 +564,14 @@ whose context cannot run, so nothing is skipped for a missing server.
 An example shows what a command printed on the release as it was shipped: a version, a count of triples, a
 refusal that names a version. After a correction, or after a new version of a module, the same command prints
 something else, and that is right. So the registry records which release the examples describe. The `[describes]`
-table of `scripts/doc_snippets.toml` holds the SHA-256 of `business_architecture/ontology/releases/catalog.ttl`,
-the catalog of every release package. `build_catalog.py --write` writes that file, and it changes with every
-package version. The check reads CRLF line ends as LF, so a checkout on Windows gives the same value.
+table of `scripts/doc_snippets.toml` holds one SHA-256 of two files, read one after the other:
+`business_architecture/ontology/releases/catalog.ttl`, the catalog of every release package, and `release.json`.
+`build_catalog.py --write` writes the catalog, and it changes with every package version. `release.json` names the
+release, and an upgrade to a newer release's tools changes it while the catalog stays as it was; the pick lists and
+the sample reports then name the newer release. The check reads CRLF line ends as LF, so a checkout on Windows gives
+the same value.
 
-The check compares the recorded value with the catalog it finds.
+The check compares the recorded value with the files it finds.
 
 | The release is | `check` | `check --strict` |
 |---|---|---|
@@ -593,7 +596,7 @@ When you prepare a new zip from a changed release, bring the examples up to date
    ```
 
    ```text expect
-   the documents' examples describe this release (business_architecture/ontology/releases/catalog.ttl, SHA-256 <a digest>)
+   the documents' examples describe this release (business_architecture/ontology/releases/catalog.ttl and release.json, SHA-256 <a digest>)
    ```
 
    The test runs the command on the release as shipped, where the recorded value is already right, so it writes
@@ -607,7 +610,7 @@ python scripts/doc_snippets.py describe-release
 ```
 
 ```text expect
-the documents' examples describe this release (business_architecture/ontology/releases/catalog.ttl, SHA-256 <a digest>)
+the documents' examples describe this release (business_architecture/ontology/releases/catalog.ttl and release.json, SHA-256 <a digest>)
 ```
 
 `scripts/check-pinned.sh` runs a test that the recorded value is the catalog's, so a release cannot be built with

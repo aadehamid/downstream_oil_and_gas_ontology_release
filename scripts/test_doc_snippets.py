@@ -525,7 +525,19 @@ CATALOG = "releases/catalog.ttl"
 
 def describing(catalog_text):
     """The test registry, saying that the examples describe the release whose catalog holds this text."""
-    return REGISTRY + f'\n[describes]\nfile = "{CATALOG}"\nsha256 = "{hashlib.sha256(catalog_text.encode()).hexdigest()}"\n'
+    return REGISTRY + f'\n[describes]\nfiles = ["{CATALOG}"]\nsha256 = "{hashlib.sha256(catalog_text.encode()).hexdigest()}"\n'
+
+
+def test_a_new_name_in_release_json_is_another_release_too(tmp_path):
+    """An upgrade to a newer release's tools changes release.json and the pick lists built from its name, and leaves
+    the catalog as it was. The examples show the old name, so the check must read that as another release."""
+    registry = (REGISTRY + '\n[describes]\nfiles = ["' + CATALOG + '", "release.json"]\nsha256 = "'
+                + hashlib.sha256(b'one release\n{"release": "KPI Store 1.2"}\n').hexdigest() + '"\n')
+    shipped = {CATALOG: "one release\n", "release.json": '{"release": "KPI Store 1.2"}\n'}
+    assert len(check(tmp_path, WOULD_FAIL, files=shipped, registry=registry).failures) == 2
+    upgraded = check(tmp_path, WOULD_FAIL, files={**shipped, "release.json": '{"release": "KPI Store 1.3"}\n'}, registry=registry)
+    assert upgraded.failures == [] and upgraded.release_changed
+    assert upgraded.skipped == {"not run: the release changed since the documents were written": 2}
 
 
 # A block that fails when it runs, and the output it would have to print. On the release the documents describe
@@ -561,7 +573,7 @@ def test_on_a_changed_release_the_strict_check_fails_and_still_runs_the_blocks(t
     then, now = hashlib.sha256(b"one release\n").hexdigest(), hashlib.sha256(b"a correction version\n").hexdigest()
     result = check(tmp_path, WOULD_FAIL, files={CATALOG: "a correction version\n"}, registry=describing("one release\n"), strict=True)
     assert result.failures[0] == (f"the documents' examples describe another release than this one: the registry holds {then} and "
-                                  f"{CATALOG} gives {now}. Bring the examples up to date with this release, then run: "
+                                  f"{CATALOG} give {now}. Bring the examples up to date with this release, then run: "
                                   "python scripts/doc_snippets.py describe-release --write")
     assert len(result.failures) == 3 and not result.release_changed   # the builder also sees each example to change
 
@@ -602,19 +614,22 @@ def test_describe_release_says_whether_the_digest_is_this_releases_and_writes_it
     # A folder with no catalog, and a registry that names no release, are both said plainly.
     (tmp_path / CATALOG).unlink()
     assert d.main(args, registry_path=registry) == 1
-    assert capsys.readouterr().out == f"FAIL the file {CATALOG} does not exist, so this folder holds no release to describe\n"
+    assert capsys.readouterr().out == f"FAIL {CATALOG}: a file is missing, so this folder holds no release to describe\n"
     registry.write_text(REGISTRY, encoding="utf-8", newline="\n")
     assert d.main(args + ["--write"], registry_path=registry) == 1
     assert capsys.readouterr().out == "FAIL registry.toml has no [describes] table, so it names no release\n"
 
 
-def test_a_describes_table_needs_a_relative_file_and_a_digest(tmp_path):
+def test_a_describes_table_needs_relative_files_and_a_digest(tmp_path):
     path = tmp_path / "r.toml"
-    for table, why in (('file = "catalog.ttl"\n', "needs file"), ('file = "/catalog.ttl"\nsha256 = "' + "0" * 64 + '"\n', "needs file"),
-                       ('file = "C:/catalog.ttl"\nsha256 = "' + "0" * 64 + '"\n', "needs file"),
-                       ('file = "../catalog.ttl"\nsha256 = "' + "0" * 64 + '"\n', "needs file"),
-                       ('file = "catalog.ttl"\nsha256 = "ABC"\n', "sha256 must be 64 hexadecimal digits"),
-                       ('file = "catalog.ttl"\nsha256 = "' + "0" * 64 + '"\nmore = 1\n', "needs file")):
+    digest = 'sha256 = "' + "0" * 64 + '"\n'
+    for table, why in (('files = ["catalog.ttl"]\n', "needs files"), ('files = ["/catalog.ttl"]\n' + digest, "needs files"),
+                       ('files = ["C:/catalog.ttl"]\n' + digest, "needs files"),
+                       ('files = ["catalog.ttl", "../release.json"]\n' + digest, "needs files"),
+                       ('files = []\n' + digest, "needs files"), ('files = "catalog.ttl"\n' + digest, "needs files"),
+                       ('file = "catalog.ttl"\n' + digest, "needs files"),
+                       ('files = ["catalog.ttl"]\nsha256 = "ABC"\n', "sha256 must be 64 hexadecimal digits"),
+                       ('files = ["catalog.ttl"]\n' + digest + 'more = 1\n', "needs files")):
         path.write_text("[describes]\n" + table, encoding="utf-8", newline="\n")
         with pytest.raises(d.RegistryError, match=why):
             d.load_registry(path)
@@ -625,7 +640,7 @@ def test_the_registry_describes_the_release_as_shipped():
     as shipped runs every block. After a correction or a new version it differs, and scripts/check.sh then runs no
     block. A release cannot be built with a stale digest, because scripts/check-pinned.sh runs this test."""
     registry = d.load_registry()
-    assert registry.describes == "business_architecture/ontology/releases/catalog.ttl"
+    assert registry.describes == ("business_architecture/ontology/releases/catalog.ttl", "release.json")
     assert d.release_digest(d.ROOT, registry) == registry.sha256, (
         "the documents' examples describe another release. Bring them up to date, then run: "
         "python scripts/doc_snippets.py describe-release --write")
