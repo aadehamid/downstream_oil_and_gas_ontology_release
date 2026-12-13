@@ -662,3 +662,72 @@ def test_the_plan_names_the_content_that_takes_the_new_version(tmp_path):
     assert any("2 content files you left as shipped, which take the new version: "
                "business_architecture/ontology/kpi/measures.ttl, release.json" in line for line in said)
     assert read(copy, "business_architecture/ontology/kpi/measures.ttl") == "# the measures\n"
+
+
+# The KPI intake pack (#160). A stand-in for python -m kpi_store.intake build: it writes the pick lists from
+# release.json and kpi-intake/settings.toml, as the real pack names the release and the roles the settings add.
+INTAKE_MAIN = '''import json, sys
+from pathlib import Path
+root = Path(sys.argv[sys.argv.index("--root") + 1])
+if (root / "kpi-intake" / "broken").exists():
+    sys.exit("the pick lists could not be built")
+release = json.loads((root / "release.json").read_text(encoding="utf-8"))["release"]
+roles = (root / "kpi-intake" / "settings.toml").read_text(encoding="utf-8").split()
+lists = json.dumps({"release": release, "roles": roles}) + "\\n"
+with open(root / "kpi-intake" / "pick-lists.json", "w", encoding="utf-8", newline="\\n") as f:
+    f.write(lists)
+'''
+
+
+def with_intake(version, roles=""):
+    lists = json.dumps({"release": f"KPI Store {version}", "roles": roles.split()}) + "\n"
+    return {"kpi_store/intake/__main__.py": INTAKE_MAIN, "kpi_store/intake/build.py": "",
+            "kpi-intake/catalogue.toml": "", "kpi-intake/settings.toml": roles, "kpi-intake/pick-lists.json": lists}
+
+
+def shipped_with_intake(tmp_path):
+    copy = release(tmp_path / "copy", "1.2", with_intake("1.2"))
+    git(copy, "init", "-q")
+    git(copy, "config", "user.name", "KPI Store operator")
+    git(copy, "config", "user.email", "kpi-store-operator@example.invalid")
+    git(copy, "add", "-A")
+    git(copy, "commit", "-q", "-m", "KPI Store 1.2 as shipped")
+    return copy
+
+
+LISTS_CURRENT = [sys.executable, "-c", "import json, pathlib, sys; t = json.loads(pathlib.Path('kpi-intake/pick-lists.json')"
+                                       ".read_text()); ok = t['release'] == 'KPI Store 1.3'; "
+                                       "print('all checks passed' if ok else t); sys.exit(not ok)"]
+
+
+def test_a_pack_the_copy_rebuilt_is_built_again_for_the_new_release_and_keeps_its_lists(tmp_path):
+    copy = shipped_with_intake(tmp_path)
+    commit(copy, {"kpi-intake/settings.toml": "Tank Inspector\n",
+                  "kpi-intake/pick-lists.json": json.dumps({"release": "KPI Store 1.2", "roles": ["Tank", "Inspector"]}) + "\n"})
+    new = release(tmp_path / "new", "1.3", {**with_intake("1.3"), "kpi_store/tool.py": "A = 2\n"})
+    said = []
+    up.upgrade(copy, new, say=said.append, check=LISTS_CURRENT)
+    assert json.loads(read(copy, "kpi-intake/pick-lists.json")) == {"release": "KPI Store 1.3", "roles": ["Tank", "Inspector"]}
+    assert git(copy, "log", "-2", "--format=%s").splitlines() == [
+        "Rebuild the KPI intake pack for KPI Store 1.3", "Upgrade the tools to KPI Store 1.3"]
+    assert git(copy, "show", "--name-only", "--format=", "HEAD") == "kpi-intake/pick-lists.json"
+    assert git(copy, "status", "--porcelain") == ""
+    assert "In the merged copy the KPI intake pack was built again for KPI Store 1.3: 1 files changed." in said
+
+
+def test_a_pack_left_as_shipped_builds_unchanged_and_adds_no_commit(tmp_path):
+    copy = shipped_with_intake(tmp_path)
+    up.upgrade(copy, release(tmp_path / "new", "1.3", {**with_intake("1.3"), "kpi_store/tool.py": "A = 2\n"}),
+               say=lambda *_: None, check=LISTS_CURRENT)
+    assert git(copy, "log", "-1", "--format=%s") == "Upgrade the tools to KPI Store 1.3"
+    assert json.loads(read(copy, "kpi-intake/pick-lists.json"))["release"] == "KPI Store 1.3"
+
+
+def test_a_pack_that_cannot_be_built_is_refused_and_nothing_changes(tmp_path):
+    copy = shipped_with_intake(tmp_path)
+    commit(copy, {"kpi-intake/broken": ""})
+    before = state(copy)
+    with pytest.raises(up.UpgradeRefused, match=r"(?s)rebuild the KPI intake pack.*could not be built"):
+        up.upgrade(copy, release(tmp_path / "new", "1.3", {**with_intake("1.3"), "kpi_store/tool.py": "A = 2\n"}),
+                   say=lambda *_: None, check=PASS)
+    assert state(copy) == before

@@ -31,7 +31,9 @@ How it works, with Git, which the runbook asks you to keep the release folder in
 3. In a temporary copy of your folder, outside it, Git merges that commit into your work. A tool file you never
    changed takes the new version. A tool file your commands changed, such as the tables that list the modules,
    gets both changes, line by line. When the same lines changed on both sides, the upgrade stops and names the
-   files. Then the release's full check, bash scripts/check.sh, runs in the temporary copy.
+   files. When the release holds the KPI intake pack, the new tools build it again there, and a pack that changed
+   is committed: its pick lists name the release, and a pack your copy rebuilt keeps the old name through the merge.
+   Then the release's full check, bash scripts/check.sh, runs in the temporary copy.
 4. Only when the merge and the check pass, and your folder is still on the same commit and branch with nothing
    uncommitted, does the tag kpi-store-<version>-tools mark the base for the next upgrade and your folder move to
    the merged commit. A move that fails deletes the tag again.
@@ -478,6 +480,8 @@ def _merge_and_check(root, commit, the_plan, tmp, say, check):
                 raise UpgradeRefused("the new tools and your changes changed the same lines of "
                                      f"{', '.join(both)}. Send this message and those files to the release's team")
             raise UpgradeRefused(f"git merge failed: {(done.stderr or done.stdout).strip()}")
+        if cut._has_intake(work):
+            _rebuild_intake(work, the_plan, say)
         say("The merge passed. The full check runs on the merged copy now; it takes about 20 minutes.")
         ran = subprocess.run(check, cwd=str(work), capture_output=True, encoding="utf-8", errors="replace",
                              env={k: v for k, v in os.environ.items() if k not in cut.GIT_PLACE}, check=False)
@@ -492,6 +496,23 @@ def _merge_and_check(root, commit, the_plan, tmp, say, check):
         _git(root, "worktree", "remove", "--force", str(work))
         shutil.rmtree(work, ignore_errors=True)
         _git(root, "worktree", "prune")
+
+
+def _rebuild_intake(work, the_plan, say):
+    """Builds the KPI intake pack again in the merged copy with the new tools, and commits the files that changed.
+    The pack's pick lists name the release. A copy that changed its pick-list settings rebuilt the pack, which then
+    is content the copy changed, so the merge keeps it with the old release's name and the check refuses it (#160).
+    A pack the copy left as shipped took the new release's version and builds unchanged, so nothing is committed."""
+    try:
+        cut._run("rebuild the KPI intake pack", [*cut.INTAKE, "--root", str(work)], work)
+    except cut.CutFailed as err:
+        raise UpgradeRefused(str(err)) from None
+    changed = cut._uncommitted(work)
+    if changed:
+        _out(work, "add", "--", *changed)
+        _out(work, "commit", "-q", "-m", f"Rebuild the KPI intake pack for {the_plan.release}",
+             "-m", "Made by python -m kpi_store.upgrade: the pick lists name the release.")
+        say(f"In the merged copy the KPI intake pack was built again for {the_plan.release}: {len(changed)} files changed.")
 
 
 def _move(root, merged, commit, tag, the_plan):
