@@ -371,6 +371,70 @@ def test_part_1_of_the_ontology_walkthrough_names_no_folder_that_a_release_moves
     assert found == []
 
 
+def ontology_guide_command(needle):
+    """The one run block of epm-ontology-guide.html whose text holds `needle`, as the document test reads it."""
+    from doc_snippets_parts.pages import extract_html
+    page = f"{O}/epm-ontology-guide.html"
+    blocks, problems = extract_html(page, (ROOT / page).read_text(encoding="utf-8"))
+    assert problems == []
+    found = [b.body for b in blocks if b.tag == "run" and needle in b.body]
+    assert len(found) == 1, f"{page} must have one run block that holds {needle!r}"
+    return found[0]
+
+
+@pytest.mark.parametrize("old_moved", [False, True], ids=["old-versions-beside", "old-versions-in-previous"])
+@pytest.mark.parametrize("kpi_newest", ["1.10.0", "1.9.1-correction.1"])
+def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, kpi_newest, old_moved):
+    """Each module's newest version, in release/newest.py's order, is the one the guide's crack-spreads script
+    loads, and the manifest check reads every kpi version folder there is. A cut writes a correction version, such
+    as 1.2.1-correction.10 after 1.2.1-correction.9, for some modules and leaves the others; a release writes a plain
+    one, such as 1.10.0 after 1.9.0. Each pair is in the wrong order as text, so a sort of the names fails. Both then
+    move the old version to releases/previous/ (kpi_store/cut.py). The small tree here holds a corrected module,
+    kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. A
+    build that stopped part way leaves a version folder with no manifest, which is no package and is passed over.
+    The tree is the copy the guide's "Copy the ontology" gives a teammate: releases/ and no scripts, so neither
+    command may need release/newest.py."""
+    pytest.importorskip("rdflib")
+    import hashlib
+    import json
+    ontology = tmp_path / O
+    versions = {"core": ["2.4.0"], "data-product": ["1.2.0", "1.2.1-correction.9", "1.2.1-correction.10"],
+                "kpi": ["1.9.0", kpi_newest]}
+    (ontology / "releases" / "previous").mkdir(parents=True)
+    for module, (*old, newest) in versions.items():
+        for version in (*old, newest):
+            folder = ontology / "releases" / module / version
+            folder.mkdir(parents=True)
+            (folder / f"{module}.ttl").write_text(f'<urn:{module}> <urn:version> "{version}" .\n', encoding="utf-8")
+            (folder / "CHANGELOG.md").write_text(f"# {module} {version}\n", encoding="utf-8")
+            files = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                     for name in (f"{module}.ttl", "CHANGELOG.md")}
+            (folder / "manifest.json").write_text(json.dumps({"files": files}), encoding="utf-8")
+            if version != newest and old_moved:
+                (ontology / "releases" / "previous" / module).mkdir(exist_ok=True)
+                shutil.move(folder, ontology / "releases" / "previous" / module / version)
+    (ontology / "releases" / "data-product" / "1.2.1-correction.11").mkdir()
+
+    script = ontology_guide_command("crack.rq <<'EOF'")
+    code = script.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
+    (tmp_path / "crack.rq").write_text(
+        "SELECT ?hop ?label WHERE { ?m <urn:version> ?label . BIND(STRAFTER(STR(?m), 'urn:') AS ?hop) } ORDER BY ?hop",
+        encoding="utf-8")
+    run = subprocess.run([sys.executable, "-", "crack.rq"], input=code, cwd=tmp_path, capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    assert run.stdout.splitlines() == ["3 triples", "core | 2.4.0", "data-product | 1.2.1-correction.10",
+                                       f"kpi | {kpi_newest}"]
+
+    check = re.fullmatch(r'\(cd business_architecture/ontology && uv run -q --no-project python -c "(.*)"\)\n?',
+                         ontology_guide_command("hashlib.sha256"), re.S)
+    assert check, "the manifest check must run from business_architecture/ontology"
+    run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
+    assert (run.returncode, run.stdout) == (0, "True\n"), run.stderr
+    # One changed byte in one of the folder's two files makes the check say False.
+    changed = ontology / "releases" / "kpi" / kpi_newest / "kpi.ttl"
+    changed.write_bytes(changed.read_bytes().replace(b"<urn:kpi>", b"<urn:kpj>"))
+    run = subprocess.run([sys.executable, "-c", check.group(1)], cwd=ontology, capture_output=True, text=True)
+    assert (run.returncode, run.stdout) == (0, "False\n"), run.stderr
 def test_the_walkthroughs_cut_plan_matches_a_folder_that_has_had_a_cut():
     """The walkthrough's cut example runs on this folder's newest versions. The plan it shows must hold in the release
     as shipped, after a cut of another change, whose versions are corrections already, and after a cut that renamed
