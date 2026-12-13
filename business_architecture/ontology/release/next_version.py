@@ -132,8 +132,7 @@ def carry_exceptions(ontology, module, old, new):
 
 
 def finish(a, ontology=ONTOLOGY):
-    newest = [v for v in os.listdir(os.path.join(ontology, "releases", a.module)) if newest_on_disk.version_key(v)]
-    new = max(newest, key=newest_on_disk.version_key)
+    new = newest_on_disk.newest_version(a.module, ontology)
     if new == a.old:
         raise SystemExit(f"{a.module} {a.old} is still the newest package: write the new one first")
     folder = os.path.join(ontology, "releases", "previous", a.module)
@@ -198,10 +197,8 @@ def next_patch(version):
 
 
 def packages(module, ontology=ONTOLOGY):
-    """The versions of a module's packages in releases/<module>/, oldest first."""
-    folder = os.path.join(ontology, "releases", module)
-    found = [v for v in os.listdir(folder) if newest_on_disk.version_key(v)] if os.path.isdir(folder) else []
-    return sorted(found, key=newest_on_disk.version_key)
+    """The versions of a module's released packages in releases/<module>/, oldest first: those that hold a manifest."""
+    return newest_on_disk.released_versions(os.path.join(ontology, "releases", module))
 
 
 def run_script(args, ontology=ONTOLOGY):

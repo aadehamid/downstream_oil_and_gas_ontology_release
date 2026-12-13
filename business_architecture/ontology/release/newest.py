@@ -46,14 +46,23 @@ def correction_version(current):
     return f"{major}.{minor}.{patch}-correction.{n + 1}" if n else f"{major}.{minor}.{patch + 1}-correction.1"
 
 
+def released_versions(folder):
+    """The released packages in `folder`, a releases/<module>/ folder, oldest first by version_key: each version folder
+    that holds a manifest. A build that stopped part way leaves a version folder with no manifest, which is no package.
+    An empty list when `folder` does not exist."""
+    if not os.path.isdir(folder):
+        return []
+    return sorted((v for v in os.listdir(folder)
+                   if version_key(v) and os.path.isfile(os.path.join(folder, v, "manifest.json"))), key=version_key)
+
+
 def newest_version(module, ontology=ONTOLOGY):
-    """A module's newest version folder in releases/<module>/ that holds a manifest, by version_key, never by text."""
+    """A module's newest released package in releases/<module>/ (released_versions), by version_key, never by text."""
     folder = os.path.join(ontology, "releases", module)
-    versions = [v for v in os.listdir(folder)
-                if version_key(v) and os.path.isfile(os.path.join(folder, v, "manifest.json"))]
+    versions = released_versions(folder)
     if not versions:
         raise FileNotFoundError(f"{folder} holds no released package")
-    return max(versions, key=version_key)
+    return versions[-1]
 
 
 def core_file(name="core.ttl", ontology=ONTOLOGY):
