@@ -511,7 +511,9 @@ def _merge_and_check(root, commit, the_plan, tmp, say, check):
 def _rebuild_intake(work, the_plan, say):
     """Builds the KPI intake pack again in the merged copy with the new tools, and commits the files that changed.
     The pack's pick lists name the release. A copy whose pack was rebuilt (by a cut, an applied form or a changed
-    pick list) holds it as content the copy changed, so the merge keeps it with the old release's name and the check refuses it.
+    pick list) holds it as content the copy changed, so the merge keeps it with the old release's name. The full
+    check refuses such a pack only while the copy's modules are at their shipped versions; after a cut it would
+    pass unseen.
     A pack the copy left as shipped took the new release's version and builds unchanged, so nothing is committed."""
     try:
         cut._run("rebuild the KPI intake pack", [*cut.INTAKE, "--root", str(work)], work)
