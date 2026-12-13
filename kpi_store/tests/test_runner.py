@@ -505,6 +505,24 @@ def test_when_the_run_failed_an_attempt_without_a_result_does_not_come_before_on
     assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7003"]
 
 
+# A run whose first attempt failed, as run 666936649122405 listed it: Databricks queued a retry, and the run was
+# cancelled before the retry started, so the retry has no start time and no error of its own.
+CANCELLED_RETRY = {"task_key": "kpi_store_load", "run_id": 7003, "attempt_number": 1,
+                   "state": {"life_cycle_state": "TERMINATED", "result_state": "CANCELED", "user_cancelled_or_timedout": True},
+                   "status": {"state": "TERMINATED", "termination_details": {"code": "USER_CANCELED", "type": "SUCCESS"}}}
+
+
+@pytest.mark.parametrize("retry", [CANCELLED_RETRY, dict(CANCELLED_RETRY, start_time=0)], ids=["no start time", "start time 0"])
+def test_when_the_run_failed_a_retry_cancelled_before_it_started_does_not_hide_the_attempt_that_ran(setup, retry):
+    first = dict(FAILED_ATTEMPT, state={"life_cycle_state": "TERMINATED", "result_state": "FAILED"})
+    run = databricks(None, result_state="CANCELED", tasks=[first, retry], outputs={
+        7002: {"notebook_output": {}, "error": "RESOURCE_EXHAUSTED: you have hit your free daily limit"},
+        7003: {"error": "Run result unavailable: the run was cancelled by user before the task was started."}})
+    with pytest.raises(runner.StepFailed, match="did not succeed: RESOURCE_EXHAUSTED: you have hit your free daily limit"):
+        runner.step_notebook(setup.make(run))
+    assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7002"]
+
+
 def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
     run = databricks(LOADED, tasks=[])
     runner.step_notebook(setup.make(run))
