@@ -90,6 +90,10 @@ class PackageGraphs(Package):
         self.assertTrue(lm.held())
         self.assertEqual(lm.models([VERSION_IRI]), [(SLUG, want[f"{VERSION_IRI}/{SLUG}.erstudio"], want[f"{VERSION_IRI}/{SLUG}.layer"])])
 
+    def test_held_reads_the_newest_released_package_past_a_folder_with_no_manifest(self):
+        os.makedirs(os.path.join(os.path.dirname(self.folder), "1.0.1"))   # a stopped build's folder: no manifest
+        self.assertIs(lm.held(), True)
+
     def test_a_current_jena_and_delta_hold_each_package_graph_with_the_files_triple_count(self):
         from rdflib import Graph
         want = ss.jena_graphs([VERSION_IRI], "worktree")

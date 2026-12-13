@@ -106,6 +106,21 @@ class Finish(unittest.TestCase):
             self.assertTrue(os.path.isdir(os.path.join(tmp, "releases", "previous", "kpi", "1.3.1-correction.1")))
             self.assertIn('("kpi", "1.3.1-correction.2")', read(tmp, "projection/pipeline.py"))
 
+    def test_finish_passes_over_a_folder_with_no_manifest_that_a_stopped_build_left(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(tmp, ["1.3.0", "1.3.1-correction.1"])
+            os.makedirs(os.path.join(tmp, "releases", "kpi", "1.3.1-correction.2"))   # no manifest: no package
+            self.finish(tmp, "1.3.0")
+            self.assertIn('("kpi", "1.3.1-correction.1")', read(tmp, "projection/pipeline.py"))
+            self.assertIn('"kpi": "1.3.1-correction.1"', read(tmp, "projection/skill-run/epm-config.json"))
+
+    def test_packages_lists_only_folders_that_hold_a_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree(tmp, ["1.3.0", "1.3.1-correction.1"])
+            os.makedirs(os.path.join(tmp, "releases", "kpi", "1.4.0"))   # a stopped build's folder: no manifest
+            self.assertEqual(nv.packages("kpi", tmp), ["1.3.0", "1.3.1-correction.1"])
+            self.assertEqual(nv.packages("party", tmp), [])
+
     def test_finish_stops_while_the_old_package_is_still_the_newest(self):
         with tempfile.TemporaryDirectory() as tmp:
             tree(tmp, ["1.3.0", "1.3.1-correction.1"])
