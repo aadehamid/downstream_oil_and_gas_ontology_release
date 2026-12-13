@@ -8,6 +8,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -18,6 +19,9 @@ from kpi_store import compare, cut, discovery, ontology_view as ov, report as re
 from kpi_store.tests import support
 
 REPORT = support.ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json"
+# The release this tree names. The report fixture names the release as shipped; fixture_report() gives it this name, as
+# a discovery run on this folder would, so the tests also pass in a copy that an upgrade moved to a newer release.
+RELEASE = json.loads((support.ROOT / "release.json").read_text(encoding="utf-8"))["release"]
 ONTOLOGY = Path("business_architecture") / "ontology"
 RUN = "20261111T120000Z-0a1b2c3d"
 RECORD = ONTOLOGY / "discovery-runs" / f"{RUN}.md"
@@ -50,7 +54,14 @@ def test_the_baseline_is_this_trees_or_data_product_has_moved_on():
                               "versions in CORRECTED in this file. In a copy that has moved on from the release for good, add this "
                               "test to scripts/pinned-tests.txt instead.")
     # The report fixture reads the same versions.
-    assert {m: v for m, v in json.loads(REPORT.read_text(encoding="utf-8"))["ontology"].items() if m in BASELINE} == BASELINE
+    assert {m: v for m, v in fixture_report()["ontology"].items() if m in BASELINE} == BASELINE
+
+
+def fixture_report():
+    """The fixture report, with this tree's release."""
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["release"] = RELEASE
+    return report
 
 
 def release_copy(tmp_path):
@@ -69,7 +80,7 @@ def release_copy(tmp_path):
 
 def cleared(tmp_path, decisions, run=RUN, ontology=None, rows=None, name="report"):
     """The fixture report with a decision on the rows named, written to a folder of its own. Returns the JSON path."""
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report = fixture_report()
     report["run"]["id"] = run
     report["ontology"].update(ontology or {})
     if rows is not None:
@@ -257,10 +268,10 @@ def test_a_report_of_another_release_or_another_version_is_refused(tmp_path):
     with pytest.raises(cut.CutRefused, match="the report read data-product 1.1.0, and this release holds data-product 1.2.0"):
         cut.cut(stale, root, ask=never, say=quiet)
     other = json.loads(cleared(tmp_path, {"R002": "accept"}, name="other").read_text(encoding="utf-8"))
-    other["release"] = "Another Store 9.9"
+    other["release"] = f"Another {RELEASE}"
     path = tmp_path / "other" / rep.JSON_NAME
     path.write_text(json.dumps(other), encoding="utf-8", newline="\n")
-    with pytest.raises(cut.CutRefused, match="the report is of Another Store 9.9, and this folder holds KPI Store 1.2"):
+    with pytest.raises(cut.CutRefused, match=re.escape(f"the report is of Another {RELEASE}, and this folder holds {RELEASE}")):
         cut.cut(path, root, ask=never, say=quiet)
     with pytest.raises(cut.CutRefused, match="the report cannot be read"):
         cut.cut(tmp_path / "absent.json", root, ask=never, say=quiet)
@@ -282,7 +293,7 @@ def test_the_plan_option_shows_the_plan_and_changes_nothing(tmp_path, capsys):
 def test_rejections_alone_write_the_record_and_the_standing_decisions_and_no_version(tmp_path):
     root = release_copy(tmp_path)
     csv_path = tmp_path / "cleared.csv"
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report = fixture_report()
     for r in report["rows"]:
         if r["id"] in EXTRAS[:2]:
             r["decision"], r["decided_by"], r["note"] = "reject", "the data platform lead", "Not a pricing table."
@@ -438,7 +449,7 @@ def test_the_change_value_rename_goes_through_the_whole_cut_in_a_plain_folder_an
     # A correction to the correction: the two case-only spellings and the second source, from the next run's report.
     second = cleared(tmp_path, {"R001": "accept", "R003": "accept", "R020": "accept"}, run="20261113T070000Z-99990000",
                      ontology={m: new for m, (old, new) in CORRECTED.items()},
-                     rows=[r for r in json.loads(REPORT.read_text(encoding="utf-8"))["rows"] if r["id"] in ("R001", "R003", "R020")], name="second")
+                     rows=[r for r in fixture_report()["rows"] if r["id"] in ("R001", "R003", "R020")], name="second")
     ask = Answers("yes")   # nothing here is breaking, so the only prompt is the approval
     outcome = cut.cut(second, root, ask=ask, say=quiet, now=NOW)
     assert outcome.plan.versions["data-product"] == ("1.2.1-correction.1", "1.2.1-correction.2")
@@ -893,7 +904,7 @@ def test_a_tag_that_exists_already_stops_the_cut_before_anything_changes(tmp_pat
 
 def edited(tmp_path, change, decisions, name):
     """The fixture report with one row changed by `change(row)`, written to a folder of its own."""
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report = fixture_report()
     for r in report["rows"]:
         change(r)
     return cleared(tmp_path, decisions, rows=report["rows"], name=name)
@@ -968,13 +979,13 @@ def test_the_record_and_the_standing_decisions_hold_no_text_that_is_not_a_name(t
 def test_a_report_whose_run_fields_are_not_a_time_and_checksums_is_refused(tmp_path):
     for n, (key, value) in enumerate((("at", "yesterday, by jane.doe@example.com"), ("settings_sha256", "jane.doe@example.com"),
                                       ("zip_sha256", "7" * 63))):
-        report = json.loads(REPORT.read_text(encoding="utf-8"))
+        report = fixture_report()
         report["run"][key] = value
         path = tmp_path / f"run-{n}.json"
         path.write_text(json.dumps(report), encoding="utf-8", newline="\n")
         with pytest.raises(cut.CutRefused, match="the report's run must hold its time as"):
             cut.load_report(path)
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report = fixture_report()
     report["ontology"]["jane.doe@example.com"] = "1.0.0"
     report["ontology"]["kpi"] = "the newest one"
     (tmp_path / "ontology.json").write_text(json.dumps(report), encoding="utf-8", newline="\n")
@@ -1050,7 +1061,7 @@ def test_a_name_with_a_line_end_or_a_leading_space_is_refused_in_every_field_of_
 @pytest.mark.parametrize("form", LINE_ENDS, ids=["LF", "CRLF", "leading-space"])
 def test_a_line_end_or_a_leading_space_is_refused_in_the_run_the_versions_and_the_roles(tmp_path, form):
     def load(change, name):
-        report = json.loads(REPORT.read_text(encoding="utf-8"))
+        report = fixture_report()
         report["rows"][1].update(decision="accept", decided_by="the ontology owner")
         change(report)
         path = tmp_path / f"{name}.json"
@@ -1102,7 +1113,7 @@ def test_free_text_as_who_decided_or_as_the_approver_stops_the_cut_and_a_note_ne
     assert cut.main(["--report", str(path), "--release", str(root), "--approver", "jane.doe@example.com"]) == 1
     assert digest(root) == before
     # A note is free text: the decisions file may hold one, and the record does not copy it.
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report = fixture_report()
     for r in report["rows"]:
         if r["id"] == "R002":
             r["decision"], r["decided_by"], r["note"] = "reject", "J.D.", "Ask jane.doe@example.com or call 555-0100 first."

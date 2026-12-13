@@ -4,13 +4,14 @@
 # The check with --strict fails on these reasons. The cut runs --strict, so none may remain in the release.
 temporary_reasons = ["awaits-the-rewrite"]
 
-# The release the documents' examples describe: the SHA-256 of `file`, the catalog of every release package, which
-# changes with every package version. On a release with another digest the check runs no block, because an example
-# may rightly show another version or count there, and `check --strict` fails. After you bring the examples up to
-# date with a new release, write its digest here with: python scripts/doc_snippets.py describe-release --write
+# The release the documents' examples describe: the SHA-256 of `files`, one after the other. The catalog of every
+# release package changes with every package version, and release.json changes with the release's name, as an
+# upgrade to a newer release's tools changes it. On a release with another digest the check runs no block, because
+# an example may rightly show another version, count or name there, and `check --strict` fails. After you bring the
+# examples up to date with a new release, write its digest here with: python scripts/doc_snippets.py describe-release --write
 [describes]
-file = "business_architecture/ontology/releases/catalog.ttl"
-sha256 = "0f2d1d54ee0984eacb3aa6301ecd4d5a8a027f7337369e8feca5e73ae420eb78"
+files = ["business_architecture/ontology/releases/catalog.ttl", "release.json"]
+sha256 = "84e4802dbc0187f9bd26b40a67949bf1153d2ebe2b98e1aa00c731afae35fa77"
 
 # A skipped block is written `skip reason="<reason>: <detail>"`. Only these reasons are allowed. Each says why a
 # test on this machine cannot run the block. scripts/test_doc_snippets.py pins this list, so a new reason is a

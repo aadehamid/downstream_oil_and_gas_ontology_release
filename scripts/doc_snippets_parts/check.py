@@ -26,8 +26,8 @@ RELEASE_CHANGED = "not run: the release changed since the documents were written
 RELEASE_NOTE = ("note: the release changed since the documents were written, so this check ran no block. An example may show "
                 "a version or a count of the release as it was then. scripts/DOC-SNIPPETS.md says how to bring the examples "
                 "up to date (\"The release the examples describe\").")
-RELEASE_STRICT = ("the documents' examples describe another release than this one: the registry holds {then} and {file} "
-                  "gives {now}. Bring the examples up to date with this release, then run: " + REFRESH)
+RELEASE_STRICT = ("the documents' examples describe another release than this one: the registry holds {then} and {files} "
+                  "give {now}. Bring the examples up to date with this release, then run: " + REFRESH)
 
 
 
@@ -128,7 +128,7 @@ class Checker:
         if now is None or now == self.registry.sha256:
             return
         if self.strict:
-            self._fail(None, RELEASE_STRICT.format(then=self.registry.sha256, file=self.registry.describes, now=now))
+            self._fail(None, RELEASE_STRICT.format(then=self.registry.sha256, files=self.registry.described, now=now))
             return
         self.static, self.result.release_changed = True, True
         self.static_reason = RELEASE_CHANGED

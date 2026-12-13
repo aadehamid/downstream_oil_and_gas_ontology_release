@@ -2958,7 +2958,7 @@ The upgrade needs the release folder in Git, as the runbook's "Keep the release 
 
 1. Save the new release's zip beside your release folder. Compare its SHA-256 with the one the release's team sent you. The upgrade command prints it in its first line.
 
-   The document test makes a newer release from this copy with this block: the same files, a newer name in `release.json` and one changed tool file. You received your zip from the release's team, so skip it.
+   The document test makes a newer release from this copy with this block: the same files, a newer name in `release.json`, the intake pack rebuilt for that name as a release's team builds it, and one changed tool file. You received your zip from the release's team, so skip it.
 
    ```python run=upgrade
    import json, re, shutil, subprocess, sys, zipfile
@@ -2975,6 +2975,8 @@ The upgrade needs the release folder in Git, as the runbook's "Keep the release 
    parts = info["release"].split(".")
    info["release"] = ".".join(parts[:-1] + [str(int(parts[-1]) + 1)])
    (newer / "release.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
+   # The pick lists name the release, so a newer release ships them rebuilt.
+   subprocess.run([sys.executable, "-m", "kpi_store.intake", "build", "--root", str(newer)], check=True, capture_output=True)
    tools = newer / "kpi_store" / "upgrade-paths.txt"
    tools.write_text(tools.read_text(encoding="utf-8") + "# A newer release.\n", encoding="utf-8", newline="\n")
    runner.build_zip(newer, "../kpi-store-newer.zip")
@@ -2998,7 +3000,7 @@ The upgrade needs the release folder in Git, as the runbook's "Keep the release 
      0 tool files you changed, which get both changes
      0 tool files the new release removes
      0 new files added
-     1 content files you left as shipped, which take the new version: release.json
+     2 content files you left as shipped, which take the new version: kpi-intake/pick-lists.json, release.json
      0 content files the new release changes, which keep your version
    This was the plan only. Nothing was changed.
    ```

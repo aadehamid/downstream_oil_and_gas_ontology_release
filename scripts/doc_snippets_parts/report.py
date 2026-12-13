@@ -56,14 +56,14 @@ def describe_release(root: Path, registry, registry_path: Path, write: bool) -> 
         return 1
     now = release_digest(root, registry)
     if now is None:
-        print(f"FAIL the file {registry.describes} does not exist, so this folder holds no release to describe")
+        print(f"FAIL {registry.described}: a file is missing, so this folder holds no release to describe")
         return 1
     if now == registry.sha256:
-        print(f"the documents' examples describe this release ({registry.describes}, SHA-256 {now})")
+        print(f"the documents' examples describe this release ({registry.described}, SHA-256 {now})")
         return 0
     if not write:
         print(f"FAIL the documents' examples describe another release: {registry_path.name} holds {registry.sha256}, and "
-              f"{registry.describes} gives {now}. Bring the examples up to date, then run: {REFRESH}")
+              f"{registry.described} give {now}. Bring the examples up to date, then run: {REFRESH}")
         return 1
     if not write_release_digest(registry_path, now):
         print(f"FAIL {registry_path.name} has no sha256 line to write to")
