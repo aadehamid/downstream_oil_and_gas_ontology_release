@@ -57,8 +57,9 @@ NESTED = "DOC_SNIPPETS_NESTED"
 NESTED_FILE = "DOC_SNIPPETS_NESTED_FILE"
 # An example shows what a command printed on the release as it was when the documents were written: its versions,
 # its counts. After a correction or a new version of a module the same command prints something else, and that
-# is right. So the registry records which release the examples describe, as the SHA-256 of one file that changes
-# with every package version (the catalog of all releases). On any other release the check runs no block.
+# is right. So the registry records which release the examples describe, as one SHA-256 of the files that change
+# with every package version (the catalog of all releases) and with the release's name (release.json). On any other
+# release the check runs no block.
 SHA256 = re.compile(r"[0-9a-f]{64}")
 DESCRIBES_LINE = re.compile(r'^(sha256\s*=\s*")[0-9a-f]{64}(")', re.M)
 

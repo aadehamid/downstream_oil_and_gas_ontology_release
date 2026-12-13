@@ -538,6 +538,12 @@ def test_a_new_name_in_release_json_is_another_release_too(tmp_path):
     upgraded = check(tmp_path, WOULD_FAIL, files={**shipped, "release.json": '{"release": "KPI Store 1.3"}\n'}, registry=registry)
     assert upgraded.failures == [] and upgraded.release_changed
     assert upgraded.skipped == {"not run: the release changed since the documents were written": 2}
+    # release.json with CRLF line ends, as a checkout on Windows gives, is the same release.
+    crlf = check(tmp_path, WOULD_FAIL, files={**shipped, "release.json": '{"release": "KPI Store 1.2"}\r\n'}, registry=registry)
+    assert len(crlf.failures) == 2 and not crlf.release_changed
+    # A folder without release.json holds no release to compare, so the check runs as it always did.
+    (tmp_path / "tree" / "release.json").unlink()
+    assert len(check(tmp_path, WOULD_FAIL, files={CATALOG: "one release\n"}, registry=registry).failures) == 2
 
 
 # A block that fails when it runs, and the output it would have to print. On the release the documents describe

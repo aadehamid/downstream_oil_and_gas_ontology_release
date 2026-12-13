@@ -613,9 +613,9 @@ python scripts/doc_snippets.py describe-release
 the documents' examples describe this release (business_architecture/ontology/releases/catalog.ttl and release.json, SHA-256 <a digest>)
 ```
 
-`scripts/check-pinned.sh` runs a test that the recorded value is the catalog's, so a release cannot be built with
-an old value. A folder that holds no catalog file has no release to compare, and the check runs there as on the
-release the examples describe.
+`scripts/check-pinned.sh` runs a test that the recorded value is that of the catalog and `release.json`, so a
+release cannot be built with an old value. A folder that lacks either file has no release to compare, and the
+check runs there as on the release the examples describe.
 
 ## What the check prints
 
