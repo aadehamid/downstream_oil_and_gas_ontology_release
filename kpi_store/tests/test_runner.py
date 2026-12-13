@@ -523,6 +523,14 @@ def test_when_the_run_failed_a_retry_cancelled_before_it_started_does_not_hide_t
     assert [c[3] for c in run.calls if c[2] == "get-run-output"] == ["7002"]
 
 
+def test_a_retry_that_never_started_does_not_stop_the_attempts_that_ran_being_ordered_by_attempt():
+    # Listed out of order, with the unstarted retry carrying neither attempt_number nor start_time.
+    ran = lambda n, start: {"run_id": 7100 + n, "attempt_number": n, "start_time": start,
+                            "state": {"life_cycle_state": "TERMINATED", "result_state": "FAILED"}}
+    unstarted = {"run_id": 7199, "state": {"life_cycle_state": "TERMINATED", "result_state": "CANCELED"}}
+    assert runner.last_attempt([ran(1, 200), ran(0, 100), unstarted], run_succeeded=False)["run_id"] == 7101
+
+
 def test_a_run_that_lists_no_task_runs_is_read_by_its_own_id(setup):
     run = databricks(LOADED, tasks=[])
     runner.step_notebook(setup.make(run))
