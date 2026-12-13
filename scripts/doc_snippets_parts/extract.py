@@ -120,8 +120,10 @@ def reaches_tree(value: str, tree: Path, cwd: Path, home: str) -> bool:
     is read only as the whole value. A variable inside the value and a hard link are not read."""
     windows = os.name == "nt"
     texts = {value.strip(" \"'`")}
+    # A flag's letters before a path, as -I in -I/work/kpi-store/include, or before C:\ on Windows.
+    flag = re.compile(r"^--?[A-Za-z]+(?=[\\/~]|[A-Za-z]:[\\/])" if windows else r"^--?[A-Za-z]+(?=[/~])")
     for item in filter(None, re.split(r"""[\s;,=|&"'`]""" if windows else r"""[\s:;,=|&"'`]""", value)):
-        texts.update({item, re.sub(r"^--?[A-Za-z]+(?=[\\/~])", "", item)})
+        texts.update({item, flag.sub("", item)})
     for text in texts:
         if re.match(r"~(?=[\\/]|$)", text):
             text = home + text[1:]

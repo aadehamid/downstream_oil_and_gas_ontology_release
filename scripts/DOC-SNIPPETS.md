@@ -437,7 +437,8 @@ disk ignores them. A variable whose value leads into the release either way does
 kept, and so is a variable that the block's context sets itself in `scripts/doc_snippets.toml`. The check does not
 expand a variable written inside a value, as a shell would. It reads a path with a space in it only when the path
 is the whole value. It does not find a hard link to a file of the release, a relative path written right after a
-flag's letters, or the release mounted a second time at another path.
+flag's letters, a flag written with `/`, as `/I` of a Windows compiler, or the release mounted a second time at
+another path.
 
 `databricks-free` is the one exception. Its blocks get the real home folder, because the sign-in of the
 Databricks command line is kept there. A block in that context can write to the real home folder, so write

@@ -995,8 +995,10 @@ def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp
     assert reaches_tree(str(Path("~", "kpi-store", "scripts")), tree, beside, str(home))
     assert reaches_tree(str(Path("..", "kpi-store", "scripts")), tree, beside, str(home))
     assert reaches_tree("--include=" + str(Path("..", "kpi-store")), tree, beside, str(home))
-    assert reaches_tree("-I" + str(tree / "include"), tree, beside, str(home))
-    assert reaches_tree(f"{tree}&{beside}", tree, beside, str(home))
+    assert reaches_tree("-I" + str(Path("~", "kpi-store", "include")), tree, beside, str(home))
+    assert reaches_tree(f"{Path('..', 'kpi-store')}&{Path('..', 'work')}", tree, beside, str(home))
+    if " " not in str(tree):        # a path with a space is read only as the whole value
+        assert reaches_tree("-I" + str(tree / "include"), tree, beside, str(home))
     # ~ is the home folder the check was given, not the one this process has.
     assert not reaches_tree(str(Path("~", "kpi-store")), tree, beside, str(beside))
     # A folder beside the tree, a name that only starts like it, words, a word with a colon, a path whose tail
