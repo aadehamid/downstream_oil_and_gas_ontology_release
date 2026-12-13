@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .extract import names_tree, no_git_env, tree_entries
+from .extract import names_tree, no_git_env, reaches_tree, tree_entries
 from .registry import NESTED, NESTED_FILE, Context, tree_module
 from .settings import settings_problem
 
@@ -288,15 +288,17 @@ class Runner:
 
     def env(self, instance) -> dict:
         """The environment of a block. It holds no variable of another context, no Git variable, no encoding
-        setting, and no variable whose value names the tree, so a block finds the tree only if its text says
-        where it is. PATH stays: the programs a block starts are found through it."""
+        setting, and no variable whose value names the tree, by its text or as a path on this disk, so a block
+        finds the tree only if its text says where it is. PATH stays: the programs a block starts are found
+        through it."""
         context = instance.context
         keep = set(context.needs_env) | set(context.pass_env)
         gates = self._gates()
         tree = {str(self.root), str(self.root.resolve())}
+        home = self.environ.get("USERPROFILE" if os.name == "nt" else "HOME") or os.path.expanduser("~")
         env = {k: v for k, v in no_git_env(self.environ).items()
                if (k not in gates or k in keep) and k not in ENCODING_VARIABLES
-               and (k.upper() == "PATH" or not names_tree(v, tree))}
+               and (k.upper() == "PATH" or not (names_tree(v, tree) or reaches_tree(v, self.root, instance.cwd, home)))}
         for name, source in context.set_env.items():
             env[name] = self.environ.get(source[4:], "") if source.startswith("env:") else source
         env.update(_uv_environment())

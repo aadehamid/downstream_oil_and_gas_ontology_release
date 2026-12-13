@@ -86,9 +86,7 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
     anywhere in the value as written, or in it or one of its items with . and .. resolved, must end where a folder's
     name ends. So kpi-store-local beside the tree kpi-store is another folder, and kpi-store-local/../kpi-store is
     the tree. On Windows the path is found in any case, with either slash or a run of them, and without the dots
-    and spaces that Windows drops from the end of a name. Only the text is read: a link, a mount or another name on
-    the disk that leads into a tree is not followed, as the plain text test before this one did not follow it
-    either."""
+    and spaces that Windows drops from the end of a name. Only the text is read: reaches_tree reads the disk."""
     patterns = []
     for tree in trees:
         parts = (re.sub(r"[\\/]+", "/", _without_device(tree)) if windows else tree).rstrip("/").split("/")
@@ -111,6 +109,32 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
                     return True
                 if windows and (not rest.lstrip(". ") or _NAME_ENDS.match(rest.lstrip("."))):
                     return True
+    return False
+
+
+def reaches_tree(value: str, tree: Path, cwd: Path, home: str) -> bool:
+    """True when the whole value, or an item of it, read as a path on this disk is the tree or a path inside it. An
+    item is also read without a leading flag, as /work/kpi-store/include in -I/work/kpi-store/include. A leading ~ is
+    home, a relative path starts at cwd, and links and junctions are followed. A folder is compared with the tree as
+    the disk sees it, so other capitals on a disk that ignores case lead into the tree too. A path with a space in it
+    is read only as the whole value. A variable inside the value and a hard link are not read."""
+    windows = os.name == "nt"
+    texts = {value.strip(" \"'`")}
+    # A flag's letters before a path, as -I in -I/work/kpi-store/include, or before C:\ on Windows.
+    flag = re.compile(r"^--?[A-Za-z]+(?=[\\/~]|[A-Za-z]:[\\/])" if windows else r"^--?[A-Za-z]+(?=[/~])")
+    for item in filter(None, re.split(r"""[\s;,=|&"'`]""" if windows else r"""[\s:;,=|&"'`]""", value)):
+        texts.update({item, flag.sub("", item)})
+    for text in texts:
+        if re.match(r"~(?=[\\/]|$)", text):
+            text = home + text[1:]
+        elif windows and re.match(r"[A-Za-z]:(?![\\/])", text):
+            continue        # a drive letter without a slash: a word, or a drive's own current folder
+        try:
+            path = Path(os.path.realpath(cwd / text))
+            if any(folder.exists() and os.path.samefile(folder, tree) for folder in (path, *path.parents)):
+                return True
+        except (OSError, ValueError):
+            continue
     return False
 
 

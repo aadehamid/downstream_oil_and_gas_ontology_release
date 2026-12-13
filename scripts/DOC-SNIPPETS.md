@@ -430,6 +430,16 @@ A context is the folder a block runs in. Nothing runs in the release itself: eac
 and a block's home folder is temporary too. No variable that names the release's folder reaches a block, and a
 link in the release is copied as the file it points to. A link that leads outside the release fails the block.
 
+The check reads a variable's value two ways. It reads the text, and it reads the whole value and each part of it as
+a path on this disk, a part also without a leading flag such as `-I`: `~` is the home folder, a relative path
+starts in the block's folder, links and junctions are followed, and other capitals count as the same name where the
+disk ignores them. A variable whose value leads into the release either way does not reach the block. `PATH` is
+kept, and so is a variable that the block's context sets itself in `scripts/doc_snippets.toml`. The check does not
+expand a variable written inside a value, as a shell would. It reads a path with a space in it only when the path
+is the whole value. It does not find a hard link to a file of the release, a relative path written right after a
+flag's letters, a flag written with `/`, as `/I` of a Windows compiler, or the release mounted a second time at
+another path.
+
 `databricks-free` is the one exception. Its blocks get the real home folder, because the sign-in of the
 Databricks command line is kept there. A block in that context can write to the real home folder, so write
 its commands with that in mind.

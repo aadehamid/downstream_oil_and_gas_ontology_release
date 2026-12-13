@@ -965,6 +965,69 @@ def _can_link():
 needs_links = pytest.mark.skipif(not _can_link(), reason="this account cannot make a symbolic link")
 
 
+# -- a value that leads into the tree by another name
+
+
+def _disk_ignores_case(folder: Path) -> bool:
+    (folder / "probe").touch()
+    return (folder / "PROBE").exists()
+
+
+@needs_links
+def test_a_variable_that_leads_into_the_tree_through_a_link_does_not_reach_a_block(tmp_path):
+    (tmp_path / "tree").mkdir()
+    (tmp_path / "scripts-link").symlink_to(tmp_path / "tree", target_is_directory=True)
+    (tmp_path / "elsewhere").mkdir()
+    show = "print(os.environ.get('DOC_TEST_LINK'), os.environ.get('DOC_TEST_ELSEWHERE') is not None)"
+    text = fence("python run=scratch", "import os", show) + fence("text expect", "None True")
+    environ = {"DOC_TEST_LINK": str(tmp_path / "scripts-link" / "data"), "DOC_TEST_ELSEWHERE": str(tmp_path / "elsewhere")}
+    assert check(tmp_path, text, environ=environ).failures == []
+
+
+def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp_path, monkeypatch):
+    from doc_snippets_parts.extract import reaches_tree
+    home = tmp_path / "home"
+    tree, beside = home / "kpi-store", home / "work"
+    (tree / "scripts").mkdir(parents=True)
+    beside.mkdir()
+    # The check itself runs in the release folder, so a drive-relative word would resolve into it.
+    monkeypatch.chdir(tree)
+    assert reaches_tree(str(Path("~", "kpi-store", "scripts")), tree, beside, str(home))
+    assert reaches_tree(str(Path("..", "kpi-store", "scripts")), tree, beside, str(home))
+    assert reaches_tree("--include=" + str(Path("..", "kpi-store")), tree, beside, str(home))
+    assert reaches_tree("-I" + str(Path("~", "kpi-store", "include")), tree, beside, str(home))
+    assert reaches_tree(f"{Path('..', 'kpi-store')}&{Path('..', 'work')}", tree, beside, str(home))
+    if " " not in str(tree):        # a path with a space is read only as the whole value
+        assert reaches_tree("-I" + str(tree / "include"), tree, beside, str(home))
+    # ~ is the home folder the check was given, not the one this process has.
+    assert not reaches_tree(str(Path("~", "kpi-store")), tree, beside, str(beside))
+    # A folder beside the tree, a name that only starts like it, words, a word with a colon, a path whose tail
+    # matches the tree, a folder that ends in ~ and a drive letter without a slash are not the tree.
+    assert not reaches_tree(str(Path("~", "work")), tree, beside, str(home))
+    assert not reaches_tree(str(Path("..", "kpi-store-local")), tree, beside, str(home))
+    assert not reaches_tree("yes 3 --verbose build:123 jdbc:databricks:x", tree, beside, str(home))
+    assert not reaches_tree("https://example.org" + tree.as_posix(), tree, beside, str(home))
+    assert not reaches_tree(str(beside / "backup~" / "kpi-store"), tree, beside, str(home))
+    drive = tree.drive.rstrip(":") or "c"
+    assert not reaches_tree(f"{drive}:scripts x{drive}:123", tree, beside, str(home))
+
+
+def test_a_path_with_a_space_is_read_as_the_whole_value(tmp_path):
+    from doc_snippets_parts.extract import reaches_tree
+    tree = tmp_path / "Jo Smith" / "kpi-store"
+    tree.mkdir(parents=True)
+    assert reaches_tree(f'"{tree / "scripts"}"', tree, tmp_path, str(tmp_path))
+    assert reaches_tree(str(tree), tree, tmp_path, str(tmp_path))
+
+def test_the_tree_in_other_capitals_is_the_tree_where_the_disk_ignores_case(tmp_path):
+    from doc_snippets_parts.extract import reaches_tree
+    if not _disk_ignores_case(tmp_path):
+        pytest.skip("this disk tells capitals apart, so other capitals name another folder")
+    tree = tmp_path / "kpi-store"
+    (tree / "scripts").mkdir(parents=True)
+    assert reaches_tree(str(tmp_path / "KPI-Store" / "Scripts"), tree, tmp_path, str(tmp_path))
+
+
 @needs_links
 def test_a_link_inside_the_tree_is_copied_as_what_it_points_to(tmp_path):
     """Copied as a link, it pointed back into the tree, and a block that wrote through it changed the tree."""
