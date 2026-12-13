@@ -2952,8 +2952,8 @@ Your copy is the master of the ontology: every change you apply stays in it. A n
 - **Which files are tools.** The new release lists them in `kpi_store/upgrade-paths.txt`. Every other file is content. A content file that the new release changes takes the new version when your copy left it as shipped, and keeps your version when your copy changed it (KPI-DEC-0006). A file that a line starting with `!` takes out of the list is content too. A content file that is new in the new release is added.
 - **A table whose columns changed on both sides stops the upgrade.** When the new release changes the columns of a table (a `.csv` file) that your copy changed too, such as a source table that a correction changed, your change cannot be kept as it is. The upgrade stops, names the table and changes nothing. Make the change again in the new format: replace the release with the new zip, as the runbook's "Replace the release with a newer zip" says, then let the runner cut the correction again from a new report, and propose and apply a change from a form again from its form.
 - **A tool file your changes edited gets both changes.** The apply command edits some tool files, such as the tables in `business_architecture/ontology/release/build_module.py` that list the modules. Git merges the new release's changes with yours, line by line. When both changed the same lines, the upgrade stops, names the files and changes nothing.
-- **The KPI intake pack is built again.** Its pick lists name the release. When you changed a pick list, as `kpi-intake/README.md` says, the pack is content you changed, and it keeps the old release's name through the merge. So the upgrade builds the pack again with the new tools, before the check. When the pack changed, it commits the pack as `Rebuild the KPI intake pack for <the newer release>`, after the merge commit. Your changes to the lists stay.
-- **Nothing changes until the check passes.** The command merges in a temporary copy, outside your folder, and runs the full check there. Only when the merge and the check pass does your folder move to the merged commit. It then tags the commit the new tools came from, `kpi-store-<version>-tools`, and the next upgrade starts from that tag.
+- **The KPI intake pack is built again.** Its pick lists name the release. A cut, an applied form and a changed pick list (as `kpi-intake/README.md` says) each rebuild the pack. The pack is then content you changed, and it keeps the old release's name through the merge. So the upgrade builds the pack again with the new tools, before the check. When the pack changed, the upgrade commits it as `Rebuild the KPI intake pack for <the newer release>`, after the merge commit. Your changes to the lists stay. The pack's build needs the Python packages rdflib and openpyxl, as a cut does.
+- **Nothing changes until the check passes.** The command merges in a temporary copy, outside your folder, and runs the full check there. Only when the merge, the pack's build and the check pass does your folder move to the last commit of the temporary copy. It then tags the commit the new tools came from, `kpi-store-<version>-tools`, and the next upgrade starts from that tag.
 
 The upgrade needs the release folder in Git, as the runbook's "Keep the release folder in Git" says, with every change committed. A copy you never changed can be replaced by the new zip instead, as the runbook's "Replace the release with a newer zip" says.
 
@@ -3003,6 +3003,7 @@ The upgrade needs the release folder in Git, as the runbook's "Keep the release 
      0 new files added
      2 content files you left as shipped, which take the new version: kpi-intake/pick-lists.json, release.json
      0 content files the new release changes, which keep your version
+   The KPI intake pack is built again in the merged copy, and committed when it changed.
    This was the plan only. Nothing was changed.
    ```
 
@@ -3021,7 +3022,7 @@ The upgrade needs the release folder in Git, as the runbook's "Keep the release 
 
    When the upgrade stops, the message says why, and your folder is as it was. A message that names files changed on both sides, or a failed check, goes to the release's team with the files or the log it names.
 
-4. See the merge commit and the tag. When you changed a pick list, the last commit is `Rebuild the KPI intake pack for <the newer release>`, and the merge commit is the one before it.
+4. See the merge commit and the tag. When the upgrade built the pack again and it changed, the last commit is `Rebuild the KPI intake pack for <the newer release>`, and the merge commit is the one before it.
 
    ```powershell run=upgrade
    git --no-pager log --oneline -1
