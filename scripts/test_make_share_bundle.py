@@ -369,19 +369,19 @@ def ontology_guide_command(needle):
 @pytest.mark.parametrize("old_moved", [False, True], ids=["old-versions-beside", "old-versions-in-previous"])
 @pytest.mark.parametrize("kpi_newest", ["1.10.0", "1.9.1-correction.1"])
 def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_included(tmp_path, kpi_newest, old_moved):
-    """Each module's newest version, by release/newest.py's order, is the one the guide's crack-spreads script
-    loads and its manifest check reads. A cut writes a correction version, such as 1.2.1-correction.10 after
-    1.2.1-correction.9, for some modules and leaves the others; a release writes a plain one, such as 1.10.0 after
-    1.9.0. Each pair is in the wrong order as text, so a sort of the names fails. Both then
+    """Each module's newest version, in release/newest.py's order, is the one the guide's crack-spreads script
+    loads, and the manifest check reads every kpi version folder there is. A cut writes a correction version, such
+    as 1.2.1-correction.10 after 1.2.1-correction.9, for some modules and leaves the others; a release writes a plain
+    one, such as 1.10.0 after 1.9.0. Each pair is in the wrong order as text, so a sort of the names fails. Both then
     move the old version to releases/previous/ (kpi_store/cut.py). The small tree here holds a corrected module,
-    kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. Only
-    the newest kpi's manifest matches its files, so the check proves it reads kpi's newest folder."""
+    kpi at kpi_newest, and a module no change touched, with the old versions beside the new ones or moved. A
+    build that stopped part way leaves a version folder with no manifest, which is no package and is passed over.
+    The tree is the copy the guide's "Copy the ontology" gives a teammate: releases/ and no scripts, so neither
+    command may need release/newest.py."""
     pytest.importorskip("rdflib")
     import hashlib
     import json
     ontology = tmp_path / O
-    (ontology / "release").mkdir(parents=True)
-    shutil.copy(ROOT / O / "release" / "newest.py", ontology / "release" / "newest.py")
     versions = {"core": ["2.4.0"], "data-product": ["1.2.0", "1.2.1-correction.9", "1.2.1-correction.10"],
                 "kpi": ["1.9.0", kpi_newest]}
     (ontology / "releases" / "previous").mkdir(parents=True)
@@ -392,11 +392,12 @@ def test_the_ontology_guide_reads_each_modules_newest_version_a_correction_inclu
             (folder / f"{module}.ttl").write_text(f'<urn:{module}> <urn:version> "{version}" .\n', encoding="utf-8")
             (folder / "CHANGELOG.md").write_text(f"# {module} {version}\n", encoding="utf-8")
             files = {name: hashlib.sha256((folder / name).read_bytes()).hexdigest()
-                     if (module, version) == ("kpi", newest) else "0" * 64 for name in (f"{module}.ttl", "CHANGELOG.md")}
+                     for name in (f"{module}.ttl", "CHANGELOG.md")}
             (folder / "manifest.json").write_text(json.dumps({"files": files}), encoding="utf-8")
             if version != newest and old_moved:
                 (ontology / "releases" / "previous" / module).mkdir(exist_ok=True)
                 shutil.move(folder, ontology / "releases" / "previous" / module / version)
+    (ontology / "releases" / "data-product" / "1.2.1-correction.11").mkdir()
 
     script = ontology_guide_command("crack.rq <<'EOF'")
     code = script.split("<<'EOF'\n", 1)[1].rsplit("EOF", 1)[0]
