@@ -55,20 +55,16 @@ SKILLS = os.path.join(ss.REPO, "skills")  # the release ships the rdf-store skil
 # ---------- what the newest releases hold ----------
 
 def held(releases=None):
-    """True when the newest version folder of some module holds package graphs, read from its manifest.json with the
+    """True when the newest released package of some module holds package graphs, read from its manifest.json with the
     standard library only, so a caller can plan the load without rdflib. load reads the catalog itself."""
     releases = releases or RELEASES
     if not os.path.isdir(releases):
         return False
     for module in sorted(os.listdir(releases)):
-        folder = os.path.join(releases, module)
-        versions = [v for v in os.listdir(folder) if ss.release_newest.version_key(v)] if os.path.isdir(folder) else []
+        versions = ss.release_newest.released_versions(os.path.join(releases, module))
         if not versions:
             continue
-        manifest = os.path.join(folder, max(versions, key=ss.release_newest.version_key), "manifest.json")
-        if not os.path.isfile(manifest):
-            continue
-        with open(manifest, encoding="utf-8") as f:
+        with open(os.path.join(releases, module, versions[-1], "manifest.json"), encoding="utf-8") as f:
             if ss.extra_graph_files(module, json.load(f)):
                 return True
     return False
