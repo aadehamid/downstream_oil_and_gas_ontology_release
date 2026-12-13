@@ -1,7 +1,8 @@
 """The cut tool. Every cut runs on a temporary copy of this tree's ontology folder, never on the tree itself.
 
-fixtures/cut/discovery-report.json is the report the comparison writes for the made-up sandbox workspace
-(support.sandbox) against this release, with no decision yet. The expected values below are written by hand.
+kpi_store/examples/cut/discovery-report.json is the report the comparison writes for the made-up sandbox workspace
+(support.sandbox) against this release, with no decision yet. It ships with the release, because the guides run the
+cut on it. The expected values below are written by hand.
 """
 import datetime as dt
 import hashlib
@@ -16,7 +17,7 @@ import pytest
 from kpi_store import compare, cut, discovery, ontology_view as ov, report as rep
 from kpi_store.tests import support
 
-REPORT = support.FIXTURES / "cut" / "discovery-report.json"
+REPORT = support.ROOT / "kpi_store" / "examples" / "cut" / "discovery-report.json"
 ONTOLOGY = Path("business_architecture") / "ontology"
 RUN = "20261111T120000Z-0a1b2c3d"
 RECORD = ONTOLOGY / "discovery-runs" / f"{RUN}.md"
