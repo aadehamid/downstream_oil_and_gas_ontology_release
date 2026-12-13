@@ -984,25 +984,38 @@ def test_a_variable_that_leads_into_the_tree_through_a_link_does_not_reach_a_blo
     assert check(tmp_path, text, environ=environ).failures == []
 
 
-def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp_path):
+def test_a_path_that_leads_into_the_tree_by_another_form_is_read_on_the_disk(tmp_path, monkeypatch):
     from doc_snippets_parts.extract import reaches_tree
-    home = tmp_path / "Jo Smith"
+    home = tmp_path / "home"
     tree, beside = home / "kpi-store", home / "work"
     (tree / "scripts").mkdir(parents=True)
     beside.mkdir()
+    # The check itself runs in the release folder, so a drive-relative word would resolve into it.
+    monkeypatch.chdir(tree)
     assert reaches_tree(str(Path("~", "kpi-store", "scripts")), tree, beside, str(home))
     assert reaches_tree(str(Path("..", "kpi-store", "scripts")), tree, beside, str(home))
     assert reaches_tree("--include=" + str(Path("..", "kpi-store")), tree, beside, str(home))
     assert reaches_tree("-I" + str(tree / "include"), tree, beside, str(home))
-    assert reaches_tree(f'"{tree / "scripts"}"', tree, beside, str(home))      # a space in the path
-    assert reaches_tree(f"{beside}&{tree}", tree, beside, str(home))
+    assert reaches_tree(f"{tree}&{beside}", tree, beside, str(home))
     # ~ is the home folder the check was given, not the one this process has.
     assert not reaches_tree(str(Path("~", "kpi-store")), tree, beside, str(beside))
-    # A folder beside the tree, a name that only starts like it, words and a word with a colon are not the tree.
+    # A folder beside the tree, a name that only starts like it, words, a word with a colon, a path whose tail
+    # matches the tree, a folder that ends in ~ and a drive letter without a slash are not the tree.
     assert not reaches_tree(str(Path("~", "work")), tree, beside, str(home))
     assert not reaches_tree(str(Path("..", "kpi-store-local")), tree, beside, str(home))
     assert not reaches_tree("yes 3 --verbose build:123 jdbc:databricks:x", tree, beside, str(home))
-    assert not reaches_tree(f"{tree.drive or 'c'}:scripts", tree, beside, str(home))
+    assert not reaches_tree("https://example.org" + tree.as_posix(), tree, beside, str(home))
+    assert not reaches_tree(str(beside / "backup~" / "kpi-store"), tree, beside, str(home))
+    drive = tree.drive.rstrip(":") or "c"
+    assert not reaches_tree(f"{drive}:scripts x{drive}:123", tree, beside, str(home))
+
+
+def test_a_path_with_a_space_is_read_as_the_whole_value(tmp_path):
+    from doc_snippets_parts.extract import reaches_tree
+    tree = tmp_path / "Jo Smith" / "kpi-store"
+    tree.mkdir(parents=True)
+    assert reaches_tree(f'"{tree / "scripts"}"', tree, tmp_path, str(tmp_path))
+    assert reaches_tree(str(tree), tree, tmp_path, str(tmp_path))
 
 def test_the_tree_in_other_capitals_is_the_tree_where_the_disk_ignores_case(tmp_path):
     from doc_snippets_parts.extract import reaches_tree

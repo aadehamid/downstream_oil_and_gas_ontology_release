@@ -113,24 +113,20 @@ def names_tree(value: str, trees, windows: bool = os.name == "nt") -> bool:
 
 
 def reaches_tree(value: str, tree: Path, cwd: Path, home: str) -> bool:
-    """True when the value, or an item of it, read as a path on this disk is the tree or a path inside it. A path
-    is read from each place one may start in an item, as after a flag's letters in -I/work/kpi-store/include. A
-    leading ~ is home, a relative path starts at cwd, and links and junctions are followed. A folder is compared
-    with the tree as the disk sees it, so other capitals on a disk that ignores case lead into the tree too. A
-    variable inside the value, a hard link and a relative path right after a flag's letters are not read."""
+    """True when the whole value, or an item of it, read as a path on this disk is the tree or a path inside it. An
+    item is also read without a leading flag, as /work/kpi-store/include in -I/work/kpi-store/include. A leading ~ is
+    home, a relative path starts at cwd, and links and junctions are followed. A folder is compared with the tree as
+    the disk sees it, so other capitals on a disk that ignores case lead into the tree too. A path with a space in it
+    is read only as the whole value. A variable inside the value and a hard link are not read."""
     windows = os.name == "nt"
-    # A drive letter starts a path only with a slash after it: c:123 is a word, and C: alone is another folder.
-    starts = re.compile(r"[\\/~]|[A-Za-z]:(?=[\\/])" if windows else r"[/~]")
-    # The whole value is read too, from each path start in it, so a path with a space in it is read whole.
-    texts = {value.strip(" \"'"), *(value[m.start():].strip(" \"'") for m in starts.finditer(value))}
+    texts = {value.strip(" \"'`")}
     for item in filter(None, re.split(r"""[\s;,=|&"'`]""" if windows else r"""[\s:;,=|&"'`]""", value)):
-        texts.add(item)
-        texts.update(item[m.start():] for m in starts.finditer(item))
+        texts.update({item, re.sub(r"^--?[A-Za-z]+(?=[\\/~])", "", item)})
     for text in texts:
         if re.match(r"~(?=[\\/]|$)", text):
             text = home + text[1:]
         elif windows and re.match(r"[A-Za-z]:(?![\\/])", text):
-            continue        # a drive's own current folder, which only the shell knows
+            continue        # a drive letter without a slash: a word, or a drive's own current folder
         try:
             path = Path(os.path.realpath(cwd / text))
             if any(folder.exists() and os.path.samefile(folder, tree) for folder in (path, *path.parents)):
