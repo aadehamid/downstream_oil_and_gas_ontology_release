@@ -4,7 +4,7 @@ DS_Business_Process is a reference ontology for downstream oil and gas. It descr
 
 Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the issue date 2026-12-10. The GitHub release was published on 2026-12-12. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
 
-To run or change the release, follow the [operator handout](HANDOUT.md). To see the ontology first, open one of the offline viewers. To request a measure or a change, start in the bundle's `intake/` folder.
+To run or change the release, follow the [operator handout](HANDOUT.md). To see the ontology first, open one of the offline viewers. To request a measure or a change, start in the bundle's `intake/` folder. For a tour of what each folder holds, read the [folder walkthrough](CODE-WALKTHROUGH.md).
 
 ## Use the ontology
 
