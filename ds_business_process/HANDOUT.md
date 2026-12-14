@@ -13,14 +13,14 @@ Find your case in the table, then follow what its row names, from its first step
 | Your case | How you know it | Follow |
 | --- | --- | --- |
 | Look up a process, measure or relationship | You have an assembled bundle with the folders `viewer/` and `horoi_viewer/` | Open `viewer/index.html` or `horoi_viewer/index.html` in a browser. Check the source commit and package versions that the page shows. [Viewer guide](batches/B69-offline-viewer/README.md) |
-| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5 |
+| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5. Step 4 needs the source checkout and the assembled bundle. If you have only the shared intake folder, do steps 1 and 3. Then move the filled form to `2-ready-for-check` for your ontology maintainer to check, as the folder's `READ-ME.txt` says |
 | Build a preview from source | You have a clean Git checkout of the source commit, and no assembled preview of it | [Assemble and check the preview](#assemble-and-check-the-preview) |
 | Compare an updated bundle with the one you use | You received a new bundle, and you still have the bundle that you use | [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 | Carry intake settings forward from 1.2 | Your team changed the intake settings of a 1.2 checkout | [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2) |
 | Try loading a copy into a test store | You have a checked preview and test servers that you may empty | [Rehearse a store load](#rehearse-a-store-load) |
 | Give readers the viewers and forms of a new preview | A new preview passed every step of [Assemble and check the preview](#assemble-and-check-the-preview) | [Refresh the files people use](#refresh-the-files-people-use) |
 
-You are done when you know which row is yours. If no row fits, or two rows seem to fit, ask the release owner before you run anything.
+You are done when you know which row is yours. If no row fits, ask the release owner before you run anything.
 
 ## What is inside the release
 
@@ -111,7 +111,7 @@ These steps build a file preview from the source commit and check it. No step op
 
    You are done when the build and the check end without an error. [Build the offline forms](intake/README.md#build-the-offline-forms)
 
-This task is done when the assembly, the replay and the rights check pass, and each viewer and form pack that you built verifies against the same index. Stage the skills and run the projection only when a rehearsal needs them. [Rehearse a store load](#rehearse-a-store-load)
+This task is done when the assembly, the replay and the rights check pass, and each viewer and form pack that you built verifies against the same index. This task does not stage the skills or build the projection. [Rehearse a store load](#rehearse-a-store-load) does both. A complete bundle also holds the staged skills and the projection output, as the [release overview](README.md#what-the-bundle-contains) lists.
 
 ## Request an ontology change
 
@@ -130,7 +130,7 @@ Steps 1 to 5 are for the person who requests the change. Steps 6 to 9 are for th
 
    You are done when the command ends without an error. Use this pack, and the same deployment file, in steps 3 and 4. [Build a pack for a deployment](intake/README.md#build-a-pack-for-a-deployment)
 
-3. Open the form, as the browser form or the workbook, from the bundle's `intake/` folder or from your deployment's pack. Fill it as the [offline form guide](intake/how-to-use-the-form.html) says:
+3. Open the form, as the browser form or the workbook, from the bundle's `intake/` folder, from the `the-form` folder of your team's shared intake folder, or from your deployment's pack. Fill it as the [offline form guide](intake/how-to-use-the-form.html) says:
 
    - Use the terms and identifiers that the form offers.
    - If a choice you need is missing, use the form's missing-item option and explain what you need. If the form has no such option, record the requirement with the maintainer.
@@ -183,7 +183,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
 **Warning: the Neo4j and Fuseki rehearsals reset the stores that they load.** Use servers reserved for this rehearsal, and never a store that holds data you need.
 
-1. Prepare the checkout, the bundle and the operator directory, as the runbook's [Prepare the checkout and operator workspace](projection/ontology-stores-runbook.md#prepare-the-checkout-and-operator-workspace) says. It names Java 21 or later and the pinned ROBOT and Fuseki jars. It points to the [projection guide](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases) for the Neo4j and plugin versions.
+1. Prepare the checkout, the bundle and the operator directory, as the runbook's [Prepare the checkout and operator workspace](projection/ontology-stores-runbook.md#prepare-the-checkout-and-operator-workspace) says. It lists the tools: Java 21 or later, the pinned ROBOT and Fuseki jars, and Neo4j with its plugins. It points to the [projection guide](projection/README.md) for the pinned versions.
 
    You are done when every tool is in the operator directory and the checkout matches the source commit of the index.
 
@@ -243,7 +243,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
    The command loads the source, copies it to the target, compares the two graph hashes, and then deletes the rehearsal data from both databases.
 
-   You are done when the command ends without an error and `rehearsal.json` and the projection reports are kept. Dispose of both test servers.
+   You are done when the command ends without an error, and `rehearsal.json`, the projection reports, `neo4j-source-check.json` and `neo4j-copy-check.json` are kept in `$neo4j_work`. Step 9 needs the two check files. Then dispose of both test servers.
 
 7. Rehearse the Fuseki load and reset. Set `fuseki_work` to a new operator directory. The command starts and stops its own in-memory dataset.
 
@@ -298,13 +298,13 @@ These steps give readers the viewers and forms of a new preview that passed [Ass
 
    You are done when every check passes.
 
-3. If your team uses a shared intake folder, copy the new forms and guide to it. Set `pack` to the verified pack and `place` to the existing directory on the team's shared drive.
+3. If your team uses a shared intake folder, copy the new forms and guide to it. Set `pack` to the verified pack. Set `place` to the existing directory on the team's shared drive that holds the `KPI-intake` folder, not to `KPI-intake` itself. The command writes into `$place/KPI-intake`.
 
    ```sh excerpt=ds_business_process/intake/README.md
    python3 ds_business_process/intake/folders.py "$place" --pack "$pack"
    ```
 
-   You are done when the command ends without an error. It also refreshes `READ-ME.txt`. [Set up a shared intake folder](intake/README.md#set-up-a-shared-intake-folder)
+   You are done when the command ends without an error and prints the path of the team's existing `KPI-intake` folder. It also refreshes `READ-ME.txt`. [Set up a shared intake folder](intake/README.md#set-up-a-shared-intake-folder)
 
 4. Keep the preview index with the bundle, so that a reader can find the source commit and package versions. Keep the earlier pack and its index for the forms that are still in progress.
 
@@ -323,7 +323,7 @@ The predecessor handout describes the original installation and runner. The 1.0 
 | 2. Load the stores for the first time | Rehearse the load with disposable stores. Target-environment access and the first Databricks load belong to the release owner's approved procedure. [Rehearse a store load](#rehearse-a-store-load) |
 | 3. Make an everyday change with a form | Choose a form, verify its package and settings, and save the checked request. [Request an ontology change](#request-an-ontology-change) |
 | 4. Add a module | Check which module owns the meaning before using the new-module form. [Route the request](HOW-TO-UPDATE.md#route-the-request) |
-| 5. Let an AI help | Treat drafted answers as proposals and check the evidence, requested meaning and authority through the intake review. The deployment-specific provider and proposal automation still need migration. [Intake and modeling gaps](KNOWN-OPEN-ITEMS.md#intake-and-modeling-gaps) |
+| 5. Let an AI help | Treat drafted answers as proposals and check the evidence, requested meaning and authority through the intake review. The suggestion and specialist-draft commands use the current provider adapter. Their live endpoint and authentication rehearsal is still open. [Earlier AI intake workflows](intake/README.md#trace-the-earlier-ai-intake-workflows) · [Intake and modeling gaps](KNOWN-OPEN-ITEMS.md#intake-and-modeling-gaps) |
 | 6. Check the release and recover | Verify a replacement bundle on its own. Retain the earlier verified bundle and compare both selections before changing what users receive. [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 | 7. Replace what a store holds, or reset every store | Use the dedicated local Fuseki procedure to compare and replace a named dataset. Follow the scoped reset and discard the test stores when the rehearsal ends. The target reset and recovery procedure needs its own verification. [Replace a dedicated dataset](projection/README.md#replace-a-release-in-the-dedicated-fuseki-dataset) · [Open store procedures](KNOWN-OPEN-ITEMS.md#store-and-deployment-gaps) |
 | 8. Upgrade the tools from a newer release | Retain the earlier checkout and reconcile changed deployment settings and requests with the new pack. [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2) |
