@@ -274,6 +274,53 @@ def test_a_folder_in_or_around_the_release_is_refused(tmp_path):
             msb.main(src, dst, replace=True)
 
 
+def git_copy(root, files):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    release(root, files)
+    for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "r"]):
+        subprocess.run(["git", "-C", str(root), *args], check=True, env=env, capture_output=True)
+    return root
+
+
+def test_the_note_names_a_changed_check_a_deleted_file_and_a_copy_with_no_commit(tmp_path, capsys):
+    src = git_copy(tmp_path / "release", {"README.md": "# r\n", "kpi_store/runner.py": "x = 1\n"})
+    (src / "scripts" / "check.sh").write_text("echo changed\n", encoding="utf-8")
+    (src / "kpi_store" / "runner.py").unlink()
+    msb.main(src, tmp_path / "a")
+    assert ("shipped with changes that are not committed (2): kpi_store/runner.py, scripts/check.sh"
+            in capsys.readouterr().out)
+    fresh = release(tmp_path / "fresh", {"README.md": "# r\n"})
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    for args in (["init", "-q"], ["add", "-A"]):
+        subprocess.run(["git", "-C", str(fresh), *args], check=True, env=env)
+    msb.main(fresh, tmp_path / "b")
+    out = capsys.readouterr().out
+    assert "at commit no commit yet" in out and "not committed (2): README.md, scripts/check.sh" in out
+
+
+def test_a_broken_git_folder_inside_another_copy_stops_the_run(tmp_path):
+    outer = git_copy(tmp_path / "outer", {"x.md": ""})
+    src = release(outer / "release", {"README.md": "# r\n", ".git/HEAD": "ref\n"})
+    with pytest.raises(SystemExit, match="Git could not list the files it tracks"):
+        msb.main(src, tmp_path / "shared")
+
+
+def test_a_link_or_a_drive_top_is_refused_as_the_new_folder(tmp_path):
+    src = release(tmp_path / "release", {"README.md": "# r\n"})
+    keep = tmp_path / "keep"
+    keep.mkdir()
+    (keep / "mine.txt").write_text("mine\n", encoding="utf-8")
+    try:
+        (tmp_path / "shared").symlink_to(keep, target_is_directory=True)
+    except OSError:
+        pytest.skip("this account cannot make a link")
+    with pytest.raises(SystemExit, match="is a link"):
+        msb.main(src, tmp_path / "shared", replace=True)
+    assert made(keep) == ["mine.txt"]
+    with pytest.raises(SystemExit, match="top of a drive"):
+        msb.main(src, Path(tmp_path.anchor), replace=True)
+
+
 def test_a_zip_that_differs_from_the_folder_stops_the_run(tmp_path, monkeypatch):
     src = release(tmp_path / "release", {"README.md": "# r\n"})
     real = shutil.make_archive

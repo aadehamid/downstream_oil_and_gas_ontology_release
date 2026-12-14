@@ -88,6 +88,12 @@ def _git(root, *args):
     return done.stdout.decode("utf-8", "replace") if done.returncode == 0 else None
 
 
+def is_git_copy(root):
+    """True when Git reads root as the top folder of a copy, so a broken .git inside another copy is not one."""
+    top = _git(root, "rev-parse", "--show-toplevel")
+    return top is not None and Path(top.strip()).resolve() == Path(root).resolve()
+
+
 def walk(root):
     """Every file under root, as a path relative to it with forward slashes, outside .git."""
     for p in sorted(Path(root).rglob("*")):
@@ -100,9 +106,9 @@ def files(root):
     the files Git tracks, so a file it does not track, such as a local settings file, never ships; a copy whose files
     Git cannot list stops the run. In a plain folder they are every file outside .git."""
     root = Path(root)
-    if not (root / ".git").exists():
+    if not os.path.lexists(root / ".git"):
         return list(walk(root))
-    tracked = _git(root, "ls-files", "-z")
+    tracked = _git(root, "ls-files", "-z") if is_git_copy(root) else None
     if tracked is None:
         sys.exit(f"{root} holds .git, and Git could not list the files it tracks: Git is not installed, or the copy is "
                  f"broken or not trusted (git config --global --add safe.directory). Give a clean copy instead, such as "
@@ -110,12 +116,13 @@ def files(root):
     return sorted(p for p in tracked.split("\0") if p and (root / p).is_file())
 
 
-def uncommitted(root):
-    """The shipped files of the Git copy root whose content on disk is not the last commit's."""
-    if not (root / ".git").exists():
-        return []
-    changed = _git(root, "diff", "--name-only", "-z", "HEAD", "--") or ""
-    return sorted(p for p in changed.split("\0") if p and wanted(p) and (root / p).is_file())
+def uncommitted(root, shipped):
+    """The files of the Git copy root that ship, or would have shipped, with content that is not the last commit's:
+    changed, added or deleted. With no commit yet, every file shipped."""
+    if _git(root, "rev-parse", "-q", "--verify", "HEAD") is None:
+        return sorted(p for p in shipped if wanted(p) or p == "scripts/check.sh")
+    changed = _git(root, "diff", "--name-only", "--no-renames", "-z", "HEAD", "--") or ""
+    return sorted(p for p in changed.split("\0") if p and (wanted(p) or p == "scripts/check.sh"))
 
 
 def wanted(path):
@@ -338,8 +345,15 @@ def _put_in_place(made, new, dst, archive, old):
 
 
 def main(src, dst, replace=False, forbid=()):
-    src, dst = Path(src).resolve(), Path(dst).resolve()
+    # The new folder is read as given, not through a link: --replace must replace the link, not the folder it leads to.
+    src, dst = Path(src).resolve(), Path(os.path.abspath(dst))
+    if not dst.name:
+        sys.exit(f"{dst} is the top of a drive. Name a new folder.")
     archive = dst.with_name(dst.name + ".zip")
+    if any(there.is_symlink() or (hasattr(there, "is_junction") and there.is_junction()) for there in (dst, archive)):
+        sys.exit(f"{dst} or {archive} is a link. Name a new folder.")
+    dst = dst.parent.resolve() / dst.name
+    archive = dst.with_name(archive.name)
     if not (src / "scripts" / "check.sh").is_file():
         sys.exit(f"{src} is not a release folder: it holds no scripts/check.sh.")
     if dst == src or dst in src.parents or src in dst.parents:
@@ -374,10 +388,10 @@ def main(src, dst, replace=False, forbid=()):
     finally:
         shutil.rmtree(work, ignore_errors=True)
     total = sum(1 for _ in walk(dst))
-    if (src / ".git").exists():
-        commit = (_git(src, "rev-parse", "--short", "HEAD") or "no commit").strip()
+    if os.path.lexists(src / ".git"):
+        commit = (_git(src, "rev-parse", "--short", "HEAD") or "no commit yet").strip()
         print(f"made from the files Git tracks in {src}, at commit {commit}")
-        loose = uncommitted(src)
+        loose = uncommitted(src, shipped)
         if loose:
             print(_listed(f"shipped with changes that are not committed ({len(loose)})", loose))
     print(f"copied {count} files to {dst} and wrote {archive}")
