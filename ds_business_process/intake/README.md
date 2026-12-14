@@ -5,6 +5,10 @@ the ontology. See the [offline guide](how-to-use-the-form.html) for the steps.
 Build the pack and check answers from the 1.0 source and the selected release
 packages. Both commands run on local files.
 
+If you start from the release ZIP, get the source checkout first. This guide's
+commands call scripts under `ds_business_process/` in the source checkout. To
+get it, clone the repository and check out the tag `downstream-ontology-1.0.0`.
+
 ## Build the pick lists
 
 Build the intake choices from the reviewed 1.0 package index. Use the same
