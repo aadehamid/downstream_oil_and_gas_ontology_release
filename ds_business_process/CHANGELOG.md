@@ -9,6 +9,7 @@ A patch release that adds and updates documents. The ontology and the module pac
 - [patch] **Entry page.** The page states that 1.0.0 was issued. Its bundle table lists the package index, the release approval and the process-authority files. A new section names the two check scripts.
 - [patch] **Release changelog.** This page.
 - [patch] **Folder walkthrough.** A new page says what each folder holds, what it does, which command uses it and whether you edit it.
+- [patch] **Predecessor trace.** A new page lists every section that maps a 1.2 document, program, setting or record to its place in 1.0, so a reader who starts from 1.2 finds them in one place.
 
 ## 1.0.0 (2026-12-10)
 
