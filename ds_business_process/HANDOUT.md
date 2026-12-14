@@ -162,7 +162,7 @@ Steps 1 to 5 are for the person who requests the change. Steps 6 to 9 are for th
 
    You are done when the maintainer has both files.
 
-6. Find the module that owns the term, and check its dependencies, as step 1 of [Change the owning graph](HOW-TO-UPDATE.md#change-the-owning-graph) says. [Module guide](ontology/MODULES.md)
+6. Find the module that owns the term. Check its dependencies and the references to the term in the owning graph, its dependent modules and the saved competency cases, as step 1 of [Change the owning graph](HOW-TO-UPDATE.md#change-the-owning-graph) says. [Module guide](ontology/MODULES.md)
 
    You are done when you know the owning graph and the modules that depend on it.
 
@@ -170,11 +170,11 @@ Steps 1 to 5 are for the person who requests the change. Steps 6 to 9 are for th
 
    You are done when the expected answer includes a case that would fail if the change were wrong.
 
-8. Edit the owning graph. Regenerate the batch outputs, and update the working manifest of each changed non-Core module. Run the package dependency report to find the affected modules. [Check the impact of a module change](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
+8. Edit the owning graph. Update its shapes, references and migration trace where the change affects them. Regenerate the batch outputs, and update the working manifest of each changed non-Core module. Run the package dependency report to find the affected modules. [Check the impact of a module change](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
 
    You are done when the dependency report lists every module that the change affects.
 
-9. Commit the change. Follow [Assemble and check the preview](#assemble-and-check-the-preview) from the changed commit. Compare the graphs and answers with the starting preview, then submit the change for review. [Release checks](validation/README.md)
+9. Commit the change. Follow [Assemble and check the preview](#assemble-and-check-the-preview) from the changed commit. Compare the graphs and answers with the starting preview. Review any unexpected change, and run the repository checks. Then submit the change for review, as step 5 of [Change the owning graph](HOW-TO-UPDATE.md#change-the-owning-graph) says. [Release checks](validation/README.md)
 
    You are done when the review and the check results are recorded against the changed commit.
 
@@ -199,17 +199,17 @@ These steps load one checked preview into disposable test stores, check each cop
 
    You are done when the bundle holds both. [Skill staging](batches/B71-skill-bundle/README.md)
 
-3. Run the projection preflight on derived inputs. The packages hold blank nodes. The projection rules fail on every blank node. The derived inputs replace them with generated identifiers. Set `preview` to the assembled preview. Set `authority` to the HTTPS authority for generated identifiers, such as `https://example.org` for a disposable rehearsal. Set `derived` to a new directory beside the bundle. The preflight checks the package files and the skill receipt, and it never opens a store connection.
+3. Run the projection preflight on derived inputs. The package data holds blank nodes. The projection rules fail on a blank node that is the subject or object of a statement in the package data. The derived inputs replace those blank nodes with generated identifiers. The shape files keep theirs. Set `preview` to the assembled preview. Set `authority` to the HTTPS authority for generated identifiers, such as `https://example.org` for a disposable rehearsal. Set `derived` to a new directory beside the bundle. The preflight checks the package files and the skill receipt, and it never opens a store connection.
 
    ```sh excerpt=ds_business_process/projection/README.md
    uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview --skolem-authority "$authority" --derived-out "$derived"
    ```
 
-   Exit status 1 reports design findings. Status 2 reports invalid inputs or a check that could not finish.
+   Exit status 1 reports design findings. Status 2 reports invalid inputs, a check that could not finish, or a derived graph that fails the packaged shapes.
 
    You are done when the preflight ends with status 0. [Derived projection inputs](projection/README.md#derived-projection-inputs)
 
-4. Check the rehearsal setup. Set `bundle` and `index` to the preview and its index. Set `robot` and `fuseki_jar` to the pinned jars in the operator directory. Set `plugins` to a directory that holds only the pinned APOC and n10s jars. The check refuses a directory that holds any other jar.
+4. Check the rehearsal setup. Set `bundle` and `index` to the preview and its index. Set `robot` and `fuseki_jar` to the pinned jars in the operator directory. Set `plugins` to a directory that holds only the pinned APOC and n10s jars, such as the source server's plugin directory. The check refuses a directory that holds any other jar.
 
    ```sh excerpt=ds_business_process/projection/ontology-stores-runbook.md
    uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
@@ -233,7 +233,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
    You are done when the command ends without an error. Keep the output in the directory where it ran. [Build the projection](projection/README.md#build-the-projection-from-the-verified-package-selection)
 
-6. Rehearse the Neo4j load and copy. First start the two empty test servers and write their two login files, as steps 1 to 3 of [Rehearse the projection in disposable Neo4j databases](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases) say. Set `source_env` and `target_env` to the two login files, and `neo4j_work` to a new operator directory.
+6. Rehearse the Neo4j load and copy. First follow steps 1 to 3 of [Rehearse the projection in disposable Neo4j databases](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases). They prepare two fresh, disposable servers. They install the pinned n10s and APOC jars on the source server only, and apply the source server settings before it starts. They leave both plugins off the target server, and write the two login files. The rehearsal checks the plugin versions on the source server. Set `source_env` and `target_env` to the two login files, and `neo4j_work` to a new operator directory.
 
    ```sh excerpt=ds_business_process/projection/ontology-stores-runbook.md
    uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
