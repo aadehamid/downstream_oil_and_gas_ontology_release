@@ -138,7 +138,7 @@ Some batches hold the release tools:
 - `regression/queries/`: the 156 SPARQL queries. One competency question can have more than one query.
 - `regression/answers/`: the expected answer of each query, as a CSV file with the same base name.
 - `regression/cases.json`: the case register. It names the package graphs and fixtures each query runs against.
-- `regression/fixtures/`: synthetic records that some questions need.
+- `regression/fixtures/`: the records that some questions need: synthetic examples, and project records such as the APQC review pairs and the coverage register, written as RDF.
 - `regression/control-answers/` and `regression/preparations/`: the answers to deliberately broken examples, and the CONSTRUCT queries that prepare some questions.
 
 **What it does:** it proves that a change did not break what the ontology already answers.
@@ -197,7 +197,7 @@ Some batches hold the release tools:
 
 - `registers/decision-register.md`: every decision, with the record that authorizes it.
 - `registers/owner-answers/`: the owner's answers behind some decisions.
-- `registers/sources.csv` and `registers/sources.md`: every source the build cites.
+- `registers/sources.csv` and `registers/sources.md`: the source inventory, with every listed source and how many records cite it, and a summary of its counts and flagged sources.
 - `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.
 - `registers/baseline-manifests.csv`: the hashes of the protected 1.2 baseline.
 - `registers/coverage.md`: the coverage the release owner approved for each business area.
