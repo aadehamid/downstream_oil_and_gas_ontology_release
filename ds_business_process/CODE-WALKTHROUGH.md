@@ -12,7 +12,7 @@ A change moves through the folders in one order:
 2. A maintainer writes a proposal and records the decision that authorizes it in `registers/`.
 3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
-5. After the release owner approves the preview, the issued assembly builds the issued bundle.
+5. After the release owner approves the preview, the issued assembly builds the issued packages and their package index.
 6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in two disposable Neo4j databases. A disposable Fuseki store loads the indexed RDF packages.
 
 Each numbered section below is one stop on this map, or a folder beside it.
@@ -195,7 +195,7 @@ Some batches hold the release tools:
 
 **What is in it:**
 
-- `registers/decision-register.md`: every decision, with the words of the decision owner or of the authorized stand-in, or a link to them.
+- `registers/decision-register.md`: every decision, with the record that authorizes it.
 - `registers/owner-answers/`: the owner's answers behind some decisions.
 - `registers/sources.csv` and `registers/sources.md`: every source the build cites.
 - `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.
