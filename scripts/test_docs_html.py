@@ -434,18 +434,33 @@ def test_a_link_to_another_file_stays_relative():
     ("Change a concept's definition", "change-a-concepts-definition"),
     ("Read `dsbp_graph.py` and *the* [guide](README.md)", "read-dsbp_graphpy-and-the-guide"),
     ("Keep __bold__ and snake_case", "keep-bold-and-snake_case"),
-    # github-slugger's fixtures (test/fixtures.json), written out here so the test needs no new dependency.
-    ("\u0397\u03a3 sigma final position", "\u03b7\u03c3-sigma-final-position"),
-    ("\u0130 capital i with dot", "i\u0307-capital-i-with-dot"),
-    ("cafe\u0301", "cafe\u0301"),
-    ("a\u203f b", "a\u203f-b"),
-    ("a\u200db c\u200cd", "a\u200db-c\u200cd"),
-    ("heading with an _ underscore", "heading-with-an-_-underscore"),
-    ("`a&amp;b`", "aampb"),
+    ("`a&amp;b`", "aampb"),                       # a code span is literal text
     ("See `[a](b)` here", "see-ab-here"),
+    # From github-slugger's test/fixtures.json at commit 3461c435, written out so the test needs no dependency.
+    # A long fixture is cut to the characters named; each keeps the fixture's expected output for them.
+    ("a\u00ad \u200b \u200c \u200db", "a---b"),   # Format: soft hyphen, ZWSP, ZWNJ and ZWJ are removed
+    ("a0 4 8 \u00bc \u0661b", "a0-4-8--\u0661b"),   # Number: the vulgar fraction is removed
+    ("a\u00a6 \u24ba \u24c9b", "a-\u24d4-\u24e3b"),  # Other_Symbol: circled letters are kept, lower cased
+    ("aA \u03a3 \u0130 \u0410b", "aa-\u03c3-i\u0307-\u0430b"),  # Uppercase_Letter: Σ to σ, İ to i and a dot
+    ("a\u0300 \u0305 \u0488b", "a\u0300-\u0305-\u0488b"),  # Mark: marks are kept
+    ("a_ \u203f \u2040 \u2054 \ufe33 \ufe34 \ufe4d \ufe4e \ufe4f \uff3fb",
+     "a_-\u203f-\u2040-\u2054-\ufe33-\ufe34-\ufe4d-\ufe4e-\ufe4f-\uff3fb"),  # Connector_Punctuation, whole
+    ("heading with an _ underscore", "heading-with-an-_-underscore"),  # Characters: underscore
+    ("&#x20;a", "-a"),                            # Characters: initial space, as Markdown "# &#x20;a"
+    ("a\u2028b", "ab"),                          # Line_Separator
+    ("exchange.bind_headers(exchange, routing [, bindCallback])",
+     "exchangebind_headersexchange-routing--bindcallback"),  # Characters: dots, parents, brackets
+    ("\U0001f604 - an emoji", "---an-emoji"),      # Non-ascii: an emoji outside the Basic Multilingual Plane
 ])
 def test_github_slug_follows_githubs_rule(heading, anchor):
     assert b.github_slug(heading) == anchor
+
+
+def test_repeated_anchors_are_numbered_as_github_numbers_them():
+    # github-slugger's "Repetition" fixtures, in order.
+    slugger = b.GithubSlugger()
+    assert [slugger.slug(t) for t in ("echo", "echo", "echo 1", "echo-1", "echo")] == [
+        "echo", "echo-1", "echo-1-1", "echo-1-2", "echo-2"]
 
 
 def test_a_heading_also_answers_to_githubs_anchor():
