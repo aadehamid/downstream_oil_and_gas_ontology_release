@@ -10,6 +10,7 @@ A patch release that adds and updates documents. The ontology and the module pac
 - [patch] **Release changelog.** This page.
 - [patch] **Folder walkthrough.** A new page says what each folder holds, what it does, which command uses it and whether you edit it.
 - [patch] **Predecessor trace.** A new page lists every section that maps a 1.2 document, program, setting or record to its place in 1.0, so a reader who starts from 1.2 finds them in one place.
+- [patch] **Module pages.** All 13 module pages now share one shape, and core, integration and transport-mode gain a page, so a reader finds the same facts in the same place for every module.
 
 ## 1.0.0 (2026-12-10)
 

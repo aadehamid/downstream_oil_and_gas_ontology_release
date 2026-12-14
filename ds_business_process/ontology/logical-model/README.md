@@ -1,6 +1,16 @@
-# Logical Model
+# logical-model: entities, attributes and keys
 
-Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. [Vocabulary](logical-model.ttl) · [Shapes](logical-model-shapes.ttl) · [Manifest](manifest.json)
+Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/logical-model`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, party and system. Its manifest lists the competency queries for questions 51, 52, 53, 54 and 55. The [regression cases](../../regression/cases.json) also use the module for other questions. [Vocabulary](logical-model.ttl) · [Shapes](logical-model-shapes.ttl) · [Manifest](manifest.json)
+
+## Files
+
+| File | What |
+|---|---|
+| [logical-model.ttl](logical-model.ttl) | The vocabulary: the `LogicalModel` class, the annotation properties that link entities, attributes, keys, business concepts, source systems and implementations, and the list of logical key kinds. |
+| [logical-model-shapes.ttl](logical-model-shapes.ttl) | Five SHACL node shapes. They check the model, entity annotations, declared attributes, logical keys and their ordered attributes, and the placement of business-term mappings. |
+| [build_logical_model.py](build_logical_model.py) | The adapter that builds deployment annotations beside byte-preserved ER Studio Turtle exports. The next sections show how to run it. |
+| [manifest.json](manifest.json) | The version, ontology IRI, dependencies, competency queries and file hashes. |
+| README.md | This page. The HTML builder makes README.html from it. |
 
 ## Prepare a model graph
 
@@ -10,14 +20,14 @@ Use Logical Model to describe a model's entities, attributes and keys independen
 4. To map an attribute to a business term, use `dcterms:subject` on its property shape and use `sh:path` to identify the attribute. Attach that property shape with `sh:property` and target the entity with `sh:targetClass`.
 5. Add `dsbp:implementedBy` when the model records an implementation as a data product or platform table. An absent link means the model records no implementation.
 
-The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. The store load still needs a rehearsal.
+The [synthetic customer model](../../batches/B61-logical-model/fixtures/customer-keys.ttl) shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and each key's ordered attribute list. Enforce uniqueness separately on the deployed data. The store load still needs a rehearsal.
 
 ## Build from an ER Studio export
 
 Use [the adapter](build_logical_model.py) with the selected package index. The
-adapter checks each asserted link against its owning module, then validates the
-export, annotations and deployment declarations with the selected Logical Model
-and System shapes. A doubtful row
+adapter checks that each asserted link target has an expected type and is not
+deprecated, then validates the export, annotations and deployment declarations
+with the selected Logical Model and System shapes. A doubtful row
 adds the model membership and reports the doubt. The adapter skips its proposed
 links.
 
@@ -61,8 +71,8 @@ nodes. The original Turtle export still keeps its source bytes.
 Use `--named-graphs --verify` to compare the dataset and the two Turtle
 files with a fresh build. Keep the output and its inputs in the deployment
 workspace. The dataset is the input to the dedicated Fuseki model workflow below.
-Use the offline Databricks check below to verify the row encoding. The
-Neo4j logical-model projection still needs a store rehearsal.
+Use the offline Databricks check below to verify the row encoding. For Neo4j, see
+[Rehearse a Logical Model overlay](../../projection/README.md#rehearse-a-logical-model-overlay).
 
 ## Rehearse model graphs in Fuseki
 
@@ -131,8 +141,12 @@ The release owner runs the first target load.
 
 ## Replay the questions
 
-Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph `https://w3id.org/ds-bp/ontology/modules/party`. Q53 reads declared keys for entities that describe a customer account. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.
+Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph `https://w3id.org/ds-bp/ontology/modules/party`. [Q53](../../regression/queries/q53a-logical-customer-keys.rq) reads the declared key attributes in list order. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.
 
-Q55a leaves the implementation cell blank when the model records no link. Its kind cell requires a target typed `dsbp:Table` or `dprod:DataProduct`. Q55b lists entities without an implementation link. Check that the input contains entities before interpreting an empty Q55b result. [Logical Model tests and evidence](../../batches/B61-logical-model/README.md) · [Package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions)
+Q55a leaves the implementation cell blank when the model records no link. Its kind cell is blank unless the target is typed `dsbp:Table` or `dprod:DataProduct`. [Q55b](../../regression/queries/q55b-not-implemented.rq) asks which logical entities have no recorded implementation. Check that the input contains entities before interpreting an empty Q55b result. [Logical Model tests and evidence](../../batches/B61-logical-model/README.md) · [Package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions)
 
-Q73 uses a separate synthetic fuel traceability example. It reads the operator, consignment, transaction energy, declaration and certificate from the example's local terms. A deployment that adapts the query must bind its own identifiers. [Q73](../../regression/queries/q73-fuel-sustainability-evidence.rq) · [Fuel sustainability fixture](../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl)
+Q73 uses a separate synthetic fuel traceability example. It asks which operator recorded the consignment transaction, with what energy and sustainability evidence. The query uses the example's local namespace. A deployment that adapts the query must replace those terms with its own. [Q73](../../regression/queries/q73-fuel-sustainability-evidence.rq) · [Fuel sustainability fixture](../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl)
+
+## Release
+
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.

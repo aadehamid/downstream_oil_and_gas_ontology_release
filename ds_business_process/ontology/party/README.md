@@ -1,9 +1,28 @@
-# Party module
+# party: parties, roles and accounts
 
-The Party module describes people and organizations, the dated roles they hold and the agreements, accounts and sites that give those roles context. A party can act as buyer on one account, supplier in another transaction and exchange counterparty under a separate agreement. A transaction association identifies the role involved in that transaction.
+The Party module describes people and organizations, the dated roles they hold and the agreements, accounts and sites that give those roles context. A party can act as buyer on one account, supplier in another transaction and exchange counterparty under a separate agreement. A transaction association identifies the role involved in that transaction. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/party`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names two dependencies, core and organization. Its manifest lists the competency queries for questions 19, 20, 21, 22, 23, 24, 25 and 26. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
 The module links customer lifecycle stages to Core processes. Its code lists distinguish party roles, customer classes, site types and other classifications. For example, a loading-authorized party holds permission to load at a terminal. A Ship-To identifies a site. The Shipper role retains the identifier `throughput-holder`.
 
+
+## Files and checks
+
+| File | What |
+|---|---|
+| [party.ttl](party.ttl) | Read definitions, code lists and process links. |
+| [party-shapes.ttl](party-shapes.ttl) | Validate dated roles, code lists and related records with Core loaded. |
+| [manifest.json](manifest.json) | Find the two working dependencies and the reference competency queries. |
+| [examples.ttl](examples.ttl) | Load five synthetic organizations and a person in a separate test graph. |
+| [mappings.sssom.tsv](mappings.sssom.tsv) | 19 SSSOM rows of reviewed Party and product correspondences: 14 state a match, and 5 set `predicate_modifier` to `Not` to record a rejected match. All are kept as metadata under DSBP-DEC-0287, DSBP-DEC-0289 and DSBP-DEC-0333. |
+| README.md | This page. The HTML builder makes README.html from it. |
+
+The [Party migration batch](../../batches/B32-party-module/README.md) traces the sources, predecessor term dispositions and checks.
+
+Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) asks what a Party is and how it differs from a Customer Account.
+
+[Question 26](../../regression/queries/q26-one-role-per-order.rq) asks, for each order and named role type, which recorded role and party resolve uniquely. Use a graph scoped to the source that issued the order references. If a role type is missing or ambiguous for an order, the query leaves that order and role type out of the result.
+
+The package replay checks each Party fixture before merging it with the reference graph. Fixture records use their declared local namespace and can refer to published terms. The Party shapes check assigned code values against the published lists, including assignments whose subject has no declared type. Customer class assignments use the assignable classes. [SHACL list membership](https://www.w3.org/TR/shacl/#InConstraintComponent) · [SKOS Reference](https://www.w3.org/TR/skos-reference/)
 
 ## Structural evidence and local rationale
 
@@ -39,21 +58,8 @@ The checked CCTS schema has SHA-256 `dd546e4809df86b6445589f69f0d6c9df162840ae38
 | Contact point | Retain the existing definition for telephone, email and fax and its local usage and validity. Cite the communication fields and the RFC telephone and email sections. The contact aggregate in UBL can describe a person or department. The local ContactPoint describes the way to reach a party. |
 | Legal name | Retain the registered-name meaning and cite the UBL registration field for the legal-entity case. The current Party shape requires one name. Review how deployments handle people who lack a separately recorded registry name before changing that constraint. |
 
-Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of `identifiedBy` on a role would infer Party from its domain. The Party shape tests exercise both identifier paths, an absent issuer, a missing identifier class and an unlisted identifier code on a site. [Identifier path test](../../batches/B32-party-module/test_b32_party_module.py)
+Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of `identifiedBy` on a role would infer Party from its domain. The [identifier path test](../../batches/B32-party-module/test_b32_party_module.py) finds a party identifier with an issuer in the examples. It then adds a site identifier with no issuer in memory. The shapes accept that identifier, and reject it without its class or with an unlisted identifier code.
 
+## Release
 
-## Files and checks
-
-| File | Use |
-|---|---|
-| [party.ttl](party.ttl) | Read definitions, code lists and process links. |
-| [party-shapes.ttl](party-shapes.ttl) | Validate dated roles, code lists and related records with Core loaded. |
-| [manifest.json](manifest.json) | Find the working dependency and the reference competency queries. |
-| [examples.ttl](examples.ttl) | Load five synthetic organizations and a person in a separate test graph. |
-| [Party migration batch](../../batches/B32-party-module/README.md) | Trace the sources, predecessor term dispositions and checks. |
-
-Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) checks the distinction between a party and its account.
-
-[Question 26](../../regression/queries/q26-one-role-per-order.rq) returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.
-
-The package replay checks each Party fixture before merging it with the reference graph. Fixture records use their declared local namespace and can refer to published terms. The Party shapes check assigned code values against the published lists, including assignments whose subject has no declared type. Customer class assignments use the assignable classes. [SHACL list membership](https://www.w3.org/TR/shacl/#InConstraintComponent) · [SKOS Reference](https://www.w3.org/TR/skos-reference/)
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.

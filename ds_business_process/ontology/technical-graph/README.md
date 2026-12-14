@@ -1,18 +1,27 @@
-# Technical Graph
+# technical-graph: deployment evidence
 
-Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
+Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/technical-graph`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and system. Its manifest lists the competency queries for questions 45, 46 and 47. The [regression cases](../../regression/cases.json) also use the module for other questions. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
 
 Use the [process-run profile](../../profiles/process-run/README.md) when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.
+
+## Files
+
+| File | What |
+|---|---|
+| [technical-graph.ttl](technical-graph.ttl) | The vocabulary: technical objects such as tables, views, pipelines, jobs and metric views, their versions, builders and runs, quality checks and their observations, reported measures, and the run status, check result and severity lists. |
+| [technical-graph-shapes.ttl](technical-graph-shapes.ttl) | Ten SHACL node shapes. They check builders, replacements, builder runs and their end times, check observations and scopes, reported measures, data versions, metric views and source system links. |
+| [manifest.json](manifest.json) | The version, ontology IRI, dependencies, competency queries and file hashes. |
+| README.md | This page. The HTML builder makes README.html from it. |
 
 ## Record what ran and what it produced
 
 1. Identify the technical object and each observed version. Link a reported measure to its exact definition and the output version from which it was reported.
 2. Record the activity that generated an output and link the activity to its builder plan. Use `dsbp:builtBy` for each designated builder. An observed run and a designated plan answer different questions.
 3. Record derivations from output versions to the input versions that contributed to them. A run can use several inputs without every input contributing to every output.
-4. Give each evaluated quality assertion an observation. Record the completion time of every completed builder run with a UTC offset or Z. The latest refresh query compares all completed writes by an asset's designated builders. If any of those writes lacks one usable completion time, the query leaves the asset's latest write undetermined. It distinguishes observed failures, unknown evaluations and missing checks for the writes it can date. Q46b reports checks on the exact versions behind a reported measure. Match by asset for current status and read the version IDs before applying a check to a reported measure.
+4. Give each evaluated quality assertion an observation. Record the completion time of every completed builder run with a UTC offset or Z. The latest refresh query compares all completed writes by an asset's designated builders. If any of those writes lacks one usable completion time, the query leaves the asset's latest write undetermined. Q46b asks which quality checks were recorded for the exact versions behind each reported measure. Match by asset for current status and read the version IDs before applying a check to a reported measure.
 5. If a deployment records a replacement, use `dcterms:replaces` and check the replacement links for cycles.
 
-The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads each designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
+The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b asks which output versions directly derive from a recorded database version for a source system. Q71 asks which data objects replace other data objects, and which designs the replacements implement. Q72 asks which job or pipeline plans are designated to write each data object. The [asset transition test](../../batches/B62-technical-graph/test_asset_transition.py) runs Q71b on the valid example, which returns no cycle rows. It then adds a self-replacement and two multi-object cycles to the graph in memory. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
 
 ## Compare a deployment with its design
 
@@ -96,7 +105,7 @@ Only list derivations the underlying record establishes. A run can generate seve
 
 Use the verified package index and the reviewed Technical Graph export.
 Set `technical_sha256` to the digest approved for that export. Include the
-same design file when the export recorded one. The query checks its hash
+same design file when the export recorded one. The command checks its hash
 and reads the type of products named by reviewed membership links.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py
@@ -117,12 +126,12 @@ spreadsheet.
 For Q46d, also supply `--governance` and `--governance-sha256` with the
 reviewed N-Quads and its expected digest. Use one named graph under the
 deployment namespace followed by `governance/`. Use the deployment's
-`profile/governanceReasons` scheme. The query reads rights statements and
-linked policy topics for systems, assets and versions in the Technical
-Graph. The original governance graph supplies the policy rules and context
-for any separate evaluation. The command works on saved inputs. Live
-composite schema discovery, confirmation and runtime access verification
-remain part of the predecessor runner migration.
+`profile/governanceReasons` scheme. The command keeps rights statements
+and policy topics from that scheme for systems, assets and versions in the
+Technical Graph. The original governance graph supplies the policy rules and context
+for any separate evaluation. The command works on saved inputs. For a
+live composite, use the schema check, role confirmation and question
+runner in the sections below.
 
 ## Check the schema visible through a live composite
 
@@ -157,7 +166,8 @@ properties, property types, unlabeled nodes, indexes and constraints
 separately if the deployment relies on them. Check permissions with the
 operator and review the meaning of mapped roles. The two constituents
 may have independent update timing.
-Live query execution and Enterprise target verification remain open.
+The schema check reads no answers. The question runner below runs the
+questions, and its live Enterprise execution still needs rehearsal.
 [Neo4j composite USE](https://neo4j.com/docs/cypher-manual/current/clauses/use/)
 · [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
 · [Neo4j read transactions](https://neo4j.com/docs/python-manual/current/transactions/)
@@ -236,8 +246,8 @@ against the system database. Apply the
 and [governance fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/governance.cypher)
 to their corresponding databases. Point `DSBP_COMPOSITE_TEST_LOGIN` to an
 operator file for a read-only login to that composite, then run the
-integration test. The test checks both governance routes and all four
-answers. It uses the prepared fixture and skips when no login is set.
+integration test. The test binds two system-to-table routes in the
+governance graph and checks the answers to all four questions. It uses the prepared fixture and skips when no login is set.
 
 ## Rehearse the Technical Graph in RDF stores
 
@@ -278,7 +288,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglo
 
 Add `--preview` for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. Save the JSON with the evidence. The plan can link to reference nodes whose IRIs appear as subjects in the verified projection. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.
 
-Neo4j reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
+The planner reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
 
 ## Trace the predecessor workspace discovery
 
@@ -332,3 +342,7 @@ The frozen `kpi_store/tests/test_tech_graph.py` suite at `ddf6b68` ran 40 tests.
 | 19–20, 26–30 | The exporter tests cover Genie sources, explicit scope, original names, deterministic capture and declined or incomplete readings. Workspace configuration text and authored examples stay in the operator reports. Capture identity comes from input digests and observation times. |
 | 31–35 | The RDF and Neo4j row tests check shapes, exact file digests and reconstructable projected statements. The disposable Neo4j rehearsal checks the actual overlay marker and rejects a mismatched selection. |
 | 36–40 | The notebook tests exercise scoped Delta staging, digest checks, refusal of content drift and overlay-only operations. The indexed notebook binds the verifier to the selected checkout. The report comparison preserves the difference between a simulated Databricks observation and a target check. |
+
+## Release
+
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.

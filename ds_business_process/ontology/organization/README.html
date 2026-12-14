@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_docs_html.py">
-<title>Organization module</title>
+<title>organization: role types and responsibility</title>
 <style>
 /* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
    ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
@@ -135,7 +135,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </head>
 <body id="top">
 <header class="bar">
-  <span class="name">Organization module</span>
+  <span class="name">organization: role types and responsibility</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
     <a href="../../README.html">Ontology guide</a>
@@ -144,7 +144,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </header>
 <div class="sheet">
   <div class="head">
-    <h1>Organization module</h1>
+    <h1>organization: role types and responsibility</h1>
     <p class="lead">How role types and responsibility assignments relate to Core processes.</p>
     <p class="from-line">Built from <code>README.md</code>.</p>
   </div>
@@ -155,20 +155,24 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
-<li class="l2"><a href="#responsibility-queries">Responsibility queries</a></li>
 <li class="l2"><a href="#files-and-checks">Files and checks</a></li>
+<li class="l2"><a href="#responsibility-queries">Responsibility queries</a></li>
+<li class="l2"><a href="#release">Release</a></li>
         </ul>
       </details>
     </nav>
     <article>
-<p>The Organization module defines organization role types and the terms for assigning responsibility to a Core process. A responsibility assignment names the process, the role and a RACI level: Responsible, Accountable, Consulted or Informed. A role type describes a function that an organization can use in its own design.</p>
+<p>The Organization module defines organization role types and the terms for assigning responsibility to a Core process. A responsibility assignment names the process, the role and a RACI level: Responsible, Accountable, Consulted or Informed. A role type describes a function that an organization can use in its own design. The module's ontology IRI is <code>https://w3id.org/ds-bp/ontology/modules/organization</code>, which the manifest marks as provisional, and its terms use the namespace <code>https://w3id.org/ds-bp/ontology/</code>. Its manifest names one dependency, core. Its manifest lists the competency queries for question 60. The <a href="../../regression/cases.json">regression cases</a> also use the module for other questions.</p>
 <p>Accountable means that a role answers for the process outcome. The applicable procedure establishes who signs off. A control record names the controlling and controlled entities, the source and the date the source describes. It includes an ownership share when the source supports that share for those entities and that date. <a href="../../batches/B186-organization-evidence/README.md">Organization evidence and decisions</a></p>
-<p>The reference graph lists the role types and their public sources. The candidate records typical process assignments as <a href="../../batches/B31-organization-module/owed-raci.csv">outstanding</a>. Until those assignments land, use the role type query to inspect coverage. Use a company's own assignment graph to answer who is accountable in that company. Load it with Organization and Core.</p>
-<h2 id="responsibility-queries">Responsibility queries<a class="hl" href="#responsibility-queries" aria-label="Link to this section">#</a></h2>
-<div class="tblwrap"><table><thead><tr><th>Query</th><th>Result</th></tr></thead><tbody><tr><td><a href="../../regression/queries/q03a-raci.rq">Question 3a</a></td><td>Lists the recorded role and level for each assignment.</td></tr><tr><td><a href="../../regression/queries/q03b-assignments-resolve.rq">Question 3b</a></td><td>Finds assignments whose process or named role cannot be resolved, or that point to a structural anchor.</td></tr><tr><td><a href="../../regression/queries/q04a-no-accountable.rq">Question 4a</a></td><td>Lists live Core processes without an accountable assignment.</td></tr><tr><td><a href="../../regression/queries/q04b-raci-has-accountable.rq">Question 4b</a></td><td>Finds records with at least one assignment but no accountable role.</td></tr><tr><td><a href="../../regression/queries/q05-roles.rq">Question 5</a></td><td>Lists the roles recorded for each process.</td></tr></tbody></table></div>
+<p>The reference graph lists the role types and their public sources. The module has no typical process assignments yet. The <a href="../../batches/B31-organization-module/owed-raci.csv">owed list</a> records them as outstanding. Until those assignments land, use the role type query to inspect coverage. Use a company's own assignment graph to answer who is accountable in that company. Load it with Organization and Core.</p>
 <h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
-<div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="organization.ttl">organization.ttl</a></td><td>Read the role types, control relationships and responsibility assignment terms.</td></tr><tr><td><a href="organization-shapes.ttl">organization-shapes.ttl</a></td><td>Validate records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Check dependencies, questions and pending decisions.</td></tr><tr><td><a href="../../batches/B31-organization-module/README.md">Organization migration batch</a></td><td>Trace the generalized roles, evidence and worked RACI tests.</td></tr></tbody></table></div>
-<p><a href="../../regression/queries/q60a-role-types.rq">Question 60a</a> returns each retained role type and its supporting source, plus an O*NET match where one is recorded.</p>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>What</th></tr></thead><tbody><tr><td><a href="organization.ttl">organization.ttl</a></td><td>Read the role types, control relationships and responsibility assignment terms.</td></tr><tr><td><a href="organization-shapes.ttl">organization-shapes.ttl</a></td><td>Validate records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Check dependencies, questions and pending decisions.</td></tr><tr><td><a href="mappings.sssom.tsv">mappings.sssom.tsv</a></td><td>Eight SSSOM rows that match local role types to O*NET occupation identifiers.</td></tr><tr><td><a href="CHANGELOG.md">CHANGELOG.md</a></td><td>The working change log since the predecessor's organization module. It still has its pre-release heading and does not list every later decision.</td></tr><tr><td>README.md</td><td>This page. The HTML builder makes README.html from it.</td></tr></tbody></table></div>
+<p>The <a href="../../batches/B31-organization-module/README.md">Organization migration batch</a> traces the generalized roles, evidence and worked RACI tests.</p>
+<p><a href="../../regression/queries/q60a-role-types.rq">Question 60a</a> asks which role types the reference defines, from which public source, and which O*NET occupation each matches.</p>
+<h2 id="responsibility-queries">Responsibility queries<a class="hl" href="#responsibility-queries" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>Query</th><th>What it asks</th></tr></thead><tbody><tr><td><a href="../../regression/queries/q03a-raci.rq">Question 3a</a></td><td>Who is Accountable, Responsible, Consulted or Informed for each process?</td></tr><tr><td><a href="../../regression/queries/q03b-assignments-resolve.rq">Question 3b</a></td><td>Which responsibility assignments fail to resolve to an eligible process and a named role?</td></tr><tr><td><a href="../../regression/queries/q04a-no-accountable.rq">Question 4a</a></td><td>Which processes have no accountable owner?</td></tr><tr><td><a href="../../regression/queries/q04b-raci-has-accountable.rq">Question 4b</a></td><td>Which processes with responsibility assignments lack an accountable role?</td></tr><tr><td><a href="../../regression/queries/q05-roles.rq">Question 5</a></td><td>Which roles take part in each process?</td></tr></tbody></table></div>
+<h2 id="release">Release<a class="hl" href="#release" aria-label="Link to this section">#</a></h2>
+<p>Release 1.0.0 issued this module as package 1.0.0, from the tag <code>downstream-ontology-1.0.0</code>. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The <a href="CHANGELOG.md">change log</a> in this folder is the working draft. It does not list every decision applied before the release. The manifest lists the decision IDs.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>
