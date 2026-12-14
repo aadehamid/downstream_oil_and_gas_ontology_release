@@ -1,8 +1,27 @@
 # Change the downstream ontology
 
-Use a clean checkout and a checked file preview. Keep the starting commit and preview index available for comparison. Keep local source extracts, filled forms, credentials and store settings outside the checkout. [Operator handout](HANDOUT.md)
+This guide is for the people who change the downstream reference ontology after release 1.0: the reference maintainer, the deployment maintainer, the KPI maintainer and the operators who check a new bundle. Each section is one kind of change. Do its steps in order. The [operator handout](HANDOUT.md) covers first use of the release.
+
+Before any change, start from a clean checkout and a checked file preview. Keep the starting commit and the preview index available for comparison. Keep local source extracts, filled forms, credentials and store settings outside the checkout.
+
+## Find your change
+
+| Your change | Go to |
+| --- | --- |
+| A request on a change form: a KPI, a measure, a process, a role, a deployed system or table, a domain or a new module | [Route the request](#route-the-request) |
+| Decide whether a change is a patch, a minor or a major | [Classify the change before editing](#classify-the-change-before-editing) |
+| An edit to a term, its shapes or its competency answers | [Change the owning graph](#change-the-owning-graph) |
+| A deployed table, column or view changed, or a new environment | [Keep deployment changes with the deployment](#keep-deployment-changes-with-the-deployment) |
+| New viewers and an intake pack for a new preview index | [Refresh the preview](#refresh-the-preview) |
+| A new bundle that replaces the one readers use | [Check a replacement bundle](#check-a-replacement-bundle) |
+| Local settings and forms from a 1.2 copy | [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2) |
+| Any change, before you push it | [Check a change before you push](#check-a-change-before-you-push) |
+| A change you want to take back before it is released | [Withdraw a change that is not released](#withdraw-a-change-that-is-not-released) |
+| A section of the 1.2 update guide or upgrade program | [Trace the predecessor upgrade program](#trace-the-predecessor-upgrade-program) and [Trace to the predecessor update guide](#trace-to-the-predecessor-update-guide) |
 
 ## Route the request
+
+Each request starts on a change form. The table gives the form for each change.
 
 | Change | Start with |
 | --- | --- |
@@ -13,7 +32,16 @@ Use a clean checkout and a checked file preview. Keep the starting commit and pr
 | Activate a domain for a deployment | Use Domain activation. The deployment maintainer applies accepted choices to the deployment's settings and rebuilds its pack. |
 | Add a vocabulary, reference table or new modeling | Use New module. Select vocabulary, reference table, or new modeling for a class, property or rule. Check whether an existing module owns the shared meaning first. |
 
-The intake checker validates the request and its signatures. Save the checked answers with the proposal. Review requests for a shared system capability or logical concept with the reference maintainer. Deployment details go to the deployment maintainer. The assembled pack includes KPI examples in JSON and Excel. Its process, domain and new-module examples use JSON. [Forms, answer checker and examples](intake/README.md)
+1. Find your change in the table.
+2. Fill in the change form that the table names.
+3. Check the filled form with the intake checker. It validates the request and its signatures. [Check a filled form](intake/README.md#check-a-filled-form)
+4. Save the checked answers with the proposal.
+5. If the request is for a shared system capability or a logical concept, review it with the reference maintainer.
+6. If the request holds deployment details, send them to the deployment maintainer.
+
+You are done when the intake checker accepts the request and the maintainer who owns it has the checked answers.
+
+The assembled pack includes KPI examples in JSON and Excel. Its process, domain and new-module examples use JSON. [Forms, answer checker and examples](intake/README.md)
 
 ## Classify the change before editing
 
@@ -23,69 +51,187 @@ The intake checker validates the request and its signatures. Save the checked an
 | Minor | Add a concept, alias, reference or constraint the existing content already meets. |
 | Major | Change what an existing term means or deprecate it. A module's first release also requires the ontology owner's approval. |
 
-Compare the proposed meaning with the answers and integrations that depend on the current term. Keep existing identifiers stable. If a term is deprecated, keep its statements, mark it deprecated, identify its successor and record the reason. Identify the decision and approval required for the change. The 1.0 build applies the version and deprecation policy in DSBP-DEC-0036. [Decision register](registers/decision-register.md)
+Keep existing identifiers stable. A deprecated term keeps its statements and its identifier.
+
+1. Compare the proposed meaning with the answers and integrations that depend on the current term.
+2. Choose the change class from the table.
+3. If the change deprecates a term, mark the term deprecated, identify its successor and record the reason.
+4. Identify the decision and the approval that the change requires. The 1.0 build applies the version and deprecation policy in DSBP-DEC-0036. [Decision register](registers/decision-register.md)
+
+You are done when the change has a class and you know which decision and approval it needs.
 
 ## Change the owning graph
 
-1. Find which module owns the term and inspect the module dependencies. Check references to the term in the owning graph, its dependent modules and saved competency cases. Use the consistency graph for decisions, competency questions and files affected by the edit. [Module guide](ontology/MODULES.md) · [Consistency graph](validation/README.md)
-2. Record the proposed meaning, its public evidence and the decision that authorizes the change. For a new class or property, write a definition that names the broader kind and the difference that sets it apart. For a controlled list, record how terms are collected, reviewed and mapped. [Decision register](registers/decision-register.md) · [Controlled vocabulary guide](best-practices/controlled-vocabulary.md)
-3. Write the expected competency answer or shape result before editing. Include a case that would fail if the change were wrong. Update the graph and its shapes, references and migration trace where affected. [Competency regression guide](regression/README.md) · [Shape checks](validation/SHACL.md)
-4. Regenerate the batch outputs that produce the edited graph. Update each changed non-Core module's working manifest, including the ontology and shape hashes. Then run the package dependency report to identify the affected modules. [Package dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
-5. Commit the changes and assemble the next preview. Compare its graphs and competency answers with the starting preview. Run the module checks, the rights check with the preview index and the saved questions. Review any unexpected changes and run the repository checks before submitting the pull request. [Assembly and replay](batches/B72-release-package-inputs/README.md) · [Rights check](batches/B75-release-rights/README.md) · [Release checks](validation/README.md)
+Do the steps in order. Write the expected result in step 8 before you edit the graph in step 9, so that a wrong edit fails a check.
+
+1. Find which module owns the term. [Module guide](ontology/MODULES.md)
+2. Inspect the module dependencies.
+3. Check references to the term in the owning graph, its dependent modules and saved competency cases.
+4. Use the consistency graph to find the decisions, competency questions and files that the edit affects. [Consistency graph](validation/README.md)
+5. Record the proposed meaning, its public evidence and the decision that authorizes the change. [Decision register](registers/decision-register.md)
+6. For a new class or property, write a definition that names the broader kind and the difference that sets it apart.
+7. For a controlled list, record how terms are collected, reviewed and mapped. [Controlled vocabulary guide](best-practices/controlled-vocabulary.md)
+8. Write the expected competency answer or shape result. Include a case that would fail if the change were wrong. [Competency regression guide](regression/README.md) · [Shape checks](validation/SHACL.md)
+9. Update the graph and its shapes, references and migration trace where affected.
+10. Regenerate the batch outputs that produce the edited graph.
+11. Update each changed non-Core module's working manifest, including the ontology and shape hashes.
+12. Run the package dependency report to identify the affected modules. [Package dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change)
+13. Commit the changes.
+14. Assemble the next preview. [Assembly and replay](batches/B72-release-package-inputs/README.md)
+15. Compare its graphs and competency answers with the starting preview.
+16. Run the module checks. [Release checks](validation/README.md)
+17. Run the rights check with the preview index. [Rights check](batches/B75-release-rights/README.md)
+18. Replay the saved questions.
+19. Review any unexpected changes.
+20. Run the repository checks. [Check a change before you push](#check-a-change-before-you-push)
+21. Submit the pull request.
+
+You are done when the new preview gives the expected answers, the repository checks pass and the pull request is open.
 
 ## Keep deployment changes with the deployment
 
-When a deployed table, column or view changes, resolve the impact in that deployment's logical or technical mapping. Propose a reference ontology change only if the shared meaning or reference contract also changes. Keep the original extract and the mapping evidence with the deployment so the correction can be reproduced. [Logical Model](ontology/logical-model/README.md) · [Technical Graph](ontology/technical-graph/README.md)
+A deployment keeps its own systems, tables and assignments. Propose a reference ontology change only if the shared meaning or reference contract also changes. [Logical Model](ontology/logical-model/README.md) · [Technical Graph](ontology/technical-graph/README.md)
 
-To prepare a new environment, keep its settings and data in that environment's operator directory. Use the verified preview packages for a rehearsal. Build the form pack from the same verified reference index and the deployment records. Use the same deployment Turtle file to check filled requests. The working preview has instructions for file-only projection and local Neo4j and Fuseki rehearsals. Target-environment loads require the approved operating instructions. [Build a deployment pack](intake/README.md#build-a-pack-for-a-deployment) · [Projection and Fuseki procedures](projection/README.md)
+When a deployed table, column or view changes:
+
+1. Resolve the impact in that deployment's logical or technical mapping.
+2. If the shared meaning or reference contract also changes, start a request. [Route the request](#route-the-request)
+3. Keep the original extract and the mapping evidence with the deployment.
+
+You are done when the correction can be reproduced from the extract and mapping evidence kept with the deployment.
+
+Target-environment loads require the approved operating instructions. These steps prepare a rehearsal only. To prepare a new environment:
+
+1. Keep its settings and data in that environment's operator directory.
+2. Use the verified preview packages for a rehearsal.
+3. Build the form pack from the same verified reference index and the deployment records. [Build a deployment pack](intake/README.md#build-a-pack-for-a-deployment)
+4. Check filled requests with the same deployment Turtle file.
+5. Rehearse the projection and the stores. The working preview has instructions for file-only projection and local Neo4j and Fuseki rehearsals. [Projection and Fuseki procedures](projection/README.md)
+
+You are done when the rehearsal used only the verified preview packages and the environment's operator directory.
 
 ## Refresh the preview
 
-Build and verify the viewers and intake pack against the new preview index. Keep the earlier index with forms already in progress. The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval. [Viewer build and verification](batches/B69-offline-viewer/README.md) · [Intake build and verification](intake/README.md)
+The issued release build and target-environment runbook are pending. The release owner runs the first Databricks load after release approval.
+
+1. Build the viewers against the new preview index.
+2. Verify the viewers. [Viewer build and verification](batches/B69-offline-viewer/README.md)
+3. Build the intake pack against the new preview index.
+4. Verify the intake pack. [Intake build and verification](intake/README.md)
+5. Keep the earlier index with forms already in progress.
+
+You are done when the viewers and the intake pack pass verification against the new index, and forms in progress still have their earlier index.
 
 ## Check a replacement bundle
 
-Keep the previous bundle and its package index available while you check the replacement. Open the replacement in a separate directory. Keep local settings, filled forms and deployment graphs in the operator directory. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again. When a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.
+Use this section when a new bundle replaces the one readers use. Keep the previous bundle and its package index available until every check passes. If a check fails, readers keep the previous verified bundle.
 
-Use Git, Python 3.11 or later and uv. The commands need access to the package registry or a uv cache with the pinned dependencies. From a clean Git checkout for the proposed bundle's source commit, set `previous` and `proposed` to the two assembled bundle directories. Use the package index that arrived with each bundle. Compare the reported index hashes with the reviewed values supplied with those bundles.
+You need Git, Python 3.11 or later and uv. The commands need access to the package registry or a uv cache with the pinned dependencies.
+
+1. Open the replacement in a separate directory.
+2. Keep local settings, filled forms and deployment graphs in the operator directory.
+3. Finish open requests with their original forms and index, or enter them on the replacement pack and check them again.
+4. If a deployment has its own ontology edits, record those edits and review them against the replacement reference graph before carrying them forward.
+5. Start from a clean Git checkout for the proposed bundle's source commit.
+6. Set `previous` and `proposed` to the two assembled bundle directories. Use the package index that arrived with each bundle.
+7. Compare the bundles. For a forward upgrade, add `--upgrade` to require every changed package to advance in version. For an approved rollback, compare without that flag and follow the store-specific recovery procedure.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/compare_bundles.py
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B72-release-package-inputs/compare_bundles.py \
   --previous "$previous" --proposed "$proposed"
 ```
 
-For a forward upgrade, add `--upgrade` to require every changed package to advance in version. For an approved rollback, compare without that flag and follow the store-specific recovery procedure. The report lists the source commits and changed packages and files. A package can have a new manifest with the same content and shape files if only its dependencies or metadata changed. Review that change with the package maintainer. If an issued version has different package bytes, stop and obtain a bundle with a new version for that package. [Semantic Versioning 2.0.0, rule 3](https://semver.org/spec/v2.0.0.html) · [DCAT 3, checksum](https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum)
-
-Set `index` to `$proposed/package-index.json`. Run the rights, combined SHACL and question checks with that index. For a rehearsal with two complete marked previews, use `$proposed/preview-index.json` and add `--preview` to the comparison and all three checks.
+8. Compare the reported index hashes with the reviewed values supplied with those bundles.
+9. Read the report. It lists the source commits and changed packages and files.
+10. If a package has a new manifest with the same content and shape files, only its dependencies or metadata changed. Review that change with the package maintainer.
+11. If an issued version has different package bytes, stop. Obtain a bundle with a new version for that package. [Semantic Versioning 2.0.0, rule 3](https://semver.org/spec/v2.0.0.html) · [DCAT 3, checksum](https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_checksum)
+12. Set `index` to `$proposed/package-index.json`. For a rehearsal with two complete marked previews, use `$proposed/preview-index.json` and add `--preview` to the comparison and all three checks.
+13. Run the rights check.
 
 ```sh usage=ds_business_process/batches/B75-release-rights/check_rights.py
 uv run --no-project --with rdflib==7.6.0 python ds_business_process/batches/B75-release-rights/check_rights.py \
   --source "$proposed" --index "$index"
 ```
 
+14. Run the combined SHACL check.
+
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/check_combined_shapes.py \
   --release-tree "$proposed" --index "$index"
 ```
+
+15. Run the question check.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/replay_questions.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6.0.3 python ds_business_process/batches/B72-release-package-inputs/replay_questions.py \
   --release-tree "$proposed" --index "$index"
 ```
 
-After the checks pass, verify the viewer and intake files for the proposed index before providing them to readers. If a check fails, keep using the previous verified bundle for readers and keep the failed report with the proposed index. Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2). [Viewer verification](batches/B69-offline-viewer/README.md) · [Intake verification](intake/README.md#build-the-offline-forms)
+16. If a check fails, keep the failed report with the proposed index and stop here.
+17. Verify the viewer and intake files for the proposed index. [Viewer verification](batches/B69-offline-viewer/README.md) · [Intake verification](intake/README.md#build-the-offline-forms)
+18. Provide the verified viewer and intake files to readers.
+
+You are done when the three checks pass and readers have viewer and intake files verified for the proposed index.
+
+Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2).
 
 ## Carry local settings forward from 1.2
 
 Keep your 1.2 checkout and its last working bundle available. Record the source commit and the changes your team made since it received the release. Keep working forms with their original tool version and settings. Use a separate directory for the new reference bundle and a separate operator directory for local settings and records.
 
-1. Review your changes to the old `kpi-intake/settings.toml` against the shipped 1.2 file. Copy the 1.0 [settings template](intake/settings.toml) to your operator directory. Apply the local changes that still belong in the forms, such as a display title for the `architect` role. Keep the 1.0 role ID. For each changed pick list, match the old choice to a current term before using its label or identifier. Review changes to questions and routing with the reference maintainer.
-2. Review any local graph edits using the [module guide](ontology/MODULES.md) and the [migration evidence](batches/B66-release-file-map/README.md). Record a source and decision for each edit you carry forward. Put deployed systems, tables and assignments in deployment records. Route changes to shared meaning through the owning graph.
-3. Build the new forms with `--settings` pointing to your settings file. If you use deployment records, also pass `--deployment` with the deployment Turtle file. Verify the new pack with the same inputs. Check a signed practice request and confirm that the browser and workbook show the intended roles and choices. [Build and check a customized pack](intake/README.md#change-the-form)
-4. Keep the two packs until the requests opened on 1.2 have been checked there or entered and signed again on 1.0. Refresh the shared intake folder after the new pack passes verification. [Shared intake folders](intake/README.md#set-up-a-shared-intake-folder)
+1. Review your changes to the old `kpi-intake/settings.toml` against the shipped 1.2 file.
+2. Copy the 1.0 [settings template](intake/settings.toml) to your operator directory.
+3. Apply the local changes that still belong in the forms, such as a display title for the `architect` role. Keep the 1.0 role ID.
+4. For each changed pick list, match the old choice to a current term before using its label or identifier.
+5. Review changes to questions and routing with the reference maintainer.
+6. Review any local graph edits using the [module guide](ontology/MODULES.md) and the [migration evidence](batches/B66-release-file-map/README.md).
+7. Record a source and decision for each edit you carry forward.
+8. Put deployed systems, tables and assignments in deployment records.
+9. Send changes to shared meaning through the owning graph. [Change the owning graph](#change-the-owning-graph)
+10. Build the new forms with `--settings` pointing to your settings file. If you use deployment records, also pass `--deployment` with the deployment Turtle file. [Build and check a customized pack](intake/README.md#change-the-form)
+11. Verify the new pack with the same inputs.
+12. Check a signed practice request.
+13. Confirm that the browser and workbook show the intended roles and choices.
+14. Keep the two packs until the requests opened on 1.2 have been checked there or entered and signed again on 1.0.
+15. Refresh the shared intake folder after the new pack passes verification. [Shared intake folders](intake/README.md#set-up-a-shared-intake-folder)
+
+You are done when the new pack passes verification with your settings, and every request opened on 1.2 is either checked there or signed again on 1.0.
 
 The 1.2 upgrade command applies to newer versions of the 1.2 tool layout. Use the new directory to bring the approved changes forward into the 1.0 layout. Review store settings with the deployment maintainer before switching any connection.
 
+## Check a change before you push
+
+Run these checks for every change, after the steps of its own section. The pre-push hook and CI pick the same check script by the files the change touches (`scripts/lane.sh`).
+
+1. If you changed a document of the build, run `python3 ds_business_process/validation/dsbp_graph.py check`. It must print `dsbp_graph: the sources agree`. [Consistency graph](validation/README.md)
+2. If every file the change touches is under `ds_business_process/`, run `scripts/check-dsbp.sh`. A file straight in `ds_business_process/batches/`, such as `ds_business_process/batches/frozen.sha256`, or a pytest setting file such as a `conftest.py` makes the change take the full check in step 3 instead.
+3. For any other change, run `scripts/check.sh`. It runs every test and ends with `all checks passed`.
+4. Confirm that the decision register holds the decision that authorizes the change. A decision counts when it quotes the decision owner or an authorized stand-in. A merge alone decides nothing. [Decision register](registers/decision-register.md)
+5. If the change gives a package a new version, record its dependency pins and changes in the preview changelog record. [Rehearse a version change](batches/B72-release-package-inputs/README.md#rehearse-a-version-change)
+
+You are done when the check script ends without a failure and the decision register cites the decision for the change.
+
+## Withdraw a change that is not released
+
+Issued packages keep their bytes. Use this section only for a change that is in no issued bundle. To take back an issued change, issue a new version, or follow an approved rollback in [Check a replacement bundle](#check-a-replacement-bundle) without `--upgrade`.
+
+If the pull request is still open:
+
+1. Close the pull request.
+2. Keep the checked answers and evidence with the request.
+
+You are done when the pull request is closed and the request keeps its evidence.
+
+If the pull request has merged, a revert changes files that later batches may build on. `ds_business_process/batches/frozen.sha256` holds the SHA-256 of each frozen batch's files. `python ds_business_process/batches/batch_suite.py freeze` writes it, after a batch has merged and the full check has passed. Change it only with that command. A frozen batch counts as changed when one of its files, a file it reads or a batch before it changes. The scoped check then runs that batch's test again.
+
+1. Open a pull request that reverts the merged change.
+2. Run `python ds_business_process/batches/batch_suite.py status`. It lists which frozen batches have changed since the freeze.
+3. If the change added a decision, ask the decision owner whether the decision itself is withdrawn. A decision counts only when it quotes the decision owner or an authorized stand-in.
+4. Run the checks. [Check a change before you push](#check-a-change-before-you-push)
+5. If a preview was assembled with the change, assemble a new preview and compare it with the starting preview. [Change the owning graph](#change-the-owning-graph)
+6. Keep readers on the previous verified bundle until the new preview passes its checks.
+
+You are done when the revert has merged, its checks pass and readers use a verified bundle without the change.
 
 ## Trace the predecessor upgrade program
 
