@@ -334,6 +334,38 @@ def slug(text):
     return text or "section"
 
 
+def github_slug(text):
+    """The anchor GitHub gives a heading: the heading's shown text in lower case, with every character other
+    than a letter, a digit, a space, a hyphen or an underscore removed and each space made a hyphen. So
+    "From 1.2" is "from-12" here and "from-1-2" from slug()."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)      # a link shows its text
+    parts = re.split(r"(`[^`]*`)", text)                         # a code span shows its text, underscores included
+    shown = []
+    for i, part in enumerate(parts):
+        if i % 2:
+            shown.append(part[1:-1])
+        else:
+            part = re.sub(r"<[^>]+>", "", part)
+            shown.append(re.sub(r"(?<!\w)_+|_+(?!\w)", "", part))  # emphasis underscores, not a_b
+    text = html.unescape("".join(shown)).strip().lower()
+    return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+
+
+class GithubSlugger:
+    """GitHub's numbering of repeated anchors within one Markdown file: the first "a", then "a-1", "a-2"."""
+
+    def __init__(self):
+        self.seen = {}
+
+    def slug(self, text):
+        base = result = github_slug(text)
+        while result in self.seen:
+            self.seen[base] += 1
+            result = f"{base}-{self.seen[base]}"
+        self.seen[result] = 0
+        return result
+
+
 def record_id(path):
     m = DEC_FILE.fullmatch(os.path.basename(path))
     return f"DEC-{m.group(1)}" if m else None
@@ -350,6 +382,21 @@ class Page:
         self.decisions = spec.get("decisions", False)
         self.decisions_page = decisions_page and spec.get("legacy_decision_nav", True)
         self.toc, self.used = [], set()
+        self.aliases, self.sluggers = set(), {}   # GitHub's anchors, and GitHub's numbering per source
+
+    def github_anchor(self, src, text):
+        """GitHub's anchor for this heading of src, with the page's record prefix."""
+        gh = self.sluggers.setdefault(src, GithubSlugger()).slug(text)
+        pre = self.prefix(src)
+        return f"{pre}--{gh}" if pre else gh
+
+    def untitled(self, src, lines):
+        """The lines without their title. GitHub still numbers the title's anchor, so it is counted."""
+        rest = drop_title(lines)
+        if len(rest) < len(lines):
+            title = next(ln for ln in outside_fences(lines) if ln.startswith("# "))
+            self.github_anchor(src, HEADING.match(title).group(2))
+        return rest
 
     # ---- anchors and links
 
@@ -361,7 +408,7 @@ class Page:
         pre = self.prefix(src)
         a = f"{pre}--{base}" if pre else base
         n, cand = 2, a
-        while cand in self.used:
+        while cand in self.used or cand in self.aliases:
             cand, n = f"{a}-{n}", n + 1
         self.used.add(cand)
         return cand
@@ -454,10 +501,16 @@ class Page:
             if m and depth == 0:
                 level, text = len(m.group(1)), m.group(2)
                 aid = self.anchor(src, text)
+                gh = self.github_anchor(src, text)
+                # A link written for GitHub uses GitHub's anchor; an empty target under that id serves it here.
+                alias = ""
+                if gh != aid and gh not in self.used and gh not in self.aliases:
+                    self.aliases.add(gh)
+                    alias = f'<span id="{html.escape(gh)}"></span>'
                 level_out = min(level + (1 if self.decisions else 0), 6)
                 if level_out <= 3 and not self.decisions:
                     self.toc.append((level_out, aid, text))
-                out.append(f'<h{level_out} id="{aid}">{self.inline(src, text)}'
+                out.append(f'{alias}<h{level_out} id="{aid}">{self.inline(src, text)}'
                            f'<a class="hl" href="#{aid}" aria-label="Link to this section">#</a></h{level_out}>')
                 i += 1
                 continue
@@ -585,7 +638,7 @@ class Page:
         intro = self.spec["intro"]
         src_intro = os.path.normpath(os.path.join(ROOT, intro))
         # The intro is the folder README without its title and its table: the index below replaces the table.
-        lines = [x for x in drop_title(self.read(intro)) if not x.lstrip().startswith("|")]
+        lines = [x for x in self.untitled(src_intro, self.read(intro)) if not x.lstrip().startswith("|")]
         parts = [self.blocks(src_intro, lines)]
         rows, sections = [], []
         for rel in self.spec["sources"]:
@@ -595,7 +648,7 @@ class Page:
             h1, status, date = record_meta(rel, lines)
             title = h1.split(":", 1)[1].strip() if ":" in h1 else h1
             self.used.add(rid)
-            body = drop_title(lines)
+            body = self.untitled(src, lines)
             num = rid[-4:]
             rows.append(f'<tr><td class="num"><a href="#{rid}">{num}</a></td><td>{self.inline(src, title)}</td>'
                         f'<td>{self.inline(src, status)}</td><td class="num">{self.inline(src, date)}</td></tr>')
@@ -621,7 +674,7 @@ class Page:
         else:
             heading_source = self.spec["sources"][0]
             src = os.path.normpath(os.path.join(ROOT, heading_source))
-            body = self.blocks(src, drop_title(self.read(heading_source)))
+            body = self.blocks(src, self.untitled(src, self.read(heading_source)))
             sources = f"<code>{html.escape(os.path.basename(heading_source))}</code>"
         toc = "\n".join(f'<li class="l{lvl}"><a href="#{aid}">{self.inline_plain(text)}</a></li>'
                         for lvl, aid, text in self.toc)

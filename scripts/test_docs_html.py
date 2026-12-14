@@ -428,6 +428,31 @@ def test_a_link_to_another_file_stays_relative():
     assert 'href="releases/catalog.ttl"' in page().inline(SRC, "[catalog](releases/catalog.ttl)")
 
 
+@pytest.mark.parametrize("heading, anchor", [
+    ("Carry local settings forward from 1.2", "carry-local-settings-forward-from-12"),
+    ("I. Process structure & navigation", "i-process-structure--navigation"),
+    ("Change a concept's definition", "change-a-concepts-definition"),
+    ("Read `dsbp_graph.py` and *the* [guide](README.md)", "read-dsbp_graphpy-and-the-guide"),
+    ("Keep __bold__ and snake_case", "keep-bold-and-snake_case"),
+])
+def test_github_slug_follows_githubs_rule(heading, anchor):
+    assert b.github_slug(heading) == anchor
+
+
+def test_a_heading_also_answers_to_githubs_anchor():
+    out = page().blocks(SRC, ["## From 1.2", "## From 1.2", "## Plain", "## Plain"])
+    ids = re.findall(r'id="([^"]+)"', out)
+    # The builder's own ids stay; GitHub's spellings (dot dropped, repeats numbered from 1) are added before them.
+    assert ids == ["from-12", "from-1-2", "from-12-1", "from-1-2-2", "plain", "plain-1", "plain-2"]
+    assert '<span id="from-12"></span><h2 id="from-1-2">' in out
+
+
+def test_the_dropped_title_counts_in_githubs_numbering():
+    rendered = page()
+    rendered.untitled(SRC, ["# Plain", "", "## Plain"])
+    assert rendered.github_anchor(SRC, "Plain") == "plain-1"
+
+
 def test_a_comment_is_dropped_and_a_block_quote_kept():
     out = page().blocks(SRC, ["<!-- module: core -->", "> quoted", "> lines"])
     assert "module: core" not in out
