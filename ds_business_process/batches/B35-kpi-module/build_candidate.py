@@ -867,8 +867,10 @@ def links(core: rdflib.Graph | None = None) -> list[dict]:
     match (exact, parent-rollup or gap), the reason, and the missing process a gap waits for."""
     if core is None:
         core = d.load(d.WORKING_CORE)
-    merged_policy = (p_iri("DSBP-P-000110"), SKOS.changeNote,
-                     Literal("Revised by batch B42 under DSBP-DEC-0117.", lang="en")) in core
+    # B42 merged the two inventory policy processes into DSBP-P-000110 (DSBP-DEC-0117). The core shows the merge by
+    # their absence; its change note left the graph under DSBP-DEC-0427.
+    merged_policy = (p_iri("DSBP-P-000110"), SKOS.notation, None) in core and not any(
+        (p_iri(notation), SKOS.notation, None) in core for notation in ("DSBP-P-000115", "DSBP-P-000116"))
     out = []
     research = read("measure-process-links.csv")
     for row in adopted_measures():

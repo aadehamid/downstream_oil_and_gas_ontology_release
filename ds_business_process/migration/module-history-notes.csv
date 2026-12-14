@@ -1,0 +1,32 @@
+module,subject,property,value,language
+lane,https://w3id.org/ds-bp/ontology/OfficeLane,http://purl.org/dc/terms/bibliographicCitation,1.2's list of the office lanes; the decision of 2026-10-19,en
+lane,https://w3id.org/ds-bp/ontology/OfficeLanes,http://purl.org/dc/terms/bibliographicCitation,1.2's list of the office lanes; the decision of 2026-10-19,en
+lane,https://w3id.org/ds-bp/ontology/officeLane,http://purl.org/dc/terms/bibliographicCitation,"1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19",en
+organization,https://w3id.org/ds-bp/ontology/ControlRelationship,http://purl.org/dc/terms/bibliographicCitation,"1.2's ontology playbook, Step 5; the decisions of 2026-10-05 and 2026-10-13",en
+organization,https://w3id.org/ds-bp/ontology/ResponsibilityAssignment,http://purl.org/dc/terms/bibliographicCitation,"1.2's ontology playbook, Step 5; the decision of 2026-10-13",en
+organization,https://w3id.org/ds-bp/ontology/asOf,http://purl.org/dc/terms/bibliographicCitation,"1.2's ontology playbook, Step 5 (cite a source and an as-of date for each fact); the decision of 2026-10-13",en
+organization,https://w3id.org/ds-bp/ontology/assignedRole,http://purl.org/dc/terms/bibliographicCitation,"1.2's ontology playbook, Step 5; the decision of 2026-10-13",en
+party,https://w3id.org/ds-bp/ontology/PartyRole,http://purl.org/dc/terms/bibliographicCitation,"1.2's ontology playbook, Step 5; the decision of 2026-10-21",en
+value-stream,https://w3id.org/ds-bp/ontology/Capability,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/MeasureLink,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its measures field; 1.2's decision of 2026-10-18",en
+value-stream,https://w3id.org/ds-bp/ontology/MeasureRelationship,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/Stage,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/ValueStream,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema; 1.2's ontology playbook, Step 7; 1.2's decision of 2026-10-19",en
+value-stream,https://w3id.org/ds-bp/ontology/ValueStreamProcess,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its process definition",en
+value-stream,https://w3id.org/ds-bp/ontology/alignsToProcessGroup,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its alignsToProcessGroups field",en
+value-stream,https://w3id.org/ds-bp/ontology/consumes,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its consumes field; competency question 7",en
+value-stream,https://w3id.org/ds-bp/ontology/feeds,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its flows field",en
+value-stream,https://w3id.org/ds-bp/ontology/hasProcess,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/hasStage,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/informs,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its flows field",en
+value-stream,https://w3id.org/ds-bp/ontology/loopsTo,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its flows field",en
+value-stream,https://w3id.org/ds-bp/ontology/measure,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its measureId field",en
+value-stream,https://w3id.org/ds-bp/ontology/measureLink,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its measures field",en
+value-stream,https://w3id.org/ds-bp/ontology/outcome,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/produces,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its produces field; competency question 7",en
+value-stream,https://w3id.org/ds-bp/ontology/realizes,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its linkedProcessIds field",en
+value-stream,https://w3id.org/ds-bp/ontology/relationship,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its relationship field",en
+value-stream,https://w3id.org/ds-bp/ontology/sequence,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/trigger,http://purl.org/dc/terms/bibliographicCitation,1.2's value-stream schema,en
+value-stream,https://w3id.org/ds-bp/ontology/usesCapability,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its capabilityId field",en
+value-stream,https://w3id.org/ds-bp/ontology/usesCapabilityInStream,http://purl.org/dc/terms/bibliographicCitation,"1.2's value-stream schema, its capabilities field",en

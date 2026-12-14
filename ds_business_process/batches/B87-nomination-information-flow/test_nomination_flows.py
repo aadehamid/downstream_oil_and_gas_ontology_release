@@ -14,6 +14,7 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
+from ds_business_process.validation.dsbp_checks import core_history
 from ds_business_process.validation.packaged_core import ARCHIVE_MAP, archived_stubs
 
 HERE = Path(__file__).resolve().parent
@@ -47,9 +48,11 @@ def test_nomination_record_passes_from_shipper_to_carrier(core):
     assert (CARRIER, SKOS.broader, CARRIER_GROUP) in core
     assert core.value(CARRIER_GROUP, DS.primaryOutputFlow) is None
     assert "Schedule Pipeline Shipments (DSBP-P-000692)" in str(core.value(CARRIER_GROUP, SKOS.scopeNote, any=False))
+    # The change notes left the graph under DSBP-DEC-0427; the migration record keeps them.
+    history = core_history()
     for process in (SHIPPER, CARRIER, CARRIER_GROUP):
         assert (process, SKOS.changeNote,
-                Literal("Nomination information flows clarified under DSBP-DEC-0209.", lang="en")) in core
+                Literal("Nomination information flows clarified under DSBP-DEC-0209.", lang="en")) in history
     assert "applicable nomination and scheduling period" in str(core.value(CARRIER, SKOS.definition, any=False))
     assert "separately from the movement schedule" in str(core.value(CARRIER, SKOS.scopeNote, any=False))
 

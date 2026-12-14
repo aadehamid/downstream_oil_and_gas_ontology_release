@@ -1,0 +1,71 @@
+diff --git a/ontology/organization/manifest.json b/ontology/organization/manifest.json
+index 09c00f20..24ffe6a9 100644
+--- a/ontology/organization/manifest.json
++++ b/ontology/organization/manifest.json
+@@ -39,10 +39,10 @@
+   ],
+   "evidence": "The role types and unit types retain their public tier 1 sources. B186 records public evidence for the RACI and control patterns and the limits of each comparison.",
+   "quotations": "B31 quotes the sources for the role and unit types. B186 records the source locators and limitations for the RACI and control patterns.",
+-  "triples": 416,
++  "triples": 412,
+   "approved_by": null,
+   "files": {
+     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
+-    "organization.ttl": "097c86e6c08a3d07066f736939f2ba202a4ebe279f8a9428745c99ecccc5a5c3"
++    "organization.ttl": "0510f50f7d4d2335475ebdb9a617fb097eab16d06360a81e551e15b3bf77ba88"
+   }
+ }
+diff --git a/ontology/organization/organization.ttl b/ontology/organization/organization.ttl
+index 68de0813..f23ffc37 100644
+--- a/ontology/organization/organization.ttl
++++ b/ontology/organization/organization.ttl
+@@ -8,7 +8,6 @@
+ 
+ dsbp:asOf a owl:DatatypeProperty ;
+     rdfs:label "as of"@en ;
+-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5 (cite a source and an as-of date for each fact); the decision of 2026-10-13"@en ;
+     dcterms:source <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format>,
+         <https://www.shell.com/investors/results-and-reporting/annual-report/_jcr_content/root/main/section_2113846431/link_list/links/item6.stream/1773292256746/543dfa9bd532f695e4cc282b0e19080eb2e61f00/additional-information-ar25.pdf> ;
+     rdfs:domain dsbp:ControlRelationship ;
+@@ -17,7 +16,6 @@ dsbp:asOf a owl:DatatypeProperty ;
+ 
+ dsbp:assignedRole a owl:ObjectProperty ;
+     rdfs:label "assigned role"@en ;
+-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
+     dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+         <https://www.w3.org/TR/vocab-org/> ;
+     rdfs:domain dsbp:ResponsibilityAssignment ;
+@@ -52,7 +50,7 @@ dsbp:forProcess a owl:ObjectProperty ;
+     skos:definition "Links a responsibility assignment to the Core process the assignment covers."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/organization> a owl:Ontology ;
+-    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of a predecessor ontology; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Organization"@en .
+ 
+@@ -378,7 +376,6 @@ dsbp:raciLevel a owl:ObjectProperty ;
+ 
+ dsbp:ResponsibilityAssignment a owl:Class ;
+     rdfs:label "responsibility assignment"@en ;
+-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-13"@en ;
+     dcterms:source <https://op.europa.eu/en/publication-detail/-/publication/97cc2f12-c648-11ee-95d9-01aa75ed71a1/language-en>,
+         <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+     skos:definition "A design assignment that records one organizational role's responsibility category for one business process."@en ;
+@@ -400,7 +397,6 @@ dsbp:ResponsibilityAssignment a owl:Class ;
+ 
+ dsbp:ControlRelationship a owl:Class ;
+     rdfs:label "control relationship"@en ;
+-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decisions of 2026-10-05 and 2026-10-13"@en ;
+     dcterms:source <https://standards.aasb.gov.au/aasb-10-mar-2020>,
+         <https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-relationship-record-rr-cdf-2-1-format> ;
+     skos:definition "A sourced relationship record that identifies a controlling legal entity, the legal entity it controls, and the date for which the source states that control held. The record can include a reported ownership share."@en ;
+@@ -423,7 +419,7 @@ dsbp:OrganizationalUnitTypes a skos:ConceptScheme ;
+ 
+ dsbp:RaciLevel a skos:ConceptScheme ;
+     rdfs:label "RACI levels"@en ;
+-    dcterms:bibliographicCitation "The four levels as 1.2's process map used them (responsible, accountable, consulted, informed). Generic support only: PMI, Roles, responsibilities, and resources (https://www.pmi.org/learning/library/best-practices-managing-people-quality-management-7012), which names the RACI chart."@en ;
++    dcterms:bibliographicCitation "The four levels responsible, accountable, consulted and informed. Generic support only: PMI, Roles, responsibilities, and resources (https://www.pmi.org/learning/library/best-practices-managing-people-quality-management-7012), which names the RACI chart."@en ;
+     dcterms:source <https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model> ;
+     skos:definition "The four kinds of design-time responsibility a role can have on a process."@en ;
+     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/raci-level/accountable>,

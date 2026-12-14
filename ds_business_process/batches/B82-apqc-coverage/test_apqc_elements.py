@@ -7,7 +7,7 @@ import pytest
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS, XSD
 
-from ds_business_process.validation.dsbp_checks import competency_questions
+from ds_business_process.validation.dsbp_checks import competency_questions, core_history
 
 from build_apqc_elements import (
     EDITION, OUTPUT, REPO, SOURCE, WORKBOOK, check_crosswalk, checked_rows, elements, render,
@@ -76,6 +76,8 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
 
     project = REPO / "ds_business_process"
     core = Graph().parse(project / "ontology/core/core.ttl")
+    # The editorial notes left the graph under DSBP-DEC-0427; the migration record keeps them.
+    history = core_history()
     edition = Graph().parse(OUTPUT)
     reviewed = Graph().parse(project / "regression/fixtures/apqc-review.ttl")
     review = Namespace("https://example.org/dsbp/apqc-review/")
@@ -96,7 +98,7 @@ def test_review_records_identify_real_pairs_and_edition_scoped_departures():
         assert str(reviewed.value(record, DCTERMS.description, any=False) or "").strip()
         citation = str(reviewed.value(record, DCTERMS.bibliographicCitation, any=False) or "").strip()
         assert citation
-        notes = " ".join(str(note) for note in core.objects(process, SKOS.editorialNote))
+        notes = " ".join(str(note) for note in history.objects(process, SKOS.editorialNote))
         if outcome == decision.adopted:
             assert set(core.objects(process, DCTERMS.references)) == {element}
             assert (process, dsbp.apqcMappingDecision, decision.adopted) in core

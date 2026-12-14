@@ -121,6 +121,8 @@ CURRENT_REGISTER = "1.0.1"
 # underscores, so "KPI-Store" and "KPI_Store" match "KPI Store" (DSBP-DEC-0429).
 LOOSE_SEPARATORS = {"1.0.0": False, "1.0.1": True}
 MANIFESTS = Path(__file__).resolve().parents[1] / "registers" / "baseline-manifests.csv"
+# The Core notes that left the published graph under DSBP-DEC-0427, kept by subject, property, value and language.
+CORE_HISTORY = Path(__file__).resolve().parents[1] / "migration" / "core-history-notes.csv"
 
 OLD_PROC = "https://w3id.org/mpc/ontology/process/"
 OLD_MODULES = "https://w3id.org/mpc/ontology/modules/"
@@ -167,6 +169,11 @@ NEW_IRI = re.compile(re.escape(NEW_PROC) + r"DSBP-P-\d{6}")
 # are never public, and the names of its working files. A public document's file name may stand on its source record
 # and in an example; a web address is not read as a file name, so a site in .md or .py is not a hit.
 TRACE_CODE = re.compile(r"(?<![A-Za-z0-9])PTC-\d+(?:-[A-Z]+)?(?![A-Za-z0-9])", re.IGNORECASE)
+# The predecessor's own process codes (CM-1-3-3) and requirement numbers (RF 1.2.1), and its name for itself in notes
+# ("1.2's intake review"), which belong in the migration records, not the published graphs (DSBP-DEC-0427). V5 looks
+# for them from release 1.0.1.
+LEGACY_CODE = re.compile(r"(?<![A-Za-z0-9])(?:CM-\d|RF \d+\.)|(?<![\d.])1\.2's(?![A-Za-z0-9])")
+TRACE_CODES = {"1.0.0": (TRACE_CODE,), "1.0.1": (TRACE_CODE, LEGACY_CODE)}
 RML_SOURCE = URIRef("http://semweb.mmlab.be/ns/rml#source")
 TRACE_FILE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9_-]+\.(?:md|xlsx|xlsm|csv|json|py|ipynb|docx|pptx)(?![A-Za-z0-9])",
                         re.IGNORECASE)
@@ -1070,9 +1077,10 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path | None = None, all
     description, publisher, URL or IRI of a cited source, such as a peer's filing. The predecessor company may stand
     only in a cited source's record (DSBP-DEC-0427). The register holds only the commercial products that examples
     once named, and they may stand nowhere, not even in a cited record (DSBP-DEC-0427). ``register`` names the
-    release line whose register applies (REGISTERS): a replay of a build made before 1.0.1 passes "1.0.0".
-    ``terms_path`` replaces the register with one file."""
+    release line whose register applies (REGISTERS) and whose working-trace codes V5 looks for (TRACE_CODES): a
+    replay of a build made before 1.0.1 passes "1.0.0". ``terms_path`` replaces the register's terms with one file."""
     terms = read_terms(terms_path) if terms_path is not None else register_terms(register)
+    codes = TRACE_CODES[register]
     allowed = read_allowed(allowed_path)
     sources = _cited_sources(candidate)
     fails = []
@@ -1107,7 +1115,7 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path | None = None, all
         text = str(o)
         citation = s in sources and prop in (DCTERMS.title, DCTERMS.description, DCTERMS.publisher, DCTERMS.identifier)
         local_source = prop == RML_SOURCE and text in packaged_rml_sources
-        hit = TRACE_CODE.search(text)
+        hit = next((match for pattern in codes if (match := pattern.search(text))), None)
         if hit is None and not citation and not local_source and prop != SKOS.example:
             hit = TRACE_FILE.search(WEB_ADDRESS.sub(" ", text))
         if hit:
@@ -1275,6 +1283,16 @@ def profile_evidence(candidate: rdflib.Graph, records: rdflib.Graph, module: str
         if missing:
             failures.append(f"V6: {module} profile source {source} lacks {', '.join(missing)}")
     return failures
+
+
+def core_history(path: Path = CORE_HISTORY) -> rdflib.Graph:
+    """The Core's history notes as a graph, read from the migration record that keeps them (DSBP-DEC-0427)."""
+    graph = rdflib.Graph()
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            graph.add((URIRef(row["subject"]), URIRef(row["property"]),
+                       Literal(row["value"], lang=row["language"] or None)))
+    return graph
 
 
 # V7 ---------------------------------------------------------------------------------------------------------------

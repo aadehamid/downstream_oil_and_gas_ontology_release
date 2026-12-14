@@ -1,0 +1,100 @@
+"""Check that the predecessor's working history left the published graphs and that the migration records keep it."""
+
+import csv
+from pathlib import Path
+import runpy
+import subprocess
+from types import SimpleNamespace
+
+import pytest
+from rdflib import Graph, Literal, URIRef
+from rdflib.compare import graph_diff, to_isomorphic
+from rdflib.namespace import SKOS
+
+from ds_business_process.validation.dsbp_checks import company_neutral
+from ds_business_process.validation.replay_structural_annotations import INPUTS
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE.parents[1]
+REPO = PROJECT.parent
+HISTORY = runpy.run_path(str(HERE.parent / "B269-company-neutral-text/test_company_neutral_text.py"))
+RELEASE_FILES = HISTORY["B269_FILES"]
+BEFORE = HISTORY["B269_REVISION"]
+BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
+MODULES = ("lane", "organization", "party", "value-stream")
+DSBP = "https://w3id.org/ds-bp/ontology/"
+
+
+def revision_graph(relative, revision=BEFORE):
+    data = subprocess.check_output(["git", "show", f"{revision}:ds_business_process/{relative}"], cwd=REPO)
+    return Graph().parse(data=data, format="turtle")
+
+
+def read_rows(name):
+    with (PROJECT / "migration" / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def as_triple(row):
+    return URIRef(row["subject"]), URIRef(row["property"]), Literal(row["value"], lang=row["language"] or None)
+
+
+@pytest.fixture(scope="module")
+def built():
+    return BUILD["build_with_history"]()
+
+
+def test_build_reproduces_current_core_and_its_history(built, tmp_path):
+    result, removed = built
+    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
+    BUILD["WRITER"]["write_outputs"](result, SimpleNamespace(**parameters), canonical_end=True)
+    for flag, path in outputs.items():
+        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+    BUILD["write_history"](removed, tmp_path / "history.csv")
+    assert (tmp_path / "history.csv").read_bytes() == (PROJECT / "migration/core-history-notes.csv").read_bytes()
+
+
+def test_core_history_is_kept_before_it_leaves():
+    before = revision_graph("ontology/core/core.ttl")
+    current = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    kept = {as_triple(row) for row in read_rows("core-history-notes.csv")}
+    assert len(kept) == len(read_rows("core-history-notes.csv"))
+    for predicate in BUILD["HISTORY_PROPERTIES"]:
+        assert not list(current.triples((None, predicate, None)))
+        assert set(before.triples((None, predicate, None))) <= kept
+    assert kept <= set(before)
+    assert kept.isdisjoint(current)
+    _, gone, added = graph_diff(to_isomorphic(before), to_isomorphic(current))
+    assert set(gone) == kept
+    assert {(s, p) for s, p, _ in added} <= {(s, p) for s, p, _ in gone}
+
+
+@pytest.mark.parametrize("module", MODULES)
+def test_module_notes_that_leave_are_kept(module):
+    relative = f"ontology/{module}/{module}.ttl"
+    _, gone, added = graph_diff(to_isomorphic(revision_graph(relative)),
+                                to_isomorphic(Graph().parse(PROJECT / relative)))
+    rewritten = {(s, p) for s, p, _ in added}
+    kept = {as_triple(row) for row in read_rows("module-history-notes.csv") if row["module"] == module}
+    assert kept and {triple for triple in gone if triple[:2] not in rewritten} == kept
+    assert all(isinstance(value, Literal) for _, _, value in gone | added)
+    assert HERE.name in INPUTS[module]
+
+
+@pytest.mark.parametrize("module", ("core", "kpi", "lane", "market-data", "organization", "party", "system",
+                                    "transport-mode", "value-stream"))
+def test_published_graphs_carry_no_predecessor_working_trace(module):
+    assert company_neutral(Graph().parse(PROJECT / f"ontology/{module}/{module}.ttl")) == []
+
+
+@pytest.mark.parametrize(("value", "finding"), [
+    ("Formerly CM-1-3-3-5-2.", "'CM-1'"),
+    ("Per RF 1.2.1.", "'RF 1.'"),
+    ("1.2's intake review kept it.", "\"1.2's\""),
+])
+def test_v5_finds_the_predecessor_codes_from_release_1_0_1(value, finding):
+    graph = Graph()
+    graph.add((URIRef(DSBP + "process/DSBP-P-999999"), SKOS.editorialNote, Literal(value, lang="en")))
+    assert any(finding in fail for fail in company_neutral(graph))
+    assert company_neutral(graph, register="1.0.0") == []

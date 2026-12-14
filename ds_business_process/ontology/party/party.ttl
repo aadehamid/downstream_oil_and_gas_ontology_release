@@ -283,7 +283,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
     skos:definition "Links a party to an address recorded for it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
-    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
+    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
 
@@ -1426,10 +1426,9 @@ dsbp:operating-model a skos:ConceptScheme ;
 
 dsbp:PartyRole a owl:Class ;
     rdfs:label "party role"@en ;
-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-21"@en ;
     dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
     skos:definition "A dated role record for a function that one party performs in a business context."@en ;
-    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5). Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
+    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period. Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
 
 dsbp:Site a owl:Class ;
     rdfs:label "site"@en ;

@@ -1,0 +1,42 @@
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 86158dec..2efd2802 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -83,10 +83,10 @@
+   },
+   "evidence": "each new or changed definition cites a public source: a standard code list (UN/EDIFACT through GS1), a regulation (IRS, EPA), a statute (the Petroleum Marketing Practices Act), EIA's glossary, FIBO or the OECD Competition Committee's road fuel report, or three independent companies for the cardlock. B180 uses the OASIS UBL 2.3 aggregate schema and IETF RFC 6350 for the applicable clauses of the Party identity, address and contact definitions. B185 cites the 2025 annual edition of 40 CFR 80.1453 for the transfer role and transaction scope. B210 cites RFC 6350, OASIS UBL 2.3 and the SEMIC Core Person Vocabulary for five Party codes. B211 cites four public sources and the existing UBL aggregate schema for address usage codes. B214 cites three OASIS UBL schemas, the ECB glossary and the West Shore Shippers Manual for four transaction context codes. B215 records three independent operator reports for the boundary between storage rental and commodity trades. B216 uses public court, operator and regulator documents to distinguish three agreement categories. B225 cites operator publications for exchange and loading authorization, with the Valero filing available through Core. B231 cites the IRS and the UK Government for the use of identifiers in tax administration. B232 cites IATA for party identifiers and the U.S. Census Bureau for economic activity classification. B234 cites the Ampol and WEX Australia card terms for the difference between suspension and closure. B237 uses the Ampol and WEX Australia terms to distinguish five commercial account activities. B238 distinguishes entity identifiers, regulator filer identifiers and instrument symbols using GLEIF, ESMA, the SEC and Nasdaq. B239 cites OpenPeppol for contact and supply and FIBO for the guarantee relationship. B243 cites FHIR R5, the GSA transition FAQ and the USAspending recipient endpoint list for legacy identifier use.",
+   "quotations": "Batch B32 quotes.csv records the original definition evidence. Batch B180 quotes.csv records the new UBL 2.3 and RFC 6350 passages. Both files stay outside the package and quote the sources under their own terms. B187 quotes the Party context passages in quotes.csv and records the publisher copies in the linked evidence note. B190 records the PIDX classification and commercial passages in its quotes.csv. B191 records the reviewed reference terms and publisher excerpts in quotes.csv. B192 records the commercial and lifecycle evidence passages in quotes.csv. B210 records the code-level sources and the limits of those citations. B211 records the address usage evidence with scope and publisher file digests. B214 records the transaction context sources, their limits and publisher file digests. B215 records the commercial deal evidence, source limits and publisher file digests. B216 records the agreement evidence, publisher file digests and scope limits. B225 records the operator terms and accounting scope boundary. B231 records the public tax terminology and the publisher file digests. B232 records the source boundaries and original file digests. B234 records publisher file digests and the clauses for suspension, closure and amounts due. B237 records the applicable clauses and the checked publisher digests. B238 records the four original file digests and edition locators. B239 records the verified originals and the limits of the relationship citations. B243 records the published wording for lookup and continuity in quotes.csv.",
+-  "triples": 1719,
++  "triples": 1718,
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
+-    "party.ttl": "578e335f032aa1b038fba08a5499a05a46cf714408e4e5cb3864ebc49ed81cc3"
++    "party.ttl": "fd8cfdc18a0e93a74f5f232dceb1697a294b3ae6ccbca25fd5510a33ddba9646"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index 0453a74a..c9de372f 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -283,7 +283,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
+     skos:definition "Links a party to an address recorded for it."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
+-    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
+ 
+@@ -1426,10 +1426,9 @@ dsbp:operating-model a skos:ConceptScheme ;
+ 
+ dsbp:PartyRole a owl:Class ;
+     rdfs:label "party role"@en ;
+-    dcterms:bibliographicCitation "1.2's ontology playbook, Step 5; the decision of 2026-10-21"@en ;
+     dcterms:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.ttl> ;
+     skos:definition "A dated role record for a function that one party performs in a business context."@en ;
+-    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period (1.2's ontology playbook, Step 5). Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
++    skos:scopeNote "A role is a node, not a subclass of party: one party can hold many roles at once, each for its own period. Each record has one holder, a start date and a type from the governed role list. A party can hold customer and other roles at the same time. A new role type requires a governance decision."@en .
+ 
+ dsbp:Site a owl:Class ;
+     rdfs:label "site"@en ;
