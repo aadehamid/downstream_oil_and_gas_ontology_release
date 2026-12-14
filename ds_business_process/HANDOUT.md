@@ -13,7 +13,7 @@ Find your case in the table, then follow what its row names, from its first step
 | Your case | How you know it | Follow |
 | --- | --- | --- |
 | Look up a process, measure or relationship | You have an assembled bundle with the folders `viewer/` and `horoi_viewer/` | Open `viewer/index.html` or `horoi_viewer/index.html` in a browser. Check the source commit and package versions that the page shows. [Viewer guide](batches/B69-offline-viewer/README.md) |
-| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5. Step 4 needs the source checkout and the assembled bundle. If you have only the shared intake folder, do steps 1 and 3. Then move the filled form to `2-ready-for-check` for your ontology maintainer to check, as the folder's `READ-ME.txt` says |
+| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5. Steps 2 and 4 need the source checkout and the assembled bundle. If you have only the shared intake folder, do steps 1 and 3. Then move the filled form to `2-ready-for-check` for the architect to check, as the folder's `READ-ME.txt` says |
 | Build a preview from source | You have a clean Git checkout of the source commit, and no assembled preview of it | [Assemble and check the preview](#assemble-and-check-the-preview) |
 | Compare an updated bundle with the one you use | You received a new bundle, and you still have the bundle that you use | [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 | Carry intake settings forward from 1.2 | Your team changed the intake settings of a 1.2 checkout | [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2) |
@@ -130,12 +130,13 @@ Steps 1 to 5 are for the person who requests the change. Steps 6 to 9 are for th
 
    You are done when the command ends without an error. Use this pack, and the same deployment file, in steps 3 and 4. [Build a pack for a deployment](intake/README.md#build-a-pack-for-a-deployment)
 
-3. Open the form, as the browser form or the workbook, from the bundle's `intake/` folder, from the `the-form` folder of your team's shared intake folder, or from your deployment's pack. Fill it as the [offline form guide](intake/how-to-use-the-form.html) says:
+3. Open the form, as the browser form or the workbook, from the bundle's `intake/` folder, from the `the-form` folder of your team's shared intake folder, or from your deployment's pack. Fill it as the [offline form guide](intake/how-to-use-the-form.html) says. In short:
 
-   - Use the terms and identifiers that the form offers.
-   - If a choice you need is missing, use the form's missing-item option and explain what you need. If the form has no such option, record the requirement with the maintainer.
-   - Give the source for the meaning you propose and an example that the reviewer can check.
-   - Keep deployment records and internal evidence with the request, in the deployment's own workspace.
+   - Follow the question prompts, and give the evidence that the form asks for.
+   - If a local system, table or data product is missing, choose **Not in the list** when the form offers it. Give its name and supporting details.
+   - If your request needs an earlier reference item, record that item first.
+   - Save the answers as a file. Keep it in your team's agreed folder.
+   - Ask the relevant owners to review the business answers. The architect checks the record before any proposed ontology change.
 
    You are done when every answer the form requires is filled in and the form is signed.
 
@@ -185,7 +186,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
 1. Prepare the checkout, the bundle and the operator directory, as the runbook's [Prepare the checkout and operator workspace](projection/ontology-stores-runbook.md#prepare-the-checkout-and-operator-workspace) says. It lists the tools: Java 21 or later, the pinned ROBOT and Fuseki jars, and Neo4j with its plugins. It points to the [projection guide](projection/README.md) for the pinned versions.
 
-   You are done when every tool is in the operator directory and the checkout matches the source commit of the index.
+   You are done when Java 21 or later, Git and uv run from the command path, the pinned jars are in the operator directory, and the checkout matches the source commit of the index.
 
 2. Stage the skills from the reviewed commit of the maintained skills repository. Set `shared_skills_repo` to your local checkout of it, `reviewed_skills_commit` to the reviewed commit, and `skill_stage` to a new directory.
 
