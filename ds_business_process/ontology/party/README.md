@@ -13,7 +13,7 @@ The module links customer lifecycle stages to Core processes. Its code lists dis
 | [party-shapes.ttl](party-shapes.ttl) | Validate dated roles, code lists and related records with Core loaded. |
 | [manifest.json](manifest.json) | Find the two working dependencies and the reference competency queries. |
 | [examples.ttl](examples.ttl) | Load five synthetic organizations and a person in a separate test graph. |
-| [mappings.sssom.tsv](mappings.sssom.tsv) | 19 SSSOM rows of reviewed Party and product correspondences, kept as metadata under DSBP-DEC-0287, DSBP-DEC-0289 and DSBP-DEC-0333. |
+| [mappings.sssom.tsv](mappings.sssom.tsv) | 19 SSSOM rows of reviewed Party and product correspondences: 14 state a match, and 5 set `predicate_modifier` to `Not` to record a rejected match. All are kept as metadata under DSBP-DEC-0287, DSBP-DEC-0289 and DSBP-DEC-0333. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
 The [Party migration batch](../../batches/B32-party-module/README.md) traces the sources, predecessor term dispositions and checks.
