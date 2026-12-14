@@ -125,7 +125,7 @@ Some batches hold the release tools:
 - `batches/B71-skill-bundle/`: the staging of the reusable skills that ship in the bundle.
 - `batches/B75-release-rights/`: the rights check.
 
-**What it does:** it records every change with its evidence and its test. A batch that builds a module candidate has tests that rebuild the chain of batches it builds on, so they prove that the change still builds on everything before it. Evidence batches and the release-tool batches rebuild no chain.
+**What it does:** it records every change with its evidence and its test. A batch that changes a module candidate has tests that rebuild the chain of batches it builds on, so they prove that the change still builds on everything before it. The release-tool batches and the batches that only record evidence rebuild no chain.
 
 **Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out some rebuilding tests of frozen batches whose inputs have not changed. `ds_business_process/batches/batch_suite.py` decides which tests to leave out and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
 
@@ -201,7 +201,7 @@ Some batches hold the release tools:
 - `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company terms no graph may contain, and the generic phrases that are allowed.
 - `registers/baseline-manifests.csv`: the hashes of the protected 1.2 baseline.
 - `registers/coverage.md`: the coverage the release owner approved for each business area.
-- `migration/`: the maps from each 1.2 term, process, source and fact to its 1.0 record, each module's approved list, and the file ledgers.
+- `migration/`: the maps from each 1.2 term, process, source and fact to its 1.0 record, the approved lists of eight modules, and the file ledgers.
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and how each 1.2 term reached 1.0.
 
