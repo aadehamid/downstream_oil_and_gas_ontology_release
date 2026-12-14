@@ -2,7 +2,7 @@
 
 This handout is for the people who use and maintain release 1.0 of the downstream reference ontology: readers of the viewers, people who request a change, the ontology and deployment maintainers, and the release owner. It gives the steps of each task in order. Each step ends with "You are done when". Do not start the next step until that is true.
 
-Every command block in this handout is copied from a detailed guide, and the release's tests check that each block still matches its guide. When this handout and a detailed guide seem to differ, the detailed guide is right. The detailed guides are the [update guide](HOW-TO-UPDATE.md), the [store runbook](projection/ontology-stores-runbook.md), the [intake guide](intake/README.md) and the [assembly guide](batches/B72-release-package-inputs/README.md). Tell the release owner about the difference.
+Every command block in this handout is copied from a detailed guide. The release's tests check that each block still matches its guide. The blocks come from the [assembly guide](batches/B72-release-package-inputs/README.md), the [viewer guide](batches/B69-offline-viewer/README.md), the [intake guide](intake/README.md), the [skill staging guide](batches/B71-skill-bundle/README.md), the [projection guide](projection/README.md) and the [store runbook](projection/ontology-stores-runbook.md). The [update guide](HOW-TO-UPDATE.md) holds the steps for routing a change and checking a replacement bundle. When this handout and a detailed guide seem to differ, the detailed guide is right. Tell the release owner about the difference.
 
 **Warning: a reset deletes the data in a store.** Rehearse a load only on disposable test stores. Before you write to any other store, get the owner's authorization for that store and stop every other writer.
 
@@ -42,6 +42,7 @@ The detailed guides are in the source checkout, under `ds_business_process/`.
 ## The conventions
 
 - Run the commands in a POSIX shell, such as bash. On Windows, use Git Bash, as the runbook's [Prepare a Windows workstation](projection/ontology-stores-runbook.md#prepare-a-windows-workstation) says.
+- Two commands start with `python3`. If your shell has no `python3`, as on a Windows workstation that gets Python through uv, write `uv run --no-project python` in place of `python3`.
 - Start every command in the top folder of the clean source checkout. The commands name their scripts from there, for example `ds_business_process/intake/check_answers.py`.
 - The commands use shell variables, such as `"$preview"`. Set each variable that a step names before you run its command, for example `preview=<your preview directory>`.
 - Where this handout shows text in angle brackets, such as `<your preview directory>`, write your own value.
@@ -55,9 +56,9 @@ These steps build a file preview from the source commit and check it. No step op
 
    You are done when the checkout has no local changes and the three programs run.
 
-2. Choose a new output directory outside the checkout. Set `preview` to that directory.
+2. Choose a new output directory outside the checkout. Set `preview` to that directory. Do not create the directory. The assembly command refuses a directory that already exists.
 
-   You are done when `preview` names an empty or new directory.
+   You are done when `preview` names a path outside the checkout where nothing exists yet.
 
 3. Assemble the preview. The command checks the module packages and their combined shapes, and it records the source commit in `preview-index.json`.
 
@@ -83,7 +84,7 @@ These steps build a file preview from the source commit and check it. No step op
 
    You are done when the rights check passes.
 
-6. Set `bundle` to the same directory as `preview`. Build the two viewers. The commands below are written for a complete bundle. For a preview, write `preview-index.json` in place of `package-index.json` in each command, and add `--preview` to each command.
+6. Set `bundle` to the same directory as `preview`. Build the two viewers. The commands below are written for an unmarked index, `package-index.json`. For a preview, write `preview-index.json` in place of `package-index.json` in each command, and add `--preview` to each command.
 
    ```sh excerpt=ds_business_process/batches/B69-offline-viewer/README.md
    uv run --with rdflib python ds_business_process/batches/B69-offline-viewer/build_candidate.py \
@@ -99,7 +100,7 @@ These steps build a file preview from the source commit and check it. No step op
 
    You are done when both builds and both checks end without an error.
 
-7. Build the intake pack into the bundle's `intake` folder. For a preview, write `preview-index.json` in place of `package-index.json`, and add `--preview`. The builder refuses a folder that already holds a pack.
+7. Build the intake pack into the bundle's `intake` folder. For a preview, write `preview-index.json` in place of `package-index.json`, and add `--preview`. The builder refuses an `intake` path that already exists, even an empty folder.
 
    ```sh excerpt=ds_business_process/intake/README.md
    uv run --no-project --with rdflib==7.6.0 --with openpyxl==3.1.5 python ds_business_process/intake/render_pack.py \
@@ -147,10 +148,10 @@ Steps 1 to 5 are for the person who requests the change. Steps 6 to 9 are for th
 
    Change the command where your case needs it:
 
+   - Always add `--report`. It saves the report beside the answer file.
    - For a preview, give its `preview-index.json` and add `--preview`.
-   - For an Excel workbook of a form other than KPI intake, add `--form`.
-   - For a deployment pack, add `--with pyshacl==0.40.2` to the uv options and `--deployment "$deployment"` to the checker.
-   - Add `--report` to save the report beside the answer file.
+   - For an Excel workbook of a form other than KPI intake, add `--form` and the form's identifier: `domain-activation`, `process-map-request`, `term-change`, `reference-item` or `new-module`.
+   - For a deployment pack, write `--pack "$pack"` in place of `--pack "$bundle/intake"`. Give the same `--source` and `--index` that built the pack. Add `--with pyshacl==0.40.2` to the uv options and `--deployment "$deployment"` to the checker.
 
    Exit status 0 means the form is complete and signed. Status 1 means the request needs work: correct the form and check it again. Status 2 means the checker could not read or verify its inputs.
 
@@ -182,7 +183,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
 **Warning: the Neo4j and Fuseki rehearsals reset the stores that they load.** Use servers reserved for this rehearsal, and never a store that holds data you need.
 
-1. Prepare the checkout, the bundle and the operator directory, as the runbook's [Prepare the checkout and operator workspace](projection/ontology-stores-runbook.md#prepare-the-checkout-and-operator-workspace) says. It names Java 21 or later, the pinned ROBOT and Fuseki jars, two Neo4j Community 2025.06.2 servers and the pinned APOC and n10s plugins.
+1. Prepare the checkout, the bundle and the operator directory, as the runbook's [Prepare the checkout and operator workspace](projection/ontology-stores-runbook.md#prepare-the-checkout-and-operator-workspace) says. It names Java 21 or later and the pinned ROBOT and Fuseki jars. It points to the [projection guide](projection/README.md#rehearse-the-projection-in-disposable-neo4j-databases) for the Neo4j and plugin versions.
 
    You are done when every tool is in the operator directory and the checkout matches the source commit of the index.
 
@@ -197,17 +198,17 @@ These steps load one checked preview into disposable test stores, check each cop
 
    You are done when the bundle holds both. [Skill staging](batches/B71-skill-bundle/README.md)
 
-3. Run the projection preflight. Set `preview` to the assembled preview. The preflight checks the package files and the skill receipt, and it never opens a store connection.
+3. Run the projection preflight on derived inputs. The packages hold blank nodes. The projection rules fail on every blank node. The derived inputs replace them with generated identifiers. Set `preview` to the assembled preview. Set `authority` to the HTTPS authority for generated identifiers, such as `https://example.org` for a disposable rehearsal. Set `derived` to a new directory beside the bundle. The preflight checks the package files and the skill receipt, and it never opens a store connection.
 
    ```sh excerpt=ds_business_process/projection/README.md
-   uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview
+   uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python ds_business_process/batches/B72-release-package-inputs/projection_preflight.py --release-tree "$preview" --index "$preview/preview-index.json" --profile ds_business_process/projection/reference-profile.json --preview --skolem-authority "$authority" --derived-out "$derived"
    ```
 
    Exit status 1 reports design findings. Status 2 reports invalid inputs or a check that could not finish.
 
-   You are done when the preflight ends with status 0.
+   You are done when the preflight ends with status 0. [Derived projection inputs](projection/README.md#derived-projection-inputs)
 
-4. Check the rehearsal setup. Set `bundle` and `index` to the preview and its index. Set `robot`, `fuseki_jar` and `plugins` to the pinned tools in the operator directory.
+4. Check the rehearsal setup. Set `bundle` and `index` to the preview and its index. Set `robot` and `fuseki_jar` to the pinned jars in the operator directory. Set `plugins` to a directory that holds only the pinned APOC and n10s jars. The check refuses a directory that holds any other jar.
 
    ```sh excerpt=ds_business_process/projection/ontology-stores-runbook.md
    uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 --with neo4j==6.4.1 python -B \
@@ -218,7 +219,7 @@ These steps load one checked preview into disposable test stores, check each cop
 
    You are done when the command ends without an error and its JSON output is saved with the rehearsal log.
 
-5. Build the file-only projection. Set `authority` to the HTTPS authority for generated identifiers, such as `https://example.org` for a disposable rehearsal. Set `output` to a new operator directory.
+5. Build the file-only projection. Use the same `authority` as step 3. Set `output` to a new operator directory.
 
    ```sh excerpt=ds_business_process/projection/ontology-stores-runbook.md
    uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
@@ -289,9 +290,9 @@ Before you rehearse on the owner's stores, get authorization for the selected pa
 
 These steps give readers the viewers and forms of a new preview that passed [Assemble and check the preview](#assemble-and-check-the-preview).
 
-1. Build the viewers and the intake pack from the new preview index, as steps 6 and 7 of [Assemble and check the preview](#assemble-and-check-the-preview) say.
+1. Find the viewers and the intake pack that steps 6 and 7 of [Assemble and check the preview](#assemble-and-check-the-preview) built from the new preview index. If you skipped those steps, run them now. Do not build the pack again into an `intake` folder that already exists. The builder refuses it.
 
-   You are done when both viewers and the pack are built from the same index.
+   You are done when both viewers and the pack exist and were built from the same index.
 
 2. Verify them. Run the viewer commands again with `--check`, and the pack command again with `--verify`. [Viewer checks](batches/B69-offline-viewer/README.md) · [Form pack verification](intake/README.md#build-the-offline-forms)
 
