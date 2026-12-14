@@ -2,7 +2,7 @@
 
 The KPI module defines measures and the processes they describe or inform. A measure's nature describes what it measures. Its roles show how people use it. A measure can serve several roles. The typical KPI role identifies a candidate that can track an objective. An organization selects its own KPI, owner and target. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/kpi`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names two dependencies, core and party. Its manifest lists the competency queries for questions 13, 27, 28, 29, 32, 33, 34, 77 and 79. The [regression cases](../../regression/cases.json) also use the module for other questions. [Measurement evidence and predecessor trace](../../research/measurement-and-market-evidence.md)
 
-Use the measure's identifier to join it to other modules. Follow `isMeasureOf` to the primary Core process. Follow `informsProcess` to other processes that use it. The [link decision ledger](../../batches/B51-kpi-waiting-links/link-results.csv) records how the migration resolved or withheld individual links.
+Use the measure's identifier to join it to other modules. Follow `isMeasureOf` to the primary Core process. Follow `informsProcess` to other processes that use it. The [link decision ledger](../../batches/B51-kpi-waiting-links/link-results.csv) records which waiting links the migration re-pointed to a new Core process. For the four links the owner declined, it records that the link stayed on its existing Core process.
 
 ## Files and checks
 
