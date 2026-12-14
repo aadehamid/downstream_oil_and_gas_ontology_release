@@ -1,6 +1,6 @@
 # Agent instructions
 
-For coding agents working in this repository: Claude Code, Codex, Cursor, Gemini, Kimi, Pi and the rest. People start with `README.md`; the DS_Business_Process build starts with `ds_business_process/README.md`.
+For coding agents working in this repository: Claude Code, Codex, Cursor, Gemini, Kimi, Pi and the rest. People start with `ds_business_process/README.md`, the downstream ontology 1.0 that this branch holds. The root `README.md` describes KPI Store 1.2, which the downstream release grew from.
 
 ## Shared memory
 
