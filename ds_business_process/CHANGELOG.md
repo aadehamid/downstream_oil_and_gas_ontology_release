@@ -4,7 +4,7 @@ This page lists what each release of the downstream ontology contains. Each modu
 
 ## 1.0.1 (not yet released)
 
-A patch release that adds and updates documents. The ontology and the module packages do not change. The ZIP adds the guides and their HTML pages. It is assembled from the new commit, so every file that records the source commit or the package index is rebuilt for it. The module packages keep their 1.0.0 contents. The owner decided the scope in DSBP-DEC-0419 to 0425. The agent amended it in DSBP-DEC-0426 under the owner's delegation, and the owner can confirm or reverse that decision. [Gap report](GAP-REPORT.md)
+A patch release that adds and updates documents. The ontology and the module packages do not change. The ZIP adds the guides and their HTML pages. The intake pack carries its updated README. The skills are staged from a newer commit of the skills repository, which removes personal data, and `migration/skills-source.json` records that commit. The ZIP is assembled from the new commit, so every file that records the source commit, the package index or the skills receipt is rebuilt for it. The module packages keep their 1.0.0 contents. The owner decided the scope in DSBP-DEC-0419 to 0425. The agent amended it in DSBP-DEC-0426 under the owner's delegation, and the owner can confirm or reverse that decision. [Gap report](GAP-REPORT.md)
 
 - [patch] **Entry page.** The page states that 1.0.0 was issued. Its bundle table lists the package index, the release approval and the process-authority files. A new section names the two check scripts.
 - [patch] **Release changelog.** This page.
