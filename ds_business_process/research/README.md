@@ -1,10 +1,10 @@
 # Research notes
 
-This folder holds the evidence notes behind definitions, placements and checks of the reference. Most notes compare a part of the ontology with public sources and say what the sources support. Several notes are proposals. The decisions that approve or apply them are in the [decision register](../registers/decision-register.md). The table lists all 20 files in the folder: 18 notes and 2 data files. The Status and Supports columns repeat what each note says about itself. "Not stated" means the note gives no status.
+This folder holds the evidence notes behind definitions, placements and checks of the reference. Most notes compare a part of the ontology with public sources and say what the sources support. Several notes are proposals. The decisions that approve or apply them are in the [decision register](../registers/decision-register.md). The table lists the folder's 20 evidence files: 18 notes and 2 data files. The Status and Supports columns repeat what each note says about itself. "Not stated" means the note gives no status.
 
 | Note | What it covers | Status | Supports |
 | --- | --- | --- | --- |
-| [core-definition-evidence.md](core-definition-evidence.md) | Public evidence for the 27 Core class and property declarations that lacked a complete public bibliography. | Not stated. Four properties are sent to the follow-up note. | Core, candidate `0af710b9` |
+| [core-definition-evidence.md](core-definition-evidence.md) | Public evidence for the 27 Core class and property declarations that lacked a complete public bibliography. | Proposed definitions. Four properties are sent to the follow-up note. | Core, candidate `0af710b9` |
 | [core-open-definition-evidence.md](core-open-definition-evidence.md) | Follow-up evidence for the four Core properties that the Core review left open. | Proposal. The note says it does not apply changes to the ontology. | Core |
 | [fractionation-and-power-trading.md](fractionation-and-power-trading.md) | NGL fractionation and electric power trading as optional downstream activities. | Approved in delegated review under DSBP-DEC-0104. Applied under DSBP-DEC-0300 and DSBP-DEC-0301. | Core, through batches B170 and B171 |
 | [fuel-ethanol-production-change.md](fuel-ethanol-production-change.md) | Expected results for the fuel ethanol production process and its measures. | Scope approved under DSBP-DEC-0211. Measures added and clarified under DSBP-DEC-0214 and DSBP-DEC-0216. | Core and KPI, through batch B89 and question Q76 |
@@ -18,7 +18,7 @@ This folder holds the evidence notes behind definitions, placements and checks o
 | [party-definition-evidence.md](party-definition-evidence.md) | Definitions for Party's classes and properties and its commercial context, with tests to carry into a batch. | Definitions proposed for review. | Party, candidate `acd48aea` |
 | [party-end-date-validation.md](party-end-date-validation.md) | A shape change so that eight Party shapes accept one end date only. | Proposal. "This validation change has its own review and decision." | Party |
 | [party-reference-scope.md](party-reference-scope.md) | Party identifiers and their issuers, contacts, and transaction references. | "These are research proposals." | Party |
-| [party-remaining-evidence.md](party-remaining-evidence.md) | The six Party declarations left after DSBP-DEC-0323 applied evidence to nine in batch B191. | Not stated for the six declarations. | Party |
+| [party-remaining-evidence.md](party-remaining-evidence.md) | The six Party declarations left after DSBP-DEC-0323 applied evidence to nine in batch B191. | Proposed definitions for the six declarations. | Party |
 | [predecessor-process-proposals.md](predecessor-process-proposals.md) | Where the predecessor's ten process-map proposals stand in the current reference. | Not stated. | The process map |
 | [publisher-receipts-ehs-and-stockholding.md](publisher-receipts-ehs-and-stockholding.md) | SHA-256 receipts and locators for the publisher files consulted on 8 December 2026. | Not stated. | Batches B207 and B208 |
 | [value-stream-definition-evidence.md](value-stream-definition-evidence.md) | Definitions and public evidence for 16 Value Stream declarations, and the withdrawal of one inherited flow edge. | Definitions are proposals. DSBP-DEC-0326 applies the withdrawal. | Value Stream |

@@ -5,7 +5,7 @@ This folder holds the build's standing records: the decisions and the owner's an
 | File | What it holds | Who writes it |
 | --- | --- | --- |
 | [decision-register.md](decision-register.md) | Every decision, with its ID, the question, the choice, the owner's words, and the date and place they were said. | Edited by hand. Each row quotes the decision owner or an authorized stand-in. |
-| [owner-answers/](owner-answers/) | The owner's answers for recent decisions, one file per decision or range of decisions, such as [DSBP-DEC-0417-to-0418.md](owner-answers/DSBP-DEC-0417-to-0418.md). Each dated file gives the question and the owner's answer. | Edited by hand. The decision register and `../GOAL.md` link to these files. |
+| [owner-answers/](owner-answers/) | The owner's words behind some decisions, one file per decision or range of decisions, such as [DSBP-DEC-0417-to-0418.md](owner-answers/DSBP-DEC-0417-to-0418.md). All but one file give a date. Some files also give the question the owner was asked. | Edited by hand. The decision register and `../GOAL.md` link to these files. |
 | [delegated-review-evidence.md](delegated-review-evidence.md) | Excerpts that preserve the delegated review verdicts behind some decisions, and the SHA-256 and steps to verify the archived review bundle. | Edited by hand. |
 | [predecessor-decision-packets.md](predecessor-decision-packets.md) | A guide to the decision packets that the predecessor prepared on 14 October 2026, which stay in the sealed 1.2 tree. | Edited by hand. |
 | [coverage.md](coverage.md) | The status of each of the 16 Level 1 process areas, what the model covers, and the evidence and boundary checks for each. The owner approved all 16 under DSBP-DEC-0405. | Edited by hand. |

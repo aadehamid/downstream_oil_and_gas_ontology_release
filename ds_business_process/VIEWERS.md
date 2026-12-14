@@ -4,9 +4,9 @@ An assembled bundle of the release has two pages that show the ontology in a bro
 
 ## What each viewer shows
 
-The ontology viewer is the file index.html in the viewer folder. It lets a reader browse the module overview, the hierarchy and the modules, and the customer lifecycle, the customer conceptual model and the value streams. A reader can search labels, definitions or IRIs. For a selected term, the page shows its definition and scope, its relationships, and all its properties and evidence. The page also has a release details section.
+The ontology viewer is the file index.html in the viewer folder. Its navigation opens the module overview, all ontology terms, the value streams, the customer lifecycle and the customer conceptual model. A reader can list terms as search results or as a hierarchy, and can search labels, definitions or IRIs. For a selected term, the page shows its definition and scope, its relationships, and all its properties and evidence. The page also has a release details section.
 
-The Horoi reference page is the file index.html in the horoi_viewer folder. It reads like a reference. It starts with three ways to read the ontology and offers guided paths: the process tree, the customer lifecycle stages, the value streams and the measures by recorded role. It also shows each module and how the modules connect, a term search, and a page on release and coverage. It uses the page styles of Horoi 0.3.2.
+The Horoi reference page is the file index.html in the horoi_viewer folder. It reads like a reference. Its overview opens with the process tree and the customer lifecycle, then the value streams and the list of modules. A later section names three reading groups: business concepts, vocabulary, and rules and evidence. The page's guide offers three guided paths: the process tree, the customer lifecycle and the value streams. Its Measures and KPIs page lists the measures by recorded role. The page also shows how the modules connect, a term search, and a page on release and coverage. It uses the page styles of Horoi 0.3.2.
 
 On both pages a reader can search by label or IRI, open a term directly, and follow a term's stated relationships into another module.
 
