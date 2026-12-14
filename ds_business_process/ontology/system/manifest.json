@@ -20,7 +20,8 @@
     "DSBP-DEC-0105",
     "DSBP-DEC-0136",
     "DSBP-DEC-0310",
-    "DSBP-DEC-0382"
+    "DSBP-DEC-0382",
+    "DSBP-DEC-0427"
   ],
   "questions": {
     "6": [
@@ -36,6 +37,6 @@
   "approved_by": null,
   "files": {
     "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
-    "system.ttl": "240540637e4f8781a436013417fc5fc5cebe2e8ded264e5636ce39acbb916d16"
+    "system.ttl": "d93067c5348055980112d7b6a9ad82f9fdf98fea9dcc1ae351c072fb0a28535b"
   }
 }

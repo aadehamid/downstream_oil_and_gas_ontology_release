@@ -22,7 +22,8 @@
     "DSBP-DEC-0161",
     "DSBP-DEC-0288",
     "DSBP-DEC-0318",
-    "DSBP-DEC-0404"
+    "DSBP-DEC-0404",
+    "DSBP-DEC-0427"
   ],
   "questions": {
     "60": [
@@ -42,6 +43,6 @@
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
-    "organization.ttl": "8027f664195894af28c683ff023c1e8235f136d5690189d499094e17ac554b93"
+    "organization.ttl": "5c272122bbd730e57e91536dabec2b969149032edaba1c277af121703b8469c5"
   }
 }

@@ -76,6 +76,11 @@ TABLE = {"dropped, sibling step order": 172, "dropped, order between processes u
 OLD_HEADER = 3  # the ontology's own IRI and its 2 version IRIs
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -249,7 +254,7 @@ def test_no_iri_is_left_in_the_fact_or_sequence_path(built):
 
 
 def test_v5_loses_only_the_records_iri_failures(b21, built):
-    before, after = d.company_neutral(b21[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b21[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert (len(before), len(after)) == (V5_BEFORE, V5_AFTER)
     assert set(after) <= set(before)
     lost = set(before) - set(after)

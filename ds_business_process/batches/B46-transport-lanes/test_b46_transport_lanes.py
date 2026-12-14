@@ -62,6 +62,11 @@ STOP = {"the", "of", "and", "or", "a", "an", "by", "in", "on", "into", "at", "to
         "two", "one", "means", "which"}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def read_csv(name: str) -> list[dict]:
     with (HERE / name).open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -102,7 +107,7 @@ def proc(ident: str) -> URIRef:
 def t1(module: rdflib.Graph, texts: list[str]) -> list[str]:
     fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
     fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
-    return fails + d.company_neutral(module)
+    return fails + d.company_neutral(module, register=V5_REGISTER)
 
 
 def test_t1_no_old_namespace_or_company_name(module, outputs):
@@ -413,7 +418,9 @@ def test_t9_manifest_hashes_match():
     for name, digest in m["files"].items():
         assert hashlib.sha256((b46.OUT["manifest"].parent / name).read_bytes()).hexdigest() == digest
     assert m["module"] == "transport-mode" and m["baseline"] is None
-    assert m["decisions"] == [DECISION, b46.PLACEMENT_DECISION, "DSBP-DEC-0152", "DSBP-DEC-0117", "DSBP-DEC-0162"]
+    # B269 added DSBP-DEC-0427 when it rewrote the module header.
+    assert m["decisions"] == [DECISION, b46.PLACEMENT_DECISION, "DSBP-DEC-0152", "DSBP-DEC-0117", "DSBP-DEC-0162",
+                              "DSBP-DEC-0427"]
     assert set(m["requires"]) == {"core", "organization", "party"}
 
 

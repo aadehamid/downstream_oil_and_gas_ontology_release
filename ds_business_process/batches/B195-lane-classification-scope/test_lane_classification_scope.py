@@ -24,8 +24,10 @@ def test_exact_office_lane_scope_and_unchanged_assignments():
         assert (PROJECT / path).read_bytes() == data, path
 
     module = paths["module"].relative_to(PROJECT)
+    # Later batches change the module again (B269 under DSBP-DEC-0427), so the decision is read at this batch.
+    reviewed = replay("lane", outputs, paths, through=HERE.name)
     old = Graph().parse(data=before[module], format="turtle")
-    new = Graph().parse(data=current[module], format="turtle")
+    new = Graph().parse(data=reviewed[module], format="turtle")
     term = DSBP.OfficeLane
     scheme = DSBP.OfficeLanes
     header = DSBP["modules/lane"]

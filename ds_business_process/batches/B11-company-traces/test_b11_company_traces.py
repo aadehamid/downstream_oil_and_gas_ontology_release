@@ -58,6 +58,11 @@ DATE = re.compile(r"20\d\d-\d\d-\d\d")
 STILL_FAIL = {"DSBP-P-000359", "DSBP-P-000360", "DSBP-P-000473", "DSBP-P-000657"}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -114,7 +119,7 @@ def test_no_trace_of_the_slice_is_left_on_the_changed_subjects(built):
 
 
 def test_v5_falls_by_the_stated_count(b10, built):
-    before, after = d.company_neutral(b10[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b10[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert len(before) == V5_BEFORE
     assert len(after) == V5_AFTER
     assert set(after) < set(before), "B11 adds no V5 failure"
@@ -131,7 +136,7 @@ def test_v5_falls_by_the_stated_count(b10, built):
 def test_the_v5_failures_left_on_literals_are_the_ones_left_on_purpose(built):
     """What stays needs new sources or rewording (company practice, a 10-K cited in a note, PTC codes, the core's
     title), or is the namespace, which is the owner's (DSBP-DEC-0040)."""
-    left = [f for f in d.company_neutral(built[0]) if not f.startswith("V5: the IRI ")]
+    left = [f for f in d.company_neutral(built[0], register=V5_REGISTER) if not f.startswith("V5: the IRI ")]
     assert len(left) == 32
 
 

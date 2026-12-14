@@ -28,7 +28,8 @@
     "DSBP-DEC-0134",
     "DSBP-DEC-0152",
     "DSBP-DEC-0117",
-    "DSBP-DEC-0162"
+    "DSBP-DEC-0162",
+    "DSBP-DEC-0427"
   ],
   "questions": {},
   "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 20 quoted passages in batch B46's evidence.csv",
@@ -36,6 +37,6 @@
   "approved_by": null,
   "files": {
     "transport-mode-shapes.ttl": "0c634fb3e5d1c81e908106ced91ad5c844d527228b37c772b5539aa8a47a7b12",
-    "transport-mode.ttl": "90cd53a483f0174bfc9c5d3f76ccba6227f5f754efd824d350c8e5dc95c5dc45"
+    "transport-mode.ttl": "f8db2a94d6e31fb4e7bca5ac0ceb1461c5851a6cd004dae4515fa7071e17d3e9"
   }
 }

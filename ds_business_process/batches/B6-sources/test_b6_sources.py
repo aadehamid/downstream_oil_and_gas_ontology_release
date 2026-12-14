@@ -40,6 +40,11 @@ _spec.loader.exec_module(b6)
 IGNORE = frozenset({SKOS.notation})
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return d.load(d.BASELINE_CORE)
@@ -110,7 +115,7 @@ def test_v5_falls_by_the_46_minted_sources(b5, built):
     # 1454 and 1408 under the terms register of this batch; batch B8 added rows for two planning-cycle system names
     # to the register (DSBP-DEC-0069: the planning screen, in two forms, and the planning database), which 1.2's
     # planning steps carry 10 times on each core.
-    assert (len(d.company_neutral(b5[0])), len(d.company_neutral(built[0]))) == (1464, 1418)
+    assert (len(d.company_neutral(b5[0], register=V5_REGISTER)), len(d.company_neutral(built[0], register=V5_REGISTER))) == (1464, 1418)
 
 
 def test_nothing_but_the_sources_changes_from_b5(b5, built, register):

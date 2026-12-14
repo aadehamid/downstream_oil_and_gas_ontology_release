@@ -87,6 +87,11 @@ SOURCE_TRIPLES = 5 * len(NEW_SOURCES) + 1  # type, title, publisher, version, ac
 ADDED = len(FACTS) + sum(NODE_TRIPLES.values()) + SOURCE_TRIPLES
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return d.load(d.BASELINE_CORE)
@@ -268,7 +273,7 @@ def test_the_maps_and_the_approvals(b24, built):
 
 
 def test_v5_stays_at_four(built):
-    assert len(d.company_neutral(built[0])) == V5
+    assert len(d.company_neutral(built[0], register=V5_REGISTER)) == V5
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):

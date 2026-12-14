@@ -59,7 +59,8 @@ def test_a_sourced_definition_preserves_the_process_boundary(release_inputs):
     prepare_core = runpy.run_path(str(HERE.parent / "B268-core-source-identity/release_identity.py"))["stage_history"]
     staged = prepare_core(after)
     assert not structure(staged, CORE.with_name("core-shapes.ttl"))
-    assert not company_neutral(staged)
+    # B158 built for release 1.0.0, so V5 applies that release's company-terms register (DSBP-DEC-0427).
+    assert not company_neutral(staged, register="1.0.0")
 
 
 def test_earlier_replay_precedes_the_approved_proposal(release_inputs):

@@ -1,0 +1,35 @@
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index cfee90ef..08df6f38 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -55,7 +55,8 @@
+     "DSBP-DEC-0321",
+     "DSBP-DEC-0326",
+     "DSBP-DEC-0381",
+-    "DSBP-DEC-0384"
++    "DSBP-DEC-0384",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {
+     "10": [
+@@ -73,6 +74,6 @@
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
+-    "value-stream.ttl": "7bb143cbab0710842093321dfa58ded16b0d92436f7d5bc6f9f38d37d00d472b"
++    "value-stream.ttl": "827650808f55d1956d4756ddb00a950a7fe07c5388c3958b4b81f9073b9eafd2"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index 044cae03..06b8aa64 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -86,7 +86,7 @@ dsbp:measureLink a owl:ObjectProperty ;
+     skos:scopeNote "The local shape identifies one value-stream process for the placement record and requires its evidence."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/value-stream> a owl:Ontology ;
+-    dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. Generalized from the value-stream module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI."@en ;
++    dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Value Stream"@en .
+ 

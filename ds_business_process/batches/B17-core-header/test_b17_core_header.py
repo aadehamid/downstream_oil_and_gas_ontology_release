@@ -56,6 +56,11 @@ LEFT = {"V5: core dcterms:title contains 'MPC'", "V5: reference-model-assumption
 SOURCE_COMMENTS = 12
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -116,7 +121,7 @@ def test_b6s_source_comments_that_call_it_1_2_are_still_there(built):
 
 
 def test_v5_loses_only_the_descriptions_failure(b16, built):
-    before, after = d.company_neutral(b16[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b16[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert len(before) == V5_BEFORE and len(after) == V5_AFTER
     assert set(before) - set(after) == GONE
     assert set(after) - set(before) == set()
@@ -206,7 +211,7 @@ def test_the_readme_states_the_counts():
 
 def test_the_readmes_counts_are_the_built_cores(b16, built):
     g = built[0]
-    failures = d.company_neutral(g)
+    failures = d.company_neutral(g, register=V5_REGISTER)
     iris = [f for f in failures if f.startswith("V5: the IRI ")]
     literal = [f for f in failures if f not in iris]
     assert len(failures) == 1030 and len(iris) == 1019

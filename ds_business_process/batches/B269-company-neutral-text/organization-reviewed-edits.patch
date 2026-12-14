@@ -1,0 +1,35 @@
+diff --git a/ontology/organization/manifest.json b/ontology/organization/manifest.json
+index e820b897..99662323 100644
+--- a/ontology/organization/manifest.json
++++ b/ontology/organization/manifest.json
+@@ -22,7 +22,8 @@
+     "DSBP-DEC-0161",
+     "DSBP-DEC-0288",
+     "DSBP-DEC-0318",
+-    "DSBP-DEC-0404"
++    "DSBP-DEC-0404",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {
+     "60": [
+@@ -42,6 +43,6 @@
+   "approved_by": null,
+   "files": {
+     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
+-    "organization.ttl": "8027f664195894af28c683ff023c1e8235f136d5690189d499094e17ac554b93"
++    "organization.ttl": "5c272122bbd730e57e91536dabec2b969149032edaba1c277af121703b8469c5"
+   }
+ }
+diff --git a/ontology/organization/organization.ttl b/ontology/organization/organization.ttl
+index f9133204..cc1d5dc0 100644
+--- a/ontology/organization/organization.ttl
++++ b/ontology/organization/organization.ttl
+@@ -52,7 +52,7 @@ dsbp:forProcess a owl:ObjectProperty ;
+     skos:definition "Links a responsibility assignment to the Core process the assignment covers."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/organization> a owl:Ontology ;
+-    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Organization"@en .
+ 

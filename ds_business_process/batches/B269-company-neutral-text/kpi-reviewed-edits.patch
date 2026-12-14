@@ -1,0 +1,35 @@
+diff --git a/ontology/kpi/kpi.ttl b/ontology/kpi/kpi.ttl
+index ac19b660..d013243d 100644
+--- a/ontology/kpi/kpi.ttl
++++ b/ontology/kpi/kpi.ttl
+@@ -6012,7 +6012,7 @@ m:DSBP-M-000022 a skos:Concept,
+     skos:topConceptOf dsbp:ConstructionKind .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/kpi> a owl:Ontology ;
+-    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence; the kpi module of KPI Store 1.2, which this module's notes call \"1.2\", was a lead, and the migration map pairs each of its terms with its successor."@en ;
++    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: KPI"@en .
+ 
+diff --git a/ontology/kpi/manifest.json b/ontology/kpi/manifest.json
+index 801cc206..ced70744 100644
+--- a/ontology/kpi/manifest.json
++++ b/ontology/kpi/manifest.json
+@@ -53,7 +53,8 @@
+     "DSBP-DEC-0354",
+     "DSBP-DEC-0355",
+     "DSBP-DEC-0359",
+-    "DSBP-DEC-0404"
++    "DSBP-DEC-0404",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {
+     "13": [
+@@ -103,6 +104,6 @@
+   "approved_by": null,
+   "files": {
+     "kpi-shapes.ttl": "cf8391066e1b4696ac46832d1492513cb58605ea74da0b64f05779eee625ae50",
+-    "kpi.ttl": "6f1cd4d1917a9db78c45016fcc9f04d9cfcbccfc97107b3409df854e0d3e50e0"
++    "kpi.ttl": "1c0d25ab47530e82fdef4623c50acbb368cd19ff1e0add86fd507bda9d9ff6b4"
+   }
+ }

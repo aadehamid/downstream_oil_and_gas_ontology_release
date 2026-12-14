@@ -35,6 +35,7 @@ from rdflib import Literal, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 HERE = Path(__file__).resolve().parent
+BEFORE_B269 = "46e2996a228209f15a03e84a342641252ce7399d"
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
@@ -59,6 +60,11 @@ SURVIVOR, MERGED = "DSBP-P-000110", ("DSBP-P-000115", "DSBP-P-000116")
 RENAMED = {"DSBP-P-000110": ("Develop Crude/Feedstock Inventory Policy", "Develop Inventory Policy"),
            "DSBP-P-000121": ("Manage Inventory Re-brands", "Re-designate Inventory")}
 NS = {"skos": str(SKOS), "dsbp": str(d.DSBP), "dcterms": str(DCTERMS)}
+
+
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
 
 
 def proc(ident: str) -> URIRef:
@@ -410,7 +416,7 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert d.structure(g) == []
     assert d.evidence(baseline, g, rows) == []
     assert d.relationships_kept(baseline, g, rows, set(removals)) == []
-    assert len(d.company_neutral(g)) == V5
+    assert len(d.company_neutral(g, register=V5_REGISTER)) == V5
 
 
 def test_v3_fails_when_the_batch_s_approvals_are_left_out(baseline, before, built):
@@ -593,8 +599,10 @@ def test_transport_uses_the_canonical_marine_source(built):
         assert not d._public(owner_graph, source)
         assert (None, DCTERMS.source, source) in mode
         assert not list(mode.predicate_objects(source))
+    # B269 rewrote the working Transport Mode header (DSBP-DEC-0427), so compare with the files before it.
     for name, text in artifacts.items():
-        assert (DSBP_ROOT / "ontology/transport-mode" / name).read_bytes() == text.encode("utf-8")
+        revision = f"{BEFORE_B269}:ds_business_process/ontology/transport-mode/{name}"
+        assert subprocess.check_output(["git", "show", revision], cwd=DSBP_ROOT.parent) == text.encode("utf-8")
 
 
 def test_check_sh_runs_this_test():

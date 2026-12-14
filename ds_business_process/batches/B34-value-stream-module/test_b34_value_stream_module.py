@@ -58,6 +58,11 @@ MIGRATION = DSBP_ROOT / "migration"
 EIA = {"eia-gasoline-prices"}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def dsbp(path: str) -> URIRef:
     return d.DSBP[path]
 
@@ -113,7 +118,7 @@ def links(g: rdflib.Graph, *preds) -> set:
 def vs1(module: rdflib.Graph, texts: list[str]) -> list[str]:
     fails = [f"old namespace in {t[:40]!r}" for t in texts if "w3id.org/mpc" in t]
     fails += [str(x) for t in module for x in t if isinstance(x, URIRef) and "w3id.org/mpc" in str(x)]
-    return fails + d.company_neutral(module)
+    return fails + d.company_neutral(module, register=V5_REGISTER)
 
 
 def test_vs1_no_old_namespace_or_company_name(module, outputs):

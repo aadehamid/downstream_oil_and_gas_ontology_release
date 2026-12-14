@@ -116,6 +116,11 @@ HOLD_REASON = ("Held: the rule bars the fuel leaving the facility before the mea
 HELD_READ = "https://w3id.org/mpc/ontology/fact/CM-1-2-5-2-2--dependsOnOutputOf--CM-1-1-4"  # 368 on 128, kept held
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def proc(ident: str) -> URIRef:
     return URIRef(d.NEW_PROC + ident)
 
@@ -436,7 +441,7 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert d.structure(g) == []
     assert d.evidence(baseline, g, rows) == []
     assert d.relationships_kept(baseline, g, rows, set(removals)) == []
-    assert len(d.company_neutral(g)) == V5
+    assert len(d.company_neutral(g, register=V5_REGISTER)) == V5
 
 
 def test_a_fact_without_its_node_fails_v2(baseline, applied):

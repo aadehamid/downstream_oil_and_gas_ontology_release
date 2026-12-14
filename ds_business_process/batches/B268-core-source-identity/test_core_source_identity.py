@@ -14,18 +14,19 @@ PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(
     str(HERE.parent / "B263-collaboration-agreement-authority/test_collaboration_agreement_authority.py")
 )
-RELEASE_FILES = HISTORY["B263_FILES"]
+B268_FILES = HISTORY["B263_FILES"]
+B268_REVISION = "46e2996a228209f15a03e84a342641252ce7399d"
 AT_REVISION = HISTORY["AT_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 STAGE = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))
 
 
-def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+def test_build_reproduces_the_reviewed_revision_outputs(tmp_path):
+    outputs = {flag: tmp_path / path.name for flag, path in B268_FILES.items()}
     parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**parameters), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B268_REVISION, B268_FILES[flag]), path.name
 
 
 def test_working_core_has_the_release_identity():
@@ -54,8 +55,9 @@ def test_staging_the_working_core_changes_only_package_metadata():
 
 
 def test_staging_refuses_the_predecessor_header():
-    previous = Graph().parse(data=AT_REVISION(HISTORY["B263_REVISION"], RELEASE_FILES["--out"]), format="turtle")
+    previous = Graph().parse(data=AT_REVISION(HISTORY["B263_REVISION"], B268_FILES["--out"]), format="turtle")
     with pytest.raises(ValueError, match="release header"):
         STAGE["prepare_core"](previous)
     BUILD["give_release_identity"](previous)
-    assert isomorphic(STAGE["prepare_core"](previous), STAGE["prepare_core"](Graph().parse(RELEASE_FILES["--out"])))
+    assert isomorphic(STAGE["prepare_core"](previous), STAGE["prepare_core"](
+        Graph().parse(data=AT_REVISION(B268_REVISION, B268_FILES["--out"]), format="turtle")))

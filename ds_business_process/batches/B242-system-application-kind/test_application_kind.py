@@ -26,7 +26,8 @@ def test_replay_only_changes_application_and_public_source_records():
     inputs = predecessor_outputs("system")
     before = replay("system", *inputs, through="B179-office-tool-evidence")
     after = replay("system", *inputs, through=HERE.name)
-    for path, content in after.items():
+    # Later batches change the module again (B269 under DSBP-DEC-0427): the whole replay gives the working files.
+    for path, content in replay("system", *inputs).items():
         assert (PROJECT / path).read_bytes() == content, path
     manifest = json.loads(before[SYSTEM.with_name("manifest.json")])
     assert sha256((PROJECT / SHAPES).read_bytes()).hexdigest() == manifest["files"][SHAPES.name]

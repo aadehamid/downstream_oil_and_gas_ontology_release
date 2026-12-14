@@ -47,6 +47,11 @@ GONE = {"V5: core dcterms:title contains 'MPC'"}
 LEFT = {"V5: reference-model-assumption skos:definition contains 'MPC'"}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -105,7 +110,7 @@ def test_the_title_names_no_company_and_the_iris_stay(b17, built):
 
 
 def test_v5_loses_only_the_titles_failure(b17, built):
-    before, after = d.company_neutral(b17[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b17[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert len(before) == V5_BEFORE and len(after) == V5_AFTER
     assert set(before) - set(after) == GONE
     assert set(after) - set(before) == set()
@@ -236,7 +241,7 @@ def test_build_status_states_the_v5_figure():
 
 def test_the_readmes_counts_are_the_built_cores(b17, built):
     g = built[0]
-    failures = d.company_neutral(g)
+    failures = d.company_neutral(g, register=V5_REGISTER)
     iris = [f for f in failures if f.startswith("V5: the IRI ")]
     literal = [f for f in failures if f not in iris]
     assert len(failures) == 1029 and len(iris) == 1019

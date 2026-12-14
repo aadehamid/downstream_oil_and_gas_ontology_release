@@ -1,0 +1,62 @@
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index a0131e4d..9b5e083f 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -51,7 +51,8 @@
+     "DSBP-DEC-0379",
+     "DSBP-DEC-0383",
+     "DSBP-DEC-0389",
+-    "DSBP-DEC-0404"
++    "DSBP-DEC-0404",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {
+     "19": [
+@@ -86,6 +87,6 @@
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
+-    "party.ttl": "2ee570c82733f8c6959a98333b9643e58820e1ce7e4e4d8699f40dd1f34a9a30"
++    "party.ttl": "0d3f7823cc6a3f3f06853d5872f083053e6e3dc178b75c43ac1ddd7d44767b47"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index c2918c9d..8244f8b0 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -129,7 +129,7 @@ dsbp:creditTerms a owl:DatatypeProperty ;
+     rdfs:domain dsbp:CustomerAccount ;
+     rdfs:range xsd:string ;
+     skos:definition "Records the limit and conditions under which credit is extended on an account."@en ;
+-    skos:scopeNote "World Fuel §11 illustrates assurance and delivery restrictions. A stated limit needs its own account-level evidence. The separate relationship can allocate credit exposure across roles."@en .
++    skos:scopeNote "A fuel supplier's general terms (section 11) illustrate assurance and delivery restrictions. A stated limit needs its own account-level evidence. The separate relationship can allocate credit exposure across roles."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/customer-class/branded-jobber> a skos:Concept ;
+     dcterms:source <https://www.law.cornell.edu/uscode/text/15/2801> ;
+@@ -226,7 +226,7 @@ dsbp:framedBy a owl:ObjectProperty ;
+     rdfs:domain dsbp:CustomerAccount ;
+     rdfs:range dsbp:Agreement ;
+     skos:definition "Links a customer account to an agreement that sets the terms under which the account operates."@en ;
+-    skos:scopeNote "Record the account's agreement from account-level evidence. Oracle supplies a product example. CHS illustrates terms governing a downstream purchase under an applicable agreement."@en .
++    skos:scopeNote "Record the account's agreement from account-level evidence. A software vendor's documentation supplies a product example. A farm cooperative's terms illustrate terms governing a downstream purchase under an applicable agreement."@en .
+ 
+ dsbp:fromRole a owl:ObjectProperty ;
+     rdfs:label "from role"@en ;
+@@ -283,7 +283,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
+     skos:definition "Links a party to an address recorded for it."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
+-    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
+ 
+@@ -1237,7 +1237,7 @@ dsbp:Organization a owl:Class ;
+     skos:inScheme dsbp:transaction-kind ;
+     skos:notation "ticket-bol" ;
+     skos:prefLabel "Ticket or BOL"@en ;
+-    skos:scopeNote "A measurement ticket records receipt or delivery. A bill of lading records carriage details. A nomination supplies a plan. The measurement-ticket example comes from West Shore's shipper manual."@en ;
++    skos:scopeNote "A measurement ticket records receipt or delivery. A bill of lading records carriage details. A nomination supplies a plan. The measurement-ticket example comes from a products pipeline's shipper manual."@en ;
+     skos:topConceptOf dsbp:transaction-kind .
+ 
+ <https://w3id.org/ds-bp/ontology/transaction-kind/trade> a skos:Concept ;

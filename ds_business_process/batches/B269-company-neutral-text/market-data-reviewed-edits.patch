@@ -1,0 +1,48 @@
+diff --git a/ontology/market-data/manifest.json b/ontology/market-data/manifest.json
+index 78155978..2b30dee9 100644
+--- a/ontology/market-data/manifest.json
++++ b/ontology/market-data/manifest.json
+@@ -27,7 +27,7 @@
+   "triples": 1927,
+   "approved_by": null,
+   "files": {
+-    "market-data.ttl": "ae6b0e8a3e0b87d8b388ac87627e42cb95795f9849fc3f50bf021c19eaac59b5",
++    "market-data.ttl": "2907ec3a4ebcd1054fa4e5be1e65e1342721cfbc5c9a7e8a7b87d647866508f1",
+     "market-data-shapes.ttl": "d6c2fd9bb1bc57ef698b3c2607aaf9b13e2857e40ba57d3e7966e9638136532f"
+   },
+   "recovered_from": {
+@@ -81,6 +81,7 @@
+     "DSBP-DEC-0255",
+     "DSBP-DEC-0256",
+     "DSBP-DEC-0259",
+-    "DSBP-DEC-0404"
++    "DSBP-DEC-0404",
++    "DSBP-DEC-0427"
+   ]
+ }
+diff --git a/ontology/market-data/market-data.ttl b/ontology/market-data/market-data.ttl
+index d0407a21..c867a6fd 100644
+--- a/ontology/market-data/market-data.ttl
++++ b/ontology/market-data/market-data.ttl
+@@ -14,7 +14,7 @@ dsbp:CrudeDifferential a owl:Class ;
+         <https://www.sec.gov/Archives/edgar/data/1694426/000162828026012664/dk-20251231.htm> ;
+     rdfs:subClassOf dsbp:SimplePriceDifferential ;
+     skos:definition "A price spread between a crude stream and a marker crude, each at a stated location; refiners also call a stream's discount to the marker a sweet or sour differential."@en ;
+-    skos:example "The WTI Cushing less WTI Midland spread represents the differential between the average per barrel price of WTI Cushing crude oil and the average per barrel price of WTI Midland crude oil. (Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en .
++    skos:example "The WTI Cushing less WTI Midland spread represents the differential between the average per barrel price of WTI Cushing crude oil and the average per barrel price of WTI Midland crude oil. (a refiner's Form 10-K for the fiscal year ended December 31, 2025)"@en .
+ 
+ dsbp:assessedFor a owl:DatatypeProperty ;
+     rdfs:label "assessed for"@en ;
+@@ -720,9 +720,9 @@ dsbp:BenchmarkSeries a owl:Class ;
+     rdfs:subClassOf dsbp:CrackSpreadSeries ;
+     skos:altLabel "benchmark series"@en ;
+     skos:definition "A price spread between a basket of refined-product prices and a crude price, in a stated ratio of barrels, used across the industry as a market indicator of refining margin; it is not a realized margin. Two crack spreads with the same name and different legs or ratios are different spreads."@en ;
+-    skos:example "For our Big Spring refinery, we compare our per barrel refining margin to the Gulf Coast 3-2-1 crack spread consisting of (Argus pricing) WTI Cushing crude, U.S. Gulf Coast CBOB gasoline and Gulf Coast ultra-low sulfur diesel. (Delek US Holdings, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en,
+-        "The Group 3 2-1-1 crack spread is calculated using two barrels of WTI crude oil producing one barrel of Group 3 sub-octane gasoline and one barrel of Group 3 ultra-low sulfur diesel. (CVR Energy, Inc., Form 10-K for the fiscal year ended December 31, 2025)"@en,
+-        "The Gulf Coast crack spread uses three barrels of MEH crude producing two barrels of USGC CBOB gasoline and one barrel of USGC ULSD; (Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025)"@en .
++    skos:example "A refiner compares one refinery's per barrel refining margin to the Gulf Coast 3-2-1 crack spread consisting of (Argus pricing) WTI Cushing crude, U.S. Gulf Coast CBOB gasoline and Gulf Coast ultra-low sulfur diesel. (a refiner's Form 10-K for the fiscal year ended December 31, 2025)"@en,
++        "The Group 3 2-1-1 crack spread is calculated using two barrels of WTI crude oil producing one barrel of Group 3 sub-octane gasoline and one barrel of Group 3 ultra-low sulfur diesel. (a refiner's Form 10-K for the fiscal year ended December 31, 2025)"@en,
++        "The Gulf Coast crack spread uses three barrels of MEH crude producing two barrels of USGC CBOB gasoline and one barrel of USGC ULSD (a refiner's Form 10-K for the fiscal year ended December 31, 2025)"@en .
+ 
+ dsbp:MarketObservation a owl:Class ;
+     rdfs:label "market observation"@en ;

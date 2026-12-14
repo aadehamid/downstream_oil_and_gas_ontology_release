@@ -71,6 +71,11 @@ EXPECTED_V5 = {f"V5: the IRI https://w3id.org/mpc/ontology/modules/core{x} conta
                                                                                                      "/2.4.0")}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return d.load(d.BASELINE_CORE)
@@ -264,8 +269,8 @@ def test_the_maps_and_the_approvals(b25, built, terms):
 
 
 def test_v5_falls_from_four_to_three(b25, built):
-    assert len(d.company_neutral(b25[0])) == V5_BEFORE
-    assert set(d.company_neutral(built[0])) == EXPECTED_V5 and len(EXPECTED_V5) == V5
+    assert len(d.company_neutral(b25[0], register=V5_REGISTER)) == V5_BEFORE
+    assert set(d.company_neutral(built[0], register=V5_REGISTER)) == EXPECTED_V5 and len(EXPECTED_V5) == V5
 
 
 def test_the_built_core_passes_the_release_checks(baseline, built):
