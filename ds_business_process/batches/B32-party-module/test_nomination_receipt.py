@@ -95,7 +95,7 @@ def test_fixture_checks_reference_subjects_even_in_its_own_namespace():
 
 def test_fixture_cannot_use_a_predecessor_term_declared_in_working_core():
     old_header = URIRef("https://w3id.org/mpc/ontology/modules/core")
-    # The working Core dropped the predecessor header in B268, so read the last Core that declared it.
+    # The working Core dropped the predecessor header in B268 (DSBP-DEC-0428), so read the last Core that declared it.
     core = Graph().parse(data=subprocess.check_output(
         ["git", "show", "29cc98174c48d9b41e47961b6c08174f2fc92129:ds_business_process/ontology/core/core.ttl"],
         cwd=PROJECT.parent), format="turtle")

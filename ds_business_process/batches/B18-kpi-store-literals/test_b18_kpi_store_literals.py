@@ -26,8 +26,8 @@ from rdflib import Literal, URIRef
 
 HERE = Path(__file__).resolve().parent
 DSBP = HERE.parents[1]
-# B18 classified the Core that still carried the predecessor's header. B268 moved the working Core's header, so the
-# tests read the Core at the last revision before B268.
+# B18 classified the Core that still carried the predecessor's header. B268 moved the working Core's header
+# (DSBP-DEC-0428), so the tests read the Core at the last revision before B268.
 PINNED = "29cc98174c48d9b41e47961b6c08174f2fc92129"
 CORE = Path(tempfile.mkdtemp(prefix="b18-core-")) / "core.ttl"
 CORE.write_bytes(subprocess.check_output(["git", "show", f"{PINNED}:ds_business_process/ontology/core/core.ttl"],

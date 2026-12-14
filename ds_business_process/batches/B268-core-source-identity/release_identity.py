@@ -1,4 +1,4 @@
-"""The working Core's release identity, as the issued 1.0.0 package carries it, and staging for a Core built before it."""
+"""The working Core's release identity (DSBP-DEC-0428), and staging for a Core built before it."""
 
 from pathlib import Path
 import runpy
