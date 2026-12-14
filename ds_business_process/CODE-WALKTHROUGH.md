@@ -10,7 +10,7 @@ A change moves through the folders in one order:
 
 1. A change form in `intake/` records the request. The answer checker says whether the form is complete and signed.
 2. A maintainer writes a proposal and records the decision that authorizes it in `registers/`.
-3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`, as the batch's README says. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
+3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
 5. After the release owner approves the preview, the issued assembly builds the issued bundle.
 6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in two disposable Neo4j databases. A disposable Fuseki store loads the indexed RDF packages.
@@ -24,7 +24,7 @@ Most of the folder is never opened by hand. Knowing which folders those are is m
 | Kind | Folders |
 | --- | --- |
 | Folders you work in: you fill forms and read the guides | `intake/`, `best-practices/`, the guides at the top of the folder |
-| Folders the commands work in: you run the commands, and they read and write these folders | `ontology/`, `batches/`, `process-authority/`, `regression/`, `validation/`, `projection/`, `profiles/`, `migration/`, `registers/` |
+| Folders the commands work in: you run the commands, which read these folders and write some of them | `ontology/`, `batches/`, `process-authority/`, `regression/`, `validation/`, `projection/`, `profiles/`, `migration/`, `registers/` |
 | Folders you never touch: the builds and the checks read them | `foundations/`, `research/`, `reference/` |
 
 A maintainer still adds decisions to `registers/` and new competency questions to `foundations/`, as the sections below say.
@@ -94,9 +94,9 @@ The folder holds 13 module folders:
 
 **What it does:** it holds the working source of every module. The package assembly builds the module packages from it.
 
-**Which command uses it:** a module's batches change its files: some with a build script, some with patch files, and some by a direct edit that the batch's README describes. `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py` reads the working modules and their declared dependencies. `ds_business_process/batches/B72-release-package-inputs/package_impact.py` reads the working manifests and lists the modules that a change affects.
+**Which command uses it:** a module's batches change its files: some with a build script, some with patch files, and some by a direct edit. `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py` reads the working modules and their declared dependencies. `ds_business_process/batches/B72-release-package-inputs/package_impact.py` reads the working manifests and lists the modules that a change affects.
 
-**Do you edit it?** Only through a batch, as [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) says. The maintainer then updates the working manifest of each changed module other than Core.
+**Do you edit it?** Yes, through a batch that records the change. [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) gives the steps. The maintainer then updates the working manifest of each changed module other than Core.
 
 ## 4. `process-authority/`: the process map exports
 
@@ -125,11 +125,11 @@ Some batches hold the release tools:
 - `batches/B71-skill-bundle/`: the staging of the reusable skills that ship in the bundle.
 - `batches/B75-release-rights/`: the rights check.
 
-**What it does:** it records every change with its evidence and its test. Some batch tests rebuild the chain of earlier batches, to prove that the change still builds on everything before it. Each batch's README and tests say whether it does.
+**What it does:** it records every change with its evidence and its test. Some batch tests rebuild the chain of earlier batches, to prove that the change still builds on everything before it. The batch's tests show whether it does.
 
 **Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out some rebuilding tests of frozen batches whose inputs have not changed. `ds_business_process/batches/batch_suite.py` decides which tests to leave out and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
 
-**Do you edit it?** Only a maintainer, who adds a new batch for a new change. `ds_business_process/batches/frozen.sha256` records the files of the frozen batches by hash. A change to a frozen batch makes the tests of every later batch run again.
+**Do you edit it?** Only a maintainer, who adds a new batch for a new change. `ds_business_process/batches/frozen.sha256` records the files of the frozen batches by hash. A change to a frozen batch makes its own tests run again, and those of the batches after it in the suite's chain order.
 
 ## 6. `regression/`: the competency questions
 
