@@ -1,6 +1,6 @@
 # technical-graph: deployment evidence
 
-Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/technical-graph`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and system. It answers competency questions 45, 46 and 47. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
+Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/technical-graph`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and system. Its manifest lists the competency queries for questions 45, 46 and 47. The [regression cases](../../regression/cases.json) also use the module for other questions. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
 
 Use the [process-run profile](../../profiles/process-run/README.md) when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.
 
@@ -129,9 +129,9 @@ deployment namespace followed by `governance/`. Use the deployment's
 `profile/governanceReasons` scheme. The query reads rights statements and
 linked policy topics for systems, assets and versions in the Technical
 Graph. The original governance graph supplies the policy rules and context
-for any separate evaluation. The command works on saved inputs. Live
-composite schema discovery, confirmation and runtime access verification
-remain part of the predecessor runner migration.
+for any separate evaluation. The command works on saved inputs. For a
+live composite, use the schema check, role confirmation and question
+runner in the sections below.
 
 ## Check the schema visible through a live composite
 
@@ -166,7 +166,8 @@ properties, property types, unlabeled nodes, indexes and constraints
 separately if the deployment relies on them. Check permissions with the
 operator and review the meaning of mapped roles. The two constituents
 may have independent update timing.
-Live query execution and Enterprise target verification remain open.
+The schema check reads no answers. The question runner below runs the
+questions, and its live Enterprise execution still needs rehearsal.
 [Neo4j composite USE](https://neo4j.com/docs/cypher-manual/current/clauses/use/)
 · [Neo4j database information](https://neo4j.com/docs/operations-manual/current/procedures/#procedure_db_info)
 · [Neo4j read transactions](https://neo4j.com/docs/python-manual/current/transactions/)

@@ -1,6 +1,6 @@
 # system: system capabilities
 
-The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/system`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names one dependency, core. It answers competency questions 6 and 69.
+The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/system`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names one dependency, core. Its manifest lists the competency queries for questions 6 and 69. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
 The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Product names can appear as examples of a capability. Read each example with its source and stated scope.
 
@@ -12,7 +12,7 @@ The module uses ISA-95 levels where the source supports a placement. For example
 | [system.ttl](system.ttl) | Read system kinds, capabilities, levels, support links and examples. |
 | [system-shapes.ttl](system-shapes.ttl) | Validate these records with Core loaded. |
 | [manifest.json](manifest.json) | Find the working dependency and competency queries. |
-| [CHANGELOG.md](CHANGELOG.md) | The changes in the 1.0.0 candidate since the predecessor's system module. |
+| [CHANGELOG.md](CHANGELOG.md) | The working change log since the predecessor's system module. It still has its pre-release heading and does not list every later decision. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
 The [System migration batch](../../batches/B30-system-module/README.md) traces how the predecessor inventory maps to reference capabilities.
@@ -23,7 +23,7 @@ The [System migration batch](../../batches/B30-system-module/README.md) traces h
 
 NIST CSF 2.0 outcome ID.AM-02 calls for maintaining “inventories of software, services, and systems managed by the organization.” It documents the inventory purpose. Its list of assets does not specify which codes the project should assign to a deployed system. NIST's application glossary, drawing on SP 800-137, defines an application as “a software program hosted by an information system.” That definition supports the software meaning. DSBP-DEC-0382 clarifies Application at the deployment inventory level. A managed database, dashboard or integration service can qualify if the inventory treats it as a system. A file or report needs its own artifact record. [Application scope and sources](../../batches/B242-system-application-kind/README.md) Use the procurement vocabulary below to test the Office tool meaning. [NIST CSF 2.0, February 2024, Appendix A](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · [NIST application glossary](https://csrc.nist.gov/glossary/term/application)
 
-The Open Group's ArchiMate 3.2 reference cards define Capability as an “ability that an active structure element, such as an organization, person, or system, possesses.” The Serving relationship means that an element “provides its functionality to another element.” These are comparisons for recording an ability of a system and how functionality can support work. They do not establish a particular process-support link. Such a link still needs a source that names relevant work and capability. The cards give no ontology IRI to map the local relations to. If the System graph cites this PDF, reuse the bibliography owned by Value Stream and verify the selection and query scopes with that direct dependency. [The Open Group, document N221, PDF pages 2 and 5](https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf) · [Value Stream source record](../../batches/B177-value-stream-structure/sources.csv)
+The Open Group's ArchiMate 3.2 reference cards define Capability as an “ability that an active structure element, such as an organization, person, or system, possesses.” The Serving relationship means that an element “provides its functionality to another element.” These are comparisons for recording an ability of a system and how functionality can support work. They do not establish a particular process-support link. Such a link still needs a source that names relevant work and capability. The cards give no ontology IRI to map the local relations to. If the System graph cites this PDF, reuse the bibliography record in Core, which DSBP-DEC-0321 moved there from Value Stream. System already depends on Core. [The Open Group, document N221, PDF pages 2 and 5](https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf) · [Decision DSBP-DEC-0321](../../registers/decision-register.md)
 
 | Structural term | Boundary to review |
 | --- | --- |
@@ -40,7 +40,7 @@ Annex I of Commission Regulation (EC) No 213/2008 describes the objects of procu
 DSBP-DEC-0310 applies the definition “General-purpose software used for office productivity or workplace communication, such as email, presentations or spreadsheets.” Retain one local kind per deployed system. A company can classify a general office suite as Office tool and a deployment dedicated to a business workflow as Application where its deployment evidence supports that choice. The procurement entries provide design evidence for the examples. The code remains a local kind for the deployed system. The kind still leaves deployment identity, capabilities, use and approval authority to their own records.
 
 
-Check that a sample deployment accepts one code and rejects two codes. Query a process and its child with different capability links. Require evidence for the link returned for each process. Keep the owed-source treatment for each term until its citation scope or local decision clears review.
+Check that a sample deployment accepts one code and rejects two codes. Query a process and its child with different capability links. Require evidence for the link returned for each process. SystemKind, systemKind, SystemCapability, systemCapability and capabilityUsedIn still cite only a secondary copy of the ArchiMate cards. Keep the owed-source treatment for those terms until their citation scope or local decision clears review. Application (DSBP-DEC-0382) and Office tool (DSBP-DEC-0310) already cite their public sources.
 
 
 ## Trace the earlier vendor guide
@@ -57,4 +57,4 @@ Use the [System build evidence](../../batches/B30-system-module/README.md) for r
 
 ## Release
 
-Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The [change log](CHANGELOG.md) in this folder lists what changed in 1.0.0.
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The [change log](CHANGELOG.md) in this folder is the working draft. It does not list every decision applied before the release. The manifest lists the decision IDs.

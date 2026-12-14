@@ -1,6 +1,6 @@
 # party: parties, roles and accounts
 
-The Party module describes people and organizations, the dated roles they hold and the agreements, accounts and sites that give those roles context. A party can act as buyer on one account, supplier in another transaction and exchange counterparty under a separate agreement. A transaction association identifies the role involved in that transaction. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/party`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names two dependencies, core and organization. It answers competency questions 19, 20, 21, 22, 23, 24, 25 and 26.
+The Party module describes people and organizations, the dated roles they hold and the agreements, accounts and sites that give those roles context. A party can act as buyer on one account, supplier in another transaction and exchange counterparty under a separate agreement. A transaction association identifies the role involved in that transaction. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/party`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names two dependencies, core and organization. Its manifest lists the competency queries for questions 19, 20, 21, 22, 23, 24, 25 and 26. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
 The module links customer lifecycle stages to Core processes. Its code lists distinguish party roles, customer classes, site types and other classifications. For example, a loading-authorized party holds permission to load at a terminal. A Ship-To identifies a site. The Shipper role retains the identifier `throughput-holder`.
 
@@ -11,7 +11,7 @@ The module links customer lifecycle stages to Core processes. Its code lists dis
 |---|---|
 | [party.ttl](party.ttl) | Read definitions, code lists and process links. |
 | [party-shapes.ttl](party-shapes.ttl) | Validate dated roles, code lists and related records with Core loaded. |
-| [manifest.json](manifest.json) | Find the working dependency and the reference competency queries. |
+| [manifest.json](manifest.json) | Find the two working dependencies and the reference competency queries. |
 | [examples.ttl](examples.ttl) | Load five synthetic organizations and a person in a separate test graph. |
 | [mappings.sssom.tsv](mappings.sssom.tsv) | 19 SSSOM rows of reviewed Party and product correspondences, kept as metadata under DSBP-DEC-0287, DSBP-DEC-0289 and DSBP-DEC-0333. |
 | README.md | This page. The HTML builder makes README.html from it. |

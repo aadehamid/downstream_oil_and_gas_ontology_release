@@ -1,6 +1,6 @@
 # market-data: benchmarks and price definitions
 
-Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/market-data`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and party. It answers competency questions 31, 34, 82, 83, 84 and 85.
+Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/market-data`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and party. Its manifest lists the competency queries for questions 31, 34, 82, 83, 84 and 85. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
 ## Source files and checks
 
@@ -13,7 +13,7 @@ Use Market Data to identify a published benchmark, distinguish price bases, and 
 
 Outside this folder, the [Combined source register](../../registers/sources.csv) lists the citations used by Market Data and identifies the batch or module that registered each source. The [Regression fixtures and tests](../../batches/B33-market-data-module/) exercise valid and invalid observations, correction links and publication cutoffs.
 
-Use the [file-only preview rehearsal](../../batches/B72-release-package-inputs/README.md) from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.
+Run the [file-only preview rehearsal](../../batches/B72-release-package-inputs/README.md) from a clean source commit. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.
 
 ## Observation and issue types in projection
 
@@ -21,7 +21,7 @@ A market observation points to a market price or price spread. Both fall under t
 
 ## Benchmarks and recipes
 
-Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot price or a physical cash assessment needs one pricing location. A daily futures settlement price carries no pricing location. A complete observation uses the quotation profile below for its commodity, specification and applicable terms. The price basis distinguishes spot, physical cash assessment, daily futures settlement, rack, bulk and dealer tank wagon prices. The `priceOf` and `seriesOf` relations point to measure definitions from the KPI module. Link a price to a measure only when the method establishes that the price fits the measure's timing, commodity and aggregation scope. The OPIS Wolverine cash prices fit the prompt-delivery product spot measure. [Market Data graph](market-data.ttl) · [Market Data shapes](market-data-shapes.ttl)
+Market price definitions describe the commodity and applicable location or contract in text. The graph can record a price basis, and every Benchmark needs one. A spot price or a physical cash assessment needs one pricing location. A daily futures settlement price carries no pricing location. A complete observation uses the quotation profile below for its commodity, specification and applicable terms. The price basis distinguishes spot, physical cash assessment, daily futures settlement, derived fixed, rack, bulk and dealer tank wagon prices. The `priceOf` and `seriesOf` relations point to measure definitions from the KPI module. Link a price to a measure only when the method establishes that the price fits the measure's timing, commodity and aggregation scope. The OPIS Wolverine cash prices fit the prompt-delivery product spot measure. [Market Data graph](market-data.ttl) · [Market Data shapes](market-data-shapes.ttl)
 
 A pricing location belongs to one scheme. It is a top concept or has one broader location in that scheme. The location hierarchy has no cycles. [Decision DSBP-DEC-0196](../../registers/decision-register.md)
 
