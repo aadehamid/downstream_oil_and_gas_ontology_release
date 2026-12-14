@@ -15,16 +15,18 @@ PROJECT = HERE.parents[1]
 HISTORY = runpy.run_path(
     str(HERE.parent / "B262-research-partner-scope/test_research_partner_scope.py")
 )
-RELEASE_FILES = HISTORY["B262_FILES"]
+B263_FILES = HISTORY["B262_FILES"]
+B263_REVISION = "29cc98174c48d9b41e47961b6c08174f2fc92129"
+AT_REVISION = HISTORY["HISTORY"]["AT_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
 def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B263_FILES.items()}
     parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**parameters), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B263_REVISION, B263_FILES[flag]), path.name
 
 
 def test_collaboration_agreement_scopes_detect_either_old_note():

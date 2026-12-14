@@ -42,7 +42,7 @@ def test_forecourt_citation_preserves_market_sensing_boundaries():
     assert set(delta.subjects()) == {term, source}
     assert set(delta.predicates(term)) == {DCTERMS.source, SKOS.changeNote}
 
-    prepare = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    prepare = runpy.run_path(str(HERE.parent / "B268-core-source-identity/release_identity.py"))["stage_history"]
     regression = PROJECT / "regression"
     assert competency_questions(
         prepare(core), regression / "queries", regression / "answers", ["q102-market-sensing"],

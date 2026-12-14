@@ -56,7 +56,7 @@ def test_a_sourced_definition_preserves_the_process_boundary(release_inputs):
         set(before.objects(process, SKOS.changeNote)) | {BUILDER["CHANGE_NOTE"]}
     )
     assert not evidence(before, after, [])
-    prepare_core = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+    prepare_core = runpy.run_path(str(HERE.parent / "B268-core-source-identity/release_identity.py"))["stage_history"]
     staged = prepare_core(after)
     assert not structure(staged, CORE.with_name("core-shapes.ttl"))
     assert not company_neutral(staged)
