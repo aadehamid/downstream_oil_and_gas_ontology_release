@@ -7,7 +7,7 @@ import subprocess
 from types import SimpleNamespace
 
 import pytest
-from rdflib import Graph, Literal, URIRef
+from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
 from rdflib.namespace import SKOS, XSD
 
@@ -81,6 +81,28 @@ def test_module_history_matches_its_writer(tmp_path):
 def test_history_files_refuse_a_value_they_cannot_keep_whole(value):
     with pytest.raises(ValueError, match="language-tagged text only"):
         BUILD["history_row"](URIRef(DSBP + "OfficeLane"), SKOS.note, value)
+
+
+def test_history_files_refuse_a_term_without_a_name():
+    with pytest.raises(ValueError, match="named terms only"):
+        BUILD["history_row"](BNode(), SKOS.note, Literal("A note.", lang="en"))
+
+
+def test_a_build_that_stops_writes_nothing(tmp_path, monkeypatch):
+    names = BUILD["main"].__globals__
+    written = []
+
+    def stop():
+        raise ValueError("The history files keep language-tagged text only.")
+
+    monkeypatch.setitem(names, "build_with_history", lambda: ("result", []))
+    monkeypatch.setitem(names, "module_history", stop)
+    monkeypatch.setitem(names["WRITER"], "write_outputs", lambda *args, **kwargs: written.append(args))
+    outputs = [flag for flag in RELEASE_FILES]
+    argv = [part for flag in outputs for part in (flag, str(tmp_path / flag.removeprefix("--")))]
+    with pytest.raises(ValueError, match="language-tagged"):
+        BUILD["main"](argv, tmp_path / "core-history.csv", tmp_path / "module-history.csv")
+    assert written == [] and list(tmp_path.iterdir()) == []
 
 
 @pytest.mark.parametrize("module", MODULES)

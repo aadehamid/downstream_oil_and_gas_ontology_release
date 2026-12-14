@@ -31,6 +31,9 @@ INTERNAL_CITATION = re.compile(r"1\.2's|subject matter expert|^the decision of "
 
 
 def history_row(subject, predicate, value):
+    # A blank node has no stable name, so a row could not say which term the note left.
+    if not isinstance(subject, URIRef):
+        raise ValueError(f"The history files keep notes of named terms only, not of {subject!r}.")
     # The files keep a value and its language. Every note that leaves is a language-tagged string, so no datatype
     # is lost; anything else stops the build rather than being kept without its type.
     if not isinstance(value, Literal) or not value.language or value.datatype is not None:
@@ -115,10 +118,17 @@ def write_module_history(rows, path=MODULE_HISTORY_FILE):
         writer.writerows(rows)
 
 
-if __name__ == "__main__":
+def main(argv=None, history_path=HISTORY_FILE, module_history_path=MODULE_HISTORY_FILE):
+    """Build everything first, then write, so a build that stops leaves every file as it was."""
     parser = argparse.ArgumentParser(description=__doc__)
     WRITER["output_arguments"](parser)
+    arguments = parser.parse_args(argv)
     result, removed = build_with_history()
-    WRITER["write_outputs"](result, parser.parse_args(), canonical_end=True)
-    write_history(removed)
-    write_module_history(module_history())
+    module_rows = module_history()
+    WRITER["write_outputs"](result, arguments, canonical_end=True)
+    write_history(removed, history_path)
+    write_module_history(module_rows, module_history_path)
+
+
+if __name__ == "__main__":
+    main()

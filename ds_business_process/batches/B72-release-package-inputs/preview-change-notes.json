@@ -148,7 +148,7 @@
         "organization": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note, remove one citation of its own records, and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, which migration/module-history-notes.csv keeps, and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
       ]
     }
   },
