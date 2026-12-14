@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/build_docs_html.py">
+<title>A walk through the release folder</title>
+<style>
+/* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
+   ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
+   links and the current contents entry. Generated from Markdown by scripts/build_docs_html.py: change the
+   Markdown or the template, never a generated page. */
+:root {
+  --ground: #f1f4f6;  --surface: #ffffff;  --raised: #f4f6f8;  --active: #ebedee;
+  --border: #e3e6e9;  --rule: #eef0f2;     --control: #cdced1;
+  --text: #131416;    --muted: #5d5f60;    --faint: #66686a;
+  --accent: #1b6c80;  --accent-soft: #e5f0f3;
+  --notice-bg: #fffbeb; --notice-line: #fde68a; --notice-ink: #92400e;
+  --code-bg: #f4f6f8;
+  --radius-card: 8px; --radius-control: 6px; --radius-sheet: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-title: 24px; --fs-section: 19px; --fs-sub: 16px; --fs-body: 15.5px; --fs-small: 12.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0b0c0d; --surface: #141516; --raised: #1b1c1e; --active: #242628;
+    --border: #2a2c2f; --rule: #222426; --control: #44474b;
+    --text: #f2f3f3; --muted: #b4b6b8; --faint: #9a9c9e;
+    --accent: #5fb3c7; --accent-soft: #15292e;
+    --notice-bg: #261d0c; --notice-line: #3b2e14; --notice-ink: #f2cf94;
+    --code-bg: #1b1c1e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/1.65 var(--font); }
+.bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--ground); position: sticky; top: 0; z-index: 3; }
+.bar .name { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .scope { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; }
+.bar nav a { color: var(--muted); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--text); }
+
+.sheet { max-width: 1136px; margin: 24px auto 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); padding: 32px 24px 56px; }
+.head { max-width: 1088px; margin: 0 auto; }
+h1 { font-size: var(--fs-title); font-weight: 600; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+.lead { color: var(--text); font-size: 16px; margin: 8px 0 0; max-width: 76ch; }
+.from-line { color: var(--muted); font-size: var(--fs-small); margin: 8px 0 0; max-width: 100ch; }
+.notice { margin: 18px 0 0; background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-ink); border-radius: var(--radius-control); padding: 8px 12px; font-size: 13px; max-width: 1088px; }
+.notice code { background: transparent; color: inherit; }
+
+/* contents rail and the text: 248 + 32 + 808 = 1088 */
+.layout { max-width: 1088px; margin: 28px auto 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; align-items: start; }
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13.5px; padding-right: 4px; }
+.toc p { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--radius-control); line-height: 1.4; }
+.toc li.l3 a { padding-left: 20px; font-size: 13px; }
+.toc li a:hover { color: var(--text); background: var(--raised); }
+.toc li a.on { color: var(--text); background: var(--accent-soft); }
+article { min-width: 0; }
+
+h2, h3, h4, h5, h6 { scroll-margin-top: 64px; line-height: 1.35; position: relative; }
+h2 { font-size: var(--fs-section); font-weight: 600; margin: 44px 0 8px; }
+article > h2:first-child, section.src:first-child > h2 { margin-top: 0; }
+h3 { font-size: var(--fs-sub); font-weight: 600; margin: 32px 0 6px; }
+h4, h5, h6 { font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.hl { margin-left: 8px; color: var(--faint); text-decoration: none; font-weight: 400; opacity: 0; }
+h2:hover .hl, h3:hover .hl, h4:hover .hl, .hl:focus { opacity: 1; }
+section.src { padding-top: 8px; }
+section.src + section.src { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.from { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+p, li { max-width: 76ch; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 24px; margin: 10px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+strong { font-weight: 600; }
+code { font: 13.5px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; overflow-x: auto; margin: 12px 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 12px var(--font); background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.tblwrap { overflow-x: auto; margin: 14px 0 12px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th.num, td.num { text-align: right; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--raised); vertical-align: bottom; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td p { margin: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { font-size: 12.5px; }
+td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+blockquote { margin: 12px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--control); color: var(--text); }
+blockquote p { margin: 6px 0; }
+del { color: var(--muted); }
+section.rec { padding-top: 8px; }
+section.rec + section.rec { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+table.index td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc li.l3 a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+figure.pic { margin: 16px 0 20px; }
+figure.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #ffffff; }
+figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.end { color: var(--muted); font-size: var(--fs-small); margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+@media (max-width: 960px) {
+  .sheet { margin: 0; border-radius: 0; border-width: 0; padding: 20px 16px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 4px 8px; }
+  .toc details summary { cursor: pointer; font-weight: 600; padding: 8px 4px; list-style-position: inside; }
+  .toc ul { padding-bottom: 8px; }
+  .toc details > p { display: none; }
+}
+@media (min-width: 961px) {
+  .toc details > summary { display: none; }
+}
+@media (max-width: 640px) {
+  pre { padding-top: 40px; }
+  /* The records index stacks on a phone: number and decision on one line, status and date under it. */
+  table.index thead { display: none; }
+  table.index tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.index td { border: 0; padding: 0 10px; }
+  table.index td:nth-child(3), table.index td:nth-child(4) { grid-column: 2; color: var(--muted); font-size: 13px; text-align: left; white-space: normal; }
+  table.index td:first-child { grid-row: span 3; }
+  .bar .scope { display: none; }
+  .bar nav { gap: 12px; flex: none; }
+  /* A file name in a table's first column wraps on a phone, so the text beside it keeps its width. */
+  td:first-child { min-width: 9em; }
+  td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <span class="name">A walk through the release folder</span>
+  <span class="scope">DS_Business_Process ontology</span>
+  <nav aria-label="Documents">
+    <a href="ontology/MODULES.html">Ontology guide</a>
+    <a href="#top">Top</a>
+  </nav>
+</header>
+<div class="sheet">
+  <div class="head">
+    <h1>A walk through the release folder</h1>
+    <p class="lead">A walk through the release folder: what each folder holds and does, and who edits it.</p>
+    <p class="from-line">Built from <code>CODE-WALKTHROUGH.md</code>.</p>
+  </div>
+  <p class="notice">This page is generated from the Markdown beside it, which is the master copy. A change goes into the Markdown first; then <code>python3 scripts/build_docs_html.py</code> rebuilds this page.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <p>Contents</p>
+        <ul>
+<li class="l2"><a href="#the-map">The map</a></li>
+<li class="l2"><a href="#three-kinds-of-folder">Three kinds of folder</a></li>
+<li class="l2"><a href="#1-the-top-of-the-folder">1. The top of the folder</a></li>
+<li class="l2"><a href="#2-intake-the-change-forms">2. intake/: the change forms</a></li>
+<li class="l2"><a href="#3-ontology-the-modules">3. ontology/: the modules</a></li>
+<li class="l2"><a href="#4-process-authority-the-process-map-exports">4. process-authority/: the process map exports</a></li>
+<li class="l2"><a href="#5-batches-the-changes-one-folder-each">5. batches/: the changes, one folder each</a></li>
+<li class="l2"><a href="#6-regression-the-competency-questions">6. regression/: the competency questions</a></li>
+<li class="l2"><a href="#7-validation-the-release-checks">7. validation/: the release checks</a></li>
+<li class="l2"><a href="#8-projection-preparing-the-stores">8. projection/: preparing the stores</a></li>
+<li class="l2"><a href="#9-profiles-checks-for-deployment-records">9. profiles/: checks for deployment records</a></li>
+<li class="l2"><a href="#10-registers-and-migration-decisions-sources-and-the-trace-to-1-2">10. registers/ and migration/: decisions, sources and the trace to 1.2</a></li>
+<li class="l2"><a href="#11-foundations-research-and-reference-scope-and-evidence">11. foundations/, research/ and reference/: scope and evidence</a></li>
+<li class="l2"><a href="#12-best-practices-the-modelling-guides">12. best-practices/: the modelling guides</a></li>
+<li class="l2"><a href="#where-to-go-next">Where to go next</a></li>
+        </ul>
+      </details>
+    </nav>
+    <article>
+<p>This page explains each folder of <code>ds_business_process/</code>, the source folder of the 1.0 release line of the downstream reference ontology. For each folder it says what the folder holds, what it does, which command uses it, and whether you edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps are in the <a href="HANDOUT.html">operator handout</a>. This page gives no steps.</p>
+<p>The page describes the source folder. An assembled bundle holds more, such as the releases folder and the two offline viewers. The <a href="README.html">README</a> lists what a bundle contains.</p>
+<h2 id="the-map">The map<a class="hl" href="#the-map" aria-label="Link to this section">#</a></h2>
+<p>A change moves through the folders in one order:</p>
+<ol><li>A change form from the intake pack records the request. The pack is built from <code>intake/</code>. The answer checker says whether the form is complete and signed.</li><li>A maintainer writes a proposal and records the decision that authorizes it in <code>registers/</code>.</li><li>A batch under <code>batches/</code> records the change. The batch's build script, its patch files or a direct edit changes the module files under <code>ontology/</code>. A batch can also change migration maps under <code>migration/</code> and competency queries under <code>regression/</code>.</li><li>The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.</li><li>After the release owner approves the preview, the issued assembly builds the issued packages and their package index.</li><li>The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in two disposable Neo4j databases. A disposable Fuseki store loads the indexed RDF packages.</li></ol>
+<p>Each numbered section below is one stop on this map, or a folder beside it.</p>
+<h2 id="three-kinds-of-folder">Three kinds of folder<a class="hl" href="#three-kinds-of-folder" aria-label="Link to this section">#</a></h2>
+<p>Most of the folder is never opened by hand. Knowing which folders those are is most of what a new team member needs.</p>
+<div class="tblwrap"><table><thead><tr><th>Kind</th><th>Folders</th></tr></thead><tbody><tr><td>Folders you work in: you read the guides, and build the intake pack whose forms you fill</td><td><code>intake/</code>, <code>best-practices/</code>, the guides at the top of the folder</td></tr><tr><td>Folders the commands work in: you run the commands, which read these folders and write some of them</td><td><code>ontology/</code>, <code>batches/</code>, <code>process-authority/</code>, <code>regression/</code>, <code>validation/</code>, <code>projection/</code>, <code>profiles/</code>, <code>migration/</code>, <code>registers/</code></td></tr><tr><td>Folders you rarely touch: the builds and the checks read them</td><td><code>foundations/</code>, <code>research/</code>, <code>reference/</code></td></tr></tbody></table></div>
+<p>A maintainer still adds decisions to <code>registers/</code> and new competency questions to <code>foundations/</code>, and updates <code>research/peer-hierarchy-evidence.csv</code> when the Core hierarchy changes, as the sections below say.</p>
+<h2 id="1-the-top-of-the-folder">1. The top of the folder<a class="hl" href="#1-the-top-of-the-folder" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> the guides for the whole release.</p>
+<ul><li><code>README.md</code>: what the release is, what a bundle contains, and which check to run.</li><li><code>HANDOUT.md</code>: the steps, from a preview to a rehearsed store load. Start there.</li><li><code>HOW-TO-UPDATE.md</code>: how to route, classify and make a change.</li><li><code>ONTOLOGY-GUIDE.md</code>: how to follow a measure across the modules.</li><li><code>BUSINESS-GLOSSARY.md</code>: the terms to use in requests, proposals and guides.</li><li><code>DATA-DOMAIN-REGISTER.md</code> and <code>MARKET-DATA-AND-COMMERCIAL-RISK.md</code>: where a data definition belongs, and how the earlier domain proposal maps to 1.0.</li><li><code>KNOWN-OPEN-ITEMS.md</code>: the checks, rehearsals and decisions still due.</li><li><code>CHANGELOG.md</code>: what each release contains.</li><li><code>GOAL.md</code>, <code>VISION.md</code>, <code>BUILD-STATUS.md</code> and <code>GAP-REPORT.md</code>: the release goal, the vision, the build's progress through the ontology skill, and the approved comparison of these guides with the predecessor's.</li><li><code>CODE-WALKTHROUGH.md</code>: this page.</li></ul>
+<p>Most guides have an HTML copy beside them, for reading in a browser.</p>
+<p><strong>What it does:</strong> it tells a reader where to start and what each term means.</p>
+<p><strong>Which command uses it:</strong> <code>scripts/build_docs_html.py</code> writes each HTML copy from its Markdown file. <code>ds_business_process/validation/dsbp_graph.py</code> checks that every decision a guide cites exists, and every repository path it cites in its recognized forms. <code>scripts/doc_snippets.py</code> with its <code>links</code> command checks the Markdown links.</p>
+<p><strong>Do you edit it?</strong> Only to fix or extend a guide, through a pull request. Never edit an HTML copy. The page builder writes it.</p>
+<h2 id="2-intake-the-change-forms">2. <code>intake/</code>: the change forms<a class="hl" href="#2-intake-the-change-forms" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>intake/catalogue.toml</code>: the questions and routing of the six change forms.</li><li><code>intake/settings.toml</code>: editable examples for workflow roles, domains, deployment layers and product classifications.</li><li><code>intake/answers.schema.json</code>: the shape of a saved answers file.</li><li><code>intake/how-to-use-the-form.html</code>: the offline guide for the person who fills a form.</li><li><code>intake/README.md</code>: how to build the pack, check answers and run the examples.</li><li><code>intake/examples/</code>: filled example forms.</li><li>The Python code that builds the pack and checks answers.</li></ul>
+<p><strong>What it does:</strong> it collects a change request in a form that the commands can read. The browser form and the Excel workbook ask the same questions and offer the same choices.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/intake/build_picklists.py</code> builds the choices from a package index. <code>ds_business_process/intake/render_pack.py</code> builds the browser form, the workbook and the guides. <code>ds_business_process/intake/check_answers.py</code> checks a filled form. <code>ds_business_process/intake/folders.py</code> sets up a shared intake folder.</p>
+<p><strong>Do you edit it?</strong> No. Build the intake pack outside the source checkout, fill its forms there, and keep filled forms outside the checkout. A deployment can build its own pack with its own settings file, passed to the pack builder with <code>--settings</code>. The maintainers keep the catalogue, the settings examples, the schema, the guides and the code.</p>
+<h2 id="3-ontology-the-modules">3. <code>ontology/</code>: the modules<a class="hl" href="#3-ontology-the-modules" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> one folder per module, with the module's Turtle file and its shapes. Every module folder except <code>core</code> also holds a working manifest, such as <code>ontology/kpi/manifest.json</code>. Some hold a README, a changelog or a mapping table. The <a href="ontology/MODULES.html">module guide</a> says which packages each module needs and how the modules connect.</p>
+<p>The folder holds 13 module folders:</p>
+<div class="tblwrap"><table><thead><tr><th>Module</th><th>What it describes</th></tr></thead><tbody><tr><td><code>core</code></td><td>Company-neutral definitions of downstream business processes: their identity, hierarchy, relationships and lifecycle</td></tr><tr><td><code>data-product</code></td><td>The datasets and service ports a data product uses or exposes, its lifecycle status and its domain</td></tr><tr><td><code>integration</code></td><td>Process placement, definition dependencies, official wording and evidence review. Its folder also holds the guides <code>ontology/integration/placement.md</code> and <code>ontology/integration/authority.md</code></td></tr><tr><td><code>kpi</code></td><td>Measures and the processes they describe or inform. A measure's nature says what it measures, and its roles say how people use it</td></tr><tr><td><code>lane</code></td><td>The four office lanes, Front Office, Middle Office, Operations and Back Office, and the commercial processes each lane performs</td></tr><tr><td><code>logical-model</code></td><td>The entities, attributes and keys of a logical model, apart from their physical implementation</td></tr><tr><td><code>market-data</code></td><td>Published benchmarks, price bases and the recipes behind published crack spreads</td></tr><tr><td><code>organization</code></td><td>Organization role types, and responsibility assignments that give a role a RACI level on a Core process</td></tr><tr><td><code>party</code></td><td>People and organizations, the dated roles they hold, and the agreements, accounts and sites that give those roles context</td></tr><tr><td><code>system</code></td><td>The kinds of system capability that support downstream processes, with an ISA-95 level where a source supports one</td></tr><tr><td><code>technical-graph</code></td><td>The evidence a deployment records about asset versions, executions, reported measures and data quality</td></tr><tr><td><code>transport-mode</code></td><td>Pipeline, marine, rail and truck transport, the transfer between them at a terminal, and the Core processes placed in a mode</td></tr><tr><td><code>value-stream</code></td><td>The stages and steps of the Commercial Hydrocarbon Lifecycle and of Order to Cash, and the Core processes each step puts into practice</td></tr></tbody></table></div>
+<p><strong>What it does:</strong> it holds the working source of every module. The package assembly builds the module packages from it.</p>
+<p><strong>Which command uses it:</strong> a module's batches change its files: some with a build script, some with patch files, and some by a direct edit. <code>ds_business_process/batches/B72-release-package-inputs/assemble_preview.py</code> reads the working modules and their declared dependencies. <code>ds_business_process/batches/B72-release-package-inputs/package_impact.py</code> reads the working manifests and lists the modules that a change affects.</p>
+<p><strong>Do you edit it?</strong> Yes, through a batch that records the change. <a href="HOW-TO-UPDATE.html">HOW-TO-UPDATE.md</a> gives the steps. The maintainer then updates the working manifest of each changed module other than Core.</p>
+<h2 id="4-process-authority-the-process-map-exports">4. <code>process-authority/</code>: the process map exports<a class="hl" href="#4-process-authority-the-process-map-exports" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>process-authority/downstream_process_map.json</code>: the active Core process hierarchy, with each process's ID, IRI, label, definition and level.</li><li><code>process-authority/office_lanes.json</code>: the approved office lanes.</li><li><code>process-authority/value_stream_commercial_lifecycle.json</code> and <code>process-authority/value_stream_order_to_cash.json</code>: the two value streams.</li><li><code>process-authority/schema/</code>: the JSON schema of the value-stream files.</li><li>The scripts that write these exports.</li></ul>
+<p><strong>What it does:</strong> it exports the process map and the value streams from the module graphs as JSON. The bundle carries the exports, and the package index records the SHA-256 hash of each.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/process-authority/build_process_map.py</code> writes the process map. <code>ds_business_process/process-authority/build_value_streams.py</code> writes the value-stream files. The package assembly builds the same exports from the selected packages and puts them in the bundle.</p>
+<p><strong>Do you edit it?</strong> Not the three JSON exports. They are built from the module graphs: change the graph, and build the exports again. <code>office_lanes.json</code> is the lane list that the process-map builder reads, and the schema describes the value-stream files. Change either one only through a recorded decision.</p>
+<h2 id="5-batches-the-changes-one-folder-each">5. <code>batches/</code>: the changes, one folder each<a class="hl" href="#5-batches-the-changes-one-folder-each" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> 232 batch folders. Each batch is one change to the build, such as a new module, a set of definitions or a body of evidence. Most batch folders hold a README that states the change and its decision. Many also hold a build script, the tables the build reads, and a test, as <code>batches/B29-lane-module/</code> does. The folder also holds <code>ds_business_process/batches/batch_suite.py</code> and <code>ds_business_process/batches/frozen.sha256</code>.</p>
+<p>Some batches hold the release tools:</p>
+<ul><li><code>batches/B72-release-package-inputs/</code>: the package assembly, the competency replay, the issued assembly, the dependency report and the store rehearsals.</li><li><code>batches/B69-offline-viewer/</code>: the builders of the two offline viewers.</li><li><code>batches/B71-skill-bundle/</code>: the staging of the reusable skills that ship in the bundle.</li><li><code>batches/B75-release-rights/</code>: the rights check.</li></ul>
+<p><strong>What it does:</strong> it records every change with its evidence and its test. Some batch tests rebuild the chain of earlier batches, to prove that the change still builds on everything before it. The batch's tests show whether it does.</p>
+<p><strong>Which command uses it:</strong> <code>scripts/check-dsbp.sh</code> runs the batch tests. It leaves out some rebuilding tests of frozen batches whose inputs have not changed. <code>ds_business_process/batches/batch_suite.py</code> decides which tests to leave out and writes <code>ds_business_process/batches/frozen.sha256</code>. The release tools have their own commands, such as <code>ds_business_process/batches/B72-release-package-inputs/assemble_preview.py</code>, <code>ds_business_process/batches/B72-release-package-inputs/assemble_issued.py</code>, <code>ds_business_process/batches/B69-offline-viewer/build_candidate.py</code>, <code>ds_business_process/batches/B71-skill-bundle/stage_skills.py</code> and <code>ds_business_process/batches/B75-release-rights/check_rights.py</code>.</p>
+<p><strong>Do you edit it?</strong> Only a maintainer, who adds a new batch for a new change. <code>ds_business_process/batches/frozen.sha256</code> records the files of the frozen batches by hash. A change to a frozen batch makes its own tests run again, and those of the batches after it in the suite's chain order.</p>
+<h2 id="6-regression-the-competency-questions">6. <code>regression/</code>: the competency questions<a class="hl" href="#6-regression-the-competency-questions" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>regression/queries/</code>: the 156 SPARQL queries. One competency question can have more than one query.</li><li><code>regression/answers/</code>: the expected answer of each query, as a CSV file with the same base name.</li><li><code>regression/cases.json</code>: the case register. It names the package graphs and fixtures each query runs against.</li><li><code>regression/fixtures/</code>: the records that some questions need: synthetic examples, and project records such as the APQC review pairs and the coverage register, written as RDF.</li><li><code>regression/control-answers/</code> and <code>regression/preparations/</code>: the expected answers of the control examples for queries whose release answer is empty, and the CONSTRUCT queries that prepare some questions.</li></ul>
+<p><strong>What it does:</strong> it proves that a change did not break what the ontology already answers.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/batches/B72-release-package-inputs/replay_questions.py</code> runs every query and compares each result with its saved answer. The replay also loads the APQC edition graph, <code>ds_business_process/batches/B82-apqc-coverage/apqc-elements.ttl</code>, for questions 11 and 12.</p>
+<p><strong>Do you edit it?</strong> Only to add or change a question. Keep the query, its expected answer and its case entry in the same change, as the <a href="regression/README.html">competency regression guide</a> says.</p>
+<h2 id="7-validation-the-release-checks">7. <code>validation/</code>: the release checks<a class="hl" href="#7-validation-the-release-checks" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>validation/dsbp_checks.py</code>: the checks that every change must pass, V1 to V9.</li><li><code>validation/dsbp_graph.py</code>: the consistency graph. It checks that the documents agree with each other.</li><li><code>validation/SHACL.md</code>: how to check the shapes of the selected packages.</li><li><code>validation/README.md</code>: what each check proves and how its tests show it can fail.</li><li>The tests of these checks, and further checks of the packaged modules against pinned public sources, such as <code>validation/party_fibo.py</code>.</li></ul>
+<p><strong>What it does:</strong> it catches a change that breaks the migration trace, the hierarchy, the source rules or the documents.</p>
+<p><strong>Which command uses it:</strong> <code>scripts/check-dsbp.sh</code> and <code>scripts/check.sh</code> run the tests of these checks and the graph check. The checks of an assembled bundle and of the pinned public sources run separately, as <a href="validation/README.md">validation/README.md</a> says. You can also run <code>ds_business_process/validation/dsbp_graph.py</code> with its <code>check</code> command on its own.</p>
+<p><strong>Do you edit it?</strong> No. You run it.</p>
+<h2 id="8-projection-preparing-the-stores">8. <code>projection/</code>: preparing the stores<a class="hl" href="#8-projection-preparing-the-stores" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>projection/README.md</code>: how to check the projection design, build the LPG projection and rehearse it.</li><li><code>projection/ontology-stores-runbook.md</code>: the ordered rehearsal against disposable stores.</li><li><code>projection/reference-profile.json</code>: the projection rules the preflight checks.</li><li><code>projection/exploration-walks.json</code>: the saved graph walks. Each gives the comparison command a starting IRI and a hop limit.</li><li><code>projection/neo4j-spec-schema-1.1.0.json</code>: the publisher's schema for the graph specification export.</li><li><code>projection/neo4j-login.example</code>: an example login file. Your real login files live outside the checkout.</li><li><code>projection/discovery-records.md</code>: how to keep the evidence for deployment corrections.</li></ul>
+<p><strong>What it does:</strong> it turns a verified package selection into what each store receives, and checks each rehearsed load against the same selection.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/batches/B72-release-package-inputs/projection_preflight.py</code>, <code>ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py</code>, <code>ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py</code> and <code>ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py</code>. The folder's guides also describe the Fuseki rehearsal, <code>ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py</code>, which reads the packages, not this folder.</p>
+<p><strong>Do you edit it?</strong> Not as an operator. Read the runbook when the handout sends you there. A maintainer edits <code>projection/reference-profile.json</code> when a recorded decision changes the projection rules or registers a module.</p>
+<h2 id="9-profiles-checks-for-deployment-records">9. <code>profiles/</code>: checks for deployment records<a class="hl" href="#9-profiles-checks-for-deployment-records" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong> <code>profiles/process-run/</code>, the profile for an event record of a process run. It holds <code>profiles/process-run/run-shapes.ttl</code>, the shapes that check a run against the Core process it refers to, and <code>profiles/process-run/example-run.ttl</code>, a synthetic example.</p>
+<p><strong>What it does:</strong> it checks a deployment's run records against the reference. The deployment owns the records. The reference supplies the process definition.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/batches/B72-release-package-inputs/check_process_runs.py</code>.</p>
+<p><strong>Do you edit it?</strong> No. A deployment keeps its own records in its own graph.</p>
+<h2 id="10-registers-and-migration-decisions-sources-and-the-trace-to-1-2">10. <code>registers/</code> and <code>migration/</code>: decisions, sources and the trace to 1.2<a class="hl" href="#10-registers-and-migration-decisions-sources-and-the-trace-to-1-2" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>registers/decision-register.md</code>: every decision, with the record that authorizes it.</li><li><code>registers/owner-answers/</code>: the owner's answers behind some decisions.</li><li><code>registers/sources.csv</code> and <code>registers/sources.md</code>: the source inventory, with every listed source and how many records cite it, and a summary of its counts and flagged sources.</li><li><code>registers/company-terms.csv</code> and <code>registers/company-terms-allowed.csv</code>: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.</li><li><code>registers/baseline-manifests.csv</code>: the hashes of the protected 1.2 baseline.</li><li><code>registers/coverage.md</code>: the coverage the release owner approved for each business area.</li><li><code>migration/</code>: the maps that record what became of each 1.2 term, process, source and fact in 1.0, kept or excluded, the approved lists of eight modules, and the file ledgers.</li></ul>
+<p><strong>What it does:</strong> it records why the ontology is as it is, which sources it rests on, and what became of each 1.2 term in 1.0.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/validation/dsbp_checks.py</code> reads the baseline hashes, the company terms and the migration maps. <code>ds_business_process/validation/dsbp_graph.py</code> reads the decision register. <code>ds_business_process/registers/build_source_register.py</code> writes <code>registers/sources.md</code>, <code>registers/sources.csv</code>, <code>registers/source-log.csv</code> and <code>registers/core-source-trace.csv</code>. A module's batches make its migration maps, as the batch's README describes. <code>ds_business_process/batches/B71-skill-bundle/stage_skills.py</code> writes <code>skills-files.csv</code> and <code>skills-source.json</code> into a staging folder, and a maintainer copies them into <code>migration/</code>. The owner's review export supplies <code>migration/owner-approved-exclusions.csv</code>.</p>
+<p><strong>Do you edit it?</strong> A maintainer adds each new decision to the decision register. Never edit the four files that <code>build_source_register.py</code> writes, or the two that <code>stage_skills.py</code> stages. Their builders write them. Change a migration map only through a batch.</p>
+<h2 id="11-foundations-research-and-reference-scope-and-evidence">11. <code>foundations/</code>, <code>research/</code> and <code>reference/</code>: scope and evidence<a class="hl" href="#11-foundations-research-and-reference-scope-and-evidence" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>foundations/requirements.yaml</code>: the purpose and scope of the ontology.</li><li><code>foundations/policies.md</code>, <code>foundations/scope-review.md</code> and <code>foundations/survey-register.md</code>: the policies, the scope review and the survey of reference frameworks.</li><li><code>foundations/competency-questions.md</code>: the question register. It records each question's scope and status.</li><li><code>research/</code>: evidence notes that the module READMEs and batches cite.</li><li><code>reference/</code>: the pinned APQC Process Classification Framework workbook for downstream petroleum, edition 7.2.2.</li></ul>
+<p><strong>What it does:</strong> it is where the scope comes from and where the definitions find their evidence.</p>
+<p><strong>Which command uses it:</strong> <code>ds_business_process/validation/dsbp_graph.py</code> reads the question register and checks its counts. <code>ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py</code> reads the APQC workbook. Some batch tests read the research notes.</p>
+<p><strong>Do you edit it?</strong> Not as an operator. A maintainer changes the foundations only under a recorded decision, such as one that locks a new competency question. A maintainer also updates <code>research/peer-hierarchy-evidence.csv</code> when an active Level 0 to 2 Core process changes; a test compares the two.</p>
+<h2 id="12-best-practices-the-modelling-guides">12. <code>best-practices/</code>: the modelling guides<a class="hl" href="#12-best-practices-the-modelling-guides" aria-label="Link to this section">#</a></h2>
+<p><strong>What is in it:</strong></p>
+<ul><li><code>best-practices/README.md</code>: how the six stages of the build fit together, from controlled vocabulary to knowledge graph.</li><li><code>best-practices/controlled-vocabulary.md</code>: how to collect terms, approve meanings and map local keys, with a diagram.</li></ul>
+<p><strong>What it does:</strong> it explains the method behind the modules, for a person who will model a change.</p>
+<p><strong>Which command uses it:</strong> <code>scripts/build_docs_html.py</code> writes the HTML copy of each guide.</p>
+<p><strong>Do you edit it?</strong> No. Read it before you model a change.</p>
+<h2 id="where-to-go-next">Where to go next<a class="hl" href="#where-to-go-next" aria-label="Link to this section">#</a></h2>
+<ul><li>For every step, open the <a href="HANDOUT.html">operator handout</a>.</li><li>For a change, read the <a href="HOW-TO-UPDATE.html">update guide</a>.</li><li>For what each module holds and needs, read the <a href="ontology/MODULES.html">module guide</a>.</li><li>For what a bundle contains and which check to run, read the <a href="README.html">README</a>.</li></ul>
+      <p class="end">Generated from <code>CODE-WALKTHROUGH.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="ontology/MODULES.html">ontology guide</a>.</p>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (navigator.clipboard) {
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var b = document.createElement("button");
+      b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(pre.querySelector("code").innerText).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(b);
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (current) current.classList.remove("on");
+        current = byId[e.target.id];
+        if (current) current.classList.add("on");
+      }
+    });
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach(function (h) { io.observe(h); });
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    var d = document.querySelector(".toc details");
+    if (d) d.removeAttribute("open");
+  }
+})();
+</script>
+</body>
+</html>

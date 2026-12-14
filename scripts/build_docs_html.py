@@ -164,6 +164,7 @@ def all_pages():
     for source, lead in {
         "README.md": "Use, build and validate the downstream ontology release.",
         "CHANGELOG.md": "What each release of the downstream ontology contains.",
+        "CODE-WALKTHROUGH.md": "A walk through the release folder: what each folder holds and does, and who edits it.",
         "ONTOLOGY-GUIDE.md": "Follow the process, measurement and evidence graphs from definition through deployment.",
         "best-practices/README.md": "Find the working guides for modeling and validating the ontology.",
     }.items():
