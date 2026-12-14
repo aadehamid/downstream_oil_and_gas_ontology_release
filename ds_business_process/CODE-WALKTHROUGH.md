@@ -125,7 +125,7 @@ Some batches hold the release tools:
 - `batches/B71-skill-bundle/`: the staging of the reusable skills that ship in the bundle.
 - `batches/B75-release-rights/`: the rights check.
 
-**What it does:** it records every change with its evidence and its test. A batch that changes a module candidate has tests that rebuild the chain of batches it builds on, so they prove that the change still builds on everything before it. The release-tool batches and the batches that only record evidence rebuild no chain.
+**What it does:** it records every change with its evidence and its test. Some batch tests rebuild the chain of earlier batches, to prove that the change still builds on everything before it. Each batch's README and tests say whether it does.
 
 **Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out some rebuilding tests of frozen batches whose inputs have not changed. `ds_business_process/batches/batch_suite.py` decides which tests to leave out and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
 
