@@ -7,7 +7,7 @@ The Lane module classifies selected commercial processes by the office function 
 | File | What |
 |---|---|
 | [lane.ttl](lane.ttl) | Read the lane definitions and placements. Follow each process IRI into Core. |
-| [lane-shapes.ttl](lane-shapes.ttl) | Validate the lane codes and process placements with Core loaded. |
+| [lane-shapes.ttl](lane-shapes.ttl) | Validate the lane codes and process placements. |
 | [manifest.json](manifest.json) | Find the dependency and competency queries. |
 | README.md | This page. The HTML builder makes README.html from it. |
 

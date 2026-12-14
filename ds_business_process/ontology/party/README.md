@@ -18,7 +18,7 @@ The module links customer lifecycle stages to Core processes. Its code lists dis
 
 The [Party migration batch](../../batches/B32-party-module/README.md) traces the sources, predecessor term dispositions and checks.
 
-Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) checks the distinction between a party and its account.
+Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) returns the definitions of Party and Customer Account. It returns them only when `transactsThrough` runs from Party to Customer Account and Customer Account is not a subclass of Party.
 
 [Question 26](../../regression/queries/q26-one-role-per-order.rq) returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.
 
@@ -58,7 +58,7 @@ The checked CCTS schema has SHA-256 `dd546e4809df86b6445589f69f0d6c9df162840ae38
 | Contact point | Retain the existing definition for telephone, email and fax and its local usage and validity. Cite the communication fields and the RFC telephone and email sections. The contact aggregate in UBL can describe a person or department. The local ContactPoint describes the way to reach a party. |
 | Legal name | Retain the registered-name meaning and cite the UBL registration field for the legal-entity case. The current Party shape requires one name. Review how deployments handle people who lack a separately recorded registry name before changing that constraint. |
 
-Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of `identifiedBy` on a role would infer Party from its domain. The Party shape tests exercise both identifier paths, an absent issuer, a missing identifier class and an unlisted identifier code on a site. [Identifier path test](../../batches/B32-party-module/test_b32_party_module.py)
+Test the existing party and site identifier paths separately, using an issuer where known and omitting it where unknown. Treat a role identifier as a separate design question. A use of `identifiedBy` on a role would infer Party from its domain. The [identifier path test](../../batches/B32-party-module/test_b32_party_module.py) finds a party identifier with an issuer in the examples. It then adds a site identifier with no issuer in memory. The shapes accept that identifier, and reject it without its class or with an unlisted identifier code.
 
 ## Release
 

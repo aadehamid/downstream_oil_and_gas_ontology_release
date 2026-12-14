@@ -21,7 +21,7 @@ Use the [process-run profile](../../profiles/process-run/README.md) when a deplo
 4. Give each evaluated quality assertion an observation. Record the completion time of every completed builder run with a UTC offset or Z. The latest refresh query compares all completed writes by an asset's designated builders. If any of those writes lacks one usable completion time, the query leaves the asset's latest write undetermined. It distinguishes observed failures, unknown evaluations and missing checks for the writes it can date. Q46b reports checks on the exact versions behind a reported measure. Match by asset for current status and read the version IDs before applying a check to a reported measure.
 5. If a deployment records a replacement, use `dcterms:replaces` and check the replacement links for cycles.
 
-The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads each designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
+The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads each designated job or pipeline plan. The [asset transition test](../../batches/B62-technical-graph/test_asset_transition.py) runs Q71b on the valid example, which returns no cycle rows. It then adds a self-replacement and two multi-object cycles to the graph in memory. The lineage and refresh fixtures exercise observed runs. [Lineage and refresh fixtures](../../batches/B62-technical-graph/README.md) · [Replacement and builder questions](../../batches/B62-technical-graph/README.md#replacement-and-designated-builders)
 
 ## Compare a deployment with its design
 
@@ -105,7 +105,7 @@ Only list derivations the underlying record establishes. A run can generate seve
 
 Use the verified package index and the reviewed Technical Graph export.
 Set `technical_sha256` to the digest approved for that export. Include the
-same design file when the export recorded one. The query checks its hash
+same design file when the export recorded one. The command checks its hash
 and reads the type of products named by reviewed membership links.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/ask_deployment_questions.py
@@ -126,9 +126,9 @@ spreadsheet.
 For Q46d, also supply `--governance` and `--governance-sha256` with the
 reviewed N-Quads and its expected digest. Use one named graph under the
 deployment namespace followed by `governance/`. Use the deployment's
-`profile/governanceReasons` scheme. The query reads rights statements and
-linked policy topics for systems, assets and versions in the Technical
-Graph. The original governance graph supplies the policy rules and context
+`profile/governanceReasons` scheme. The command keeps rights statements
+and policy topics from that scheme for systems, assets and versions in the
+Technical Graph. The original governance graph supplies the policy rules and context
 for any separate evaluation. The command works on saved inputs. For a
 live composite, use the schema check, role confirmation and question
 runner in the sections below.
@@ -246,8 +246,8 @@ against the system database. Apply the
 and [governance fixture](../../batches/B72-release-package-inputs/composite-question-fixtures/governance.cypher)
 to their corresponding databases. Point `DSBP_COMPOSITE_TEST_LOGIN` to an
 operator file for a read-only login to that composite, then run the
-integration test. The test checks both governance routes and all four
-answers. It uses the prepared fixture and skips when no login is set.
+integration test. The test binds two system-to-table routes in the
+governance graph and checks the answers to all four questions. It uses the prepared fixture and skips when no login is set.
 
 ## Rehearse the Technical Graph in RDF stores
 
@@ -288,7 +288,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with sqlglo
 
 Add `--preview` for a marked preview. The command prints the planned nodes and relationships as JSON and uses only local files. Save the JSON with the evidence. The plan can link to reference nodes whose IRIs appear as subjects in the verified projection. It represents other external references as Technical Graph nodes that retain the original IRI. Each RDF relationship keeps its full predicate IRI, and the plan represents a layer assertion about an external design as a separate statement with subject and object links.
 
-Neo4j reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
+The planner reserves `_neo4j/` within the deployment namespace for generated records. The planner exits with status 2 when it refuses a reviewed selection or a projection receipt.
 
 ## Trace the predecessor workspace discovery
 

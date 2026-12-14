@@ -19,17 +19,17 @@ The reference graph lists the role types and their public sources. The module ha
 
 The [Organization migration batch](../../batches/B31-organization-module/README.md) traces the generalized roles, evidence and worked RACI tests.
 
-[Question 60a](../../regression/queries/q60a-role-types.rq) returns each role type and its supporting source, plus an O*NET match where one is recorded.
+[Question 60a](../../regression/queries/q60a-role-types.rq) returns each role type with its label and source, and its `skos:closeMatch` where one is recorded.
 
 ## Responsibility queries
 
 | Query | Result |
 |---|---|
-| [Question 3a](../../regression/queries/q03a-raci.rq) | Lists the recorded role and level for each assignment. |
-| [Question 3b](../../regression/queries/q03b-assignments-resolve.rq) | Finds assignments whose process or named role cannot be resolved, or that point to a structural anchor. |
-| [Question 4a](../../regression/queries/q04a-no-accountable.rq) | Lists live Core processes without an accountable assignment. |
-| [Question 4b](../../regression/queries/q04b-raci-has-accountable.rq) | Finds records with at least one assignment but no accountable role. |
-| [Question 5](../../regression/queries/q05-roles.rq) | Lists the roles recorded for each process. |
+| [Question 3a](../../regression/queries/q03a-raci.rq) | Lists the process, RACI level and named role of each assignment whose process has a taxonomy level. |
+| [Question 3b](../../regression/queries/q03b-assignments-resolve.rq) | Finds assignments whose process has no taxonomy level, whose role has no label, or whose process is a structural anchor. |
+| [Question 4a](../../regression/queries/q04a-no-accountable.rq) | Lists processes with a taxonomy level that are not deprecated, are not structural anchors and have no accountable assignment. |
+| [Question 4b](../../regression/queries/q04b-raci-has-accountable.rq) | Lists processes that have an assignment but no accountable one. |
+| [Question 5](../../regression/queries/q05-roles.rq) | Lists the named roles assigned to each process. |
 
 ## Release
 

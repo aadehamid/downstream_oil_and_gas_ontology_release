@@ -9,7 +9,7 @@ The module stands beside the office lanes. A lane says which office performs a p
 | File | What |
 |---|---|
 | [transport-mode.ttl](transport-mode.ttl) | The `transportMode` property, the five modes with their definitions and public sources, and 13 placements of Core processes. |
-| [transport-mode-shapes.ttl](transport-mode-shapes.ttl) | Three SHACL node shapes. A placement must use a value from the transport modes code list, each mode must sit in that list only, and a placed process must be a labelled process in Core's hierarchy. |
+| [transport-mode-shapes.ttl](transport-mode-shapes.ttl) | Three SHACL node shapes. A placement must use a value from the transport modes code list, each mode must sit in that list only, and a placed process must have a label and a broader process. |
 | [manifest.json](manifest.json) | The version, ontology IRI, dependencies, decision IDs, evidence summary and file hashes. |
 | README.md | This page. The HTML builder makes README.html from it. |
 

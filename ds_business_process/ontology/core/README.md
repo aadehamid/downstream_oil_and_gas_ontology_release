@@ -9,7 +9,7 @@ Start here to find a process and its identifier. Follow that identifier into the
 | File | What |
 |---|---|
 | [core.ttl](core.ttl) | The process tree: 622 SKOS concepts under the `process/` path, with their code lists, relationship vocabulary and cited sources. |
-| [core-shapes.ttl](core-shapes.ttl) | 24 SHACL node shapes. They check process identifiers and scheme membership, code-list values such as lifecycle status, cadence and operating mode, relationship ends, fact records and cited sources. |
+| [core-shapes.ttl](core-shapes.ttl) | 24 SHACL node shapes. Each shape's name says what it checks, such as `ProcessIdentifiers`, `LifecycleStatus` and `RelationshipEnds`. |
 | [mappings.sssom.tsv](mappings.sssom.tsv) | Four SSSOM rows that relate Core processes to IOF process classes with `skos:relatedMatch`, accepted under DSBP-DEC-0330. [Mapping checks](../../batches/B198-approved-integration-iof/README.md) |
 | README.md | This page. The HTML builder makes README.html from it. |
 
