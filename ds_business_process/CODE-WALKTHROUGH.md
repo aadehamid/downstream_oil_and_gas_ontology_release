@@ -8,7 +8,7 @@ The page describes the source folder. An assembled bundle holds more, such as th
 
 A change moves through the folders in one order:
 
-1. A change form in `intake/` records the request. The answer checker says whether the form is complete and signed.
+1. A change form from the intake pack records the request. The pack is built from `intake/`. The answer checker says whether the form is complete and signed.
 2. A maintainer writes a proposal and records the decision that authorizes it in `registers/`.
 3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
@@ -23,11 +23,11 @@ Most of the folder is never opened by hand. Knowing which folders those are is m
 
 | Kind | Folders |
 | --- | --- |
-| Folders you work in: you fill forms and read the guides | `intake/`, `best-practices/`, the guides at the top of the folder |
+| Folders you work in: you read the guides, and build the intake pack whose forms you fill | `intake/`, `best-practices/`, the guides at the top of the folder |
 | Folders the commands work in: you run the commands, which read these folders and write some of them | `ontology/`, `batches/`, `process-authority/`, `regression/`, `validation/`, `projection/`, `profiles/`, `migration/`, `registers/` |
-| Folders you never touch: the builds and the checks read them | `foundations/`, `research/`, `reference/` |
+| Folders you rarely touch: the builds and the checks read them | `foundations/`, `research/`, `reference/` |
 
-A maintainer still adds decisions to `registers/` and new competency questions to `foundations/`, as the sections below say.
+A maintainer still adds decisions to `registers/` and new competency questions to `foundations/`, and updates `research/peer-hierarchy-evidence.csv` when the Core hierarchy changes, as the sections below say.
 
 ## 1. The top of the folder
 
@@ -68,7 +68,7 @@ Most guides have an HTML copy beside them, for reading in a browser.
 
 **Which command uses it:** `ds_business_process/intake/build_picklists.py` builds the choices from a package index. `ds_business_process/intake/render_pack.py` builds the browser form, the workbook and the guides. `ds_business_process/intake/check_answers.py` checks a filled form. `ds_business_process/intake/folders.py` sets up a shared intake folder.
 
-**Do you edit it?** You fill the forms, and keep filled forms outside the source checkout. A deployment can build its own pack with its own settings file, passed to the pack builder with `--settings`. The maintainers keep the catalogue, the settings examples, the schema, the guides and the code.
+**Do you edit it?** No. Build the intake pack outside the source checkout, fill its forms there, and keep filled forms outside the checkout. A deployment can build its own pack with its own settings file, passed to the pack builder with `--settings`. The maintainers keep the catalogue, the settings examples, the schema, the guides and the code.
 
 ## 3. `ontology/`: the modules
 
@@ -89,7 +89,7 @@ The folder holds 13 module folders:
 | `party` | People and organizations, the dated roles they hold, and the agreements, accounts and sites that give those roles context |
 | `system` | The kinds of system capability that support downstream processes, with an ISA-95 level where a source supports one |
 | `technical-graph` | The evidence a deployment records about asset versions, executions, reported measures and data quality |
-| `transport-mode` | Pipeline, marine, rail and truck transport, the transfer between them at a terminal, and the Core processes placed in each mode |
+| `transport-mode` | Pipeline, marine, rail and truck transport, the transfer between them at a terminal, and the Core processes placed in a mode |
 | `value-stream` | The stages and steps of the Commercial Hydrocarbon Lifecycle and of Order to Cash, and the Core processes each step puts into practice |
 
 **What it does:** it holds the working source of every module. The package assembly builds the module packages from it.
@@ -143,7 +143,7 @@ Some batches hold the release tools:
 
 **What it does:** it proves that a change did not break what the ontology already answers.
 
-**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/replay_questions.py` runs every query and compares each result with its saved answer. `ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py` checks the APQC edition graph that the replay loads for questions 11 and 12.
+**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/replay_questions.py` runs every query and compares each result with its saved answer. The replay also loads the APQC edition graph, `ds_business_process/batches/B82-apqc-coverage/apqc-elements.ttl`, for questions 11 and 12.
 
 **Do you edit it?** Only to add or change a question. Keep the query, its expected answer and its case entry in the same change, as the [competency regression guide](regression/README.md) says.
 
@@ -159,7 +159,7 @@ Some batches hold the release tools:
 
 **What it does:** it catches a change that breaks the migration trace, the hierarchy, the source rules or the documents.
 
-**Which command uses it:** `scripts/check-dsbp.sh` runs these checks for a change for which `scripts/lane.sh` prints `dsbp`. `scripts/check.sh` runs them with every other test. You can also run `ds_business_process/validation/dsbp_graph.py` with its `check` command on its own.
+**Which command uses it:** `scripts/check-dsbp.sh` and `scripts/check.sh` run the tests of these checks and the graph check. The checks of an assembled bundle and of the pinned public sources run separately, as [validation/README.md](validation/README.md) says. You can also run `ds_business_process/validation/dsbp_graph.py` with its `check` command on its own.
 
 **Do you edit it?** No. You run it.
 
@@ -179,7 +179,7 @@ Some batches hold the release tools:
 
 **Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/projection_preflight.py`, `ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py`, `ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py` and `ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py`. The folder's guides also describe the Fuseki rehearsal, `ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py`, which reads the packages, not this folder.
 
-**Do you edit it?** No. Read the runbook when the handout sends you there.
+**Do you edit it?** Not as an operator. Read the runbook when the handout sends you there. A maintainer edits `projection/reference-profile.json` when a recorded decision changes the projection rules or registers a module.
 
 ## 9. `profiles/`: checks for deployment records
 
@@ -195,19 +195,19 @@ Some batches hold the release tools:
 
 **What is in it:**
 
-- `registers/decision-register.md`: every decision, with the decision owner's words and where they were said.
+- `registers/decision-register.md`: every decision, with the words of the decision owner or of the authorized stand-in, or a link to them.
 - `registers/owner-answers/`: the owner's answers behind some decisions.
 - `registers/sources.csv` and `registers/sources.md`: every source the build cites.
-- `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company terms no graph may contain, and the generic phrases that are allowed.
+- `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.
 - `registers/baseline-manifests.csv`: the hashes of the protected 1.2 baseline.
 - `registers/coverage.md`: the coverage the release owner approved for each business area.
 - `migration/`: the maps from each 1.2 term, process, source and fact to its 1.0 record, the approved lists of eight modules, and the file ledgers.
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and how each 1.2 term reached 1.0.
 
-**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `migration/skills-files.csv` and `migration/skills-source.json`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
+**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `skills-files.csv` and `skills-source.json` into a staging folder, and a maintainer copies them into `migration/`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
 
-**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, or the two that `stage_skills.py` writes. Their builders write them. Change a migration map only through a batch.
+**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, or the two that `stage_skills.py` stages. Their builders write them. Change a migration map only through a batch.
 
 ## 11. `foundations/`, `research/` and `reference/`: scope and evidence
 
@@ -223,7 +223,7 @@ Some batches hold the release tools:
 
 **Which command uses it:** `ds_business_process/validation/dsbp_graph.py` reads the question register and checks its counts. `ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py` reads the APQC workbook. Some batch tests read the research notes.
 
-**Do you edit it?** No. A maintainer changes the foundations only under a recorded decision, such as one that locks a new competency question.
+**Do you edit it?** Not as an operator. A maintainer changes the foundations only under a recorded decision, such as one that locks a new competency question. A maintainer also updates `research/peer-hierarchy-evidence.csv` when an active Level 0 to 2 Core process changes; a test compares the two.
 
 ## 12. `best-practices/`: the modelling guides
 
