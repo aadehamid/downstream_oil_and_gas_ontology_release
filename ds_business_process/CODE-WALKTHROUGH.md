@@ -139,7 +139,7 @@ Some batches hold the release tools:
 - `regression/answers/`: the expected answer of each query, as a CSV file with the same base name.
 - `regression/cases.json`: the case register. It names the package graphs and fixtures each query runs against.
 - `regression/fixtures/`: the records that some questions need: synthetic examples, and project records such as the APQC review pairs and the coverage register, written as RDF.
-- `regression/control-answers/` and `regression/preparations/`: the answers to deliberately broken examples, and the CONSTRUCT queries that prepare some questions.
+- `regression/control-answers/` and `regression/preparations/`: the expected answers of the control examples for queries whose release answer is empty, and the CONSTRUCT queries that prepare some questions.
 
 **What it does:** it proves that a change did not break what the ontology already answers.
 
@@ -201,9 +201,9 @@ Some batches hold the release tools:
 - `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.
 - `registers/baseline-manifests.csv`: the hashes of the protected 1.2 baseline.
 - `registers/coverage.md`: the coverage the release owner approved for each business area.
-- `migration/`: the maps from each 1.2 term, process, source and fact to its 1.0 record, the approved lists of eight modules, and the file ledgers.
+- `migration/`: the maps that record what became of each 1.2 term, process, source and fact in 1.0, kept or excluded, the approved lists of eight modules, and the file ledgers.
 
-**What it does:** it records why the ontology is as it is, which sources it rests on, and how each 1.2 term reached 1.0.
+**What it does:** it records why the ontology is as it is, which sources it rests on, and what became of each 1.2 term in 1.0.
 
 **Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `skills-files.csv` and `skills-source.json` into a staging folder, and a maintainer copies them into `migration/`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
 
