@@ -190,6 +190,7 @@ def all_pages():
         "BUSINESS-GLOSSARY.md": "Find the current meaning of terms used in ontology guides and requests.",
         "DATA-DOMAIN-REGISTER.md": "Find the data responsibilities and boundaries for commercial records.",
         "MARKET-DATA-AND-COMMERCIAL-RISK.md": "Trace market inputs and commercial risk responsibilities to the current reference.",
+        "VIEWERS.md": "Open the two offline viewers, check the release data they carry and rebuild them.",
     }.items():
         spec = single(f"ds_business_process/{source}", lead, scope="DS_Business_Process operations")
         spec.update(guide=REFERENCE_GUIDE, legacy_decision_nav=False)
@@ -215,6 +216,14 @@ def all_pages():
         "projection/ontology-stores-runbook.md": "Prepare and rehearse the indexed release on disposable stores.",
     }.items():
         scope = "DS_Business_Process projection" if source.startswith("projection/") else "DS_Business_Process validation"
+        spec = single(f"ds_business_process/{source}", lead, scope=scope)
+        spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
+        out.append(spec)
+    for source, lead in {
+        "registers/README.md": "Find the decision, source, coverage and check registers and what writes each one.",
+        "research/README.md": "Find the evidence notes, their status and the module or batch each supports.",
+    }.items():
+        scope = "DS_Business_Process records"
         spec = single(f"ds_business_process/{source}", lead, scope=scope)
         spec.update(guide="ds_business_process/README.md", legacy_decision_nav=False)
         out.append(spec)
