@@ -18,21 +18,35 @@ The agent then explained the fourth question and proposed one more line at the t
 
 > I am aligned with your recommendation for item 4.
 
+The owner asked:
+
+> So when we say ZIP we will build the zip from 1.0.1 Does this also mean we will have a new branch with 1.0.1?
+
 The agent said that 1.0.1 would be a tag on `ds-business-process/1.0`, with no new branch. The owner then asked for validation on Windows:
 
 > We should also validate that things run on Windows as well. Since Windows is the target system. Makes sesne?
 
-The agent asked who merges the pull requests, whether it may publish 1.0.1, and whether the skills fix in personal-agent-skills is in scope. The owner set this goal:
+The agent asked three questions:
+
+> 1. **Who merges the pull requests.** My standard is that a reviewer merges, and I don't merge on my own. If you want me to merge each pull request once its checks and an independent review pass, say so in the goal. Otherwise the run stops at the first open pull request. Before any merge I'll also make sure the merge commit doesn't carry your personal email.
+> 2. **Publishing 1.0.1.** Pushing the tag and creating the GitHub release are public and hard to undo. Say whether I may do both once everything passes, or should stop and show you first.
+> 3. **The skills fix.** Removing your name and paths from the skills means a pull request in `personal-agent-skills`, a second repo. Say whether that's in scope.
+
+The owner set this goal:
 
 > you have my approval for the three things above that you ask for
 > Bring the supporting documents of ds-business-process/1.0 up to the shared KPI Store 1.2 folder's standard, following the approved GAP-REPORT.md and decisions 1 to 5. Docs only; no ontology changes. One pull request per document type. Each must pass CI on Linux and Windows and an independent review; then merge it. Fix the personal data in the skills through a pull request in personal-agent-skills. When all rows are done, run the full check by hand, then stop and show me the 1.0.1 ZIP comparison before tagging or publishing.
 
-The goal sets the publication step: the agent stops and shows the ZIP comparison before it tags or publishes 1.0.1.
+The approval covers the three questions as the goal answers them. The agent merges each pull request after its checks and review. The skills fix is in scope. For publication, the goal says to stop and show the ZIP comparison before tagging or publishing 1.0.1.
+
+## The unattended run
 
 The owner then said they were going to bed and asked for an unattended run:
 
 > I am heading to bed. That is why I am suggesting /night-run
 
-The agent wrote a brief for the run. It lists the order of the pull requests, what done means, and when the agent stops. The owner approved it:
+The agent wrote a brief for the run. It lists the order of the pull requests, what done means, and when the agent stops. It also says the agent settles open questions from the evidence, records each one as made under the owner's delegation, and stops before any tag or publication. The owner approved it:
 
 > yes
+
+DSBP-DEC-0426 is a decision of this kind. Frozen tests showed that two parts of the approved plan could not be done as written, so the agent changed them and listed each change in the gap report.
