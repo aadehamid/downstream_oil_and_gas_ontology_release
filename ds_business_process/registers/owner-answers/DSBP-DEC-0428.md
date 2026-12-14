@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 
-Two reviews of the 1.0.0 ontology found that the working Core still carried the predecessor's identity: its header IRI under the predecessor's namespace, the predecessor's version values, the rights statement "All rights reserved. Proprietary." and the inherited creator literal (findings A3 and D6). The packaged Core did not: staging gave the issued 1.0.0 package the release header, no predecessor version values, the working-copy CC BY 4.0 rights and the release creator. Batch B268 gives the working Core that same identity.
+Two reviews of the 1.0.0 ontology found that the working Core still carried the predecessor's identity: its header IRI under the predecessor's namespace, the predecessor's version values, the rights statement "All rights reserved. Proprietary." and the inherited creator literal (findings A3 and D6). The packaged Core did not: staging gave the issued 1.0.0 package the release header and the release creator, with no predecessor version values, and the assembler wrote its "Licensed under CC BY 4.0" rights. Batch B268 gives the working Core the same header and creator, no predecessor version values, and the pre-release working-copy rights sentence that the other module sources carry. Staging drops that sentence before the assembler writes the issued one.
 
 No earlier decision covers the working Core's identity. DSBP-DEC-0215 kept the inherited creator literal in the working Core while the package named the decision owner office. The agent decided this as the authorized stand-in, under the delegation of the unattended run (see [the unattended run](DSBP-DEC-0419-to-0425.md#the-unattended-run)) and the owner's words of 2026-12-14:
 

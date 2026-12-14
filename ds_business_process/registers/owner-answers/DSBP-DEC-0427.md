@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 
-Four reviewers checked the 1.0.0 ontology. Their findings showed predecessor names and working history in the published graphs, market-data terms that rest on one company's filing, and a locked question that passes only because Core has few process-to-process links. The agent put four questions to the release owner in a dialog. The owner chose one option for each. The questions and the chosen options are quoted below as the dialog showed them.
+Four reviewers checked the 1.0.0 ontology. Their findings showed predecessor names and working history in the published graphs, market-data terms that rest on one company's filing, and a locked question that passes only because Core has few process-to-process links. The agent put four questions to the release owner in a dialog. The owner chose one option for each. The chosen options are quoted below as the dialog showed them. The questions are too, except question 1, which is edited as its note says.
 
 Before the dialog, the owner gave this instruction:
 
