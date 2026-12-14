@@ -298,6 +298,14 @@ def test_the_note_names_a_changed_check_a_deleted_file_and_a_copy_with_no_commit
     assert "at commit no commit yet" in out and "not committed (2): README.md, scripts/check.sh" in out
 
 
+def test_a_failed_git_diff_is_said_and_not_read_as_a_clean_copy(tmp_path, capsys, monkeypatch):
+    src = git_copy(tmp_path / "release", {"README.md": "# r\n"})
+    real = msb._git
+    monkeypatch.setattr(msb, "_git", lambda root, *args: None if args[:1] == ("diff",) else real(root, *args))
+    msb.main(src, tmp_path / "shared")
+    assert "Git could not say which shipped files are not committed (git diff failed)" in capsys.readouterr().out
+
+
 def test_a_broken_git_folder_inside_another_copy_stops_the_run(tmp_path):
     outer = git_copy(tmp_path / "outer", {"x.md": ""})
     src = release(outer / "release", {"README.md": "# r\n", ".git/HEAD": "ref\n"})

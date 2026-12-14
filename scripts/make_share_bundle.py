@@ -121,11 +121,13 @@ def files(root):
 
 def uncommitted(root, shipped):
     """The files of the Git copy root that ship, or would have shipped, with content that is not the last commit's:
-    changed, added or deleted. With no commit yet, every file shipped."""
+    changed, added or deleted. With no commit yet, every file shipped. None when Git cannot tell."""
     untracked_check = [] if "scripts/check.sh" in shipped else ["scripts/check.sh"]   # build() reads it from disk
     if _git(root, "rev-parse", "-q", "--verify", "HEAD") is None:
         return sorted({p for p in shipped if wanted(p) or p == "scripts/check.sh"} | set(untracked_check))
-    changed = _git(root, "diff", "--name-only", "--no-renames", "-z", "HEAD", "--") or ""
+    changed = _git(root, "diff", "--name-only", "--no-renames", "-z", "HEAD", "--")
+    if changed is None:
+        return None
     return sorted({p for p in changed.split("\0") if p and (wanted(p) or p == "scripts/check.sh")} | set(untracked_check))
 
 
@@ -398,7 +400,9 @@ def main(src, dst, replace=False, forbid=()):
         commit = (_git(src, "rev-parse", "--short", "HEAD") or "no commit yet").strip()
         print(f"made from the files Git tracks in {src}, at commit {commit}")
         loose = uncommitted(src, shipped)
-        if loose:
+        if loose is None:
+            print("  Git could not say which shipped files are not committed (git diff failed)")
+        elif loose:
             print(_listed(f"shipped with changes that are not committed ({len(loose)})", loose))
     print(f"copied {count} files to {dst} and wrote {archive}")
     print(f"the zip holds the folder's {total} files byte for byte")
