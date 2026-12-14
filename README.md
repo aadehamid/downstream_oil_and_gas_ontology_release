@@ -1,5 +1,7 @@
 # KPI Store 1.2
 
+**This branch holds the downstream ontology 1.0. Start at [`ds_business_process/README.md`](ds_business_process/README.md).** The rest of this page describes KPI Store 1.2, which this release grew from.
+
 KPI Store 1.2 is a business ontology for downstream oil and gas, with the code that loads it into one data platform and checks each load. The platform is Databricks, then Apache Jena Fuseki on Windows, then Neo4j Enterprise. Everything here can be rebuilt and checked from this folder alone.
 
 To run the KPI Store and change its ontology, follow [the handout](HANDOUT.md), "Running and changing your ontology". It takes you from this folder to loaded and checked stores, and through every kind of change, step by step. The release's tests check every command in it.
