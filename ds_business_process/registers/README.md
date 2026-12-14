@@ -4,7 +4,7 @@ This folder holds the build's standing records: the decisions and the owner's an
 
 | File | What it holds | Who writes it |
 | --- | --- | --- |
-| [decision-register.md](decision-register.md) | One row per decision, with its ID, the question, the decision, the owner's words, and the date and place. A row can hold a proposal in place of the owner's words, as DSBP-DEC-0153 does. A second table lists the open questions that a later decision must close. | Edited by hand. |
+| [decision-register.md](decision-register.md) | One row per decision, with its ID, the question, the decision, the owner's words, and the date and place. A row can hold a proposal in place of the owner's words, as DSBP-DEC-0153 does. A second table lists questions a review raised, and the decision that closed each one. | Edited by hand. |
 | [owner-answers/](owner-answers/) | The owner's words behind some decisions, one file per decision or range of decisions, such as [DSBP-DEC-0417-to-0418.md](owner-answers/DSBP-DEC-0417-to-0418.md). All but one file give a date. Some files also give the question the owner was asked. | Edited by hand. The decision register links to these files. `../GOAL.md` links to four of them. |
 | [delegated-review-evidence.md](delegated-review-evidence.md) | Excerpts that preserve the delegated review verdicts behind some decisions, and the SHA-256 and steps to verify the archived review bundle. | Edited by hand. |
 | [predecessor-decision-packets.md](predecessor-decision-packets.md) | A guide to the decision packets that the predecessor prepared on 14 October 2026, which stay in the sealed 1.2 tree. | Edited by hand. |
