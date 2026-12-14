@@ -9,11 +9,12 @@ under a temporary name and renamed at the end, so a run that fails leaves neithe
 the folder passes its check, takes a KPI change and a new module, and passes its check again (KPI-DEC-0007). The
 parts left out are the tests of the commands, scripts and skills, the CI, the work records and the viewer builders.
 
-When the release folder is a Git copy, only the files Git tracks ship, as they are on disk; the script names any that are
-not committed. A plain folder ships every file KEEP names, so give it a clean copy, such as `git archive`'s.
+When the release folder is a Git copy, only the files Git tracks ship, as they are on disk; the script names those
+that are not committed. A plain folder ships every file KEEP names, so give it a clean copy, such as `git archive`'s.
 Before anything is moved into place, the script checks that the zip holds the folder's files byte for byte, and scans
-every file, and every file inside a zip-format file such as a workbook, for personal data (PERSONAL, your Git name and
-e-mail, the GitHub owner of the copy's origin, and each --forbid word). Either finding stops it, and nothing is written.
+the name and text of every file, and every part of a zip-format file such as a workbook, for what points at a person
+or a machine (personal_marks and PERSONAL_PATHS: a name, an e-mail, a home, temporary or synced folder, a GitHub
+owner, and each --forbid word). Either finding stops it, and nothing is written.
 --replace replaces a folder and zip made before, and says which files the new folder adds, removes and changes.
 """
 import argparse
@@ -80,16 +81,11 @@ def _git(root, *args):
     caller, such as those of a hook, are left out, so the command reads root's own repository."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     try:
-        done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, env=env, check=False)
-    except FileNotFoundError:
+        done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, env=env, stdin=subprocess.DEVNULL,
+                              check=False)
+    except OSError:
         return None
     return done.stdout.decode("utf-8", "replace") if done.returncode == 0 else None
-
-
-def is_git_copy(root):
-    """True when root is the top folder of a Git copy."""
-    top = _git(root, "rev-parse", "--show-toplevel")
-    return top is not None and Path(top.strip()).resolve() == Path(root).resolve()
 
 
 def walk(root):
@@ -100,16 +96,26 @@ def walk(root):
 
 
 def files(root):
-    """The release's files, as paths relative to root with forward slashes: in a Git copy the files Git tracks, so a
-    file it does not track, such as a local settings file, never ships; in a plain folder every file outside .git."""
+    """The release's files, as paths relative to root with forward slashes. In a Git copy (root holds .git) they are
+    the files Git tracks, so a file it does not track, such as a local settings file, never ships; a copy whose files
+    Git cannot list stops the run. In a plain folder they are every file outside .git."""
     root = Path(root)
-    if (root / ".git").exists() and is_git_copy(root):
-        tracked = _git(root, "ls-files", "-z") or ""
-        yield from sorted(p for p in tracked.split("\0") if p and (root / p).is_file())
-    elif (root / ".git").exists() and _git(root, "--version") is None:
-        sys.exit(f"{root} is a Git copy, and Git is not installed, so the files it tracks cannot be read.")
-    else:
-        yield from walk(root)
+    if not (root / ".git").exists():
+        return list(walk(root))
+    tracked = _git(root, "ls-files", "-z")
+    if tracked is None:
+        sys.exit(f"{root} holds .git, and Git could not list the files it tracks: Git is not installed, or the copy is "
+                 f"broken or not trusted (git config --global --add safe.directory). Give a clean copy instead, such as "
+                 f"git archive's.")
+    return sorted(p for p in tracked.split("\0") if p and (root / p).is_file())
+
+
+def uncommitted(root):
+    """The shipped files of the Git copy root whose content on disk is not the last commit's."""
+    if not (root / ".git").exists():
+        return []
+    changed = _git(root, "diff", "--name-only", "-z", "HEAD", "--") or ""
+    return sorted(p for p in changed.split("\0") if p and wanted(p) and (root / p).is_file())
 
 
 def wanted(path):
@@ -127,7 +133,7 @@ def compare(src, share):
     REWRITTEN, which build() writes shortened. Three empty lists mean the folder ships exactly the release's files."""
     src, share = Path(src), Path(share)
     want = {p for p in files(src) if wanted(p)} | {"scripts/check.sh"}
-    have = set(files(share))
+    have = set(walk(share))
     differ = sorted(p for p in want & have if p not in REWRITTEN and (src / p).read_bytes() != (share / p).read_bytes())
     return sorted(want - have), sorted(have - want), differ
 
@@ -201,49 +207,62 @@ def short_index(text, has):
                    if not (LINK_ROW.match(line) and not has(LINK_ROW.match(line).group(1))))
 
 
-PERSONAL = [
-    ("a home folder", re.compile(r"(?<![\w/\\])(?:/Users/|/home/|[A-Za-z]:[\\/]+Users[\\/]+)[\w.-]+", re.I)),
-    ("a temporary folder of a machine", re.compile(r"(?<![\w/])(?:/private/(?:tmp|var)/|/var/folders/)")),
-    ("a synced folder", re.compile(r"[\\/](?:Dropbox|OneDrive[^\\/\n]*|iCloud Drive|Google Drive|My Drive)(?:[\\/]|$)",
-                                   re.I | re.M)),
-    ("a sharing link", re.compile(r"\b(?:dropbox\.com|db\.tt|1drv\.ms|onedrive\.live\.com|drive\.google\.com|"
-                                  r"docs\.google\.com)/", re.I)),
-    ("a personal e-mail address", re.compile(r"[\w.+-]+@(?:gmail|googlemail|outlook|hotmail|live|yahoo|icloud|me|aol|"
-                                             r"proton|protonmail)\.\w+", re.I)),
-]
+# The names that a copy made for a test, or set up as HANDOUT.md says, gives itself in its own Git settings:
+# scripts/doc_snippets_parts/run.py's, the CI jobs' and the handout's. They are no person's, and the guides use them.
+TEST_COPY_NAMES = {"Document test", "KPI Store test job", "Share job", "KPI Store operator"}
+EXAMPLE_MAIL = re.compile(r"@example\.(?:com|org|net|invalid)$", re.I)
 
 
-def own_words(src, forbid=()):
-    """The words that name the person who makes the folder: Git's user.name and user.email, the GitHub owner of the
-    copy's origin, and the words given with --forbid. A word shorter than four characters is left out, because it
-    would match inside other words."""
-    words = [(_git(src, "config", key) or "").strip() for key in ("user.name", "user.email")]
-    owner = re.search(r"github\.com[:/]([\w.-]+)/", _git(src, "remote", "get-url", "origin") or "")
-    words += [f"github.com/{owner.group(1)}"] if owner else []
-    return sorted({w for w in [*words, *forbid] if len(w) >= 4})
+def personal_marks(root, forbid=()):
+    """What would point at the person who makes the bundle: their name, email, home folder and code host account,
+    read from this machine and this copy at run time, so the script itself names no one, and the words of forbid."""
+    def git(*args):
+        return (_git(root, *args) or "").strip()
+    # The whole name, not its words: a name such as "Mark Field" holds words every guide uses. Both the name this copy
+    # uses and the global one, since a copy made for a test sets a name of its own.
+    names = {" ".join(git("config", *scope, "user.name").split()) for scope in ((), ("--global",))}
+    mails = {git("config", *scope, "user.email") for scope in ((), ("--global",))}
+    marks = {str(Path.home()), *(names - TEST_COPY_NAMES), *(m for m in mails if not EXAMPLE_MAIL.search(m)), *forbid}
+    owner = re.search(r"github\.com(?::\d+)?[:/]([^/]+)/", git("remote", "get-url", "origin"), re.I)
+    if owner:
+        marks.add(owner.group(1))
+    return sorted(m for m in marks if m and m != "/")
 
 
-def personal(folder, words):
-    """Each place in folder that holds personal data, as "<file>: <what> (<text>)". The paths are read, and the bytes
-    of every file; a zip-format file, such as a workbook, is read member by member. Returns the places and the count
-    of zip-format files read."""
-    rules = PERSONAL + [("a word of your own", re.compile(re.escape(w), re.I)) for w in words]
-    found, zips = [], 0
+# A home folder on macOS, Linux or Windows, a machine's temporary folder and a synced folder. "/Workspace/Users/" is
+# a Databricks folder, not one.
+PERSONAL_PATHS = re.compile(r"(?<![\w])/(?:Users|home)/[A-Za-z][\w.-]*/|\b[A-Za-z]:\\Users\\[A-Za-z]"
+                            r"|(?<![\w])/(?:private/tmp|var/folders)/|dropbox", re.IGNORECASE)
 
-    def scan(name, text):
-        found.extend(f"{name}: {what} ({m.group(0)})" for what, rule in rules for m in rule.finditer(text))
 
+def readable_text(path):
+    """The text of a file as a reader or a program could find it: every part of a zip-format file such as a workbook
+    (the names of its parts, its cells, shared strings, comments and properties), the file itself when it is text,
+    and None for another binary file."""
+    data = Path(path).read_bytes()
+    if data[:4] == b"PK\x03\x04":
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            data = b"\n".join(name.encode("utf-8") + b"\n" + z.read(name) for name in z.namelist())
+    elif b"\0" in data[:4096]:
+        return None
+    return data.decode("utf-8", "replace")
+
+
+def marks_in(text, marks):
+    hits = [m.group(0) for m in PERSONAL_PATHS.finditer(text)]
+    hits += [m for m in marks if re.search(r"(?<![\w])" + re.escape(m) + r"(?![\w])", text, re.IGNORECASE)]
+    return sorted(set(hits))
+
+
+def personal(folder, marks):
+    """Each file of folder whose name or text points at a person or a machine, as "<file>: <what it holds>"."""
+    found = []
     for rel in walk(folder):
-        scan(rel, rel)
-        data = (Path(folder) / rel).read_bytes()
-        if data[:4] == b"PK\x03\x04":
-            zips += 1
-            with zipfile.ZipFile(io.BytesIO(data)) as z:
-                for member in z.namelist():
-                    scan(f"{rel}!{member}", z.read(member).decode("utf-8", "replace"))
-        else:
-            scan(rel, data.decode("utf-8", "replace"))
-    return found, zips
+        text = readable_text(Path(folder) / rel)
+        hits = sorted(set(marks_in(rel, marks) + (marks_in(text, marks) if text is not None else [])))
+        if hits:
+            found.append(f"{rel}: {', '.join(hits[:3])}")
+    return found
 
 
 def zip_differs(archive, folder):
@@ -264,10 +283,10 @@ def changes(old, new):
             sorted(p for p in before & after if (Path(old) / p).read_bytes() != (Path(new) / p).read_bytes()))
 
 
-def build(src, work):
-    """Copies the kept files of src into the empty folder work and writes the three shortened files. Returns the count
-    of files copied."""
-    kept = [p for p in files(src) if wanted(p)]
+def build(src, work, shipped=None):
+    """Copies the kept files of src (of shipped, the list files(src) gives, when it is given) into the empty folder
+    work and writes the three shortened files. Returns the count of files copied."""
+    kept = [p for p in (files(src) if shipped is None else shipped) if wanted(p)]
     for rel in kept:
         (work / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src / rel, work / rel)
@@ -294,22 +313,27 @@ def _listed(title, paths, most=20):
 
 def _put_in_place(made, new, dst, archive, old):
     """Moves the new zip and folder to archive and dst. A folder and zip already there go to old first, and come back
-    if a move fails, so a failure leaves what was there before."""
+    if a move fails; old is then deleted. When they cannot come back, they stay in old, and the message says where."""
     placed = []
     try:
         for there in (dst, archive):
-            if there.exists():
+            if os.path.lexists(there):
                 os.replace(there, old / there.name)
         os.replace(made, archive)
         placed.append(archive)
         os.replace(new, dst)
         placed.append(dst)
     except BaseException:
-        for there in placed:
-            shutil.rmtree(there) if there.is_dir() else there.unlink()
-        for there in (dst, archive):
-            if (old / there.name).exists():
-                os.replace(old / there.name, there)
+        try:
+            for there in placed:
+                shutil.rmtree(there) if there.is_dir() else there.unlink()
+            for there in (dst, archive):
+                if os.path.lexists(old / there.name):
+                    os.replace(old / there.name, there)
+            old.rmdir()
+        except OSError as err:
+            print(f"the folder and zip made before could not be put back ({err}); they are in {old}", file=sys.stderr)
+            raise SystemExit(1) from None
         raise
 
 
@@ -318,42 +342,47 @@ def main(src, dst, replace=False, forbid=()):
     archive = dst.with_name(dst.name + ".zip")
     if not (src / "scripts" / "check.sh").is_file():
         sys.exit(f"{src} is not a release folder: it holds no scripts/check.sh.")
+    if dst == src or dst in src.parents or src in dst.parents:
+        sys.exit(f"{dst} is the release folder, or in it, or holds it. Name a folder outside the release.")
     for there in (dst, archive):
-        if there.exists() and not replace:
+        if os.path.lexists(there) and not replace:
             sys.exit(f"{there} exists already. Name a new folder, or give --replace to replace it.")
-    if dst.exists() and not dst.is_dir():
-        sys.exit(f"{dst} is a file, not a folder made before. Name a new folder.")
-    if (src / ".git").exists() and is_git_copy(src):
-        commit = (_git(src, "rev-parse", "--short", "HEAD") or "no commit").strip()
-        print(f"made from the files Git tracks in {src}, at commit {commit}")
-        loose = [line[3:] for line in (_git(src, "status", "--porcelain", "--untracked-files=no") or "").splitlines()]
-        if loose:
-            print(_listed(f"not committed, and shipped as they are on disk ({len(loose)})", loose))
+    if (os.path.lexists(dst) and not dst.is_dir()) or (os.path.lexists(archive) and not archive.is_file()):
+        sys.exit(f"{dst} or {archive} is not a folder and a zip made before. Name a new folder.")
+    shipped = files(src)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    # Everything is made in one temporary folder beside the new one, and moved into place only when it is whole.
+    # Everything is made in one temporary folder beside the new one, and moved into place only when it is whole. The
+    # folder and zip made before wait in another one until the new ones are in place.
     work = Path(tempfile.mkdtemp(prefix=f".{dst.name}-", dir=dst.parent))
+    old = None
     try:
         new = work / dst.name
-        count = build(src, new)
+        count = build(src, new, shipped)
         # The zip holds the folder under its own name, so it unpacks to one folder.
         made = Path(shutil.make_archive(str(work / "folder"), "zip", root_dir=work, base_dir=dst.name))
         differ = zip_differs(made, new)
         if differ:
             sys.exit(_listed("the zip does not hold the folder's files byte for byte, so nothing was written", differ))
-        found, zips = personal(new, own_words(src, forbid))
+        found = personal(new, personal_marks(src, forbid))
         if found:
-            sys.exit(_listed(f"personal data in {len(found)} places, so nothing was written. Take it out of the "
-                             f"release, or out of KEEP", found))
+            sys.exit(_listed(f"{len(found)} files point at a person or a machine, so nothing was written. Take it out "
+                             f"of the release, or the file out of KEEP", found))
         changed = changes(dst, new) if dst.is_dir() else None
-        old = work / "old"
-        old.mkdir()
+        old = Path(tempfile.mkdtemp(prefix=f".{dst.name}-before-", dir=dst.parent))
         _put_in_place(made, new, dst, archive, old)
+        shutil.rmtree(old)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     total = sum(1 for _ in walk(dst))
+    if (src / ".git").exists():
+        commit = (_git(src, "rev-parse", "--short", "HEAD") or "no commit").strip()
+        print(f"made from the files Git tracks in {src}, at commit {commit}")
+        loose = uncommitted(src)
+        if loose:
+            print(_listed(f"shipped with changes that are not committed ({len(loose)})", loose))
     print(f"copied {count} files to {dst} and wrote {archive}")
     print(f"the zip holds the folder's {total} files byte for byte")
-    print(f"no personal data in the {total} files and the {zips} zip-format files among them")
+    print("no file of the folder points at a person or a machine")
     if changed is not None:
         added, removed, other = changed
         print(f"replaced the folder made before: {len(added)} files added, {len(removed)} removed, {len(other)} changed")

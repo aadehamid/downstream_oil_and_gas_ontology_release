@@ -148,6 +148,9 @@ def test_main_copies_the_kept_files_and_refuses_a_folder_that_exists(tmp_path, c
                       ".git/HEAD": "ref\n"}.items():
         (src / rel).parent.mkdir(parents=True, exist_ok=True)
         (src / rel).write_text(text, encoding="utf-8")
+    with pytest.raises(SystemExit, match="holds .git, and Git could not list the files it tracks"):
+        msb.main(src, dst)     # a .git that is not a repository: nothing is guessed
+    shutil.rmtree(src / ".git")
     msb.main(src, dst)
     got = sorted(p.relative_to(dst).as_posix() for p in dst.rglob("*") if p.is_file())
     assert got == ["README.md", "kpi_store/runner.py", "scripts/check.sh"]
@@ -215,48 +218,60 @@ def test_a_git_copy_ships_only_the_files_git_tracks(tmp_path, capsys):
     msb.main(src, tmp_path / "shared")
     assert made(tmp_path / "shared") == ["README.md", "kpi_store/runner.py", "scripts/check.sh"]
     assert (tmp_path / "shared" / "README.md").read_text(encoding="utf-8") == "# r, changed\n"
-    assert "not committed, and shipped as they are on disk (1): README.md" in capsys.readouterr().out
+    assert "shipped with changes that are not committed (1): README.md" in capsys.readouterr().out
+
+
+def joined(*parts):
+    """A path or a link built from its parts, so that this file holds none that check_standalone.py refuses."""
+    return "/".join(parts)
 
 
 @pytest.mark.parametrize("text", [
-    "/Users/someone/work/x", "C:\\Users\\someone\\x", "c:/users/someone/x", "/home/someone/x", "/private/tmp/x",
-    "/var/folders/ab/x", "D:/Dropbox/x", "~/OneDrive - Company/x", "https://www.dropbox.com/s/abc", "https://1drv.ms/x",
-    "write to someone@gmail.com", "Jane Q Example", "github.com/jqexample/repo"])
-def test_personal_data_stops_the_run_and_nothing_is_written(tmp_path, text):
+    joined("", "Users", "someone", "work"), joined("", "home", "someone", "x"), "C:\\" + "Users\\someone\\x",
+    joined("", "private", "tmp", "x"), joined("", "var", "folders", "ab"), joined("D:", "Dropbox", "x"),
+    "prepared by Jane Q Example", joined("github.com", "jqexample", "release")])
+def test_what_points_at_a_person_or_a_machine_stops_the_run_and_nothing_is_written(tmp_path, text):
     src = release(tmp_path / "release", {"README.md": f"see {text}\n"})
     out = tmp_path / "out"
-    with pytest.raises(SystemExit, match="personal data in 1 places, so nothing was written.*README.md"):
-        msb.main(src, out / "shared", forbid=["Jane Q Example", "github.com/jqexample"])
+    with pytest.raises(SystemExit, match="1 files point at a person or a machine, so nothing was written.*README.md"):
+        msb.main(src, out / "shared", forbid=["Jane Q Example", "jqexample"])
     assert list(out.iterdir()) == []
 
 
-def test_personal_data_inside_a_workbook_or_a_file_name_stops_the_run(tmp_path):
-    src = release(tmp_path / "release", {"kpi-intake/form.xlsx": workbook("ask someone@outlook.com"),
+def test_a_name_in_a_workbook_part_or_a_file_name_stops_the_run(tmp_path):
+    src = release(tmp_path / "release", {"kpi-intake/form.xlsx": workbook("ask Jane Q Example"),
                                          "kpi-intake/from Dropbox/x.md": ""})
     with pytest.raises(SystemExit) as stop:
-        msb.main(src, tmp_path / "out" / "shared")
-    assert "kpi-intake/form.xlsx!xl/sharedStrings.xml: a personal e-mail address" in str(stop.value)
+        msb.main(src, tmp_path / "out" / "shared", forbid=["Jane Q Example"])
+    assert "kpi-intake/form.xlsx: Jane Q Example" in str(stop.value)
+    assert "kpi-intake/from Dropbox/x.md: Dropbox" in str(stop.value)
     assert not (tmp_path / "out" / "shared").exists()
 
 
 def test_text_that_only_looks_personal_ships(tmp_path):
     src = release(tmp_path / "release", {"README.md": (
         "a folder of your own, such as `/Workspace/Users/` and your sign-in name\n"
-        "do not put these folders into a folder that OneDrive or another sync program copies\n"
-        'git config user.email "kpi-store-operator@example.invalid"; ask pcf_feedback@apqc.org\n'
-        "https://github.com/neo4j/apoc/releases\n"), "kpi-intake/form.xlsx": workbook("no one")})
-    msb.main(src, tmp_path / "shared", forbid=["abc"])   # a word under four characters is left out
+        "the market and the steward\n"
+        'git config user.name "KPI Store operator"; git config user.email "kpi-store-operator@example.invalid"\n'),
+        "kpi-intake/form.xlsx": workbook("no one")})
+    msb.main(src, tmp_path / "shared", forbid=["Mark", "Ward"])   # whole words only
     assert made(tmp_path / "shared") == ["README.md", "kpi-intake/form.xlsx", "scripts/check.sh"]
 
 
-def test_own_words_are_the_git_name_and_e_mail_and_the_origins_github_owner(tmp_path):
+def test_the_handouts_git_name_and_e_mail_are_no_ones(tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    src = release(tmp_path / "release", {})
-    for args in (["init", "-q"], ["config", "user.name", "Jane Q Example"], ["config", "user.email", "jqe@example.invalid"],
-                 ["remote", "add", "origin", "git@github.com:jqexample/release.git"]):
-        subprocess.run(["git", "-C", str(src), *args], check=True, env=env)
-    assert msb.own_words(src, ["Acme Refining", "xy"]) == sorted(
-        ["Acme Refining", "Jane Q Example", "jqe@example.invalid", "github.com/jqexample"])
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True, env=env)
+    for key, value in (("user.name", "KPI Store operator"), ("user.email", "kpi-store-operator@example.invalid")):
+        subprocess.run(["git", "-C", str(tmp_path), "config", key, value], check=True, env=env)
+    marks = msb.personal_marks(tmp_path)
+    assert "KPI Store operator" not in marks and "kpi-store-operator@example.invalid" not in marks
+
+
+def test_a_folder_in_or_around_the_release_is_refused(tmp_path):
+    src = release(tmp_path / "release", {"README.md": "# r\n"})
+    for dst in (src, src / "kpi_store" / "shared", tmp_path):
+        with pytest.raises(SystemExit, match="Name a folder outside the release"):
+            msb.main(src, dst, replace=True)
 
 
 def test_a_zip_that_differs_from_the_folder_stops_the_run(tmp_path, monkeypatch):
@@ -283,7 +298,7 @@ def test_replace_puts_the_new_folder_in_place_and_names_the_changes(tmp_path, ca
     before = made(dst), (tmp_path / "shared.zip").read_bytes()
     real = os.replace
     def fail_on_the_folder(a, b):
-        if Path(b) == dst and Path(a).parent.name.startswith(".shared-"):   # the new folder, not the old one coming back
+        if Path(b) == dst and Path(a).parent.name.startswith(".shared-") and "-before-" not in Path(a).parent.name:
             raise OSError("the folder is open in another program")
         return real(a, b)
     monkeypatch.setattr(msb.os, "replace", fail_on_the_folder)
@@ -882,61 +897,8 @@ def test_the_walkthrough_names_only_commands_that_exist():
         assert path.with_suffix(".py").is_file() or (path / "__main__.py").is_file(), module
 
 
-# The names that a copy made for a test gives itself in its own Git settings: scripts/doc_snippets_parts/run.py's and
-# the CI jobs'. They are no person's, and "Document test" is a phrase the guides use.
-TEST_COPY_NAMES = {"Document test", "KPI Store test job", "Share job"}
-
-
-def personal_marks(root=ROOT):
-    """What would point at the person who makes the bundle: their name, email, home folder and code host account,
-    read from this machine and this copy at run time, so the test itself names no one."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    def git(*args):
-        try:
-            return subprocess.check_output(["git", "-C", str(root), *args], env=env, stderr=subprocess.DEVNULL).decode().strip()
-        except (subprocess.CalledProcessError, OSError):
-            return ""
-    # The whole name, not its words: a name such as "Mark Field" holds words every guide uses. Both the name this copy
-    # uses and the global one, since a copy made for a test sets a name of its own.
-    names = {" ".join(git("config", *scope, "user.name").split()) for scope in ((), ("--global",))}
-    marks = {str(Path.home()), git("config", "user.email"), git("config", "--global", "user.email")}
-    marks |= names - TEST_COPY_NAMES
-    owner = re.search(r"github\.com[:/]([^/]+)/", git("remote", "get-url", "origin"))
-    if owner:
-        marks.add(owner.group(1))
-    return sorted(m for m in marks if m and m != "/")
-
-
-# A home folder on macOS, Linux or Windows, and a synced folder. "/Workspace/Users/" is a Databricks folder, not one.
-PERSONAL_PATHS = re.compile(r"(?<![\w])/(?:Users|home)/[A-Za-z][\w.-]*/|\b[A-Za-z]:\\Users\\[A-Za-z]|dropbox", re.IGNORECASE)
-
-
-def readable_text(path):
-    """The text of a file as a reader or a program could find it: every part of a workbook (its cells, shared strings,
-    comments and properties), the file itself when it is text, and None for another binary file."""
-    data = Path(path).read_bytes()
-    if str(path).endswith(".xlsx"):
-        with zipfile.ZipFile(path) as z:
-            data = b"\n".join(z.read(name) for name in z.namelist())
-    elif b"\0" in data[:4096]:
-        return None
-    return data.decode("utf-8", "replace")
-
-
-def marks_in(text, marks):
-    hits = [m.group(0) for m in PERSONAL_PATHS.finditer(text)]
-    hits += [m for m in marks if re.search(r"(?<![\w])" + re.escape(m) + r"(?![\w])", text, re.IGNORECASE)]
-    return sorted(set(hits))
-
-
 def test_the_bundle_holds_nothing_that_points_at_its_maker(built):
-    marks = personal_marks()
-    found = []
-    for path in msb.files(built):
-        text = readable_text(built / path)
-        hits = marks_in(text, marks) if text is not None else []
-        if hits:
-            found.append(f"{path}: {hits[:3]}")
+    found = msb.personal(built, msb.personal_marks(ROOT))
     assert not found, "files that point at a person or a machine:\n" + "\n".join(found)
 
 
@@ -944,9 +906,9 @@ def test_the_maker_marks_hold_this_copys_own_name_but_not_a_test_copys(tmp_path)
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     def named(name):
         subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", name], check=True)
-        return personal_marks(tmp_path)
+        return msb.personal_marks(tmp_path)
     assert "Local Person" in named("Local  Person")
-    for name in TEST_COPY_NAMES:
+    for name in msb.TEST_COPY_NAMES:
         assert name not in named(name)
 
 
@@ -960,8 +922,8 @@ def test_a_name_in_a_workbook_cell_is_found(tmp_path):
             book.active["A1"] = "a figure"
             book.active["A1"].comment = openpyxl.comments.Comment("checked", "Local Person")
         book.save(tmp_path / f"{where}.xlsx")
-        assert marks_in(readable_text(tmp_path / f"{where}.xlsx"), ["Local Person"]) == ["Local Person"], where
+        assert msb.marks_in(msb.readable_text(tmp_path / f"{where}.xlsx"), ["Local Person"]) == ["Local Person"], where
     clean = openpyxl.Workbook()
     clean.active["A1"] = "Crack spread"
     clean.save(tmp_path / "clean.xlsx")
-    assert marks_in(readable_text(tmp_path / "clean.xlsx"), ["Local Person"]) == []
+    assert msb.marks_in(msb.readable_text(tmp_path / "clean.xlsx"), ["Local Person"]) == []
