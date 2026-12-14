@@ -1,6 +1,6 @@
 # Core source identity
 
-The working Core now carries the release identity that staging used to add only to the packaged copy. Under DSBP-DEC-0428 it takes the identity of the Core package issued in release `downstream-ontology-1.0.0` (tag commit `8faef34e`), whose header B70's staging wrote. That decision amends DSBP-DEC-0215, which had kept the inherited creator literal in the working Core. The build makes four changes to `ontology/core/core.ttl`:
+Under DSBP-DEC-0428 the working Core takes the header IRI and the release creator of the Core package issued in release `downstream-ontology-1.0.0` (tag commit `8faef34e`), and carries no predecessor version values. Its rights statement is the pre-release working-copy sentence the other module sources carry. B70's staging drops that sentence, and the issued package carries "Licensed under CC BY 4.0". That decision amends DSBP-DEC-0215, which had kept the inherited creator literal in the working Core. The build makes four changes to `ontology/core/core.ttl`:
 
 - The header IRI moves from the predecessor's `https://w3id.org/mpc/ontology/modules/core` to `https://w3id.org/ds-bp/ontology/modules/core`. Every `skos:inScheme` and `skos:topConceptOf` link follows it.
 - The predecessor's version IRI, prior version, version number, issue date and modification date leave the header. The package assembler writes the release values (B72).

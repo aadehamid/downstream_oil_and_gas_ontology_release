@@ -1,4 +1,4 @@
-"""Give the working Core the identity of the issued 1.0.0 Core package (DSBP-DEC-0428)."""
+"""Give the working Core the header IRI and creator of the issued 1.0.0 Core package (DSBP-DEC-0428)."""
 
 import argparse
 from pathlib import Path
