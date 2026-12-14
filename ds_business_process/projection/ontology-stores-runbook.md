@@ -248,8 +248,9 @@ comparison copy files to a temporary folder and delete it when they end.
 
 ## When a step fails
 
-When a command stops on an error, its last line on standard error names
-the error, and it exits 1, except where the table gives another status. A
+When a command catches an error, its last line on standard error names
+the error, and it exits 1. Where a row says the command prints a JSON
+report or gives another exit status, follow that row. A
 missing or unknown option prints the command's usage and exits 2. Keep
 the message, the exit status and the step's log. The second column names
 the function and file that raise each message or return each status.
