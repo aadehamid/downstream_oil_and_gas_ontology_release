@@ -20,6 +20,10 @@ WRITER = PREVIOUS["WRITER"]
 TERMS = PREVIOUS["TERMS"]
 HISTORY_FILE = HERE.parents[1] / "migration/core-history-notes.csv"
 HISTORY_COLUMNS = ("subject", "property", "value", "language")
+MODULE_HISTORY_FILE = HERE.parents[1] / "migration/module-history-notes.csv"
+MODULE_HISTORY_COLUMNS = ("module", *HISTORY_COLUMNS)
+# The modules whose reviewed patch in this batch removes or rewrites a literal.
+MODULES = ("kpi", "lane", "organization", "party", "system", "value-stream")
 # Notes that record how the predecessor and this build reached a statement, not what a term means.
 HISTORY_PROPERTIES = PREVIOUS["HISTORY_PROPERTIES"]
 # A property's citation of the predecessor's own modelling records or reviewers.
@@ -27,7 +31,11 @@ INTERNAL_CITATION = re.compile(r"1\.2's|subject matter expert|^the decision of "
 
 
 def history_row(subject, predicate, value):
-    return {"subject": str(subject), "property": str(predicate), "value": str(value), "language": value.language or ""}
+    # The files keep a value and its language. Every note that leaves is a language-tagged string, so no datatype
+    # is lost; anything else stops the build rather than being kept without its type.
+    if not isinstance(value, Literal) or not value.language or value.datatype is not None:
+        raise ValueError(f"The history files keep language-tagged text only, not {value!r} on {subject}.")
+    return {"subject": str(subject), "property": str(predicate), "value": str(value), "language": value.language}
 
 
 def remove_history(graph):
@@ -80,9 +88,37 @@ def write_history(removed, path=HISTORY_FILE):
         writer.writerows(removed)
 
 
+def module_history():
+    """The literals each module's patch in this batch removes or rewrites, as rows for the migration file. Each
+    module is replayed from its predecessor's build through B269 and through this batch, and the two are compared."""
+    from rdflib import Graph
+    from rdflib.compare import graph_diff, to_isomorphic
+
+    from ds_business_process.validation import replay_structural_annotations as replays
+
+    rows = []
+    for module in MODULES:
+        relative = Path(f"ontology/{module}/{module}.ttl")
+        outputs, paths = replays.predecessor_outputs(module)
+        before = replays.replay(module, outputs, paths, through="B269-company-neutral-text")[relative]
+        after = replays.replay(module, outputs, paths, through=HERE.name)[relative]
+        _, gone, _ = graph_diff(to_isomorphic(Graph().parse(data=before, format="turtle")),
+                                to_isomorphic(Graph().parse(data=after, format="turtle")))
+        rows += [{"module": module, **history_row(*triple)} for triple in gone]
+    return sorted(rows, key=lambda row: tuple(row.values()))
+
+
+def write_module_history(rows, path=MODULE_HISTORY_FILE):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=MODULE_HISTORY_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     WRITER["output_arguments"](parser)
     result, removed = build_with_history()
     WRITER["write_outputs"](result, parser.parse_args(), canonical_end=True)
     write_history(removed)
+    write_module_history(module_history())

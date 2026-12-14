@@ -61,7 +61,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, and drop the clause that said what its notes call the predecessor; migration/module-history-notes.csv keeps the old text (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -158,7 +158,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it; migration/module-history-notes.csv keeps the old description (DSBP-DEC-0427). Patch."
       ]
     }
   },

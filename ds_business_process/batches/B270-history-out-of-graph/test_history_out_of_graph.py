@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
-from rdflib.namespace import SKOS
+from rdflib.namespace import SKOS, XSD
 
 from ds_business_process.validation.dsbp_checks import company_neutral
 from ds_business_process.validation.replay_structural_annotations import INPUTS
@@ -21,7 +21,7 @@ HISTORY = runpy.run_path(str(HERE.parent / "B269-company-neutral-text/test_compa
 RELEASE_FILES = HISTORY["B269_FILES"]
 BEFORE = HISTORY["B269_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
-MODULES = ("kpi", "lane", "organization", "party", "system", "value-stream")
+MODULES = BUILD["MODULES"]
 DSBP = "https://w3id.org/ds-bp/ontology/"
 
 
@@ -68,6 +68,19 @@ def test_core_history_is_kept_before_it_leaves():
     _, gone, added = graph_diff(to_isomorphic(before), to_isomorphic(current))
     assert set(gone) == kept
     assert {(s, p) for s, p, _ in added} <= {(s, p) for s, p, _ in gone}
+
+
+def test_module_history_matches_its_writer(tmp_path):
+    rows = BUILD["module_history"]()
+    BUILD["write_module_history"](rows, tmp_path / "module-history.csv")
+    assert (tmp_path / "module-history.csv").read_bytes() == (PROJECT / "migration/module-history-notes.csv").read_bytes()
+    assert {row["module"] for row in read_rows("module-history-notes.csv")} == set(MODULES)
+
+
+@pytest.mark.parametrize("value", [Literal("1.2"), Literal("2026-10-19", datatype=XSD.date), URIRef(DSBP + "x")])
+def test_history_files_refuse_a_value_they_cannot_keep_whole(value):
+    with pytest.raises(ValueError, match="language-tagged text only"):
+        BUILD["history_row"](URIRef(DSBP + "OfficeLane"), SKOS.note, value)
 
 
 @pytest.mark.parametrize("module", MODULES)
