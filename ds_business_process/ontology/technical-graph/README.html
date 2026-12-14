@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_docs_html.py">
-<title>Technical Graph</title>
+<title>technical-graph: deployment evidence</title>
 <style>
 /* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
    ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
@@ -135,7 +135,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </head>
 <body id="top">
 <header class="bar">
-  <span class="name">Technical Graph</span>
+  <span class="name">technical-graph: deployment evidence</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
     <a href="../../README.html">Ontology guide</a>
@@ -144,7 +144,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </header>
 <div class="sheet">
   <div class="head">
-    <h1>Technical Graph</h1>
+    <h1>technical-graph: deployment evidence</h1>
     <p class="lead">How to record asset evidence and compare a deployment with its design.</p>
     <p class="from-line">Built from <code>README.md</code>.</p>
   </div>
@@ -155,6 +155,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
+<li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#record-what-ran-and-what-it-produced">Record what ran and what it produced</a></li>
 <li class="l2"><a href="#compare-a-deployment-with-its-design">Compare a deployment with its design</a></li>
 <li class="l2"><a href="#export-saved-table-discovery-evidence">Export saved table discovery evidence</a></li>
@@ -170,12 +171,15 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <li class="l2"><a href="#trace-the-predecessor-workspace-discovery">Trace the predecessor workspace discovery</a></li>
 <li class="l2"><a href="#trace-the-predecessor-ontology-view">Trace the predecessor ontology view</a></li>
 <li class="l2"><a href="#trace-the-predecessor-workspace-graph-loader">Trace the predecessor workspace graph loader</a></li>
+<li class="l2"><a href="#release">Release</a></li>
         </ul>
       </details>
     </nav>
     <article>
-<p>Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. <a href="technical-graph.ttl">Vocabulary</a> · <a href="technical-graph-shapes.ttl">Shapes</a> · <a href="manifest.json">Manifest</a></p>
+<p>Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. The module's ontology IRI is <code>https://w3id.org/ds-bp/ontology/modules/technical-graph</code>, and its terms use the namespace <code>https://w3id.org/ds-bp/ontology/</code>. Its manifest names three dependencies: core, kpi and system. It answers competency questions 45, 46 and 47. <a href="technical-graph.ttl">Vocabulary</a> · <a href="technical-graph-shapes.ttl">Shapes</a> · <a href="manifest.json">Manifest</a></p>
 <p>Use the <a href="../../profiles/process-run/README.html">process-run profile</a> when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.</p>
+<h2 id="files">Files<a class="hl" href="#files" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>What</th></tr></thead><tbody><tr><td><a href="technical-graph.ttl">technical-graph.ttl</a></td><td>The vocabulary: technical objects such as tables, views, pipelines, jobs and metric views, their versions, builders and runs, quality checks and their observations, reported measures, and the run status, check result and severity lists.</td></tr><tr><td><a href="technical-graph-shapes.ttl">technical-graph-shapes.ttl</a></td><td>Ten SHACL node shapes. They check builders, replacements, builder runs and their end times, check observations and scopes, reported measures, data versions, metric views and source system links.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>The version, ontology IRI, dependencies, competency queries and file hashes.</td></tr><tr><td>README.md</td><td>This page. The HTML builder makes README.html from it.</td></tr></tbody></table></div>
 <h2 id="record-what-ran-and-what-it-produced">Record what ran and what it produced<a class="hl" href="#record-what-ran-and-what-it-produced" aria-label="Link to this section">#</a></h2>
 <ol><li>Identify the technical object and each observed version. Link a reported measure to its exact definition and the output version from which it was reported.</li><li>Record the activity that generated an output and link the activity to its builder plan. Use <code>dsbp:builtBy</code> for each designated builder. An observed run and a designated plan answer different questions.</li><li>Record derivations from output versions to the input versions that contributed to them. A run can use several inputs without every input contributing to every output.</li><li>Give each evaluated quality assertion an observation. Record the completion time of every completed builder run with a UTC offset or Z. The latest refresh query compares all completed writes by an asset's designated builders. If any of those writes lacks one usable completion time, the query leaves the asset's latest write undetermined. It distinguishes observed failures, unknown evaluations and missing checks for the writes it can date. Q46b reports checks on the exact versions behind a reported measure. Match by asset for current status and read the version IDs before applying a check to a reported measure.</li><li>If a deployment records a replacement, use <code>dcterms:replaces</code> and check the replacement links for cycles.</li></ol>
 <p>The lineage tests distinguish recorded direct derivation from downstream reachability. Q47b traces direct derivation from a recorded database version to an output and names the source system. Q71 reads declared replacement links. Q72 reads each designated builder. Q71b tests cycle detection by adding the broken replacement fixture to the valid asset transition example. The valid example returns no cycle rows. The lineage and refresh fixtures exercise observed runs. <a href="../../batches/B62-technical-graph/README.md">Lineage and refresh fixtures</a> · <a href="../../batches/B62-technical-graph/README.md#replacement-and-designated-builders">Replacement and builder questions</a></p>
@@ -276,6 +280,8 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>The predecessor's archived tests used a fixed workspace inventory, fixed package versions and private environment settings. The release procedure uses the reviewed reference package and explicit deployment inputs. The rehearsal evidence records the selected files and deployment, and distinguishes live disposable store checks from the Databricks simulation.</p>
 <p>The frozen <code>kpi_store/tests/test_tech_graph.py</code> suite at <code>ddf6b68</code> ran 40 tests. The table uses their order in that file to trace the earlier assertions.</p>
 <div class="tblwrap"><table><thead><tr><th>Tests</th><th>Current coverage</th></tr></thead><tbody><tr><td>1–2</td><td>The <a href="../../batches/B72-release-package-inputs/test_indexed_projection.py">indexed package tests</a> validate the selected records and reject altered evidence. Keep earlier issued packages with the predecessor.</td></tr><tr><td>3–15, 17–18, 21–22</td><td>The discovery and binding tests linked above cover class and relationship roles, configured scope, case-sensitive builder identity and explicit design, layer, replacement and measure bindings. The named scope replaces the predecessor defaults for selection. Unresolved names remain evidence.</td></tr><tr><td>16, 23–25</td><td><a href="../../batches/B72-release-package-inputs/test_discover_databricks.py">Discovery tests</a> keep timestamps at microsecond precision. The execution tests and Q46a compare confirmed write times. Malformed reviewed runtime times are refused. A missing time leaves the latest write undetermined for that asset.</td></tr><tr><td>19–20, 26–30</td><td>The exporter tests cover Genie sources, explicit scope, original names, deterministic capture and declined or incomplete readings. Workspace configuration text and authored examples stay in the operator reports. Capture identity comes from input digests and observation times.</td></tr><tr><td>31–35</td><td>The RDF and Neo4j row tests check shapes, exact file digests and reconstructable projected statements. The disposable Neo4j rehearsal checks the actual overlay marker and rejects a mismatched selection.</td></tr><tr><td>36–40</td><td>The notebook tests exercise scoped Delta staging, digest checks, refusal of content drift and overlay-only operations. The indexed notebook binds the verifier to the selected checkout. The report comparison preserves the difference between a simulated Databricks observation and a target check.</td></tr></tbody></table></div>
+<h2 id="release">Release<a class="hl" href="#release" aria-label="Link to this section">#</a></h2>
+<p>Release 1.0.0 issued this module as package 1.0.0, from the tag <code>downstream-ontology-1.0.0</code>. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>

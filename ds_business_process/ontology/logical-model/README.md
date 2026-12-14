@@ -1,6 +1,16 @@
-# Logical Model
+# logical-model: entities, attributes and keys
 
-Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. [Vocabulary](logical-model.ttl) · [Shapes](logical-model-shapes.ttl) · [Manifest](manifest.json)
+Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/logical-model`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, party and system. It answers competency questions 51, 52, 53, 54 and 55. [Vocabulary](logical-model.ttl) · [Shapes](logical-model-shapes.ttl) · [Manifest](manifest.json)
+
+## Files
+
+| File | What |
+|---|---|
+| [logical-model.ttl](logical-model.ttl) | The vocabulary: the `LogicalModel` class, the annotation properties that link entities, attributes, keys, business concepts, source systems and implementations, and the list of logical key kinds. |
+| [logical-model-shapes.ttl](logical-model-shapes.ttl) | Five SHACL node shapes. They check the model, entity annotations, declared attributes, logical keys and their ordered attributes, and the placement of business-term mappings. |
+| [build_logical_model.py](build_logical_model.py) | The adapter that builds deployment annotations beside byte-preserved ER Studio Turtle exports. The next sections show how to run it. |
+| [manifest.json](manifest.json) | The version, ontology IRI, dependencies, competency queries and file hashes. |
+| README.md | This page. The HTML builder makes README.html from it. |
 
 ## Prepare a model graph
 
@@ -136,3 +146,7 @@ Load the logical model into the default graph. Q51 reads the Party vocabulary fr
 Q55a leaves the implementation cell blank when the model records no link. Its kind cell requires a target typed `dsbp:Table` or `dprod:DataProduct`. Q55b lists entities without an implementation link. Check that the input contains entities before interpreting an empty Q55b result. [Logical Model tests and evidence](../../batches/B61-logical-model/README.md) · [Package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions)
 
 Q73 uses a separate synthetic fuel traceability example. It reads the operator, consignment, transaction energy, declaration and certificate from the example's local terms. A deployment that adapts the query must bind its own identifiers. [Q73](../../regression/queries/q73-fuel-sustainability-evidence.rq) · [Fuel sustainability fixture](../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl)
+
+## Release
+
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.

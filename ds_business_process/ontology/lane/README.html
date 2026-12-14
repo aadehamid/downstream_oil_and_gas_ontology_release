@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_docs_html.py">
-<title>Lane module</title>
+<title>lane: the office lanes</title>
 <style>
 /* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
    ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
@@ -135,7 +135,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </head>
 <body id="top">
 <header class="bar">
-  <span class="name">Lane module</span>
+  <span class="name">lane: the office lanes</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
     <a href="../../README.html">Ontology guide</a>
@@ -144,7 +144,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </header>
 <div class="sheet">
   <div class="head">
-    <h1>Lane module</h1>
+    <h1>lane: the office lanes</h1>
     <p class="lead">How the reference classifies commercial processes by office function.</p>
     <p class="from-line">Built from <code>README.md</code>.</p>
   </div>
@@ -156,14 +156,18 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <p>Contents</p>
         <ul>
 <li class="l2"><a href="#files-and-checks">Files and checks</a></li>
+<li class="l2"><a href="#release">Release</a></li>
         </ul>
       </details>
     </nav>
     <article>
-<p>The Lane module classifies selected commercial processes by the office function that performs the work. It defines four lanes: Front Office, Middle Office, Operations and Back Office. A process can carry at most one office lane. An unassigned process has no placement in this module.</p>
+<p>The Lane module classifies selected commercial processes by the office function that performs the work. It defines four lanes: Front Office, Middle Office, Operations and Back Office. A process can carry at most one office lane. An unassigned process has no placement in this module. The module's ontology IRI is <code>https://w3id.org/ds-bp/ontology/modules/lane</code>, which the manifest marks as provisional, and its terms use the namespace <code>https://w3id.org/ds-bp/ontology/</code>. Its manifest names one dependency, core. It answers competency question 9.</p>
 <h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
-<div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="lane.ttl">lane.ttl</a></td><td>Read the lane definitions and placements. Follow each process IRI into Core.</td></tr><tr><td><a href="lane-shapes.ttl">lane-shapes.ttl</a></td><td>Validate the lane codes and process placements with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the dependency and competency queries.</td></tr><tr><td><a href="../../batches/B29-lane-module/README.md">Lane migration batch</a></td><td>Trace the placements, evidence and build inputs from the predecessor.</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>What</th></tr></thead><tbody><tr><td><a href="lane.ttl">lane.ttl</a></td><td>Read the lane definitions and placements. Follow each process IRI into Core.</td></tr><tr><td><a href="lane-shapes.ttl">lane-shapes.ttl</a></td><td>Validate the lane codes and process placements with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the dependency and competency queries.</td></tr><tr><td>README.md</td><td>This page. The HTML builder makes README.html from it.</td></tr></tbody></table></div>
+<p>The <a href="../../batches/B29-lane-module/README.md">Lane migration batch</a> traces the placements, evidence and build inputs from the predecessor.</p>
 <p><a href="../../regression/queries/q09a-lane-processes.rq">Question 9a</a> lists the placed processes by lane. <a href="../../regression/queries/q09b-thin-lanes.rq">Question 9b</a> counts placements in each lane, with the smallest counts first.</p>
+<h2 id="release">Release<a class="hl" href="#release" aria-label="Link to this section">#</a></h2>
+<p>Release 1.0.0 issued this module as package 1.0.0, from the tag <code>downstream-ontology-1.0.0</code>. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>

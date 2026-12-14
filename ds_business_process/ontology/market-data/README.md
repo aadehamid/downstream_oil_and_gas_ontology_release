@@ -1,6 +1,19 @@
-# Market Data
+# market-data: benchmarks and price definitions
 
-Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems.
+Use Market Data to identify a published benchmark, distinguish price bases, and describe the recipes behind published crack spreads. The module also defines the metadata for an assessment and its publisher-issued versions. Licensed price values stay in the source systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/market-data`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and party. It answers competency questions 31, 34, 82, 83, 84 and 85.
+
+## Source files and checks
+
+| File | What |
+| --- | --- |
+| [market-data.ttl](market-data.ttl) | The Market Data graph. Defines benchmarks, price bases, prices, recipes and assessment metadata. |
+| [market-data-shapes.ttl](market-data-shapes.ttl) | The Market Data shapes. Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it. |
+| [manifest.json](manifest.json) | The manifest. Records working dependencies and file hashes. |
+| README.md | This page. The HTML builder makes README.html from it. |
+
+Outside this folder, the [Combined source register](../../registers/sources.csv) lists the citations used by Market Data and identifies the batch or module that registered each source. The [Regression fixtures and tests](../../batches/B33-market-data-module/) exercise valid and invalid observations, correction links and publication cutoffs.
+
+Use the [file-only preview rehearsal](../../batches/B72-release-package-inputs/README.md) from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.
 
 ## Observation and issue types in projection
 
@@ -44,14 +57,6 @@ The Q67 replay shows the EIA spot location, CME's contract delivery terms, ICE's
 
 A spread with direct input-price links must have at least two inputs. The links can pass through other price definitions, and they must stay acyclic. The input-count shape starts from a present link. Q84 checks that the named Chapter 151 spread keeps both required links even if both are removed. Price spreads carry their calculation and input definitions. For an input price with a quote basis, read the basis from the input. [Financial spread and Q84](../../batches/B124-biofuel-financial-price-definitions/README.md)
 
-## Source files and checks
+## Release
 
-| File | Purpose |
-| --- | --- |
-| [Market Data graph](market-data.ttl) | Defines benchmarks, price bases, prices, recipes and assessment metadata. |
-| [Market Data shapes](market-data-shapes.ttl) | Checks spot and physical cash assessment locations, location hierarchy, recipe legs and ratios, and observations. The issued-version shape also runs when the graph uses its class or a property that triggers it. |
-| [Manifest](manifest.json) | Records working dependencies and file hashes. |
-| [Combined source register](../../registers/sources.csv) | Lists the citations used by Market Data and identifies the batch or module that registered each source. |
-| [Regression fixtures and tests](../../batches/B33-market-data-module/) | Exercise valid and invalid observations, correction links and publication cutoffs. |
-
-Use the [file-only preview rehearsal](../../batches/B72-release-package-inputs/README.md) from a clean candidate checkout. The package regression replays Q74 with the synthetic fixture. For validation, supply the Market Data vocabulary and the graphs that define the referenced terms alongside the records. The shapes use their class and subclass statements to target prices and verify observation references.
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.

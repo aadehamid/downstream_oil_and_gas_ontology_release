@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_docs_html.py">
-<title>System module</title>
+<title>system: system capabilities</title>
 <style>
 /* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
    ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
@@ -135,7 +135,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </head>
 <body id="top">
 <header class="bar">
-  <span class="name">System module</span>
+  <span class="name">system: system capabilities</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
     <a href="../../README.html">Ontology guide</a>
@@ -144,7 +144,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </header>
 <div class="sheet">
   <div class="head">
-    <h1>System module</h1>
+    <h1>system: system capabilities</h1>
     <p class="lead">How system capabilities support Core processes.</p>
     <p class="from-line">Built from <code>README.md</code>.</p>
   </div>
@@ -155,15 +155,20 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
-<li class="l2"><a href="#structural-evidence-under-review">Structural evidence under review</a></li>
 <li class="l2"><a href="#files-and-checks">Files and checks</a></li>
+<li class="l2"><a href="#structural-evidence-under-review">Structural evidence under review</a></li>
 <li class="l2"><a href="#trace-the-earlier-vendor-guide">Trace the earlier vendor guide</a></li>
+<li class="l2"><a href="#release">Release</a></li>
         </ul>
       </details>
     </nav>
     <article>
-<p>The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems.</p>
+<p>The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems. The module's ontology IRI is <code>https://w3id.org/ds-bp/ontology/modules/system</code>, which the manifest marks as provisional, and its terms use the namespace <code>https://w3id.org/ds-bp/ontology/</code>. Its manifest names one dependency, core. It answers competency questions 6 and 69.</p>
 <p>The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Product names can appear as examples of a capability. Read each example with its source and stated scope.</p>
+<h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>What</th></tr></thead><tbody><tr><td><a href="system.ttl">system.ttl</a></td><td>Read system kinds, capabilities, levels, support links and examples.</td></tr><tr><td><a href="system-shapes.ttl">system-shapes.ttl</a></td><td>Validate these records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the working dependency and competency queries.</td></tr><tr><td><a href="CHANGELOG.md">CHANGELOG.md</a></td><td>The changes in the 1.0.0 candidate since the predecessor's system module.</td></tr><tr><td>README.md</td><td>This page. The HTML builder makes README.html from it.</td></tr></tbody></table></div>
+<p>The <a href="../../batches/B30-system-module/README.md">System migration batch</a> traces how the predecessor inventory maps to reference capabilities.</p>
+<p><a href="../../regression/queries/q06a-systems-for-process.rq">Question 6a</a> finds capabilities for a process. <a href="../../regression/queries/q06b-processes-for-system.rq">Question 6b</a> follows the same relationship from capability to process. <a href="../../regression/queries/q69-capability-examples.rq">Question 69</a> returns the named examples.</p>
 <h2 id="structural-evidence-under-review">Structural evidence under review<a class="hl" href="#structural-evidence-under-review" aria-label="Link to this section">#</a></h2>
 <p>NIST CSF 2.0 outcome ID.AM-02 calls for maintaining “inventories of software, services, and systems managed by the organization.” It documents the inventory purpose. Its list of assets does not specify which codes the project should assign to a deployed system. NIST's application glossary, drawing on SP 800-137, defines an application as “a software program hosted by an information system.” That definition supports the software meaning. DSBP-DEC-0382 clarifies Application at the deployment inventory level. A managed database, dashboard or integration service can qualify if the inventory treats it as a system. A file or report needs its own artifact record. <a href="../../batches/B242-system-application-kind/README.md">Application scope and sources</a> Use the procurement vocabulary below to test the Office tool meaning. <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf">NIST CSF 2.0, February 2024, Appendix A</a> · <a href="https://csrc.nist.gov/glossary/term/application">NIST application glossary</a></p>
 <p>The Open Group's ArchiMate 3.2 reference cards define Capability as an “ability that an active structure element, such as an organization, person, or system, possesses.” The Serving relationship means that an element “provides its functionality to another element.” These are comparisons for recording an ability of a system and how functionality can support work. They do not establish a particular process-support link. Such a link still needs a source that names relevant work and capability. The cards give no ontology IRI to map the local relations to. If the System graph cites this PDF, reuse the bibliography owned by Value Stream and verify the selection and query scopes with that direct dependency. <a href="https://www.opengroup.org/sites/default/files/docs/downloads/n221p.pdf">The Open Group, document N221, PDF pages 2 and 5</a> · <a href="../../batches/B177-value-stream-structure/sources.csv">Value Stream source record</a></p>
@@ -172,13 +177,12 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Annex I of Commission Regulation (EC) No 213/2008 describes the objects of procurement contracts. It lists Office automation software package (48920000-3), Presentation software package (48316000-6), Spreadsheet software package (48991000-1), E-mail system (48811000-6) and Communication software package (48510000-6). These entries support the general office productivity and communication scope. The list describes products and systems in procurement. The model records which kind a deployed system serves in the company layer. The checked National Archives XML has SHA-256 <code>15d04540dcf9089e1ef0014a803eef4943edc9e3bfa025a456e22642d0970289</code>. <a href="https://www.legislation.gov.uk/eur/2008/213/annex/I">Commission Regulation (EC) No 213/2008, Annex I, Main Vocabulary</a></p>
 <p>DSBP-DEC-0310 applies the definition “General-purpose software used for office productivity or workplace communication, such as email, presentations or spreadsheets.” Retain one local kind per deployed system. A company can classify a general office suite as Office tool and a deployment dedicated to a business workflow as Application where its deployment evidence supports that choice. The procurement entries provide design evidence for the examples. The code remains a local kind for the deployed system. The kind still leaves deployment identity, capabilities, use and approval authority to their own records.</p>
 <p>Check that a sample deployment accepts one code and rejects two codes. Query a process and its child with different capability links. Require evidence for the link returned for each process. Keep the owed-source treatment for each term until its citation scope or local decision clears review.</p>
-<h2 id="files-and-checks">Files and checks<a class="hl" href="#files-and-checks" aria-label="Link to this section">#</a></h2>
-<div class="tblwrap"><table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><a href="system.ttl">system.ttl</a></td><td>Read system kinds, capabilities, levels, support links and examples.</td></tr><tr><td><a href="system-shapes.ttl">system-shapes.ttl</a></td><td>Validate these records with Core loaded.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>Find the working dependency and competency queries.</td></tr><tr><td><a href="../../batches/B30-system-module/README.md">System migration batch</a></td><td>Trace how the predecessor inventory maps to reference capabilities.</td></tr></tbody></table></div>
-<p><a href="../../regression/queries/q06a-systems-for-process.rq">Question 6a</a> finds capabilities for a process. <a href="../../regression/queries/q06b-processes-for-system.rq">Question 6b</a> follows the same relationship from capability to process. <a href="../../regression/queries/q69-capability-examples.rq">Question 69</a> returns the named examples.</p>
 <h2 id="trace-the-earlier-vendor-guide">Trace the earlier vendor guide<a class="hl" href="#trace-the-earlier-vendor-guide" aria-label="Link to this section">#</a></h2>
 <p>The predecessor guide collected vendor descriptions, training material and a regulator's notice for systems considered in a particular company deployment. The <a href="../../migration/process-and-system-reference-files.csv">migration ledger</a> traces the guide to the capability reference. Keep product names, vendor identities and deployment hypotheses with the implementation evidence.</p>
 <div class="tblwrap"><table><thead><tr><th>Evidence</th><th>What it supports</th></tr></thead><tbody><tr><td>Vendor product description</td><td>Record the published product, edition if given, and the action the publisher says it supports. A measurement product page supports an advertised measurement capability. Verify installation, configuration and use through the deployment's evidence. <a href="https://www.quorumsoftware.com/solutions/flowcal/">Vendor measurement description</a></td></tr><tr><td>Training material or vendor portfolio</td><td>Use the material for the functions it actually describes. For a portfolio with no identified product, retain the vendor as a lead until a product can be verified.</td></tr><tr><td>Inspection notice or deployment record</td><td>Record the operator, location, inspected practice and applicable date. A regulator's notice attributes a named scheduling practice to its operator. The notice supports the practice described. A product or supplier attribution needs its own source. <a href="https://primis.phmsa.dot.gov/enforcement-documents/32024055NOA/32024055NOA_Notice%20of%20Amendment_09262024_%2823-264547%29_text.pdf">PHMSA notice of amendment, item 7</a></td></tr></tbody></table></div>
 <p>Use the <a href="../../batches/B30-system-module/README.md">System build evidence</a> for reference definitions and process-support links. The capability identifies what a system can do. Product identity, installation and actual process support are separate deployment claims.</p>
+<h2 id="release">Release<a class="hl" href="#release" aria-label="Link to this section">#</a></h2>
+<p>Release 1.0.0 issued this module as package 1.0.0, from the tag <code>downstream-ontology-1.0.0</code>. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The <a href="CHANGELOG.md">change log</a> in this folder lists what changed in 1.0.0.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>

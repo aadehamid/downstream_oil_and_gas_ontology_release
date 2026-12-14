@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/build_docs_html.py">
-<title>Logical Model</title>
+<title>logical-model: entities, attributes and keys</title>
 <style>
 /* Style: framed-sheet (tasteskill app sheet), screen "report", the same tokens as the stores runbook and the
    ontology guide so the documents read as one set. Face: the frame tinted blue-grey, the accent teal on
@@ -135,7 +135,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </head>
 <body id="top">
 <header class="bar">
-  <span class="name">Logical Model</span>
+  <span class="name">logical-model: entities, attributes and keys</span>
   <span class="scope">DS_Business_Process module</span>
   <nav aria-label="Documents">
     <a href="../../README.html">Ontology guide</a>
@@ -144,7 +144,7 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 </header>
 <div class="sheet">
   <div class="head">
-    <h1>Logical Model</h1>
+    <h1>logical-model: entities, attributes and keys</h1>
     <p class="lead">How to record logical entities and declared keys and replay the model questions.</p>
     <p class="from-line">Built from <code>README.md</code>.</p>
   </div>
@@ -155,17 +155,21 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
         <summary>Contents</summary>
         <p>Contents</p>
         <ul>
+<li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#prepare-a-model-graph">Prepare a model graph</a></li>
 <li class="l2"><a href="#build-from-an-er-studio-export">Build from an ER Studio export</a></li>
 <li class="l2"><a href="#build-a-named-graph-dataset">Build a named-graph dataset</a></li>
 <li class="l2"><a href="#rehearse-model-graphs-in-fuseki">Rehearse model graphs in Fuseki</a></li>
 <li class="l2"><a href="#rehearse-model-rows-for-databricks">Rehearse model rows for Databricks</a></li>
 <li class="l2"><a href="#replay-the-questions">Replay the questions</a></li>
+<li class="l2"><a href="#release">Release</a></li>
         </ul>
       </details>
     </nav>
     <article>
-<p>Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. <a href="logical-model.ttl">Vocabulary</a> · <a href="logical-model-shapes.ttl">Shapes</a> · <a href="manifest.json">Manifest</a></p>
+<p>Use Logical Model to describe a model's entities, attributes and keys independently of their physical implementation. The module provides the vocabulary and validation profile. A consuming project retains its original export and owns its annotations, source-system bindings and implementation links. Keep each original export byte for byte. Give the export and annotation graph separate identities so more than one export can keep its source metadata. The module's ontology IRI is <code>https://w3id.org/ds-bp/ontology/modules/logical-model</code>, and its terms use the namespace <code>https://w3id.org/ds-bp/ontology/</code>. Its manifest names three dependencies: core, party and system. It answers competency questions 51, 52, 53, 54 and 55. <a href="logical-model.ttl">Vocabulary</a> · <a href="logical-model-shapes.ttl">Shapes</a> · <a href="manifest.json">Manifest</a></p>
+<h2 id="files">Files<a class="hl" href="#files" aria-label="Link to this section">#</a></h2>
+<div class="tblwrap"><table><thead><tr><th>File</th><th>What</th></tr></thead><tbody><tr><td><a href="logical-model.ttl">logical-model.ttl</a></td><td>The vocabulary: the <code>LogicalModel</code> class, the annotation properties that link entities, attributes, keys, business concepts, source systems and implementations, and the list of logical key kinds.</td></tr><tr><td><a href="logical-model-shapes.ttl">logical-model-shapes.ttl</a></td><td>Five SHACL node shapes. They check the model, entity annotations, declared attributes, logical keys and their ordered attributes, and the placement of business-term mappings.</td></tr><tr><td><a href="build_logical_model.py">build_logical_model.py</a></td><td>The adapter that builds deployment annotations beside byte-preserved ER Studio Turtle exports. The next sections show how to run it.</td></tr><tr><td><a href="manifest.json">manifest.json</a></td><td>The version, ontology IRI, dependencies, competency queries and file hashes.</td></tr><tr><td>README.md</td><td>This page. The HTML builder makes README.html from it.</td></tr></tbody></table></div>
 <h2 id="prepare-a-model-graph">Prepare a model graph<a class="hl" href="#prepare-a-model-graph" aria-label="Link to this section">#</a></h2>
 <ol><li>Give the <code>dsbp:LogicalModel</code> an IRI, a stable <code>dcterms:identifier</code>, and a language-tagged <code>rdfs:label</code>. Keep a mapping from each source identifier to its entity IRI if the export tool changes IRIs when names change.</li><li>Declare each entity as an <code>owl:Class</code> with an IRI. Link the entity to its model with <code>dsbp:inModel</code>. Declare each attribute as an <code>owl:DatatypeProperty</code> with an IRI and set <code>rdfs:domain</code> to its entity. Use <code>dsbp:describes</code> for a recorded business concept. Use <code>dsbp:sourceSystem</code> for the recorded system or a reference system category.</li><li>Link the entity to a key IRI with <code>dsbp:logicalKey</code>. Set the primary or alternate <code>dsbp:logicalKeyKind</code>. Use <code>dsbp:keyAttributes</code> to link the key to an RDF list of its attributes in declared order.</li><li>To map an attribute to a business term, use <code>dcterms:subject</code> on its property shape and use <code>sh:path</code> to identify the attribute. Attach that property shape with <code>sh:property</code> and target the entity with <code>sh:targetClass</code>.</li><li>Add <code>dsbp:implementedBy</code> when the model records an implementation as a data product or platform table. An absent link means the model records no implementation.</li></ol>
 <p>The <a href="../../batches/B61-logical-model/fixtures/customer-keys.ttl">synthetic customer model</a> shows these links and a compound key. Validate the model with the Logical Model shapes and the graphs that define its referenced targets. The key checks validate the recorded declarations and attribute order. Enforce uniqueness separately on the deployed data. The store load still needs a rehearsal.</p>
@@ -206,6 +210,8 @@ figure.pic figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
 <p>Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph <code>https://w3id.org/ds-bp/ontology/modules/party</code>. Q53 reads declared keys for entities that describe a customer account. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.</p>
 <p>Q55a leaves the implementation cell blank when the model records no link. Its kind cell requires a target typed <code>dsbp:Table</code> or <code>dprod:DataProduct</code>. Q55b lists entities without an implementation link. Check that the input contains entities before interpreting an empty Q55b result. <a href="../../batches/B61-logical-model/README.md">Logical Model tests and evidence</a> · <a href="../../batches/B72-release-package-inputs/README.md#run-the-package-questions">Package rehearsal</a></p>
 <p>Q73 uses a separate synthetic fuel traceability example. It reads the operator, consignment, transaction energy, declaration and certificate from the example's local terms. A deployment that adapts the query must bind its own identifiers. <a href="../../regression/queries/q73-fuel-sustainability-evidence.rq">Q73</a> · <a href="../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl">Fuel sustainability fixture</a></p>
+<h2 id="release">Release<a class="hl" href="#release" aria-label="Link to this section">#</a></h2>
+<p>Release 1.0.0 issued this module as package 1.0.0, from the tag <code>downstream-ontology-1.0.0</code>. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.</p>
       <p class="end">Generated from <code>README.md</code> by <code>scripts/build_docs_html.py</code>. Start with the <a href="../../README.html">ontology guide</a>.</p>
     </article>
   </div>

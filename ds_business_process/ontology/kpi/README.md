@@ -1,8 +1,23 @@
-# KPI module
+# kpi: measure definitions
 
-The KPI module defines measures and the processes they describe or inform. A measure's nature describes what it measures. Its roles show how people use it. A measure can serve several roles. The typical KPI role identifies a candidate that can track an objective. An organization selects its own KPI, owner and target. [Measurement evidence and predecessor trace](../../research/measurement-and-market-evidence.md)
+The KPI module defines measures and the processes they describe or inform. A measure's nature describes what it measures. Its roles show how people use it. A measure can serve several roles. The typical KPI role identifies a candidate that can track an objective. An organization selects its own KPI, owner and target. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/kpi`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names two dependencies, core and party. It answers competency questions 13, 27, 28, 29, 32, 33, 34, 77 and 79. [Measurement evidence and predecessor trace](../../research/measurement-and-market-evidence.md)
 
 Use the measure's identifier to join it to other modules. Follow `isMeasureOf` to the primary Core process. Follow `informsProcess` to other processes that use it. The [link decision ledger](../../batches/B51-kpi-waiting-links/link-results.csv) records how the migration resolved or withheld individual links.
+
+## Files and checks
+
+| File | What |
+|---|---|
+| [kpi.ttl](kpi.ttl) | Read measure definitions, relationships, code lists and sources. |
+| [kpi-shapes.ttl](kpi-shapes.ttl) | Validate measure records and their components. Load the dependencies listed in the manifest. |
+| [manifest.json](manifest.json) | Find the working dependencies and competency queries. |
+| [mappings.sssom.tsv](mappings.sssom.tsv) | Two SSSOM rows that associate KPI classes with KPIOnto 2.0.0 classes as metadata only, approved in DSBP-DEC-0332. |
+| [CHANGELOG.md](CHANGELOG.md) | The changes in the 1.0.0 candidate since the predecessor's kpi module. |
+| README.md | This page. The HTML builder makes README.html from it. |
+
+Outside this folder, the [Measure identifier map](../../migration/kpi-measure-ids.csv) traces predecessor measure identifiers. The [Measure build](../../batches/B35-kpi-module/README.md) gives the construction rules and source checks for the measure definitions. The [Process link build](../../batches/B51-kpi-waiting-links/README.md) shows how the working module applies the approved process link decisions.
+
+Use the [primary process query](../../regression/queries/q33b-measure-of-process.rq) to inspect process coverage. Use the [component query](../../regression/queries/q34b-measure-components.rq) to inspect the measures that make up a calculation.
 
 ## Construction and population
 
@@ -14,15 +29,6 @@ A population record states what the cited publication includes, excludes or both
 
 The classification, component, public formula and population links each name their record type through an RDFS range. The source graph can carry these records without asserting their types. The existing shapes check the linked records by their fields. A projection that labels the records by class uses the inferred types (DSBP-DEC-0184). [RDFS range](https://www.w3.org/TR/rdf-schema/#ch_range)
 
-## Files and checks
+## Release
 
-| File | Use |
-|---|---|
-| [kpi.ttl](kpi.ttl) | Read measure definitions, relationships, code lists and sources. |
-| [kpi-shapes.ttl](kpi-shapes.ttl) | Validate measure records and their components. Load the dependencies listed in the manifest. |
-| [manifest.json](manifest.json) | Find the working dependencies and competency queries. |
-| [Measure identifier map](../../migration/kpi-measure-ids.csv) | Trace predecessor measure identifiers. |
-| [Measure build](../../batches/B35-kpi-module/README.md) | Read the construction rules and source checks for the measure definitions. |
-| [Process link build](../../batches/B51-kpi-waiting-links/README.md) | Read how the working module applies the approved process link decisions. |
-
-Use the [primary process query](../../regression/queries/q33b-measure-of-process.rq) to inspect process coverage. Use the [component query](../../regression/queries/q34b-measure-components.rq) to inspect the measures that make up a calculation.
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The [change log](CHANGELOG.md) in this folder lists what changed in 1.0.0.

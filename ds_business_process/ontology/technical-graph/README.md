@@ -1,8 +1,17 @@
-# Technical Graph
+# technical-graph: deployment evidence
 
-Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
+Use Technical Graph to describe the evidence a deployment records about asset versions, executions, reported measures and data quality. Put observed records in the deployment's graph. Data Product describes intended design. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/technical-graph`, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names three dependencies: core, kpi and system. It answers competency questions 45, 46 and 47. [Vocabulary](technical-graph.ttl) · [Shapes](technical-graph-shapes.ttl) · [Manifest](manifest.json)
 
 Use the [process-run profile](../../profiles/process-run/README.md) when a deployment records a run of a Core process. Technical Graph records execution of data assets and builders.
+
+## Files
+
+| File | What |
+|---|---|
+| [technical-graph.ttl](technical-graph.ttl) | The vocabulary: technical objects such as tables, views, pipelines, jobs and metric views, their versions, builders and runs, quality checks and their observations, reported measures, and the run status, check result and severity lists. |
+| [technical-graph-shapes.ttl](technical-graph-shapes.ttl) | Ten SHACL node shapes. They check builders, replacements, builder runs and their end times, check observations and scopes, reported measures, data versions, metric views and source system links. |
+| [manifest.json](manifest.json) | The version, ontology IRI, dependencies, competency queries and file hashes. |
+| README.md | This page. The HTML builder makes README.html from it. |
 
 ## Record what ran and what it produced
 
@@ -332,3 +341,7 @@ The frozen `kpi_store/tests/test_tech_graph.py` suite at `ddf6b68` ran 40 tests.
 | 19–20, 26–30 | The exporter tests cover Genie sources, explicit scope, original names, deterministic capture and declined or incomplete readings. Workspace configuration text and authored examples stay in the operator reports. Capture identity comes from input digests and observation times. |
 | 31–35 | The RDF and Neo4j row tests check shapes, exact file digests and reconstructable projected statements. The disposable Neo4j rehearsal checks the actual overlay marker and rejects a mismatched selection. |
 | 36–40 | The notebook tests exercise scoped Delta staging, digest checks, refusal of content drift and overlay-only operations. The indexed notebook binds the verifier to the selected checkout. The report comparison preserves the difference between a simulated Databricks observation and a target check. |
+
+## Release
+
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest.
