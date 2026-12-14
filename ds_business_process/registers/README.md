@@ -1,6 +1,6 @@
 # Registers
 
-This folder holds the build's standing records: the decisions and the owner's answers behind them, the sources the release cites, the coverage of the process areas, and the lists that the checks read. Most files are written by hand. `build_source_register.py` writes the four source files, and its test fails when they are stale. A decision counts only with the owner's words. The [decision register](decision-register.md) says so in its header: "A decision counts when it quotes the decision owner or an authorized stand-in acting under the recorded delegation. A merge alone decides nothing."
+This folder holds the build's standing records: the decisions and the owner's answers behind them, the sources the release cites, the coverage of the process areas, and the lists that the checks read. Most files are written by hand. `build_source_register.py` writes the four source files, and its test fails when they are stale. The [decision register](decision-register.md) says in its header when a decision counts: "A decision counts when it quotes the decision owner or an authorized stand-in acting under the recorded delegation. A merge alone decides nothing."
 
 | File | What it holds | Who writes it |
 | --- | --- | --- |

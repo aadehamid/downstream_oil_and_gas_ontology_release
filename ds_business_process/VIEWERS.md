@@ -29,9 +29,9 @@ Keep the licence and notice beside the Horoi page. The file migration audit chec
 
 ## Rebuild a viewer
 
-Maintainers rebuild both viewers after an approved change, from the same package index. The [viewer build guide](batches/B69-offline-viewer/README.md) gives the commands. In outline:
+Maintainers build both viewers from the same package index. The [viewer build guide](batches/B69-offline-viewer/README.md) gives the commands. In outline:
 
-1. Use an unmarked package index that lists the complete release candidate. For a preview, use a marked preview index and the preview option.
+1. Use an unmarked package index that lists the complete release candidate. For a preview, use a marked preview index and add the preview option to both builds and to the browser check.
 2. Build each page outside the selected package directories. [build_candidate.py](batches/B69-offline-viewer/build_candidate.py) writes the ontology viewer. [build_reference.py](batches/B69-offline-viewer/build_reference.py) writes the Horoi page and its build record and notices.
 3. Run both builds again with the check option. The check compares the pages, the build record and the notices with a fresh build and writes nothing.
 4. Run [test_candidate_browser.mjs](batches/B69-offline-viewer/test_candidate_browser.mjs) with local Chrome. With network access blocked, it checks search, direct links, keyboard navigation and links between modules.
