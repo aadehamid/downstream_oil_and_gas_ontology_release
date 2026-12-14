@@ -71,8 +71,8 @@ nodes. The original Turtle export still keeps its source bytes.
 Use `--named-graphs --verify` to compare the dataset and the two Turtle
 files with a fresh build. Keep the output and its inputs in the deployment
 workspace. The dataset is the input to the dedicated Fuseki model workflow below.
-Use the offline Databricks check below to verify the row encoding. The
-Neo4j logical-model projection still needs a store rehearsal.
+Use the offline Databricks check below to verify the row encoding. For Neo4j, see
+[Rehearse a Logical Model overlay](../../projection/README.md#rehearse-a-logical-model-overlay).
 
 ## Rehearse model graphs in Fuseki
 
