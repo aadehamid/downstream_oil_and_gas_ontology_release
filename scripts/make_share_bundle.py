@@ -91,7 +91,10 @@ def _git(root, *args):
 def is_git_copy(root):
     """True when Git reads root as the top folder of a copy, so a broken .git inside another copy is not one."""
     top = _git(root, "rev-parse", "--show-toplevel")
-    return top is not None and Path(top.strip()).resolve() == Path(root).resolve()
+    try:
+        return top is not None and os.path.samefile(top.rstrip("\r\n"), root)
+    except OSError:
+        return False
 
 
 def walk(root):
@@ -119,10 +122,11 @@ def files(root):
 def uncommitted(root, shipped):
     """The files of the Git copy root that ship, or would have shipped, with content that is not the last commit's:
     changed, added or deleted. With no commit yet, every file shipped."""
+    untracked_check = [] if "scripts/check.sh" in shipped else ["scripts/check.sh"]   # build() reads it from disk
     if _git(root, "rev-parse", "-q", "--verify", "HEAD") is None:
-        return sorted(p for p in shipped if wanted(p) or p == "scripts/check.sh")
+        return sorted({p for p in shipped if wanted(p) or p == "scripts/check.sh"} | set(untracked_check))
     changed = _git(root, "diff", "--name-only", "--no-renames", "-z", "HEAD", "--") or ""
-    return sorted(p for p in changed.split("\0") if p and (wanted(p) or p == "scripts/check.sh"))
+    return sorted({p for p in changed.split("\0") if p and (wanted(p) or p == "scripts/check.sh")} | set(untracked_check))
 
 
 def wanted(path):
@@ -345,15 +349,17 @@ def _put_in_place(made, new, dst, archive, old):
 
 
 def main(src, dst, replace=False, forbid=()):
-    # The new folder is read as given, not through a link: --replace must replace the link, not the folder it leads to.
-    src, dst = Path(src).resolve(), Path(os.path.abspath(dst))
-    if not dst.name:
-        sys.exit(f"{dst} is the top of a drive. Name a new folder.")
+    # The new folder as given: a link or a junction in its last part, or in its zip's, is refused before resolve()
+    # follows it, so --replace never moves or deletes the folder a link leads to. Such a last part resolves to
+    # another place than its parent's resolved path and its own name (a Windows short name does too).
+    given = Path.cwd() / dst
+    if given.name in ("", ".."):
+        sys.exit(f"{dst} is the top of a drive or ends in '..'. Name a new folder.")
+    for there in (given, given.with_name(given.name + ".zip")):
+        if os.path.lexists(there) and there.resolve() != there.parent.resolve() / there.name:
+            sys.exit(f"{there} is a link or a short name. Name the folder itself, by its full name.")
+    src, dst = Path(src).resolve(), given.resolve()
     archive = dst.with_name(dst.name + ".zip")
-    if any(there.is_symlink() or (hasattr(there, "is_junction") and there.is_junction()) for there in (dst, archive)):
-        sys.exit(f"{dst} or {archive} is a link. Name a new folder.")
-    dst = dst.parent.resolve() / dst.name
-    archive = dst.with_name(archive.name)
     if not (src / "scripts" / "check.sh").is_file():
         sys.exit(f"{src} is not a release folder: it holds no scripts/check.sh.")
     if dst == src or dst in src.parents or src in dst.parents:

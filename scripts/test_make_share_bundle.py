@@ -314,7 +314,7 @@ def test_a_link_or_a_drive_top_is_refused_as_the_new_folder(tmp_path):
         (tmp_path / "shared").symlink_to(keep, target_is_directory=True)
     except OSError:
         pytest.skip("this account cannot make a link")
-    with pytest.raises(SystemExit, match="is a link"):
+    with pytest.raises(SystemExit, match="is a link or a short name"):
         msb.main(src, tmp_path / "shared", replace=True)
     assert made(keep) == ["mine.txt"]
     with pytest.raises(SystemExit, match="top of a drive"):
