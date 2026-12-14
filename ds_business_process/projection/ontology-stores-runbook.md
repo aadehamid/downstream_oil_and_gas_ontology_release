@@ -21,9 +21,13 @@ the required rehearsal results before final publication approval. [Approval sequ
 4. Obtain the pinned ROBOT jar, Java 21 or later, the pinned Fuseki jar and
    the Neo4j and plugin versions named in the projection guide. Install the
    Python dependencies listed with each command. For an offline rehearsal,
-   pre-stage the RDF store driver's Python dependencies in the uv cache. The
-   projection driver prepares this environment for the Fuseki comparison:
-   `uv run --no-project --with pyoxigraph --with databricks-sql-connector python3 -c 'import pyoxigraph, databricks.sql'`.
+   pre-stage the projection driver's Python dependencies in the uv cache.
+   The driver runs its steps with
+   `uv run -q --no-project --with rdflib --with pyshacl --with neo4j python`
+   and the RDF store script with
+   `uv run -q --no-project --with pyoxigraph python`. To stage them, run
+   `uv run --no-project --with rdflib --with pyshacl --with neo4j python -c 'import rdflib, pyshacl, neo4j'`
+   and `uv run --no-project --with pyoxigraph python -c 'import pyoxigraph'`.
    [Projection prerequisites](README.md#build-the-projection-from-the-verified-package-selection)
    · [Fuseki prerequisites](README.md#rehearse-the-release-in-fuseki)
    · [Neo4j prerequisites](README.md#rehearse-the-projection-in-disposable-neo4j-databases)
@@ -102,9 +106,9 @@ copy logins stay in their separate operator files.
 | --- | --- | --- |
 | 1. Build the projection | Run the file-only projection on the verified package. Keep the output in the directory where it ran. [Indexed build](README.md#build-the-projection-from-the-verified-package-selection) | A passing run and its indexed projection receipt. Keep the manifest and output files with the receipt. |
 | 2. Test the Neo4j load and copy | Start two distinct, empty disposable databases. Run the rehearsal with the pinned plugins and the saved walks. [Neo4j rehearsal](README.md#rehearse-the-projection-in-disposable-neo4j-databases) | The validated load report, source and copy check receipts, saved-walk reports, competency question results and empty post-reset database counts. |
-| 3. Test the Fuseki load and reset | Start a fresh in-memory dataset using the rehearsal command. [Fuseki rehearsal](README.md#rehearse-the-release-in-fuseki) | First-load and repeat-load results, the dataset check, the saved Core question result, reset to zero and server shutdown. |
+| 3. Test the Fuseki load and reset | Start a fresh in-memory dataset using the rehearsal command. [Fuseki rehearsal](README.md#rehearse-the-release-in-fuseki) | `first-load.json`, `check.json`, `repeat-load.json` and `reset.json` from `--work`, and the lines the command prints for the Core question, the reset to zero and the server shutdown. |
 | 4. Test Databricks row encoding | Run the local rehearsal for the same package. [Databricks offline rehearsal](README.md#rehearse-databricks-row-encoding-offline) | Matching RDF hashes for the package and reconstructed Delta rows. |
-| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the saved Neo4j source, Neo4j copy and Fuseki checks. These show the contents before reset. [Content sync](README.md#compare-the-store-check-reports) | The original observations and sync summary. Expect the three disposable stores to read `current` and Databricks to read `missing-observation`. The offline Databricks test supplies no live observation, so the summary exits 1. |
+| 5. Compare available observations | Use the original index, offline projection and Neo4j load report. Pass the saved Neo4j source, Neo4j copy and Fuseki checks. These show the contents before reset. [Content sync](README.md#compare-the-store-check-reports) | The original observations and sync summary. Expect the three disposable stores to read `current` and Databricks to read `missing-observation`. The offline Databricks test supplies no live observation, so the summary exits 1 even when the other three stores match. |
 
 After a failed step, keep its log and check the reported package, store and
 action. Use a new workspace for a restarted file-only run. Check each
@@ -112,7 +116,7 @@ disposable Neo4j store's state after an interrupted write. The Fuseki rehearsal
 stops its own in-memory server. Start a new disposable Fuseki run after a
 failure.
 
-[When a step fails](#when-a-step-fails) lists each command's messages. [How to undo a rehearsal](#how-to-undo-a-rehearsal) says what to clear before a retry.
+[When a step fails](#when-a-step-fails) lists the messages for the common failures of each command. A message the table omits names the input or check that failed. [How to undo a rehearsal](#how-to-undo-a-rehearsal) says what to clear before a retry.
 
 ## Copy the rehearsal commands
 
@@ -157,8 +161,8 @@ After the disposable Neo4j run, set `load_report` to
 `$neo4j_work/projection/projection-report.json`. Compare the saved Neo4j and Fuseki
 checks with that selection. These checks show what the stores held before
 reset. This rehearsal compares the reference graph and explicitly excludes
-both deployment overlays. The command exits 1 because the Databricks
-observation is omitted.
+both deployment overlays. The command omits the Databricks observation,
+so it exits 1 even when the other three stores read `current`.
 
 ```sh usage=ds_business_process/batches/B72-release-package-inputs/sync_store_reports.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyoxigraph==0.5.13 python -B \
@@ -220,9 +224,11 @@ and owner-environment evidence are release requirements.
 
 No rehearsal command writes to the checkout or the bundle. Each command that
 takes `--out` or `--work` creates that directory itself and stops if it
-already exists. Its parent directory must exist. Three commands write
-nothing to disk and print a JSON report on standard output. Save that
-output with the rehearsal log.
+already exists. Its parent directory must exist. The setup check, the
+Databricks rehearsal and the comparison print a JSON report on standard
+output and leave no files. Save that output with the rehearsal log. The
+Databricks rehearsal writes nothing to disk. The setup check and the
+comparison copy files to a temporary folder and delete it when they end.
 
 | Step | Writes to | Files it leaves |
 | --- | --- | --- |
@@ -231,20 +237,23 @@ output with the rehearsal log.
 | Rehearse Neo4j | The `neo4j` database on the source server and on the target server, and the new `--work` directory. With `--fuseki-jar`, it also starts a disposable in-memory Fuseki dataset for the saved walks. The command writes copies of the two login files to a temporary `driver-` folder in `--work` and deletes that folder when it ends. | `plugins/`, `indexed-inputs/`, `neo4j-run.json`, `neo4j-source-check.json`, `neo4j-copy-check.json` and `projection/`. `projection/` holds the projection outputs, `projection-report.json`, `model-review.json` and `model-review-target.json`. With `--fuseki-jar`, the command also leaves `walks.json`, `fuseki.log`, any files the Fuseki server writes under `runtime/`, and `explore-report.json` and `explore-report-target.json` in `projection/`. It writes `rehearsal.json` last, after it resets both databases. |
 | Rehearse Fuseki | An in-memory dataset named `dsbp-test-` and a random suffix, on a free loopback port. The server uses `runtime/` in `--work` as its base folder. | `fuseki.log`, `first-load.json`, `check.json`, `repeat-load.json`, `reset.json` and any files the server writes under `runtime/`. |
 | Rehearse Databricks row encoding | Standard output only. The command reads local files and opens no connection. | None. |
-| Compare the store check reports | Standard output only. The command compares saved reports and opens no store connection. | None. |
+| Compare the store check reports | Standard output only. The command compares saved reports and opens no store connection. It copies the staged skills and their receipt to a temporary `verified-neo4j-check-` folder, and deletes that folder when it ends. | None. |
 
 ## When a step fails
 
-Each command prints one line on standard error and stops with exit 1,
-except where the table gives another status. Keep that line, the exit
-status and the step's log. In the messages, `<role>` is `source` or
+When a command stops on an error, its last line on standard error is the
+message, and it exits 1, except where the table gives another status. A
+missing or unknown option prints the command's usage and exits 2. Keep
+the message, the exit status and the step's log. In the messages, `<role>` is `source` or
 `target`, and the other angle brackets mark a value the command fills in.
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | `Install <package>==<version> for the store rehearsals.` or `Use <package>==<version> for the store rehearsals. Found <version>.` | The setup check ran without a pinned Python package. | Run the setup check with the `--with` pins in [Check the local rehearsal setup](#check-the-local-rehearsal-setup). |
-| `Use Java 21 or later for the store rehearsals.` | `java -version` reported a version below 21, or no version. | Put Java 21 on the command path. [Prepare a Windows workstation](#prepare-a-windows-workstation) step 3 covers Windows. |
-| `The projection tools and skills must match the source commit selected by the index.` or `The projection tools differ from the selected source commit.` | The checkout's scripts differ from the commit that the package index names. | Use a clean checkout of the source commit named in the index. |
+| `Use Python 3.11 or later.` | The setup check ran under a Python older than 3.11. | Set `UV_PYTHON` to Python 3.11 or later, as [Prepare a Windows workstation](#prepare-a-windows-workstation) step 2 describes. |
+| `Use Java 21 or later for the store rehearsals.` | `java -version` reported a major version below 21, or a first line the check cannot read as `version "N"`. | Put Java 21 on the command path. [Prepare a Windows workstation](#prepare-a-windows-workstation) step 3 covers Windows. |
+| `<tool> did not report a version.`, `Command failed with exit <status>: <tool>.` or `Timed out while checking <tool>.` | `java -version`, `git --version` or `uv --version` printed nothing, failed, or took more than 10 seconds. | Run that command in the same shell and repair the installation it shows. |
+| `The projection tools and skills must match the source commit selected by the index.`, `The projection tools differ from the selected source commit.` or `The skill recipe differs from the selected source commit.` | The first message comes from the setup check. It means the checkout's projection tools or its skills receipt differ from those in the commit that the package index names. The other two come from the projection build. The second means the projection tools differ. The third means the skills receipt differs. | Use a clean checkout of the source commit named in the index. |
 | `Use the projection reference profile committed with the package index.` | The `--profile` file differs from the profile in the indexed commit. | Pass `ds_business_process/projection/reference-profile.json` from that checkout. |
 | `The Fuseki jar hash differs from the pinned Jena Fuseki 6.2.0 download.` | The jar is not the pinned download. | Download the pinned jar again. [Fuseki prerequisites](README.md#rehearse-the-release-in-fuseki) |
 | `Use a plugin folder containing only the two pinned Neo4j jars.` or `The pinned APOC and n10s jars are both required.` | The `--plugins` folder holds another jar, or one pinned jar is missing. | Point `plugins` at a folder that holds only the pinned APOC and n10s jars. |
@@ -253,9 +262,11 @@ status and the step's log. In the messages, `<role>` is `source` or
 | An operating system error that the directory already exists | The `--out` or `--work` directory is left from an earlier run. | Use a new directory. Keep the old one with the failed step's log. |
 | `The derived RDF did not pass the projection design checks.` | The projection design checks failed on the derived RDF of the selected package. | Keep `derived/` and the log. Report the package. The selection needs review before a retry. |
 | `Use the offline projection in the directory where it ran.` | `--run` points at a moved or copied projection. | Pass the original `--out` directory of the file-only run. |
-| `A live rehearsal requires --source-env and --target-env.` or `Keep the <role> login outside the release, checkout and other inputs.` | A login file is missing or is stored inside a protected tree. | Pass both login files from a private folder outside the checkout and inputs. |
+| `A live rehearsal requires --source-env and --target-env.` or `Keep the <role> login outside the release, checkout and other inputs.` | A login option is missing, or a login file is stored inside a protected tree. | Pass both login files from a private folder outside the checkout and inputs. |
+| `Invalid <role> login entry on line <number>.`, `Use a nonempty unquoted <role> login value without edge whitespace on line <number>.` or `The <role> login requires NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD and NEO4J_DATABASE.` | A line in the login file has no `=`, names another key or repeats a key, a value is empty, quoted or padded, or one of the four keys is missing. | Copy the [Neo4j login example](neo4j-login.example) and write each of the four entries once, as `KEY=value` without quotes. |
 | `The <role> login requires a loopback Bolt URI with an explicit port.` or `The <role> login must select the disposable neo4j database.` | The login file names another host, no port or another database. | Set `NEO4J_URI` to `bolt://127.0.0.1:` and the server's port. Set `NEO4J_DATABASE` to `neo4j`. |
 | `Use different loopback ports for the source and target.` or `The loopback ports lead to the same Neo4j database.` | Both login files reach one server. | Start two separate disposable servers on different Bolt ports. |
+| `The <role> server must identify its disposable neo4j database.` | The server did not report one database named `neo4j` with an ID. | Check that the login file reaches the disposable server prepared for this rehearsal. Replace the server if it does. |
 | `The <role> Neo4j database was not empty at start.` | The database holds nodes, constraints or user indexes, often from an interrupted run. | Replace the server as [How to undo a rehearsal](#how-to-undo-a-rehearsal) describes. |
 | `The source Neo4j database requires the n10s import and export procedures and APOC batch processing.` or `The target Neo4j database must run without n10s and APOC.` | The plugins are on the wrong server, or missing from the source. | Install the pinned plugins on the source server only, then restart both servers. |
 | `The <role> server must run Neo4j Community 2025.06.2.` or `The source server must run n10s 2025.06.1 and APOC Core 2025.06.2.` | A server or plugin runs another version or edition. | Install the versions named in the message. |
@@ -265,12 +276,13 @@ status and the step's log. In the messages, `<role>` is `source` or
 | `The <role> Neo4j database has unexpected schema. Inspect the disposable database.` or `The <role> Neo4j database still has data or user schema after reset.` | The database has a constraint or index that the rehearsal did not create, or the reset left data. | Inspect the database, keep the log, then undo the rehearsal. |
 | `A rehearsal input or driver report is missing an expected field or value.` | An input file or a projection driver report lacks a field the rehearsal reads. | Check that `--run` is the unchanged output of the file-only run. |
 | `Fuseki stopped during startup with exit <status>.` or `The throwaway Fuseki dataset did not answer.` | The Fuseki server stopped, or did not answer within 30 seconds. | Read `fuseki.log` in the work directory. Check the Java version. |
+| `Fuseki <name> report conflicts with the observed <key>.` | The staged RDF store script returned a load, check or reset report whose `commit`, `preview` or `action` value differs from the rehearsal's own. | Keep the log and the `--work` directory, and report the package. The selection needs review before a retry. |
 | `Fuseki <step> failed. Read <step>.json.` | The first load, the check or the repeat load did not give the expected result. | Read the named report in `--work`. |
 | `The live Core taxonomy question differs from its saved answer.` | The loaded dataset gave a different answer to the Core parent-child question. | Keep the reports and the log. The server stops when the command ends. |
 | `Reset did not prove that it emptied the loaded dataset. Read reset.json.` | The reset failed, or the dataset still held data after it. | Read `reset.json`. The dataset is in memory and goes when the server stops. |
 | The Databricks rehearsal prints its JSON report and exits 1. | The rows did not reconstruct the same RDF, or the row count differs from the dataset. | Keep the report. Its `comparison` field holds the expected and actual hashes and counts. |
 | The Databricks rehearsal prints one line and exits 2. | An input could not be read or verified. | Check `bundle`, `index` and the `--preview` choice. |
-| The comparison exits 1 and `databricks` reads `missing-observation`. | This is the expected result. The offline Databricks test supplies no live observation. | Keep the summary. |
+| The comparison exits 1, `neo4j-source`, `neo4j-copy` and `fuseki` read `current`, and `databricks` reads `missing-observation`. | This is the expected result. The offline Databricks test supplies no live observation. | Keep the summary. |
 | The comparison exits 1 and another store reads `different-selection`, `different-content`, `missing-observation` or `same-database-as-source`. | The saved report came from another package, held other contents, is missing, or both Neo4j reports came from one database. | Check that each report path is the one this run saved. Rerun the store's rehearsal in new directories when the report is wrong. |
 | The comparison prints one line and exits 2. | An input could not be verified or read. | Check the paths of the reports, the projection and the load report. |
 
@@ -293,15 +305,29 @@ setup check, the Databricks rehearsal and the comparison leave no files.
 
 A passing Neo4j rehearsal clears both databases itself. It deletes every
 node and relationship, drops the `n10s_unique_uri` constraint it created,
-and checks that each database has no data, constraints or user indexes. A
-failed run stops before that reset, so the databases keep what it loaded.
-The next run then stops with `The <role> Neo4j database was not empty at start.`
+and checks that each database has no data, constraints or user indexes.
+What a failed run leaves depends on where it stopped:
+
+- A run that stops before the projection driver loads data, for example
+  on an input, login or empty-database check, leaves both databases as
+  they were.
+- A run that stops after the load and before the reset leaves the loaded
+  data in the databases.
+- A run that stops with `The <role> Neo4j database still has data or user schema after reset.`
+  ran the reset on that database, and the reset left data or schema. The
+  other database can still hold the load.
+- A run that stops after both resets, while it writes `rehearsal.json`,
+  leaves both databases empty.
+
+When a database still holds nodes, constraints or user indexes, the next
+run stops with `The <role> Neo4j database was not empty at start.`
 
 **Warning: deleting a Neo4j server folder deletes its database.** Before
 you delete one, check that the login file names a disposable server
 prepared for this rehearsal and no other store.
 
-To clear the Neo4j stores after a failed run, do these steps:
+To clear the Neo4j stores after a failed run that left data or schema,
+do these steps:
 
 1. Stop both disposable servers.
 2. Delete both server folders. Extract two new copies, as step 5 of
@@ -354,7 +380,7 @@ current commands check each part when its evidence is available.
 
 | 1.2 check | Current procedure and evidence |
 | --- | --- |
-| Check Python, libraries, Bash and uv | Follow [Windows workstation setup](#prepare-a-windows-workstation) or the local prerequisites for the operator's platform. Use the exact uv dependency pins specified for each step. Run the [local setup check](#check-the-local-rehearsal-setup) to verify the Python version, rehearsal packages and tool versions. Keep the Windows host rehearsal open until its own checks run. |
+| Check Python, libraries, Bash and uv | Follow [Windows workstation setup](#prepare-a-windows-workstation) or the local prerequisites for the operator's platform. Use the exact uv dependency pins specified for each step. Run the [local setup check](#check-the-local-rehearsal-setup) to verify the Python version, the rehearsal packages and the Java version. It records the Git and uv versions without checking them. Keep the Windows host rehearsal open until its own checks run. |
 | Validate the settings and bind them to the release archive | Verify the selected package index and skills receipt against the checkout. Keep runtime inputs outside the bundle and bind each operation to the verified package and its own target identity. [Setup verification tests](../batches/B72-release-package-inputs/test_check_store_rehearsal_setup.py) |
 | Check Java, ROBOT, Fuseki and the Neo4j plugin archives | The local setup check records Java and the pinned digest of each required archive. The setup tests exercise a changed tool archive and a mismatched checkout. |
 | Check the local and Enterprise Neo4j versions, logins and databases | At the rehearsal, check the two named disposable databases, their identity and relevant runtime versions before writing. Verify the approved Enterprise database in its own [read-only inspection](README.md#inspect-and-clear-a-dedicated-neo4j-database-after-approval) after approval. The first copy additionally requires an empty target. [Rehearsal tests](../batches/B72-release-package-inputs/test_rehearse_neo4j.py) · [First copy](README.md#copy-the-reference-to-an-empty-neo4j-database-after-approval) |
