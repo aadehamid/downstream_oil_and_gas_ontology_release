@@ -30,7 +30,7 @@ The [business glossary](BUSINESS-GLOSSARY.md) defines more terms of the referenc
 | A deployed table, column or view changed, or a new environment | [Keep deployment changes with the deployment](#keep-deployment-changes-with-the-deployment) |
 | New viewers and an intake pack for a new preview index | [Refresh the preview](#refresh-the-preview) |
 | A new bundle that replaces the one readers use | [Check a replacement bundle](#check-a-replacement-bundle) |
-| Local settings and forms from a 1.2 copy | [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2) |
+| Local settings and forms from a 1.2 copy | [Carry local settings forward from 1.2](#carry-local-settings-forward-from-12) |
 | Any change, before you push it | [Check a change before you push](#check-a-change-before-you-push) |
 | A change you want to take back before it is released | [Withdraw a change that is not released](#withdraw-a-change-that-is-not-released) |
 | A section of the 1.2 update guide or upgrade program | [Trace the predecessor upgrade program](#trace-the-predecessor-upgrade-program) and [Trace to the predecessor update guide](#trace-to-the-predecessor-update-guide) |
@@ -191,7 +191,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with pyyaml==6
 
 You are done when the three checks pass and readers have viewer and intake files verified for the proposed index.
 
-Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2).
+Store replacement and recovery require their own target-environment instructions. This procedure compares bundles built with the 1.0 package index. For a move from 1.2, follow [Carry local settings forward from 1.2](#carry-local-settings-forward-from-12).
 
 ## Carry local settings forward from 1.2
 
@@ -263,9 +263,9 @@ predecessor. Use the following checks for a 1.0 replacement.
 | 1.2 upgrade behavior | Current procedure |
 | --- | --- |
 | Verify archive contents, reject unsafe names and compare from the shipped version | Open the approved assembled package in a separate directory. Verify the reviewed index and package files before testing it. Keep the prior selection and compare the proposed package versions with it. Preserve the checked bytes when transferring the bundle. Include the intended platform in the clean rehearsal before distributing it. [Replacement check](#check-a-replacement-bundle) · [Indexed package tests](batches/B72-release-package-inputs/test_b72_release_package_inputs.py) |
-| Classify changed files as tools or local content, and merge changes | Record the differences from the delivered 1.2 source to the team's checkout. Keep this inventory with the previous bundle. For each local difference, record whether it belongs to the deployment, a proposed reference change, or the retained historical copy. Check changed fields or columns with the maintainer before bringing corresponding data or settings forward. The earlier wildcard list describes the 1.2 tool layout. [Local carry-forward](#carry-local-settings-forward-from-1-2) · [Change classification](#classify-the-change-before-editing) |
+| Classify changed files as tools or local content, and merge changes | Record the differences from the delivered 1.2 source to the team's checkout. Keep this inventory with the previous bundle. For each local difference, record whether it belongs to the deployment, a proposed reference change, or the retained historical copy. Check changed fields or columns with the maintainer before bringing corresponding data or settings forward. The earlier wildcard list describes the 1.2 tool layout. [Local carry-forward](#carry-local-settings-forward-from-12) · [Change classification](#classify-the-change-before-editing) |
 | Plan without changing the checkout and check the proposed result | Review the version plan, affected dependency pins and bundle comparison before publishing. Build the candidate separately. Run the full release and read-only checks on the proposed selection. Keep the current issued bundle available throughout. [Version and dependency plan](batches/B72-release-package-inputs/README.md#rehearse-a-version-change) |
-| Resume from a tool tag or restore after a failed check | Keep the original checkout and previous verified package. Use the reviewed source commit and package index as the start of the next comparison. After a failed plan or assembly, retain the evidence and keep readers on their verified bundle. Use the approved recovery procedure if a target already changed. The old automatic merge and local upgrade tags remain part of the frozen workflow. [Store recovery](projection/ontology-stores-runbook.md#trace-the-1-2-store-runner) |
+| Resume from a tool tag or restore after a failed check | Keep the original checkout and previous verified package. Use the reviewed source commit and package index as the start of the next comparison. After a failed plan or assembly, retain the evidence and keep readers on their verified bundle. Use the approved recovery procedure if a target already changed. The old automatic merge and local upgrade tags remain part of the frozen workflow. [Store recovery](projection/ontology-stores-runbook.md#trace-the-12-store-runner) |
 
 ## Trace to the predecessor update guide
 
@@ -303,7 +303,7 @@ The protected 1.2 commit keeps the original commands and worked examples. The tr
 | Add a logical model | Retain the original model export. Declare keys and mapping evidence, then replay the logical-model questions. [Logical Model guide](ontology/logical-model/README.md) |
 | Keep the catalog, the regression and the projection current | Assemble the catalog and replay the questions from the same source commit. Regenerate the verified projection for that package selection. [Assembly and replay](batches/B72-release-package-inputs/README.md) · [Projection guide](projection/README.md) |
 | Keep every store in step | Compare the indexed package with each dedicated test store. Test repeat load, mismatch and reset. Complete target-platform sync under the approved runbook. [Store rehearsals](projection/README.md) |
-| Upgrade the tools from a newer release | Keep the original working copy and compare both selections. Reconcile the approved local settings and in-progress forms. [Carry local settings forward from 1.2](#carry-local-settings-forward-from-1-2) |
+| Upgrade the tools from a newer release | Keep the original working copy and compare both selections. Reconcile the approved local settings and in-progress forms. [Carry local settings forward from 1.2](#carry-local-settings-forward-from-12) |
 | The optional check against this release | Keep the older verified package index and compare package contents to the replacement. Save the comparison before rollout. [Check a replacement bundle](#check-a-replacement-bundle) |
 | The namespace | Retain stable reference identifiers and use the deployment's own namespace for local data. Hosting decisions stay with the release owner. [Change the ontology](README.md#change-the-ontology) |
 | What you can ignore | Use the package index to identify required files for each operation. Keep related receipts and preserve older packages needed for recovery. [Bundle contents](README.md#what-the-bundle-contains) |

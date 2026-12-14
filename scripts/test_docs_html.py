@@ -428,6 +428,55 @@ def test_a_link_to_another_file_stays_relative():
     assert 'href="releases/catalog.ttl"' in page().inline(SRC, "[catalog](releases/catalog.ttl)")
 
 
+@pytest.mark.parametrize("heading, anchor", [
+    ("Carry local settings forward from 1.2", "carry-local-settings-forward-from-12"),
+    ("I. Process structure & navigation", "i-process-structure--navigation"),
+    ("Change a concept's definition", "change-a-concepts-definition"),
+    ("Read `dsbp_graph.py` and *the* [guide](README.md)", "read-dsbp_graphpy-and-the-guide"),
+    ("Keep __bold__ and snake_case", "keep-bold-and-snake_case"),
+    ("`a&amp;b`", "aampb"),                       # a code span is literal text
+    ("See `[a](b)` here", "see-ab-here"),
+    # From github-slugger's test/fixtures.json at commit 3461c435, written out so the test needs no dependency.
+    # A long fixture is cut to the characters named; each keeps the fixture's expected output for them.
+    ("a\u00ad \u200b \u200c \u200db", "a---b"),   # Format: soft hyphen, ZWSP, ZWNJ and ZWJ are removed
+    ("a0 4 8 \u00bc \u0661b", "a0-4-8--\u0661b"),   # Number: the vulgar fraction is removed
+    ("a\u00a6 \u24ba \u24c9b", "a-\u24d4-\u24e3b"),  # Other_Symbol: circled letters are kept, lower cased
+    ("aA \u03a3 \u0130 \u0410b", "aa-\u03c3-i\u0307-\u0430b"),  # Uppercase_Letter: Σ to σ, İ to i and a dot
+    ("a\u0300 \u0305 \u0488b", "a\u0300-\u0305-\u0488b"),  # Mark: marks are kept
+    ("a_ \u203f \u2040 \u2054 \ufe33 \ufe34 \ufe4d \ufe4e \ufe4f \uff3fb",
+     "a_-\u203f-\u2040-\u2054-\ufe33-\ufe34-\ufe4d-\ufe4e-\ufe4f-\uff3fb"),  # Connector_Punctuation, whole
+    ("heading with an _ underscore", "heading-with-an-_-underscore"),  # Characters: underscore
+    ("&#x20;a", "-a"),                            # Characters: initial space, as Markdown "# &#x20;a"
+    ("a\u2028b", "ab"),                          # Line_Separator
+    ("exchange.bind_headers(exchange, routing [, bindCallback])",
+     "exchangebind_headersexchange-routing--bindcallback"),  # Characters: dots, parents, brackets
+    ("\U0001f604 - an emoji", "---an-emoji"),      # Non-ascii: an emoji outside the Basic Multilingual Plane
+])
+def test_github_slug_follows_githubs_rule(heading, anchor):
+    assert b.github_slug(heading) == anchor
+
+
+def test_repeated_anchors_are_numbered_as_github_numbers_them():
+    # github-slugger's "Repetition" fixtures, in order.
+    slugger = b.GithubSlugger()
+    assert [slugger.slug(t) for t in ("echo", "echo", "echo 1", "echo-1", "echo")] == [
+        "echo", "echo-1", "echo-1-1", "echo-1-2", "echo-2"]
+
+
+def test_a_heading_also_answers_to_githubs_anchor():
+    out = page().blocks(SRC, ["## From 1.2", "## From 1.2", "## Plain", "## Plain"])
+    ids = re.findall(r'id="([^"]+)"', out)
+    # The builder's own ids stay; GitHub's spellings (dot dropped, repeats numbered from 1) are added before them.
+    assert ids == ["from-12", "from-1-2", "from-12-1", "from-1-2-2", "plain", "plain-1", "plain-2"]
+    assert '<span id="from-12" style="scroll-margin-top: 64px"></span><h2 id="from-1-2">' in out
+
+
+def test_the_dropped_title_counts_in_githubs_numbering():
+    rendered = page()
+    rendered.untitled(SRC, ["# Plain", "", "## Plain"])
+    assert rendered.github_anchor(SRC, "Plain") == "plain-1"
+
+
 def test_a_comment_is_dropped_and_a_block_quote_kept():
     out = page().blocks(SRC, ["<!-- module: core -->", "> quoted", "> lines"])
     assert "module: core" not in out
