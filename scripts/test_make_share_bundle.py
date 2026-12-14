@@ -8,6 +8,7 @@ valid script that names only shipped files, and CODE-WALKTHROUGH.md names each f
 Run: uv run --with pytest python -m pytest -q scripts/test_make_share_bundle.py
 """
 import fnmatch
+import io
 import os
 import posixpath
 import re
@@ -182,6 +183,122 @@ def test_a_failed_run_leaves_nothing_and_a_second_run_works(tmp_path, monkeypatc
     monkeypatch.setattr(msb.shutil, "copy2", real)
     msb.main(src, dst)
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["shared", "shared.zip"]
+
+
+def release(root, files):
+    """A small release folder: these files, and a check.sh."""
+    for rel, text in {"scripts/check.sh": "echo ok\n", **files}.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
+    return root
+
+
+def workbook(text):
+    """The bytes of a zip-format file, as a workbook is, with text in one member."""
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("xl/sharedStrings.xml", f"<sst><si><t>{text}</t></si></sst>")
+    return data.getvalue()
+
+
+def made(root):
+    return sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
+
+
+def test_a_git_copy_ships_only_the_files_git_tracks(tmp_path, capsys):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    src = release(tmp_path / "release", {"README.md": "# r\n", "kpi_store/runner.py": "x = 1\n"})
+    for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "r"]):
+        subprocess.run(["git", "-C", str(src), *args], check=True, env=env)
+    (src / "kpi_store" / "local_settings.py").write_text("token = 1\n", encoding="utf-8")   # not tracked
+    (src / "README.md").write_text("# r, changed\n", encoding="utf-8")                      # tracked, not committed
+    msb.main(src, tmp_path / "shared")
+    assert made(tmp_path / "shared") == ["README.md", "kpi_store/runner.py", "scripts/check.sh"]
+    assert (tmp_path / "shared" / "README.md").read_text(encoding="utf-8") == "# r, changed\n"
+    assert "not committed, and shipped as they are on disk (1): README.md" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("text", [
+    "/Users/someone/work/x", "C:\\Users\\someone\\x", "c:/users/someone/x", "/home/someone/x", "/private/tmp/x",
+    "/var/folders/ab/x", "D:/Dropbox/x", "~/OneDrive - Company/x", "https://www.dropbox.com/s/abc", "https://1drv.ms/x",
+    "write to someone@gmail.com", "Jane Q Example", "github.com/jqexample/repo"])
+def test_personal_data_stops_the_run_and_nothing_is_written(tmp_path, text):
+    src = release(tmp_path / "release", {"README.md": f"see {text}\n"})
+    out = tmp_path / "out"
+    with pytest.raises(SystemExit, match="personal data in 1 places, so nothing was written.*README.md"):
+        msb.main(src, out / "shared", forbid=["Jane Q Example", "github.com/jqexample"])
+    assert list(out.iterdir()) == []
+
+
+def test_personal_data_inside_a_workbook_or_a_file_name_stops_the_run(tmp_path):
+    src = release(tmp_path / "release", {"kpi-intake/form.xlsx": workbook("ask someone@outlook.com"),
+                                         "kpi-intake/from Dropbox/x.md": ""})
+    with pytest.raises(SystemExit) as stop:
+        msb.main(src, tmp_path / "out" / "shared")
+    assert "kpi-intake/form.xlsx!xl/sharedStrings.xml: a personal e-mail address" in str(stop.value)
+    assert not (tmp_path / "out" / "shared").exists()
+
+
+def test_text_that_only_looks_personal_ships(tmp_path):
+    src = release(tmp_path / "release", {"README.md": (
+        "a folder of your own, such as `/Workspace/Users/` and your sign-in name\n"
+        "do not put these folders into a folder that OneDrive or another sync program copies\n"
+        'git config user.email "kpi-store-operator@example.invalid"; ask pcf_feedback@apqc.org\n'
+        "https://github.com/neo4j/apoc/releases\n"), "kpi-intake/form.xlsx": workbook("no one")})
+    msb.main(src, tmp_path / "shared", forbid=["abc"])   # a word under four characters is left out
+    assert made(tmp_path / "shared") == ["README.md", "kpi-intake/form.xlsx", "scripts/check.sh"]
+
+
+def test_own_words_are_the_git_name_and_e_mail_and_the_origins_github_owner(tmp_path):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    src = release(tmp_path / "release", {})
+    for args in (["init", "-q"], ["config", "user.name", "Jane Q Example"], ["config", "user.email", "jqe@example.invalid"],
+                 ["remote", "add", "origin", "git@github.com:jqexample/release.git"]):
+        subprocess.run(["git", "-C", str(src), *args], check=True, env=env)
+    assert msb.own_words(src, ["Acme Refining", "xy"]) == sorted(
+        ["Acme Refining", "Jane Q Example", "jqe@example.invalid", "github.com/jqexample"])
+
+
+def test_a_zip_that_differs_from_the_folder_stops_the_run(tmp_path, monkeypatch):
+    src = release(tmp_path / "release", {"README.md": "# r\n"})
+    real = shutil.make_archive
+    def short_zip(base, fmt, root_dir, base_dir):
+        name = real(base, fmt, root_dir=root_dir, base_dir=base_dir)
+        with zipfile.ZipFile(name, "a") as z:
+            z.writestr(f"{base_dir}/stray.txt", "not in the folder\n")
+        return name
+    monkeypatch.setattr(msb.shutil, "make_archive", short_zip)
+    with pytest.raises(SystemExit, match="byte for byte, so nothing was written: stray.txt"):
+        msb.main(src, tmp_path / "out" / "shared")
+    assert list((tmp_path / "out").iterdir()) == []
+
+
+def test_replace_puts_the_new_folder_in_place_and_names_the_changes(tmp_path, capsys, monkeypatch):
+    src = release(tmp_path / "release", {"README.md": "# r\n", "kpi_store/runner.py": "x = 1\n", "kpi_store/old.py": ""})
+    dst = tmp_path / "shared"
+    msb.main(src, dst)
+    (src / "kpi_store" / "old.py").unlink()
+    (src / "kpi_store" / "new.py").write_text("", encoding="utf-8")
+    (src / "README.md").write_text("# r, changed\n", encoding="utf-8")
+    before = made(dst), (tmp_path / "shared.zip").read_bytes()
+    real = os.replace
+    def fail_on_the_folder(a, b):
+        if Path(b) == dst and Path(a).parent.name.startswith(".shared-"):   # the new folder, not the old one coming back
+            raise OSError("the folder is open in another program")
+        return real(a, b)
+    monkeypatch.setattr(msb.os, "replace", fail_on_the_folder)
+    with pytest.raises(OSError, match="open in another program"):
+        msb.main(src, dst, replace=True)
+    assert (made(dst), (tmp_path / "shared.zip").read_bytes()) == before   # the folder made before is back
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["release", "shared", "shared.zip"]
+    monkeypatch.setattr(msb.os, "replace", real)
+    capsys.readouterr()
+    msb.main(src, dst, replace=True)
+    out = capsys.readouterr().out
+    assert made(dst) == ["README.md", "kpi_store/new.py", "kpi_store/runner.py", "scripts/check.sh"]
+    assert "replaced the folder made before: 1 files added, 1 removed, 1 changed" in out
+    assert "  added: kpi_store/new.py\n  removed: kpi_store/old.py\n  changed: README.md\n" in out
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["release", "shared", "shared.zip"]
 
 
 @pytest.fixture(scope="module")
