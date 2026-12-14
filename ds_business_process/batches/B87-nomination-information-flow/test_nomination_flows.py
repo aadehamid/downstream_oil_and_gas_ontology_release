@@ -145,12 +145,9 @@ def test_current_core_preserves_migration_and_evidence_invariants(core, precedin
     assert checks.facts_dispositioned(baseline, fact_map, core, rows) == []
     assert checks.only_approved_changed(baseline, core, rows, approvals, ignore) == []
     assert checks.structure(core) == []
-    # These are the known predecessor identity findings in the working graph.
-    # Final release validation must run without exceptions.
-    assert set(checks.company_neutral(core)) == {
-        f"V5: the IRI https://w3id.org/mpc/ontology/modules/core{version} contains 'MPC'"
-        for version in ("", "/2.3.0", "/2.4.0")
-    }
+    # The working graph once kept the predecessor's header and version IRIs; DSBP-DEC-0427 removed them, so the
+    # working Core passes V5 with no exceptions.
+    assert checks.company_neutral(core) == []
     assert checks.evidence(baseline, core, rows) == []
     assert checks.relationships_kept(baseline, core, rows, set(removals)) == []
 
@@ -178,7 +175,10 @@ def test_working_core_has_no_new_taxonomy_failures():
             matches = [pattern for pattern in known if re.fullmatch(pattern, failure)]
             assert len(matches) == 1, failure
             findings[matches[0]] += 1
-    assert findings == known
+    # The untagged creator literal on the predecessor header left the working Core under DSBP-DEC-0427, so one of
+    # the two untagged findings B28 records is gone.
+    untagged, = (pattern for pattern in known if "dcterms:creator" in pattern)
+    assert findings == Counter(known) - Counter({untagged: 1})
 
 
 def test_working_core_is_logically_consistent(core, preceding):

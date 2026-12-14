@@ -16,6 +16,8 @@ import csv
 import importlib.util
 import io
 import re
+import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +26,12 @@ from rdflib import Literal, URIRef
 
 HERE = Path(__file__).resolve().parent
 DSBP = HERE.parents[1]
-CORE = DSBP / "ontology" / "core" / "core.ttl"
+# B18 classified the Core that still carried the predecessor's header. DSBP-DEC-0427 moved the working Core's header
+# and later rewrote these literals, so the tests read the Core at the last revision before that decision.
+PINNED = "29cc98174c48d9b41e47961b6c08174f2fc92129"
+CORE = Path(tempfile.mkdtemp(prefix="b18-core-")) / "core.ttl"
+CORE.write_bytes(subprocess.check_output(["git", "show", f"{PINNED}:ds_business_process/ontology/core/core.ttl"],
+                                         cwd=DSBP.parent))
 CSV = HERE / "kpi-store-literals.csv"
 README = HERE / "README.md"
 CORE_IRI = URIRef("https://w3id.org/mpc/ontology/modules/core")
