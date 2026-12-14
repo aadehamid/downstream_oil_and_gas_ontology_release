@@ -13,7 +13,7 @@ The integration module holds the rules that apply across modules. It defines wha
 | [placement.md](placement.md) (and placement.html) | How to read each kind of placement claim, and the saved answers that check them. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
-Batch B63 recovered the working ontology and shapes from the verified 12-module preview and holds the module's checks. Batch B198 traces the predecessor's Integration terms to their successors. [Integration checks](../../batches/B63-integration/README.md) · [Integration term trace](../../batches/B198-approved-integration-iof/README.md)
+Batch B63 recovered the working ontology and shapes from the verified 12-module preview and holds the module's checks. Batch B198 records what happened to each predecessor Integration term: 9 have successors and 24 were excluded. [Integration checks](../../batches/B63-integration/README.md) · [Integration term trace](../../batches/B198-approved-integration-iof/README.md)
 
 ## Release
 

@@ -15,7 +15,7 @@ Use the measure's identifier to join it to other modules. Follow `isMeasureOf` t
 | [CHANGELOG.md](CHANGELOG.md) | The working change log since the predecessor's kpi module. It still has its pre-release heading and does not list every later decision. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
-Outside this folder, the [Measure identifier map](../../migration/kpi-measure-ids.csv) pairs a key for each measure with its `DSBP-M` notation and IRI. The [term map](../../migration/kpi-term-map.csv) pairs each predecessor KPI term with its new IRI or the reason it left. The [Measure build](../../batches/B35-kpi-module/README.md) gives the construction rules and source checks for the measure definitions. The [Process link build](../../batches/B51-kpi-waiting-links/README.md) shows how the working module applies the approved process link decisions.
+Outside this folder, the [Measure identifier map](../../migration/kpi-measure-ids.csv) pairs a measure key with its `DSBP-M` notation and IRI. It ends at DSBP-M-000175, so it does not cover the later measures in kpi.ttl. The [term map](../../migration/kpi-term-map.csv) pairs each predecessor KPI term with its new IRI or the reason it left. The [Measure build](../../batches/B35-kpi-module/README.md) gives the construction rules and source checks for the measure definitions. The [Process link build](../../batches/B51-kpi-waiting-links/README.md) shows how the working module applies the approved process link decisions.
 
 Use the [primary process query](../../regression/queries/q33b-measure-of-process.rq) to inspect process coverage. Use the [component query](../../regression/queries/q34b-measure-components.rq) to inspect the measures that make up a calculation.
 
@@ -31,4 +31,4 @@ The classification, component, public formula and population links each name the
 
 ## Release
 
-Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The [change log](CHANGELOG.md) in this folder is the working draft. It does not list every decision applied before the release. The manifest lists the decision IDs.
+Release 1.0.0 issued this module as package 1.0.0, from the tag `downstream-ontology-1.0.0`. In the release bundle, the package folder holds the package's own manifest and change log. The working manifest in this folder still marks the package as a release candidate. The package assembly writes the issued manifest. The [change log](CHANGELOG.md) in this folder is the working draft. It does not list every decision applied before the release. The manifest's decision list is also incomplete. The [decision register](../../registers/decision-register.md) holds every decision.

@@ -19,7 +19,7 @@ The reference graph lists the role types and their public sources. The module ha
 
 The [Organization migration batch](../../batches/B31-organization-module/README.md) traces the generalized roles, evidence and worked RACI tests.
 
-[Question 60a](../../regression/queries/q60a-role-types.rq) returns each retained role type and its supporting source, plus an O*NET match where one is recorded.
+[Question 60a](../../regression/queries/q60a-role-types.rq) returns each role type and its supporting source, plus an O*NET match where one is recorded.
 
 ## Responsibility queries
 

@@ -2,7 +2,7 @@
 
 The core module defines the downstream business processes: each process's stable identifier, label, definition, place in the hierarchy, relationships, lifecycle status and sources. Its terms use the namespace `https://w3id.org/ds-bp/ontology/`, and each process has an IRI under `https://w3id.org/ds-bp/ontology/process/`. The tree has two top concepts, Downstream Operations (DSBP-P-000676) and Enabling Functions (DSBP-P-000677). Core depends on no other module, and each of the other 12 module manifests names core as a dependency. The regression's `core` case runs competency questions 1, 2, 8, 18, 38 and 40 against Core alone. [Module guide](../MODULES.md) · [Competency regression](../../regression/README.md)
 
-Start here to find a process and its identifier. Follow that identifier into the other modules to reach a measure, a responsibility, a system capability or a value-stream step. The [process map export](../../process-authority/downstream_process_map.json) lists the same processes for readers who do not query RDF. The [process ID map](../../migration/core-process-map.csv) pairs each predecessor process IRI with its new identifier.
+Start here to find a process and its identifier. Follow that identifier into the other modules to reach a measure, a responsibility, a system capability or a value-stream step. The [process map export](../../process-authority/downstream_process_map.json) lists the same processes for readers who do not query RDF. The [process ID map](../../migration/core-process-map.csv) pairs each predecessor process IRI with its new identifier, or records why the process was excluded.
 
 ## Files
 
