@@ -19,17 +19,17 @@ The reference graph lists the role types and their public sources. The module ha
 
 The [Organization migration batch](../../batches/B31-organization-module/README.md) traces the generalized roles, evidence and worked RACI tests.
 
-[Question 60a](../../regression/queries/q60a-role-types.rq) returns each role type with its label and source, and its `skos:closeMatch` where one is recorded.
+[Question 60a](../../regression/queries/q60a-role-types.rq) asks which role types the reference defines, from which public source, and which O*NET occupation each matches.
 
 ## Responsibility queries
 
-| Query | Result |
+| Query | What it asks |
 |---|---|
-| [Question 3a](../../regression/queries/q03a-raci.rq) | Lists the process, RACI level and named role of each assignment whose process has a taxonomy level. |
-| [Question 3b](../../regression/queries/q03b-assignments-resolve.rq) | Finds assignments whose process has no taxonomy level, whose role has no label, or whose process is a structural anchor. |
-| [Question 4a](../../regression/queries/q04a-no-accountable.rq) | Lists processes with a taxonomy level that are not deprecated, are not structural anchors and have no accountable assignment. |
-| [Question 4b](../../regression/queries/q04b-raci-has-accountable.rq) | Lists processes that have an assignment but no accountable one. |
-| [Question 5](../../regression/queries/q05-roles.rq) | Lists the named roles assigned to each process. |
+| [Question 3a](../../regression/queries/q03a-raci.rq) | Who is Accountable, Responsible, Consulted or Informed for each process? |
+| [Question 3b](../../regression/queries/q03b-assignments-resolve.rq) | Which responsibility assignments fail to resolve to an eligible process and a named role? |
+| [Question 4a](../../regression/queries/q04a-no-accountable.rq) | Which processes have no accountable owner? |
+| [Question 4b](../../regression/queries/q04b-raci-has-accountable.rq) | Which processes with responsibility assignments lack an accountable role? |
+| [Question 5](../../regression/queries/q05-roles.rq) | Which roles take part in each process? |
 
 ## Release
 

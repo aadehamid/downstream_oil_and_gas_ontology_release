@@ -13,7 +13,7 @@ The Lane module classifies selected commercial processes by the office function 
 
 The [Lane migration batch](../../batches/B29-lane-module/README.md) traces the placements, evidence and build inputs from the predecessor.
 
-[Question 9a](../../regression/queries/q09a-lane-processes.rq) lists the placed processes by lane. [Question 9b](../../regression/queries/q09b-thin-lanes.rq) counts placements in each lane, with the smallest counts first.
+[Question 9a](../../regression/queries/q09a-lane-processes.rq) asks which processes sit in each office lane. [Question 9b](../../regression/queries/q09b-thin-lanes.rq) asks which lanes are thin.
 
 ## Release
 

@@ -23,7 +23,7 @@ Use the [primary process query](../../regression/queries/q33b-measure-of-process
 
 Read the construction kind to distinguish a base measure, an aggregate, a ratio or a derived measure. Component records name other measures and their roles, such as numerator and denominator. A published formula belongs with its cited source. Use the unit and additivity when deciding whether values can be rolled up across a reporting dimension.
 
-A population record states what the cited publication includes, excludes or both. Read the scope and source with the boundary. For example, the EIA refiner acquisition cost tables include transportation and other fees paid by the refiner and exclude crude oil bought for the Strategic Petroleum Reserve. That boundary applies to those tables. The [population query](../../regression/queries/q28-measure-population.rq) returns the measure identifier, source and recorded boundaries. An absent population record leaves that boundary unspecified.
+A population record states what the cited publication includes, excludes or both. Read the scope and source with the boundary. For example, the EIA refiner acquisition cost tables include transportation and other fees paid by the refiner and exclude crude oil bought for the Strategic Petroleum Reserve. That boundary applies to those tables. The [population query](../../regression/queries/q28-measure-population.rq) asks what each cited boundary states the measure includes or excludes. An absent population record leaves that boundary unspecified.
 
 ## Record types in projection
 

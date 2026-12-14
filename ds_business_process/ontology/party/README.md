@@ -18,9 +18,9 @@ The module links customer lifecycle stages to Core processes. Its code lists dis
 
 The [Party migration batch](../../batches/B32-party-module/README.md) traces the sources, predecessor term dispositions and checks.
 
-Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) returns the definitions of Party and Customer Account. It returns them only when `transactsThrough` runs from Party to Customer Account and Customer Account is not a subclass of Party.
+Run [question 24a](../../regression/queries/q24a-one-party-many-roles.rq) with both the module and the synthetic examples. The [expected answer](../../regression/answers/q24a-one-party-many-roles.csv) identifies the trader's three role records. [Question 19](../../regression/queries/q19-party-vs-account.rq) asks what a Party is and how it differs from a Customer Account.
 
-[Question 26](../../regression/queries/q26-one-role-per-order.rq) returns a role and party for each order reference and role type that resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.
+[Question 26](../../regression/queries/q26-one-role-per-order.rq) asks, for each order and named role type, which recorded role and party resolve uniquely. Use a graph scoped to the source that issued the order references. Ask for a specific role, such as Buyer, Invoicee or Payer. If that role is missing or ambiguous, the query leaves that order and role type out of the result.
 
 The package replay checks each Party fixture before merging it with the reference graph. Fixture records use their declared local namespace and can refer to published terms. The Party shapes check assigned code values against the published lists, including assignments whose subject has no declared type. Customer class assignments use the assignable classes. [SHACL list membership](https://www.w3.org/TR/shacl/#InConstraintComponent) · [SKOS Reference](https://www.w3.org/TR/skos-reference/)
 

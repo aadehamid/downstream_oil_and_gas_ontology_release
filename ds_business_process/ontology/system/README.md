@@ -17,7 +17,7 @@ The module uses ISA-95 levels where the source supports a placement. For example
 
 The [System migration batch](../../batches/B30-system-module/README.md) traces how the predecessor inventory maps to reference capabilities.
 
-[Question 6a](../../regression/queries/q06a-systems-for-process.rq) returns each capability, its name and each process it is used in. [Question 6b](../../regression/queries/q06b-processes-for-system.rq) returns the processes that use the Terminal loading automation capability. [Question 69](../../regression/queries/q69-capability-examples.rq) returns each system capability with each example page and that page's label.
+[Question 6a](../../regression/queries/q06a-systems-for-process.rq) asks which system capabilities support each process. [Question 6b](../../regression/queries/q06b-processes-for-system.rq) asks which processes depend on one capability, here terminal loading automation. [Question 69](../../regression/queries/q69-capability-examples.rq) asks which off-the-shelf products are examples of each system capability, and which public page supports each.
 
 ## Structural evidence under review
 

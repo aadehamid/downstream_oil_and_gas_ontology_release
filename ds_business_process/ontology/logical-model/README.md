@@ -141,11 +141,11 @@ The release owner runs the first target load.
 
 ## Replay the questions
 
-Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph `https://w3id.org/ds-bp/ontology/modules/party`. Q53 reads declared keys for entities that describe a customer account. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.
+Load the logical model into the default graph. Q51 reads the Party vocabulary from the named graph `https://w3id.org/ds-bp/ontology/modules/party`. [Q53](../../regression/queries/q53a-logical-customer-keys.rq) reads the declared key attributes in list order. Supply the model's property shapes and referenced controlled terms in the default graph for Q54a and Q54b. Check that the input contains declared attributes before interpreting an empty Q54b result.
 
-Q55a leaves the implementation cell blank when the model records no link. Its kind cell is blank unless the target is typed `dsbp:Table` or `dprod:DataProduct`. Q55b lists entities without an implementation link. Check that the input contains entities before interpreting an empty Q55b result. [Logical Model tests and evidence](../../batches/B61-logical-model/README.md) · [Package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions)
+Q55a leaves the implementation cell blank when the model records no link. Its kind cell is blank unless the target is typed `dsbp:Table` or `dprod:DataProduct`. [Q55b](../../regression/queries/q55b-not-implemented.rq) asks which logical entities have no recorded implementation. Check that the input contains entities before interpreting an empty Q55b result. [Logical Model tests and evidence](../../batches/B61-logical-model/README.md) · [Package rehearsal](../../batches/B72-release-package-inputs/README.md#run-the-package-questions)
 
-Q73 uses a separate synthetic fuel traceability example. It reads each transaction's operator, consignment and energy, and the proof of sustainability and certificate behind it. The query uses the example's local namespace. A deployment that adapts the query must replace those terms with its own. [Q73](../../regression/queries/q73-fuel-sustainability-evidence.rq) · [Fuel sustainability fixture](../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl)
+Q73 uses a separate synthetic fuel traceability example. It asks which operator recorded the consignment transaction, with what energy and sustainability evidence. The query uses the example's local namespace. A deployment that adapts the query must replace those terms with its own. [Q73](../../regression/queries/q73-fuel-sustainability-evidence.rq) · [Fuel sustainability fixture](../../batches/B61-logical-model/fixtures/fuel-sustainability-evidence.ttl)
 
 ## Release
 
