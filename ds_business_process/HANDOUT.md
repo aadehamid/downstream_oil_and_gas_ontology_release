@@ -13,7 +13,7 @@ Find your case in the table, then follow what its row names, from its first step
 | Your case | How you know it | Follow |
 | --- | --- | --- |
 | Look up a process, measure or relationship | You have an assembled bundle with the folders `viewer/` and `horoi_viewer/` | Open `viewer/index.html` or `horoi_viewer/index.html` in a browser. Check the source commit and package versions that the page shows. [Viewer guide](batches/B69-offline-viewer/README.md) |
-| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5. Steps 2 and 4 need the source checkout and the assembled bundle. If you have only the shared intake folder, do steps 1 and 3. Then move the filled form to `2-ready-for-check` for the architect to check, as the folder's `READ-ME.txt` says |
+| Request a change | You have the bundle's `intake/` folder or your team's shared intake folder | [Request an ontology change](#request-an-ontology-change), steps 1 to 5. Step 1 needs the update guide from the source checkout. Steps 2 and 4 need the source checkout and the assembled bundle. If you have only the shared intake folder, choose your form from `how-to-use-the-form.html` in its `the-form` folder, and do step 3. Then move the filled form to `2-ready-for-check` for the architect to check, as the folder's `READ-ME.txt` says |
 | Build a preview from source | You have a clean Git checkout of the source commit, and no assembled preview of it | [Assemble and check the preview](#assemble-and-check-the-preview) |
 | Compare an updated bundle with the one you use | You received a new bundle, and you still have the bundle that you use | [Check a replacement bundle](HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 | Carry intake settings forward from 1.2 | Your team changed the intake settings of a 1.2 checkout | [Carry local settings forward from 1.2](HOW-TO-UPDATE.md#carry-local-settings-forward-from-1-2) |
@@ -96,7 +96,7 @@ These steps build a file preview from the source commit and check it. No step op
      --source "$bundle" --index "$bundle/package-index.json" --out "$bundle/horoi_viewer"
    ```
 
-   Run each command again with `--check`. The check compares the pages, the build record and the notices without rewriting them.
+   Run each command again with `--check`. The first check compares its page. The second compares `index.html`, `build.json`, `LICENSE.txt` and `NOTICE.txt`. Neither check rewrites those files.
 
    You are done when both builds and both checks end without an error.
 
