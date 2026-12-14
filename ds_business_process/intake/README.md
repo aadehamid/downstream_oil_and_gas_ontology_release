@@ -7,8 +7,7 @@ packages. Both commands run on local files.
 
 If you start from the release ZIP, get the source checkout first. This guide's
 commands call scripts under `ds_business_process/` in the source checkout. To
-get it, clone the repository and check out the tag `downstream-ontology-1.0.0`,
-from which release 1.0.0 was issued.
+get it, clone the repository and check out the tag `downstream-ontology-1.0.0`.
 
 ## Build the pick lists
 
