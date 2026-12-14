@@ -21,7 +21,7 @@ AT_REVISION = HISTORY["HISTORY"]["AT_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 
 
-def test_build_reproduces_current_core(tmp_path):
+def test_build_reproduces_the_reviewed_revision_outputs(tmp_path):
     outputs = {flag: tmp_path / path.name for flag, path in B263_FILES.items()}
     parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**parameters), canonical_end=True)

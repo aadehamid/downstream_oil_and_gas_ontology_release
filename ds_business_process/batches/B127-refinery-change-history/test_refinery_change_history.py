@@ -21,7 +21,7 @@ REPO = HELPER["REPO"]
 BASELINE = HELPER["BASELINE"]
 OLD_PROCESS = Namespace("https://w3id.org/mpc/ontology/process/")
 PROCESS = Namespace("https://w3id.org/ds-bp/ontology/process/")
-# The working Core's header moved from the predecessor IRI to the release IRI (DSBP-DEC-0427).
+# The working Core's header moved from the predecessor IRI to the release IRI (B268).
 SCHEME = URIRef("https://w3id.org/ds-bp/ontology/modules/core")
 DS = Namespace("https://w3id.org/ds-bp/ontology/")
 SUCCESSOR = (HERE / "README.md").relative_to(REPO).as_posix()

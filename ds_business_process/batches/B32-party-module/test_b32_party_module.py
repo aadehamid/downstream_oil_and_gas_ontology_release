@@ -56,7 +56,7 @@ PARTY_DIR = DSBP_ROOT / "ontology" / "party"
 MIGRATION = DSBP_ROOT / "migration"
 SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
 TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
-# B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2. Since DSBP-DEC-0427 the working Core's creator is an agent, not
+# B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2. Since B268 the working Core's creator is an agent, not
 # the untagged literal TX-3 counted, so one of TX-3's two is gone.
 CORE_TAXONOMY_FAILS = 3
 # The 19 lifecycle links (research, "Party lifecycle links: all 19 are re-pointed"), as stage -> new processes.

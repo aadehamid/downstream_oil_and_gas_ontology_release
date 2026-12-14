@@ -12,7 +12,9 @@ Before the dialog, the owner gave this instruction:
 
 Question:
 
-> Core and market data quote the predecessor company (MPC, MPLX) in skos:example, and System names vendor products (AVEVA PI System, LexisNexis). The current check allows this. What should a company-agnostic reference do?
+> Core and market data quote [the predecessor company and its partnership] in skos:example, and System names [two vendor products]. The current check allows this. What should a company-agnostic reference do?
+
+The quoted question is edited to remove company and product names. The owner's words and the chosen option are verbatim.
 
 Chosen option:
 

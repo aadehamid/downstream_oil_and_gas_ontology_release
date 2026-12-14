@@ -56,7 +56,7 @@ OLD_QUERIES = REPO / "business_architecture" / "ontology" / "regression" / "quer
 MODULE_DIR = DSBP_ROOT / "ontology" / "organization"
 MIGRATION = DSBP_ROOT / "migration"
 TAXONOMY = REPO / "skills" / "ontology" / "scripts" / "check_taxonomy.py"
-# B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2. Since DSBP-DEC-0427 the working Core's creator is an agent, not
+# B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2. Since B268 the working Core's creator is an agent, not
 # the untagged literal TX-3 counted, so one of TX-3's two is gone.
 CORE_TAXONOMY_FAILS = 3
 RACI_QUERIES = b31.RACI_QUERIES
@@ -772,7 +772,7 @@ def test_o9_the_raci_queries_answer_on_the_new_prefix(module, core, name):
     old = (OLD_QUERIES / f"{name}.rq").read_text(encoding="utf-8")
     assert "w3id.org/mpc" not in new
     old_rows = {str(r[0]) for r in g.query(old)}
-    # 1.2's prefixes find nothing in the new graph. Since DSBP-DEC-0427 the working Core's processes are no longer in
+    # 1.2's prefixes find nothing in the new graph. Since B268 the working Core's processes are no longer in
     # 1.2's scheme either, so q04a, which once listed every process as lacking an accountable role, finds none.
     assert old_rows == set()
     got = {tuple(str(v) for v in row) for row in g.query(new)}

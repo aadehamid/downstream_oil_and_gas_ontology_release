@@ -1,4 +1,4 @@
-"""Give the working Core the release identity that packaging gave only its staged copy (DSBP-DEC-0427)."""
+"""Give the working Core the release identity that packaging gave only its staged copy, as issued in 1.0.0."""
 
 import argparse
 from pathlib import Path
