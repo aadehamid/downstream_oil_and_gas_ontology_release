@@ -12,6 +12,7 @@ A patch release that adds and updates documents. The ontology and the module pac
 - [patch] **Predecessor trace.** A new page lists every section that maps a 1.2 document, program, setting or record to its place in 1.0, so a reader who starts from 1.2 finds them in one place.
 - [patch] **Module pages.** All 13 module pages now share one shape, and core, integration and transport-mode gain a page, so a reader finds the same facts in the same place for every module.
 - [patch] **Operator handout.** The handout is rewritten as numbered steps for assembling the preview, requesting a change, rehearsing a store load and refreshing the files people use, so an operator can follow each task in order.
+- [patch] **Update guide.** The update guide gives numbered steps, a table of the words it uses and a test to run before you push, so a maintainer can take a change from request to check without guessing.
 
 ## 1.0.0 (2026-12-10)
 
