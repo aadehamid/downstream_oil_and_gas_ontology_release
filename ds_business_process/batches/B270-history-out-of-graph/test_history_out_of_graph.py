@@ -21,7 +21,7 @@ HISTORY = runpy.run_path(str(HERE.parent / "B269-company-neutral-text/test_compa
 RELEASE_FILES = HISTORY["B269_FILES"]
 BEFORE = HISTORY["B269_REVISION"]
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
-MODULES = ("lane", "organization", "party", "value-stream")
+MODULES = ("kpi", "lane", "organization", "party", "system", "value-stream")
 DSBP = "https://w3id.org/ds-bp/ontology/"
 
 
@@ -75,9 +75,10 @@ def test_module_notes_that_leave_are_kept(module):
     relative = f"ontology/{module}/{module}.ttl"
     _, gone, added = graph_diff(to_isomorphic(revision_graph(relative)),
                                 to_isomorphic(Graph().parse(PROJECT / relative)))
-    rewritten = {(s, p) for s, p, _ in added}
     kept = {as_triple(row) for row in read_rows("module-history-notes.csv") if row["module"] == module}
-    assert kept and {triple for triple in gone if triple[:2] not in rewritten} == kept
+    # A rewritten literal is kept too, so its old text stays on record.
+    assert kept and set(gone) == kept
+    assert {(s, p) for s, p, _ in added} <= {(s, p) for s, p, _ in gone}
     assert all(isinstance(value, Literal) for _, _, value in gone | added)
     assert HERE.name in INPUTS[module]
 

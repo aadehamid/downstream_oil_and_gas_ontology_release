@@ -6012,7 +6012,7 @@ m:DSBP-M-000022 a skos:Concept,
     skos:topConceptOf dsbp:ConstructionKind .
 
 <https://w3id.org/ds-bp/ontology/modules/kpi> a owl:Ontology ;
-    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence; the kpi module of a predecessor ontology, was a lead, and the migration map pairs each of its terms with its successor."@en ;
+    dcterms:description "Definitions of the measures downstream oil and gas companies, regulators and standards use, never their values. Each measure has one nature (what kind of number it is) and one or more roles (what it is used for); being a typical KPI is a role, not a kind. Each measure names what it is built from and the process whose work it counts. A company designates its own KPIs, targets and owners in its company layer. Built from public evidence; the kpi module of a predecessor ontology was a lead, and the migration map pairs each of its terms with its successor."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: KPI"@en .
 
