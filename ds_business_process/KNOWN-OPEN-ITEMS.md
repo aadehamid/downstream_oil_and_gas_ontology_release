@@ -1,6 +1,6 @@
 # Known open items
 
-Release 1.0.0 was issued on 2026-12-10 from the tag `downstream-ontology-1.0.0`, with all 13 packages at version 1.0.0. DSBP-DEC-0418 authorized publication. This page lists the work that stays open after that release. Each row names the record that holds the detail. Where a row and its record differ, the record wins.
+Release 1.0.0 is the tag `downstream-ontology-1.0.0`, which points at commit `8faef34e`, dated 2026-12-11. Its 13 package manifests record version 1.0.0 and the issue date 2026-12-10. The GitHub release was published on 2026-12-12, and DSBP-DEC-0418 authorized publication. This page lists the work that stays open after that release. Each row names the record that holds the detail. Where a row and its record differ, the record wins.
 [Operator handout](HANDOUT.md) · [Update guide](HOW-TO-UPDATE.md) · [Release acceptance criteria](GOAL.md) · [Decision register](registers/decision-register.md)
 
 ## Release checks and rehearsals
@@ -16,6 +16,7 @@ The release closed the package, repository, store rehearsal, shared skill and re
 | Online qSKOS checks | Run the deferred Broken Links and Missing In-Links checks. The other qSKOS findings are accepted release exceptions, and any change to their scope needs review. | [qSKOS exception record](research/qskos-1.0-exceptions.json) · DSBP-DEC-0406 |
 | OOPS! stock checks P06 and P41 | The release's OOPS! scan reported no critical pitfall. Its P06 and P41 checks did not finish, and offline controls stood in for them: a subclass cycle check for P06 and the package rights check for P41. Rerun both checks when the tool completes them. | The release's validation receipt · [Design acceptance criteria](GOAL.md) |
 | Module SSSOM mappings | Core, KPI, Organization and Party carry mapping files. For each other module, confirm whether a surveyed standard fits, then add its mappings or record why none applies. | [Survey register](foundations/survey-register.md) · [Design acceptance criteria](GOAL.md) |
+| Competency questions without an answer | Locked questions 17, 30, 36, 56, 57, 58, 62 and 70 are known gaps: no replay query answers them in full. Question 39 is partial, because its `q39-downstream` query passes only when it returns no rows. The owner decided on 2026-12-14 to mark it partial. The replay also has no query for locked questions 61, 63, 64, 65 and 68. Write and register a query for each gap, or record why the ontology cannot answer it. | [Competency questions](foundations/competency-questions.md) · [Regression guide](regression/README.md) |
 | Intake clients | The browser check runs the offline form in Chrome or Edge. Test the form and workbook on the clients each deployment uses. | [Rehearse the browser form](intake/README.md#rehearse-the-browser-form) · [Viewer checks](batches/B69-offline-viewer/README.md) |
 
 ## Store and deployment gaps
