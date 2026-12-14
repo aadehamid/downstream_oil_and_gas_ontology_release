@@ -221,7 +221,7 @@ def all_pages():
         out.append(spec)
     for source, lead in {
         "registers/README.md": "Find the decision, source, coverage and check registers and what writes each one.",
-        "research/README.md": "Find the evidence notes, their status and the module or batch each supports.",
+        "research/README.md": "Find the evidence notes, their status and what each supports.",
     }.items():
         scope = "DS_Business_Process records"
         spec = single(f"ds_business_process/{source}", lead, scope=scope)
