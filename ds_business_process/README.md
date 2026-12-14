@@ -2,7 +2,7 @@
 
 DS_Business_Process is a reference ontology for downstream oil and gas. It describes common business processes, the measures used to understand them, and the roles, systems, data products and market definitions they use. A deployment supplies its own organization, operating rules, system installations and data bindings.
 
-Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the date 2026-12-10. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
+Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the issue date 2026-12-10. The GitHub release was published on 2026-12-12. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
 
 To run or change the release, follow the [operator handout](HANDOUT.md). To see the ontology first, open one of the offline viewers. To request a measure or a change, start in the bundle's `intake/` folder.
 
@@ -50,21 +50,10 @@ Two scripts check the repository. CI runs the same scripts on Linux and on Windo
 
 | Script | When to run it |
 | --- | --- |
-| `scripts/check-dsbp.sh` | Before you push a change whose files are all under `ds_business_process/`. `scripts/lane.sh` names this lane `dsbp`. |
-| `scripts/check.sh` | Before you push any other change, and on the final commit of a release. |
+| `scripts/check-dsbp.sh` | Before you push a change for which `scripts/lane.sh` prints `dsbp`. Every file of such a change is under `ds_business_process/`, none is straight in `ds_business_process/batches/`, and none is a pytest setting. |
+| `scripts/check.sh` | Before you push a change for which `scripts/lane.sh` prints `full`, and on the final commit of a release. |
 
-Run the script for your change from the repository's top folder:
-
-```bash run=slow
-bash scripts/check-dsbp.sh
-```
-
-```text expect
-...
-the scoped DS_Business_Process checks passed; the full check is scripts/check.sh
-```
-
-The last line says that every scoped check passed. `bash scripts/check.sh` runs the full check and ends with `all checks passed`. [Release checks](validation/README.md)
+Run the script for your change from the top folder of a Git checkout. `bash scripts/check-dsbp.sh` ends with `the scoped DS_Business_Process checks passed; the full check is scripts/check.sh`. `bash scripts/check.sh` ends with `all checks passed`. Both need the protected predecessor commit in the checkout's history, because the migration tests compare against it. [Release checks](validation/README.md)
 
 ## Change the ontology
 
