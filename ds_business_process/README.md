@@ -2,7 +2,9 @@
 
 DS_Business_Process is a reference ontology for downstream oil and gas. It describes common business processes, the measures used to understand them, and the roles, systems, data products and market definitions they use. A deployment supplies its own organization, operating rules, system installations and data bindings.
 
-Release 1.0 is in development. The [release goal](GOAL.md) defines the checks and approval required before issue. The [build status](BUILD-STATUS.md) records the work to date. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
+Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the issue date 2026-12-10. The GitHub release was published on 2026-12-12. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
+
+To run or change the release, follow the [operator handout](HANDOUT.md). To see the ontology first, open one of the offline viewers. To request a measure or a change, start in the bundle's `intake/` folder.
 
 ## Use the ontology
 
@@ -20,7 +22,10 @@ Release 1.0 is in development. The [release goal](GOAL.md) defines the checks an
 | Path | Contents |
 | --- | --- |
 | `releases/` | Versioned RDF packages, shapes, module catalogs and the collection catalog. Each package manifest names its files, hashes and dependencies. |
-| `preview-index.json` | The file inventory and source commit for a preview. An issued package uses `package-index.json`. |
+| `preview-index.json` | The file inventory and source commit for a preview. |
+| `package-index.json` | The file inventory, hashes and source commit of an issued bundle. |
+| `release-approval.json` | The owner's approval of the issued bundle, with the decision that records it. |
+| `process-authority/` | The process map, office lanes and value streams exported as JSON, with the schema of the value-stream files. |
 | `viewer/` and `horoi_viewer/` | The two offline viewers. Horoi's licence and notice sit beside its page. |
 | `intake/` | The browser form, workbook, answer schema, and guides for users and architects. |
 | `projection/offline/` | The retained inference output and its build receipt from the file-only projection run. |
@@ -35,9 +40,20 @@ The RDF packages are the reference copy. A store holds a validated copy or proje
 
 Use a clean checkout of the source commit, Git, uv and Python 3.11 or later. Keep store settings, credentials and run outputs outside the source checkout and assembled bundle. The assembly instructions pin the Python dependencies. The assembly checks the module packages and the combined shapes. The replay checks the selected graphs against the saved competency answers. Both steps run without a graph store. [Assembly and replay commands](batches/B72-release-package-inputs/README.md)
 
-The preview assembler writes `preview-index.json`. Pass that index and `--preview` to the [viewer builds](batches/B69-offline-viewer/README.md), [intake builds](intake/README.md) and [file-only projection and retention](projection/README.md). For the projection, use the Java and pinned ROBOT version documented in that guide. Stage the skills first from a separate checkout of the maintained skills repository at the pinned commit. Copy the staged skills and the matching receipt into the preview. The four retained tools from the predecessor still need a rehearsal. [Skill staging](batches/B71-skill-bundle/README.md)
+The preview assembler writes `preview-index.json`. Pass that index and `--preview` to the [viewer builds](batches/B69-offline-viewer/README.md), [intake builds](intake/README.md) and [file-only projection and retention](projection/README.md). For the projection, use the Java and pinned ROBOT version documented in that guide. Stage the skills first from a separate checkout of the maintained skills repository at the pinned commit. Copy the staged skills and the matching receipt into the preview. The skill bundle also stages three tools carried over from the predecessor. [Skill staging](batches/B71-skill-bundle/README.md)
 
-Use the [dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change) to see which packages a module change affects. Follow the lane selected by `scripts/lane.sh`. The full lane covers changes outside the ontology folder, shared batch machinery and pytest configuration. Run the full release checks on the final source commit. Start CI with the `stores` input enabled to include the live-store tests. The [open items](KNOWN-OPEN-ITEMS.md) record checks and rehearsals still due. The source checkout includes the protected predecessor needed by the migration tests. [Release checks](validation/README.md)
+Use the [dependency report](batches/B72-release-package-inputs/README.md#check-the-impact-of-a-module-change) to see which packages a module change affects. Follow the lane selected by `scripts/lane.sh`. [Run the checks](#run-the-checks) says which script each lane runs. Run the full release checks on the final source commit. CI's `stores` input runs the predecessor's store procedures only. The [store runbook](projection/ontology-stores-runbook.md) rehearses the stores for this release. The [open items](KNOWN-OPEN-ITEMS.md) record checks and rehearsals still due. The source checkout includes the protected predecessor needed by the migration tests. [Release checks](validation/README.md)
+
+## Run the checks
+
+Two scripts check the repository. CI runs the same scripts on Linux and on Windows.
+
+| Script | When to run it |
+| --- | --- |
+| `scripts/check-dsbp.sh` | Before you push a change for which `scripts/lane.sh` prints `dsbp`. Every file of such a change is under `ds_business_process/`, none is straight in `ds_business_process/batches/`, and none is a pytest setting. |
+| `scripts/check.sh` | Before you push a change for which `scripts/lane.sh` prints `full`, and on the final commit of a release. |
+
+Run the script for your change from the top folder of a Git checkout. `bash scripts/check-dsbp.sh` ends with `the scoped DS_Business_Process checks passed; the full check is scripts/check.sh`. `bash scripts/check.sh` ends with `all checks passed`. Both need the protected predecessor commit in the checkout's history, because the migration tests compare against it. [Release checks](validation/README.md)
 
 ## Change the ontology
 
@@ -46,6 +62,12 @@ Start with the [build and vocabulary guides](best-practices/README.md) and the c
 The reference term namespace uses `https://w3id.org/ds-bp/ontology/`. These working identifiers establish term identity. The release owner approves namespace hosting. The identifiers stay stable through changes of label or placement.
 
 The [source inventory](registers/sources.csv) lists the publications and publishers. The [source summary](registers/sources.md) explains the remaining flags. Module graphs carry the rights statements and the bundle includes the APQC and viewer notices. [Rights check](batches/B75-release-rights/README.md)
+
+## Who to ask
+
+Send questions about a reference term to the maintainer of the module that owns it. Send questions about a deployment to that deployment's maintainer. Send release decisions and guide defects to the release owner.
+
+## Sources and research
 
 Working research cited under `research/` stays in the project's working files because it discusses the internal 1.2 baseline. The reference graphs carry the public sources the build uses. The definition batch includes its company-neutral [evidence register](batches/B5-definitions/changes.csv).
 

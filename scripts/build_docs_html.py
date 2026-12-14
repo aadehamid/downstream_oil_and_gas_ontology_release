@@ -162,7 +162,8 @@ def all_pages():
         out.append(single(src, f"The {m} folder of the ontology build: what it holds, "
                           "how it is built and checked, and its releases.", scope="Module"))
     for source, lead in {
-        "README.md": "Use, build and validate the downstream ontology preview.",
+        "README.md": "Use, build and validate the downstream ontology release.",
+        "CHANGELOG.md": "What each release of the downstream ontology contains.",
         "ONTOLOGY-GUIDE.md": "Follow the process, measurement and evidence graphs from definition through deployment.",
         "best-practices/README.md": "Find the working guides for modeling and validating the ontology.",
     }.items():
