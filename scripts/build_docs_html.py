@@ -183,6 +183,7 @@ def all_pages():
     out.append(vocabulary_guide)
     for source, lead in {
         "HANDOUT.md": "Use the viewers, check a preview, and rehearse a store load.",
+        "PREDECESSOR-TRACE.md": "Find where each part of the 1.2 release went in 1.0.",
         "KNOWN-OPEN-ITEMS.md": "Review the evidence and decisions still needed for a release.",
         "HOW-TO-UPDATE.md": "Route ontology changes and validate them against the selected packages.",
         "BUSINESS-GLOSSARY.md": "Find the current meaning of terms used in ontology guides and requests.",
