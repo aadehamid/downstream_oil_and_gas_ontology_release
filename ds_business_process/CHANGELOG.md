@@ -13,6 +13,7 @@ A patch release that adds and updates documents. The ontology and the module pac
 - [patch] **Module pages.** All 13 module pages now share one shape, and core, integration and transport-mode gain a page, so a reader finds the same facts in the same place for every module.
 - [patch] **Operator handout.** The handout is rewritten as numbered steps for assembling the preview, requesting a change, rehearsing a store load and refreshing the files people use, so an operator can follow each task in order.
 - [patch] **Update guide.** The update guide gives numbered steps, a table of the words it uses and a test to run before you push, so a maintainer can take a change from request to check without guessing.
+- [patch] **Heading links.** Each heading on a generated page also answers to the anchor GitHub gives it, and the guides link with that spelling, so a link to a section works both on GitHub and in the HTML pages.
 
 ## 1.0.0 (2026-12-10)
 
