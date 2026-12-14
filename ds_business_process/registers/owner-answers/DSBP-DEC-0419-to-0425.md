@@ -22,7 +22,11 @@ The owner asked:
 
 > So when we say ZIP we will build the zip from 1.0.1 Does this also mean we will have a new branch with 1.0.1?
 
-The agent said that 1.0.1 would be a tag on `ds-business-process/1.0`, with no new branch. The owner then asked for validation on Windows:
+The agent answered:
+
+> No, 1.0.1 doesn't need a new branch. It will be a tag on `ds-business-process/1.0`, the same way 1.0.0 is.
+
+The owner then asked for validation on Windows:
 
 > We should also validate that things run on Windows as well. Since Windows is the target system. Makes sesne?
 
@@ -45,8 +49,14 @@ The owner then said they were going to bed and asked for an unattended run:
 
 > I am heading to bed. That is why I am suggesting /night-run
 
-The agent wrote a brief for the run. It lists the order of the pull requests, what done means, and when the agent stops. It also says the agent settles open questions from the evidence, records each one as made under the owner's delegation, and stops before any tag or publication. The owner approved it:
+The agent wrote a brief for the run. It lists the order of the pull requests, what done means, and when the agent stops. On decisions, the brief says:
+
+> Decide unless the evidence leaves the choice unclear. Evidence order:
+> 1. Recorded, approved decisions (`registers/decision-register.md`).
+> 2. Project documents, AGENTS.md first.
+
+The owner approved the brief:
 
 > yes
 
-DSBP-DEC-0426 is a decision of this kind. Frozen tests showed that two parts of the approved plan could not be done as written, so the agent changed them and listed each change in the gap report.
+DSBP-DEC-0426 is a decision of this kind. Frozen tests showed that three parts of the approved plan could not be done as written: moving the trace sections, editing the source changelogs and changing the glossary's first column. The agent also added the viewer page to the ZIP. The gap report lists the four changes. The approved plan did not foresee them, so the owner should confirm or reverse DSBP-DEC-0426.
