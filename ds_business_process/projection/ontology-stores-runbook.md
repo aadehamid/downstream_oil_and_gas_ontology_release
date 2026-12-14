@@ -252,8 +252,8 @@ When a command stops on an error, its last line on standard error names
 the error, and it exits 1, except where the table gives another status. A
 missing or unknown option prints the command's usage and exits 2. Keep
 the message, the exit status and the step's log. The second column names
-the function and file that raise each message. Read that function for
-the exact condition. In the messages, `<role>` is `source` or
+the function and file that raise each message or return each status.
+Read that function for the exact condition. In the messages, `<role>` is `source` or
 `target`, and the other angle brackets mark a value the command fills in.
 
 | What you see | Raised in | What to do |
@@ -289,9 +289,9 @@ the exact condition. In the messages, `<role>` is `source` or
 | `Fuseki <step> failed. Read <step>.json.` | `rehearse` in [`rehearse_fuseki.py`](../batches/B72-release-package-inputs/rehearse_fuseki.py) | Read the named report in `--work`. |
 | `The live Core taxonomy question differs from its saved answer.` | `check_core_taxonomy` in [`rehearse_fuseki.py`](../batches/B72-release-package-inputs/rehearse_fuseki.py) | Keep the reports and the log. The server stops when the command ends. |
 | `Reset did not prove that it emptied the loaded dataset. Read reset.json.` | `rehearse` in [`rehearse_fuseki.py`](../batches/B72-release-package-inputs/rehearse_fuseki.py) | Read `reset.json`. The dataset is in memory and goes when the server stops. |
-| The Databricks rehearsal prints its JSON report and exits 1. | `rehearse` in [`rehearse_databricks.py`](../batches/B72-release-package-inputs/rehearse_databricks.py) | Keep the report. Its `comparison` field holds the RDF comparison result. |
+| The Databricks rehearsal prints its JSON report and exits 1. | `main` in [`rehearse_databricks.py`](../batches/B72-release-package-inputs/rehearse_databricks.py) | Keep the report. Its `comparison` field holds the RDF comparison result. |
 | The Databricks rehearsal prints one line and exits 2. | `main` in [`rehearse_databricks.py`](../batches/B72-release-package-inputs/rehearse_databricks.py) | Check `bundle`, `index` and the `--preview` choice. |
-| The comparison exits 1, `neo4j-source`, `neo4j-copy` and `fuseki` read `current`, and `databricks` reads `missing-observation`. | `main` in [`sync_store_reports.py`](../batches/B72-release-package-inputs/sync_store_reports.py) | This is the expected result, because the command passes no Databricks report. Keep the summary. |
+| The comparison exits 1, `neo4j-source`, `neo4j-copy` and `fuseki` read `current`, and `databricks` reads `missing-observation`. | `reconcile` (the statuses) and `main` (the exit) in [`sync_store_reports.py`](../batches/B72-release-package-inputs/sync_store_reports.py) | This is the expected result, because the command passes no Databricks report. Keep the summary. |
 | The comparison exits 1 and `neo4j-source`, `neo4j-copy` or `fuseki` reads any status other than `current`. | `neo4j_result`, `excluded_overlay_result`, `rdf_result` and `reconcile` in [`sync_store_reports.py`](../batches/B72-release-package-inputs/sync_store_reports.py) | Check that each report path is the one this run saved. Rerun the store's rehearsal in new directories when the report is wrong. |
 | The comparison prints one line and exits 2. | `main` in [`sync_store_reports.py`](../batches/B72-release-package-inputs/sync_store_reports.py) | Check the paths of the reports, the projection and the load report. |
 
