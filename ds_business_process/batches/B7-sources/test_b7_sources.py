@@ -29,6 +29,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
 _spec = importlib.util.spec_from_file_location("b7_build_candidate", HERE / "build_candidate.py")
 b7 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(b7)
@@ -161,7 +165,8 @@ def test_the_built_core_passes_v8(built):
 
 
 def test_v5_does_not_rise(b6, built):
-    assert len(d.company_neutral(built[0])) <= len(d.company_neutral(b6[0]))
+    assert len(d.company_neutral(built[0], register=V5_REGISTER)) <= len(
+        d.company_neutral(b6[0], register=V5_REGISTER))
 
 
 # The change list ----------------------------------------------------------------------------------------------------

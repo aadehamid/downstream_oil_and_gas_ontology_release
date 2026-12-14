@@ -939,6 +939,7 @@ Out of scope: Inventory policy design (DSBP-P-000110) | measurement methodology 
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000114> a skos:Concept ;
     dcterms:provenance "Added in core 2.2.0 from the process map at commit 8259354, by the decision of 2026-10-19 (process-map gap: movement losses and gains); definition and scope note from the map's description (the decision of 2026-10-22)."@en ;
+    dcterms:source <https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000109> ;
     skos:changeNote "Revised by batch B23 under DSBP-DEC-0094."@en,
         "Scope note extended by batch B48 under DSBP-DEC-0128."@en ;
@@ -4829,7 +4830,7 @@ Out of scope: Physical terminal operations (operators, Midstream) | own-producti
     skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
     skos:notation "DSBP-P-000388" ;
     skos:prefLabel "Fulfill Replenishment From Trading Sources"@en ;
-    skos:scopeNote """Covers replenishment fulfillment from commercial sources: receiving replenishment requirements decided by Manage Inventory Replenishment (DSBP-P-000122, — that process owns when and how much to resupply each stock point); determining the feasible S&T source — purchased product, exchange liftings (DSBP-P-000392), or transfers — where own production and the regional plan do not cover the requirement; initiating the sourcing through the coordination and trading processes; and confirming fulfillment plans, timing, constraints, and exceptions back to the requirement owner — under supply constraint, fulfillment may differ from the request, and the confirmation returns what is feasible for the owner's decision. This process fulfills, and never makes, the replenishment decision. Excludes the replenishment decision (DSBP-P-000122); allocation decisions (DSBP-P-000010); trade execution (DSBP-P-000250); movement scheduling (DSBP-P-000104); feedstock replenishment (DSBP-P-000359).
+    skos:scopeNote """Covers replenishment fulfillment from commercial sources: receiving replenishment requirements decided by Manage Inventory Replenishment (DSBP-P-000122 — that process owns when and how much to resupply each stock point); determining the feasible S&T source — purchased product, exchange liftings (DSBP-P-000392), or transfers — where own production and the regional plan do not cover the requirement; initiating the sourcing through the coordination and trading processes; and confirming fulfillment plans, timing, constraints, and exceptions back to the requirement owner — under supply constraint, fulfillment may differ from the request, and the confirmation returns what is feasible for the owner's decision. This process fulfills, and never makes, the replenishment decision. Excludes the replenishment decision (DSBP-P-000122); allocation decisions (DSBP-P-000010); trade execution (DSBP-P-000250); movement scheduling (DSBP-P-000104); feedstock replenishment (DSBP-P-000359).
 In scope: Receive replenishment requirements from the deciding owner | determine the feasible S&T source where own production does not cover | initiate sourcing through coordination and trading processes | confirm fulfillment plans, constraints, and exceptions back to the requirement owner
 Out of scope: Replenishment decisions (DSBP-P-000122) | allocation decisions (DSBP-P-000010) | trade execution (DSBP-P-000250) | movement scheduling (DSBP-P-000104) | feedstock replenishment (DSBP-P-000359)"""@en ;
     dsbp:apqcMappingDecision <https://w3id.org/ds-bp/ontology/apqc-mapping-decision/no-source> ;
@@ -11452,11 +11453,11 @@ Out of scope: Service, staffing, and model decisions (Their owners) | costing me
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000374> ;
     skos:changeNote "Added by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Buy the crude oil and other feedstocks the refineries process from producers, oil companies and other suppliers, under term supply agreements and other purchases, within the approved trading authority and against the recommended procurement slates, so each refinery is supplied with the crude and feedstocks it can run."@en ;
-    skos:example "A U.S. refiner's FY2025 Form 10-K (Item 1, Feedstocks and Supply Arrangements) says: \"We source our crude oil and feedstock needs for the East Coast Refining System through waterborne deliveries, primarily through short-term, spot market, and term agreements.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7, Liquidity and Capital Resources, Contractual Obligations) says: \"We have long-term supply agreements to secure certain quantities of crude oil, feedstock and other resources used in the production process at market prices.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Items 1 and 2, Crude Oil and Feedstock Supplies) says: \"We purchase crude oil from independent producers in southeastern New Mexico and west Texas as well as from major oil companies.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Items 1 and 2, Feedstock Supply) says: \"Crude oil and other feedstocks are purchased through a combination of term and spot contracts. Our term supply contracts are at market-related prices, and feedstocks are purchased directly or indirectly from various national oil companies, as well as international and U.S. oil companies.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Note 1, Cost Classifications) says: \"We purchase crude oil that at times exceeds the supply needs of our refineries. Quantities in excess of our needs are sold at market prices to purchasers of crude oil\""@en ;
+    skos:example "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Items 1 and 2, Feedstock Supply) says: \"Crude oil and other feedstocks are purchased through a combination of term and spot contracts. Our term supply contracts are at market-related prices, and feedstocks are purchased directly or indirectly from various national oil companies, as well as international and U.S. oil companies.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm (Item 1, Feedstocks and Supply Arrangements) says: \"We source our crude oil and feedstock needs for the East Coast Refining System through waterborne deliveries, primarily through short-term, spot market, and term agreements.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 7, Liquidity and Capital Resources, Contractual Obligations) says: \"We have long-term supply agreements to secure certain quantities of crude oil, feedstock and other resources used in the production process at market prices.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Items 1 and 2, Crude Oil and Feedstock Supplies) says: \"We purchase crude oil from independent producers in southeastern New Mexico and west Texas as well as from major oil companies.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Note 1, Cost Classifications) says: \"We purchase crude oil that at times exceeds the supply needs of our refineries. Quantities in excess of our needs are sold at market prices to purchasers of crude oil\""@en ;
     skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
     skos:notation "DSBP-P-000760" ;
     skos:prefLabel "Source and Contract Crude and Feedstock"@en ;
@@ -11483,18 +11484,18 @@ Out of scope: Crude evaluation (DSBP-P-000149) | procurement slate development (
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000262> ;
     skos:changeNote "Added by batch B39 under DSBP-DEC-0114."@en ;
     skos:definition "Decide which commodity price exposures to hedge and how — forecasted crude oil and feedstock purchases, inventories, forecasted refined product sales, and natural gas used in refinery operations — choosing the derivative instruments (futures and swaps and, at some filers, options, collars and forwards), the share of the exposure and the period to hedge within the approved risk management policy, requesting the hedge transactions through the authorized trading processes, and reviewing whether the hedges reduce the exposure as intended, so margins and cash flows are protected from commodity price swings."@en ;
-    skos:example "A U.S. refiner's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We actively manage these risks through contracting and, in the case of natural gas and electricity, hedging, as appropriate, and by pursuing projects that reduce our reliance on third parties and fortify the resilience of our assets and supplies.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We enter into derivative contracts from time to time primarily to reduce our exposure to fluctuations in interest rates and in the price of crude oil and refined products.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We may enter into commodity derivatives contracts to hedge our crude price risk or crack spread risk with respect to a portion of our expected gasoline and distillate production on a rolling basis or to hedge our exposure to the price of natural gas, which is a significant component of our refinery operating expenses.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We periodically enter into derivative transactions as it relates to inventory levels and/or future production to manage the risks from changes in the prices of crude oil, refined products and other feedstocks.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7, Risk Management) says: \"We periodically enter into derivative contracts in the form of commodity price swaps, collar contracts, forward contracts and futures contracts to mitigate price exposure with respect to our inventory positions, natural gas purchases, sales prices of refined products and crude oil costs.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"Substantially all of our futures and OTC swaps are executed to economically hedge our physical commodity purchases, sales, and inventory.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"To reduce the impact of price volatility on our results of operations and cash flows, we use commodity derivative instruments, including futures and options to manage the volatility of:\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"We utilize exchange-traded futures, options, and over-the-counter (“OTC”) swaps to manage commodity price risks associated with:\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Item 7A, Quantitative and Qualitative Disclosures About Market Risk) says: \"our refining business seeks to reduce the variability of commodity price exposure by engaging in hedging strategies and transactions that will serve to protect gross margin as forecasted in the annual operating plan.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Note 10, Derivative Financial Instruments) says: \"the Petroleum Segment uses various commodity derivative instruments, such as futures and swaps.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Note 20, Price Risk Management Activities) says: \"Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group to ensure compliance with our stated risk management policy that is periodically reviewed with our Board and/or relevant Board committee.\""@en,
-        "A U.S. refiner's FY2025 Form 10-K (Note 20, Price Risk Management Activities) says: \"We primarily use commodity derivative instruments as cash flow hedges and economic hedges.\" and \"Cash flow hedges – The objective of our cash flow hedges is to lock in the price of forecasted purchases and/or product sales at existing market prices that we deem favorable.\""@en ;
+    skos:example "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Item 1A, Risk Factors) says: \"We actively manage these risks through contracting and, in the case of natural gas and electricity, hedging, as appropriate, and by pursuing projects that reduce our reliance on third parties and fortify the resilience of our assets and supplies.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Item 7A, Commodity Price Risk) says: \"To reduce the impact of price volatility on our results of operations and cash flows, we use commodity derivative instruments, including futures and options to manage the volatility of:\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Note 20, Price Risk Management Activities) says: \"Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group to ensure compliance with our stated risk management policy that is periodically reviewed with our Board and/or relevant Board committee.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Note 20, Price Risk Management Activities) says: \"We primarily use commodity derivative instruments as cash flow hedges and economic hedges.\" and \"Cash flow hedges – The objective of our cash flow hedges is to lock in the price of forecasted purchases and/or product sales at existing market prices that we deem favorable.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm (Item 7A, Quantitative and Qualitative Disclosures About Market Risk) says: \"our refining business seeks to reduce the variability of commodity price exposure by engaging in hedging strategies and transactions that will serve to protect gross margin as forecasted in the annual operating plan.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm (Note 10, Derivative Financial Instruments) says: \"the Petroleum Segment uses various commodity derivative instruments, such as futures and swaps.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm (Item 1A, Risk Factors) says: \"We may enter into commodity derivatives contracts to hedge our crude price risk or crack spread risk with respect to a portion of our expected gasoline and distillate production on a rolling basis or to hedge our exposure to the price of natural gas, which is a significant component of our refinery operating expenses.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 1A, Risk Factors) says: \"We periodically enter into derivative transactions as it relates to inventory levels and/or future production to manage the risks from changes in the prices of crude oil, refined products and other feedstocks.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 7, Risk Management) says: \"We periodically enter into derivative contracts in the form of commodity price swaps, collar contracts, forward contracts and futures contracts to mitigate price exposure with respect to our inventory positions, natural gas purchases, sales prices of refined products and crude oil costs.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 1A, Risk Factors) says: \"We enter into derivative contracts from time to time primarily to reduce our exposure to fluctuations in interest rates and in the price of crude oil and refined products.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 7A, Commodity Price Risk) says: \"Substantially all of our futures and OTC swaps are executed to economically hedge our physical commodity purchases, sales, and inventory.\""@en,
+        "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 7A, Commodity Price Risk) says: \"We utilize exchange-traded futures, options, and over-the-counter (“OTC”) swaps to manage commodity price risks associated with:\""@en ;
     skos:inScheme <https://w3id.org/ds-bp/ontology/modules/core> ;
     skos:notation "DSBP-P-000761" ;
     skos:prefLabel "Manage Commodity Hedging Program"@en ;
@@ -15724,7 +15725,8 @@ Out of scope: Independent KYC/sanctions determination, beneficial-owner due dili
         <https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program>,
         <https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program>,
         <https://www.irs.gov/credits-deductions/clean-fuel-production-credit>,
-        <https://www.irs.gov/forms-pubs/about-form-7218> ;
+        <https://www.irs.gov/forms-pubs/about-form-7218>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000339> ;
     skos:changeNote "Revised by batch B11 under DSBP-DEC-0082."@en,
         "Revised by batch B23 under DSBP-DEC-0094."@en,
@@ -18042,6 +18044,7 @@ Out of scope: Freight settlement (DSBP-P-000310) | time-fact actualization (DSBP
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000360> a skos:Concept ;
     dcterms:references <https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17498> ;
     dcterms:source <https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf>,
+        <https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm>,
         <https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf> ;
     skos:altLabel "Feedstock Quality & Slate Development"@en ;
     skos:broader <https://w3id.org/ds-bp/ontology/process/DSBP-P-000359> ;
@@ -20323,12 +20326,6 @@ Out of scope: Enterprise accounting policy, valuation policy, material technical
     dcterms:title "Advertising and Marketing"@en ;
     rdfs:comment "The FTC's business-guidance hub, which links to its sub-topics, not one work. The page was read on 2026-11-28; the work itself was not."@en .
 
-<https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001552000-26-000009"@en ;
-    dcterms:publisher "MPLX LP"@en ;
-    dcterms:title "MPLX LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 dsbp:BusinessDomain a skos:ConceptScheme ;
     rdfs:label "Business domain"@en ;
     skos:definition "The business domains that own processes and capabilities (a subject matter expert reviewing the documents, 2026-10-13)."@en ;
@@ -20395,6 +20392,12 @@ Out of scope: Enterprise-wide commodity-price risk, corporate hedging policy, an
     dcterms:rights "US refined-product marketing price, volume, and channel statistics for market, customer, and competitor analysis context at aggregate levels. US-only coverage; survey categories are EIA's, not the enterprise's segmentation; not evidence about individual competitors, customer behavior, consumer preferences, internal marketing design, or non-US markets; does not determine internal analysis design or ownership. Evidence only, not text to copy."@en ;
     dcterms:title "Petroleum Marketing Monthly"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
+
+<https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001552000-26-000009"@en ;
+    dcterms:publisher "MPLX LP"@en ;
+    dcterms:title "MPLX LP, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/process/DSBP-P-000574> a skos:Concept ;
     dcterms:provenance "1.2's intake review of 2026-09-20. Capability per the heterogeneous-concurrent-control test (batches 21/26 precedent); review-required loyalty-versus-card internal split stated; revised fact-dependent PCI DSS scope statement adopted verbatim (data handling and payment architecture, not branding alone); Security boundary statement adopted verbatim. Normalized label 'Loyalty and Cards Management (Marketing)' is a case/punctuation-only change — queued for the naming pass, not recorded as an alt label. 1.2's naming pass — normalization-only mechanical batch of 2026-09-21: renamed from 'Loyalty And Cards Management - Marketing' to 'Loyalty and Cards Management (Marketing)'. Prior label retained as altLabel."@en ;
@@ -20562,18 +20565,18 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
     rdfs:comment "The publisher's product page; the text is sold, so only its overview was read"@en ;
     dsbp:accessDate "2026-11-28"^^xsd:date .
 
-<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
-    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
-    dcterms:publisher "Marathon Petroleum Corporation"@en ;
-    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
-    dsbp:accessDate "2026-11-24"^^xsd:date .
-
 <https://w3id.org/ds-bp/ontology/business-domain/cross-functional> a skos:Concept ;
     skos:definition "Shared by two or more domains; the process's note names them."@en ;
     skos:inScheme dsbp:BusinessDomain ;
     skos:notation "business-domain/cross-functional" ;
     skos:prefLabel "Cross-functional"@en ;
     skos:topConceptOf dsbp:BusinessDomain .
+
+<https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm> a dcterms:BibliographicResource ;
+    dcterms:hasVersion "accession 0001510295-26-000009"@en ;
+    dcterms:publisher "Marathon Petroleum Corporation"@en ;
+    dcterms:title "Marathon Petroleum Corporation, Form 10-K for the fiscal year ended December 31, 2025"@en ;
+    dsbp:accessDate "2026-11-24"^^xsd:date .
 
 <https://w3id.org/ds-bp/ontology/cadence/monthly> a skos:Concept ;
     dcterms:source <https://sdmx.org/wp-content/uploads/CL_FREQ-2.1_February_2021.docx> ;

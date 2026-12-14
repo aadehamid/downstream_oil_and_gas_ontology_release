@@ -147,9 +147,15 @@ class MigratedTextScan:
             if error.name != "rdflib":
                 raise
             raise ValueError("V5 migrated text requires rdflib.") from error
-        self.terms_path = terms_path or self.rules.TERMS
         self.allowed_path = allowed_path or self.rules.ALLOWED
-        self.terms = self.rules.read_terms(self.terms_path)
+        if terms_path is None and hasattr(self.rules, "register_terms"):
+            # The register of the newest release line; company_neutral applies it when terms_path is None.
+            self.terms_path = None
+            self.terms = self.rules.register_terms(self.rules.CURRENT_REGISTER)
+        else:
+            # A checker from before release 1.0.1 has one register file.
+            self.terms_path = terms_path or self.rules.TERMS
+            self.terms = self.rules.read_terms(self.terms_path)
         self.allowed = self.rules.read_allowed(self.allowed_path)
 
     def _company_count(self, text, *, citation=False):
@@ -160,7 +166,7 @@ class MigratedTextScan:
             addresses = ADDRESS.findall(line)
             plain = ADDRESS.sub(" ", line)
             for term, pattern, kind in self.terms:
-                if citation and kind == "company":
+                if citation and kind in getattr(self.rules, "CITABLE", ("company",)):
                     continue
                 count += len(pattern.findall(plain))
                 count += sum(self.rules._iri_names(address, term) for address in addresses)

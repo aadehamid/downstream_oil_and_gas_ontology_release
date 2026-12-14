@@ -27,8 +27,10 @@ PREVIEW_INDEX = "preview-index.json"
 CORE_STAGE = "ds_business_process/batches/B70-core-release-shapes/stage_core.py"
 TEXT_CHECK_INPUTS = (
     "validation/migrated_text.py", "validation/dsbp_checks.py",
-    "registers/company-terms.csv", "registers/company-terms-allowed.csv",
+    "registers/company-terms.csv", "registers/company-terms-allowed.csv", "registers/company-terms-added.csv",
 )
+# A commit made before release 1.0.1 has no added register; its checker reads only company-terms.csv.
+OPTIONAL_TEXT_CHECK_INPUTS = ("registers/company-terms-added.csv",)
 AUTHORITY_MIGRATIONS = {
     f"business_architecture/business_process/{name}": f"process-authority/{name}"
     for name in (
@@ -765,7 +767,13 @@ def audit_selection(rows, expected, repo, release, index, commit, source_tree, p
                 for relative in TEXT_CHECK_INPUTS:
                     destination = policy / relative
                     destination.parent.mkdir(parents=True, exist_ok=True)
-                    destination.write_bytes(committed_blob(repo, commit, f"ds_business_process/{relative}"))
+                    try:
+                        data = committed_blob(repo, commit, f"ds_business_process/{relative}")
+                    except ValueError:
+                        if relative not in OPTIONAL_TEXT_CHECK_INPUTS:
+                            raise
+                        continue
+                    destination.write_bytes(data)
                 scan = migrated_text_scan(policy)
 
         aliases = {}

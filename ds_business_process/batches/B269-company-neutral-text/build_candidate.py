@@ -67,8 +67,8 @@ def neutral_text(text, replacements, codes):
 
 
 def neutralize(graph):
-    """Rewrite the literals in place: the reviewed exact texts, then the tool and team names everywhere, and the
-    review batches and old process codes outside the history notes and cited sources."""
+    """Rewrite the literals in place: the reviewed exact texts and the filings they quote, then the tool and team
+    names everywhere, and the review batches and old process codes outside the history notes and cited sources."""
     rules = read_rules()
     codes = old_codes()
     for row in rules["exact"]:
@@ -78,6 +78,12 @@ def neutralize(graph):
             raise ValueError(f"The reviewed text changed on {subject}.")
         graph.remove((subject, predicate, before))
         graph.add((subject, predicate, Literal(row["after"], lang="en")))
+    # An example that quotes a filing without naming the company cites the filing it quotes.
+    for row in rules["sources"]:
+        source = URIRef(row["source"])
+        if (source, DCTERMS.title, None) not in graph:
+            raise ValueError(f"No source record for {source}.")
+        graph.add((URIRef(row["subject"]), DCTERMS.source, source))
     replacements = [tuple(pair) for pair in rules["replace"]]
     for subject, predicate, value in list(graph):
         if not isinstance(value, Literal) or predicate in CITATION_PROPERTIES or value.datatype:

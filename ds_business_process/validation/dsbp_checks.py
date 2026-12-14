@@ -117,6 +117,9 @@ ADDED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-added
 # against that line's register, which a replay of the build names; the working graphs use the newest.
 REGISTERS = {"1.0.0": (TERMS,), "1.0.1": (TERMS, ADDED)}
 CURRENT_REGISTER = "1.0.1"
+# From 1.0.1 the words of a register term may be joined by any run of spaces, non-breaking spaces, hyphens or
+# underscores, so "KPI-Store" and "KPI_Store" match "KPI Store" (DSBP-DEC-0429).
+LOOSE_SEPARATORS = {"1.0.0": False, "1.0.1": True}
 MANIFESTS = Path(__file__).resolve().parents[1] / "registers" / "baseline-manifests.csv"
 
 OLD_PROC = "https://w3id.org/mpc/ontology/process/"
@@ -1002,15 +1005,18 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
 CITABLE = ("company", "predecessor")
 
 
-def read_terms(path: Path = TERMS) -> list[tuple[str, re.Pattern, str]]:
+def read_terms(path: Path = TERMS, *, loose: bool = False) -> list[tuple[str, re.Pattern, str]]:
     """Each term as a whole word, with its kind. Only a letter or a digit joins words here, so "XPIMS-based",
-    "MPC-owned" and "XPIMS_run" match."""
+    "MPC-owned" and "XPIMS_run" match. With ``loose``, any run of whitespace, hyphens or underscores separates the
+    words of a term (LOOSE_SEPARATORS)."""
     with path.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     out = []
     for r in rows:
         flags = 0 if r["case_sensitive"].strip().lower() == "yes" else re.IGNORECASE
-        out.append((r["term"], re.compile(r"(?<![A-Za-z0-9])" + re.escape(r["term"]) + r"(?![A-Za-z0-9])", flags),
+        body = (r"[\s_-]+".join(re.escape(word) for word in r["term"].split()) if loose
+                else re.escape(r["term"]))
+        out.append((r["term"], re.compile(r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])", flags),
                     r.get("kind", "").strip()))
     return out
 
@@ -1021,7 +1027,7 @@ def register_terms(register: str = CURRENT_REGISTER) -> list[tuple[str, re.Patte
         raise ValueError(f"no company-terms register for {register!r}; the registers are {sorted(REGISTERS)}")
     terms = []
     for path in REGISTERS[register]:
-        rows = read_terms(path)
+        rows = read_terms(path, loose=LOOSE_SEPARATORS[register])
         names = {term for term, _, _ in rows}
         terms = [row for row in terms if row[0] not in names] + rows
     return terms
@@ -1363,8 +1369,10 @@ def valid_fixture_namespace(namespace: object) -> bool:
             and not any(character.isspace() for character in namespace))
 
 
-def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
-    """Check a local example before loading it with the company-neutral reference."""
+def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str,
+                    register: str = CURRENT_REGISTER) -> list[str]:
+    """Check a local example before loading it with the company-neutral reference. ``register`` names the
+    company-terms register V5 applies (REGISTERS)."""
     if not valid_fixture_namespace(local_namespace):
         raise ValueError("A local fixture needs a dedicated example namespace.")
     declared = set(reference.subjects())
@@ -1391,7 +1399,7 @@ def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namesp
         if (predicate in schema_properties or str(predicate).startswith(str(OWL))
                 or predicate == RDF.type and (value in schema_types or str(value).startswith(str(OWL)))):
             defects.add(f"Fixture declares schema: {subject} {predicate} {value}")
-    return sorted(defects | set(company_neutral(fixture)))
+    return sorted(defects | set(company_neutral(fixture, register=register)))
 
 
 def query_rows(result):
@@ -1608,7 +1616,8 @@ def main(argv: list[str] | None = None) -> int:
         def v4() -> list[str]:
             if a.module == "party":
                 namespace = a.fixture_namespace or "https://example.org/dsbp/party/"
-                if findings := fixture_defects(fixture, records, namespace):
+                register = a.company_terms_register or CURRENT_REGISTER
+                if findings := fixture_defects(fixture, records, namespace, register):
                     return [f"V4: {finding}" for finding in findings]
             return structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes)
 

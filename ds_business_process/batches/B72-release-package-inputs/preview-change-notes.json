@@ -3,8 +3,8 @@
     "1.0.1-rc.1": {
       "requires": {},
       "changes": [
-        "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0427). Patch: the packaged Core is unchanged by this step.",
-        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company (DSBP-DEC-0427). Patch."
+        "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0428). Patch: the packaged Core is unchanged by this step.",
+        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch."
       ]
     }
   },

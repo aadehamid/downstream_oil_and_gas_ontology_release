@@ -99,6 +99,7 @@ DSBP-P-000113,source,https://www.energyinst.org/technical/publications/topics/hy
 DSBP-P-000113,source,https://www.gov.uk/government/publications/running-an-oil-or-gas-business/running-an-oil-or-gas-business,uk-compulsory-oil-stocking,read,
 DSBP-P-000113,source,https://www.legislation.gov.au/C2021A00065/2025-12-05/2025-12-05/text/original/epub/OEBPS/document_1/document_1.html,au-fuel-security-act-2021,read,
 DSBP-P-000113,source,https://www.legislation.gov.au/F2022L01450/2023-03-31/2023-03-31/text/original/epub/OEBPS/document_1/document_1.html,au-minimum-stockholding-rules-2022,read,
+DSBP-P-000114,source,https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm,mplx-10k,read,
 DSBP-P-000117,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/16436,,,
 DSBP-P-000117,source,https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf,src-api-mpms-001,partial,"Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs"
 DSBP-P-000117,source,https://www.energyinst.org/technical/publications/topics/hydrocarbon-management/hm-32.-guide-to-hydrocarbon-management-at-petroleum-product-marketing-and-distribution-terminals,src-ei-hm32-001,verified-paywalled,"Its text is sold or for members, so only the publisher's page for it was read; check V6 counts it, but the claims it is cited for were not read in it"
@@ -523,6 +524,7 @@ DSBP-P-000347,source,https://www.epa.gov/renewable-fuel-standard/overview-renewa
 DSBP-P-000347,source,https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program,epa-rins,read,
 DSBP-P-000347,source,https://www.irs.gov/credits-deductions/clean-fuel-production-credit,irs-45z,read,
 DSBP-P-000347,source,https://www.irs.gov/forms-pubs/about-form-7218,irs-form-7218,read,
+DSBP-P-000347,source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm,mpc-10k,read,
 DSBP-P-000348,source,https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard/about,carb-lcfs-about,read,
 DSBP-P-000348,source,https://www.epa.gov/renewable-fuel-standard/overview-renewable-fuel-standard-program,src-epa-rfs-001,verified,
 DSBP-P-000348,source,https://www.epa.gov/renewable-fuel-standard/renewable-identification-numbers-rins-under-renewable-fuel-standard-program,epa-rins,read,
@@ -552,6 +554,7 @@ DSBP-P-000359,source,https://www.sec.gov/Archives/edgar/data/1915657/00019156572
 DSBP-P-000359,source,https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm,parr-10k,read,
 DSBP-P-000360,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/17498,,,
 DSBP-P-000360,source,https://egon.cheme.cmu.edu/Papers/Su_IntegratedRefineryPlanning.pdf,src-cmu-refplan-001,verified,
+DSBP-P-000360,source,https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm,mpc-10k,read,
 DSBP-P-000360,source,https://www.spr.doe.gov/reports/docs/crudeoilassaymanual.pdf,src-doe-sprassay-001,verified,
 DSBP-P-000361,comparison,https://w3id.org/ds-bp/ontology/source/apqc-pcf-7.2.2/element/11749,,,
 DSBP-P-000361,source,https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf,src-api-mpms-001,partial,"Its page is a hub, catalogue or landing page, not the work itself, so the core gives it no access date; check V6 does not count it as the public source a new or changed definition needs"
