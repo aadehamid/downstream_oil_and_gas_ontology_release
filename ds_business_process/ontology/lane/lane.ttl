@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
-    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it."@en ;
+    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
 

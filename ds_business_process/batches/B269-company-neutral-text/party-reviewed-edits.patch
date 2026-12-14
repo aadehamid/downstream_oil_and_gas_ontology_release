@@ -1,5 +1,5 @@
 diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
-index a0131e4d..9b5e083f 100644
+index a0131e4d..86158dec 100644
 --- a/ontology/party/manifest.json
 +++ b/ontology/party/manifest.json
 @@ -51,7 +51,8 @@
@@ -17,11 +17,11 @@ index a0131e4d..9b5e083f 100644
    "files": {
      "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
 -    "party.ttl": "2ee570c82733f8c6959a98333b9643e58820e1ce7e4e4d8699f40dd1f34a9a30"
-+    "party.ttl": "0d3f7823cc6a3f3f06853d5872f083053e6e3dc178b75c43ac1ddd7d44767b47"
++    "party.ttl": "578e335f032aa1b038fba08a5499a05a46cf714408e4e5cb3864ebc49ed81cc3"
    }
  }
 diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
-index c2918c9d..8244f8b0 100644
+index c2918c9d..0453a74a 100644
 --- a/ontology/party/party.ttl
 +++ b/ontology/party/party.ttl
 @@ -129,7 +129,7 @@ dsbp:creditTerms a owl:DatatypeProperty ;
@@ -47,7 +47,7 @@ index c2918c9d..8244f8b0 100644
  
  <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
 -    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
-+    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records."@en ;
++    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
      dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
      dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
  

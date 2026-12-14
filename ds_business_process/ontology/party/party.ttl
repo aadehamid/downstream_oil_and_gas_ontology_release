@@ -283,7 +283,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
     skos:definition "Links a party to an address recorded for it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
-    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records."@en ;
+    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
 

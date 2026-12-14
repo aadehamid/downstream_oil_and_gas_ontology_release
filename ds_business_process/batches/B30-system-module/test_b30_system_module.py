@@ -456,8 +456,18 @@ def test_s8_the_queries_return_the_expected_rows(module, core, outputs, name):
     assert [tuple(r) for r in list(csv.reader(outputs[f"answer:{name}"].splitlines()))[1:]] == expected(name)
 
 
-def test_s8_v9_passes_and_fails_on_a_copy_without_a_link(module, core):
-    queries, answers = DSBP_ROOT / "regression" / "queries", DSBP_ROOT / "regression" / "answers"
+# B269 rewrote question 69 for the examples that name no product (DSBP-DEC-0427); this build keeps the vendor pages.
+BEFORE_B269 = "9853b3c35c22fd391ae1d737e59d9eae0aa26854"
+
+
+def test_s8_v9_passes_and_fails_on_a_copy_without_a_link(module, core, tmp_path):
+    queries, answers = tmp_path / "queries", tmp_path / "answers"
+    for folder, suffix in ((queries, ".rq"), (answers, ".csv")):
+        folder.mkdir()
+        for name in b30.QUERIES:
+            relative = f"ds_business_process/regression/{folder.name}/{name}{suffix}"
+            (folder / f"{name}{suffix}").write_bytes(
+                subprocess.check_output(["git", "show", f"{BEFORE_B269}:{relative}"], cwd=REPO))
     only = d.module_questions(SYSTEM_DIR / "system.ttl")
     assert only == sorted(b30.QUERIES)
     assert d.competency_questions(module + core, queries, answers, only) == []
@@ -736,12 +746,16 @@ def fresh(tmp_path_factory):
     return out
 
 
-# B179 revises these working files. Keep the B30 replay pinned to its earlier output.
+# B179 revises these working files, and B269 the shapes and question 69 (DSBP-DEC-0427). Keep the B30 replay
+# pinned to its earlier output.
 B30_OFFICE_TOOL_REVIEW_INPUT_HASHES = {
     "module": "46cb5f21c490b15a0f2091f4dc91f54260cd6fefcbade66635c7efb9ec2cf509",
     "manifest": "8c16232222ff8cec745a753c602ed611d383038379be83764792e4cc0f20262e",
     "map": "c9c497d1ccc2b530af479e16662525d8c3f32b5b8f53fc5e4aadeb52b01640ed",
     "approved": "08365a02fb9d8963b4211b3b00001bcdbe3a8d86f3095da4415be03ece1a59a2",
+    "shapes": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
+    "query:q69-capability-examples": "6573d89b5c3975ac79f15cda88fb3457a3343a597fac2206626d5135b4758953",
+    "answer:q69-capability-examples": "e93b45df0294866706902fbcda5d95eb3db3d74d93f53d7cd3dd02c8bd81eaab",
 }
 
 

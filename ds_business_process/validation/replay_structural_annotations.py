@@ -47,7 +47,7 @@ def replay(module, outputs, paths, *, through=None):
     batches = INPUTS[module][1:]
     if through is not None:
         batches = batches[:batches.index(through) + 1]
-    replay_shapes = module == "party" or (module == "value-stream" and "shapes" in outputs)
+    replay_shapes = module in ("party", "system") or (module == "value-stream" and "shapes" in outputs)
     edited_keys = (*EDITED_KEYS, "shapes") if replay_shapes else EDITED_KEYS
     files = {paths[key].relative_to(PROJECT): outputs[key].encode("utf-8") for key in edited_keys}
     with TemporaryDirectory(prefix=f"{module}-replay-") as directory:

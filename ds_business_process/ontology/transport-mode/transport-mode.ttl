@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ds-bp/ontology/modules/transport-mode> a owl:Ontology ;
-    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A placement requires mode-specific work, and a process's children do not inherit it. It stands beside the office-lane module, which places processes by office, not by mode."@en ;
+    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A placement requires mode-specific work, and a process's children do not inherit it. A new module, with no counterpart in the predecessor ontology; it stands beside the office-lane module, which places processes by office, not by mode."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Transport Mode"@en .
 

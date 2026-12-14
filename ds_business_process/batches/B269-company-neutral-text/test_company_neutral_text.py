@@ -48,11 +48,24 @@ def test_core_changes_only_literal_wording():
     assert all(isinstance(value, Literal) for _, _, value in gone | added)
 
 
+VENDOR_PAGES = {URIRef("https://www.aveva.com/en/products/aveva-pi-system/"),
+                URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")}
+
+
 @pytest.mark.parametrize("module", MODULES)
 def test_module_changes_only_literal_wording(module):
     relative = f"ontology/{module}/{module}.ttl"
     _, gone, added = graph_diff(to_isomorphic(revision_graph(relative)),
                                 to_isomorphic(Graph().parse(PROJECT / relative)))
+    if module == "system":
+        # The one change beyond wording: two capabilities trade a vendor's product page for an example of the work.
+        records = {triple for triple in gone if triple[0] in VENDOR_PAGES}
+        old_examples = {triple for triple in gone if triple[1] == SKOS.example}
+        new_examples = {triple for triple in added if triple[1] == SKOS.example}
+        assert {s for s, _, _ in records} == {o for _, _, o in old_examples} == VENDOR_PAGES
+        assert {s for s, _, _ in old_examples} == {s for s, _, _ in new_examples} and len(new_examples) == 2
+        assert all(isinstance(o, Literal) and o.language == "en" for _, _, o in new_examples)
+        gone, added = gone - records - old_examples, added - new_examples
     assert gone and {(s, p) for s, p, _ in gone} == {(s, p) for s, p, _ in added}
     assert all(isinstance(value, Literal) for _, _, value in gone | added)
 
@@ -84,6 +97,8 @@ def test_unreplayed_module_patch_reproduces_the_working_files(module, tmp_path):
     ("Routes the result to the KPI Store.", SKOS.scopeNote, "'KPI Store'"),
     ("Owned by the Data Governance workstream.", SKOS.scopeNote, "'Data Governance workstream'"),
     ("MPC's FY2025 Form 10-K describes it.", SKOS.example, "'MPC'"),
+    ("A data historian such as PI System.", SKOS.example, "'PI System'"),
+    ("Screened in Bridger Insight XG.", SKOS.example, "'Bridger Insight'"),
 ])
 def test_v5_applies_the_added_terms_from_release_1_0_1(value, property_, finding):
     graph = Graph()
@@ -121,3 +136,12 @@ def test_v5_still_lets_a_cited_record_name_the_predecessor():
     assert company_neutral(graph) == []
     graph.add((process, SKOS.example, Literal("A pipeline partnership's Form 10-K.", lang="en")))
     assert company_neutral(graph) == []
+
+
+def test_v5_lets_no_cited_record_name_a_product():
+    graph = Graph()
+    process, record = URIRef(DSBP + "process/DSBP-P-999999"), URIRef("https://example.com/historian")
+    graph.add((process, DCTERMS.source, record))
+    graph.add((record, DCTERMS.title, Literal("PI System", lang="en")))
+    assert any("'PI System'" in fail for fail in company_neutral(graph))
+    assert company_neutral(graph, register="1.0.0") == []

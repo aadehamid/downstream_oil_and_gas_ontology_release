@@ -1,6 +1,50 @@
 {
  "replace": [
   [
+   "the batch 12 follow-up owner",
+   "the open licensing follow-up"
+  ],
+  [
+   "(batch 36 tax lines, batch 31 governed tax master data)",
+   "(tax lines, governed tax master data)"
+  ],
+  [
+   "(batch 12 follow-up owner)",
+   "(the open licensing follow-up)"
+  ],
+  [
+   "(batch 36 credit-memo controls)",
+   "(credit-memo controls)"
+  ],
+  [
+   "(batch 27 account-data restriction)",
+   "(account-data restriction)"
+  ],
+  [
+   "(batch 22 PMPA statement)",
+   "(Petroleum Marketing Practices Act)"
+  ],
+  [
+   "(batch 23 capacity-validation discipline)",
+   "(capacity validation)"
+  ],
+  [
+   "(batch 15 procedures-not-policy discipline)",
+   "(procedures, not policy)"
+  ],
+  [
+   "(batch 05 decide-versus-advise pattern)",
+   "(decide-versus-advise)"
+  ],
+  [
+   "under the batch 09 storage split",
+   "under the three-way storage split"
+  ],
+  [
+   "(batch 21 shared statement; aggregate/de-identified default)",
+   "(aggregate/de-identified default)"
+  ],
+  [
    ", by 1.2's ruling on it",
    ""
   ],
@@ -10,11 +54,11 @@
   ],
   [
    " (accountable owner per batch 12 follow-up)",
-   ""
+   " (the open licensing follow-up)"
   ],
   [
    "(accountable owner per batch 12 follow-up)",
-   ""
+   "(the open licensing follow-up)"
   ],
   [
    "Those activities follow the Enterprise Measurement Catalog, Candidate KPI Register, Enterprise KPI Catalog, and KPI Store governance process.",
@@ -126,7 +170,7 @@
   ],
   [
    " Generalized from the core module of KPI Store 1.2, which defined one company's business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 IRI with its neutral ID.",
-   ""
+   " Generalized from the core module of a predecessor ontology, which defined one company's business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 IRI with its neutral ID."
   ],
   [
    "routing via Enterprise Measurement Catalog, Candidate KPI Register, Enterprise KPI Catalog, and KPI Store governance",

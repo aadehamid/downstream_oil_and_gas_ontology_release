@@ -1,5 +1,75 @@
+diff --git a/migration/system-term-map.csv b/migration/system-term-map.csv
+index e69e3890..f448462a 100644
+--- a/migration/system-term-map.csv
++++ b/migration/system-term-map.csv
+@@ -8,18 +8,18 @@ https://w3id.org/mpc/ontology/modules/system/kind/office-tool,https://w3id.org/d
+ https://w3id.org/mpc/ontology/modules/system/namedBy,,excluded,recorded the internal source that named a company system (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/modules/system/supports,,excluded,"linked one company's systems to its processes (306 links, 285 of them to processes the core excludes); replaced by dsbp:capabilityUsedIn, a new term from a capability, each link on a public source (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/actuals-case-prep-file,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/aps,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability refinery-scheduling, held for evidence, enters (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/system/aps,,excluded,"an off-the-shelf product; the capability refinery-scheduling is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/aps-planning-db,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/backcasting-dashboard,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/bridger-insight,,excluded,an off-the-shelf product; it stays only as a labelled example on the capability sanctions-screening (DSBP-DEC-0105)
++https://w3id.org/mpc/ontology/modules/system/system/bridger-insight,,excluded,"an off-the-shelf product; it was the labelled example on the capability sanctions-screening until an example naming no product replaced it (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/cargotracker,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/credit-card-summary,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/customer-portal,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/databricks,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability data-platform, held for evidence, enters (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/system/databricks,,excluded,"an off-the-shelf product; the capability data-platform is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/dpo,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/enterprise-data-lake,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/hyperion,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability financial-planning, held for evidence, enters (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/information-steward,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability data-quality-management, held for evidence, enters (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/system/hyperion,,excluded,"an off-the-shelf product; the capability financial-planning is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
++https://w3id.org/mpc/ontology/modules/system/system/information-steward,,excluded,"an off-the-shelf product; the capability data-quality-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/kittyhawk,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/magic,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/market-outlook-and-avails-dashboard,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+@@ -32,21 +32,21 @@ https://w3id.org/mpc/ontology/modules/system/system/ms-powerpoint,,excluded,"an
+ https://w3id.org/mpc/ontology/modules/system/system/ms-teams,,excluded,"an off-the-shelf office product; the company layer records it, typed by the kind office tool, which the module keeps (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/msmis,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/network-premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/pi,,excluded,an off-the-shelf product; it stays only as a labelled example on the capability data-historian (DSBP-DEC-0105)
++https://w3id.org/mpc/ontology/modules/system/system/pi,,excluded,"an off-the-shelf product; it was the labelled example on the capability data-historian until an example naming no product replaced it (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/planning-and-scheduling-ui,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/planning-db,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/ppims,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/prm,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/profisee,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability master-data-management, held for evidence, enters (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/system/profisee,,excluded,"an off-the-shelf product; the capability master-data-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/psr,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/refinery-premise-document,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/rfc-hindsight-analysis-excel,,excluded,"a working document, not a system; no public term for it was found (DSBP-DEC-0007) (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/rightangle,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability energy-trading-and-risk-management, held for evidence, enters (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/salesforce,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability customer-relationship-management, held for evidence, enters (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/sap,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability enterprise-resource-planning, held for evidence, enters (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/sap-mdg,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability master-data-management, held for evidence, enters (DSBP-DEC-0105)"
+-https://w3id.org/mpc/ontology/modules/system/system/sirion,,excluded,"an off-the-shelf product; it may return as a labelled example once the capability contract-lifecycle-management, held for evidence, enters (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/modules/system/system/rightangle,,excluded,"an off-the-shelf product; the capability energy-trading-and-risk-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
++https://w3id.org/mpc/ontology/modules/system/system/salesforce,,excluded,"an off-the-shelf product; the capability customer-relationship-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
++https://w3id.org/mpc/ontology/modules/system/system/sap,,excluded,"an off-the-shelf product; the capability enterprise-resource-planning is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
++https://w3id.org/mpc/ontology/modules/system/system/sap-mdg,,excluded,"an off-the-shelf product; the capability master-data-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
++https://w3id.org/mpc/ontology/modules/system/system/sirion,,excluded,"an off-the-shelf product; the capability contract-lifecycle-management is held for evidence, and no example names a product (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/modules/system/system/station-pos,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/street-price-aggregator,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+ https://w3id.org/mpc/ontology/modules/system/system/terminaling-throughputs,,excluded,"a system built or run by the company 1.2 modelled; company layer, not shipped (DSBP-DEC-0006) (DSBP-DEC-0105)"
+@@ -67,10 +67,10 @@ https://w3id.org/mpc/ontology/source/vendor-aspentech-aspen-petroleum-scheduler,
+ https://w3id.org/mpc/ontology/source/vendor-aspentech-aspen-pims-brochure,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/source/vendor-aspentech-mpims-course,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/source/vendor-aspentech-ppims-course,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+-https://w3id.org/mpc/ontology/source/vendor-aveva-pi-system,https://www.aveva.com/en/products/aveva-pi-system/,retained,"the vendor's public page, re-opened on 2026-12-02; it supports the product's labelled example only (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/source/vendor-aveva-pi-system,,excluded,"the vendor's public page, re-opened on 2026-12-02; it supported the product's labelled example until an example naming no product replaced it (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/source/vendor-databricks-introduction,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/source/vendor-ion-rightangle,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+-https://w3id.org/mpc/ontology/source/vendor-lexisnexis-bridger-insight-xg,https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg,retained,"the vendor's public page, re-opened on 2026-12-02; it supports the product's labelled example only (DSBP-DEC-0105)"
++https://w3id.org/mpc/ontology/source/vendor-lexisnexis-bridger-insight-xg,,excluded,"the vendor's public page, re-opened on 2026-12-02; it supported the product's labelled example until an example naming no product replaced it (DSBP-DEC-0105, DSBP-DEC-0427)"
+ https://w3id.org/mpc/ontology/source/vendor-microsoft-excel,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/source/vendor-microsoft-outlook-business,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
+ https://w3id.org/mpc/ontology/source/vendor-microsoft-powerpoint,,excluded,a vendor page that supported a system the module excludes; not re-opened (DSBP-DEC-0105)
 diff --git a/ontology/system/manifest.json b/ontology/system/manifest.json
-index 6ede4338..017ed0d8 100644
+index 6ede4338..df146b64 100644
 --- a/ontology/system/manifest.json
 +++ b/ontology/system/manifest.json
 @@ -20,7 +20,8 @@
@@ -12,16 +82,70 @@ index 6ede4338..017ed0d8 100644
    ],
    "questions": {
      "6": [
-@@ -36,6 +37,6 @@
+@@ -32,10 +33,10 @@
+     ]
+   },
+   "evidence": "each capability's definition and each capability-to-process link rests on a tier 1 source (a standard, a sector standards body or a regulator), quoted in batch B30's quotes.csv and links.csv; the ISA-95 levels and placements rest on ISA's overview page of the standard, not on the standard's text; SystemKind, systemKind, systemCapability and capabilityUsedIn cite only a secondary copy of ArchiMate 3.2 (tier 3) and Application cites NIST and WaTech under DSBP-DEC-0382 for the software and inventory scope. The qualifiers operational, specific and technical express local choices. Office tool cites the public procurement vocabulary as design evidence under DSBP-DEC-0310; the kinds sit under system-kind/, renamed from 1.2's bare kind/ by meaning (TECH-Q-5, rule 4; decision pack 7); capabilities with no source that meets the evidence rule are held, office and collaboration software among them (decision pack 7), and listed in batch B30's held.csv; terminal automation rests on one product's type-approval certificate, with a second source owed; vendor pages support labelled examples only, and the shapes reject a page that is an example and also a cited source",
+-  "triples": 247,
++  "triples": 235,
    "approved_by": null,
    "files": {
-     "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
+-    "system-shapes.ttl": "ab15b348d3213f921e4ac04416858430ccc55cd20f06392822cb1a104f4e1458",
 -    "system.ttl": "240540637e4f8781a436013417fc5fc5cebe2e8ded264e5636ce39acbb916d16"
-+    "system.ttl": "d93067c5348055980112d7b6a9ad82f9fdf98fea9dcc1ae351c072fb0a28535b"
++    "system-shapes.ttl": "0774b24dffa4e9197f503774717b109de9028b8ae37900e0cc27fe1f9f121424",
++    "system.ttl": "81dc34b804af1eee80da1bc02d5a4c84b6106a8423a98d4b987f4b1aaf42c8ba"
    }
  }
+diff --git a/ontology/system/system-shapes.ttl b/ontology/system/system-shapes.ttl
+index ba28e2ea..118eb6e9 100644
+--- a/ontology/system/system-shapes.ttl
++++ b/ontology/system/system-shapes.ttl
+@@ -35,31 +35,6 @@ shp:CitedSource-example a sh:PropertyShape ;
+     sh:maxCount 0 ;
+     sh:path [ sh:inversePath skos:example ] .
+ 
+-shp:Example a sh:NodeShape ;
+-    sh:message "A product given as an example names the product and its vendor's page, with the page's title, publisher and access date." ;
+-    sh:property shp:Example-accessDate,
+-        shp:Example-label,
+-        shp:Example-publisher,
+-        shp:Example-title .
+-
+-shp:Example-accessDate a sh:PropertyShape ;
+-    sh:datatype xsd:date ;
+-    sh:minCount 1 ;
+-    sh:path dsbp:accessDate .
+-
+-shp:Example-label a sh:PropertyShape ;
+-    sh:maxCount 1 ;
+-    sh:minCount 1 ;
+-    sh:path rdfs:label .
+-
+-shp:Example-publisher a sh:PropertyShape ;
+-    sh:minCount 1 ;
+-    sh:path dcterms:publisher .
+-
+-shp:Example-title a sh:PropertyShape ;
+-    sh:minCount 1 ;
+-    sh:path dcterms:title .
+-
+ shp:System-prefLabel a sh:PropertyShape ;
+     sh:datatype rdf:langString ;
+     sh:maxCount 1 ;
+@@ -95,9 +70,8 @@ shp:SystemCapability-definition a sh:PropertyShape ;
+     sh:path skos:definition .
+ 
+ shp:SystemCapability-example a sh:PropertyShape ;
+-    sh:class dcterms:BibliographicResource ;
+-    sh:node shp:Example ;
+-    sh:nodeKind sh:IRI ;
++    sh:datatype rdf:langString ;
++    sh:languageIn ( "en" ) ;
+     sh:path skos:example .
+ 
+ shp:SystemCapability-inScheme a sh:PropertyShape ;
 diff --git a/ontology/system/system.ttl b/ontology/system/system.ttl
-index 368075d5..3ad37ffb 100644
+index 368075d5..7b8a8ddf 100644
 --- a/ontology/system/system.ttl
 +++ b/ontology/system/system.ttl
 @@ -14,7 +14,7 @@ dsbp:capabilityUsedIn a owl:ObjectProperty ;
@@ -29,7 +153,53 @@ index 368075d5..3ad37ffb 100644
  
  <https://w3id.org/ds-bp/ontology/modules/system> a owl:Ontology ;
 -    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
-+    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example."@en ;
++    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an example of the work that names no product or vendor. Generalized from the system module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
      dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
      dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
  
+@@ -76,13 +76,6 @@ dsbp:systemKind a owl:ObjectProperty ;
+     dcterms:title "supervisory control and data acquisition - Glossary"@en ;
+     dsbp:accessDate "2026-12-02"^^xsd:date .
+ 
+-<https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> a dcterms:BibliographicResource ;
+-    rdfs:label "LexisNexis Bridger Insight XG"@en ;
+-    dcterms:hasVersion "undated product page"@en ;
+-    dcterms:publisher "LexisNexis Risk Solutions"@en ;
+-    dcterms:title "Bridger Insight XG: Automate Compliance Screening"@en ;
+-    dsbp:accessDate "2026-12-02"^^xsd:date .
+-
+ <https://ofac.treasury.gov/faqs/topic/1631> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "FAQ 19 released 2018-05-03, FAQ 23 released 2002-09-10"@en ;
+     dcterms:publisher "Office of Foreign Assets Control (OFAC), U.S. Department of the Treasury"@en ;
+@@ -99,7 +92,7 @@ cap:data-historian a skos:Concept,
+         dsbp:SystemCapability ;
+     dcterms:source <https://csrc.nist.gov/glossary/term/data_historian> ;
+     skos:definition "Stores data in a centralized database that supports data analysis using statistical process control techniques."@en ;
+-    skos:example <https://www.aveva.com/en/products/aveva-pi-system/> ;
++    skos:example "A refinery keeps the time-stamped readings of its process control systems in one central database and analyzes them with statistical process control."@en ;
+     skos:inScheme dsbp:SystemCapabilities ;
+     skos:notation "data-historian"^^xsd:string ;
+     skos:prefLabel "Data historian"@en ;
+@@ -136,7 +129,7 @@ cap:sanctions-screening a skos:Concept,
+         dsbp:SystemCapability ;
+     dcterms:source <https://ofac.treasury.gov/faqs/topic/1631> ;
+     skos:definition "Checks the names of customers and other parties, by software, against government sanctions lists, such as the list of Specially Designated Nationals (SDN) that the U.S. Treasury publishes in formats a database can load, so that a possible match is researched further."@en ;
+-    skos:example <https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> ;
++    skos:example "Before a new customer's first sale, a fuel marketer's software checks the customer's name against the SDN list, and a possible match is researched further."@en ;
+     skos:inScheme dsbp:SystemCapabilities ;
+     skos:notation "sanctions-screening"^^xsd:string ;
+     skos:prefLabel "Sanctions screening"@en ;
+@@ -184,13 +177,6 @@ cap:terminal-automation a skos:Concept,
+     skos:prefLabel "Office tool"@en ;
+     skos:topConceptOf dsbp:SystemKind .
+ 
+-<https://www.aveva.com/en/products/aveva-pi-system/> a dcterms:BibliographicResource ;
+-    rdfs:label "AVEVA PI System"@en ;
+-    dcterms:hasVersion "undated product page"@en ;
+-    dcterms:publisher "AVEVA"@en ;
+-    dcterms:title "AVEVA PI System"@en ;
+-    dsbp:accessDate "2026-12-02"^^xsd:date .
+-
+ <https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "Certificate 5521-07"@en ;
+     dcterms:issued "2007-05-22"^^xsd:date ;

@@ -60,7 +60,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the sentence about the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -70,7 +70,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -124,7 +124,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -147,7 +147,7 @@
         "organization": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the predecessor from the module description and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -157,7 +157,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the sentence about the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -201,7 +201,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the mention of the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -225,7 +225,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Drop the predecessor from the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   }

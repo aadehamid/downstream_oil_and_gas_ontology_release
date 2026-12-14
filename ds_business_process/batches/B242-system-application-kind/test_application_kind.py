@@ -30,7 +30,9 @@ def test_replay_only_changes_application_and_public_source_records():
     for path, content in replay("system", *inputs).items():
         assert (PROJECT / path).read_bytes() == content, path
     manifest = json.loads(before[SYSTEM.with_name("manifest.json")])
-    assert sha256((PROJECT / SHAPES).read_bytes()).hexdigest() == manifest["files"][SHAPES.name]
+    # This batch leaves the shapes alone; B269 changes them later.
+    assert after[SHAPES] == before[SHAPES]
+    assert sha256(before[SHAPES]).hexdigest() == manifest["files"][SHAPES.name]
     old = Graph().parse(data=before[SYSTEM], format="turtle")
     graph = Graph().parse(data=after[SYSTEM], format="turtle")
     assert set(old - graph) == {(APPLICATION, SKOS.definition, old.value(APPLICATION, SKOS.definition, any=False))}

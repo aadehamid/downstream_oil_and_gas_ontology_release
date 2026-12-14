@@ -1062,8 +1062,10 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path | None = None, all
     skos:example is read for company-built systems, which leave the reference ontology even as examples
     (DSBP-DEC-0006); a company name may stand in an example (GOAL.md, done line 4), and in the title,
     description, publisher, URL or IRI of a cited source, such as a peer's filing. The predecessor company may stand
-    only in a cited source's record (DSBP-DEC-0427). A commercial product is not in the register. ``register`` names the release line whose register applies (REGISTERS): a replay of a
-    build made before 1.0.1 passes "1.0.0". ``terms_path`` replaces the register with one file."""
+    only in a cited source's record (DSBP-DEC-0427). The register holds only the commercial products that examples
+    once named, and they may stand nowhere, not even in a cited record (DSBP-DEC-0427). ``register`` names the
+    release line whose register applies (REGISTERS): a replay of a build made before 1.0.1 passes "1.0.0".
+    ``terms_path`` replaces the register with one file."""
     terms = read_terms(terms_path) if terms_path is not None else register_terms(register)
     allowed = read_allowed(allowed_path)
     sources = _cited_sources(candidate)
