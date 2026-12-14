@@ -10,10 +10,10 @@ A change moves through the folders in one order:
 
 1. A change form in `intake/` records the request. The answer checker says whether the form is complete and signed.
 2. A maintainer writes a proposal and records the decision that authorizes it in `registers/`.
-3. A batch under `batches/` makes the change. Its build script writes the module files under `ontology/`, and it can also write migration maps under `migration/` and competency questions under `regression/`.
+3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`, as the batch's README says. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
 5. After the release owner approves the preview, the issued assembly builds the issued bundle.
-6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in a disposable Neo4j store. A disposable Fuseki store loads the indexed RDF packages.
+6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in two disposable Neo4j databases. A disposable Fuseki store loads the indexed RDF packages.
 
 Each numbered section below is one stop on this map, or a folder beside it.
 
@@ -94,9 +94,9 @@ The folder holds 13 module folders:
 
 **What it does:** it holds the working source of every module. The package assembly builds the module packages from it.
 
-**Which command uses it:** each batch's build script writes the files of the modules it changes. `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py` reads the working modules and their declared dependencies. `ds_business_process/batches/B72-release-package-inputs/package_impact.py` reads the working manifests and lists the modules that a change affects.
+**Which command uses it:** a module's batches change its files: some with a build script, some with patch files, and some by a direct edit that the batch's README describes. `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py` reads the working modules and their declared dependencies. `ds_business_process/batches/B72-release-package-inputs/package_impact.py` reads the working manifests and lists the modules that a change affects.
 
-**Do you edit it?** Not by hand. A maintainer changes a module through a batch, as [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) says, and then updates the working manifest of each changed module other than Core.
+**Do you edit it?** Only through a batch, as [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md) says. The maintainer then updates the working manifest of each changed module other than Core.
 
 ## 4. `process-authority/`: the process map exports
 
@@ -108,7 +108,7 @@ The folder holds 13 module folders:
 - `process-authority/schema/`: the JSON schema of the value-stream files.
 - The scripts that write these exports.
 
-**What it does:** it exports the process map and the value streams from the module graphs as JSON. The bundle carries the exports, and the package index records their bytes.
+**What it does:** it exports the process map and the value streams from the module graphs as JSON. The bundle carries the exports, and the package index records the SHA-256 hash of each.
 
 **Which command uses it:** `ds_business_process/process-authority/build_process_map.py` writes the process map. `ds_business_process/process-authority/build_value_streams.py` writes the value-stream files. The package assembly builds the same exports from the selected packages and puts them in the bundle.
 
@@ -127,15 +127,15 @@ Some batches hold the release tools:
 
 **What it does:** it records every change with its evidence and its test. A batch that builds a module candidate has tests that rebuild the chain of batches it builds on, so they prove that the change still builds on everything before it. Evidence batches and the release-tool batches rebuild no chain.
 
-**Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out the rebuilding tests of a frozen batch when neither the batch's files nor the files it reads have changed. `ds_business_process/batches/batch_suite.py` lists those tests and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
+**Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out some rebuilding tests of frozen batches whose inputs have not changed. `ds_business_process/batches/batch_suite.py` decides which tests to leave out and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
 
-**Do you edit it?** Only a maintainer, who adds a new batch for a new change. `ds_business_process/batches/frozen.sha256` records the files of the frozen batches by hash. A change to a frozen batch marks every batch built on it as changed, so their tests run again.
+**Do you edit it?** Only a maintainer, who adds a new batch for a new change. `ds_business_process/batches/frozen.sha256` records the files of the frozen batches by hash. A change to a frozen batch makes the tests of every later batch run again.
 
 ## 6. `regression/`: the competency questions
 
 **What is in it:**
 
-- `regression/queries/`: one SPARQL file per question. The folder holds 156 of them.
+- `regression/queries/`: the 156 SPARQL queries. One competency question can have more than one query.
 - `regression/answers/`: the expected answer of each query, as a CSV file with the same base name.
 - `regression/cases.json`: the case register. It names the package graphs and fixtures each query runs against.
 - `regression/fixtures/`: synthetic records that some questions need.
@@ -205,9 +205,9 @@ Some batches hold the release tools:
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and how each 1.2 term reached 1.0.
 
-**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. The batch builds write the migration maps. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `migration/skills-source.json`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
+**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `migration/skills-files.csv` and `migration/skills-source.json`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
 
-**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, the migration maps or `migration/skills-source.json`. Their builders write them.
+**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, or the two that `stage_skills.py` writes. Their builders write them. Change a migration map only through a batch.
 
 ## 11. `foundations/`, `research/` and `reference/`: scope and evidence
 
