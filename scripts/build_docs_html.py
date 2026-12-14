@@ -23,12 +23,14 @@ nested block quote, a tilde fence, a fence never closed, an indented code block 
 (unsupported()). The renderer started as
 the skills folder' scripts/build_playbook_html.py; the look is the stores runbook's (framed-sheet).
 """
+import functools
 import glob
 import html
 import os
 import re
 import subprocess
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -335,20 +337,33 @@ def slug(text):
 
 
 def github_slug(text):
-    """The anchor GitHub gives a heading: the heading's shown text in lower case, with every character other
-    than a letter, a digit, a space, a hyphen or an underscore removed and each space made a hyphen. So
-    "From 1.2" is "from-12" here and "from-1-2" from slug()."""
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)      # a link shows its text
-    parts = re.split(r"(`[^`]*`)", text)                         # a code span shows its text, underscores included
-    shown = []
-    for i, part in enumerate(parts):
-        if i % 2:
-            shown.append(part[1:-1])
-        else:
-            part = re.sub(r"<[^>]+>", "", part)
-            shown.append(re.sub(r"(?<!\w)_+|_+(?!\w)", "", part))  # emphasis underscores, not a_b
-    text = html.unescape("".join(shown)).strip().lower()
-    return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+    """The anchor GitHub gives a heading: the heading's shown text, lower case one character at a time, keeping
+    only letters, marks, numbers, connector punctuation (the underscore among them), the zero-width joiner and
+    non-joiner, spaces and hyphens, with each space made a hyphen. So "From 1.2" is "from-12" here and
+    "from-1-2" from slug(). Its tests hold github-slugger's fixtures, the suite built to match GitHub."""
+    codes = []
+
+    def keep(m):
+        codes.append(m.group(1))                                 # a code span is literal text
+        return f"\x00{len(codes) - 1}\x00"
+    text = re.sub(r"`([^`]*)`", keep, text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)          # a link shows its text
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"(?<!\w)(__?)(?=\S)(.+?)(?<=\S)\1(?!\w)", r"\2", text)   # emphasis pairs; a lone _ stays
+    text = html.unescape(text)
+    text = re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text).strip()
+    text = "".join(c.lower() for c in text)                      # one at a time: a final capital sigma is σ
+    kept = (c for c in text if unicodedata.category(c)[0] in "LMN" or unicodedata.category(c) == "Pc"
+            or c in "\u200c\u200d -")
+    return "".join(kept).replace(" ", "-")
+
+
+@functools.cache
+def heading_offset():
+    """The template's scroll-margin-top for headings, so a GitHub anchor lands below the sticky bar as its
+    heading does. The template is kept as the predecessor's, so the alias carries the margin itself."""
+    with open(TEMPLATE, encoding="utf-8") as f:
+        return re.search(r"^h2, h3, h4, h5, h6 \{ scroll-margin-top: (\d+px);", f.read(), re.M).group(1)
 
 
 class GithubSlugger:
@@ -506,7 +521,7 @@ class Page:
                 alias = ""
                 if gh != aid and gh not in self.used and gh not in self.aliases:
                     self.aliases.add(gh)
-                    alias = f'<span id="{html.escape(gh)}"></span>'
+                    alias = f'<span id="{html.escape(gh)}" style="scroll-margin-top: {heading_offset()}"></span>'
                 level_out = min(level + (1 if self.decisions else 0), 6)
                 if level_out <= 3 and not self.decisions:
                     self.toc.append((level_out, aid, text))

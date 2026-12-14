@@ -434,6 +434,15 @@ def test_a_link_to_another_file_stays_relative():
     ("Change a concept's definition", "change-a-concepts-definition"),
     ("Read `dsbp_graph.py` and *the* [guide](README.md)", "read-dsbp_graphpy-and-the-guide"),
     ("Keep __bold__ and snake_case", "keep-bold-and-snake_case"),
+    # github-slugger's fixtures (test/fixtures.json), written out here so the test needs no new dependency.
+    ("\u0397\u03a3 sigma final position", "\u03b7\u03c3-sigma-final-position"),
+    ("\u0130 capital i with dot", "i\u0307-capital-i-with-dot"),
+    ("cafe\u0301", "cafe\u0301"),
+    ("a\u203f b", "a\u203f-b"),
+    ("a\u200db c\u200cd", "a\u200db-c\u200cd"),
+    ("heading with an _ underscore", "heading-with-an-_-underscore"),
+    ("`a&amp;b`", "aampb"),
+    ("See `[a](b)` here", "see-ab-here"),
 ])
 def test_github_slug_follows_githubs_rule(heading, anchor):
     assert b.github_slug(heading) == anchor
@@ -444,7 +453,7 @@ def test_a_heading_also_answers_to_githubs_anchor():
     ids = re.findall(r'id="([^"]+)"', out)
     # The builder's own ids stay; GitHub's spellings (dot dropped, repeats numbered from 1) are added before them.
     assert ids == ["from-12", "from-1-2", "from-12-1", "from-1-2-2", "plain", "plain-1", "plain-2"]
-    assert '<span id="from-12"></span><h2 id="from-1-2">' in out
+    assert '<span id="from-12" style="scroll-margin-top: 64px"></span><h2 id="from-1-2">' in out
 
 
 def test_the_dropped_title_counts_in_githubs_numbering():
