@@ -14,6 +14,7 @@ A patch release that adds and updates documents. The ontology and the module pac
 - [patch] **Operator handout.** The handout is rewritten as numbered steps for assembling the preview, requesting a change, rehearsing a store load and refreshing the files people use, so an operator can follow each task in order.
 - [patch] **Update guide.** The update guide gives numbered steps, a table of the words it uses and a test to run before you push, so a maintainer can take a change from request to check without guessing.
 - [patch] **Heading links.** Each heading on a generated page also answers to the anchor GitHub gives it, and the guides link with that spelling, so a link to a section works both on GitHub and in the HTML pages.
+- [patch] **Store runbook.** The runbook now says what each store rehearsal writes, what happens when a step fails and how to undo a rehearsal, so an operator can clean up after a test load.
 
 ## 1.0.0 (2026-12-10)
 
