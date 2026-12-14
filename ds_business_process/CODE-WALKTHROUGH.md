@@ -1,6 +1,6 @@
 # A walk through the release folder
 
-This page explains each folder of `ds_business_process/`, the source folder of release 1.0.0 of the downstream reference ontology. For each folder it says what the folder holds, what it does, which command uses it, and whether you edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps are in the [operator handout](HANDOUT.md). This page gives no steps.
+This page explains each folder of `ds_business_process/`, the source folder of the 1.0 release line of the downstream reference ontology. For each folder it says what the folder holds, what it does, which command uses it, and whether you edit it by hand. Read it once before your first change, or present it section by section to a new team member. The steps are in the [operator handout](HANDOUT.md). This page gives no steps.
 
 The page describes the source folder. An assembled bundle holds more, such as the releases folder and the two offline viewers. The [README](README.md) lists what a bundle contains.
 
@@ -13,7 +13,7 @@ A change moves through the folders in one order:
 3. A batch under `batches/` makes the change. Its build script writes the module files under `ontology/`, and it can also write migration maps under `migration/` and competency questions under `regression/`.
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
 5. After the release owner approves the preview, the issued assembly builds the issued bundle.
-6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in disposable Neo4j and Fuseki stores.
+6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in a disposable Neo4j store. A disposable Fuseki store loads the indexed RDF packages.
 
 Each numbered section below is one stop on this map, or a folder beside it.
 
@@ -41,14 +41,14 @@ A maintainer still adds decisions to `registers/` and new competency questions t
 - `DATA-DOMAIN-REGISTER.md` and `MARKET-DATA-AND-COMMERCIAL-RISK.md`: where a data definition belongs, and how the earlier domain proposal maps to 1.0.
 - `KNOWN-OPEN-ITEMS.md`: the checks, rehearsals and decisions still due.
 - `CHANGELOG.md`: what each release contains.
-- `GOAL.md`, `VISION.md`, `BUILD-STATUS.md` and `GAP-REPORT.md`: the release goal, the vision, the build's progress through the ontology skill, and a draft comparison of these guides with the predecessor's.
+- `GOAL.md`, `VISION.md`, `BUILD-STATUS.md` and `GAP-REPORT.md`: the release goal, the vision, the build's progress through the ontology skill, and the approved comparison of these guides with the predecessor's.
 - `CODE-WALKTHROUGH.md`: this page.
 
 Most guides have an HTML copy beside them, for reading in a browser.
 
 **What it does:** it tells a reader where to start and what each term means.
 
-**Which command uses it:** `scripts/build_docs_html.py` writes each HTML copy from its Markdown file. `ds_business_process/validation/dsbp_graph.py` checks that every decision and file a guide cites exists.
+**Which command uses it:** `scripts/build_docs_html.py` writes each HTML copy from its Markdown file. `ds_business_process/validation/dsbp_graph.py` checks that every decision a guide cites exists, and every repository path it cites in its recognized forms. `scripts/doc_snippets.py` with its `links` command checks the Markdown links.
 
 **Do you edit it?** Only to fix or extend a guide, through a pull request. Never edit an HTML copy. The page builder writes it.
 
@@ -112,7 +112,7 @@ The folder holds 13 module folders:
 
 **Which command uses it:** `ds_business_process/process-authority/build_process_map.py` writes the process map. `ds_business_process/process-authority/build_value_streams.py` writes the value-stream files. The package assembly builds the same exports from the selected packages and puts them in the bundle.
 
-**Do you edit it?** No. The exports are built from the module graphs. Change the graph, and build the exports again.
+**Do you edit it?** Not the three JSON exports. They are built from the module graphs: change the graph, and build the exports again. `office_lanes.json` is the lane list that the process-map builder reads, and the schema describes the value-stream files. Change either one only through a recorded decision.
 
 ## 5. `batches/`: the changes, one folder each
 
@@ -125,9 +125,9 @@ Some batches hold the release tools:
 - `batches/B71-skill-bundle/`: the staging of the reusable skills that ship in the bundle.
 - `batches/B75-release-rights/`: the rights check.
 
-**What it does:** it records every change with its evidence and its test. Each batch test rebuilds the chain of batches that the batch builds on, so the test proves that the change still builds on everything before it.
+**What it does:** it records every change with its evidence and its test. A batch that builds a module candidate has tests that rebuild the chain of batches it builds on, so they prove that the change still builds on everything before it. Evidence batches and the release-tool batches rebuild no chain.
 
-**Which command uses it:** `scripts/check-dsbp.sh` runs every batch test, less the tests of frozen batches whose files have not changed. `ds_business_process/batches/batch_suite.py` lists those tests and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
+**Which command uses it:** `scripts/check-dsbp.sh` runs the batch tests. It leaves out the rebuilding tests of a frozen batch when neither the batch's files nor the files it reads have changed. `ds_business_process/batches/batch_suite.py` lists those tests and writes `ds_business_process/batches/frozen.sha256`. The release tools have their own commands, such as `ds_business_process/batches/B72-release-package-inputs/assemble_preview.py`, `ds_business_process/batches/B72-release-package-inputs/assemble_issued.py`, `ds_business_process/batches/B69-offline-viewer/build_candidate.py`, `ds_business_process/batches/B71-skill-bundle/stage_skills.py` and `ds_business_process/batches/B75-release-rights/check_rights.py`.
 
 **Do you edit it?** Only a maintainer, who adds a new batch for a new change. `ds_business_process/batches/frozen.sha256` records the files of the frozen batches by hash. A change to a frozen batch marks every batch built on it as changed, so their tests run again.
 
@@ -143,7 +143,7 @@ Some batches hold the release tools:
 
 **What it does:** it proves that a change did not break what the ontology already answers.
 
-**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/replay_questions.py` runs every query and compares each result with its saved answer. `ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py` checks the APQC edition graph that one question loads.
+**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/replay_questions.py` runs every query and compares each result with its saved answer. `ds_business_process/batches/B82-apqc-coverage/build_apqc_elements.py` checks the APQC edition graph that the replay loads for questions 11 and 12.
 
 **Do you edit it?** Only to add or change a question. Keep the query, its expected answer and its case entry in the same change, as the [competency regression guide](regression/README.md) says.
 
@@ -159,7 +159,7 @@ Some batches hold the release tools:
 
 **What it does:** it catches a change that breaks the migration trace, the hierarchy, the source rules or the documents.
 
-**Which command uses it:** `scripts/check-dsbp.sh` runs these checks for a change that touches only `ds_business_process/`. `scripts/check.sh` runs them with every other test. You can also run `ds_business_process/validation/dsbp_graph.py` with its `check` command on its own.
+**Which command uses it:** `scripts/check-dsbp.sh` runs these checks for a change for which `scripts/lane.sh` prints `dsbp`. `scripts/check.sh` runs them with every other test. You can also run `ds_business_process/validation/dsbp_graph.py` with its `check` command on its own.
 
 **Do you edit it?** No. You run it.
 
@@ -177,7 +177,7 @@ Some batches hold the release tools:
 
 **What it does:** it turns a verified package selection into what each store receives, and checks each rehearsed load against the same selection.
 
-**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/projection_preflight.py`, `ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py`, `ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py`, `ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py` and `ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py`.
+**Which command uses it:** `ds_business_process/batches/B72-release-package-inputs/projection_preflight.py`, `ds_business_process/batches/B72-release-package-inputs/export_neo4j_spec.py`, `ds_business_process/batches/B72-release-package-inputs/run_indexed_projection.py` and `ds_business_process/batches/B72-release-package-inputs/rehearse_neo4j.py`. The folder's guides also describe the Fuseki rehearsal, `ds_business_process/batches/B72-release-package-inputs/rehearse_fuseki.py`, which reads the packages, not this folder.
 
 **Do you edit it?** No. Read the runbook when the handout sends you there.
 
@@ -205,9 +205,9 @@ Some batches hold the release tools:
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and how each 1.2 term reached 1.0.
 
-**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md` and `registers/sources.csv`. The batch builds write the migration maps and the approved lists.
+**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. The batch builds write the migration maps. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `migration/skills-source.json`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
 
-**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit `registers/sources.md` or the migration maps. Their builders write them.
+**Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, the migration maps or `migration/skills-source.json`. Their builders write them.
 
 ## 11. `foundations/`, `research/` and `reference/`: scope and evidence
 
