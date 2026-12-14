@@ -4,6 +4,22 @@ This guide is for the people who change the downstream reference ontology after 
 
 Before any change, start from a clean checkout and a checked file preview. Keep the starting commit and the preview index available for comparison. Keep local source extracts, filled forms, credentials and store settings outside the checkout.
 
+## Words this guide uses
+
+| Word | Meaning |
+| --- | --- |
+| Module | One part of the ontology with its own version, manifest and dependencies, such as `kpi`. [Module guide](ontology/MODULES.md) |
+| Package | One version of a module: its RDF files, its shapes and a manifest that names each file's hash and the modules it depends on. A released package never changes. A change makes a new package. |
+| Preview index | The file inventory and source commit of a preview, in `preview-index.json`. The assembly command writes it and selects the exact package versions that go together. An issued package uses `package-index.json`. |
+| Bundle | The folder that readers use: the selected packages, the index, the offline viewers, the intake pack and the projection files. [Bundle contents](README.md#what-the-bundle-contains) |
+| Deployment | One organization's use of the reference ontology. It supplies its own organization, operating rules, system installations and data bindings. |
+| Change form | The intake document for one of six requests: KPI intake, process map, domain activation, term change, reference item or new module. |
+| Proposal | A planned ontology change with a recorded meaning, evidence and expected result. |
+| Route | The release classification of a change as patch, minor or major. This guide calls it the change class. The section "Route the request" uses the word in its everyday sense, for sending a form to its maintainer. |
+| Decision owner | The person authorized to decide a question. Cite the decision record when you state that a proposal has approval. [Decision register](registers/decision-register.md) |
+
+The [business glossary](BUSINESS-GLOSSARY.md) defines more terms of the reference model.
+
 ## Find your change
 
 | Your change | Go to |
@@ -51,10 +67,12 @@ The assembled pack includes KPI examples in JSON and Excel. Its process, domain 
 | Minor | Add a concept, alias, reference or constraint the existing content already meets. |
 | Major | Change what an existing term means or deprecate it. A module's first release also requires the ontology owner's approval. |
 
+Use this test to choose the change class. Would every query, report and answer made under the old definition still be correct under the new one? If yes, the change is a patch or a minor. If no, or if you are unsure, it is a major. The table and the test come from rules 3 and 4 of the [ontology skill's release rules](../skills/ontology/references/release.md). The term-change form asks the same question in T8.
+
 Keep existing identifiers stable. A deprecated term keeps its statements and its identifier.
 
 1. Compare the proposed meaning with the answers and integrations that depend on the current term.
-2. Choose the change class from the table.
+2. Choose the change class with the test, then check it against the examples in the table.
 3. If the change deprecates a term, mark the term deprecated, identify its successor and record the reason.
 4. Identify the decision and the approval that the change requires. The 1.0 build applies the version and deprecation policy in DSBP-DEC-0036. [Decision register](registers/decision-register.md)
 
@@ -255,7 +273,7 @@ The protected 1.2 commit keeps the original commands and worked examples. The tr
 
 | Predecessor section | Current procedure |
 | --- | --- |
-| The words this guide uses | Use the current module and change-type names. A preview selects exact versioned packages by index. A deployment keeps its own systems, tables and assignments. [Module guide](ontology/MODULES.md) · [Change classification](#classify-the-change-before-editing) |
+| The words this guide uses | Use the current module and change-type names. A preview selects exact versioned packages by index. A deployment keeps its own systems, tables and assignments. [Words this guide uses](#words-this-guide-uses) · [Module guide](ontology/MODULES.md) · [Change classification](#classify-the-change-before-editing) |
 | Before you change anything | Keep the starting commit, package index, local settings and forms. Start from a clean checkout. [Operator handout](HANDOUT.md) |
 | Choose the way a change goes | Choose a form by the task and route company records to the deployment maintainer. [Route the request](#route-the-request) |
 | Patch, minor or major | Check whether any saved answer or integration depends on the current meaning. Apply the version and approval rule. [Change classification](#classify-the-change-before-editing) |
