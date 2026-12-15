@@ -181,6 +181,22 @@ def test_only_a_missing_file_error_counts_by_its_text(tmp_path):
     assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
 
 
+def test_a_map_path_on_stderr_before_an_unrelated_uncaptured_failure_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def test_writes_the_path_then_fails_a_command():
+            sys.stderr.write("{MISSING}\\n")
+            subprocess.run([sys.executable, "-c", "raise SystemExit(3)"], check=True)
+
+        def test_a_passing_child_writes_the_path_then_another_fails():
+            subprocess.run([sys.executable, "-c", "import sys; sys.stderr.write('{MISSING}')"], check=True)
+            subprocess.run([sys.executable, "-c", "raise SystemExit(3)"], check=True)
+    """)
+    assert (code, counts) == (1, {"failed": 2}), out
+
+
 def test_a_command_handed_a_map_file_skips_but_one_handed_the_receipt_fails(tmp_path):
     code, counts, out = run(tmp_path, f"""
         import subprocess

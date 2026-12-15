@@ -9,8 +9,9 @@ reported as skipped with migration_map.REASON only on evidence that it needed a 
   receipt are not evidence;
 - the error raised is a missing-file error (OSError, such as FileNotFoundError) whose file or text names a missing map
   file (migration_map.mentioned()). The text of any other error never counts;
-- a command the test ran failed (subprocess.CalledProcessError), and the command's output names a missing map file. A
-  command run without capturing its output leaves it in the test's captured stderr, which counts only in this case.
+- a command the test ran failed (subprocess.CalledProcessError), and a line of the command's output reports a missing
+  file and names a missing map file. A command run without capturing its output leaves it in the test's captured
+  stderr, which counts only in this case.
 
 The text of the test's source, its assertion messages and its other captured output never count. A test module whose
 import fails after it read a map file is skipped, not reported as a collection error. A test file may `import
@@ -103,7 +104,15 @@ def _names_missing_map_file(error, sections) -> bool:
     # A command run without capturing its output leaves it in the test's captured stderr; only then does that count.
     if any(e.stdout is None and e.stderr is None for e in failed):
         output += [content for name, content in sections if "stderr" in name]
-    return any(migration_map.mentioned(text) for text in output)
+    return any(_reports_missing_map_file(text) for text in output)
+
+
+_MISSING = ("FileNotFoundError", "No such file", "does not exist", "cannot find", "not found")
+
+
+def _reports_missing_map_file(text: str) -> bool:
+    """Whether a line of command output reports a missing file and names a missing map file."""
+    return any(any(mark in line for mark in _MISSING) and migration_map.mentioned(line) for line in text.splitlines())
 
 
 def _skip(report, path, line):
