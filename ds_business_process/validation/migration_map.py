@@ -2,7 +2,7 @@
 
 The migration map is the folder ds_business_process/migration/: the tables that pair each predecessor IRI with its new
 IRI, the approved, exclusion and gap lists, and the file ledgers. It carries the predecessor's company namespace, so it
-stays on the owner's machine. Git ignores it and the public repository does not publish it (owner, 2026-12-15).
+stays on the owner's machine. Git ignores it and the public repository does not publish it (DSBP-DEC-0431, item 5).
 One file of the folder is tracked: RECEIPT, the skill bundle's receipt, which is not predecessor data. It is not part
 of the map: a copy with only the receipt lacks the map, and reading the receipt is not reading the map.
 

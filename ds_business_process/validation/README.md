@@ -32,9 +32,10 @@ From the clean source checkout that the package index names, run all nine
 checks with the assembled bundle and reviewed index. Add `--preview`
 only for a marked preview. The command uses the migration maps, approved
 list, shapes and registered competency questions. The migration maps stay
-on the release owner's machine and are not in the repository. In a copy
-without them, V2 checks only the packaged mappings, and V3, V6 and V7 are
-skipped with the reason (`migration_map.py`).
+on the release owner's machine and are not in the repository
+(DSBP-DEC-0431, item 5). In a copy without them, V2 checks only the
+packaged mappings, and V3, V6 and V7 are skipped with the reason
+(`migration_map.py`).
 
 ```sh usage=ds_business_process/validation/dsbp_checks.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with pyyaml==6.0.3 python -B \
