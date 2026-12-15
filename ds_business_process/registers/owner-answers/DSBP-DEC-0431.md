@@ -48,4 +48,6 @@ Later the same day, the owner wrote:
 
 > Folks should not wnats to go from general to the old version. It is nly me the person that creates this taht will wnats to now this. But the consumer of the ontology should se the general one as the first one in their perspective
 
-The later words replace "1. migration map to be shipped", which is superseded. Item 5 of the decision records them: the migration map does not ship in the release. It stays in the repository for the maintainer, and consumers meet the general ontology as its first version.
+> I will even suggest that the migration map is local and gitignore and not ublish to the genralized ontology repo branch
+
+The later words replace "1. migration map to be shipped", which is superseded. Item 5 of the decision records them: the migration map does not ship in the release. It stays local to the maintainer, is git-ignored, and is not published on the general ontology branch; removing it from the branch is a separate pull request. Consumers meet the general ontology as its first version.
