@@ -153,7 +153,8 @@ if runs all no-suite dsbp dsbp-shard; then
   BATCH_TESTS=(); while IFS= read -r t; do BATCH_TESTS+=("$t"); done <<<"$batch_list"
   dsbp_tests=(ds_business_process/validation/test_dsbp_checks.py "${BATCH_TESTS[@]}"
     ds_business_process/validation/test_dsbp_graph.py ds_business_process/registers/test_source_register.py
-    ds_business_process/batches/test_batch_suite.py)
+    ds_business_process/batches/test_batch_suite.py ds_business_process/validation/test_migration_map.py
+    ds_business_process/validation/test_conftest.py ds_business_process/validation/test_packaged_core_map.py)
   uv_xdist=() pytest_xdist=()
   if runs dsbp; then
     uv_xdist=(--with pytest-xdist==3.8.0)
