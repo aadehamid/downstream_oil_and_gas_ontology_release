@@ -4,6 +4,7 @@
       "requires": {},
       "changes": [
         "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0428). Patch: the packaged Core is unchanged by this step.",
+        "Remove every change note, editorial note and provenance note, the citations of the predecessor's own records, and the history in eleven source comments; migration/core-history-notes.csv keeps them (DSBP-DEC-0427). Patch.",
         "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch."
       ]
     }
@@ -60,7 +61,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, and drop the clause that said what its notes call the predecessor; migration/module-history-notes.csv keeps the old text (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -70,7 +71,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the lane notes, and remove three citations of its own records; migration/module-history-notes.csv keeps them (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -124,7 +125,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the RACI level citation, and remove four citations of its own records; migration/module-history-notes.csv keeps them (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -147,7 +148,7 @@
         "organization": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, which migration/module-history-notes.csv keeps, and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -157,7 +158,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it; migration/module-history-notes.csv keeps the old description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -225,7 +226,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description and remove 23 citations of its own records; migration/module-history-notes.csv keeps them (DSBP-DEC-0427). Patch."
       ]
     }
   }

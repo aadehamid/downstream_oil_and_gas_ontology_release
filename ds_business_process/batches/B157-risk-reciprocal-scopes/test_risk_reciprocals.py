@@ -10,7 +10,7 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, SKOS
 
-from ds_business_process.validation.dsbp_checks import competency_questions
+from ds_business_process.validation.dsbp_checks import competency_questions, core_history
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
@@ -48,7 +48,9 @@ def test_reciprocal_scopes_replay_and_history_is_preserved(core):
     assert replay(core) == []
     source = runpy.run_path(str(HERE.parent / "B151-enterprise-risk/build_candidate.py"))["build"]()[0]
     original, = source.objects(SITE, DCTERMS.provenance)
-    assert set(core.objects(SITE, DCTERMS.provenance)) == {
+    # The provenance notes left the graph under DSBP-DEC-0427; the migration record keeps them.
+    assert not list(core.objects(SITE, DCTERMS.provenance))
+    assert set(core_history().objects(SITE, DCTERMS.provenance)) == {
         Literal(f"{original} {BUILDER['SUPERSESSION']}", lang="en"),
     }
 

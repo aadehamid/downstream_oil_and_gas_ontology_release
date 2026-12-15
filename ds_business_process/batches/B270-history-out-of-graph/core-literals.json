@@ -1,0 +1,83 @@
+{
+ "rewrite": [
+  {
+   "subject": "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter55&edition=prelim",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-20",
+   "after": "The page refused an automated read on 2026-11-28"
+  },
+  {
+   "subject": "https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cscp.pdf",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-18",
+   "after": "The page refused an automated read on 2026-11-28"
+  },
+  {
+   "subject": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-H/section-1910.119",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "1.2 gave no URL; this is the regulation's eCFR page",
+   "after": "The regulation's eCFR page"
+  },
+  {
+   "subject": "https://www.eia.gov/outlooks/steo/",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The outlook page; the model documentation 1.2 names was not on it. The page was read on 2026-11-28; the work itself was not.",
+   "after": "The outlook page, which does not hold the model documentation. The page was read on 2026-11-28; the work itself was not."
+  },
+  {
+   "subject": "https://www.ferc.gov/power-sales-and-markets/rtos-and-isos",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19",
+   "after": "The page refused an automated read on 2026-11-28"
+  },
+  {
+   "subject": "https://www.fmcsa.dot.gov/regulations",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "FMCSA's regulations landing page, not the regulation text; 1.2 also names PHMSA's Hazardous Materials Regulations, not checked here. The page was read on 2026-11-28; the work itself was not.",
+   "after": "FMCSA's regulations landing page, not the regulation text. The page was read on 2026-11-28; the work itself was not."
+  },
+  {
+   "subject": "https://www.iea.org/reports/oil-market-report",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19",
+   "after": "The page refused an automated read on 2026-11-28"
+  },
+  {
+   "subject": "https://www.naesb.org/wgq/imp.asp",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; 1.2's claims rest on 4.0",
+   "after": "The page lists the versions; the standards' text is for members or for sale. Version 4.1 of 2026-09-25 is now the latest; the cited claims rest on 4.0"
+  },
+  {
+   "subject": "https://www.scielo.br/j/bjce/a/GMRKZJGQ5HPqWRPfwKxnWTq/",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "1.2 gave the title as \"the refining coordination case\"; the page at its URL is \"the refining core business\". The claims 1.2 cites it for are not re-checked here",
+   "after": "The page at this URL is titled \"the refining core business\". The claims it is cited for are not re-checked here"
+  },
+  {
+   "subject": "https://www.sciencedirect.com/science/article/pii/S2214716021000129",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "The page refused an automated read on 2026-11-28; 1.2 recorded reading it on 2026-09-19",
+   "after": "The page refused an automated read on 2026-11-28"
+  },
+  {
+   "subject": "https://www.uspto.gov/trademarks/basics",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "1.2 cited it for trademark and patent basics; the page covers trademarks only",
+   "after": "The page covers trademark basics only, not patents"
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/modules/core",
+   "property": "http://purl.org/dc/terms/description",
+   "before": "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 IRI with its neutral ID.",
+   "after": "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes; the migration map pairs each process's predecessor IRI with its neutral ID."
+  }
+ ],
+ "remove": [
+  {
+   "subject": "https://www.ccro.org/model-risk-in-energy",
+   "property": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "before": "1.2 called it \"Model Risk in Energy\"; the page names the paper this way"
+  }
+ ]
+}

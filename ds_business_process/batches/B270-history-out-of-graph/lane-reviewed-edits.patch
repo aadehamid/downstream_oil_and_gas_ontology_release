@@ -1,0 +1,75 @@
+diff --git a/ontology/lane/lane.ttl b/ontology/lane/lane.ttl
+index 1dee6d76..67cead53 100644
+--- a/ontology/lane/lane.ttl
++++ b/ontology/lane/lane.ttl
+@@ -6,13 +6,12 @@
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
+-    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
++    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of a predecessor ontology; the migration map pairs each of its terms and placements with its new IRI."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
+ 
+ dsbp:officeLane a owl:ObjectProperty ;
+     rdfs:label "office lane"@en ;
+-    dcterms:bibliographicCitation "1.2's process map, its office-lane field; competency question 9; the decision of 2026-10-19"@en ;
+     dcterms:source <https://www.omg.org/spec/BPMN/2.0.2/PDF>,
+         <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+         <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> ;
+@@ -64,12 +63,11 @@ dsbp:officeLane a owl:ObjectProperty ;
+ 
+ dsbp:OfficeLane a owl:Class ;
+     rdfs:label "office lane"@en ;
+-    dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+     dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+         <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
+         <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
+     skos:definition "A process category that groups trading work by function in the reference process map."@en ;
+-    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
++    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/lane/operations> a skos:Concept,
+         dsbp:OfficeLane ;
+@@ -77,14 +75,13 @@ dsbp:OfficeLane a owl:Class ;
+     skos:definition "Physical supply chain execution supporting the traded book: scheduling, movement actualization, feedstock and product inventory management, transportation, and terminal operations."@en ;
+     skos:inScheme dsbp:OfficeLanes ;
+     skos:notation "operations"^^xsd:string ;
+-    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) has no operations office. It describes logistics as a process and lists it, with scheduling and nominations, under the front office, and it gives actualization to the back office, so by the paper DSBP-P-000295, which records actual quantities on trades, would sit in the back office. The lane and its placements are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en ;
++    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) has no operations office. It describes logistics as a process and lists it, with scheduling and nominations, under the front office, and it gives actualization to the back office, so by the paper DSBP-P-000295, which records actual quantities on trades, would sit in the back office. The lane and its placements are kept by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en ;
+     skos:prefLabel "Operations"@en ;
+     skos:scopeNote "The cited white paper of the Committee of Chief Risk Officers (2002) lists actualization among the back office's functions (Section I, 3.3, and Section II, 1.4.1). DSBP-P-000295, Record Actual Quantities on Trades, stays in this lane by the owner's choice recorded in DSBP-DEC-0132: operations enters the actual quantities on the trades, and settlement (Settlements & Accounting, DSBP-P-000305, in the back office lane) uses them."@en ;
+     skos:topConceptOf dsbp:OfficeLanes .
+ 
+ dsbp:OfficeLanes a skos:ConceptScheme ;
+     rdfs:label "office lanes"@en ;
+-    dcterms:bibliographicCitation "1.2's list of the office lanes; the decision of 2026-10-19"@en ;
+     dcterms:source <https://www.sec.gov/Archives/edgar/data/67646/000119312503054119/dex991.htm>,
+         <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf>,
+         <https://www.ferc.gov/sites/default/files/2020-05/tradecompliancewhitepaper_1.pdf> ;
+@@ -94,7 +91,7 @@ dsbp:OfficeLanes a skos:ConceptScheme ;
+         <https://w3id.org/ds-bp/ontology/lane/front-office>,
+         <https://w3id.org/ds-bp/ontology/lane/middle-office>,
+         <https://w3id.org/ds-bp/ontology/lane/operations> ;
+-    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept as 1.2 has them by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
++    skos:note "The cited white paper of the Committee of Chief Risk Officers (2002) names three offices, front, middle and back, and no operations office. It lists logistics, the scheduling of physical movements, under the front office, and actualization under the back office. It is a supporting source only, below the evidence rule, and it does not support a set of four lanes. The four lanes are kept by the owner's choice recorded in DSBP-DEC-0102; a source that meets the evidence rule is owed."@en .
+ 
+ <https://www.trafigura.com/media/4a5oa3jn/trafigura-emtn-base-prospectus-2025-final.pdf> a dcterms:BibliographicResource ;
+     dcterms:hasVersion "27 June 2025, Operational Organisation and Procedures, page 126"@en ;
+diff --git a/ontology/lane/manifest.json b/ontology/lane/manifest.json
+index 5d8e649f..ae7d7b84 100644
+--- a/ontology/lane/manifest.json
++++ b/ontology/lane/manifest.json
+@@ -33,10 +33,10 @@
+   },
+   "evidence": "each lane rests on one supporting source, the CCRO white paper of 2002 (tier 4), below the evidence rule; the lanes are kept by the owner's choice; a source that meets the rule is owed",
+   "quotations": "the passages each lane cites are in batch B29's quotes.csv, which stays out of the package: they are the CCRO's text, quoted for citation under its licence, not CC BY 4.0",
+-  "triples": 87,
++  "triples": 84,
+   "approved_by": null,
+   "files": {
+     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
+-    "lane.ttl": "06bb8d7cface5fc576caea8a46eb330a358421c083a7e04b03c11819151efbb5"
++    "lane.ttl": "be69f533dac0fa9e63edc3c50b2c17b19adee0a3302272dd3c1c4a2f974eed92"
+   }
+ }

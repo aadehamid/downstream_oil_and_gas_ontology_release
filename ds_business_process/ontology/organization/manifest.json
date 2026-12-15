@@ -39,10 +39,10 @@
   ],
   "evidence": "The role types and unit types retain their public tier 1 sources. B186 records public evidence for the RACI and control patterns and the limits of each comparison.",
   "quotations": "B31 quotes the sources for the role and unit types. B186 records the source locators and limitations for the RACI and control patterns.",
-  "triples": 416,
+  "triples": 412,
   "approved_by": null,
   "files": {
     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
-    "organization.ttl": "097c86e6c08a3d07066f736939f2ba202a4ebe279f8a9428745c99ecccc5a5c3"
+    "organization.ttl": "0510f50f7d4d2335475ebdb9a617fb097eab16d06360a81e551e15b3bf77ba88"
   }
 }

@@ -20,9 +20,10 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 HISTORY = runpy.run_path(str(HERE.parent / "B268-core-source-identity/test_core_source_identity.py"))
-RELEASE_FILES = HISTORY["B268_FILES"]
+B269_FILES = HISTORY["B268_FILES"]
 AT_REVISION = HISTORY["AT_REVISION"]
 BEFORE = HISTORY["B268_REVISION"]
+B269_REVISION = "0815569dcaaaef9c8d7d6ed31df00a5b3dd1d5dc"
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 RULES = BUILD["read_rules"]()
 MODULES = ("kpi", "lane", "market-data", "organization", "party", "system", "transport-mode", "value-stream")
@@ -34,17 +35,17 @@ def revision_graph(relative, revision=BEFORE):
     return Graph().parse(data=data, format="turtle")
 
 
-def test_build_reproduces_current_core(tmp_path):
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+def test_build_reproduces_the_reviewed_revision_outputs(tmp_path):
+    outputs = {flag: tmp_path / path.name for flag, path in B269_FILES.items()}
     parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](BUILD["build"](), SimpleNamespace(**parameters), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B269_REVISION, B269_FILES[flag]), path.name
 
 
 def test_core_changes_only_literal_wording():
     _, gone, added = graph_diff(to_isomorphic(revision_graph("ontology/core/core.ttl")),
-                                to_isomorphic(Graph().parse(PROJECT / "ontology/core/core.ttl")))
+                                to_isomorphic(revision_graph("ontology/core/core.ttl", B269_REVISION)))
     # Beyond wording, an example that quotes a filing without naming the company now cites the filing.
     cited = {(URIRef(row["subject"]), DCTERMS.source, URIRef(row["source"])) for row in RULES["sources"]}
     assert cited and cited <= set(added)
@@ -62,7 +63,7 @@ VENDOR_PAGES = {URIRef("https://www.aveva.com/en/products/aveva-pi-system/"),
 def test_module_changes_only_literal_wording(module):
     relative = f"ontology/{module}/{module}.ttl"
     _, gone, added = graph_diff(to_isomorphic(revision_graph(relative)),
-                                to_isomorphic(Graph().parse(PROJECT / relative)))
+                                to_isomorphic(revision_graph(relative, B269_REVISION)))
     if module == "system":
         # The one change beyond wording: two capabilities trade a vendor's product page for an example of the work.
         records = {triple for triple in gone if triple[0] in VENDOR_PAGES}

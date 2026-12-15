@@ -70,10 +70,10 @@
     "kpi": "The two market-price links need evidence for the exact use. The historical turnaround cost per barrel remains held and its dollar-valued successor requires its own placement decision.",
     "data-product": "Review the inherited production and consumption assertions and the twelve scope notes that name a product."
   },
-  "triples": 1654,
+  "triples": 1631,
   "approved_by": null,
   "files": {
     "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
-    "value-stream.ttl": "e47e00d39c19fd7e911dea77c6ad683e15cb32219a208dd8bf7b25f85677157b"
+    "value-stream.ttl": "a958d258d0779fde495fdfcd06adde9c883a3c1e531e5386cfa2a041114441c2"
   }
 }
