@@ -26,7 +26,7 @@ NAMES = Path(__file__).resolve().parent / "migration-map-names.sha256"
 REASON = (f"needs the migration map {RELATIVE}/, which is kept on the owner's machine and is not in the "
           "repository (git-ignored); this copy lacks it")
 # A path in a text that ends in the map folder and a file name: the part before the folder, and the file's name.
-_NAMED = re.compile(r"([^\s'\"`()\[\]{},;:=]*?)" + re.escape(RELATIVE) + r"/([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)")
+_NAMED = re.compile(r"((?:[A-Za-z]:)?[^\s'\"`()\[\]{},;:=]*?)" + re.escape(RELATIVE) + r"/([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)")
 
 
 def map_file(path: Path) -> bool:
@@ -59,6 +59,8 @@ def mentioned(text: str, folder: Path = FOLDER) -> bool:
     """Whether a text names a missing map file of this repository, other than the receipt: a path ending in
     ds_business_process/migration/<name>, written relative to the repository or under its root, whose name is a map
     file's (NAMES lists its hash) and whose file is not there. A name that never was a map file does not count. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
+    # Windows writes the path with backslashes, doubled where a string's repr is printed.
+    text = text.replace("\\\\", "/").replace("\\", "/")
     for prefix, name in _NAMED.findall(text):
         name = name.rstrip(".")  # a full stop that ends a sentence is not part of the name
         if not is_known(name) or (folder / name).exists():

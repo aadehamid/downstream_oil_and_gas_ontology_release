@@ -61,7 +61,19 @@ def test_a_text_names_a_missing_map_file_only_with_a_file_name_in_this_repositor
     missing = "ds_business_process/migration/core-process-map.csv"
     assert migration_map.mentioned(f"No such file: '{missing}'", folder)
     assert migration_map.mentioned(f"No such file: '{tmp_path}/{missing}'", folder)
+    windows = missing.replace("/", "\\")
+    assert migration_map.mentioned(f"No such file: '{windows}'", folder)
+    assert migration_map.mentioned(f"No such file: {windows!r}", folder)  # a repr doubles each backslash
+    assert not migration_map.mentioned("No such file: 'ds_business_process\\migration\\here.csv'", folder)
     assert not migration_map.mentioned("No such file: 'ds_business_process/migration/here.csv'", folder)
     assert not migration_map.mentioned("see ds_business_process/migration/ for the map", folder)
     assert not migration_map.mentioned(f"ds_business_process/migration/{migration_map.RECEIPT}", folder)
     assert not migration_map.mentioned(f"/elsewhere/{missing}", folder)
+
+
+def test_a_drive_letter_is_part_of_the_path_before_the_map_folder(tmp_path):
+    folder = tmp_path / "ds_business_process" / "migration"
+    folder.mkdir(parents=True)
+    named = migration_map._NAMED.findall(r"No such file: 'D:/a/r/ds_business_process/migration/core-process-map.csv'")
+    assert named == [("D:/a/r/", "core-process-map.csv")]
+    assert not migration_map.mentioned(r"No such file: 'D:\a\r\ds_business_process\migration\core-process-map.csv'", folder)

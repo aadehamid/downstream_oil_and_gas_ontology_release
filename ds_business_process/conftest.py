@@ -26,6 +26,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -66,8 +67,16 @@ def _audit(event, args):
     if event in _PATH_EVENTS and args:
         _state["touched"] = _touches(args[0], pattern=event.startswith("glob.glob"))
     elif event == "subprocess.Popen" and len(args) > 1:  # a command handed a map file, as a checker's --map
-        command = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
-        _state["touched"] = any(isinstance(a, (str, bytes, os.PathLike)) and _touches(a) for a in command)
+        _state["touched"] = any(_touches(a) for a in _command_parts(args[1]))
+
+
+def _command_parts(command) -> list:
+    """A command's arguments. Windows reports a command as one string, so a string is split as Windows quotes it."""
+    if isinstance(command, (list, tuple)):
+        return [a for a in command if isinstance(a, (str, bytes, os.PathLike))]
+    if isinstance(command, bytes):
+        command = os.fsdecode(command)
+    return [part.strip('"') for part in shlex.split(command, posix=False)] if isinstance(command, str) else []
 
 
 def _tracked_glob(original):
