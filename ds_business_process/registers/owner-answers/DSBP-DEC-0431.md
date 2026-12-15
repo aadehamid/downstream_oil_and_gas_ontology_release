@@ -2,7 +2,7 @@
 
 Date: 2026-12-15
 
-The triage of the 1.0.0 review findings left questions for the release owner. The agent put four of them to the owner in a dialog, and the owner chose one option for each. Each option label below is quoted as the dialog showed it; the sentence after it says what the option proposed. The owner also sent one message, quoted after the dialog. The quotes keep the owner's spelling.
+The triage of the 1.0.0 review findings left questions for the release owner. The agent put four of them to the owner in a dialog, and the owner chose one option for each. Each option label below is quoted as the dialog showed it; the sentence after it says what the option proposed. The owner also sent messages about the migration map, quoted after the dialog. The quotes keep the owner's spelling.
 
 ## 1. Release split
 
@@ -36,8 +36,16 @@ Chosen option:
 
 Write a query for each locked question whose data the ontology holds, and park each of the rest by decision with a trigger. Record that the reference ships no responsibility (RACI) assignments; each deployment keeps its own. Lock one Transport Mode question: which processes run on each mode of carriage.
 
-## The owner's message
+## The owner's messages on the migration map
+
+The owner first wrote:
 
 > 1. migration map to be shipped
 
-Item 5 of the decision records it as: ship the migration map.
+Later the same day, the owner wrote:
+
+> if i dont want to see any comapnys name in this general version shouldnt we not include the map?
+
+> Folks should not wnats to go from general to the old version. It is nly me the person that creates this taht will wnats to now this. But the consumer of the ontology should se the general one as the first one in their perspective
+
+The later words replace "1. migration map to be shipped", which is superseded. Item 5 of the decision records them: the migration map does not ship in the release. It stays in the repository for the maintainer, and consumers meet the general ontology as its first version.
