@@ -61,12 +61,30 @@ def command(args, **options):
         raise ValueError(f"KPI source rehearsal failed: {result.stderr.decode(errors='replace').strip()}")
 
 
-def require_migration_map(checkout):
-    """Stop with the reason a step that reads or writes the migration map, when the restored source of the selected
-    commit lacks it. The approved lists, measure IDs and process links are in the map, which Git stopped tracking
-    (validation/migration_map.py): a commit from before then still holds it, a later one does not."""
-    if not migration_map.present(checkout / PROJECT / "migration"):
-        raise ValueError(f"This source patch {migration_map.REASON}: the selected commit does not hold it.")
+LOCAL_MAP = "Migration map: the local copy, not the selected commit\n"
+
+
+def require_migration_map(checkout, local=migration_map.FOLDER):
+    """Make sure the restored source of the selected commit holds the migration map, and return the provenance line
+    for the patch. The approved lists, measure IDs and process links are in the map, which Git stopped tracking
+    (validation/migration_map.py): a commit from before then still holds it, a later one does not. For a later commit,
+    the map of this checkout is copied into the restored source, its tracked receipt left out, and the patch says so
+    (LOCAL_MAP). The patch still holds only the files the change touches, and the map's files are not tracked. With
+    the map in neither place, the step stops with the reason."""
+    restored = checkout / PROJECT / "migration"
+    if migration_map.present(restored):
+        return ""
+    if not migration_map.present(local):
+        raise ValueError(f"This source patch {migration_map.REASON}: neither the selected commit nor this checkout "
+                         "holds it.")
+    for path in sorted(local.rglob("*")):
+        relative = path.relative_to(local)
+        if path.is_symlink() or not path.is_file() or relative.as_posix() == migration_map.RECEIPT:
+            continue
+        target = restored / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(path.read_bytes())
+    return LOCAL_MAP
 
 
 def restore_commit(commit, workspace):
@@ -278,7 +296,7 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="kpi-source-patch-") as folder:
         workspace = Path(folder)
         checkout = restore_commit(selection["commit"], workspace)
-        require_migration_map(checkout)
+        map_origin = require_migration_map(checkout)
         if new_measure:
             path, source_before, source_after, notation = add_measure_source(
                 checkout, proposal, proposal_digest, approval_digest, decision)
@@ -323,7 +341,7 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         scope = "rehearsal" if selection["preview"] else "reference"
         title = "KPI new measure" if new_measure else "KPI measure term change"
         preamble = (f"{title} ({scope})\n"
-                    f"Source commit: {selection['commit']}\nDecision: {decision}\n"
+                    f"Source commit: {selection['commit']}\n{map_origin}Decision: {decision}\n"
                     f"Proposal SHA-256: {proposal_digest}\nApproval SHA-256: {approval_digest}\n\n").encode("ascii")
         return preamble + b"".join(patch_file(name, *changes[name]) for name in sorted(changes))
 

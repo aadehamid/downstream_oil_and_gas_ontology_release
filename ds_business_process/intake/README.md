@@ -425,6 +425,15 @@ Use a patch for a marked preview in a disposable checkout for rehearsal.
 Pass `--rehearsal-term-changes` to the delivery builder when that patch
 adds a training decision to the term-change register.
 
+A Core or KPI source patch reads and updates the migration map
+(`../migration/`): the approved lists, measure IDs and process links. Git
+stopped tracking the map, so only a selected commit from before then holds
+it. For a later commit, the command copies the map of your checkout into the
+private source copy, without the tracked skill receipt. The patch header then
+says `Migration map: the local copy, not the selected commit`. If neither the
+commit nor your checkout holds the map, the command stops with exit status 2
+and says why.
+
 For a definition change, enter the source IRI and the page, table or section
 that supports the revision. Use a public bibliography record owned by KPI,
 Core or Party. If the source is new, register and check the publication before

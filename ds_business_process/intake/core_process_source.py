@@ -182,7 +182,7 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="core-source-patch-") as folder:
         workspace = Path(folder)
         checkout = source_patch.restore_commit(selection["commit"], workspace)
-        source_patch.require_migration_map(checkout)
+        map_origin = source_patch.require_migration_map(checkout)
         if not (checkout / PROJECT / "intake/core_process_source.py").is_file():
             raise ValueError("The selected Core source commit predates source patch support.")
         baseline = checkout / CORE
@@ -212,7 +212,8 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
         changed.update(refresh_registers(checkout))
         changed.update(refresh_answers(checkout, root, selected, rebuilt))
         scope = "rehearsal" if rehearsal else "reference"
-        preamble = (f"Core process-map addition ({scope})\nSource commit: {selection['commit']}\nDecision: {decision}\n"
+        preamble = (f"Core process-map addition ({scope})\nSource commit: {selection['commit']}\n{map_origin}"
+                    f"Decision: {decision}\n"
                     f"Proposal SHA-256: {proposal_digest}\nApproval SHA-256: {approval_digest}\n\n").encode("ascii")
         return preamble + b"".join(source_patch.patch_file(name, *changed[name]) for name in sorted(changed))
 

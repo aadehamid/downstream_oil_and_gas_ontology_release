@@ -133,3 +133,46 @@ def test_rename_for_an_intake_addition_uses_the_change_register(tmp_path):
     assert relative == source_patch.TERM_CHANGES
     assert before == b"[]\n"
     assert json.loads(after)[0]["subject"] == MEASURE
+
+
+def map_folder(root, files):
+    folder = root / source_patch.PROJECT / "migration"
+    folder.mkdir(parents=True)
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+    return folder
+
+
+def test_a_commit_that_holds_the_migration_map_is_used_as_it_is(tmp_path):
+    checkout = tmp_path / "source"
+    restored = map_folder(checkout, {"core-approved.txt": b"commit\n", "skills-source.json": b"{}\n"})
+    local = map_folder(tmp_path / "local", {"core-approved.txt": b"local\n", "kpi-approved.txt": b"local\n"})
+    assert source_patch.require_migration_map(checkout, local) == ""
+    assert sorted(p.name for p in restored.iterdir()) == ["core-approved.txt", "skills-source.json"]
+    assert (restored / "core-approved.txt").read_bytes() == b"commit\n"
+
+
+def test_a_later_commit_takes_the_local_map_and_the_patch_says_so(tmp_path):
+    checkout = tmp_path / "source"
+    restored = map_folder(checkout, {"skills-source.json": b"commit receipt\n"})
+    local_files = {"core-approved.txt": b"local\n", "core-process-map.csv": b"baseline_iri,new_iri\n",
+                   "skills-source.json": b"local receipt\n"}
+    local = map_folder(tmp_path / "local", local_files)
+    assert source_patch.require_migration_map(checkout, local) == source_patch.LOCAL_MAP
+    assert source_patch.LOCAL_MAP == "Migration map: the local copy, not the selected commit\n"
+    assert {p.name: p.read_bytes() for p in restored.iterdir()} == {
+        **local_files, "skills-source.json": b"commit receipt\n"}
+    assert {p.name: p.read_bytes() for p in local.iterdir()} == local_files
+
+
+def test_a_patch_stops_with_the_reason_when_neither_holds_the_map(tmp_path):
+    from ds_business_process.validation import migration_map
+
+    checkout = tmp_path / "source"
+    map_folder(checkout, {"skills-source.json": b"{}\n"})
+    local = map_folder(tmp_path / "local", {"skills-source.json": b"{}\n"})
+    with pytest.raises(ValueError, match="neither the selected commit nor this checkout holds it") as stopped:
+        source_patch.require_migration_map(checkout, local)
+    assert migration_map.REASON in str(stopped.value)
+    assert sorted(p.name for p in (checkout / source_patch.PROJECT / "migration").iterdir()) == ["skills-source.json"]
+
