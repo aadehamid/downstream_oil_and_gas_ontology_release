@@ -410,8 +410,11 @@ def test_the_run_exits_1_when_a_real_failure_is_among_skips(tmp_path):
 
 def test_a_command_given_as_one_string_is_split_as_windows_quotes_it():
     # The loaded gate, not a second copy: loading it again would add a second audit hook to this process.
-    gate = next(m for m in list(sys.modules.values()) if callable(getattr(m, "_command_parts", None)))
+    gate_file = Path(__file__).resolve().parents[1] / "conftest.py"
+    gate = next(m for m in list(sys.modules.values())
+                if getattr(m, "__file__", None) and Path(m.__file__).resolve() == gate_file)
     line = '"C:\\Program Files\\python.exe" check.py --map ds_business_process/migration/core-process-map.csv'
     assert gate._command_parts(line) == [
         "C:\\Program Files\\python.exe", "check.py", "--map", "ds_business_process/migration/core-process-map.csv"]
     assert gate._command_parts(["a", 1, b"b"]) == ["a", b"b"]
+    assert gate._command_parts("x.exe ' --map p") == ["x.exe ' --map p"]  # a lone quote: kept whole, no error

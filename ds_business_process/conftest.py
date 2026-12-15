@@ -76,7 +76,12 @@ def _command_parts(command) -> list:
         return [a for a in command if isinstance(a, (str, bytes, os.PathLike))]
     if isinstance(command, bytes):
         command = os.fsdecode(command)
-    return [part.strip('"') for part in shlex.split(command, posix=False)] if isinstance(command, str) else []
+    if not isinstance(command, str):
+        return []
+    try:
+        return [part.strip('"') for part in shlex.split(command, posix=False)]
+    except ValueError:  # an argument with a lone quote; the audit hook must never raise
+        return [command]
 
 
 def _tracked_glob(original):
