@@ -48,8 +48,32 @@ def _audit(event, args):
             _touches(a) or migration_map.mentioned(os.fsdecode(a))) for a in command)
 
 
+def _tracked_glob(original):
+    """Path.glob on a missing folder returns nothing without an audit event, so the call itself is noted."""
+    def glob(self, *args, **kwargs):
+        if _state["active"] and not _state["touched"]:
+            _state["touched"] = _touches(self)
+        return original(self, *args, **kwargs)
+    return glob
+
+
 if ABSENT:
     sys.addaudithook(_audit)
+    Path.glob, Path.rglob = _tracked_glob(Path.glob), _tracked_glob(Path.rglob)
+
+
+def _error_text(error) -> str:
+    """An error's text, its captured output (a failed command keeps the builder's stderr) and its causes."""
+    parts, seen = [], set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        parts.append(str(error))
+        for name in ("stdout", "stderr"):
+            value = getattr(error, name, None)
+            if isinstance(value, (str, bytes)):
+                parts.append(value.decode("utf-8", "replace") if isinstance(value, bytes) else value)
+        error = error.__cause__ or error.__context__
+    return "\n".join(parts)
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -79,7 +103,7 @@ def pytest_runtest_makereport(item, call):
         return
     error = call.excinfo.value if call.excinfo else None
     known = any(error is seen for seen in _attributed)
-    text = "\n".join([str(report.longrepr), *(content for _, content in report.sections)])
+    text = "\n".join([str(report.longrepr), _error_text(error), *(content for _, content in report.sections)])
     if not (_state["touched"] or known or str(item.path) in _touched_modules or migration_map.mentioned(text)):
         return
     if error is not None and not known:
