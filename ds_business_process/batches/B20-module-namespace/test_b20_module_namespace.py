@@ -53,6 +53,11 @@ LEFT = {"fact": 639, "source": 256, "sequence": 17, "header": 3}
 VERSIONS = LEFT["header"] - 1  # the ontology's own IRI and its version IRIs
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -132,7 +137,7 @@ def test_the_facts_sources_and_sequences_now_point_at_the_moved_terms(built):
 
 
 def test_v5_loses_only_the_terms_iri_failures(b19, built):
-    before, after = d.company_neutral(b19[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b19[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert len(before) == V5_BEFORE and len(after) == V5_AFTER
     gone = set(before) - set(after)
     assert gone == {f"V5: the IRI {r['baseline_iri']} contains 'MPC'" for r in built[3]}

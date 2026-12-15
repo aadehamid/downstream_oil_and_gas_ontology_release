@@ -52,6 +52,11 @@ AMENDED = ("DSBP-P-000359",)
 TAXONOMY_FAILS = 4  # B28's taxonomy-known.csv: TX-3's 2 and TX-4's 2
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def proc(ident: str) -> URIRef:
     return URIRef(d.NEW_PROC + ident)
 
@@ -451,7 +456,7 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert d.structure(g) == []
     assert d.evidence(baseline, g, rows) == []
     assert d.relationships_kept(baseline, g, rows, set(removals)) == []
-    assert len(d.company_neutral(g)) == V5
+    assert len(d.company_neutral(g, register=V5_REGISTER)) == V5
 
 
 def java_works() -> bool:

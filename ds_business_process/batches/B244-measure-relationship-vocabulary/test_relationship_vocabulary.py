@@ -28,7 +28,8 @@ def test_replay_changes_code_annotations_without_changing_placements():
     inputs = predecessor_outputs("value-stream")
     original = replay("value-stream", *inputs, through="B241-value-stream-measure-placements")
     updated = replay("value-stream", *inputs, through=HERE.name)
-    for path, content in updated.items():
+    # Later batches change the module again (B269 under DSBP-DEC-0427): the whole replay gives the working files.
+    for path, content in replay("value-stream", *inputs).items():
         assert (PROJECT / path).read_bytes() == content, path
     assert original[SHAPES] == updated[SHAPES]
     old = Graph().parse(data=original[STREAM], format="turtle")

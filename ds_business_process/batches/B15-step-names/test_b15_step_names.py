@@ -64,6 +64,11 @@ ANY_STEP = re.compile(r"\b(?:[Ss]tep (\d+[a-z]?)|(3[a-d]))\b")
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -183,7 +188,7 @@ def test_no_literal_cites_a_removed_step(built, steps):
 
 
 def test_v5_does_not_change(b14, built):
-    before, after = d.company_neutral(b14[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b14[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert sorted(before) == sorted(after)
     assert len(after) == V5
 

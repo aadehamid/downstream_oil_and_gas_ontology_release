@@ -46,10 +46,11 @@ def test_frozen_assignments_trace_to_module_dispositions_and_current_citations()
         record[4:7] == ("cited", "", "")
         for record in by_source[source_with_local_name(by_source, "cme-trading-crack-spreads-2024")]
     )
+    # B269 (DSBP-DEC-0427) took the vendor page out of System with the product example it supported.
     vendor_rows = by_source[source_with_local_name(by_source, "vendor-lexisnexis-bridger-insight-xg")]
     assert {(record[1], record[2], record[4]) for record in vendor_rows} == {
         ("party-term-map.csv", "excluded", "no citation in replay"),
-        ("system-term-map.csv", "retained", "no citation in replay"),
+        ("system-term-map.csv", "excluded", "no citation in replay"),
     }
     assert set(by_source[source_with_local_name(by_source, "w3c-prov-o")]) == {
         ("5", "data-product-term-map.csv", "excluded", "", "no citation in replay", "", ""),

@@ -39,6 +39,16 @@ def row(old, target, disposition="migrate-generalized", kind="generalized"):
     }
 
 
+
+def scan_for_release_1_0_0():
+    """The scanner with release 1.0.0's company-terms register, whose rules these tests were written for. From 1.0.1
+    the default scanner applies the newer register (DSBP-DEC-0429), which B269's tests check."""
+    path = HERE.parents[1] / "validation" / "migrated_text.py"
+    spec = importlib.util.spec_from_file_location("dsbp_migrated_text_1_0_0", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.MigratedTextScan(terms_path=HERE.parents[1] / "registers" / "company-terms.csv")
+
 def test_issued_ontology_path_preserves_exact_exclusion_approval(monkeypatch):
     preview = "releases/core/1.0.0-rc.2/core.ttl"
     issued = "releases/core/1.0.0/core.ttl"
@@ -439,7 +449,7 @@ def test_core_source_trace_fails_closed_on_ambiguous_citation_inputs(defect):
 
 
 def test_text_scan_applies_rdf_citation_and_example_rules():
-    scan = builder.migrated_text_scan()
+    scan = scan_for_release_1_0_0()
     graph = b"""
         @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
         @prefix dct: <http://purl.org/dc/terms/> .
@@ -454,7 +464,7 @@ def test_text_scan_applies_rdf_citation_and_example_rules():
 
 
 def test_rdf_scan_checks_turtle_comments_and_unused_namespaces():
-    scan = builder.migrated_text_scan()
+    scan = scan_for_release_1_0_0()
     turtle = b'''@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix unused: <https://example.org/XPIMS/> . # XPIMS
 <urn:example:term> skos:example """A documented illustration.
@@ -484,7 +494,7 @@ def test_rdf_scan_checks_datatypes_and_language_tags():
 
 
 def test_credential_finding_does_not_skip_rdf_validation():
-    scan = builder.migrated_text_scan()
+    scan = scan_for_release_1_0_0()
     sample = b"# -----BEGIN PRIVATE KEY-----\n"
     with pytest.raises(ValueError, match="could not parse local RDF"):
         scan("ontology.ttl", sample + b"not a Turtle statement")
@@ -579,7 +589,7 @@ def test_verified_viewer_preserves_rdf_context_and_scans_the_rest_of_the_page(tm
     path = release / output
     path.parent.mkdir(parents=True)
     migrated = row(output, f"ds_business_process/{output}", kind="rebuilt")
-    scan = builder.migrated_text_scan()
+    scan = scan_for_release_1_0_0()
 
     def audit(html=""):
         page = f'{html}<script id="ontology-data" type="application/json">{json.dumps(payload)}</script>'
@@ -627,7 +637,7 @@ def test_viewer_preserves_minted_source_titles_without_exempting_literal_metadat
 
 
 def test_text_scan_detects_legacy_names_and_rejects_unknown_binary_data():
-    scan = builder.migrated_text_scan()
+    scan = scan_for_release_1_0_0()
     assert scan("operator.md", b"https://w3id.org/mpc/ontology/ and KPI_STORE_NEO4J_USER") == {
         "company_terms": 1, "env_names": 1, "old_ns_iris": 1, "credential_like": 0,
     }
@@ -656,7 +666,7 @@ def test_text_scan_reads_workbook_cells_relationships_and_xml_comments():
         "_rels/.rels": '<Relationships><Relationship Target="https://w3id.org/mpc/ontology/"/></Relationships>',
         "docProps/custom.xml": "<Properties><!-- KPI_STORE_NEO4J_URI --></Properties>",
     })
-    assert builder.migrated_text_scan()("example.xlsx", content) == {
+    assert scan_for_release_1_0_0()("example.xlsx", content) == {
         "company_terms": 2, "env_names": 1, "old_ns_iris": 1, "credential_like": 0,
     }
 

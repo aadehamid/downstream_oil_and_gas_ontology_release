@@ -2,7 +2,7 @@
 
 The System module defines the kinds of system capability that can support downstream processes. Follow the support links from a capability to the Core processes it supports. The links describe typical support where the cited source justifies it. A company supplies its own evidence for deployed systems. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/system`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names one dependency, core. Its manifest lists the competency queries for questions 6 and 69. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
-The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Product names can appear as examples of a capability. Read each example with its source and stated scope.
+The module uses ISA-95 levels where the source supports a placement. For example, process control is at Level 2 and manufacturing execution is at Level 3. Some capabilities, such as SCADA, have no level assignment in this reference. Some capabilities give an example of the work, which names no product or vendor (DSBP-DEC-0427).
 
 
 ## Files and checks
@@ -17,7 +17,7 @@ The module uses ISA-95 levels where the source supports a placement. For example
 
 The [System migration batch](../../batches/B30-system-module/README.md) traces how the predecessor inventory maps to reference capabilities.
 
-[Question 6a](../../regression/queries/q06a-systems-for-process.rq) asks which system capabilities support each process. [Question 6b](../../regression/queries/q06b-processes-for-system.rq) asks which processes depend on one capability, here terminal loading automation. [Question 69](../../regression/queries/q69-capability-examples.rq) asks which off-the-shelf products are examples of each system capability, and which public page supports each.
+[Question 6a](../../regression/queries/q06a-systems-for-process.rq) asks which system capabilities support each process. [Question 6b](../../regression/queries/q06b-processes-for-system.rq) asks which processes depend on one capability, here terminal loading automation. [Question 69](../../regression/queries/q69-capability-examples.rq) returns each capability's example, which names no product or vendor.
 
 ## Structural evidence under review
 

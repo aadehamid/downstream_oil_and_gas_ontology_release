@@ -14,7 +14,7 @@ dsbp:capabilityUsedIn a owl:ObjectProperty ;
     skos:definition "A process of the core in whose work a system with the capability is used, as a cited public source ties the capability to that work. The link states a typical use that the source supports, not that every company uses the capability there; a process's children do not inherit it."@en .
 
 <https://w3id.org/ds-bp/ontology/modules/system> a owl:Ontology ;
-    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an off-the-shelf product as a labelled example. Generalized from the system module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
+    dcterms:description "The class of systems a company runs, with no members in this reference layer, the kinds of system, and the code list of system capabilities: kinds of work a system does, named without a product, some grouped under the ISA-95 level a source places them at, some linked to the processes of the core a public source ties them to, and some with an example of the work that names no product or vendor. Generalized from the system module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms with its new IRI or the reason it was excluded."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: System"@en .
 
@@ -76,13 +76,6 @@ dsbp:systemKind a owl:ObjectProperty ;
     dcterms:title "supervisory control and data acquisition - Glossary"@en ;
     dsbp:accessDate "2026-12-02"^^xsd:date .
 
-<https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> a dcterms:BibliographicResource ;
-    rdfs:label "LexisNexis Bridger Insight XG"@en ;
-    dcterms:hasVersion "undated product page"@en ;
-    dcterms:publisher "LexisNexis Risk Solutions"@en ;
-    dcterms:title "Bridger Insight XG: Automate Compliance Screening"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
-
 <https://ofac.treasury.gov/faqs/topic/1631> a dcterms:BibliographicResource ;
     dcterms:hasVersion "FAQ 19 released 2018-05-03, FAQ 23 released 2002-09-10"@en ;
     dcterms:publisher "Office of Foreign Assets Control (OFAC), U.S. Department of the Treasury"@en ;
@@ -99,7 +92,7 @@ cap:data-historian a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://csrc.nist.gov/glossary/term/data_historian> ;
     skos:definition "Stores data in a centralized database that supports data analysis using statistical process control techniques."@en ;
-    skos:example <https://www.aveva.com/en/products/aveva-pi-system/> ;
+    skos:example "A refinery keeps the time-stamped readings of its process control systems in one central database and analyzes them with statistical process control."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "data-historian"^^xsd:string ;
     skos:prefLabel "Data historian"@en ;
@@ -136,7 +129,7 @@ cap:sanctions-screening a skos:Concept,
         dsbp:SystemCapability ;
     dcterms:source <https://ofac.treasury.gov/faqs/topic/1631> ;
     skos:definition "Checks the names of customers and other parties, by software, against government sanctions lists, such as the list of Specially Designated Nationals (SDN) that the U.S. Treasury publishes in formats a database can load, so that a possible match is researched further."@en ;
-    skos:example <https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg> ;
+    skos:example "Before a new customer's first sale, a fuel marketer's software checks the customer's name against the SDN list, and a possible match is researched further."@en ;
     skos:inScheme dsbp:SystemCapabilities ;
     skos:notation "sanctions-screening"^^xsd:string ;
     skos:prefLabel "Sanctions screening"@en ;
@@ -183,13 +176,6 @@ cap:terminal-automation a skos:Concept,
     skos:notation "office-tool" ;
     skos:prefLabel "Office tool"@en ;
     skos:topConceptOf dsbp:SystemKind .
-
-<https://www.aveva.com/en/products/aveva-pi-system/> a dcterms:BibliographicResource ;
-    rdfs:label "AVEVA PI System"@en ;
-    dcterms:hasVersion "undated product page"@en ;
-    dcterms:publisher "AVEVA"@en ;
-    dcterms:title "AVEVA PI System"@en ;
-    dsbp:accessDate "2026-12-02"^^xsd:date .
 
 <https://www.cdfa.ca.gov/dms/programs/ctep/CTEPApprovals/PDF2007/5521-07.pdf> a dcterms:BibliographicResource ;
     dcterms:hasVersion "Certificate 5521-07"@en ;

@@ -14,6 +14,7 @@ from ds_business_process.validation.dsbp_checks import answer_rows, read_answer,
 
 
 HERE = Path(__file__).resolve().parent
+BEFORE_B269 = "46e2996a228209f15a03e84a342641252ce7399d"
 HISTORY = runpy.run_path(str(HERE.parent / "B230-enterprise-trading-risk/test_trading_risk_handoff.py"))
 B233_OUTPUTS = HISTORY["B230_OUTPUTS"]
 B233_COMMIT = "9bc4d83b366a205d8091eb385dfc3fd47c85bcf7"
@@ -64,11 +65,16 @@ def test_tax_updates_scope_without_moving_or_removing_processes():
     assert set(b233_output(B233_OUTPUTS["--approved-out"]).decode().splitlines()) == prior_approvals | approved
 
 
-def test_question_detects_misassigned_payroll_and_duplicate_payment_authority():
+def test_question_detects_misassigned_payroll_and_duplicate_payment_authority(tmp_path):
     regression = HERE.parents[1] / "regression"
     question = "q110-enterprise-tax-handoffs"
     query = (regression / "queries" / f"{question}.rq").read_text()
-    columns, expected = read_answer(regression / "answers" / f"{question}.csv")
+    # B269 rewrote a scope note this answer quotes (DSBP-DEC-0427), so the B233 build is checked against the answer
+    # recorded before it.
+    answer = tmp_path / f"{question}.csv"
+    answer.write_bytes(subprocess.check_output(
+        ["git", "show", f"{BEFORE_B269}:ds_business_process/regression/answers/{question}.csv"], cwd=HERE.parents[2]))
+    columns, expected = read_answer(answer)
     graph = PREPARE_CORE(Graph().parse(data=b233_output(B233_OUTPUTS["--out"]), format="turtle"))
     actual_columns, actual = answer_rows(graph, query)
     assert columns == actual_columns and Counter(expected) == Counter(actual)

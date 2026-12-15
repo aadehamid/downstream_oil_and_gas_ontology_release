@@ -538,8 +538,10 @@ def check_system_field_trace(expected, path, system, active):
     assert (SCREENING, RDF.type, DS.SystemCapability) in system
     assert (SCREENING, DCTERMS.source, OFAC) in system, "public capability source"
     assert (SCREENING, DCTERMS.source, VENDOR_EXAMPLE) not in system, "vendor example provenance"
-    assert (SCREENING, SKOS.example, VENDOR_EXAMPLE) in system
-    assert (VENDOR_EXAMPLE, RDFS.label, Literal("LexisNexis Bridger Insight XG", lang="en")) in system
+    # B269 (DSBP-DEC-0427) replaced the product page with an example of the work that names no product or vendor.
+    assert VENDOR_EXAMPLE not in set(system.all_nodes()), "vendor example removed"
+    examples = list(system.objects(SCREENING, SKOS.example))
+    assert examples and all(isinstance(e, Literal) and e.language == "en" for e in examples), "neutral example"
 
 
 @pytest.fixture(scope="module")

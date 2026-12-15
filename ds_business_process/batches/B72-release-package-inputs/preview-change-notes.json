@@ -1,4 +1,23 @@
 {
+  "core": {
+    "1.0.1-rc.1": {
+      "requires": {},
+      "changes": [
+        "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0428). Patch: the packaged Core is unchanged by this step.",
+        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch."
+      ]
+    }
+  },
+  "data-product": {
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1-rc.1 because the predecessor text left those modules."
+      ]
+    }
+  },
   "integration": {
     "1.0.0-rc.6": {
       "requires": {
@@ -11,6 +30,18 @@
       "changes": [
         "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, market-data 1.0.0-rc.6, value-stream 1.0.0-rc.6 because the Party candidate and its dependents advanced."
       ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "kpi": "1.0.1-rc.1",
+        "lane": "1.0.1-rc.1",
+        "market-data": "1.0.1-rc.1",
+        "value-stream": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1-rc.1, kpi 1.0.1-rc.1, lane 1.0.1-rc.1, market-data 1.0.1-rc.1, value-stream 1.0.1-rc.1 because the predecessor text left those modules."
+      ]
     }
   },
   "kpi": {
@@ -21,6 +52,25 @@
       },
       "changes": [
         "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "party": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+      ]
+    }
+  },
+  "lane": {
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -34,6 +84,16 @@
       "changes": [
         "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
       ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "party": "1.0.1-rc.1",
+        "system": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1-rc.1, party 1.0.1-rc.1, system 1.0.1-rc.1 because the predecessor text left those modules."
+      ]
     }
   },
   "market-data": {
@@ -45,6 +105,26 @@
       },
       "changes": [
         "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "kpi": "1.0.1-rc.1",
+        "party": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Quote the filings in the benchmark examples without naming the company; the filings stay as cited sources (DSBP-DEC-0427). Patch."
+      ]
+    }
+  },
+  "organization": {
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -60,6 +140,25 @@
         "Minor additive provenance. Cite the original operator filing for rack and bulk end users through Core's existing bibliography.",
         "Dependency pin. Load organization 1.0.0-rc.3 for the existing GLEIF bibliography record used by the Party parent comparison (DSBP-DEC-0389)."
       ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "organization": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
+      ]
+    }
+  },
+  "system": {
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch."
+      ]
     }
   },
   "technical-graph": {
@@ -71,6 +170,16 @@
       },
       "changes": [
         "Dependency pins only. Rebuild against kpi 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "kpi": "1.0.1-rc.1",
+        "system": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1-rc.1, kpi 1.0.1-rc.1, system 1.0.1-rc.1 because the predecessor text left those modules."
       ]
     }
   },
@@ -84,6 +193,16 @@
       "changes": [
         "Dependency pins only. Rebuild against party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
       ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "organization": "1.0.1-rc.1",
+        "party": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+      ]
     }
   },
   "value-stream": {
@@ -96,6 +215,17 @@
       },
       "changes": [
         "Dependency pins only. Rebuild against kpi 1.0.0-rc.6, party 1.0.0-rc.6 because the Party candidate and its dependents advanced."
+      ]
+    },
+    "1.0.1-rc.1": {
+      "requires": {
+        "core": "1.0.1-rc.1",
+        "data-product": "1.0.1-rc.1",
+        "kpi": "1.0.1-rc.1",
+        "party": "1.0.1-rc.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
       ]
     }
   }

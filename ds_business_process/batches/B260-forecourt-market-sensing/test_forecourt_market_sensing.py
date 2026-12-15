@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import runpy
+import subprocess
 from types import SimpleNamespace
 
 from rdflib import Graph
@@ -11,6 +12,7 @@ from ds_business_process.validation.dsbp_checks import competency_questions, req
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
+BEFORE_B269 = "46e2996a228209f15a03e84a342641252ce7399d"
 HISTORY = runpy.run_path(
     str(HERE.parent / "B259-it-data-governance/test_it_data_governance.py")
 )
@@ -29,7 +31,7 @@ def test_build_reproduces_the_forecourt_snapshot(tmp_path):
         assert path.read_bytes() == replay_snapshot(B260_REVISION, B260_FILES[flag]), path.name
 
 
-def test_forecourt_citation_preserves_market_sensing_boundaries():
+def test_forecourt_citation_preserves_market_sensing_boundaries(tmp_path):
     core_path = PROJECT / "ontology/core/core.ttl"
     previous = Graph().parse(data=HISTORY["AT_REVISION"](HISTORY["B259_REVISION"], core_path), format="turtle")
     core = Graph().parse(data=AT_REVISION(B260_REVISION, core_path), format="turtle")
@@ -44,6 +46,13 @@ def test_forecourt_citation_preserves_market_sensing_boundaries():
 
     prepare = runpy.run_path(str(HERE.parent / "B268-core-source-identity/release_identity.py"))["stage_history"]
     regression = PROJECT / "regression"
+    # B269 rewrote a scope note this answer quotes (DSBP-DEC-0427), so the B260 build is checked against the answer
+    # recorded before it.
+    answers = tmp_path / "answers"
+    answers.mkdir()
+    (answers / "q102-market-sensing.csv").write_bytes(subprocess.check_output(
+        ["git", "show", f"{BEFORE_B269}:ds_business_process/regression/answers/q102-market-sensing.csv"],
+        cwd=PROJECT.parent))
     assert competency_questions(
-        prepare(core), regression / "queries", regression / "answers", ["q102-market-sensing"],
+        prepare(core), regression / "queries", answers, ["q102-market-sensing"],
     ) == []

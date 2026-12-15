@@ -111,6 +111,15 @@ MODULE_BASELINES = {"kpi": RELEASES / "kpi" / "1.3.0" / "kpi.ttl",
 WORKING_CORE = Path(__file__).resolve().parents[1] / "ontology" / "core" / "core.ttl"
 TERMS = Path(__file__).resolve().parents[1] / "registers" / "company-terms.csv"
 ALLOWED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-allowed.csv"
+# The terms DSBP-DEC-0427 added from release 1.0.1. A row here replaces a row in TERMS for the same term.
+ADDED = Path(__file__).resolve().parents[1] / "registers" / "company-terms-added.csv"
+# The company-terms register in force for each release line (V5). A build made for an earlier line is checked
+# against that line's register, which a replay of the build names; the working graphs use the newest.
+REGISTERS = {"1.0.0": (TERMS,), "1.0.1": (TERMS, ADDED)}
+CURRENT_REGISTER = "1.0.1"
+# From 1.0.1 the words of a register term may be joined by any run of spaces, non-breaking spaces, hyphens or
+# underscores, so "KPI-Store" and "KPI_Store" match "KPI Store" (DSBP-DEC-0429).
+LOOSE_SEPARATORS = {"1.0.0": False, "1.0.1": True}
 MANIFESTS = Path(__file__).resolve().parents[1] / "registers" / "baseline-manifests.csv"
 
 OLD_PROC = "https://w3id.org/mpc/ontology/process/"
@@ -991,17 +1000,37 @@ def structure(candidate: rdflib.Graph, shapes: Path | None = None, closure: rdfl
 
 
 # V5 ---------------------------------------------------------------------------------------------------------------
-def read_terms(path: Path = TERMS) -> list[tuple[str, re.Pattern, str]]:
+# Register kinds a cited source's record may name: a company, and the predecessor company, which may not stand in an
+# example (DSBP-DEC-0427). A system kind is never exempt.
+CITABLE = ("company", "predecessor")
+
+
+def read_terms(path: Path = TERMS, *, loose: bool = False) -> list[tuple[str, re.Pattern, str]]:
     """Each term as a whole word, with its kind. Only a letter or a digit joins words here, so "XPIMS-based",
-    "MPC-owned" and "XPIMS_run" match."""
+    "MPC-owned" and "XPIMS_run" match. With ``loose``, any run of whitespace, hyphens or underscores separates the
+    words of a term (LOOSE_SEPARATORS)."""
     with path.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     out = []
     for r in rows:
         flags = 0 if r["case_sensitive"].strip().lower() == "yes" else re.IGNORECASE
-        out.append((r["term"], re.compile(r"(?<![A-Za-z0-9])" + re.escape(r["term"]) + r"(?![A-Za-z0-9])", flags),
+        body = (r"[\s_-]+".join(re.escape(word) for word in r["term"].split()) if loose
+                else re.escape(r["term"]))
+        out.append((r["term"], re.compile(r"(?<![A-Za-z0-9])" + body + r"(?![A-Za-z0-9])", flags),
                     r.get("kind", "").strip()))
     return out
+
+
+def register_terms(register: str = CURRENT_REGISTER) -> list[tuple[str, re.Pattern, str]]:
+    """The terms of one release line's register (REGISTERS). A later file's row for a term replaces an earlier one."""
+    if register not in REGISTERS:
+        raise ValueError(f"no company-terms register for {register!r}; the registers are {sorted(REGISTERS)}")
+    terms = []
+    for path in REGISTERS[register]:
+        rows = read_terms(path, loose=LOOSE_SEPARATORS[register])
+        names = {term for term, _, _ in rows}
+        terms = [row for row in terms if row[0] not in names] + rows
+    return terms
 
 
 def read_allowed(path: Path = ALLOWED) -> list[re.Pattern]:
@@ -1033,14 +1062,17 @@ def _iri_names(iri: str, term: str) -> bool:
     return len(flat) >= 5 and any(flat in run.casefold() for run in re.findall(r"[A-Za-z0-9]+", iri))
 
 
-def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_path: Path = ALLOWED,
-                    *, packaged_rml_sources=()) -> list[str]:
+def company_neutral(candidate: rdflib.Graph, terms_path: Path | None = None, allowed_path: Path = ALLOWED,
+                    *, packaged_rml_sources=(), register: str = CURRENT_REGISTER) -> list[str]:
     """Every literal of every subject on every property, the ontology header and module properties included.
     skos:example is read for company-built systems, which leave the reference ontology even as examples
     (DSBP-DEC-0006); a company name may stand in an example (GOAL.md, done line 4), and in the title,
-    description, publisher, URL or IRI of a cited source, such as a peer's filing. A commercial product is not in the
-    register at all."""
-    terms = read_terms(terms_path)
+    description, publisher, URL or IRI of a cited source, such as a peer's filing. The predecessor company may stand
+    only in a cited source's record (DSBP-DEC-0427). The register holds only the commercial products that examples
+    once named, and they may stand nowhere, not even in a cited record (DSBP-DEC-0427). ``register`` names the
+    release line whose register applies (REGISTERS): a replay of a build made before 1.0.1 passes "1.0.0".
+    ``terms_path`` replaces the register with one file."""
+    terms = read_terms(terms_path) if terms_path is not None else register_terms(register)
     allowed = read_allowed(allowed_path)
     sources = _cited_sources(candidate)
     fails = []
@@ -1065,7 +1097,7 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
                 continue
             seen.add(occurrence)
             for term, _, kind in terms:
-                if (kind == "company" and cited) or (iri, term) in reported or not _iri_names(str(iri), term):
+                if (kind in CITABLE and cited) or (iri, term) in reported or not _iri_names(str(iri), term):
                     continue
                 reported.add((iri, term))
                 fails.append(f"V5: the IRI {iri} contains {term!r}")
@@ -1088,7 +1120,7 @@ def company_neutral(candidate: rdflib.Graph, terms_path: Path = TERMS, allowed_p
             if o.language and _iri_names(o.language, term):
                 fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} "
                              f"has a language tag containing {term!r}")
-            if kind == "company" and (prop == SKOS.example or citation):
+            if (kind == "company" and prop == SKOS.example) or (kind in CITABLE and citation):
                 continue
             if rx.search(text):
                 fails.append(f"V5: {local_id(str(s))} {prop.n3(candidate.namespace_manager)} "
@@ -1337,8 +1369,10 @@ def valid_fixture_namespace(namespace: object) -> bool:
             and not any(character.isspace() for character in namespace))
 
 
-def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str) -> list[str]:
-    """Check a local example before loading it with the company-neutral reference."""
+def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namespace: str,
+                    register: str = CURRENT_REGISTER) -> list[str]:
+    """Check a local example before loading it with the company-neutral reference. ``register`` names the
+    company-terms register V5 applies (REGISTERS)."""
     if not valid_fixture_namespace(local_namespace):
         raise ValueError("A local fixture needs a dedicated example namespace.")
     declared = set(reference.subjects())
@@ -1365,7 +1399,7 @@ def fixture_defects(fixture: rdflib.Graph, reference: rdflib.Graph, local_namesp
         if (predicate in schema_properties or str(predicate).startswith(str(OWL))
                 or predicate == RDF.type and (value in schema_types or str(value).startswith(str(OWL)))):
             defects.add(f"Fixture declares schema: {subject} {predicate} {value}")
-    return sorted(defects | set(company_neutral(fixture)))
+    return sorted(defects | set(company_neutral(fixture, register=register)))
 
 
 def query_rows(result):
@@ -1511,6 +1545,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="predicates V3 leaves out, as full IRIs or skos:/dcterms:/rdfs:/owl: names, such as "
                          "skos:notation, which the ID batch moves to the migration map (DSBP-DEC-0031)")
     ap.add_argument("--skip", nargs="*", default=[], help="check IDs to skip, such as V8")
+    ap.add_argument("--company-terms-register", choices=sorted(REGISTERS),
+                    help=f"the release line whose company-terms register V5 applies, {CURRENT_REGISTER} by default; "
+                         "a build made for an earlier line names that line (DSBP-DEC-0427)")
     a = ap.parse_args(argv)
     if a.release_tree or a.package_index:
         if not a.release_tree or not a.package_index:
@@ -1579,7 +1616,8 @@ def main(argv: list[str] | None = None) -> int:
         def v4() -> list[str]:
             if a.module == "party":
                 namespace = a.fixture_namespace or "https://example.org/dsbp/party/"
-                if findings := fixture_defects(fixture, records, namespace):
+                register = a.company_terms_register or CURRENT_REGISTER
+                if findings := fixture_defects(fixture, records, namespace, register):
                     return [f"V4: {finding}" for finding in findings]
             return structure(validation_graph, a.shapes, core, companion_shapes=companion_shapes)
 
@@ -1589,7 +1627,7 @@ def main(argv: list[str] | None = None) -> int:
             "V3": lambda: only_approved_changed(baseline, candidate, placements, approved, ignore, module=True,
                                                 excluded=excluded, refs=rows),
             "V4": v4,
-            "V5": lambda: company_neutral(validation_graph),
+            "V5": lambda: company_neutral(validation_graph, register=a.company_terms_register or CURRENT_REGISTER),
             "V6": lambda: (profile_evidence(candidate, records, a.module) if a.module == "data-product" else
                            evidence(baseline, candidate, term_rows, ns, records)),
             "V7": lambda: relationships_kept(baseline, candidate, placements, removals),
@@ -1607,7 +1645,7 @@ def main(argv: list[str] | None = None) -> int:
             facts_dispositioned(baseline, read_map(a.fact_map), candidate, rows) if a.fact_map else []),
         "V3": lambda: only_approved_changed(baseline, candidate, rows, approved, ignore),
         "V4": lambda: structure(candidate, a.shapes),
-        "V5": lambda: company_neutral(candidate),
+        "V5": lambda: company_neutral(candidate, register=a.company_terms_register or CURRENT_REGISTER),
         "V6": lambda: evidence(baseline, candidate, rows),
         "V7": lambda: relationships_kept(baseline, candidate, rows, removals),
         "V8": lambda: logic(candidate),

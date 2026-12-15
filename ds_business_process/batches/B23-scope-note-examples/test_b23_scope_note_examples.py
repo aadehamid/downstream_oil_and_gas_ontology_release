@@ -71,6 +71,11 @@ ADDED = {"DSBP-P-000365": "evidence",
          "DSBP-P-000657": "a per-barrel fee a refining segment pays its logistics affiliate"}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -99,7 +104,7 @@ def texts():
 
 def test_one_row_for_each_scope_note_v5_fails_on(b22, texts):
     assert {d.local_id(r["subject"]) for r in texts} == PROCESSES and len(texts) == NOTES
-    fails = [f for f in d.company_neutral(b22[0]) if "skos:scopeNote" in f]
+    fails = [f for f in d.company_neutral(b22[0], register=V5_REGISTER) if "skos:scopeNote" in f]
     assert len(fails) == FAILURES
     assert {f.split()[1] for f in fails} == PROCESSES
 
@@ -266,7 +271,7 @@ def test_the_maps_are_b22s_and_the_approvals_are_the_changes(b22, built):
 
 
 def test_v5_loses_only_the_scope_note_failures(b22, built):
-    before, after = d.company_neutral(b22[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b22[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert (len(before), len(after)) == (V5_BEFORE, V5_AFTER)
     assert set(after) < set(before)
     assert len([f for f in before if f not in after]) == FAILURES

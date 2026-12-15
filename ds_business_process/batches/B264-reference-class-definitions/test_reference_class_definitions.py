@@ -17,6 +17,8 @@ PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 PRIOR = "29cc98174c48d9b41e47961b6c08174f2fc92129"
 KPI_AFTER_B264 = "ce9e0825eedd5268fe1aa6ff8a5431c25f9e474d"
+# B269 rewrote the other modules' texts (DSBP-DEC-0427); this is the last revision before it.
+BEFORE_B269 = "46e2996a228209f15a03e84a342641252ce7399d"
 CASES = json.loads((HERE / "definitions.json").read_text(encoding="utf-8"))
 
 
@@ -35,7 +37,7 @@ def test_only_the_reviewed_definition_and_manifest_change(case, tmp_path):
     def reviewed_bytes(path):
         if module == "kpi":
             return revision_bytes(path, KPI_AFTER_B264)
-        return (PROJECT / path).read_bytes()
+        return revision_bytes(path, BEFORE_B269)
 
     before = Graph().parse(data=revision_bytes(relative).decode("utf-8"), format="turtle")
     assert set(before.objects(term, SKOS.definition)) == {Literal(case["before"], lang="en")}

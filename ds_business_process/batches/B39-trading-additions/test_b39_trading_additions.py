@@ -45,6 +45,11 @@ V5 = 3
 IGNORE = frozenset({SKOS.notation})
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def rows(name: str) -> list[dict]:
     with (HERE / name).open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -470,7 +475,7 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert d.structure(g) == []
     assert d.evidence(baseline, g, rows_) == []
     assert d.relationships_kept(baseline, g, rows_, set(removals)) == []
-    assert len(d.company_neutral(g)) == V5
+    assert len(d.company_neutral(g, register=V5_REGISTER)) == V5
 
 
 def java_works() -> bool:
@@ -617,7 +622,7 @@ def test_transport_followup_preserves_only_live_placements_and_all_modes(before,
         name: hashlib.sha256(content.encode("utf-8")).hexdigest()
         for name, content in outputs.items() if name.endswith(".ttl")
     }
-    assert d.company_neutral(graph) == []
+    assert d.company_neutral(graph, register=V5_REGISTER) == []
     assert d.evidence(rdflib.Graph(), graph, [], records=graph + built[0]) == []
     shapes = rdflib.Graph().parse(data=outputs["transport-mode-shapes.ttl"], format="turtle")
     conforms, _, report = validate(graph + built[0], shacl_graph=shapes, advanced=True)

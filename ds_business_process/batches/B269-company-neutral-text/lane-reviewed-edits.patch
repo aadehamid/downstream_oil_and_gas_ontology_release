@@ -1,0 +1,35 @@
+diff --git a/ontology/lane/lane.ttl b/ontology/lane/lane.ttl
+index b8ab1b15..1dee6d76 100644
+--- a/ontology/lane/lane.ttl
++++ b/ontology/lane/lane.ttl
+@@ -6,7 +6,7 @@
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/lane> a owl:Ontology ;
+-    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of KPI Store 1.2, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
++    dcterms:description "A code list of four functional lanes and the Core processes assigned to them in the reference process map. A process has a lane only where it is placed; its children do not inherit it. Generalized from the lane module of a predecessor ontology, which this module's notes call \"1.2\"; the migration map pairs each of its terms and placements with its new IRI."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Lane"@en .
+ 
+diff --git a/ontology/lane/manifest.json b/ontology/lane/manifest.json
+index 93d7435e..5d8e649f 100644
+--- a/ontology/lane/manifest.json
++++ b/ontology/lane/manifest.json
+@@ -22,7 +22,8 @@
+     "DSBP-DEC-0132",
+     "DSBP-DEC-0114",
+     "DSBP-DEC-0325",
+-    "DSBP-DEC-0327"
++    "DSBP-DEC-0327",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {
+     "9": [
+@@ -36,6 +37,6 @@
+   "approved_by": null,
+   "files": {
+     "lane-shapes.ttl": "3292341e068234d2a6358345d7d7d2ba54603dd5de279deec3ee592fa7ba3604",
+-    "lane.ttl": "33eeec64fd44cd298f5e1a19b38b64d27ce98a62a02b2eab87d65e3e90ec5616"
++    "lane.ttl": "06bb8d7cface5fc576caea8a46eb330a358421c083a7e04b03c11819151efbb5"
+   }
+ }

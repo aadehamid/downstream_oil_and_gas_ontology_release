@@ -56,6 +56,11 @@ STATUSES = {"retained": 256, "modified": 45, "excluded": 1}
 LEFT = {"fact": 639, "sequence": 17, "header": 3}
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 def none_count(g: rdflib.Graph) -> int:
     return sum(1 for s in d.processes(g) if not any(g.objects(s, DCTERMS.source)))
 
@@ -164,7 +169,7 @@ def test_every_citation_and_reference_points_at_the_new_iri(b20, built):
 
 
 def test_v5_loses_only_the_records_iri_failures(b20, built):
-    before, after = d.company_neutral(b20[0]), d.company_neutral(built[0])
+    before, after = d.company_neutral(b20[0], register=V5_REGISTER), d.company_neutral(built[0], register=V5_REGISTER)
     assert len(before) == V5_BEFORE and len(after) == V5_AFTER
     assert set(before) - set(after) == {f"V5: the IRI {r['baseline_iri']} contains 'MPC'" for r in moved_rows(built)}
     assert set(after) - set(before) == set()

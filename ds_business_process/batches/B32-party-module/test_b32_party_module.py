@@ -79,6 +79,11 @@ ROLE_LABELS = {"bill-to": "Invoicee", "carrier": "Carrier", "consignee": "Consig
 
 # Fixtures -------------------------------------------------------------------------------------------------------------
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return d.load(d.MODULE_BASELINES["party"])
@@ -149,7 +154,7 @@ def p1(module: rdflib.Graph, texts: list[str]) -> list[str]:
         fails += [f"{word} in {s}" for s, o in module.subject_objects() if isinstance(o, Literal)
                   and re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", str(o))
                   and not (s, RDF.type, DCTERMS.BibliographicResource) in module]
-    return fails + d.company_neutral(module)
+    return fails + d.company_neutral(module, register=V5_REGISTER)
 
 
 def test_p1_no_old_namespace_or_company_term(module, outputs):

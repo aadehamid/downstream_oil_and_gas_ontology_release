@@ -1,0 +1,35 @@
+diff --git a/ontology/transport-mode/manifest.json b/ontology/transport-mode/manifest.json
+index 278b9542..38cdc5b7 100644
+--- a/ontology/transport-mode/manifest.json
++++ b/ontology/transport-mode/manifest.json
+@@ -28,7 +28,8 @@
+     "DSBP-DEC-0134",
+     "DSBP-DEC-0152",
+     "DSBP-DEC-0117",
+-    "DSBP-DEC-0162"
++    "DSBP-DEC-0162",
++    "DSBP-DEC-0427"
+   ],
+   "questions": {},
+   "evidence": "12 tier 1 sources (federal regulations read through eCFR, and the EIA's tables and glossary), 20 quoted passages in batch B46's evidence.csv",
+@@ -36,6 +37,6 @@
+   "approved_by": null,
+   "files": {
+     "transport-mode-shapes.ttl": "0c634fb3e5d1c81e908106ced91ad5c844d527228b37c772b5539aa8a47a7b12",
+-    "transport-mode.ttl": "90cd53a483f0174bfc9c5d3f76ccba6227f5f754efd824d350c8e5dc95c5dc45"
++    "transport-mode.ttl": "7f94f2eb751ad9356d52a018e6540e9303cf1b9fd70cfdb9ae5d206ac167c376"
+   }
+ }
+diff --git a/ontology/transport-mode/transport-mode.ttl b/ontology/transport-mode/transport-mode.ttl
+index a9b9a623..d002f057 100644
+--- a/ontology/transport-mode/transport-mode.ttl
++++ b/ontology/transport-mode/transport-mode.ttl
+@@ -6,7 +6,7 @@
+ @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/transport-mode> a owl:Ontology ;
+-    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A placement requires mode-specific work, and a process's children do not inherit it. A new module, with no predecessor in KPI Store 1.2; it stands beside the office-lane module, which places processes by office, not by mode."@en ;
++    dcterms:description "The methods of transportation by which crude oil and petroleum products move, pipeline, marine, rail and truck, and the transfer between them at a terminal, as a code list, and the processes of the core placed in them. A placement requires mode-specific work, and a process's children do not inherit it. A new module, with no counterpart in the predecessor ontology; it stands beside the office-lane module, which places processes by office, not by mode."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Transport Mode"@en .
+ 

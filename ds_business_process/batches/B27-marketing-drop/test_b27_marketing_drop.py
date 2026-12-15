@@ -64,6 +64,11 @@ REPORTED, ANSWERED = "19:58 UTC", "20:27 UTC"
 WORDS = {3: "three", 6: "Six"}  # figures the README writes as words
 
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return d.load(d.BASELINE_CORE)
@@ -244,7 +249,7 @@ def test_the_built_core_passes_the_release_checks(baseline, built):
     assert d.structure(g) == []
     assert d.evidence(baseline, g, rows) == []
     assert d.relationships_kept(baseline, g, rows, set(removals)) == []
-    assert len(d.company_neutral(g)) == V5
+    assert len(d.company_neutral(g, register=V5_REGISTER)) == V5
 
 
 def java_works() -> bool:

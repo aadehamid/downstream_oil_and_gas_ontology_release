@@ -34,6 +34,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "validation"))
 import dsbp_checks as d  # noqa: E402
 
+# This batch built for release 1.0.0, so V5 applies that release's company-terms register; 1.0.1 added terms
+# (DSBP-DEC-0427).
+V5_REGISTER = "1.0.0"
+
 _spec = importlib.util.spec_from_file_location("b8_build_candidate", HERE / "build_candidate.py")
 b8 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(b8)
@@ -146,18 +150,18 @@ def test_the_count_that_cites_nothing_falls_by_the_moved_steps(b7, built):
 
 
 def test_no_company_system_name_is_left_in_the_core(built):
-    systems = {t for t, _, kind in d.read_terms() if kind == "system"}
-    hits = [f for f in d.company_neutral(built[0]) if any(f"{t!r}" in f for t in systems)]
+    systems = {t for t, _, kind in d.register_terms(V5_REGISTER) if kind == "system"}
+    hits = [f for f in d.company_neutral(built[0], register=V5_REGISTER) if any(f"{t!r}" in f for t in systems)]
     assert hits == []
 
 
 def test_v5_falls(b7, built):
-    assert len(d.company_neutral(built[0])) < len(d.company_neutral(b7[0]))
+    assert len(d.company_neutral(built[0], register=V5_REGISTER)) < len(d.company_neutral(b7[0], register=V5_REGISTER))
 
 
 def test_this_batchs_files_name_no_company_system():
     """The owner's rule: no company system name anywhere in the release, the migration map included."""
-    terms = [(t, rx) for t, rx, kind in d.read_terms() if kind == "system"]
+    terms = [(t, rx) for t, rx, kind in d.register_terms(V5_REGISTER) if kind == "system"]
     for path in sorted(HERE.iterdir()):
         if path.is_file() and path.suffix in {".md", ".csv", ".py"}:
             text = path.read_text(encoding="utf-8")

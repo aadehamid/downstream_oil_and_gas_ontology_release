@@ -269,7 +269,11 @@ def test_customer_system_proposal_accounts_for_accepted_installation_links():
     ds = Namespace("https://w3id.org/ds-bp/ontology/")
     cap = ds["system-capability/sanctions-screening"]
     assert (cap, ds.capabilityUsedIn, ds["process/DSBP-P-000624"]) in current
-    assert (cap, SKOS.example, URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")) in current
+    # B269 (DSBP-DEC-0427) replaced the product page with an example of the work that names no product or vendor.
+    vendor = URIRef("https://lexisnexisrisk.com/en-us/business-services/products/bridger-insight-xg")
+    assert vendor not in current_nodes
+    examples = list(current.objects(cap, SKOS.example))
+    assert examples and all(isinstance(example, Literal) and example.language == "en" for example in examples)
 
 
 @pytest.mark.parametrize("change, message", [

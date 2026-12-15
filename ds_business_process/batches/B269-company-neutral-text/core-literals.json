@@ -1,0 +1,336 @@
+{
+ "replace": [
+  [
+   "the batch 12 follow-up owner",
+   "the open licensing follow-up"
+  ],
+  [
+   "(batch 36 tax lines, batch 31 governed tax master data)",
+   "(tax lines, governed tax master data)"
+  ],
+  [
+   "(DSBP-P-000122, batch 04 —",
+   "(DSBP-P-000122 —"
+  ],
+  [
+   "(batch 12 follow-up owner)",
+   "(the open licensing follow-up)"
+  ],
+  [
+   "(batch 36 credit-memo controls)",
+   "(credit-memo controls)"
+  ],
+  [
+   "(batch 27 account-data restriction)",
+   "(account-data restriction)"
+  ],
+  [
+   "(batch 22 PMPA statement)",
+   "(Petroleum Marketing Practices Act)"
+  ],
+  [
+   "(batch 23 capacity-validation discipline)",
+   "(capacity validation)"
+  ],
+  [
+   "(batch 15 procedures-not-policy discipline)",
+   "(procedures, not policy)"
+  ],
+  [
+   "(batch 05 decide-versus-advise pattern)",
+   "(decide-versus-advise)"
+  ],
+  [
+   "under the batch 09 storage split",
+   "under the three-way storage split"
+  ],
+  [
+   "(batch 21 shared statement; aggregate/de-identified default)",
+   "(aggregate/de-identified default)"
+  ],
+  [
+   ", by 1.2's ruling on it",
+   ""
+  ],
+  [
+   "(Accounting, batch 15;",
+   "(Accounting;"
+  ],
+  [
+   " (accountable owner per batch 12 follow-up)",
+   " (the open licensing follow-up)"
+  ],
+  [
+   "(accountable owner per batch 12 follow-up)",
+   "(the open licensing follow-up)"
+  ],
+  [
+   "Those activities follow the Enterprise Measurement Catalog, Candidate KPI Register, Enterprise KPI Catalog, and KPI Store governance process.",
+   "Those activities follow the organization's KPI governance process."
+  ],
+  [
+   "Enterprise KPI approval, publication, and governance (KPI Store workstream)",
+   "Enterprise KPI approval, publication, and governance (the organization's KPI governance process)"
+  ],
+  [
+   "enterprise KPI governance (KPI Store workstream)",
+   "enterprise KPI governance (the organization's KPI governance process)"
+  ],
+  [
+   "enterprise KPI definition and KPI Store governance (KPI workstream)",
+   "enterprise KPI definition and governance (the organization's KPI governance process)"
+  ],
+  [
+   "Enterprise KPI definition and KPI Store governance (KPI workstream)",
+   "Enterprise KPI definition and governance (the organization's KPI governance process)"
+  ],
+  [
+   "(KPI Store governance)",
+   "(the organization's KPI governance process)"
+  ],
+  [
+   "(KPI Store workstream)",
+   "(the organization's KPI governance process)"
+  ],
+  [
+   "(KPI workstream)",
+   "(the organization's KPI governance process)"
+  ],
+  [
+   "(KPI Store boundary)",
+   "(KPI governance boundary)"
+  ],
+  [
+   "(KPI Store)",
+   "(the organization's KPI governance process)"
+  ],
+  [
+   "Evidence-layer; KPI Store.",
+   "Evidence-layer; candidate KPIs go to the organization's KPI governance process."
+  ],
+  [
+   "which belongs to the KPI workstream",
+   "which belongs to the organization's KPI governance process"
+  ],
+  [
+   "to the KPI workstream",
+   "to the organization's KPI governance process"
+  ],
+  [
+   "into KPI Store governance",
+   "into the organization's KPI governance process"
+  ],
+  [
+   "through KPI Store governance",
+   "through the organization's KPI governance process"
+  ],
+  [
+   "through the KPI Store per the enterprise measurement framework",
+   "through the organization's KPI governance process per the enterprise measurement framework"
+  ],
+  [
+   "through the KPI Store",
+   "through the organization's KPI governance process"
+  ],
+  [
+   "only via the KPI Store",
+   "only via the organization's KPI governance process"
+  ],
+  [
+   "via the KPI Store",
+   "via the organization's KPI governance process"
+  ],
+  [
+   "with KPI Store routing",
+   "with routing to the organization's KPI governance process"
+  ],
+  [
+   "KPI Store-routed",
+   "routed to KPI governance"
+  ],
+  [
+   "KPI Store classification rules",
+   "KPI classification rules"
+  ],
+  [
+   "(EPM Data Governance workstream)",
+   "(enterprise data governance)"
+  ],
+  [
+   "the EPM Data Governance workstream",
+   "enterprise data governance"
+  ],
+  [
+   "(Data Governance workstream)",
+   "(enterprise data governance)"
+  ],
+  [
+   "sit with the Data Governance workstream",
+   "sit with enterprise data governance"
+  ],
+  [
+   "the Data Governance workstream",
+   "enterprise data governance"
+  ],
+  [
+   " Generalized from the core module of KPI Store 1.2, which defined one company's business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 IRI with its neutral ID.",
+   " Generalized from the core module of a predecessor ontology, which defined one company's business processes and which this module's notes call \"1.2\"; the migration map pairs each process's 1.2 IRI with its neutral ID."
+  ],
+  [
+   "routing via Enterprise Measurement Catalog, Candidate KPI Register, Enterprise KPI Catalog, and KPI Store governance",
+   "routing via the organization's KPI governance process"
+  ],
+  [
+   "batch 21 KPI Store routing",
+   "batch 21 KPI governance routing"
+  ],
+  [
+   "Finance, KPI Store, or Legal",
+   "Finance, KPI governance, or Legal"
+  ],
+  [
+   "separate KPI Store classification",
+   "separate KPI classification"
+  ],
+  [
+   "KPI Store boundary",
+   "KPI governance boundary"
+  ]
+ ],
+ "exact": [
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000114",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "MPLX LP's FY2025 Form 10-K (Note 2, Summary of Principal Accounting Policies, Imbalances) says: \"Within our pipelines and storage assets, we experience volume gains and losses due to pressure and temperature changes, evaporation and variances in meter readings and other measurement methods. Until settled, positive imbalances are recorded as other current assets and negative imbalances are recorded as accounts payable. Positive and negative imbalances are settled in cash, settled by physical delivery of volumes from a different source, or tracked and settled in the future.\"",
+   "after": "A pipeline and storage partnership's FY2025 Form 10-K (Note 2, Summary of Principal Accounting Policies, Imbalances) says: \"Within our pipelines and storage assets, we experience volume gains and losses due to pressure and temperature changes, evaporation and variances in meter readings and other measurement methods. Until settled, positive imbalances are recorded as other current assets and negative imbalances are recorded as accounts payable. Positive and negative imbalances are settled in cash, settled by physical delivery of volumes from a different source, or tracked and settled in the future.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000347",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "MPC's FY2025 Form 10-K (Item 1, Renewable Diesel) says: \"The produced renewable diesel generates federal RINs, 45Z tax credits and LCFS credits when sold in California or similar markets\".",
+   "after": "A U.S. refiner's FY2025 Form 10-K (Item 1, Renewable Diesel) says: \"The produced renewable diesel generates federal RINs, 45Z tax credits and LCFS credits when sold in California or similar markets\"."
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000360",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "MPC's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K (Item 1) says: \"The transportation links that connect our refineries allow the movement of intermediate products between refineries to optimize operations, produce higher margin products and efficiently utilize our processing capacity.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000760",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "HF Sinclair Corporation's FY2025 Form 10-K (Item 7, Liquidity and Capital Resources, Contractual Obligations) says: \"We have long-term supply agreements to secure certain quantities of crude oil, feedstock and other resources used in the production process at market prices.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 7, Liquidity and Capital Resources, Contractual Obligations) says: \"We have long-term supply agreements to secure certain quantities of crude oil, feedstock and other resources used in the production process at market prices.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000760",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "HF Sinclair Corporation's FY2025 Form 10-K (Items 1 and 2, Crude Oil and Feedstock Supplies) says: \"We purchase crude oil from independent producers in southeastern New Mexico and west Texas as well as from major oil companies.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Items 1 and 2, Crude Oil and Feedstock Supplies) says: \"We purchase crude oil from independent producers in southeastern New Mexico and west Texas as well as from major oil companies.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000760",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "HF Sinclair Corporation's FY2025 Form 10-K (Note 1, Cost Classifications) says: \"We purchase crude oil that at times exceeds the supply needs of our refineries. Quantities in excess of our needs are sold at market prices to purchasers of crude oil\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Note 1, Cost Classifications) says: \"We purchase crude oil that at times exceeds the supply needs of our refineries. Quantities in excess of our needs are sold at market prices to purchasers of crude oil\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000760",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "PBF Energy Inc.'s FY2025 Form 10-K (Item 1, Feedstocks and Supply Arrangements) says: \"We source our crude oil and feedstock needs for the East Coast Refining System through waterborne deliveries, primarily through short-term, spot market, and term agreements.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm (Item 1, Feedstocks and Supply Arrangements) says: \"We source our crude oil and feedstock needs for the East Coast Refining System through waterborne deliveries, primarily through short-term, spot market, and term agreements.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000760",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Valero Energy Corporation's FY2025 Form 10-K (Items 1 and 2, Feedstock Supply) says: \"Crude oil and other feedstocks are purchased through a combination of term and spot contracts. Our term supply contracts are at market-related prices, and feedstocks are purchased directly or indirectly from various national oil companies, as well as international and U.S. oil companies.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Items 1 and 2, Feedstock Supply) says: \"Crude oil and other feedstocks are purchased through a combination of term and spot contracts. Our term supply contracts are at market-related prices, and feedstocks are purchased directly or indirectly from various national oil companies, as well as international and U.S. oil companies.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "CVR Energy, Inc.'s FY2025 Form 10-K (Item 7A, Quantitative and Qualitative Disclosures About Market Risk) says: \"our refining business seeks to reduce the variability of commodity price exposure by engaging in hedging strategies and transactions that will serve to protect gross margin as forecasted in the annual operating plan.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm (Item 7A, Quantitative and Qualitative Disclosures About Market Risk) says: \"our refining business seeks to reduce the variability of commodity price exposure by engaging in hedging strategies and transactions that will serve to protect gross margin as forecasted in the annual operating plan.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "CVR Energy, Inc.'s FY2025 Form 10-K (Note 10, Derivative Financial Instruments) says: \"the Petroleum Segment uses various commodity derivative instruments, such as futures and swaps.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1376139/000137613926000014/cvi-20251231.htm (Note 10, Derivative Financial Instruments) says: \"the Petroleum Segment uses various commodity derivative instruments, such as futures and swaps.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "HF Sinclair Corporation's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We periodically enter into derivative transactions as it relates to inventory levels and/or future production to manage the risks from changes in the prices of crude oil, refined products and other feedstocks.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 1A, Risk Factors) says: \"We periodically enter into derivative transactions as it relates to inventory levels and/or future production to manage the risks from changes in the prices of crude oil, refined products and other feedstocks.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "HF Sinclair Corporation's FY2025 Form 10-K (Item 7, Risk Management) says: \"We periodically enter into derivative contracts in the form of commodity price swaps, collar contracts, forward contracts and futures contracts to mitigate price exposure with respect to our inventory positions, natural gas purchases, sales prices of refined products and crude oil costs.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1915657/000191565726000016/dino-20251231.htm (Item 7, Risk Management) says: \"We periodically enter into derivative contracts in the form of commodity price swaps, collar contracts, forward contracts and futures contracts to mitigate price exposure with respect to our inventory positions, natural gas purchases, sales prices of refined products and crude oil costs.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "PBF Energy Inc.'s FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We may enter into commodity derivatives contracts to hedge our crude price risk or crack spread risk with respect to a portion of our expected gasoline and distillate production on a rolling basis or to hedge our exposure to the price of natural gas, which is a significant component of our refinery operating expenses.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1534504/000153450426000010/pbf-20251231.htm (Item 1A, Risk Factors) says: \"We may enter into commodity derivatives contracts to hedge our crude price risk or crack spread risk with respect to a portion of our expected gasoline and distillate production on a rolling basis or to hedge our exposure to the price of natural gas, which is a significant component of our refinery operating expenses.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Par Pacific Holdings, Inc.'s FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We enter into derivative contracts from time to time primarily to reduce our exposure to fluctuations in interest rates and in the price of crude oil and refined products.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 1A, Risk Factors) says: \"We enter into derivative contracts from time to time primarily to reduce our exposure to fluctuations in interest rates and in the price of crude oil and refined products.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Par Pacific Holdings, Inc.'s FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"Substantially all of our futures and OTC swaps are executed to economically hedge our physical commodity purchases, sales, and inventory.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 7A, Commodity Price Risk) says: \"Substantially all of our futures and OTC swaps are executed to economically hedge our physical commodity purchases, sales, and inventory.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Par Pacific Holdings, Inc.'s FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"We utilize exchange-traded futures, options, and over-the-counter (“OTC”) swaps to manage commodity price risks associated with:\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/821483/000082148326000005/parr-20251231.htm (Item 7A, Commodity Price Risk) says: \"We utilize exchange-traded futures, options, and over-the-counter (“OTC”) swaps to manage commodity price risks associated with:\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Valero Energy Corporation's FY2025 Form 10-K (Item 1A, Risk Factors) says: \"We actively manage these risks through contracting and, in the case of natural gas and electricity, hedging, as appropriate, and by pursuing projects that reduce our reliance on third parties and fortify the resilience of our assets and supplies.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Item 1A, Risk Factors) says: \"We actively manage these risks through contracting and, in the case of natural gas and electricity, hedging, as appropriate, and by pursuing projects that reduce our reliance on third parties and fortify the resilience of our assets and supplies.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Valero Energy Corporation's FY2025 Form 10-K (Item 7A, Commodity Price Risk) says: \"To reduce the impact of price volatility on our results of operations and cash flows, we use commodity derivative instruments, including futures and options to manage the volatility of:\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Item 7A, Commodity Price Risk) says: \"To reduce the impact of price volatility on our results of operations and cash flows, we use commodity derivative instruments, including futures and options to manage the volatility of:\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Valero Energy Corporation's FY2025 Form 10-K (Note 20, Price Risk Management Activities) says: \"Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group to ensure compliance with our stated risk management policy that is periodically reviewed with our Board and/or relevant Board committee.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Note 20, Price Risk Management Activities) says: \"Our positions in commodity derivative instruments are monitored and managed on a daily basis by our risk control group to ensure compliance with our stated risk management policy that is periodically reviewed with our Board and/or relevant Board committee.\""
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000761",
+   "property": "http://www.w3.org/2004/02/skos/core#example",
+   "before": "Valero Energy Corporation's FY2025 Form 10-K (Note 20, Price Risk Management Activities) says: \"We primarily use commodity derivative instruments as cash flow hedges and economic hedges.\" and \"Cash flow hedges – The objective of our cash flow hedges is to lock in the price of forecasted purchases and/or product sales at existing market prices that we deem favorable.\"",
+   "after": "A U.S. refiner's FY2025 Form 10-K at https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm (Note 20, Price Risk Management Activities) says: \"We primarily use commodity derivative instruments as cash flow hedges and economic hedges.\" and \"Cash flow hedges – The objective of our cash flow hedges is to lock in the price of forecasted purchases and/or product sales at existing market prices that we deem favorable.\""
+  }
+ ],
+ "sources": [
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000114",
+   "source": "https://www.sec.gov/Archives/edgar/data/1552000/000155200026000009/mplx-20251231.htm"
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000347",
+   "source": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm"
+  },
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/process/DSBP-P-000360",
+   "source": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm"
+  }
+ ]
+}

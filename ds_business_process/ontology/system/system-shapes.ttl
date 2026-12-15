@@ -35,31 +35,6 @@ shp:CitedSource-example a sh:PropertyShape ;
     sh:maxCount 0 ;
     sh:path [ sh:inversePath skos:example ] .
 
-shp:Example a sh:NodeShape ;
-    sh:message "A product given as an example names the product and its vendor's page, with the page's title, publisher and access date." ;
-    sh:property shp:Example-accessDate,
-        shp:Example-label,
-        shp:Example-publisher,
-        shp:Example-title .
-
-shp:Example-accessDate a sh:PropertyShape ;
-    sh:datatype xsd:date ;
-    sh:minCount 1 ;
-    sh:path dsbp:accessDate .
-
-shp:Example-label a sh:PropertyShape ;
-    sh:maxCount 1 ;
-    sh:minCount 1 ;
-    sh:path rdfs:label .
-
-shp:Example-publisher a sh:PropertyShape ;
-    sh:minCount 1 ;
-    sh:path dcterms:publisher .
-
-shp:Example-title a sh:PropertyShape ;
-    sh:minCount 1 ;
-    sh:path dcterms:title .
-
 shp:System-prefLabel a sh:PropertyShape ;
     sh:datatype rdf:langString ;
     sh:maxCount 1 ;
@@ -95,9 +70,8 @@ shp:SystemCapability-definition a sh:PropertyShape ;
     sh:path skos:definition .
 
 shp:SystemCapability-example a sh:PropertyShape ;
-    sh:class dcterms:BibliographicResource ;
-    sh:node shp:Example ;
-    sh:nodeKind sh:IRI ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
     sh:path skos:example .
 
 shp:SystemCapability-inScheme a sh:PropertyShape ;
