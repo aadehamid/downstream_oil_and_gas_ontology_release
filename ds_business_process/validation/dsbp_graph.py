@@ -527,15 +527,15 @@ def read_documents(graph):
                 elif p in OUTSIDE_FILES:
                     graph.node("OutsideFile", p, where)
                     graph.link(rel, "CITES_OUTSIDE", p, where)
+                elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
+                    graph.node("PendingPath", p, where)
+                    graph.link(rel, "PROMISES", p, where)
                 elif (p.startswith(("migration/", f"{MIGRATION_MAP}/"))
                       and not os.path.isdir(os.path.join(graph.root, MIGRATION_MAP))):
                     # A file of the migration map, in a copy that lacks the map. Where the map exists, a path
                     # into it that names no file is still a finding.
                     graph.node("LocalFile", p, where)
                     graph.link(rel, "CITES_LOCAL", p, where)
-                elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
-                    graph.node("PendingPath", p, where)
-                    graph.link(rel, "PROMISES", p, where)
                 else:
                     graph.problem(f"{where}: points to {p}, which is not in the repository")
             if has_questions and CQ_LINE.search(line):

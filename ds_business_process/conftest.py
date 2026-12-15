@@ -1,9 +1,10 @@
 """Skips each test that needs the migration map, in a copy that lacks it (validation/migration_map.py says why).
 
 Where ds_business_process/migration/ exists, this file does nothing and every test runs as before. Where it is absent,
-a test that fails after it opened, listed or globbed a path in that folder, or started a command naming it, or whose
-failure names the folder (a builder run in a subprocess that could not read a map file), is reported as skipped with
-migration_map.REASON instead of failed. A test that does not touch the map runs and fails as before.
+a test that fails is reported as skipped with migration_map.REASON instead of failed when it, its fixtures or the
+import of its test module opened, listed or globbed a path in that folder, or started a command naming it, or when its
+failure or captured output names the folder (a builder run in a subprocess that could not read a map file). A test
+that does not touch the map runs and fails as before. A test file may `import migration_map`: this file loads it.
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ ABSENT = not migration_map.present()
 _state = {"active": False, "touched": False}
 _attributed: list[BaseException] = []  # a module fixture's error is raised again, as the same object, for each test
 _skipped: list[str] = []
+_touched_modules: set[str] = set()  # test files whose import read the map (a table loaded at module level)
 _PATH_EVENTS = {"open", "os.scandir", "os.listdir", "glob.glob", "glob.glob/2"}
 
 
@@ -51,6 +53,17 @@ if ABSENT:
 
 
 @pytest.hookimpl(hookwrapper=True)
+def pytest_make_collect_report(collector):
+    _state.update(active=ABSENT, touched=False)
+    try:
+        yield
+    finally:
+        if _state["touched"] and isinstance(collector, pytest.Module):
+            _touched_modules.add(str(collector.path))
+        _state["active"] = False
+
+
+@pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_protocol(item, nextitem):
     _state.update(active=ABSENT, touched=False)
     try:
@@ -66,7 +79,8 @@ def pytest_runtest_makereport(item, call):
         return
     error = call.excinfo.value if call.excinfo else None
     known = any(error is seen for seen in _attributed)
-    if not (_state["touched"] or known or migration_map.mentioned(str(report.longrepr))):
+    text = "\n".join([str(report.longrepr), *(content for _, content in report.sections)])
+    if not (_state["touched"] or known or str(item.path) in _touched_modules or migration_map.mentioned(text)):
         return
     if error is not None and not known:
         _attributed.append(error)

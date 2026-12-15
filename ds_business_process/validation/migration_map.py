@@ -37,3 +37,10 @@ def inside(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
 def mentioned(text: str) -> bool:
     """Whether a failure's text names the map folder, as a builder run in a subprocess reports a missing map file."""
     return RELATIVE in text or str(FOLDER) in text
+
+
+def files(folder: Path = FOLDER) -> set[str]:
+    """The map's files on disk, as repository paths (ds_business_process/migration/<name>); none without the map."""
+    if not folder.is_dir():
+        return set()
+    return {f"{RELATIVE}/{p.relative_to(folder).as_posix()}" for p in folder.rglob("*") if p.is_file()}

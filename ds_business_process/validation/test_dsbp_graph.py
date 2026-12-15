@@ -422,6 +422,7 @@ class Project(Fixture):
 
     def test_a_renamed_file_on_its_quoting_row_is_recorded_while_its_new_name_exists(self):
         self.renamed()
+        write(self.root, "ds_business_process/migration/other.txt", "x\n")  # a copy with the migration map
         self.assertTrue(any("points to migration/old.txt" in f for f in self.findings()), self.findings())
         write(self.root, "ds_business_process/migration/new.txt", "x\n")
         self.assertEqual(self.findings(), [])
@@ -459,6 +460,22 @@ class Project(Fixture):
     def test_a_path_a_done_line_promises_is_pending(self):
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["migration/files.csv"]["label"], "PendingPath")
+        self.assertEqual(self.findings(), [])
+
+    def test_a_map_path_is_a_local_file_in_a_copy_without_the_map(self):
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-map.csv`.\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/core-process-map.csv"]["label"], "LocalFile")
+        self.assertIn((dsbp_graph.BUILD_STATUS, "CITES_LOCAL", "migration/core-process-map.csv"), graph.edges)
+
+    def test_a_missing_map_path_is_reported_in_a_copy_with_the_map(self):
+        write(self.root, "ds_business_process/migration/core-process-map.csv", "baseline_iri\n")
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/gone.csv`.\n")
+        self.assertTrue(any("points to migration/gone.csv" in f for f in self.findings()), self.findings())
+
+    def test_the_migration_map_is_not_read(self):
+        write(self.root, "ds_business_process/migration/notes.md", "DSBP-DEC-0099 and `registers/none.md`\n")
         self.assertEqual(self.findings(), [])
 
     def test_the_validation_folder_is_not_read(self):
