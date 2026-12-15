@@ -16,6 +16,7 @@ import csv
 import importlib.util
 import io
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -24,7 +25,18 @@ from rdflib import Literal, URIRef
 
 HERE = Path(__file__).resolve().parent
 DSBP = HERE.parents[1]
-CORE = DSBP / "ontology" / "core" / "core.ttl"
+# B18 classified the Core that still carried the predecessor's header. B268 moved the working Core's header
+# (DSBP-DEC-0428), so the tests read the Core at the last revision before B268.
+PINNED = "29cc98174c48d9b41e47961b6c08174f2fc92129"
+CORE_BYTES = subprocess.check_output(["git", "show", f"{PINNED}:ds_business_process/ontology/core/core.ttl"],
+                                     cwd=DSBP.parent)
+
+
+def core() -> io.BytesIO:
+    """The pinned Core as a fresh stream, which classify.py parses as Turtle."""
+    return io.BytesIO(CORE_BYTES)
+
+
 CSV = HERE / "kpi-store-literals.csv"
 README = HERE / "README.md"
 CORE_IRI = URIRef("https://w3id.org/mpc/ontology/modules/core")
@@ -40,7 +52,7 @@ BY_FIELD = {"scopeNote": 27, "keyInputFlow": 6, "primaryOutputFlow": 6, "editori
 
 def graph() -> rdflib.Graph:
     g = rdflib.Graph()
-    g.parse(CORE)
+    g.parse(data=CORE_BYTES, format="turtle")
     return g
 
 
@@ -49,7 +61,7 @@ def read_rows(text: str) -> list[dict[str, str]]:
 
 
 def test_the_file_equals_a_fresh_run():
-    assert CSV.read_text(encoding="utf-8") == b18.write(CORE)
+    assert CSV.read_text(encoding="utf-8") == b18.write(core())
 
 
 def test_the_rows_are_exactly_the_literals_that_say_kpi_store():

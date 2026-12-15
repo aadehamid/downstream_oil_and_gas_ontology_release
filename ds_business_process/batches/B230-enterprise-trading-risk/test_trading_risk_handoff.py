@@ -18,7 +18,7 @@ HISTORY = runpy.run_path(str(HERE.parent / "B229-financial-reporting-scope/test_
 B230_OUTPUTS = HISTORY["B229_OUTPUTS"]
 B230_COMMIT = "c7ab3deac7506e2f11d1b9eba41a01287f782d15"
 BUILDER = runpy.run_path(str(HERE / "build_candidate.py"))
-PREPARE_CORE = runpy.run_path(str(HERE.parent / "B70-core-release-shapes/stage_core.py"))["prepare_core"]
+PREPARE_CORE = runpy.run_path(str(HERE.parent / "B268-core-source-identity/release_identity.py"))["stage_history"]
 
 
 def b230_output(path):

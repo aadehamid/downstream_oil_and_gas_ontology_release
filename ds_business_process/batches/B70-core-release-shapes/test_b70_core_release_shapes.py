@@ -22,6 +22,8 @@ RISK_CLOSE = DSBP["process/DSBP-P-000289"]
 OTHER_PROCESS = DSBP["process/DSBP-P-000217"]
 PUBLIC_FACT = DSBP["fact/DSBP-F-000001"]
 WEEKLY = DSBP["cadence/weekly"]
+PREDECESSOR_HEADER = URIRef("https://w3id.org/mpc/ontology/modules/core")
+DECISION_OWNER = DSBP["agents/core-ontology-decision-owner"]
 
 CORE_STAGE_SPEC = importlib.util.spec_from_file_location("b70_stage_core", HERE / "stage_core.py")
 core_stage = importlib.util.module_from_spec(CORE_STAGE_SPEC)
@@ -37,36 +39,22 @@ def profile():
 def test_core_staging_changes_only_header_and_taxonomy_metadata():
     working = Graph().parse(CORE / "core.ttl")
     staged = core_stage.prepare_core(working)
-    header = core_stage.PREDECESSOR_HEADER
-    removed = {(s, p, o) for s, p, o in working if s == header and p in core_stage.PACKAGE_METADATA}
-    mapped = {tuple(SCHEME if term == header else term for term in triple)
-              for triple in working if triple not in removed}
+    removed = {(s, p, o) for s, p, o in working if s == SCHEME and p in core_stage.PACKAGE_METADATA}
     edition = DSBP["source/apqc-pcf-7.2.2"]
     removed_metadata = {
         (DSBP.plannedChildNote, RDFS.range, RDF.langString),
         (DSBP.priorPreferredLabel, RDFS.range, RDF.langString),
-        (SCHEME, DCTERMS.creator, Literal("The decision owner")),
         (edition, DCTERMS.issued, Literal("2025-05-30")),
     }
-    added_metadata = {
-        (SCHEME, DCTERMS.creator, core_stage.DECISION_OWNER),
-        (core_stage.DECISION_OWNER, RDF.type, DCTERMS.Agent),
-        (core_stage.DECISION_OWNER, RDFS.label, Literal("Core ontology decision owner", lang="en")),
-        (edition, DCTERMS.issued, Literal("2025-05-30", datatype=XSD.date)),
-    }
-    assert mapped - set(staged) == removed_metadata
-    assert set(staged) - mapped == added_metadata
+    added_metadata = {(edition, DCTERMS.issued, Literal("2025-05-30", datatype=XSD.date))}
+    kept = set(working) - removed
+    assert kept - set(staged) == removed_metadata
+    assert set(staged) - kept == added_metadata
     assert set(core_stage.prepare_core(staged)) == set(staged)
-    previously_staged = staged + Graph()
-    for triple in added_metadata:
-        if triple[0] == core_stage.DECISION_OWNER or triple[1] == DCTERMS.creator:
-            previously_staged.remove(triple)
-    previously_staged.add((SCHEME, DCTERMS.creator, Literal("The decision owner", lang="en")))
-    assert set(core_stage.prepare_core(previously_staged)) == set(staged)
-    assert (header, RDF.type, OWL.Ontology) in working
-    assert (SCHEME, RDF.type, OWL.Ontology) in staged
-    working.add((SCHEME, RDF.type, OWL.Ontology))
-    with pytest.raises(ValueError, match="one recognized ontology header"):
+    assert {(SCHEME, DCTERMS.creator, DECISION_OWNER), (DECISION_OWNER, RDF.type, DCTERMS.Agent)} <= set(staged)
+    assert (SCHEME, RDF.type, OWL.Ontology) in working
+    working.add((PREDECESSOR_HEADER, RDF.type, OWL.Ontology))
+    with pytest.raises(ValueError, match="the release header"):
         core_stage.prepare_core(working)
 
 
@@ -121,7 +109,7 @@ def violations(data, shapes, *, sparql=None, value=None):
 def test_core_creator_requires_the_accountable_office(profile, defect, component):
     graph, shapes = profile
     broken = graph + Graph()
-    owner = core_stage.DECISION_OWNER
+    owner = DECISION_OWNER
     if defect == "missing":
         broken.remove((SCHEME, DCTERMS.creator, owner))
     elif defect == "literal":
@@ -139,7 +127,7 @@ def test_core_creator_requires_the_accountable_office(profile, defect, component
 
 def test_core_creator_other_labels_are_nonblank_language_tagged_literals(profile):
     graph, shapes = profile
-    owner = core_stage.DECISION_OWNER
+    owner = DECISION_OWNER
     parent_shape = property_shape(shapes, SHP.CoreHeader, DCTERMS.creator)
     for label in (Literal("Office"), Literal(" ", lang="fr"), DSBP["external-label"]):
         broken = graph + Graph()
@@ -163,13 +151,15 @@ def test_staging_core_processes_and_public_facts_conform(profile):
 @pytest.mark.parametrize("defect", ("empty", "legacy", "missing", "untyped", "dual", "legacy-version"))
 def test_core_identity_cannot_pass_by_omission_or_legacy_scheme(profile, defect):
     graph, shapes = profile
-    archived_scheme = core_stage.PREDECESSOR_HEADER
+    archived_scheme = PREDECESSOR_HEADER
     archived_version = URIRef(f"{archived_scheme}/2.4.0")
     broken = graph + Graph()
     if defect == "empty":
         broken = Graph()
     elif defect == "legacy":
-        broken = Graph().parse(CORE / "core.ttl")
+        broken = Graph()
+        for triple in graph:
+            broken.add(tuple(archived_scheme if term == SCHEME else term for term in triple))
     elif defect in {"missing", "untyped"}:
         broken.remove((RISK_CLOSE, DSBP.taxonomyLevel, None))
         broken.remove((RISK_CLOSE, SKOS.inScheme, None))
@@ -250,7 +240,7 @@ def test_depth_notation_and_legacy_identifiers(profile):
     broken.add((roots[0], SKOS.broader, RISK_CLOSE))
     broken.set((nonroot, DSBP.taxonomyLevel, Literal(6)))
     broken.set((OTHER_PROCESS, SKOS.notation, graph.value(RISK_CLOSE, SKOS.notation)))
-    broken.add((core_stage.PREDECESSOR_HEADER, RDFS.isDefinedBy, SCHEME))
+    broken.add((PREDECESSOR_HEADER, RDFS.isDefinedBy, SCHEME))
     okay, report, text = validate(broken, shacl_graph=shapes)
     assert not okay, text
     findings = {(report.value(result, SH.value), str(report.value(result, SH.resultMessage)))

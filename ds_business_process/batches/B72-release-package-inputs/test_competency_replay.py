@@ -456,9 +456,13 @@ def test_core_definition_gap_replay_needs_the_packaged_scheme():
     question = "q40b-core-definition-gaps"
     case = {"modules": ["core"], "queries": [question],
             "empty_result_controls": {question: cases["core"]["empty_result_controls"][question]}}
-    assert replay.case_findings(case, {"core": working}, replay.REGRESSION)
     staged = core_stage.prepare_core(working)
     assert not replay.case_findings(case, {"core": staged}, replay.REGRESSION)
+    legacy = Graph()
+    for triple in staged:
+        legacy.add(tuple(URIRef("https://w3id.org/mpc/ontology/modules/core") if term == core_stage.RELEASE_HEADER
+                         else term for term in triple))
+    assert replay.case_findings(case, {"core": legacy}, replay.REGRESSION)
 
 
 def test_registry_refuses_duplicate_queries_and_missing_answers(tmp_path):

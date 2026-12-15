@@ -1,6 +1,7 @@
 """Verify the synthetic evidence case and the boundaries of the Party profile."""
 
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -94,7 +95,10 @@ def test_fixture_checks_reference_subjects_even_in_its_own_namespace():
 
 def test_fixture_cannot_use_a_predecessor_term_declared_in_working_core():
     old_header = URIRef("https://w3id.org/mpc/ontology/modules/core")
-    core = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    # The working Core dropped the predecessor header in B268 (DSBP-DEC-0428), so read the last Core that declared it.
+    core = Graph().parse(data=subprocess.check_output(
+        ["git", "show", "29cc98174c48d9b41e47961b6c08174f2fc92129:ds_business_process/ontology/core/core.ttl"],
+        cwd=PROJECT.parent), format="turtle")
     assert (old_header, None, None) in core
     for value in (old_header, Literal("1", datatype=old_header)):
         fixture = Graph().add((EX.agentRole, EX.policy, value))

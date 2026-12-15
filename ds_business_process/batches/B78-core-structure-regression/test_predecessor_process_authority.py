@@ -435,7 +435,7 @@ def test_historical_step3_taxonomy_has_a_disposition_and_a_current_graph(predece
     historical = Graph().parse(BytesIO(predecessor(path)), format="turtle")
     stage = runpy.run_path(str(BATCH.parent / "B70-core-release-shapes" / "stage_core.py"))
     old_scheme, = historical.subjects(RDF.type, SKOS.ConceptScheme)
-    assert old_scheme == stage["PREDECESSOR_HEADER"]
+    assert old_scheme == URIRef("https://w3id.org/mpc/ontology/modules/core")
     old_nodes = set(historical.subjects(SKOS.inScheme, old_scheme))
     assert len(old_nodes) == 683
     by_iri = {row["baseline_iri"]: row for _, _, row in predecessor_processes}
