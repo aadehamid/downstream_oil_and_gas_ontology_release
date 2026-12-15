@@ -26,7 +26,7 @@ Chosen option:
 
 > Hold them too (Recommended)
 
-Hold all sixteen market-data terms that each rest on a single company's annual report until a second independent public source supports each. They are the nine composite terms DSBP-DEC-0427 held and the seven fractional terms: `FractionalCrackSpreadSeries`, `FractionalRecipeLeg`, `crudeLeg`, `productLeg`, `legPriceDefinition`, `publishedRecipeName` and `priceOf`.
+Hold all sixteen market-data terms that each rest on a single company's annual report until a second independent public source supports each. They are the nine composite terms DSBP-DEC-0427 held and the seven fractional terms: `FractionalCrackSpreadSeries`, `FractionalRecipeLeg`, `crudeLeg`, `productLeg`, `legPriceDefinition`, `publishedRecipeName` and `legBarrels`. (`legBarrels` also cites the W3C XML Schema datatypes, which supports only its number type, not the term.) `priceOf` also cites only one filing, but it is the general link from any market price to its measure and is not held.
 
 ## 4. Competency questions and responsibility assignments
 
