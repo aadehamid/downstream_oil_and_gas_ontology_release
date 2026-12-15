@@ -277,6 +277,30 @@ def test_a_name_that_never_was_a_map_file_does_not_count(tmp_path):
     assert (code, counts) == (1, {"failed": 2}), out
 
 
+def test_traceback_lines_and_opened_names_are_judged_like_the_error(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def command(message):
+            subprocess.run([sys.executable, "-c", f"raise FileNotFoundError({{message!r}})"],
+                           check=True, capture_output=True)
+
+        def test_traceback_about_map_content():
+            command("IRI not found in {MISSING}")
+
+        def test_traceback_about_a_missing_map_file():
+            command("approved list {MISSING} does not exist")
+
+        def test_opening_a_misspelt_map_name():
+            open("ds_business_process/migration/core-process-mapp.csv")
+
+        def test_error_with_a_misspelt_map_name_as_its_file():
+            raise FileNotFoundError(2, "No such file", "ds_business_process/migration/core-process-mapp.csv")
+    """)
+    assert (code, counts) == (1, {"failed": 3, "skipped": 1}), out
+
+
 def test_a_guarded_import_time_map_read_does_not_skip_the_module(tmp_path):
     code, counts, out = run(tmp_path, f"""
         try:

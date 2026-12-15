@@ -52,7 +52,11 @@ def _touches(value) -> bool:
         text = os.fsdecode(value)
     except TypeError:
         return False
-    return "migration" in text and migration_map.is_map_file(text)
+    if "migration" not in text or not migration_map.is_map_file(text):
+        return False
+    # A glob pattern counts as it is; a plain path counts only when its name is a map file's (NAMES lists its hash).
+    name = Path(os.path.realpath(text)).relative_to(migration_map.FOLDER).as_posix()
+    return any(mark in name for mark in "*?[") or migration_map.is_known(name)
 
 
 def _audit(event, args):
@@ -113,27 +117,37 @@ def _names_missing_map_file(error, sections) -> bool:
 
 
 # Phrases that report a missing file, not missing content: "IRI not found in <map file>" is not one.
-_MISSING = ("FileNotFoundError", "No such file or directory", "cannot find the file")
+_MISSING = ("No such file or directory", "cannot find the file")
 _DOES_NOT_EXIST = re.compile(r"(\S+) does not exist")
+_TRACEBACK = "FileNotFoundError:"
 
 
-def _reports_missing_map_file(text: str) -> bool:
-    """Whether a line of command output reports a missing file and names a missing map file: a missing-file phrase on
-    the line, or the map file's path directly before "does not exist"."""
-    for line in text.splitlines():
-        if any(mark in line for mark in _MISSING) and migration_map.mentioned(line):
-            return True
-        if any(migration_map.mentioned(path) for path in _DOES_NOT_EXIST.findall(line)):
-            return True
-    return False
+def _line_reports_missing_map_file(line: str) -> bool:
+    """Whether one line reports a missing file and names a missing map file: a missing-file phrase on the line, or the
+    map file's path directly before "does not exist"."""
+    if any(mark in line for mark in _MISSING) and migration_map.mentioned(line):
+        return True
+    return any(migration_map.mentioned(path) for path in _DOES_NOT_EXIST.findall(line))
 
 
 def _message_reports_missing_map_file(message: str) -> bool:
     """Whether a FileNotFoundError's message reports a missing map file, not content missing from one: a missing-file
-    report as in command output, or a map path in a message that says nothing is "not found" or "does not exist"."""
-    if _reports_missing_map_file(message):
+    report, or a map path in a message that says nothing is "not found" or "does not exist"."""
+    if any(_line_reports_missing_map_file(line) for line in message.splitlines()):
         return True
     return migration_map.mentioned(message) and "not found" not in message and "does not exist" not in message
+
+
+def _reports_missing_map_file(text: str) -> bool:
+    """Whether command output reports a missing map file. A traceback line "FileNotFoundError: <message>" is judged by
+    its message, as the error itself would be."""
+    for line in text.splitlines():
+        if _TRACEBACK in line:
+            if _message_reports_missing_map_file(line.split(_TRACEBACK, 1)[1].strip()):
+                return True
+        elif _line_reports_missing_map_file(line):
+            return True
+    return False
 
 
 def _skip(report, path, line):
