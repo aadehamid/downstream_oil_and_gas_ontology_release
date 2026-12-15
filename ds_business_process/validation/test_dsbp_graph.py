@@ -434,6 +434,18 @@ class Project(Fixture):
                      ("migration/old.txt", "RENAMED_BY", "DSBP-DEC-0004")]:
             self.assertIn(edge, graph.edges)
 
+    def test_a_renamed_map_file_is_a_local_file_in_a_copy_without_the_map(self):
+        self.renamed()
+        dsbp_graph.RENAMED_FILES["migration/old.txt"] = ("migration/core-approved.txt", "DSBP-DEC-0004",
+                                                         "DSBP-DEC-0003")
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/old.txt"]["label"], "RenamedPath")
+        self.assertEqual(graph.nodes["ds_business_process/migration/core-approved.txt"]["label"], "LocalFile")
+        dsbp_graph.RENAMED_FILES["migration/old.txt"] = ("migration/unknown.txt", "DSBP-DEC-0004", "DSBP-DEC-0003")
+        self.assertTrue(any("points to migration/old.txt" in f for f in self.findings()), self.findings())
+
     def test_a_renamed_file_cited_anywhere_else_is_still_reported(self):
         self.renamed()
         write(self.root, "ds_business_process/migration/new.txt", "x\n")

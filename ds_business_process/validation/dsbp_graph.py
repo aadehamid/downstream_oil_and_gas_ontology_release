@@ -542,11 +542,13 @@ def read_documents(graph):
                 if any(os.path.exists(os.path.join(graph.root, base, p)) for base in (here, DSBP, "")):
                     continue
                 renamed = RENAMED_FILES.get(p)
+                # The new name may be a file of the migration map, which a copy without the map lacks.
                 if (renamed and rel == REGISTER and line.startswith(f"| {renamed[2]} |")
-                        and os.path.exists(os.path.join(graph.root, DSBP, renamed[0]))):
+                        and (os.path.exists(os.path.join(graph.root, DSBP, renamed[0]))
+                             or local_map_file(graph.root, renamed[0]))):
                     new_path = f"{DSBP}/{renamed[0]}"
                     graph.node("RenamedPath", p, where)
-                    graph.node("File", new_path, where)
+                    graph.node("LocalFile" if local_map_file(graph.root, renamed[0]) else "File", new_path, where)
                     graph.link(renamed[2], "CITES_RENAMED", p, where)
                     graph.link(p, "RENAMED_TO", new_path, where)
                     graph.link(p, "RENAMED_BY", renamed[1], where)
