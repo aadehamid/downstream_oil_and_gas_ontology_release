@@ -1,0 +1,43 @@
+# Owner answers of 2026-12-15
+
+Date: 2026-12-15
+
+The triage of the 1.0.0 review findings left questions for the release owner. The agent put four of them to the owner in a dialog, and the owner chose one option for each. Each option label below is quoted as the dialog showed it; the sentence after it says what the option proposed. The owner also sent one message, quoted after the dialog. The quotes keep the owner's spelling.
+
+## 1. Release split
+
+Chosen option:
+
+> 1.0.1 then 1.1.0 (Recommended)
+
+Release 1.0.1 ships the documents and the ontology fixes of pull requests #178 to #181. The shape constraints the review found missing and the other minor fixes ship in release 1.1.0. A deprecation waits for a major release or the owner's explicit approval.
+
+## 2. Business domains
+
+Chosen option:
+
+> Drop the values (Recommended)
+
+Remove the predecessor's business-domain values from Core and make the business-domain property optional. A deployment assigns its own domains.
+
+## 3. Fractional crack-spread terms
+
+Chosen option:
+
+> Hold them too (Recommended)
+
+Hold all sixteen market-data terms that rest on one company's annual report until a second independent public source supports each. They are the nine composite terms DSBP-DEC-0427 held and the seven fractional terms: `FractionalCrackSpreadSeries`, `FractionalRecipeLeg`, `crudeLeg`, `productLeg`, `legPriceDefinition`, `publishedRecipeName` and `priceOf`.
+
+## 4. Competency questions and responsibility assignments
+
+Chosen option:
+
+> Query or park; no RACI (Recommended)
+
+Write a query for each locked question whose data the ontology holds, and park each of the rest by decision with a trigger. Record that the reference ships no responsibility (RACI) assignments; each deployment keeps its own. Lock one Transport Mode question: which processes run on each mode of carriage.
+
+## The owner's message
+
+> 1. migration map to be shipped
+
+The owner asks that the migration map ship with the release.
