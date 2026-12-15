@@ -10,7 +10,7 @@ Chosen option:
 
 > 1.0.1 then 1.1.0 (Recommended)
 
-Release 1.0.1 ships the documents and the ontology fixes of pull requests #178 to #181. The shape constraints the review found missing and the other minor fixes ship in release 1.1.0. A deprecation waits for a major release or the owner's explicit approval.
+Release 1.0.1 ships the documents and the ontology fixes merged into the release branch on 2026-12-15. The shape constraints the review found missing and the other minor fixes ship in release 1.1.0. A deprecation waits for a major release or the owner's explicit approval.
 
 ## 2. Business domains
 
