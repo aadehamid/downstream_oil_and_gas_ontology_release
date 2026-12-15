@@ -4,7 +4,7 @@
 
 This report compares the supporting documents of two releases. The model is the shared folder of an earlier, company-specific release. The target is this generalized release. The report copies the model's kinds of document and its standard. It copies none of the model's company content.
 
-The ontology itself is out of scope. No module, shape, vocabulary or package changes. Only documents change. A code block is tested when a change adds or edits it. Code blocks that stay as released are not run again.
+The ontology itself is out of scope. No module, shape, vocabulary or package changes. Only documents change. A code block is tested when a change adds or edits it. Code blocks that stay as released are not run again. The owner later added ontology fixes to release 1.0.1, as [Changes after approval](#changes-after-approval) records.
 
 ## What the target is
 
