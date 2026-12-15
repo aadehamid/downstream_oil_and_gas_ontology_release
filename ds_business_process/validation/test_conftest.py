@@ -301,6 +301,28 @@ def test_traceback_lines_and_opened_names_are_judged_like_the_error(tmp_path):
     assert (code, counts) == (1, {"failed": 3, "skipped": 1}), out
 
 
+def test_a_plain_path_that_looks_like_a_glob_is_not_a_pattern(tmp_path):
+    code, counts, out = run(tmp_path, """
+        def test_open_brackets():
+            try:
+                open("ds_business_process/migration/not-a-map[1].csv")
+            except OSError:
+                pass
+            assert 1 + 1 == 3
+
+        def test_open_star():
+            try:
+                open("ds_business_process/migration/not-a-map*.csv")
+            except OSError:
+                pass
+            assert 1 + 1 == 3
+
+        def test_error_with_a_bracketed_file():
+            raise FileNotFoundError(2, "No such file or directory", "ds_business_process/migration/not-a-map[1].csv")
+    """)
+    assert (code, counts) == (1, {"failed": 3}), out
+
+
 def test_a_guarded_import_time_map_read_does_not_skip_the_module(tmp_path):
     code, counts, out = run(tmp_path, f"""
         try:

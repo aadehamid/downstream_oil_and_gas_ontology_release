@@ -47,23 +47,24 @@ _touched_modules: set[str] = set()  # test files whose import read a map file (a
 _PATH_EVENTS = {"open", "os.scandir", "os.listdir", "glob.glob", "glob.glob/2"}
 
 
-def _touches(value) -> bool:
+def _touches(value, pattern: bool = False) -> bool:
+    """Whether a path names a map file. Only a glob (pattern=True) may name one by pattern; any other path counts only
+    when its name is a map file's (NAMES lists its hash)."""
     try:
         text = os.fsdecode(value)
     except TypeError:
         return False
     if "migration" not in text or not migration_map.is_map_file(text):
         return False
-    # A glob pattern counts as it is; a plain path counts only when its name is a map file's (NAMES lists its hash).
     name = Path(os.path.realpath(text)).relative_to(migration_map.FOLDER).as_posix()
-    return any(mark in name for mark in "*?[") or migration_map.is_known(name)
+    return (pattern and any(mark in name for mark in "*?[")) or migration_map.is_known(name)
 
 
 def _audit(event, args):
     if not _state["active"] or _state["touched"]:
         return
     if event in _PATH_EVENTS and args:
-        _state["touched"] = _touches(args[0])
+        _state["touched"] = _touches(args[0], pattern=event.startswith("glob.glob"))
     elif event == "subprocess.Popen" and len(args) > 1:  # a command handed a map file, as a checker's --map
         command = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
         _state["touched"] = any(isinstance(a, (str, bytes, os.PathLike)) and _touches(a) for a in command)
@@ -74,7 +75,7 @@ def _tracked_glob(original):
     the map folder looks for map files."""
     def glob(self, pattern, *args, **kwargs):
         if _state["active"] and not _state["touched"]:
-            _state["touched"] = _touches(Path(self) / pattern)
+            _state["touched"] = _touches(Path(self) / pattern, pattern=True)
         return original(self, pattern, *args, **kwargs)
     return glob
 
