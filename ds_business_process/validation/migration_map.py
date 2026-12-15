@@ -6,50 +6,103 @@ stays on the owner's machine. Git ignores it and the public repository does not 
 One file of the folder is tracked: RECEIPT, the skill bundle's receipt, which is not predecessor data. It is not part
 of the map: a copy with only the receipt lacks the map, and reading the receipt is not reading the map.
 
-Every reader asks this module. A test that reads the map is skipped with REASON where the folder is absent
+Every reader asks this module. A test that needed a map file is skipped with REASON where the map is absent
 (ds_business_process/conftest.py), and runs as before where it exists. The packaged Core checks leave out the parts
 of V2, V3, V6 and V7 that read the map (packaged_core.py). The consistency graph records a cited map file as a local
 file (dsbp_graph.py).
 """
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 import re
+import sys
 
 FOLDER = Path(os.path.realpath(Path(__file__).parents[1] / "migration"))
 RELATIVE = "ds_business_process/migration"
 RECEIPT = "skills-source.json"
+NAMES = Path(__file__).resolve().parent / "migration-map-names.sha256"
 REASON = (f"needs the migration map {RELATIVE}/, which is kept on the owner's machine and is not in the "
           "repository (git-ignored); this copy lacks it")
+# A path in a text that ends in the map folder and a file name: the part before the folder, and the file's name.
+_NAMED = re.compile(r"([^\s'\"`()\[\]{},;:=]*?)" + re.escape(RELATIVE) + r"/([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)")
+
+
+def _map_file(path: Path) -> bool:
+    return path.is_file() and not path.is_symlink() and not path.name.startswith(".") and path.name != RECEIPT
 
 
 def present(folder: Path = FOLDER) -> bool:
-    """Whether this copy has the map: the folder holds a file other than the receipt."""
-    return folder.is_dir() and any(p.name != RECEIPT for p in folder.iterdir())
+    """Whether this copy has the map: the folder holds a regular file, not a dot file, other than the receipt."""
+    return folder.is_dir() and any(_map_file(p) for p in folder.iterdir())
 
 
-def inside(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
-    """Whether a path (absolute, or relative to the working directory) is the map folder or a map file in it. The
-    receipt is not a map file."""
+def is_map_file(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
+    """Whether a path (absolute, or relative to the working directory) names a file, or a glob pattern for files, in
+    the map folder. The folder itself and the receipt are not map files."""
     try:
         full = Path(os.path.realpath(os.fsdecode(path)))
     except (TypeError, ValueError):
         return False
-    return full == folder or (folder in full.parents and full != folder / RECEIPT)
+    return folder in full.parents and full != folder / RECEIPT
 
 
-def mentioned(text: str) -> bool:
-    """Whether a failure's text names the map folder or a map file other than the receipt, as a builder run in a
-    subprocess reports a missing map file."""
-    return any(not name.startswith(RECEIPT) for root in (RELATIVE, str(FOLDER))
-               for name in re.findall(re.escape(root) + r"/?([^\s'\"`)\],:]*)", text))
+def mentioned(text: str, folder: Path = FOLDER) -> bool:
+    """Whether a text names a missing map file of this repository, other than the receipt: a path ending in
+    ds_business_process/migration/<name>, written relative to the repository or under its root, whose file is not
+    there. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
+    for prefix, name in _NAMED.findall(text):
+        if name == RECEIPT or (folder / name).exists():
+            continue
+        if not prefix or os.path.realpath(prefix) == os.path.realpath(folder.parents[1]):
+            return True
+    return False
 
 
 def files(folder: Path = FOLDER) -> set[str]:
     """The map's files on disk, as repository paths (ds_business_process/migration/<name>); none without the map.
-    The tracked receipt is left out."""
+    The tracked receipt and dot files are left out. It lists the folder, which the test hook does not count as a
+    read of the map (conftest.py)."""
     if not folder.is_dir():
         return set()
-    return {f"{RELATIVE}/{p.relative_to(folder).as_posix()}" for p in folder.rglob("*")
-            if p.is_file() and p != folder / RECEIPT}
+    return {f"{RELATIVE}/{p.name}" for p in folder.iterdir() if _map_file(p)}
+
+
+def name_hash(name: str) -> str:
+    """The SHA-256 of a map file's name (its path under the map folder), as NAMES lists it."""
+    return hashlib.sha256(name.encode("utf-8")).hexdigest()
+
+
+def known_hashes(names: Path = NAMES) -> set[str]:
+    """The hashes NAMES lists: one per map file. The names themselves are not tracked, because some carry the
+    predecessor's company name."""
+    if not names.exists():
+        return set()
+    return {line.strip() for line in names.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")}
+
+
+def is_known(name: str, names: Path = NAMES) -> bool:
+    """Whether a name under the map folder (core-process-map.csv) is a file of the map, by its hash in NAMES."""
+    return name != RECEIPT and name_hash(name) in known_hashes(names)
+
+
+def write_names(folder: Path = FOLDER, names: Path = NAMES) -> int:
+    """Write NAMES from the map on disk: the hash of each map file's name, sorted. Returns how many."""
+    if not present(folder):
+        raise SystemExit(f"migration_map: cannot write {names.name}: this copy {REASON}")
+    hashes = sorted(name_hash(path[len(RELATIVE) + 1:]) for path in files(folder))
+    names.write_text(
+        "# SHA-256 of the name of each file of the migration map (ds_business_process/migration/), except the\n"
+        "# tracked receipt skills-source.json: the graph check accepts a citation of a map file that is not in a\n"
+        "# copy only when the name's hash is here (dsbp_graph.py). Regenerate where the map exists, after a map\n"
+        "# file is added, removed or renamed: python ds_business_process/validation/migration_map.py names\n"
+        + "".join(f"{h}\n" for h in hashes), encoding="utf-8")
+    return len(hashes)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["names"]:
+        raise SystemExit("usage: python ds_business_process/validation/migration_map.py names")
+    print(f"migration_map: wrote {write_names()} name hashes to {NAMES.name}")

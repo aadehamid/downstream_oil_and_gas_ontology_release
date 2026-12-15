@@ -1,0 +1,180 @@
+"""Check the skip gate of ds_business_process/conftest.py on small synthetic test modules.
+
+Each case copies conftest.py and migration_map.py into a temporary tree whose migration folder holds only the tracked
+receipt (a copy without the map), writes one test module, and runs pytest on it in a subprocess. Only a failure with
+evidence that it needed a map file may become a skip.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+import pytest
+
+DSBP = Path(__file__).resolve().parents[1]
+MISSING = "ds_business_process/migration/core-process-map.csv"
+
+
+def run(tmp_path, source, *, with_map=False, other=None):
+    """Run pytest on one test module in a synthetic copy; return its exit code and its outcome counts."""
+    root = tmp_path / "copy"
+    (root / "ds_business_process/validation").mkdir(parents=True)
+    shutil.copy(DSBP / "conftest.py", root / "ds_business_process/conftest.py")
+    shutil.copy(DSBP / "validation/migration_map.py", root / "ds_business_process/validation/migration_map.py")
+    folder = root / "ds_business_process/migration"
+    folder.mkdir()
+    (folder / "skills-source.json").write_text("{}\n", encoding="utf-8")
+    if with_map:
+        (folder / "core-approved.txt").write_text("approved\n", encoding="utf-8")
+    test = root / "ds_business_process/checks/test_case.py"
+    test.parent.mkdir()
+    test.write_text(textwrap.dedent(source), encoding="utf-8")
+    if other is not None:
+        (test.parent / "test_other.py").write_text(textwrap.dedent(other), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:xdist", "-p", "no:randomly",
+         "--rootdir", str(root), str(test.parent)], cwd=root, capture_output=True, text=True)
+    counts = {kind: int(n) for n, kind in re.findall(r"(\d+) (passed|failed|skipped|errors?)\b", result.stdout)}
+    return result.returncode, counts, result.stdout
+
+
+def test_a_map_read_skips(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        def test_reads_the_map():
+            open("{MISSING}").read()
+    """)
+    assert (code, counts) == (0, {"skipped": 1}), out
+    assert "1 tests skipped because this copy lacks the migration map" in out
+
+
+def test_a_map_read_fails_where_the_map_exists(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        def test_reads_the_map():
+            open("{MISSING}").read()
+    """, with_map=True)
+    assert (code, counts) == (1, {"failed": 1}), out
+
+
+def test_a_failure_without_the_map_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, """
+        def test_other():
+            assert 1 + 1 == 3
+    """)
+    assert (code, counts) == (1, {"failed": 1}), out
+
+
+def test_a_failure_that_quotes_a_map_path_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import pytest
+
+        def test_assertion_names_the_path():
+            path = "{MISSING}"
+            assert path == "elsewhere", f"wrong path {{path}}"
+
+        def test_error_names_another_trees_map_path(tmp_path):
+            raise ValueError(f"No such file: {{tmp_path}}/{MISSING}")
+
+        def test_the_folder_alone_is_named():
+            raise ValueError("see ds_business_process/migration/ for the map")
+    """)
+    assert (code, counts) == (1, {"failed": 3}), out
+
+
+def test_a_receipt_read_or_a_listing_then_a_failure_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, """
+        from pathlib import Path
+
+        import migration_map
+
+        def test_reads_the_receipt():
+            Path("ds_business_process/migration/skills-source.json").read_text()
+            assert False, "unrelated"
+
+        def test_lists_the_folder():
+            assert migration_map.files() == set()
+            assert False, "unrelated"
+    """)
+    assert (code, counts) == (1, {"failed": 2}), out
+
+
+def test_an_import_time_map_read_skips(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        TABLE = open("{MISSING}").read()
+
+        def test_uses_the_table():
+            assert TABLE
+    """, other="""
+        def test_runs():
+            assert True
+    """)
+    assert (code, counts) == (0, {"passed": 1, "skipped": 1}), out
+    assert "1 test modules skipped because this copy lacks the migration map" in out
+
+
+def test_an_import_time_failure_without_a_map_read_is_still_an_error(tmp_path):
+    code, counts, out = run(tmp_path, """
+        TABLE = open("ds_business_process/other/table.csv").read()
+
+        def test_uses_the_table():
+            assert TABLE
+    """)
+    assert code == 2 and counts == {"error": 1}, out
+
+
+def test_a_regressed_guard_message_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import pytest
+
+        def test_guard_message():
+            with pytest.raises(ValueError, match="neither the selected commit nor this checkout holds it"):
+                raise ValueError("This source patch needs the map: {MISSING}")
+    """)
+    assert (code, counts) == (1, {"failed": 1}), out
+
+
+def test_a_failed_command_that_lacked_a_map_file_skips(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def test_builder():
+            subprocess.run([sys.executable, "-c", "open('{MISSING}')"], check=True)
+
+        def test_builder_captured():
+            subprocess.run([sys.executable, "-c", "open('{MISSING}')"], check=True, capture_output=True)
+
+        def test_builder_that_passes_but_prints_a_map_path():
+            subprocess.run([sys.executable, "-c", "print('{MISSING}')"], check=True)
+            assert False, "unrelated"
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 2}), out
+
+
+def test_a_module_fixture_error_skips_each_of_its_tests(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import pytest
+
+        @pytest.fixture(scope="module")
+        def table():
+            return open("{MISSING}").read()
+
+        @pytest.mark.parametrize("n", [1, 2, 3])
+        def test_uses_the_table(table, n):
+            assert table
+    """)
+    assert (code, counts) == (0, {"skipped": 3}), out
+
+
+def test_the_run_exits_1_when_a_real_failure_is_among_skips(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        def test_reads_the_map():
+            open("{MISSING}").read()
+
+        def test_real_failure():
+            assert 2 == 3
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out

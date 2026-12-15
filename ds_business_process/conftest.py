@@ -1,15 +1,25 @@
-"""Skips each test that needs the migration map, in a copy that lacks it (validation/migration_map.py says why).
+"""Skips each test that needed a file of the migration map, in a copy that lacks the map (validation/migration_map.py
+says why, DSBP-DEC-0431 item 5).
 
-Where ds_business_process/migration/ exists, this file does nothing and every test runs as before. Where it is absent,
-a test that fails is reported as skipped with migration_map.REASON instead of failed when it, its fixtures or the
-import of its test module opened, listed or globbed a path in that folder, or started a command naming it, or when its
-failure or captured output names the folder (a builder run in a subprocess that could not read a map file). A test
-that does not touch the map runs and fails as before. A test file may `import migration_map`: this file loads it.
+Where the map exists, this file does nothing and every test runs as before. Where it is absent, a failed test is
+reported as skipped with migration_map.REASON only on evidence that it needed a map file:
+
+- the test, its fixtures or the import of its test module opened, listed or globbed a map file. Listing the folder
+  itself (migration_map.files()) and reading the tracked receipt are not evidence;
+- the error raised is not an assertion or a pytest failure, and its text names a missing map file
+  (migration_map.mentioned()), as a FileNotFoundError does;
+- a command the test ran failed (subprocess.CalledProcessError), and the command's output names a missing map file. A
+  command run without capturing its output leaves it in the test's captured stderr, which counts only in this case.
+
+The text of the test's source, its assertion messages and its other captured output never count. A test module whose
+import fails after it read a map file is skipped, not reported as a collection error. A test file may `import
+migration_map`: this file loads it.
 """
 from __future__ import annotations
 
 import importlib.util
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,7 +35,8 @@ ABSENT = not migration_map.present()
 _state = {"active": False, "touched": False}
 _attributed: list[BaseException] = []  # a module fixture's error is raised again, as the same object, for each test
 _skipped: list[str] = []
-_touched_modules: set[str] = set()  # test files whose import read the map (a table loaded at module level)
+_skipped_modules: list[str] = []
+_touched_modules: set[str] = set()  # test files whose import read a map file (a table loaded at module level)
 _PATH_EVENTS = {"open", "os.scandir", "os.listdir", "glob.glob", "glob.glob/2"}
 
 
@@ -34,26 +45,21 @@ def _touches(value) -> bool:
         text = os.fsdecode(value)
     except TypeError:
         return False
-    return "migration" in text and migration_map.inside(text)
+    return "migration" in text and migration_map.is_map_file(text)
 
 
 def _audit(event, args):
-    if not _state["active"] or _state["touched"]:
-        return
-    if event in _PATH_EVENTS and args:
+    if _state["active"] and not _state["touched"] and event in _PATH_EVENTS and args:
         _state["touched"] = _touches(args[0])
-    elif event == "subprocess.Popen" and len(args) > 1:
-        command = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
-        _state["touched"] = any(isinstance(a, (str, bytes, os.PathLike)) and (
-            _touches(a) or migration_map.mentioned(os.fsdecode(a))) for a in command)
 
 
 def _tracked_glob(original):
-    """Path.glob on a missing folder returns nothing without an audit event, so the call itself is noted."""
-    def glob(self, *args, **kwargs):
+    """Path.glob on a missing folder returns nothing without an audit event, so the call itself is noted: a glob in
+    the map folder looks for map files."""
+    def glob(self, pattern, *args, **kwargs):
         if _state["active"] and not _state["touched"]:
-            _state["touched"] = _touches(self)
-        return original(self, *args, **kwargs)
+            _state["touched"] = _touches(Path(self) / pattern)
+        return original(self, pattern, *args, **kwargs)
     return glob
 
 
@@ -62,28 +68,51 @@ if ABSENT:
     Path.glob, Path.rglob = _tracked_glob(Path.glob), _tracked_glob(Path.rglob)
 
 
-def _error_text(error) -> str:
-    """An error's text, its captured output (a failed command keeps the builder's stderr) and its causes."""
-    parts, seen = [], set()
-    while error is not None and id(error) not in seen:
-        seen.add(id(error))
-        parts.append(str(error))
-        for name in ("stdout", "stderr"):
-            value = getattr(error, name, None)
-            if isinstance(value, (str, bytes)):
-                parts.append(value.decode("utf-8", "replace") if isinstance(value, bytes) else value)
+def _chain(error):
+    seen = []
+    while error is not None and not any(error is e for e in seen):
+        seen.append(error)
         error = error.__cause__ or error.__context__
-    return "\n".join(parts)
+    return seen
+
+
+def _text(value) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return value if isinstance(value, str) else ""
+
+
+def _names_missing_map_file(error, sections) -> bool:
+    """Whether a failure's error, not its test source or assertion, names a missing map file."""
+    if error is None or isinstance(error, (AssertionError, pytest.fail.Exception)):
+        return False
+    chain = _chain(error)
+    if any(isinstance(e, FileNotFoundError) and e.filename is not None and _touches(e.filename) for e in chain):
+        return True
+    if any(migration_map.mentioned(str(e)) for e in chain):
+        return True
+    failed = [e for e in chain if isinstance(e, subprocess.CalledProcessError)]
+    output = [_text(e.stdout) + _text(e.stderr) for e in failed]
+    if failed:
+        output += [content for name, content in sections if "stderr" in name or "stdout" in name]
+    return any(migration_map.mentioned(text) for text in output)
+
+
+def _skip(report, path, line):
+    report.outcome = "skipped"
+    report.longrepr = (str(path), line, f"Skipped: {migration_map.REASON}")
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_make_collect_report(collector):
     _state.update(active=ABSENT, touched=False)
     try:
-        yield
-    finally:
+        report = (yield).get_result()
         if _state["touched"] and isinstance(collector, pytest.Module):
             _touched_modules.add(str(collector.path))
+            if report.failed:
+                _skip(report, collector.path, 1)
+    finally:
         _state["active"] = False
 
 
@@ -103,23 +132,34 @@ def pytest_runtest_makereport(item, call):
         return
     error = call.excinfo.value if call.excinfo else None
     known = any(error is seen for seen in _attributed)
-    text = "\n".join([str(report.longrepr), _error_text(error), *(content for _, content in report.sections)])
-    if not (_state["touched"] or known or str(item.path) in _touched_modules or migration_map.mentioned(text)):
+    evidence = (_state["touched"] or known or str(item.path) in _touched_modules
+                or _names_missing_map_file(error, report.sections))
+    if not evidence:
         return
     if error is not None and not known:
         _attributed.append(error)
     path, line, _ = item.reportinfo()
-    report.outcome = "skipped"
-    report.longrepr = (str(path), (line or 0) + 1, f"Skipped: {migration_map.REASON}")
+    _skip(report, path, (line or 0) + 1)
+
+
+def _for_the_map(report) -> bool:
+    return report.skipped and isinstance(report.longrepr, tuple) and migration_map.REASON in report.longrepr[2]
 
 
 def pytest_runtest_logreport(report):
-    if report.skipped and isinstance(report.longrepr, tuple) and migration_map.REASON in report.longrepr[2]:
+    if _for_the_map(report):
         _skipped.append(report.nodeid)
+
+
+def pytest_collectreport(report):
+    if _for_the_map(report) and report.nodeid not in _skipped_modules:
+        _skipped_modules.append(report.nodeid)
 
 
 def pytest_terminal_summary(terminalreporter):
     if ABSENT:
+        counts = [f"{len(_skipped)} tests"] if _skipped or not _skipped_modules else []
+        counts += [f"{len(_skipped_modules)} test modules"] if _skipped_modules else []
         terminalreporter.write_line(
-            f"{len(_skipped)} tests skipped because this copy lacks the migration map "
+            f"{' and '.join(counts)} skipped because this copy lacks the migration map "
             f"({migration_map.RELATIVE}/, kept locally and git-ignored). They run where the folder exists.")

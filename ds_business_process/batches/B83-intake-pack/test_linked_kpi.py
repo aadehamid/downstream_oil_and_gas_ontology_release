@@ -12,6 +12,7 @@ from ds_business_process.intake import (
     answers, catalogue, checker, classification, domain_activation, linked_core, linked_kpi, render_pack,
 )
 from ds_business_process.intake.__main__ import main as intake_main
+from ds_business_process.validation import migration_map
 
 
 @pytest.fixture
@@ -247,6 +248,17 @@ def test_new_measure_plan_rechecks_evidence_and_preserves_original_signed_answer
     assert "does not match the approved RDF change" in capsys.readouterr().err
     assert not patch.exists()
     assert {file: file.read_bytes() for file in reviewed_inputs} == reviewed_inputs
+
+    def without_the_map(*args, **kwargs):  # neither the selected commit nor this checkout holds the map
+        for folder in (tmp_path / "restored/ds_business_process/migration", tmp_path / "local"):
+            folder.mkdir(parents=True)
+        return source_patch.require_migration_map(tmp_path / "restored", local=tmp_path / "local")
+
+    monkeypatch.setattr(source_patch, "build_patch", without_the_map)
+    with pytest.raises(SystemExit) as no_map:
+        intake_main(stage_args)
+    assert no_map.value.code == 2 and not patch.exists()
+    assert migration_map.REASON in capsys.readouterr().err
 
     monkeypatch.setattr(source_patch, "build_patch", stage)
     assert intake_main(stage_args) == 0

@@ -475,9 +475,36 @@ class Project(Fixture):
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/gone.csv`.\n")
         self.assertTrue(any("points to migration/gone.csv" in f for f in self.findings()), self.findings())
 
-    def test_the_migration_map_is_not_read(self):
+    def test_an_unknown_map_path_or_the_receipt_is_reported_in_a_copy_without_the_map(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-maps.csv`, "
+                                                           "`ds_business_process/migration/skills-souce.json` and "
+                                                           "`migration/skills-source.json`.\n")
+        os.remove(os.path.join(self.root, "ds_business_process/migration/skills-source.json"))
+        findings = self.findings()
+        for path in ("migration/core-process-maps.csv", "ds_business_process/migration/skills-souce.json",
+                     "migration/skills-source.json"):
+            self.assertTrue(any(f"points to {path}," in f for f in findings), (path, findings))
+
+    def test_a_dot_file_or_a_folder_is_not_the_map(self):
+        write(self.root, "ds_business_process/migration/.DS_Store", "x")
+        write(self.root, "ds_business_process/migration/sub/notes.md", "DSBP-DEC-0099\n")
+        self.assertFalse(dsbp_graph.has_migration_map(self.root))
+        self.assertEqual(self.findings(), [])  # the folder of a copy without the map is not read
+
+    def test_the_migration_map_is_read_where_it_exists(self):
         write(self.root, "ds_business_process/migration/notes.md", "DSBP-DEC-0099 and `registers/none.md`\n")
-        self.assertEqual(self.findings(), [])
+        findings = self.findings()
+        self.assertTrue(any("DSBP-DEC-0099" in f for f in findings), findings)
+        self.assertTrue(any("registers/none.md" in f for f in findings), findings)
+
+    def test_check_names_the_reason_when_it_records_local_files(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-map.csv`.\n")
+        p = self.cli("check")
+        self.assertEqual((p.returncode, p.stdout.splitlines()), (0, [
+            "dsbp_graph: the sources agree",
+            f"dsbp_graph: 1 cited map file(s) not checked: this copy {dsbp_graph.migration_map.REASON}"]))
 
     def test_the_validation_folder_is_not_read(self):
         write(self.root, "ds_business_process/validation/notes.md", "DSBP-DEC-0099 and `registers/none.md`\n")
