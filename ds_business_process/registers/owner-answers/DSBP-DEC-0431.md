@@ -26,7 +26,7 @@ Chosen option:
 
 > Hold them too (Recommended)
 
-Hold all sixteen market-data terms that rest on one company's annual report until a second independent public source supports each. They are the nine composite terms DSBP-DEC-0427 held and the seven fractional terms: `FractionalCrackSpreadSeries`, `FractionalRecipeLeg`, `crudeLeg`, `productLeg`, `legPriceDefinition`, `publishedRecipeName` and `priceOf`.
+Hold all sixteen market-data terms that each rest on a single company's annual report until a second independent public source supports each. They are the nine composite terms DSBP-DEC-0427 held and the seven fractional terms: `FractionalCrackSpreadSeries`, `FractionalRecipeLeg`, `crudeLeg`, `productLeg`, `legPriceDefinition`, `publishedRecipeName` and `priceOf`.
 
 ## 4. Competency questions and responsibility assignments
 
@@ -40,4 +40,4 @@ Write a query for each locked question whose data the ontology holds, and park e
 
 > 1. migration map to be shipped
 
-The owner asks that the migration map ship with the release.
+Item 5 of the decision records it as: ship the migration map.
