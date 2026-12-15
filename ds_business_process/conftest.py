@@ -99,8 +99,9 @@ def _names_missing_map_file(error, sections) -> bool:
         return True
     failed = [e for e in chain if isinstance(e, subprocess.CalledProcessError)]
     output = [_text(e.stdout) + _text(e.stderr) for e in failed]
-    if failed:
-        output += [content for name, content in sections if "stderr" in name or "stdout" in name]
+    # A command run without capturing its output leaves it in the test's captured stderr; only then does that count.
+    if any(e.stdout is None and e.stderr is None for e in failed):
+        output += [content for name, content in sections if "stderr" in name]
     return any(migration_map.mentioned(text) for text in output)
 
 

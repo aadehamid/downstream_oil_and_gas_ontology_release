@@ -154,6 +154,22 @@ def test_a_failed_command_that_lacked_a_map_file_skips(tmp_path):
     assert (code, counts) == (1, {"failed": 1, "skipped": 2}), out
 
 
+def test_printed_map_text_before_an_unrelated_failed_command_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def test_prints_then_fails_a_captured_command():
+            print("{MISSING}")
+            subprocess.run([sys.executable, "-c", "raise SystemExit(3)"], check=True, capture_output=True)
+
+        def test_a_passing_command_prints_then_another_fails():
+            subprocess.run([sys.executable, "-c", "print('{MISSING}')"], check=True)
+            subprocess.run([sys.executable, "-c", "raise SystemExit(3)"], check=True, capture_output=True)
+    """)
+    assert (code, counts) == (1, {"failed": 2}), out
+
+
 def test_a_command_handed_a_map_file_skips_but_one_handed_the_receipt_fails(tmp_path):
     code, counts, out = run(tmp_path, f"""
         import subprocess
