@@ -57,11 +57,11 @@ def plain_name(name: str) -> bool:
 
 def mentioned(text: str, folder: Path = FOLDER) -> bool:
     """Whether a text names a missing map file of this repository, other than the receipt: a path ending in
-    ds_business_process/migration/<name>, written relative to the repository or under its root, whose file is not
-    there. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
+    ds_business_process/migration/<name>, written relative to the repository or under its root, whose name is a map
+    file's (NAMES lists its hash) and whose file is not there. A name that never was a map file does not count. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
     for prefix, name in _NAMED.findall(text):
         name = name.rstrip(".")  # a full stop that ends a sentence is not part of the name
-        if name == RECEIPT or not plain_name(name) or (folder / name).exists():
+        if not is_known(name) or (folder / name).exists():
             continue
         if not prefix or os.path.realpath(prefix) == os.path.realpath(folder.parents[1]):
             return True

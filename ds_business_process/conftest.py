@@ -146,10 +146,11 @@ def pytest_make_collect_report(collector):
     _state.update(active=ABSENT, touched=False)
     try:
         report = (yield).get_result()
-        if _state["touched"] and isinstance(collector, pytest.Module):
+        # Only a failed import counts for the whole module: a module that read the map and imported anyway leaves
+        # each of its tests to its own evidence.
+        if _state["touched"] and isinstance(collector, pytest.Module) and report.failed:
             _touched_modules.add(str(collector.path))
-            if report.failed:
-                _skip(report, collector.path, 1)
+            _skip(report, collector.path, 1)
     finally:
         _state["active"] = False
 

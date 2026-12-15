@@ -25,6 +25,8 @@ def run(tmp_path, source, *, with_map=False, other=None):
     (root / "ds_business_process/validation").mkdir(parents=True)
     shutil.copy(DSBP / "conftest.py", root / "ds_business_process/conftest.py")
     shutil.copy(DSBP / "validation/migration_map.py", root / "ds_business_process/validation/migration_map.py")
+    shutil.copy(DSBP / "validation/migration-map-names.sha256",
+                root / "ds_business_process/validation/migration-map-names.sha256")
     folder = root / "ds_business_process/migration"
     folder.mkdir()
     (folder / "skills-source.json").write_text("{}\n", encoding="utf-8")
@@ -258,6 +260,34 @@ def test_a_file_not_found_error_about_map_content_still_fails(tmp_path):
             raise FileNotFoundError("approved list {MISSING} does not exist")
     """)
     assert (code, counts) == (1, {"failed": 2, "skipped": 2}), out
+
+
+def test_a_name_that_never_was_a_map_file_does_not_count(tmp_path):
+    code, counts, out = run(tmp_path, """
+        import subprocess
+        import sys
+
+        def test_misspelt_map_name_then_a_failed_command():
+            sys.stderr.write("diagnostic: ds_business_process/migration/core-process-mapp.csv does not exist\\n")
+            subprocess.run([sys.executable, "-c", "raise SystemExit(3)"], check=True)
+
+        def test_misspelt_map_name_in_a_file_not_found_error():
+            raise FileNotFoundError("ds_business_process/migration/core-process-mapp.csv")
+    """)
+    assert (code, counts) == (1, {"failed": 2}), out
+
+
+def test_a_guarded_import_time_map_read_does_not_skip_the_module(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        try:
+            TABLE = open("{MISSING}").read()
+        except OSError:
+            TABLE = ""
+
+        def test_unrelated():
+            assert 1 + 1 == 3
+    """)
+    assert (code, counts) == (1, {"failed": 1}), out
 
 
 def test_a_glob_or_listing_of_map_files_skips(tmp_path):
