@@ -183,8 +183,30 @@ def test_only_a_missing_file_error_counts_by_its_text(tmp_path):
 
         def test_a_dot_dot_path_is_not_a_map_file():
             raise FileNotFoundError("ds_business_process/migration/../missing-elsewhere.csv")
+
+        def test_the_receipt_at_the_end_of_a_sentence_is_not_a_map_file():
+            raise FileNotFoundError("cannot open ds_business_process/migration/skills-source.json.")
+
+        def test_a_dot_file_is_not_a_map_file():
+            raise FileNotFoundError("ds_business_process/migration/.DS_Store")
+
+        def test_a_map_file_at_the_end_of_a_sentence_still_counts():
+            raise FileNotFoundError("cannot open {MISSING}.")
     """)
-    assert (code, counts) == (1, {"failed": 3, "skipped": 1}), out
+    assert (code, counts) == (1, {"failed": 5, "skipped": 2}), out
+
+
+def test_a_missing_file_phrase_and_a_map_path_in_different_streams_still_fail(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def test_split_streams():
+            subprocess.run([sys.executable, "-c",
+                            "import sys; print('Error: key not found', end=''); "
+                            "sys.stderr.write(' in {MISSING}'); sys.exit(1)"], check=True, capture_output=True)
+    """)
+    assert (code, counts) == (1, {"failed": 1}), out
 
 
 def test_a_map_path_on_stderr_before_an_unrelated_uncaptured_failure_still_fails(tmp_path):

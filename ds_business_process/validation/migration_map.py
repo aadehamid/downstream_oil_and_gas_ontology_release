@@ -45,12 +45,13 @@ def is_map_file(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
         full = Path(os.path.realpath(os.fsdecode(path)))
     except (TypeError, ValueError):
         return False
-    return folder in full.parents and full != folder / RECEIPT
+    return folder in full.parents and full != folder / RECEIPT and plain_name(full.relative_to(folder).as_posix())
 
 
 def plain_name(name: str) -> bool:
-    """Whether a name under the map folder has no "." or ".." segment, so it cannot point outside the folder."""
-    return all(part not in ("", ".", "..") for part in name.split("/"))
+    """Whether a name under the map folder has no empty segment and no segment starting with ".": no "." or "..", so
+    it cannot point outside the folder, and no dot file."""
+    return all(part and not part.startswith(".") for part in name.split("/"))
 
 
 def mentioned(text: str, folder: Path = FOLDER) -> bool:
@@ -58,6 +59,7 @@ def mentioned(text: str, folder: Path = FOLDER) -> bool:
     ds_business_process/migration/<name>, written relative to the repository or under its root, whose file is not
     there. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
     for prefix, name in _NAMED.findall(text):
+        name = name.rstrip(".")  # a full stop that ends a sentence is not part of the name
         if name == RECEIPT or not plain_name(name) or (folder / name).exists():
             continue
         if not prefix or os.path.realpath(prefix) == os.path.realpath(folder.parents[1]):
