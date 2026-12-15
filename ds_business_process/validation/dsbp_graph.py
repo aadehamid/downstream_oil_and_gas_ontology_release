@@ -311,6 +311,7 @@ DOC_SUFFIXES = (".md", ".csv", ".yaml")
 # The migration map stays on the owner's machine and is not in the repository (migration_map.py), so the graph
 # never reads it: it is the same graph in every copy.
 MIGRATION_MAP = f"{DSBP}/migration"
+MIGRATION_RECEIPT = "skills-source.json"  # tracked; the skill bundle's receipt is not part of the map
 SKIP_DIRS = {f"{DSBP}/validation", f"{DSBP}/batches/B35-kpi-module/inputs", MIGRATION_MAP}
 # A cited path is checked only when it starts in a folder of this repository or of the build;
 # others (a path inside a cited standard's own files) lead outside on purpose.
@@ -392,6 +393,12 @@ def EXPECTED_COUNTS(graph):
         graph.problem(f"{BUILD_STATUS}: promises no skill-gap count (expected `registers/skill-gaps.csv` (N rows ...))")
         return []
     return [("SkillGap", int(m.group(1)), BUILD_STATUS)]
+
+
+def has_migration_map(root):
+    """Whether a copy has the migration map: its folder holds a file other than the tracked receipt."""
+    folder = os.path.join(root, MIGRATION_MAP)
+    return os.path.isdir(folder) and any(name != MIGRATION_RECEIPT for name in os.listdir(folder))
 
 
 def documents(root):
@@ -530,8 +537,7 @@ def read_documents(graph):
                 elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
                     graph.node("PendingPath", p, where)
                     graph.link(rel, "PROMISES", p, where)
-                elif (p.startswith(("migration/", f"{MIGRATION_MAP}/"))
-                      and not os.path.isdir(os.path.join(graph.root, MIGRATION_MAP))):
+                elif p.startswith(("migration/", f"{MIGRATION_MAP}/")) and not has_migration_map(graph.root):
                     # A file of the migration map, in a copy that lacks the map. Where the map exists, a path
                     # into it that names no file is still a finding.
                     graph.node("LocalFile", p, where)

@@ -19,6 +19,7 @@ from rdflib.namespace import DCTERMS, SKOS
 from rdflib.util import from_n3
 
 from ds_business_process.intake import build_picklists
+from ds_business_process.validation import migration_map
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,6 +59,14 @@ def command(args, **options):
     result = subprocess.run(args, stderr=subprocess.PIPE, **options)
     if result.returncode:
         raise ValueError(f"KPI source rehearsal failed: {result.stderr.decode(errors='replace').strip()}")
+
+
+def require_migration_map(checkout):
+    """Stop with the reason a step that reads or writes the migration map, when the restored source of the selected
+    commit lacks it. The approved lists, measure IDs and process links are in the map, which Git stopped tracking
+    (validation/migration_map.py): a commit from before then still holds it, a later one does not."""
+    if not migration_map.present(checkout / PROJECT / "migration"):
+        raise ValueError(f"This source patch {migration_map.REASON}: the selected commit does not hold it.")
 
 
 def restore_commit(commit, workspace):
@@ -269,6 +278,7 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="kpi-source-patch-") as folder:
         workspace = Path(folder)
         checkout = restore_commit(selection["commit"], workspace)
+        require_migration_map(checkout)
         if new_measure:
             path, source_before, source_after, notation = add_measure_source(
                 checkout, proposal, proposal_digest, approval_digest, decision)

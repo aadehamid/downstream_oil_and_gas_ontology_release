@@ -463,6 +463,7 @@ class Project(Fixture):
         self.assertEqual(self.findings(), [])
 
     def test_a_map_path_is_a_local_file_in_a_copy_without_the_map(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
         write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-map.csv`.\n")
         self.assertEqual(self.findings(), [])
         graph = dsbp_graph.build(self.root)

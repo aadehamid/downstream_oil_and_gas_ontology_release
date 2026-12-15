@@ -122,6 +122,7 @@ def prepared(checkout, root, header, source, destination, *, rehearsal=False):
 
 
 def source_additions(checkout, proposal, working, *, decision):
+    source_patch.require_migration_map(checkout)
     approved = (checkout / APPROVED).read_bytes()
     names = approved.decode("utf-8").splitlines()
     with (checkout / IDENTITY_MAP).open(newline="", encoding="utf-8") as handle:
@@ -181,6 +182,7 @@ def build_patch(root, index, document, *, proposal_digest, approval_digest, deci
     with TemporaryDirectory(prefix="core-source-patch-") as folder:
         workspace = Path(folder)
         checkout = source_patch.restore_commit(selection["commit"], workspace)
+        source_patch.require_migration_map(checkout)
         if not (checkout / PROJECT / "intake/core_process_source.py").is_file():
             raise ValueError("The selected Core source commit predates source patch support.")
         baseline = checkout / CORE
