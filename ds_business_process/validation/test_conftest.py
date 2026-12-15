@@ -408,11 +408,12 @@ def test_the_run_exits_1_when_a_real_failure_is_among_skips(tmp_path):
     assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
 
 
-def test_a_command_given_as_one_string_is_split_as_windows_quotes_it():
-    # The loaded gate, not a second copy: loading it again would add a second audit hook to this process.
+def test_a_command_given_as_one_string_is_split_as_windows_quotes_it(request):
+    # The loaded gate, not a second copy: loading it again would add a second audit hook to this process. pytest keeps
+    # it as a plugin; sys.modules may not, since another conftest.py can take the module name "conftest".
     gate_file = Path(__file__).resolve().parents[1] / "conftest.py"
-    gate = next(m for m in list(sys.modules.values())
-                if getattr(m, "__file__", None) and Path(m.__file__).resolve() == gate_file)
+    gate = next(plugin for plugin in request.config.pluginmanager.get_plugins()
+                if getattr(plugin, "__file__", None) and Path(plugin.__file__).resolve() == gate_file)
     line = '"C:\\Program Files\\python.exe" check.py --map ds_business_process/migration/core-process-map.csv'
     assert gate._command_parts(line) == [
         "C:\\Program Files\\python.exe", "check.py", "--map", "ds_business_process/migration/core-process-map.csv"]
