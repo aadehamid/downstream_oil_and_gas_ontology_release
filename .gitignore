@@ -8,3 +8,9 @@ __pycache__/
 # Shared agent memory (scripts/memory.sh). Git ignores it; Dropbox may sync it.
 .relate-memory/
 .relate-memory.*
+
+# The migration map: the tables that pair each predecessor IRI with its new IRI, and the approved, exclusion and gap
+# lists. It carries the predecessor's company namespace, so it stays on the owner's machine and the repository does not
+# publish it (owner, 2026-12-15). Tests and checks that need it are skipped where it is absent
+# (ds_business_process/validation/migration_map.py).
+ds_business_process/migration/

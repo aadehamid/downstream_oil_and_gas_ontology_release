@@ -152,9 +152,9 @@ The protected Git commit `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` preserves th
 
 The successor tests require a recorded derivation from a source version and a separately declared replacement or builder designation when those relationships are asserted. They also require a check observation's reported outcome to belong to the outcome scheme. [W3C PROV-O](https://www.w3.org/TR/prov-o/#wasDerivedFrom) · [W3C SHACL](https://www.w3.org/TR/shacl/)
 
-The [package case register](../../regression/cases.json) names the fixture files, module inputs, queries and expected-answer keys. The [retired term records](../../migration/technical-graph-term-map.csv) give the disposition of properties that described the older deployment.
+The [package case register](../../regression/cases.json) names the fixture files, module inputs, queries and expected-answer keys. The retired term records (`migration/technical-graph-term-map.csv`) give the disposition of properties that described the older deployment.
 
-Perplexity conditionally approved the two proposed supersessions after reviewing PROV-O and SHACL. It required executable successor evidence, an explicit account of changed test obligations and exact owner approval of the exclusion list. The [file ledger](../../migration/technical-graph-files.csv) records the dispositions approved by the owner in DSBP-DEC-0365.
+Perplexity conditionally approved the two proposed supersessions after reviewing PROV-O and SHACL. It required executable successor evidence, an explicit account of changed test obligations and exact owner approval of the exclusion list. The file ledger (`migration/technical-graph-files.csv`) records the dispositions approved by the owner in DSBP-DEC-0365.
 
 ## Trace the earlier composite questions
 

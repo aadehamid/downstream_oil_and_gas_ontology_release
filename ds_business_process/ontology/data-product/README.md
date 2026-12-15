@@ -7,7 +7,7 @@ A data product declares the datasets and service ports it uses or exposes, its l
 The reference profile uses the Object Management Group's Data Product Ontology 1.0 beta 2, which DSBP-DEC-0411 adopts. The manifest records the version URI and the ontology cites the retrieved Turtle artifact. The competency examples use synthetic products. The migration map records what happened to each predecessor company portfolio and implementation file. DSBP-DEC-0365 approves the exclusions and supersessions.
 
 - [OMG Data Product Ontology](https://www.omg.org/spec/DPROD/)
-- [Migration file map](../../migration/data-product-files.csv)
+- Migration file map (`migration/data-product-files.csv`)
 
 ## Files
 

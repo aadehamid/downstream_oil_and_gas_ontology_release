@@ -10,11 +10,12 @@ from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, RDF, SKOS
 
 if __package__:
-    from . import core_iof, kpi_kpionto, kpi_qudt, party_fibo
+    from . import core_iof, kpi_kpionto, kpi_qudt, migration_map, party_fibo
 else:
     import core_iof
     import kpi_kpionto
     import kpi_qudt
+    import migration_map
     import party_fibo
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -166,18 +167,34 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
         shapes = copy / selection["packageRecords"]["core"]["shapes"]["path"]
         baseline = checks.load(checks.BASELINE_CORE)
         authoring = checks.load(checks.WORKING_CORE)
-        migration = PROJECT / "migration"
-        rows = checks.read_map(migration / "core-process-map.csv")
-        terms = checks.read_map(migration / "core-term-map.csv")
-        sources = checks.read_map(migration / "core-source-map.csv")
-        facts = checks.read_map(migration / "core-fact-map.csv")
-        integration_row, = [item for item in selection["inputs"] if item["module"] == "integration"]
-        integration = Graph().parse(data=verifier.read_package_file(copy, integration_row["path"]), format="turtle")
-        integration_baseline = checks.load(checks.RELEASES / "integration/2.5.0/integration.ttl")
-        integration_terms = checks.read_map(migration / "integration-term-dispositions.csv")
-        approved = checks.read_approved(migration / "core-approved.txt") | archived_stubs(
-            checks.read_map(ARCHIVE_MAP), facts, baseline, authoring)
-        removals = checks.read_removals(migration / "core-removals.txt")
+        # The maps and the approved and removal lists are in the migration map, which only the owner's copy has
+        # (migration_map.py). Without it, V2 checks the packaged mappings only, and V3, V6 and V7 are left out.
+        has_map = migration_map.present()
+        if has_map:
+            migration = migration_map.FOLDER
+            rows = checks.read_map(migration / "core-process-map.csv")
+            terms = checks.read_map(migration / "core-term-map.csv")
+            sources = checks.read_map(migration / "core-source-map.csv")
+            facts = checks.read_map(migration / "core-fact-map.csv")
+            integration_row, = [item for item in selection["inputs"] if item["module"] == "integration"]
+            integration = Graph().parse(
+                data=verifier.read_package_file(copy, integration_row["path"]), format="turtle")
+            integration_baseline = checks.load(checks.RELEASES / "integration/2.5.0/integration.ttl")
+            integration_terms = checks.read_map(migration / "integration-term-dispositions.csv")
+            approved = checks.read_approved(migration / "core-approved.txt") | archived_stubs(
+                checks.read_map(ARCHIVE_MAP), facts, baseline, authoring)
+            removals = checks.read_removals(migration / "core-removals.txt")
+        else:
+            print(f"V2: the map's part is left out, and V3, V6 and V7 are skipped: {migration_map.REASON}")
+
+        def v2_map():
+            if not has_map:
+                return []
+            return (checks.nothing_lost(baseline, rows, candidate)
+                    + checks.terms_moved(baseline, terms, candidate)
+                    + checks.sources_moved(baseline, sources, candidate)
+                    + checks.facts_dispositioned(baseline, facts, candidate, rows)
+                    + checks.integration_terms_moved(integration_baseline, integration_terms, integration))
 
         def v9():
             try:
@@ -188,12 +205,8 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
 
         result = checks._run({
             "V1": checks.baseline_untouched,
-            "V2": lambda: checks.nothing_lost(baseline, rows, candidate)
-                + checks.terms_moved(baseline, terms, candidate)
-                + checks.sources_moved(baseline, sources, candidate)
-                + checks.facts_dispositioned(baseline, facts, candidate, rows)
-                + checks.integration_terms_moved(integration_baseline, integration_terms, integration)
-                + core_iof.verify(mapping, candidate) + kpi_findings + fibo_findings + qudt_findings,
+            "V2": lambda: v2_map() + core_iof.verify(mapping, candidate) + kpi_findings + fibo_findings
+                + qudt_findings,
             "V3": lambda: checks.only_approved_changed(
                 baseline, authoring, rows, approved, frozenset({SKOS.notation})),
             "V4": lambda: checks.structure(candidate, shapes),
@@ -202,7 +215,7 @@ def run(checks, release, index, *, preview, kpionto_source=None, fibo_caa_source
             "V7": lambda: checks.relationships_kept(baseline, candidate, rows, removals),
             "V8": lambda: checks.logic(candidate),
             "V9": v9,
-        }, [])
+        }, [] if has_map else ["V3", "V6", "V7"])
         if (clean_selection(audit, repo) != commit or audit.bundle_receipt(copy) != receipt
                 or selected_index.read_bytes() != index_bytes or audit.bundle_receipt(bundle) != receipt
                 or verifier.read_operator_file(index) != index_bytes):

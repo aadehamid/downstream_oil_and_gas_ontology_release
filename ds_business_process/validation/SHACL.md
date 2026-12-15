@@ -22,6 +22,6 @@ Use the pinned 1.2 checkout at `ddf6b68` to verify its shipped package history. 
 
 Core and Organization check each controlled-value assignment, including assignments whose subjects have no type. A value must belong to the scheme its property names. RACI values must also come from the four levels shipped with the Organization module. See the [Core shapes](../ontology/core/core-shapes.ttl), the [Organization shapes](../ontology/organization/organization-shapes.ttl) and [W3C SHACL](https://www.w3.org/TR/shacl/#targetObjectsOf).
 
-The Core term map records the retirement of the scoped-sequence property and its list under DSBP-DEC-0097. The continuing checks include the Core business domain and evidence basis. [Core term map](../migration/core-term-map.csv)
+The Core term map records the retirement of the scoped-sequence property and its list under DSBP-DEC-0097. The continuing checks include the Core business domain and evidence basis. Core term map (`migration/core-term-map.csv`)
 
 Core's package shapes also check the links between recorded facts, their triples and their evidence. Use the [release checks](README.md) for V1 to V9 and the consistency graph.

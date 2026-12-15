@@ -45,7 +45,7 @@ Check that a sample deployment accepts one code and rejects two codes. Query a p
 
 ## Trace the earlier vendor guide
 
-The predecessor guide collected vendor descriptions, training material and a regulator's notice for systems considered in a particular company deployment. The [migration ledger](../../migration/process-and-system-reference-files.csv) traces the guide to the capability reference. Keep product names, vendor identities and deployment hypotheses with the implementation evidence.
+The predecessor guide collected vendor descriptions, training material and a regulator's notice for systems considered in a particular company deployment. The migration ledger (`migration/process-and-system-reference-files.csv`) traces the guide to the capability reference. Keep product names, vendor identities and deployment hypotheses with the implementation evidence.
 
 | Evidence | What it supports |
 | --- | --- |

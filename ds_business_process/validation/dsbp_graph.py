@@ -308,7 +308,10 @@ STEP4_FACTS = "business_architecture/ontology/step4/canonical-facts.csv"
 # except the validation folder, whose tests hold made-up IDs on purpose.
 DOC_SUFFIXES = (".md", ".csv", ".yaml")
 # B35 preserves its research inputs. Read the current decisions in the batch files outside inputs/.
-SKIP_DIRS = {f"{DSBP}/validation", f"{DSBP}/batches/B35-kpi-module/inputs"}
+# The migration map stays on the owner's machine and is not in the repository (migration_map.py), so the graph
+# never reads it: it is the same graph in every copy.
+MIGRATION_MAP = f"{DSBP}/migration"
+SKIP_DIRS = {f"{DSBP}/validation", f"{DSBP}/batches/B35-kpi-module/inputs", MIGRATION_MAP}
 # A cited path is checked only when it starts in a folder of this repository or of the build;
 # others (a path inside a cited standard's own files) lead outside on purpose.
 PATH_ROOTS = {"research", "registers", "foundations", "batches", "validation", "migration", "vision", "reviews",
@@ -524,6 +527,12 @@ def read_documents(graph):
                 elif p in OUTSIDE_FILES:
                     graph.node("OutsideFile", p, where)
                     graph.link(rel, "CITES_OUTSIDE", p, where)
+                elif (p.startswith(("migration/", f"{MIGRATION_MAP}/"))
+                      and not os.path.isdir(os.path.join(graph.root, MIGRATION_MAP))):
+                    # A file of the migration map, in a copy that lacks the map. Where the map exists, a path
+                    # into it that names no file is still a finding.
+                    graph.node("LocalFile", p, where)
+                    graph.link(rel, "CITES_LOCAL", p, where)
                 elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
                     graph.node("PendingPath", p, where)
                     graph.link(rel, "PROMISES", p, where)

@@ -1,6 +1,6 @@
 # Lifecycle definition review and amendments
 
-The term map records each definition's decision. DSBP-DEC-0146 covers the stream and Market and Strategy Formation. DSBP-DEC-0147 covers Execution and Operations. DSBP-DEC-0148 covers Risk, Performance and Control. DSBP-DEC-0149 records the scope of that definition review and the deferred relationships. The [flow map](../../migration/value-stream-flow-map.csv) records the later decision on three inherited handoffs.
+The term map records each definition's decision. DSBP-DEC-0146 covers the stream and Market and Strategy Formation. DSBP-DEC-0147 covers Execution and Operations. DSBP-DEC-0148 covers Risk, Performance and Control. DSBP-DEC-0149 records the scope of that definition review and the deferred relationships. The flow map (`migration/value-stream-flow-map.csv`) records the later decision on three inherited handoffs.
 
 The three stage decisions preserve distinctions that affect the model. Trade agreement, recording and confirmation are separate from a completed sale. A nomination, a terminal loading authorization, a movement and its measured quantity are separate. Settlement and plan-versus-actual analysis have different outcomes. Published pricing examples describe the parties and arrangements in the cited material. Retail Sales and Payment retains its B34 definition and scope. The reviewer treated the arrangement of the stream and stages as a model interpretation.
 
