@@ -4,8 +4,9 @@ says why, DSBP-DEC-0431 item 5).
 Where the map exists, this file does nothing and every test runs as before. Where it is absent, a failed test is
 reported as skipped with migration_map.REASON only on evidence that it needed a map file:
 
-- the test, its fixtures or the import of its test module opened, listed or globbed a map file. Listing the folder
-  itself (migration_map.files()) and reading the tracked receipt are not evidence;
+- the test, its fixtures or the import of its test module opened, listed or globbed a map file, or started a command
+  with a map file among its arguments. Listing the folder itself (migration_map.files()) and reading the tracked
+  receipt are not evidence;
 - the error raised is not an assertion or a pytest failure, and its text names a missing map file
   (migration_map.mentioned()), as a FileNotFoundError does;
 - a command the test ran failed (subprocess.CalledProcessError), and the command's output names a missing map file. A
@@ -49,8 +50,13 @@ def _touches(value) -> bool:
 
 
 def _audit(event, args):
-    if _state["active"] and not _state["touched"] and event in _PATH_EVENTS and args:
+    if not _state["active"] or _state["touched"]:
+        return
+    if event in _PATH_EVENTS and args:
         _state["touched"] = _touches(args[0])
+    elif event == "subprocess.Popen" and len(args) > 1:  # a command handed a map file, as a checker's --map
+        command = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
+        _state["touched"] = any(isinstance(a, (str, bytes, os.PathLike)) and _touches(a) for a in command)
 
 
 def _tracked_glob(original):

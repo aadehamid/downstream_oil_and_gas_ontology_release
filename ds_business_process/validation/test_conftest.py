@@ -154,6 +154,23 @@ def test_a_failed_command_that_lacked_a_map_file_skips(tmp_path):
     assert (code, counts) == (1, {"failed": 1, "skipped": 2}), out
 
 
+def test_a_command_handed_a_map_file_skips_but_one_handed_the_receipt_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def run(path):
+            return subprocess.run([sys.executable, "-c", "import sys; open(sys.argv[1])", path], capture_output=True)
+
+        def test_checker_given_the_map():
+            assert run("{MISSING}").returncode == 0
+
+        def test_checker_given_the_receipt():
+            assert run("ds_business_process/migration/skills-source.json").returncode == 1
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
+
+
 def test_a_module_fixture_error_skips_each_of_its_tests(tmp_path):
     code, counts, out = run(tmp_path, f"""
         import pytest
