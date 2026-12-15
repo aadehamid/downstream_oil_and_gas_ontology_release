@@ -7,8 +7,8 @@ reported as skipped with migration_map.REASON only on evidence that it needed a 
 - the test, its fixtures or the import of its test module opened, listed or globbed a map file, or started a command
   with a map file among its arguments. Listing the folder itself (migration_map.files()) and reading the tracked
   receipt are not evidence;
-- the error raised is not an assertion or a pytest failure, and its text names a missing map file
-  (migration_map.mentioned()), as a FileNotFoundError does;
+- the error raised is a missing-file error (OSError, such as FileNotFoundError) whose file or text names a missing map
+  file (migration_map.mentioned()). The text of any other error never counts;
 - a command the test ran failed (subprocess.CalledProcessError), and the command's output names a missing map file. A
   command run without capturing its output leaves it in the test's captured stderr, which counts only in this case.
 
@@ -95,7 +95,8 @@ def _names_missing_map_file(error, sections) -> bool:
     chain = _chain(error)
     if any(isinstance(e, FileNotFoundError) and e.filename is not None and _touches(e.filename) for e in chain):
         return True
-    if any(migration_map.mentioned(str(e)) for e in chain):
+    # A missing-file error may name the file only in its message, after an existence check the audit hook cannot see.
+    if any(isinstance(e, OSError) and migration_map.mentioned(str(e)) for e in chain):
         return True
     failed = [e for e in chain if isinstance(e, subprocess.CalledProcessError)]
     output = [_text(e.stdout) + _text(e.stderr) for e in failed]

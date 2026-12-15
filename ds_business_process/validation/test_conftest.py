@@ -170,6 +170,17 @@ def test_printed_map_text_before_an_unrelated_failed_command_still_fails(tmp_pat
     assert (code, counts) == (1, {"failed": 2}), out
 
 
+def test_only_a_missing_file_error_counts_by_its_text(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        def test_existence_check_then_missing_file_error():
+            raise FileNotFoundError("approved list {MISSING} does not exist")
+
+        def test_other_error_quotes_a_map_path():
+            raise ValueError("bad row in {MISSING}")
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
+
+
 def test_a_command_handed_a_map_file_skips_but_one_handed_the_receipt_fails(tmp_path):
     code, counts, out = run(tmp_path, f"""
         import subprocess
