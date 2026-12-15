@@ -102,7 +102,7 @@ def _names_missing_map_file(error, sections) -> bool:
     if any(isinstance(e, FileNotFoundError) and e.filename is not None and _touches(e.filename) for e in chain):
         return True
     # A FileNotFoundError may name the file only in its message, after an existence check the audit hook cannot see.
-    if any(isinstance(e, FileNotFoundError) and migration_map.mentioned(str(e)) for e in chain):
+    if any(isinstance(e, FileNotFoundError) and _message_reports_missing_map_file(str(e)) for e in chain):
         return True
     failed = [e for e in chain if isinstance(e, subprocess.CalledProcessError)]
     output = [_text(stream) for e in failed for stream in (e.stdout, e.stderr)]
@@ -126,6 +126,14 @@ def _reports_missing_map_file(text: str) -> bool:
         if any(migration_map.mentioned(path) for path in _DOES_NOT_EXIST.findall(line)):
             return True
     return False
+
+
+def _message_reports_missing_map_file(message: str) -> bool:
+    """Whether a FileNotFoundError's message reports a missing map file, not content missing from one: a missing-file
+    report as in command output, or a map path in a message that says nothing is "not found" or "does not exist"."""
+    if _reports_missing_map_file(message):
+        return True
+    return migration_map.mentioned(message) and "not found" not in message and "does not exist" not in message
 
 
 def _skip(report, path, line):

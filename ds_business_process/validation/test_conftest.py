@@ -243,6 +243,23 @@ def test_missing_content_in_a_map_file_is_not_a_missing_map_file(tmp_path):
     assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
 
 
+def test_a_file_not_found_error_about_map_content_still_fails(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        def test_iri_not_found_in_the_map():
+            raise FileNotFoundError("IRI not found in {MISSING}")
+
+        def test_column_does_not_exist_in_the_map():
+            raise FileNotFoundError("column IRI does not exist in {MISSING}")
+
+        def test_cannot_open_the_map():
+            raise FileNotFoundError("cannot open {MISSING}.")
+
+        def test_approved_list_does_not_exist():
+            raise FileNotFoundError("approved list {MISSING} does not exist")
+    """)
+    assert (code, counts) == (1, {"failed": 2, "skipped": 2}), out
+
+
 def test_a_glob_or_listing_of_map_files_skips(tmp_path):
     code, counts, out = run(tmp_path, """
         import glob
