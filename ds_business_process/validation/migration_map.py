@@ -29,13 +29,14 @@ REASON = (f"needs the migration map {RELATIVE}/, which is kept on the owner's ma
 _NAMED = re.compile(r"([^\s'\"`()\[\]{},;:=]*?)" + re.escape(RELATIVE) + r"/([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*)")
 
 
-def _map_file(path: Path) -> bool:
+def map_file(path: Path) -> bool:
+    """Whether a path is a file of the map: a regular file, not a symbolic link or a dot file, other than the receipt."""
     return path.is_file() and not path.is_symlink() and not path.name.startswith(".") and path.name != RECEIPT
 
 
 def present(folder: Path = FOLDER) -> bool:
     """Whether this copy has the map: the folder holds a regular file, not a dot file, other than the receipt."""
-    return folder.is_dir() and any(_map_file(p) for p in folder.iterdir())
+    return folder.is_dir() and any(map_file(p) for p in folder.iterdir())
 
 
 def is_map_file(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
@@ -73,7 +74,7 @@ def files(folder: Path = FOLDER) -> set[str]:
     read of the map (conftest.py)."""
     if not folder.is_dir():
         return set()
-    return {f"{RELATIVE}/{p.name}" for p in folder.iterdir() if _map_file(p)}
+    return {f"{RELATIVE}/{p.name}" for p in folder.iterdir() if map_file(p)}
 
 
 def name_hash(name: str) -> str:

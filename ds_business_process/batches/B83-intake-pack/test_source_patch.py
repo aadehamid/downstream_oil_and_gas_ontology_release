@@ -157,12 +157,13 @@ def test_a_later_commit_takes_the_local_map_and_the_patch_says_so(tmp_path):
     restored = map_folder(checkout, {"skills-source.json": b"commit receipt\n"})
     local_files = {"core-approved.txt": b"local\n", "core-process-map.csv": b"baseline_iri,new_iri\n",
                    "skills-source.json": b"local receipt\n"}
-    local = map_folder(tmp_path / "local", local_files)
+    local = map_folder(tmp_path / "local", {**local_files, ".DS_Store": b"finder\n"})
     assert source_patch.require_migration_map(checkout, local) == source_patch.LOCAL_MAP
     assert source_patch.LOCAL_MAP == "Migration map: the local copy, not the selected commit\n"
+    # Only the map's files are copied: the receipt stays the commit's own, and a dot file stays behind.
     assert {p.name: p.read_bytes() for p in restored.iterdir()} == {
         **local_files, "skills-source.json": b"commit receipt\n"}
-    assert {p.name: p.read_bytes() for p in local.iterdir()} == local_files
+    assert {p.name: p.read_bytes() for p in local.iterdir()} == {**local_files, ".DS_Store": b"finder\n"}
 
 
 def test_a_patch_stops_with_the_reason_when_neither_holds_the_map(tmp_path):

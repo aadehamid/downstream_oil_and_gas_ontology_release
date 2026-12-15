@@ -225,6 +225,53 @@ def test_a_map_path_on_stderr_before_an_unrelated_uncaptured_failure_still_fails
     assert (code, counts) == (1, {"failed": 2}), out
 
 
+def test_missing_content_in_a_map_file_is_not_a_missing_map_file(tmp_path):
+    code, counts, out = run(tmp_path, f"""
+        import subprocess
+        import sys
+
+        def checker(message):
+            subprocess.run([sys.executable, "-c", f"import sys; sys.stderr.write({{message!r}}); sys.exit(1)"],
+                           check=True, capture_output=True)
+
+        def test_content_not_found():
+            checker("IRI not found in {MISSING}")
+
+        def test_file_does_not_exist():
+            checker("map {MISSING} does not exist")
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
+
+
+def test_a_glob_or_listing_of_map_files_skips(tmp_path):
+    code, counts, out = run(tmp_path, """
+        import glob
+        import os
+        from pathlib import Path
+
+        FOLDER = Path("ds_business_process/migration")
+
+        def test_path_glob():
+            assert list(FOLDER.glob("*-files.csv"))
+
+        def test_glob_module():
+            assert glob.glob("ds_business_process/migration/*.csv")
+
+        def test_listing_the_folder_then_failing_still_fails():
+            assert len(os.listdir(FOLDER)) == 5
+    """)
+    assert (code, counts) == (1, {"failed": 1, "skipped": 2}), out
+
+
+def test_no_summary_line_when_nothing_was_skipped(tmp_path):
+    code, counts, out = run(tmp_path, """
+        def test_passes():
+            pass
+    """)
+    assert (code, counts) == (0, {"passed": 1}), out
+    assert "skipped because this copy lacks the migration map" not in out
+
+
 def test_a_command_handed_a_map_file_skips_but_one_handed_the_receipt_fails(tmp_path):
     code, counts, out = run(tmp_path, f"""
         import subprocess

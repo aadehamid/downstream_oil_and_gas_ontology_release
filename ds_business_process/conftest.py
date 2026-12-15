@@ -16,11 +16,16 @@ reported as skipped with migration_map.REASON only on evidence that it needed a 
 The text of the test's source, its assertion messages and its other captured output never count. A test module whose
 import fails after it read a map file is skipped, not reported as a collection error. A test file may `import
 migration_map`: this file loads it.
+
+One trade-off is accepted (DSBP-DEC-0431 item 5): a test that read a map file and then failed for another reason is
+skipped where the map is absent. A fixture shared by several tests carries that over: once its error is skipped, the
+same error raised again for the fixture's other tests is skipped too. Where the map exists, all of them fail.
 """
 from __future__ import annotations
 
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -107,12 +112,20 @@ def _names_missing_map_file(error, sections) -> bool:
     return any(_reports_missing_map_file(text) for text in output)
 
 
-_MISSING = ("FileNotFoundError", "No such file", "does not exist", "cannot find", "not found")
+# Phrases that report a missing file, not missing content: "IRI not found in <map file>" is not one.
+_MISSING = ("FileNotFoundError", "No such file or directory", "cannot find the file")
+_DOES_NOT_EXIST = re.compile(r"(\S+) does not exist")
 
 
 def _reports_missing_map_file(text: str) -> bool:
-    """Whether a line of command output reports a missing file and names a missing map file."""
-    return any(any(mark in line for mark in _MISSING) and migration_map.mentioned(line) for line in text.splitlines())
+    """Whether a line of command output reports a missing file and names a missing map file: a missing-file phrase on
+    the line, or the map file's path directly before "does not exist"."""
+    for line in text.splitlines():
+        if any(mark in line for mark in _MISSING) and migration_map.mentioned(line):
+            return True
+        if any(migration_map.mentioned(path) for path in _DOES_NOT_EXIST.findall(line)):
+            return True
+    return False
 
 
 def _skip(report, path, line):
@@ -175,8 +188,9 @@ def pytest_collectreport(report):
 
 def pytest_terminal_summary(terminalreporter):
     if ABSENT:
-        counts = [f"{len(_skipped)} tests"] if _skipped or not _skipped_modules else []
+        counts = [f"{len(_skipped)} tests"] if _skipped else []
         counts += [f"{len(_skipped_modules)} test modules"] if _skipped_modules else []
-        terminalreporter.write_line(
-            f"{' and '.join(counts)} skipped because this copy lacks the migration map "
-            f"({migration_map.RELATIVE}/, kept locally and git-ignored). They run where the folder exists.")
+        if counts:
+            terminalreporter.write_line(
+                f"{' and '.join(counts)} skipped because this copy lacks the migration map "
+                f"({migration_map.RELATIVE}/, kept locally and git-ignored). They run where the folder exists.")

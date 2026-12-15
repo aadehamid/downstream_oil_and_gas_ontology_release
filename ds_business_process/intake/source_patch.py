@@ -77,13 +77,9 @@ def require_migration_map(checkout, local=migration_map.FOLDER):
     if not migration_map.present(local):
         raise ValueError(f"This source patch {migration_map.REASON}: neither the selected commit nor this checkout "
                          "holds it.")
-    for path in sorted(local.rglob("*")):
-        relative = path.relative_to(local)
-        if path.is_symlink() or not path.is_file() or relative.as_posix() == migration_map.RECEIPT:
-            continue
-        target = restored / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(path.read_bytes())
+    restored.mkdir(parents=True, exist_ok=True)
+    for path in sorted(p for p in local.iterdir() if migration_map.map_file(p)):
+        (restored / path.name).write_bytes(path.read_bytes())
     return LOCAL_MAP
 
 
