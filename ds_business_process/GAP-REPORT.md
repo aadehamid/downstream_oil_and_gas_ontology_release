@@ -104,3 +104,7 @@ The agent made these changes under the owner's delegation for the unattended run
 - **The source changelogs stay as they are.** See the changelog row above.
 - **The glossary keeps its first column.** See the glossary row above.
 - **The viewer page goes in the ZIP with the guides.** This is not forced by a test. Decision 1 put the guides in the ZIP, and the viewer page is a guide that this work adds.
+
+The owner made one later change (DSBP-DEC-0431, item 1):
+
+- **The 1.0.1 packages are rebuilt.** Release 1.0.1 also ships the ontology fixes merged into the release branch on 2026-12-15, so its module packages are rebuilt with them. Decision 1 said the package entries and hashes stay the same and the packages stay as they are. That no longer holds.
