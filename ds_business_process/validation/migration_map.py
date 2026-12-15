@@ -48,12 +48,17 @@ def is_map_file(path: str | os.PathLike, folder: Path = FOLDER) -> bool:
     return folder in full.parents and full != folder / RECEIPT
 
 
+def plain_name(name: str) -> bool:
+    """Whether a name under the map folder has no "." or ".." segment, so it cannot point outside the folder."""
+    return all(part not in ("", ".", "..") for part in name.split("/"))
+
+
 def mentioned(text: str, folder: Path = FOLDER) -> bool:
     """Whether a text names a missing map file of this repository, other than the receipt: a path ending in
     ds_business_process/migration/<name>, written relative to the repository or under its root, whose file is not
     there. A path into another tree (a test's temporary copy) and the bare folder name do not count."""
     for prefix, name in _NAMED.findall(text):
-        if name == RECEIPT or (folder / name).exists():
+        if name == RECEIPT or not plain_name(name) or (folder / name).exists():
             continue
         if not prefix or os.path.realpath(prefix) == os.path.realpath(folder.parents[1]):
             return True
@@ -85,7 +90,7 @@ def known_hashes(names: Path = NAMES) -> set[str]:
 
 def is_known(name: str, names: Path = NAMES) -> bool:
     """Whether a name under the map folder (core-process-map.csv) is a file of the map, by its hash in NAMES."""
-    return name != RECEIPT and name_hash(name) in known_hashes(names)
+    return name != RECEIPT and plain_name(name) and name_hash(name) in known_hashes(names)
 
 
 def write_names(folder: Path = FOLDER, names: Path = NAMES) -> int:

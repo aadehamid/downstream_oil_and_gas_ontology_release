@@ -177,8 +177,14 @@ def test_only_a_missing_file_error_counts_by_its_text(tmp_path):
 
         def test_other_error_quotes_a_map_path():
             raise ValueError("bad row in {MISSING}")
+
+        def test_another_os_error_quotes_a_map_path():
+            raise PermissionError("cannot stat {MISSING}: unrelated disk problem")
+
+        def test_a_dot_dot_path_is_not_a_map_file():
+            raise FileNotFoundError("ds_business_process/migration/../missing-elsewhere.csv")
     """)
-    assert (code, counts) == (1, {"failed": 1, "skipped": 1}), out
+    assert (code, counts) == (1, {"failed": 3, "skipped": 1}), out
 
 
 def test_a_map_path_on_stderr_before_an_unrelated_uncaptured_failure_still_fails(tmp_path):
