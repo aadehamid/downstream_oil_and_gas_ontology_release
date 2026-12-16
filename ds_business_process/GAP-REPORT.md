@@ -4,7 +4,7 @@
 
 This report compares the supporting documents of two releases. The model is the shared folder of an earlier, company-specific release. The target is this generalized release. The report copies the model's kinds of document and its standard. It copies none of the model's company content.
 
-The ontology itself is out of scope. No module, shape, vocabulary or package changes. Only documents change. A code block is tested when a change adds or edits it. Code blocks that stay as released are not run again. The owner later added ontology fixes to release 1.0.1, as [Changes after approval](#changes-after-approval) records.
+The approved report compares documents only. A code block is tested when a change adds or edits it. Code blocks that stay as released are not run again. The owner later added the ontology fixes and rebuilt packages to release 1.0.1 (DSBP-DEC-0431, item 1), as [Changes after approval](#changes-after-approval) records.
 
 ## What the target is
 
@@ -107,4 +107,4 @@ The agent made these changes under the owner's delegation for the unattended run
 
 The owner made one later change (DSBP-DEC-0431, item 1):
 
-- **The 1.0.1 packages are rebuilt.** Release 1.0.1 also ships the ontology fixes merged into the release branch on 2026-12-15, so its module packages are rebuilt with them. Decision 1 said the package entries and hashes stay the same and the packages stay as they are. That no longer holds.
+- **The 1.0.1 packages are rebuilt.** Release 1.0.1 also ships the ontology fixes merged into the release branch on 2026-12-15, so its module packages are rebuilt with them. Decision 1 said the package entries and hashes stay the same and the packages stay as they are, and decision 2 made 1.0.1 a documents-only release. Neither holds now.
