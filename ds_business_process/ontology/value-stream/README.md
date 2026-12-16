@@ -15,7 +15,7 @@ Use the [Commercial Hydrocarbon Lifecycle](../../process-authority/value_stream_
 | [CHANGELOG.md](CHANGELOG.md) | The working change log since the predecessor's value-stream module. It still has its pre-release heading and does not list every later decision. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
-Outside this folder, [value_stream.schema.json](../../process-authority/schema/value_stream.schema.json) validates the structure of the two JSON exports. A gap record in the same migration records traces the eight notes from the 1.2 exports.
+Outside this folder, [value_stream.schema.json](../../process-authority/schema/value_stream.schema.json) validates the structure of the two JSON exports. A gap record in the same migration records traces the eight notes from the 1.2 exports to their current records.
 
 ## Structural definitions
 

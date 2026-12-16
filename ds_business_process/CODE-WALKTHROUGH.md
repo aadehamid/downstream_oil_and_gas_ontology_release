@@ -10,7 +10,7 @@ A change moves through the folders in one order:
 
 1. A change form from the intake pack records the request. The pack is built from `intake/`. The answer checker says whether the form is complete and signed.
 2. A maintainer writes a proposal and records the decision that authorizes it in `registers/`.
-3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`. A batch can also change migration maps under `migration/` and competency queries under `regression/`.
+3. A batch under `batches/` records the change. The batch's build script, its patch files or a direct edit changes the module files under `ontology/`. A batch can also change competency queries under `regression/`, and the migration records the release owner keeps ([why](README.md#change-the-ontology)).
 4. The package assembly reads the working modules, builds the module packages and checks them. The replay runs the competency questions against those packages.
 5. After the release owner approves the preview, the issued assembly builds the issued packages and their package index.
 6. The viewers, the intake pack and the LPG projection are built from the same package index. The projection is rehearsed in two disposable Neo4j databases. A disposable Fuseki store loads the indexed RDF packages.
@@ -24,7 +24,7 @@ Most of the folder is never opened by hand. Knowing which folders those are is m
 | Kind | Folders |
 | --- | --- |
 | Folders you work in: you read the guides, and build the intake pack whose forms you fill | `intake/`, `best-practices/`, the guides at the top of the folder |
-| Folders the commands work in: you run the commands, which read these folders and write some of them | `ontology/`, `batches/`, `process-authority/`, `regression/`, `validation/`, `projection/`, `profiles/`, `migration/`, `registers/` |
+| Folders the commands work in: you run the commands, which read these folders and write some of them | `ontology/`, `batches/`, `process-authority/`, `regression/`, `validation/`, `projection/`, `profiles/`, `migration/` (on the release owner's machine), `registers/` |
 | Folders you rarely touch: the builds and the checks read them | `foundations/`, `research/`, `reference/` |
 
 A maintainer still adds decisions to `registers/` and new competency questions to `foundations/`, and updates `research/peer-hierarchy-evidence.csv` when the Core hierarchy changes, as the sections below say.
@@ -205,7 +205,7 @@ Some batches hold the release tools:
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and what became of each 1.2 term in 1.0.
 
-**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes `skills-files.csv` and `skills-source.json` into a staging folder, and a maintainer copies them into `migration/`. The owner's review export supplies `migration/owner-approved-exclusions.csv`.
+**Which command uses it:** `ds_business_process/validation/dsbp_checks.py` reads the baseline hashes, the company terms and the migration maps. `ds_business_process/validation/dsbp_graph.py` reads the decision register. `ds_business_process/registers/build_source_register.py` writes `registers/sources.md`, `registers/sources.csv`, `registers/source-log.csv` and `registers/core-source-trace.csv`. A module's batches make its migration maps, as the batch's README describes. `ds_business_process/batches/B71-skill-bundle/stage_skills.py` writes the skill receipt `skills-source.json` and a skill file ledger into a staging folder. A maintainer copies the receipt into `migration/`. The ledger and the owner's approved exclusions stay with the release owner.
 
 **Do you edit it?** A maintainer adds each new decision to the decision register. Never edit the four files that `build_source_register.py` writes, or the two that `stage_skills.py` stages. Their builders write them. Change a migration map only through a batch.
 

@@ -332,7 +332,7 @@ A ledger in the same migration records lists the successors for the workspace gr
 The predecessor's archived tests used a fixed workspace inventory, fixed package versions and private environment settings. The release procedure uses the reviewed reference package and explicit deployment inputs. The rehearsal evidence records the selected files and deployment, and distinguishes live disposable store checks from the Databricks simulation.
 
 
-The frozen workspace graph test suite at `ddf6b68` ran 40 tests. The table uses their order in that file to trace the earlier assertions.
+The frozen workspace graph tests, `test_tech_graph.py` at `ddf6b68`, ran 40 tests. The table uses their order in that file to trace the earlier assertions.
 
 | Tests | Current coverage |
 | --- | --- |
