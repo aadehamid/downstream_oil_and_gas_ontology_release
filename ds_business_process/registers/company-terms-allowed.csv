@@ -1,5 +1,2 @@
 term,phrase,why
 DPO,days payable outstanding (DPO),"A standard working-capital measure (FASB/IFRS practice); the register term DPO is a company planning system"
-KPI Store,The protected KPI Store 1.2 commit,"The overview's pointer to the migration baseline, a predecessor trace the guides keep (DSBP-DEC-0422, DSBP-DEC-0426, DSBP-DEC-0429)"
-KPI Store,What KPI Store does,"A predecessor section's title in the overview's trace table (DSBP-DEC-0422, DSBP-DEC-0426, DSBP-DEC-0429)"
-KPI Store,migration/kpi-store-upgrade-files.csv,"The path of the upgrade file ledger the update guide's predecessor trace links to (DSBP-DEC-0422, DSBP-DEC-0426, DSBP-DEC-0429)"

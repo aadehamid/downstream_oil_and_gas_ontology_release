@@ -1837,6 +1837,11 @@ def test_business_closeout_migration_preserves_each_numbered_point():
     assert not missing and not findings
 
 
+# A trace row names its predecessor heading, except where that heading carries
+# the predecessor's product name, which the shipped guides leave out.
+RENAMED_TRACE_ROWS = {"What KPI Store does": "What the release does"}
+
+
 @pytest.mark.parametrize(("guide", "trace_heading", "extensions"), (
     ("HANDOUT", "handout", {"md", "html"}),
     ("README", "release overview", {"md"}),
@@ -1849,7 +1854,7 @@ def test_root_operator_guide_preserves_the_predecessor_section_trace(guide, trac
     current = (builder.PROJECT / f"{guide}.md").read_text(encoding="utf-8")
     trace = current.split(f"## Trace to the predecessor {trace_heading}\n", 1)[1]
     for heading in headings:
-        assert f"| {heading} |" in trace
+        assert f"| {RENAMED_TRACE_ROWS.get(heading, heading)} |" in trace
 
     paths = {f"{guide}.{extension}" for extension in extensions}
     rows = [row for row in builder.collect([builder.PROJECT / "migration/operator-guide-files.csv"])

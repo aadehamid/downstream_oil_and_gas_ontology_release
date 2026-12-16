@@ -253,7 +253,8 @@ You are done when the revert has merged, its checks pass and readers use a verif
 
 ## Trace the predecessor upgrade program
 
-The upgrade file ledger (`migration/kpi-store-upgrade-files.csv`) traces the
+The upgrade file ledger in the migration records, which stay with the
+release owner ([why](README.md#change-the-ontology)), traces the
 1.2 upgrade program, tool path list and tests at `ddf6b68`. The old program
 merged updated tools and preserved selected local content in a Git
 checkout. Its tests verified the merge, temporary worktree, local tags,

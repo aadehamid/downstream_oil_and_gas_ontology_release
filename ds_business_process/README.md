@@ -2,7 +2,7 @@
 
 DS_Business_Process is a reference ontology for downstream oil and gas. It describes common business processes, the measures used to understand them, and the roles, systems, data products and market definitions they use. A deployment supplies its own organization, operating rules, system installations and data bindings.
 
-Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the issue date 2026-12-10. The GitHub release was published on 2026-12-12. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected KPI Store 1.2 commit, `ddf6b68`, supplies the migration baseline.
+Release 1.0.0 was issued from tag `downstream-ontology-1.0.0`. Its 13 module packages carry the issue date 2026-12-10. The GitHub release was published on 2026-12-12. The [changelog](CHANGELOG.md) lists what each release contains. The [release goal](GOAL.md) records the checks and approval behind 1.0.0. The protected predecessor commit, `ddf6b68`, supplies the migration baseline.
 
 To run or change the release, follow the [operator handout](HANDOUT.md). To see the ontology first, open one of the offline viewers. To request a measure or a change, start in the bundle's `intake/` folder. For a tour of what each folder holds, read the [folder walkthrough](CODE-WALKTHROUGH.md).
 
@@ -78,7 +78,7 @@ Use this trace when moving from the original release overview to the indexed ref
 
 | Predecessor section | Current reference |
 | --- | --- |
-| What KPI Store does | The reference packages, forms and offline viewers are described above. [Use the ontology](#use-the-ontology) |
+| What the release does | The reference packages, forms and offline viewers are described above. [Use the ontology](#use-the-ontology) |
 | The two step-by-step guides | Use the [operator handout](HANDOUT.md) and [update guide](HOW-TO-UPDATE.md) for the current procedures. |
 | What is in this folder | Read the selected package index for the files and their hashes. [Bundle contents](#what-the-bundle-contains) |
 | Before you run anything | Check the source commit, package index and prerequisites for the operation you will run. [Build and check a preview](#build-and-check-a-preview) |
