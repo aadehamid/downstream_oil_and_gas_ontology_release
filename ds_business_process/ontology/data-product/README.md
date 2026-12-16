@@ -4,10 +4,9 @@ A data product declares the datasets and service ports it uses or exposes, its l
 
 [Question 7a](../../regression/queries/q07a-process-data-products.rq) asks which data products each process produces or consumes. The examples cover value-stream steps and direct links on core processes. DSBP-DEC-0167 lets the shapes accept both. [Question 7b](../../regression/queries/q07b-no-owning-process.rq) asks which data products have no owning process. [Question 59](../../regression/queries/q59a-declared-input-status-domain.rq) asks which declared inputs, lifecycle statuses and data domains each data product records.
 
-The reference profile uses the Object Management Group's Data Product Ontology 1.0 beta 2, which DSBP-DEC-0411 adopts. The manifest records the version URI and the ontology cites the retrieved Turtle artifact. The competency examples use synthetic products. The migration map records what happened to each predecessor company portfolio and implementation file. DSBP-DEC-0365 approves the exclusions and supersessions.
+The reference profile uses the Object Management Group's Data Product Ontology 1.0 beta 2, which DSBP-DEC-0411 adopts. The manifest records the version URI and the ontology cites the retrieved Turtle artifact. The competency examples use synthetic products. The migration records, which stay with the release owner ([why](../../README.md#change-the-ontology)), record what happened to each predecessor company portfolio and implementation file. DSBP-DEC-0365 approves the exclusions and supersessions.
 
 - [OMG Data Product Ontology](https://www.omg.org/spec/DPROD/)
-- Migration file map (`migration/data-product-files.csv`)
 
 ## Files
 

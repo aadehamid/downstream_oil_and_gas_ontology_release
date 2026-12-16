@@ -201,7 +201,7 @@ Some batches hold the release tools:
 - `registers/company-terms.csv` and `registers/company-terms-allowed.csv`: the company and internal-system terms that check V5 limits, and the generic phrases that are allowed.
 - `registers/baseline-manifests.csv`: the hashes of the protected 1.2 baseline.
 - `registers/coverage.md`: the coverage the release owner approved for each business area.
-- `migration/`: the maps that record what became of each 1.2 term, process, source and fact in 1.0, kept or excluded, the approved lists of eight modules, and the file ledgers.
+- `migration/`: the maps that record what became of each 1.2 term, process, source and fact in 1.0, kept or excluded, the approved lists of eight modules, and the file ledgers. The folder stays on the release owner's machine and is not in the repository or the release, except the skill receipt `migration/skills-source.json` ([why](README.md#change-the-ontology)).
 
 **What it does:** it records why the ontology is as it is, which sources it rests on, and what became of each 1.2 term in 1.0.
 
