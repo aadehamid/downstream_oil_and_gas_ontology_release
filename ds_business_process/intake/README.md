@@ -212,9 +212,9 @@ the measure alone leaves those links pending separate review.
 
 The predecessor's command edited multiple packages in one staged run, and
 it had its own path for specialist drafts. The current procedures preserve
-the requested facts and their review scope by owner. The file-by-file trace
-of the predecessor's command is part of the migration map, which stays with
-the ontology maintainer and does not ship (DSBP-DEC-0431).
+the requested facts and their review scope by owner. [Trace the earlier
+propose and apply commands](#trace-the-earlier-propose-and-apply-commands)
+maps each earlier command to its current procedure.
 
 ## Plan a measure term change
 
