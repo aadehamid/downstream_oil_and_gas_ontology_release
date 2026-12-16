@@ -1,0 +1,22 @@
+# Owner approval of 2026-12-15: publish 1.0.1 once validated
+
+Date: 2026-12-15
+
+The owner sent this message in the project thread before leaving the agent to work overnight. It is quoted as sent:
+
+> please continue to publishing once everything is validated. you can share the comparison in an HTML to review when I wake up. I am going to bed.
+
+The message amends DSBP-DEC-0421 and DSBP-DEC-0425. Those decisions held the tag `downstream-ontology-1.0.1` until the owner had seen the 1.0.1 ZIP comparison. Now the agent publishes once 1.0.1 is validated and shares the comparison as an HTML page for the owner to review afterwards. Validation is what DSBP-DEC-0425 already requires: each pull request passes CI on Linux and Windows and an independent review before it merges, and the full check runs by hand before the tag.
+
+## The agent's plan
+
+The agent gave the owner this plan in reply to the message. The plan is the agent's, not the owner's words:
+
+1. Each open 1.0.1 pull request passes CI on Linux and Windows and an independent review, then merges.
+2. The 1.0.1 preview packages are rebuilt from the merged branch, and every competency question passes on them.
+3. The issued 1.0.1 packages are cut with a cut plan that quotes the owner's message above, and the issued-package build confirms that their graphs match the preview.
+4. The store load test runs once.
+5. The full repository check passes when run by hand.
+6. A scan of the 1.0.1 ZIP finds no personal data, no predecessor names and no pointer to a file that does not ship.
+
+When all six hold, the agent tags `downstream-ontology-1.0.1` and publishes the GitHub release with the ZIP and its checksums. If a check fails and the evidence cannot settle the fix, the agent stops without publishing and puts the question in the comparison page.
