@@ -1,0 +1,25 @@
+diff --git a/ontology/party/manifest.json b/ontology/party/manifest.json
+index 2efd2802..f1e89d63 100644
+--- a/ontology/party/manifest.json
++++ b/ontology/party/manifest.json
+@@ -87,6 +87,6 @@
+   "approved_by": null,
+   "files": {
+     "party-shapes.ttl": "3ec2a72fa5e8e9e76d15e5a762f292efc02ca1c0f955b7644948040493be8883",
+-    "party.ttl": "fd8cfdc18a0e93a74f5f232dceb1697a294b3ae6ccbca25fd5510a33ddba9646"
++    "party.ttl": "13c52bc237476fce2e00358ab78d536f1dbcc6678ec2cc198d24fd9c3dc49e72"
+   }
+ }
+diff --git a/ontology/party/party.ttl b/ontology/party/party.ttl
+index c9de372f..de6a7050 100644
+--- a/ontology/party/party.ttl
++++ b/ontology/party/party.ttl
+@@ -283,7 +283,7 @@ dsbp:locatedAt a owl:ObjectProperty ;
+     skos:definition "Links a party to an address recorded for it."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/party> a owl:Ontology ;
+-    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The parties of downstream oil and gas business: persons and organizations, the dated roles they hold, such as buyer, seller, carrier, consignee, position holder, distributor and retailer, and their accounts, agreements, sites, brands, products and customer classes, with the customer lifecycle linked to the core's processes. Definitions only, never records. Generalized from the party module of a predecessor ontology."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Party"@en .
+ 

@@ -11,22 +11,22 @@ PROJECT = Path(__file__).resolve().parents[1]
 BATCHES = PROJECT / "batches"
 INPUTS = {
     "organization": ("B31-organization-module", "B186-organization-evidence", "B264-reference-class-definitions",
-                     "B269-company-neutral-text", "B270-history-out-of-graph"),
+                     "B269-company-neutral-text", "B270-history-out-of-graph", "B271-no-map-pointers"),
     "value-stream": ("B58-commercial-hydrocarbon-lifecycle", "B177-value-stream-structure", "B189-core-definition-evidence",
                      "B194-value-stream-definition-evidence", "B225-party-role-definitions",
                      "B241-value-stream-measure-placements", "B244-measure-relationship-vocabulary",
-                     "B269-company-neutral-text", "B270-history-out-of-graph"),
+                     "B269-company-neutral-text", "B270-history-out-of-graph", "B271-no-map-pointers"),
     "kpi": ("B51-kpi-waiting-links", "B178-kpi-property-evidence", "B181-safety-reporting",
             "B193-lane-kpi-evidence", "B203-refinery-qudt-units", "B204-refinery-throughput-rollup",
             "B205-ethanol-qudt-units", "B209-effluent-measures",
             "B213-water-stress-accounting", "B217-total-water-consumption", "B247-publisher-version-evidence",
             "B264-reference-class-definitions", "B265-base-oil-production-measure",
             "B266-ethylene-production-measure", "B269-company-neutral-text",
-            "B270-history-out-of-graph"),
+            "B270-history-out-of-graph", "B271-no-map-pointers"),
     "lane": ("B39-trading-additions", "B193-lane-kpi-evidence", "B195-lane-classification-scope",
-             "B269-company-neutral-text", "B270-history-out-of-graph"),
+             "B269-company-neutral-text", "B270-history-out-of-graph", "B271-no-map-pointers"),
     "system": ("B30-system-module", "B179-office-tool-evidence", "B242-system-application-kind",
-               "B269-company-neutral-text", "B270-history-out-of-graph"),
+               "B269-company-neutral-text", "B270-history-out-of-graph", "B271-no-map-pointers"),
     "party": ("B32-party-module", "B180-party-identity-details", "B185-party-transfer-roles",
               "B187-party-context-evidence", "B188-party-end-dates",
               "B189-core-definition-evidence", "B190-party-classification-evidence",
@@ -38,7 +38,7 @@ INPUTS = {
               "B237-party-lifecycle", "B238-party-identifier-split", "B239-party-relationship-scope",
               "B243-party-legacy-identifier", "B247-publisher-version-evidence",
               "B250-parent-comparison-reference", "B264-reference-class-definitions",
-              "B269-company-neutral-text", "B270-history-out-of-graph"),
+              "B269-company-neutral-text", "B270-history-out-of-graph", "B271-no-map-pointers"),
 }
 EDITED_KEYS = ("approved", "manifest", "map", "module")
 

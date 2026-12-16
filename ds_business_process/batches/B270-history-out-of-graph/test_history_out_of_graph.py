@@ -18,8 +18,11 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 REPO = PROJECT.parent
 HISTORY = runpy.run_path(str(HERE.parent / "B269-company-neutral-text/test_company_neutral_text.py"))
-RELEASE_FILES = HISTORY["B269_FILES"]
+B270_FILES = HISTORY["B269_FILES"]
+AT_REVISION = HISTORY["AT_REVISION"]
 BEFORE = HISTORY["B269_REVISION"]
+# The last revision whose Core and module files B270 built, before B271 changed them.
+B270_REVISION = "f967fefce57365db5a5d72f6c331d7a0eea5db02"
 BUILD = runpy.run_path(str(HERE / "build_candidate.py"))
 MODULES = BUILD["MODULES"]
 DSBP = "https://w3id.org/ds-bp/ontology/"
@@ -44,20 +47,20 @@ def built():
     return BUILD["build_with_history"]()
 
 
-def test_build_reproduces_current_core_and_its_history(built, tmp_path):
+def test_build_reproduces_the_reviewed_revision_and_its_history(built, tmp_path):
     result, removed = built
-    outputs = {flag: tmp_path / path.name for flag, path in RELEASE_FILES.items()}
+    outputs = {flag: tmp_path / path.name for flag, path in B270_FILES.items()}
     parameters = {flag.removeprefix("--").replace("-", "_"): path for flag, path in outputs.items()}
     BUILD["WRITER"]["write_outputs"](result, SimpleNamespace(**parameters), canonical_end=True)
     for flag, path in outputs.items():
-        assert path.read_bytes() == RELEASE_FILES[flag].read_bytes(), path.name
+        assert path.read_bytes() == AT_REVISION(B270_REVISION, B270_FILES[flag]), path.name
     BUILD["write_history"](removed, tmp_path / "history.csv")
     assert (tmp_path / "history.csv").read_bytes() == (PROJECT / "migration/core-history-notes.csv").read_bytes()
 
 
 def test_core_history_is_kept_before_it_leaves():
     before = revision_graph("ontology/core/core.ttl")
-    current = Graph().parse(PROJECT / "ontology/core/core.ttl")
+    current = revision_graph("ontology/core/core.ttl", B270_REVISION)
     kept = {as_triple(row) for row in read_rows("core-history-notes.csv")}
     assert len(kept) == len(read_rows("core-history-notes.csv"))
     for predicate in BUILD["HISTORY_PROPERTIES"]:
@@ -98,7 +101,7 @@ def test_a_build_that_stops_writes_nothing(tmp_path, monkeypatch):
     monkeypatch.setitem(names, "build_with_history", lambda: ("result", []))
     monkeypatch.setitem(names, "module_history", stop)
     monkeypatch.setitem(names["WRITER"], "write_outputs", lambda *args, **kwargs: written.append(args))
-    outputs = [flag for flag in RELEASE_FILES]
+    outputs = [flag for flag in B270_FILES]
     argv = [part for flag in outputs for part in (flag, str(tmp_path / flag.removeprefix("--")))]
     with pytest.raises(ValueError, match="language-tagged"):
         BUILD["main"](argv, tmp_path / "core-history.csv", tmp_path / "module-history.csv")
@@ -109,7 +112,7 @@ def test_a_build_that_stops_writes_nothing(tmp_path, monkeypatch):
 def test_module_notes_that_leave_are_kept(module):
     relative = f"ontology/{module}/{module}.ttl"
     _, gone, added = graph_diff(to_isomorphic(revision_graph(relative)),
-                                to_isomorphic(Graph().parse(PROJECT / relative)))
+                                to_isomorphic(revision_graph(relative, B270_REVISION)))
     kept = {as_triple(row) for row in read_rows("module-history-notes.csv") if row["module"] == module}
     # A rewritten literal is kept too, so its old text stays on record.
     assert kept and set(gone) == kept
