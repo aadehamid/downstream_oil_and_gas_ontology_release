@@ -10,7 +10,7 @@ The message amends DSBP-DEC-0421 and DSBP-DEC-0425. Those decisions held the tag
 
 ## The agent's plan
 
-The agent gave the owner this plan in reply to the message. The plan is the agent's, not the owner's words:
+The agent gave the owner this plan in reply to the message. The plan is the agent's, not the owner's words. The decision's gate is the validation DSBP-DEC-0425 requires; the plan adds steps the agent runs on its own account while it does that work:
 
 1. Each open 1.0.1 pull request passes CI on Linux and Windows and an independent review, then merges.
 2. The 1.0.1 preview packages are rebuilt from the merged branch, and every competency question passes on them.
@@ -19,4 +19,4 @@ The agent gave the owner this plan in reply to the message. The plan is the agen
 5. The full repository check passes when run by hand.
 6. A scan of the 1.0.1 ZIP finds no personal data, no predecessor names and no pointer to a file that does not ship.
 
-When all six hold, the agent tags `downstream-ontology-1.0.1` and publishes the GitHub release with the ZIP and its checksums. If a check fails and the evidence cannot settle the fix, the agent stops without publishing and puts the question in the comparison page.
+Under its plan, the agent tags `downstream-ontology-1.0.1` and publishes the GitHub release with the ZIP and its checksums when all six steps hold. If a step fails and the evidence cannot settle the fix, the agent stops without publishing and puts the question in the comparison page.
