@@ -12,6 +12,6 @@ DSBP-DEC-0427 asked for examples without company or vendor names, and for the pr
 6. **Review batch references.** A scope note loses the predecessor's review batch number but keeps the rule the reference names. Where the words beside the number carry meaning, an explicit replacement keeps them.
 7. **Quoted filings.** An example that quotes a filing without naming the company stays traceable. Its process cites the filing, and where a process cites several filings, the example gives the address of the one it quotes.
 8. **Replays.** A test of an earlier batch that compared its output with the working files compares it with the files at a pinned revision, or replays every later patch, so it keeps testing what that batch did.
-9. **The release file audit.** The audit of migrated files applies the newest register. The guides keep their predecessor trace under DSBP-DEC-0422 and DSBP-DEC-0426, so `registers/company-terms-allowed.csv` allows the three phrases in that trace that name the predecessor's tool.
+9. **The release file audit.** The audit of migrated files applies the newest register. The guides keep their predecessor trace under DSBP-DEC-0422 and DSBP-DEC-0426, so `registers/company-terms-allowed.csv` allows the three phrases in that trace that name the predecessor's tool. Note of 2026-12-15: the guides no longer use those three phrases, so the file no longer allows them.
 
 These rulings weaken no safeguard. Each one makes V5 stricter for new work, or keeps an old test checking what its batch did.
