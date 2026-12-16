@@ -18,7 +18,7 @@ A patch release that adds and updates documents and fixes the ontology. The modu
 - [patch] **Core identity.** The Core source takes the header IRI and creator of the Core package issued in 1.0.0, and carries no predecessor version values (DSBP-DEC-0428).
 - [patch] **Company-neutral text.** The graphs no longer send work to the predecessor's internal tools and teams, and their examples quote filings without naming the company (DSBP-DEC-0427 item 1, DSBP-DEC-0429).
 - [patch] **History out of the graphs.** The predecessor's working history leaves the published graphs (DSBP-DEC-0427 item 2).
-- [patch] **No pointers to the migration map.** Seven module descriptions no longer point to the migration map, which does not ship, and the 1.0.1 package changelogs cite no file that does not ship (DSBP-DEC-0431 item 5).
+- [patch] **No pointers to the migration map.** Seven module descriptions no longer point to the migration map, which does not ship (DSBP-DEC-0431 item 5). The 1.0.1 change notes, which become the changelogs inside the packages, name no file that does not ship. The module changelogs under `ontology/` stay in the repository and are not in the ZIP.
 - [patch] **Folder indexes.** The registers and research folders each gain an index page that says what every file holds, and a new page describes the two offline viewers, so a reader can find a record or a note without opening each file.
 
 ## 1.0.0 (2026-12-10)
