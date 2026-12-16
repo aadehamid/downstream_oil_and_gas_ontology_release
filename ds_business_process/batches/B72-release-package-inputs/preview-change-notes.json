@@ -163,7 +163,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch.",
+        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch. A company layer that gave an example as a linked resource with a product and a page fails the 1.0.1 shapes until it gives the example as English text, and a saved query that read question 69's product and page columns must read its example column instead.",
         "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
