@@ -18748,7 +18748,7 @@ Out of scope: Enterprise invoicing, credit, collections, and payment execution (
 <https://w3id.org/ds-bp/ontology/modules/core> a owl:Ontology,
         skos:ConceptScheme ;
     dcterms:creator <https://w3id.org/ds-bp/ontology/agents/core-ontology-decision-owner> ;
-    dcterms:description "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes; the migration map pairs each process's predecessor IRI with its neutral ID."@en ;
+    dcterms:description "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes."@en ;
     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
     dcterms:title "Downstream Oil and Gas Business Process Ontology: Core"@en ;
     skos:hasTopConcept <https://w3id.org/ds-bp/ontology/process/DSBP-P-000676>,

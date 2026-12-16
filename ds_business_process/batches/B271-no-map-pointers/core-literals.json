@@ -1,0 +1,10 @@
+{
+ "rewrite": [
+  {
+   "subject": "https://w3id.org/ds-bp/ontology/modules/core",
+   "property": "http://purl.org/dc/terms/description",
+   "before": "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes; the migration map pairs each process's predecessor IRI with its neutral ID.",
+   "after": "Governed, company-agnostic definitions of downstream oil and gas business processes: identity, hierarchy, relationships, and lifecycle. Generalized from the core module of a predecessor ontology, which defined one company's business processes."
+  }
+ ]
+}

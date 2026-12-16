@@ -4,8 +4,9 @@
       "requires": {},
       "changes": [
         "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0428). Patch: the packaged Core is unchanged by this step.",
-        "Remove every change note, editorial note and provenance note, the citations of the predecessor's own records, and the history in eleven source comments (DSBP-DEC-0427). Patch.",
-        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch."
+        "Remove every change note, editorial note and provenance note and the citations of the predecessor's own records. Rewrite eleven source comments without that history, and remove the source comment on the CCRO model risk paper, which held only that history (DSBP-DEC-0427). Patch.",
+        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes and flows, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch.",
+        "Call the module's source a predecessor ontology in its description, without the predecessor's name for it, and drop the description's pointer to the migration map, which does not ship (DSBP-DEC-0427, DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -15,7 +16,7 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Dependency pins only. Rebuild against core 1.0.1-rc.1 because those modules no longer carry the predecessor's text."
+        "Dependency pins only. Rebuild against core 1.0.1-rc.1 because that module no longer carries the predecessor's text."
       ]
     }
   },
@@ -61,7 +62,8 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, and drop the clause that said what its notes call the predecessor (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, and drop the clause that said what its notes call the predecessor (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -71,7 +73,8 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the predecessor from the lane notes, and remove three citations of its own records (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the lane notes, and remove three citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -115,7 +118,7 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Quote the filings in the benchmark examples without naming the company; the filings stay as cited sources (DSBP-DEC-0427). Patch."
+        "Quote the filings in the crude differential example and the benchmark examples without naming the company; the filings stay as cited sources (DSBP-DEC-0427). Patch."
       ]
     }
   },
@@ -125,7 +128,8 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the predecessor from the RACI level citation, and remove four citations of its own records (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the RACI level citation, and remove four citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -148,7 +152,8 @@
         "organization": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, and stop naming suppliers in three scope notes (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -158,7 +163,8 @@
         "core": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   },
@@ -226,7 +232,8 @@
         "party": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description and remove 23 citations of its own records (DSBP-DEC-0427). Patch."
+        "Stop naming the predecessor's tool in the module description and remove 23 citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
   }

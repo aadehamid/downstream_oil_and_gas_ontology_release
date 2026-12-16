@@ -1,0 +1,25 @@
+diff --git a/ontology/value-stream/manifest.json b/ontology/value-stream/manifest.json
+index 77901064..368f52cb 100644
+--- a/ontology/value-stream/manifest.json
++++ b/ontology/value-stream/manifest.json
+@@ -74,6 +74,6 @@
+   "approved_by": null,
+   "files": {
+     "value-stream-shapes.ttl": "1ac8ee0b2dc6caed0162f01b7b8499c1e78780a07f2d9e608bf0e112bc9d2ce9",
+-    "value-stream.ttl": "a958d258d0779fde495fdfcd06adde9c883a3c1e531e5386cfa2a041114441c2"
++    "value-stream.ttl": "71453bb07828f303e28dbbb4a36d0fcd46f53a3eaec36f118923dbcb0744fafd"
+   }
+ }
+diff --git a/ontology/value-stream/value-stream.ttl b/ontology/value-stream/value-stream.ttl
+index 3118f9d9..1b636291 100644
+--- a/ontology/value-stream/value-stream.ttl
++++ b/ontology/value-stream/value-stream.ttl
+@@ -77,7 +77,7 @@ dsbp:measureLink a owl:ObjectProperty ;
+     skos:scopeNote "The local shape identifies one value-stream process for the placement record and requires its evidence."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/value-stream> a owl:Ontology ;
+-    dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. Generalized from the value-stream module of a predecessor ontology; the migration map pairs each of its terms with its new IRI."@en ;
++    dcterms:description "Value streams of a downstream oil and gas company: their stages, the capabilities they use and the value-stream processes done in each stage, which realize processes of the core by IRI and are never their parent. Holds the Commercial Hydrocarbon Lifecycle and Order to Cash streams. Generalized from the value-stream module of a predecessor ontology."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Value Stream"@en .
+ 

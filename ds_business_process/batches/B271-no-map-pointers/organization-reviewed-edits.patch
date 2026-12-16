@@ -1,0 +1,25 @@
+diff --git a/ontology/organization/manifest.json b/ontology/organization/manifest.json
+index 24ffe6a9..9fd6bb8e 100644
+--- a/ontology/organization/manifest.json
++++ b/ontology/organization/manifest.json
+@@ -43,6 +43,6 @@
+   "approved_by": null,
+   "files": {
+     "organization-shapes.ttl": "df65a378eab0f39b34df30c59853d14bccd5bb897a52cf547a940c191f1037f7",
+-    "organization.ttl": "0510f50f7d4d2335475ebdb9a617fb097eab16d06360a81e551e15b3bf77ba88"
++    "organization.ttl": "9c31716a77e05b59f2ec3b2c9de843cd9e0c14250180700da26d0d62f2515c71"
+   }
+ }
+diff --git a/ontology/organization/organization.ttl b/ontology/organization/organization.ttl
+index f23ffc37..c8f6e5d1 100644
+--- a/ontology/organization/organization.ttl
++++ b/ontology/organization/organization.ttl
+@@ -50,7 +50,7 @@ dsbp:forProcess a owl:ObjectProperty ;
+     skos:definition "Links a responsibility assignment to the Core process the assignment covers."@en .
+ 
+ <https://w3id.org/ds-bp/ontology/modules/organization> a owl:Ontology ;
+-    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of a predecessor ontology; the migration map pairs each of its terms with its new IRI or the reason it left."@en ;
++    dcterms:description "The organization pattern of the ontology: the RACI pattern, which gives one role type one RACI level on one process of the core, the RACI levels, the control of one legal entity by another, and the role types and organizational unit types a downstream company has, each defined from a public occupational standard, a regulation or government guidance. A company's own posts, job titles and RACI rows belong to its company layer. Generalized from the organization module of a predecessor ontology."@en ;
+     dcterms:rights "Pre-release working copy. On release this module is licensed under CC BY 4.0."@en ;
+     dcterms:title "Downstream Oil and Gas Business Process Ontology: Organization"@en .
+ 
