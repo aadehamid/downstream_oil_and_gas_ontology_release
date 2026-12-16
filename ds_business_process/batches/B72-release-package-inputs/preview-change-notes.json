@@ -152,7 +152,7 @@
         "organization": "1.0.1-rc.1"
       },
       "changes": [
-        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, and stop naming the companies in three scope notes: a fuel supplier, a software vendor and a farm cooperative, and a products pipeline (DSBP-DEC-0427). Patch.",
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, and in three scope notes use a fuel supplier, a software vendor and a farm cooperative, and a products pipeline in place of the company names (DSBP-DEC-0427). Patch.",
         "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
       ]
     }
