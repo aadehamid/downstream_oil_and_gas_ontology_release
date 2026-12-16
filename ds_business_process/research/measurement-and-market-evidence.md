@@ -32,9 +32,9 @@ The originals were checked on 8 December 2026. Test grain on a measure definitio
 
 ### Crude evaluation and turnaround work
 
-Crude value to breakeven remains held in the predecessor term map. To reopen it, supply a public definition of the exact measure with the basis, units, model inputs, assumptions and decision use. The earlier vendor examples can point to workflows for further research. They establish no shared definition for the planner’s measure. [KPI term map](../migration/kpi-term-map.csv) · [KPI module decision DSBP-DEC-0110](../registers/decision-register.md)
+Crude value to breakeven remains held in the predecessor term map. To reopen it, supply a public definition of the exact measure with the basis, units, model inputs, assumptions and decision use. The earlier vendor examples can point to workflows for further research. They establish no shared definition for the planner’s measure. KPI term map (`migration/kpi-term-map.csv`) · [KPI module decision DSBP-DEC-0110](../registers/decision-register.md)
 
-AFPM describes turnaround planning beginning years in advance and sites scheduling their own work. A deployment can record schedule monitoring and the use of a turnaround schedule in scenario evaluation as separate activities. The reference leaves the regional planner’s horizon, ownership and optimization methods to deployment evidence. The approved turnaround expense measures a different total from the predecessor’s per-barrel cost, which the term map excludes. The term map also excludes turnaround lost margin pending evidence for a counterfactual. [AFPM turnaround overview](https://www.afpm.org/newsroom/blog/refinery-turnarounds-101-what-are-turnarounds-and-why-do-we-need-them) · [DSBP-DEC-0110](../registers/decision-register.md) · [KPI term map, turnaround-cost-per-barrel and turnaround-lost-margin](../migration/kpi-term-map.csv)
+AFPM describes turnaround planning beginning years in advance and sites scheduling their own work. A deployment can record schedule monitoring and the use of a turnaround schedule in scenario evaluation as separate activities. The reference leaves the regional planner’s horizon, ownership and optimization methods to deployment evidence. The approved turnaround expense measures a different total from the predecessor’s per-barrel cost, which the term map excludes. The term map also excludes turnaround lost margin pending evidence for a counterfactual. [AFPM turnaround overview](https://www.afpm.org/newsroom/blog/refinery-turnarounds-101-what-are-turnarounds-and-why-do-we-need-them) · [DSBP-DEC-0110](../registers/decision-register.md) · KPI term map, turnaround-cost-per-barrel and turnaround-lost-margin (`migration/kpi-term-map.csv`)
 
 ## Pricing, market data and commercial risk
 
@@ -56,7 +56,7 @@ Both copies were retrieved on 2026-12-07. The hashes identify the PDF bytes used
 
 ## Trace the earlier pricing and measure studies
 
-The predecessor's pricing and measure studies used company disclosures and comparisons with peers to propose classes and reporting measures. Keep those worked examples, reported figures, compensation weights and unresolved issuer reconciliations with the frozen predecessor. The [pricing and measure ledger](../migration/pricing-measure-reference-files.csv) traces the current reference successors.
+The predecessor's pricing and measure studies used company disclosures and comparisons with peers to propose classes and reporting measures. Keep those worked examples, reported figures, compensation weights and unresolved issuer reconciliations with the frozen predecessor. The pricing and measure ledger (`migration/pricing-measure-reference-files.csv`) traces the current reference successors.
 
 | Earlier pricing subject | Current reference and deployment evidence |
 | --- | --- |

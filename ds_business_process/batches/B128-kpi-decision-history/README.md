@@ -1,6 +1,6 @@
 # KPI Store decision history
 
-The protected predecessor at `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` holds six KPI Store decisions, their index and seven records of the owner's answers. The [history inventory](history.csv) records each file's Git path, SHA-256 and mode. The [migration ledger](../../migration/kpi-decision-history-files.csv) proposes supersession of the 14 files for the owner's exclusion review.
+The protected predecessor at `ddf6b68b614c8ae5cdaeb935fe435562bf2678d0` holds six KPI Store decisions, their index and seven records of the owner's answers. The [history inventory](history.csv) records each file's Git path, SHA-256 and mode. The migration ledger (`migration/kpi-decision-history-files.csv`) proposes supersession of the 14 files for the owner's exclusion review.
 
 | Predecessor decision | Where to look in the current build |
 | --- | --- |

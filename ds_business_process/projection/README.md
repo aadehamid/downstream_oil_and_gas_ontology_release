@@ -121,7 +121,7 @@ Use the package index to see which graphs the projection reads. Each selected mo
 | Generate the file-only run settings | [Indexed projection driver](../batches/B72-release-package-inputs/run_indexed_projection.py) and its saved `offline-run.json`. |
 | Verify that the runner reads the pinned inputs | [Package index and driver-plan tests](../batches/B72-release-package-inputs/test_b72_release_package_inputs.py) and [indexed projection tests](../batches/B72-release-package-inputs/test_indexed_projection.py). The file-only rehearsal also runs the staged driver against the verified package. |
 
-Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Use the [Databricks notebook steps](#first-databricks-load) for the dedicated Delta table. Target settings, store markers and deployment recovery still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The [migration ledger](../migration/projection-files.csv) records the predecessor projection overview and its HTML edition. The [store runbook](ontology-stores-runbook.md) traces the predecessor setup and use. The clean runbook rehearsal and target checks remain open. The file-only command writes its results outside both the source checkout and the input bundle.
+Use the file-only steps above to rehearse the RDF transformation, inference and advisory property graph statement. The procedures below rehearse local Neo4j and Fuseki. Use the [Databricks notebook steps](#first-databricks-load) for the dedicated Delta table. Target settings, store markers and deployment recovery still need migration. The Fuseki rehearsal below verifies the indexed RDF selection in a fresh local dataset. The migration ledger (`migration/projection-files.csv`) records the predecessor projection overview and its HTML edition. The [store runbook](ontology-stores-runbook.md) traces the predecessor setup and use. The clean runbook rehearsal and target checks remain open. The file-only command writes its results outside both the source checkout and the input bundle.
 
 ## Trace to the predecessor skill run
 
@@ -544,7 +544,7 @@ if not passed:
 
 ### Trace the predecessor Databricks loader
 
-The [loader file ledger](../migration/databricks-loader-files.csv) traces
+The loader file ledger (`migration/databricks-loader-files.csv`) traces
 the 1.2 Spark loader and its tests at `ddf6b68`. Verify the same reviewed
 selection and target throughout each operation.
 
@@ -563,7 +563,7 @@ Keep the report and inspect the named table before cleanup.
 
 ### Trace the predecessor Databricks notebook
 
-The [notebook file ledger](../migration/databricks-notebook-files.csv) traces
+The notebook file ledger (`migration/databricks-notebook-files.csv`) traces
 the notebook, tests and TOML compatibility helper at `ddf6b68`. Its
 two-stage bootstrap checked and unpacked a release archive. The indexed
 notebook reads an assembled selection and uses the operator's Spark
@@ -584,7 +584,7 @@ permission checks. The release owner runs the first target load after approval.
 
 ### Trace the predecessor Databricks settings
 
-The [settings file ledger](../migration/databricks-settings-files.csv) traces
+The settings file ledger (`migration/databricks-settings-files.csv`) traces
 the 1.2 environment settings, example and tests at `ddf6b68`. Record the
 approved environment and store target with the operator's private files.
 Use the inputs below for the operation you run.

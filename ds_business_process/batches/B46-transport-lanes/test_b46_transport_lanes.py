@@ -36,6 +36,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import migration_map  # validation/migration_map.py, which ds_business_process/conftest.py loads
+
 import pytest
 import rdflib
 from rdflib import Literal, URIRef
@@ -339,13 +341,16 @@ T6_OUTPUTS = {Path("ontology") / "transport-mode" / name
 
 
 def t6_guarded() -> dict[str, str]:
-    """The SHA-256 of every tracked file of the core, the migration folder and every module folder but this batch's."""
+    """The SHA-256 of every tracked file of the core, the migration folder (its receipt) and every module folder but
+    this batch's, and of every file of the migration map, which Git ignores and only the owner's copy has
+    (validation/migration_map.py)."""
     folders = ["ontology/core", "migration"] + sorted(
         f"ontology/{p.name}" for p in (DSBP_ROOT / "ontology").iterdir() if p.is_dir() and p.name != b46.MODULE)
     out = subprocess.run(["git", "ls-files", "-z", "--", *folders], cwd=DSBP_ROOT, capture_output=True)
     if out.returncode != 0:
         pytest.skip("git is not available to list the tracked files")
     names = [n for n in out.stdout.decode("utf-8").split("\0") if n]
+    names += sorted(n.removeprefix("ds_business_process/") for n in migration_map.files())
     return {n: hashlib.sha256((DSBP_ROOT / n).read_bytes()).hexdigest() for n in names}
 
 
@@ -356,7 +361,10 @@ def test_t6_no_core_file_changes(core, tmp_path):
     checks of 025c42a and 2de1c6f)."""
     assert {p.relative_to(DSBP_ROOT) for p in b46.OUT.values()} == T6_OUTPUTS
     guarded = t6_guarded()
-    assert any(n.startswith("ontology/core/") for n in guarded) and any(n.startswith("migration/") for n in guarded)
+    assert any(n.startswith("ontology/core/") for n in guarded)
+    assert f"migration/{migration_map.RECEIPT}" in guarded
+    assert any(n.startswith("migration/") and n != f"migration/{migration_map.RECEIPT}" for n in guarded) == (
+        migration_map.present())
     subprocess.run([sys.executable, str(HERE / "build_candidate.py"), "--out-dir", str(tmp_path)], check=True, cwd=HERE)
     assert {p.relative_to(tmp_path) for p in tmp_path.rglob("*") if p.is_file()} == T6_OUTPUTS
     assert t6_guarded() == guarded

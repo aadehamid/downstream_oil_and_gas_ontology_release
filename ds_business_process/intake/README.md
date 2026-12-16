@@ -208,7 +208,7 @@ for supported Databricks metric views. Handle other deployment records
 through their owning procedure. The export records requests. Approval of
 the measure alone leaves those links pending separate review.
 
-The [change-module ledger](../migration/kpi-cross-module-intake-files.csv)
+The change-module ledger (`migration/kpi-cross-module-intake-files.csv`)
 traces the predecessor's linked module changes and specialist draft path.
 The old command edited multiple packages in one staged run. The current
 procedures preserve the requested facts and their review scope by owner.
@@ -276,7 +276,7 @@ words. Run patch staging separately.
 
 ## Trace the earlier propose and apply commands
 
-The [proposal and apply ledger](../migration/kpi-proposal-apply-files.csv) traces the earlier intake commands and approval records. The predecessor could apply several approved proposals, rebuild packages and commit the result in one command. The current procedures stage an individual verified plan. Use source review and the release procedure for changes that depend on one another.
+The proposal and apply ledger (`migration/kpi-proposal-apply-files.csv`) traces the earlier intake commands and approval records. The predecessor could apply several approved proposals, rebuild packages and commit the result in one command. The current procedures stage an individual verified plan. Use source review and the release procedure for changes that depend on one another.
 
 | Earlier step | Current procedure |
 | --- | --- |
@@ -286,7 +286,7 @@ The [proposal and apply ledger](../migration/kpi-proposal-apply-files.csv) trace
 | Stage the source change and compare the rebuilt graph | For a measure term change, use the [source patch procedure](#stage-a-source-patch-for-a-measure-term-change) and [graph comparison](#compare-two-built-kpi-graphs). Use the dedicated procedures below for process changes, deployment records and new modules. Keep staged files outside the original inputs. |
 | Version packages and verify the replacement | Apply the approved source change through the [owning-graph procedure](../HOW-TO-UPDATE.md#change-the-owning-graph). Use the dependency report to stage the affected versions. Rebuild the catalog, projection inputs, intake pack and viewers for the new index. Run competency, shapes and release checks on the proposed selection before using it. [Bundle checks](../HOW-TO-UPDATE.md#check-a-replacement-bundle) |
 
-The [intake test ledger](../migration/kpi-intake-test-files.csv) links each predecessor test file to its main successor. Replay the original tests at the pinned 1.2 commit for the earlier command contracts.
+The intake test ledger (`migration/kpi-intake-test-files.csv`) links each predecessor test file to its main successor. Replay the original tests at the pinned 1.2 commit for the earlier command contracts.
 
 | Behavior | Current test coverage |
 | --- | --- |
@@ -391,7 +391,7 @@ authorization for a reference change.
 
 ## Trace the earlier AI intake workflows
 
-The [migration ledger](../migration/ai-intake-procedure-files.csv) traces the predecessor's optional AI stages to the current intake procedures. Start from the verified intake pack. An operator selects the approved assistant for a request. The proposal and approval procedures use the reviewed answers and evidence.
+The migration ledger (`migration/ai-intake-procedure-files.csv`) traces the predecessor's optional AI stages to the current intake procedures. Start from the verified intake pack. An operator selects the approved assistant for a request. The proposal and approval procedures use the reviewed answers and evidence.
 
 | Earlier workflow | Current procedure |
 | --- | --- |
@@ -424,6 +424,15 @@ Use the project's decision and change procedure before applying the patch.
 Use a patch for a marked preview in a disposable checkout for rehearsal.
 Pass `--rehearsal-term-changes` to the delivery builder when that patch
 adds a training decision to the term-change register.
+
+A Core or KPI source patch reads and updates the migration map
+(`../migration/`): the approved lists, measure IDs and process links. Git
+stopped tracking the map, so only a selected commit from before then holds
+it. For a later commit, the command copies the map of your checkout into the
+private source copy, without the tracked skill receipt. The patch header then
+says `Migration map: the local copy, not the selected commit`. If neither the
+commit nor your checkout holds the map, the command stops with exit status 2
+and says why.
 
 For a definition change, enter the source IRI and the page, table or section
 that supports the revision. Use a public bibliography record owned by KPI,

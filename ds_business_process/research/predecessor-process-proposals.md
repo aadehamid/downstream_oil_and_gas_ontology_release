@@ -15,4 +15,4 @@ The earlier company reference proposed ten changes or follow-ups for the process
 | P09. Trace commercial lifecycle measures | Use the [Commercial Hydrocarbon Lifecycle](../ontology/value-stream/README.md) for steps and process links. Use the [KPI module](../ontology/kpi/README.md) for measure formulas and roles. An issuer's figures and reporting uses stay with its deployment. |
 | P10. Trace the customer lifecycle follow-up | Use the [Party module](../ontology/party/README.md) for contextual account and party roles and for the links from lifecycle stages to Core processes. The earlier proposal was based on a separate customer review. |
 
-The [proposal ledger](../migration/process-and-system-reference-files.csv) records the file disposition. The original company examples and dated implementation proposals remain with the predecessor.
+The proposal ledger (`migration/process-and-system-reference-files.csv`) records the file disposition. The original company examples and dated implementation proposals remain with the predecessor.

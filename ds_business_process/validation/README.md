@@ -30,8 +30,12 @@ Three edges of V9 by manifest stay open for the release batch (review round 2 of
 
 From the clean source checkout that the package index names, run all nine
 checks with the assembled bundle and reviewed index. Add `--preview`
-only for a marked preview. The command uses the checked-in migration
-maps, approved list, shapes and registered competency questions.
+only for a marked preview. The command uses the migration maps, approved
+list, shapes and registered competency questions. The migration maps stay
+on the release owner's machine and are not in the repository
+(DSBP-DEC-0431, item 5). In a copy without them, V2 checks only the
+packaged mappings, and V3, V6 and V7 are skipped with the reason
+(`migration_map.py`).
 
 ```sh usage=ds_business_process/validation/dsbp_checks.py
 uv run --no-project --with rdflib==7.6.0 --with pyshacl==0.40.2 --with owlready2==0.51 --with pyyaml==6.0.3 python -B \
@@ -110,7 +114,7 @@ V1 to V9 test the ontology. `dsbp_graph.py` tests the documents around it (DSBP-
 | When a row says it amends, extends, refines, confirms, supersedes or widens one or more decisions, each linked row names it back. The check also follows links stated in reverse | Link stated on one side only |
 | Every B3 change names its decision | Required link missing |
 | The counts the documents promise match their sources: locked, held and moved questions, B3's changes by kind, skill-gap rows, Step 4 facts | Count that does not add up |
-| Every repository path a file cites exists. A path a done line of `../GOAL.md` names, for a file a later step makes, is pending, not a finding. A path in `OUTSIDE_FILES`, the working research that stays in the project's working files (`../README.md`), is recorded as an outside file, not a finding | Link to nothing |
+| Every repository path a file cites exists. A path a done line of `../GOAL.md` names, for a file a later step makes, is pending, not a finding. A path in `OUTSIDE_FILES`, the working research that stays in the project's working files (`../README.md`), is recorded as an outside file, not a finding. The migration map (`../migration/`) stays on the release owner's machine (DSBP-DEC-0431, item 5). Where it exists, the graph reads its files like any other. In a copy without it, a cited map file is recorded as a local file when its name's hash is in `migration-map-names.sha256`, and `check` says how many it did not check and why. A path to any other name in that folder, or to the tracked skill receipt when it is missing, is still a finding. Regenerate the hashes with `python ds_business_process/validation/migration_map.py names` where the map exists | Link to nothing |
 | A row or ID the parser cannot read is reported, never skipped | Unreadable source form |
 
 Its commands: `check` prints the findings and exits 1 when there are any; `summary` counts nodes and links; `impact ID` lists what is linked to a decision, question, change or file within three hops, so run it before you change what the ID names; `query 'CYPHER'` runs read-only Cypher; `export` prints the graph as Cypher. `check`, `summary` and `export` need only Python. `impact` and `query` need `relate`.
@@ -129,7 +133,7 @@ uv run --no-project --with rdflib==7.6.0 --with pyoxigraph==0.5.13 --with pyshac
 
 Each category counts a process once. The report includes active Core processes and omits structural anchors from the count. A branch includes its active descendants. Each link uses the corresponding competency question, including a realized process where the data product question permits it. A link on a parent gives no coverage to its children. A missing link describes the selected reference and must be interpreted against the module's scope. The measure category includes measures with a primary process link. [KPI coverage procedure](../ontology/kpi/README.md)
 
-The [facts utility ledger](../migration/reference-facts-files.csv) traces the earlier script and its tests at `ddf6b68`.
+The facts utility ledger (`migration/reference-facts-files.csv`) traces the earlier script and its tests at `ddf6b68`.
 
 | Earlier reporting task | Current evidence |
 | --- | --- |

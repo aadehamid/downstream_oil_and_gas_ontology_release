@@ -2,7 +2,7 @@
 
 The Value Stream module describes the Commercial Hydrocarbon Lifecycle and Order to Cash. A value stream orders its stages. Each step belongs to a stage, uses one capability and links to the Core process definitions it puts into practice. Those links let the same Core process support several steps without duplicating the process definition. The module's ontology IRI is `https://w3id.org/ds-bp/ontology/modules/value-stream`, which the manifest marks as provisional, and its terms use the namespace `https://w3id.org/ds-bp/ontology/`. Its manifest names four dependencies: core, data-product, kpi and party. Its manifest lists the competency queries for question 10. The [regression cases](../../regression/cases.json) also use the module for other questions.
 
-Use the [Commercial Hydrocarbon Lifecycle](../../process-authority/value_stream_commercial_lifecycle.json) to trace commercial activity from deal planning and execution through settlement. Use [Order to Cash](../../process-authority/value_stream_order_to_cash.json) to trace the customer order and its fulfillment through payment. Use the stage sequence to read the exports. The sequence groups the work for review without prescribing its execution order. A handoff requires an explicit flow record. The [flow map](../../migration/value-stream-flow-map.csv) explains why four predecessor links are absent from the module, under DSBP-DEC-0158 and DSBP-DEC-0326.
+Use the [Commercial Hydrocarbon Lifecycle](../../process-authority/value_stream_commercial_lifecycle.json) to trace commercial activity from deal planning and execution through settlement. Use [Order to Cash](../../process-authority/value_stream_order_to_cash.json) to trace the customer order and its fulfillment through payment. Use the stage sequence to read the exports. The sequence groups the work for review without prescribing its execution order. A handoff requires an explicit flow record. The flow map (`migration/value-stream-flow-map.csv`) explains why four predecessor links are absent from the module, under DSBP-DEC-0158 and DSBP-DEC-0326.
 
 
 ## Files
@@ -15,7 +15,7 @@ Use the [Commercial Hydrocarbon Lifecycle](../../process-authority/value_stream_
 | [CHANGELOG.md](CHANGELOG.md) | The working change log since the predecessor's value-stream module. It still has its pre-release heading and does not list every later decision. |
 | README.md | This page. The HTML builder makes README.html from it. |
 
-Outside this folder, [value_stream.schema.json](../../process-authority/schema/value_stream.schema.json) validates the structure of the two JSON exports. [value-stream-predecessor-gaps.csv](../../migration/value-stream-predecessor-gaps.csv) traces the eight notes from the 1.2 exports to their migration records.
+Outside this folder, [value_stream.schema.json](../../process-authority/schema/value_stream.schema.json) validates the structure of the two JSON exports. `migration/value-stream-predecessor-gaps.csv` traces the eight notes from the 1.2 exports to their migration records.
 
 ## Structural definitions
 

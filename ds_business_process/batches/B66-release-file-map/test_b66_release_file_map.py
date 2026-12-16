@@ -167,9 +167,12 @@ def test_approved_preview_requires_a_final_audit(monkeypatch, capsys, flags):
 
 def test_known_tree_and_unique_working_dispositions():
     before = builder.baseline_paths(builder.REPO)
-    rows = builder.collect(sorted((builder.PROJECT / "migration").glob("*-files.csv")))
-    paths = [entry["path"] for entry in rows]
     assert len(before) == 1004
+    ledgers = sorted((builder.PROJECT / "migration").glob("*-files.csv"))
+    # Without the local map there are no ledgers; this then skips with the map reason.
+    assert ledgers, "the migration map's file ledgers are missing"
+    rows = builder.collect(ledgers)
+    paths = [entry["path"] for entry in rows]
     assert len(paths) == len(set(paths))
     assert set(paths) <= before
     _, _, findings = builder.audit(rows, before, builder.REPO)

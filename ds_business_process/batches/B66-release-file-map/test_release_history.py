@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+import migration_map  # validation/migration_map.py, which ds_business_process/conftest.py loads
 import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, SKOS
@@ -42,7 +43,8 @@ def test_archive_inventory_matches_the_protected_tree_and_the_migration_ledger()
     editorial = {f"{history.EDITORIAL_BUILD}/{name}" for name in history.EDITORIAL_SCRIPTS}
     assert len(editorial) == 10
     assert {row["path"] for row in ledger if row["basis"] == "DSBP-DEC-0195 (file exclusion awaits owner approval)"} == editorial
-    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0"))
+    # Git ignores the migration map, so its files count where this copy has them (validation/migration_map.py).
+    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0")) | migration_map.files()
     for row in ledger:
         assert row["disposition"] == "superseded"
         assert row["kind"] == "excluded"
@@ -102,7 +104,8 @@ def test_proposal_packets_trace_to_current_core_dispositions():
         ledger = list(csv.DictReader(stream))
     assert len(ledger) == 12
     assert {row["path"] for row in ledger} == {path for path in paths if path.startswith(directory)}
-    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0"))
+    # Git ignores the migration map, so its files count where this copy has them (validation/migration_map.py).
+    tracked = set(baseline_git(REPO, "ls-files", "-z").decode("utf-8").split("\0")) | migration_map.files()
     trace_path = "ds_business_process/migration/process-proposal-trace.md"
     trace = (REPO / trace_path).read_text(encoding="utf-8")
     sections = {line.split()[1]: line for line in trace.splitlines() if re.match(r"^\| P[0-9]+ ", line)}

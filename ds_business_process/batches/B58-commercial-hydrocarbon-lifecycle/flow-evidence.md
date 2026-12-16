@@ -1,6 +1,6 @@
 # Evidence for withholding three Lifecycle handoffs
 
-DSBP-DEC-0158 records the delegated review. Each passage below covers a particular business or a defined commercial scope. The source review could not establish the three exact handoffs as industry-wide practices. The disposition removes the assertions from the candidate and records their predecessor triples in the [flow map](../../migration/value-stream-flow-map.csv).
+DSBP-DEC-0158 records the delegated review. Each passage below covers a particular business or a defined commercial scope. The source review could not establish the three exact handoffs as industry-wide practices. The disposition removes the assertions from the candidate and records their predecessor triples in the flow map (`migration/value-stream-flow-map.csv`).
 
 | Publication and locator | Passage checked on December 5, 2026 | Limit |
 | --- | --- | --- |

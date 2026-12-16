@@ -292,7 +292,7 @@ The planner reserves `_neo4j/` within the deployment namespace for generated rec
 
 ## Trace the predecessor workspace discovery
 
-The [discovery ledger](../../migration/databricks-discovery-files.csv) traces the former workspace reader and tests. The current procedures save table inventory and Genie configuration as separate operator reports. The [workspace collection guide](../../projection/README.md#collect-deployment-metadata-and-lineage) gives the prerequisites and scoped call.
+The discovery ledger (`migration/databricks-discovery-files.csv`) traces the former workspace reader and tests. The current procedures save table inventory and Genie configuration as separate operator reports. The [workspace collection guide](../../projection/README.md#collect-deployment-metadata-and-lineage) gives the prerequisites and scoped call.
 
 | Earlier coverage | Current procedure and evidence |
 | --- | --- |
@@ -306,7 +306,7 @@ The predecessor, its original fixture and the historical report format remain at
 
 ## Trace the predecessor ontology view
 
-The [ontology view ledger](../../migration/kpi-store-ontology-view-files.csv) traces the old package reader and its tests. The 1.2 reader selected the newest package folders, extracted the expected Databricks objects from the Data Product RDF, and supplied KPI labels for the Genie filter comparison.
+The ontology view ledger (`migration/kpi-store-ontology-view-files.csv`) traces the old package reader and its tests. The 1.2 reader selected the newest package folders, extracted the expected Databricks objects from the Data Product RDF, and supplied KPI labels for the Genie filter comparison.
 
 | Predecessor behavior | Current procedure and checks |
 | --- | --- |
@@ -318,7 +318,7 @@ The six original tests remain at the frozen commit for replay. Their counts of 3
 
 ## Trace the predecessor workspace graph loader
 
-The [migration ledger](../../migration/technical-graph-files.csv) records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.
+The migration ledger (`migration/technical-graph-files.csv`) records the successors for the workspace graph loader and its tests. The same deployment capture feeds the store checks.
 
 | Predecessor responsibility | Current procedure and checks |
 | --- | --- |

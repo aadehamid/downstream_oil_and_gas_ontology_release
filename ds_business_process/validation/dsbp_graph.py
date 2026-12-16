@@ -20,6 +20,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+if __package__:
+    from . import migration_map
+else:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import migration_map
 
 def repo_root(start):
     """The nearest folder above start that holds .git, wherever the tool sits in the repository."""
@@ -284,6 +291,9 @@ def main(argv=None):
             print("dsbp_graph: " + f, file=sys.stderr)
         print(f"dsbp_graph: {len(findings)} finding(s)" if findings else "dsbp_graph: the sources agree",
               file=sys.stderr if findings else sys.stdout)
+        local = sum(1 for n in graph.nodes.values() if n["label"] == "LocalFile")
+        if local:
+            print(f"dsbp_graph: {local} cited map file(s) not checked: this copy {migration_map.REASON}")
         return 1 if findings else 0
     sys.stdout.write(cypher_seed(graph))
     return 0
@@ -308,6 +318,9 @@ STEP4_FACTS = "business_architecture/ontology/step4/canonical-facts.csv"
 # except the validation folder, whose tests hold made-up IDs on purpose.
 DOC_SUFFIXES = (".md", ".csv", ".yaml")
 # B35 preserves its research inputs. Read the current decisions in the batch files outside inputs/.
+# The migration map stays on the owner's machine and is not in the repository (migration_map.py, DSBP-DEC-0431
+# item 5). Where it exists its documents are read as before; where it is absent its folder is skipped.
+MIGRATION_MAP = f"{DSBP}/migration"
 SKIP_DIRS = {f"{DSBP}/validation", f"{DSBP}/batches/B35-kpi-module/inputs"}
 # A cited path is checked only when it starts in a folder of this repository or of the build;
 # others (a path inside a cited standard's own files) lead outside on purpose.
@@ -391,12 +404,28 @@ def EXPECTED_COUNTS(graph):
     return [("SkillGap", int(m.group(1)), BUILD_STATUS)]
 
 
+def has_migration_map(root):
+    """Whether a copy has the migration map: its folder holds a regular file, not a dot file, other than the
+    tracked receipt."""
+    return migration_map.present(Path(os.path.join(root, MIGRATION_MAP)))
+
+
+def local_map_file(root, path):
+    """Whether a cited path is a known file of the migration map (by its name's hash, migration_map.NAMES) in a
+    copy that lacks the map."""
+    for prefix in ("migration/", f"{MIGRATION_MAP}/"):
+        if path.startswith(prefix):
+            return not has_migration_map(root) and migration_map.is_known(path[len(prefix):])
+    return False
+
+
 def documents(root):
     """Every text file of the build that states citations, paths or counts, sorted."""
     out = []
+    skip = SKIP_DIRS if has_migration_map(root) else SKIP_DIRS | {MIGRATION_MAP}
     for folder, dirs, files in os.walk(os.path.join(root, DSBP)):
         rel_dir = os.path.relpath(folder, root).replace(os.sep, "/")
-        dirs[:] = sorted(d for d in dirs if f"{rel_dir}/{d}" not in SKIP_DIRS and not d.startswith("."))
+        dirs[:] = sorted(d for d in dirs if f"{rel_dir}/{d}" not in skip and not d.startswith("."))
         out += [f"{rel_dir}/{f}" for f in files if f.endswith(DOC_SUFFIXES)]
     return sorted(out)
 
@@ -513,11 +542,13 @@ def read_documents(graph):
                 if any(os.path.exists(os.path.join(graph.root, base, p)) for base in (here, DSBP, "")):
                     continue
                 renamed = RENAMED_FILES.get(p)
+                # The new name may be a file of the migration map, which a copy without the map lacks.
                 if (renamed and rel == REGISTER and line.startswith(f"| {renamed[2]} |")
-                        and os.path.exists(os.path.join(graph.root, DSBP, renamed[0]))):
+                        and (os.path.exists(os.path.join(graph.root, DSBP, renamed[0]))
+                             or local_map_file(graph.root, renamed[0]))):
                     new_path = f"{DSBP}/{renamed[0]}"
                     graph.node("RenamedPath", p, where)
-                    graph.node("File", new_path, where)
+                    graph.node("LocalFile" if local_map_file(graph.root, renamed[0]) else "File", new_path, where)
                     graph.link(renamed[2], "CITES_RENAMED", p, where)
                     graph.link(p, "RENAMED_TO", new_path, where)
                     graph.link(p, "RENAMED_BY", renamed[1], where)
@@ -527,6 +558,11 @@ def read_documents(graph):
                 elif rel == GOAL and DONE_LINE.match(line):  # a done line promises files a later step makes
                     graph.node("PendingPath", p, where)
                     graph.link(rel, "PROMISES", p, where)
+                elif local_map_file(graph.root, p):
+                    # A file of the migration map, in a copy that lacks the map. A path into the folder that
+                    # names no known map file, or the receipt, is still a finding.
+                    graph.node("LocalFile", p, where)
+                    graph.link(rel, "CITES_LOCAL", p, where)
                 else:
                     graph.problem(f"{where}: points to {p}, which is not in the repository")
             if has_questions and CQ_LINE.search(line):

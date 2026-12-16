@@ -387,7 +387,7 @@ sign-in, target recovery and the live loads require separate evidence.
 
 ### Trace the 1.2 setup checker
 
-The [setup file ledger](../migration/kpi-store-setup-files.csv) traces the
+The setup file ledger (`migration/kpi-store-setup-files.csv`) traces the
 1.2 program and its tests at `ddf6b68`. The old command checked the
 workstation, both TOML files and named live connections in one run. The
 current commands check each part when its evidence is available.
@@ -406,7 +406,7 @@ current command for its own prerequisites and retain its output separately.
 
 ### Trace the 1.2 local settings
 
-The [local settings file ledger](../migration/kpi-store-local-settings-files.csv)
+The local settings file ledger (`migration/kpi-store-local-settings-files.csv`)
 traces the machine-level program, example and tests at `ddf6b68`. The older
 `--stores` option and its environment override selected one TOML file.
 Use each current command's inputs and keep the operator files and outputs
@@ -450,7 +450,7 @@ recovery rehearsal remain open. [Target recovery checks](../KNOWN-OPEN-ITEMS.md#
 
 ### Trace the 1.2 store runner
 
-The [runner file ledger](../migration/kpi-store-runner-files.csv) traces
+The runner file ledger (`migration/kpi-store-runner-files.csv`) traces
 the runner and its tests at `ddf6b68`. The old runner started from a
 cleared discovery report when one was pending, built a ZIP, submitted a
 Databricks run and continued through the other store steps. The current
@@ -473,7 +473,7 @@ replacement or recovery procedure for rollback.
 
 ### Trace the 1.2 local Neo4j loader
 
-The [Neo4j loader ledger](../migration/kpi-store-neo4j-loader-files.csv) records the old loader and its tests at `ddf6b68`. The old command selected the newest packages, ran the reference load and model steps, then wrote one store marker after checking the graph and release records.
+The Neo4j loader ledger (`migration/kpi-store-neo4j-loader-files.csv`) records the old loader and its tests at `ddf6b68`. The old command selected the newest packages, ran the reference load and model steps, then wrote one store marker after checking the graph and release records.
 
 | 1.2 loader behavior | Current procedure |
 | --- | --- |

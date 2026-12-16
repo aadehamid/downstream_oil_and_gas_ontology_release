@@ -27,7 +27,7 @@ The 1.2 discovery-runs guide tied a report, decision CSV, settings hash and rele
 
 ## Trace the predecessor comparison
 
-The [comparison file ledger](../migration/databricks-comparison-files.csv) traces the 1.2 program and its tests at `ddf6b68`. These checks use saved deployment descriptions and read-only observations.
+The comparison file ledger (`migration/databricks-comparison-files.csv`) traces the 1.2 program and its tests at `ddf6b68`. These checks use saved deployment descriptions and read-only observations.
 
 | Predecessor behavior | Current procedure and evidence |
 | --- | --- |
@@ -54,11 +54,11 @@ The plan prints the exact new schemas, expected deployment and three groups of S
 3. Run the `rename` statement to replace the synthetic summary using the new column name. Collect discovery again after the catalog reports both historical column names and their source-column edges. Compare the new observations against the original expected JSON and review the rename candidate. Save both observations and comparison results.
 4. Before cleanup, inspect both schemas and confirm the objects belong to this rehearsal. Run the approved `cleanup` statements in order. If setup stopped early, verify the completed objects and review the cleanup scope first. The schema drops use `RESTRICT`. Save a fresh inventory confirming which planned objects and schemas are gone.
 
-The planner replaces the former fixed catalog names and client-shaped practice inventory with neutral synthetic tables and one metric view. File-only tests check statement scope, restrictive cleanup and the expected comparison result when historical lineage is present or absent. The first approved workspace replay still needs to establish what Databricks records and when. [Workspace helper ledger](../migration/workspace-rehearsal-files.csv) · [Create views and metric views](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view) · [Create or replace tables](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using) · [Drop schema](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-schema)
+The planner replaces the former fixed catalog names and client-shaped practice inventory with neutral synthetic tables and one metric view. File-only tests check statement scope, restrictive cleanup and the expected comparison result when historical lineage is present or absent. The first approved workspace replay still needs to establish what Databricks records and when. Workspace helper ledger (`migration/workspace-rehearsal-files.csv`) · [Create views and metric views](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view) · [Create or replace tables](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using) · [Drop schema](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-schema)
 
 ## Trace the predecessor cut and its fixtures
 
-The [cut file ledger](../migration/databricks-deployment-cut-files.csv)
+The cut file ledger (`migration/databricks-deployment-cut-files.csv`)
 traces the 1.2 cut program, tests and fixtures at `ddf6b68`. The older
 program combined deployment review, changes to the Data Product source,
 package rebuild, and a local commit and tag. Use the following procedures

@@ -422,6 +422,7 @@ class Project(Fixture):
 
     def test_a_renamed_file_on_its_quoting_row_is_recorded_while_its_new_name_exists(self):
         self.renamed()
+        write(self.root, "ds_business_process/migration/other.txt", "x\n")  # a copy with the migration map
         self.assertTrue(any("points to migration/old.txt" in f for f in self.findings()), self.findings())
         write(self.root, "ds_business_process/migration/new.txt", "x\n")
         self.assertEqual(self.findings(), [])
@@ -432,6 +433,18 @@ class Project(Fixture):
                      ("migration/old.txt", "RENAMED_TO", "ds_business_process/migration/new.txt"),
                      ("migration/old.txt", "RENAMED_BY", "DSBP-DEC-0004")]:
             self.assertIn(edge, graph.edges)
+
+    def test_a_renamed_map_file_is_a_local_file_in_a_copy_without_the_map(self):
+        self.renamed()
+        dsbp_graph.RENAMED_FILES["migration/old.txt"] = ("migration/core-approved.txt", "DSBP-DEC-0004",
+                                                         "DSBP-DEC-0003")
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/old.txt"]["label"], "RenamedPath")
+        self.assertEqual(graph.nodes["ds_business_process/migration/core-approved.txt"]["label"], "LocalFile")
+        dsbp_graph.RENAMED_FILES["migration/old.txt"] = ("migration/unknown.txt", "DSBP-DEC-0004", "DSBP-DEC-0003")
+        self.assertTrue(any("points to migration/old.txt" in f for f in self.findings()), self.findings())
 
     def test_a_renamed_file_cited_anywhere_else_is_still_reported(self):
         self.renamed()
@@ -460,6 +473,50 @@ class Project(Fixture):
         graph = dsbp_graph.build(self.root)
         self.assertEqual(graph.nodes["migration/files.csv"]["label"], "PendingPath")
         self.assertEqual(self.findings(), [])
+
+    def test_a_map_path_is_a_local_file_in_a_copy_without_the_map(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-map.csv`.\n")
+        self.assertEqual(self.findings(), [])
+        graph = dsbp_graph.build(self.root)
+        self.assertEqual(graph.nodes["migration/core-process-map.csv"]["label"], "LocalFile")
+        self.assertIn((dsbp_graph.BUILD_STATUS, "CITES_LOCAL", "migration/core-process-map.csv"), graph.edges)
+
+    def test_a_missing_map_path_is_reported_in_a_copy_with_the_map(self):
+        write(self.root, "ds_business_process/migration/core-process-map.csv", "baseline_iri\n")
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/gone.csv`.\n")
+        self.assertTrue(any("points to migration/gone.csv" in f for f in self.findings()), self.findings())
+
+    def test_an_unknown_map_path_or_the_receipt_is_reported_in_a_copy_without_the_map(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")  # the tracked receipt only
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-maps.csv`, "
+                                                           "`ds_business_process/migration/skills-souce.json` and "
+                                                           "`migration/skills-source.json`.\n")
+        os.remove(os.path.join(self.root, "ds_business_process/migration/skills-source.json"))
+        findings = self.findings()
+        for path in ("migration/core-process-maps.csv", "ds_business_process/migration/skills-souce.json",
+                     "migration/skills-source.json"):
+            self.assertTrue(any(f"points to {path}," in f for f in findings), (path, findings))
+
+    def test_a_dot_file_or_a_folder_is_not_the_map(self):
+        write(self.root, "ds_business_process/migration/.DS_Store", "x")
+        write(self.root, "ds_business_process/migration/sub/notes.md", "DSBP-DEC-0099\n")
+        self.assertFalse(dsbp_graph.has_migration_map(self.root))
+        self.assertEqual(self.findings(), [])  # the folder of a copy without the map is not read
+
+    def test_the_migration_map_is_read_where_it_exists(self):
+        write(self.root, "ds_business_process/migration/notes.md", "DSBP-DEC-0099 and `registers/none.md`\n")
+        findings = self.findings()
+        self.assertTrue(any("DSBP-DEC-0099" in f for f in findings), findings)
+        self.assertTrue(any("registers/none.md" in f for f in findings), findings)
+
+    def test_check_names_the_reason_when_it_records_local_files(self):
+        write(self.root, "ds_business_process/migration/skills-source.json", "{}\n")
+        write(self.root, dsbp_graph.BUILD_STATUS, STATUS + "\nSee `migration/core-process-map.csv`.\n")
+        p = self.cli("check")
+        self.assertEqual((p.returncode, p.stdout.splitlines()), (0, [
+            "dsbp_graph: the sources agree",
+            f"dsbp_graph: 1 cited map file(s) not checked: this copy {dsbp_graph.migration_map.REASON}"]))
 
     def test_the_validation_folder_is_not_read(self):
         write(self.root, "ds_business_process/validation/notes.md", "DSBP-DEC-0099 and `registers/none.md`\n")

@@ -8,7 +8,7 @@ The subject link says which process the plan is about. A claim of conformance ne
 
 ## Migrate a direct plan link
 
-When an association points directly to a former Core process, resolve the old process identifier using the [Core migration map](../../migration/core-process-map.csv). Check that the current Core concept has the process kind and is active. Create a distinct deployment plan for the run and put the resolved process IRI on its subject link. Move the association's plan link to the deployment plan. If the concept has no eligible successor, retain the old evidence and resolve the mapping before replay.
+When an association points directly to a former Core process, resolve the old process identifier using the Core migration map (`migration/core-process-map.csv`). Check that the current Core concept has the process kind and is active. Create a distinct deployment plan for the run and put the resolved process IRI on its subject link. Move the association's plan link to the deployment plan. If the concept has no eligible successor, retain the old evidence and resolve the mapping before replay.
 
 The [synthetic example](example-run.ttl) uses the Core definition for Set Up and Maintain Terminal Customer Authorization. The [shapes](run-shapes.ttl) check the activity and its associated plan against the selected Core. Use the exact verified package selection for the deployment release being tested.
 
