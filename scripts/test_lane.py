@@ -147,7 +147,9 @@ def scope_lane(repo, change, tmp_path):
     out = tmp_path / "github_output"
     out.write_text("", encoding="utf-8")
     env = dict(ENV, EVENT="pull_request", BASE=base, HEAD=head, GITHUB_OUTPUT=str(out))
-    done = subprocess.run([str(BASH), "-c", _scope_step()], cwd=repo, env=env, capture_output=True, text=True,
+    # GitHub runs a step with bash --noprofile --norc -eo pipefail {0}.
+    done = subprocess.run([str(BASH), "--noprofile", "--norc", "-eo", "pipefail", "-c", _scope_step()], cwd=repo,
+                          env=env, capture_output=True, text=True,
                           encoding="utf-8")
     assert done.returncode == 0, done.stderr
     return out.read_text(encoding="utf-8").strip()
@@ -163,8 +165,32 @@ def ci_repo(repo):
     return repo
 
 
-def test_the_scope_job_picks_the_fast_lane_with_the_base_s_lane_sh(ci_repo, tmp_path):
+def _suite(repo, body):
+    """Puts a batch_suite.py on the base branch whose status runs body, as the pull request's checkout holds it."""
+    write("ds_business_process/batches/batch_suite.py", body)(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "batch_suite.py")
+
+
+def _status(left_out):
+    return f"print('tests left out under DSBP_FROZEN=1: {left_out} of the 3 that may be')\n"
+
+
+def test_the_scope_job_picks_the_fast_lane_while_a_frozen_test_can_be_left_out(ci_repo, tmp_path):
+    _suite(ci_repo, _status(2))
     assert scope_lane(ci_repo, write("ds_business_process/README.md"), tmp_path) == "lane=dsbp"
+
+
+@pytest.mark.parametrize("body", [_status(0), "raise SystemExit(1)\n", None],
+                         ids=["none-left-out", "status-fails", "no-batch-suite"])
+def test_the_scope_job_picks_the_full_lane_unless_status_shows_a_test_left_out(ci_repo, tmp_path, body):
+    if body is None:
+        (ci_repo / "ds_business_process/batches/batch_suite.py").unlink(missing_ok=True)
+        git(ci_repo, "add", "-A")
+        git(ci_repo, "commit", "-q", "--allow-empty", "-m", "no batch_suite.py")
+    else:
+        _suite(ci_repo, body)
+    assert scope_lane(ci_repo, write("ds_business_process/README.md"), tmp_path) == "lane=full"
 
 
 def test_the_scope_job_picks_the_full_lane_for_any_other_change(ci_repo, tmp_path):

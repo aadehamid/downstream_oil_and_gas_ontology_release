@@ -7,7 +7,8 @@
 #   all under ds_business_process/, none of them the frozen batches' machinery, takes the fast lane: check-dsbp.sh, the
 #   DS_Business_Process tests (a frozen batch's test left out only while every file it reads is unchanged), the
 #   consistency graph, the suite's tests that read the DS_Business_Process documents and the checks that read the
-#   whole tree. Any other pull request and a run started by hand take the full lane: every check of scripts/check.sh,
+#   whole tree. Such a pull request takes the full lane instead when batch_suite.py status cannot show that a frozen
+#   test can be left out in its checkout. Any other pull request and a run started by hand take the full lane: every check of scripts/check.sh,
 #   with its test suite split into parts. Start one by hand at the end of each wave and before the release.
 # check: on Linux and on Windows under Git Bash, the fast lane's script, or in the full lane scripts/check.sh
 #   --no-suite and the other scripts of the release. The job sets no encoding variable, so on Windows Python reads
@@ -47,7 +48,8 @@ jobs:
   # The lane (DSBP-DEC-0103): scripts/lane.sh says which. A pull request takes the fast lane only when every file it
   # changes, adds, deletes or renames (both names) is under ds_business_process/ and none is a file straight in
   # ds_business_process/batches/ (frozen.sha256, batch_suite.py, conftest.py). When Git cannot list the files, the run
-  # takes the full lane. The job runs lane.sh as it stands on the base branch, so a pull request cannot pick its own
+  # takes the full lane. Nor does it take the fast lane unless batch_suite.py status shows that a frozen test can be
+  # left out in its checkout. The job runs lane.sh as it stands on the base branch, so a pull request cannot pick its own
   # lane with a changed lane.sh. scripts/test_lane.py tests it and this step.
   scope:
     runs-on: ubuntu-24.04
@@ -75,6 +77,17 @@ jobs:
               lane="$(git show "$BASE:scripts/lane.sh" | bash -s -- "$BASE" "$HEAD")" || lane=full
             fi
             [ "$lane" = "dsbp" ] || lane=full
+            # The fast lane saves time only by leaving out frozen tests. When the frozen batches' list matches nothing
+            # in this checkout, because files it records have changed since it was written, or because it records a
+            # file that stays on the release owner's machine, the fast lane runs the whole downstream suite in one
+            # job, which passed 180 minutes on Windows on 2026-12-16.
+            # The full lane runs it in parts. So the fast lane stays only when batch_suite.py status shows that a
+            # frozen test can be left out; when it shows none, or fails, the pull request takes the full lane.
+            if [ "$lane" = "dsbp" ] && ! python3 ds_business_process/batches/batch_suite.py status \
+                | grep -q '^tests left out under DSBP_FROZEN=1: [1-9]'; then
+              echo "batch_suite.py status shows no frozen test to leave out, so the full lane runs the suite in parts"
+              lane=full
+            fi
             echo "changed files:"; git diff --name-only --no-renames "$BASE"..."$HEAD" | head -n 50 || true
           fi
           echo "lane: $lane"
