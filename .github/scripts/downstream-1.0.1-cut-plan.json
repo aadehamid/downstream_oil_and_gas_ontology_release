@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "sourceCommit": "0ed2dc7b2204f56034dc66ad92565c3f0936aa66",
+  "previewIndexSha256": "1c19cbb77005839851151509f5d6f0c088d176433639315f099c1d354e758aca",
+  "issued": "2026-12-17",
+  "approval": {
+    "who": "Decision owner",
+    "recorded_in": "DSBP-DEC-0432, ds_business_process/registers/owner-answers/DSBP-DEC-0432.md",
+    "words": "please continue to publishing once everything is validated. you can share the comparison in an HTML to review when I wake up. I am going to bed."
+  },
+  "modules": {
+    "core": {
+      "version": "1.0.1",
+      "requires": {},
+      "changes": [
+        "Carry the release header, scheme links, creator office and CC BY 4.0 working rights in the source Core, which no longer uses the predecessor's namespace (DSBP-DEC-0428). Patch: the packaged Core is unchanged by this step.",
+        "Remove every change note, editorial note and provenance note and the citations of the predecessor's own records. Rewrite eleven source comments without that history, and remove the source comment on the CCRO model risk paper, which held only that history (DSBP-DEC-0427). Patch.",
+        "Route KPI and data governance work to the organization's KPI governance process and enterprise data governance instead of the predecessor's tools and teams, drop its review batch numbers and old process codes from scope notes, flows and the rights note on the FTC advertising guidance, which now names the Core processes, and quote filings in examples without naming the company, citing each filing quoted (DSBP-DEC-0427, DSBP-DEC-0429). Patch.",
+        "Call the module's source a predecessor ontology in its description, without the predecessor's name for it, and drop the description's pointer to the migration map, which does not ship (DSBP-DEC-0427, DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        },
+        {
+          "gap": "Deferred online qSKOS checks",
+          "reason": "DSBP-DEC-0406 defers Broken Links and Missing In-Links for this release.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "data-product": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1 because that module no longer carries the predecessor's text."
+      ],
+      "knownGaps": "none"
+    },
+    "integration": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "kpi": "1.0.1",
+        "lane": "1.0.1",
+        "market-data": "1.0.1",
+        "value-stream": "1.0.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1, kpi 1.0.1, lane 1.0.1, market-data 1.0.1, value-stream 1.0.1 because those modules no longer carry the predecessor's text."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "kpi": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "party": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, and drop the clause that said what its notes call the predecessor (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "lane": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the lane notes, and remove three citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "logical-model": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "party": "1.0.1",
+        "system": "1.0.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1, party 1.0.1, system 1.0.1 because those modules no longer carry the predecessor's text."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "market-data": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "kpi": "1.0.1",
+        "party": "1.0.1"
+      },
+      "changes": [
+        "Quote the filings in the crude differential example and the benchmark examples without naming the company; the filings stay as cited sources (DSBP-DEC-0427). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "organization": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the RACI level citation, and remove four citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "party": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "organization": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, drop the predecessor from the party role note and remove one citation of its own records, and in three scope notes use a fuel supplier, a software vendor and a farm cooperative, and a products pipeline in place of the company names (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "system": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description, drop the clause that said what its notes call the predecessor, and give the data historian and sanctions screening capabilities an example of the work in place of a vendor's product; the System shapes take a text example, and question 69 returns it (DSBP-DEC-0427). Patch. A company layer that gave an example as a linked resource with a product and a page fails the 1.0.1 shapes until it gives the example as English text, and a saved query that read question 69's product and page columns must read its example column instead.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "technical-graph": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "kpi": "1.0.1",
+        "system": "1.0.1"
+      },
+      "changes": [
+        "Dependency pins only. Rebuild against core 1.0.1, kpi 1.0.1, system 1.0.1 because those modules no longer carry the predecessor's text."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "transport-mode": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "organization": "1.0.1",
+        "party": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description (DSBP-DEC-0427). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    },
+    "value-stream": {
+      "version": "1.0.1",
+      "requires": {
+        "core": "1.0.1",
+        "data-product": "1.0.1",
+        "kpi": "1.0.1",
+        "party": "1.0.1"
+      },
+      "changes": [
+        "Stop naming the predecessor's tool in the module description and remove 23 citations of its own records (DSBP-DEC-0427). Patch.",
+        "Drop the module description's pointer to the migration map, which does not ship (DSBP-DEC-0431). Patch."
+      ],
+      "knownGaps": [
+        {
+          "gap": "Accepted qSKOS findings",
+          "reason": "The release owner accepted the recorded findings under DSBP-DEC-0406.",
+          "record": "ds_business_process/research/qskos-1.0-exceptions.json"
+        }
+      ]
+    }
+  }
+}

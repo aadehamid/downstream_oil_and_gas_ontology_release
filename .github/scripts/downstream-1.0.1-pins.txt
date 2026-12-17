@@ -1,0 +1,13 @@
+core 1.0.1-rc.1
+data-product 1.0.1-rc.1
+integration 1.0.1-rc.1
+kpi 1.0.1-rc.1
+lane 1.0.1-rc.1
+logical-model 1.0.1-rc.1
+market-data 1.0.1-rc.1
+organization 1.0.1-rc.1
+party 1.0.1-rc.1
+system 1.0.1-rc.1
+technical-graph 1.0.1-rc.1
+transport-mode 1.0.1-rc.1
+value-stream 1.0.1-rc.1
